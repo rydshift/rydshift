@@ -15,7 +15,7 @@ use crate::items::objects::ITERATOR_VIEW;
 use crate::items::objects::shape::{
     Inherited, ObjectAssociated, ObjectMember, ObjectShape, inherited_object,
 };
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, Viewed};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Statement, Type as SwiftType,
 };
@@ -94,7 +94,7 @@ impl SwiftCodegen<'_> {
                         return Some(Some(item));
                     }
                 }
-                Inherited::Any | Inherited::Error => {}
+                Inherited::Any | Inherited::Error | Inherited::Standard(_) => {}
             }
         }
         Some(None)
@@ -152,7 +152,7 @@ impl SwiftCodegen<'_> {
                     conforms: None,
                 })
                 .collect(),
-            conforms: vec![Runtime::IteratorObjectView.ty(Vec::new())],
+            conforms: vec![Runtime::Viewed(Viewed::IteratorObjectView).ty(Vec::new())],
             requirements: Vec::new(),
             members,
         }))

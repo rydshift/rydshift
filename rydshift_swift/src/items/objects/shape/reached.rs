@@ -47,7 +47,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 Inherited::User(symbol) => self
                     .object_shape(symbol)
                     .is_ok_and(|inherited| self.object_holds_any(&inherited)),
-                Inherited::Iterator | Inherited::Error => false,
+                Inherited::Iterator | Inherited::Error | Inherited::Standard(_) => false,
             })
     }
 
@@ -61,7 +61,10 @@ impl<'ir> SwiftCodegen<'ir> {
                     .iter()
                     .any(|supertrait| match supertrait.inherited {
                         Inherited::User(symbol) => self.object_reads(symbol),
-                        Inherited::Any | Inherited::Iterator | Inherited::Error => true,
+                        Inherited::Any
+                        | Inherited::Iterator
+                        | Inherited::Error
+                        | Inherited::Standard(_) => true,
                     })
         })
     }

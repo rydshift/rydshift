@@ -12,7 +12,7 @@ use super::shape::Formatted;
 use super::standard_kinds::Standard;
 use super::{ANY_WITNESS, ERROR_WITNESS, ITERATOR_VIEW, WITNESS, supertrait_witness_name};
 use crate::SwiftCodegen;
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{Reading, Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
@@ -199,6 +199,17 @@ impl SwiftCodegen<'_> {
                 arguments.push(self.swift_type(output, Some(span))?);
                 Some(Runtime::DynAuto.ty(Vec::new()).member(&name, arguments))
             }
+            // An object of `Termination` only holds the value, which Rust never reports by value:
+            // its impl is the runtime's, never called.
+            (TraitId::Std(StdTrait::Termination), TraitId::Std(StdTrait::Termination))
+                if supertraits.is_empty() =>
+            {
+                Some(
+                    Runtime::DynAuto
+                        .ty(Vec::new())
+                        .member("Termination", Vec::new()),
+                )
+            }
             // A comparison's, a dereference's or an index's object is its own impl of its trait
             // and of the supertrait it stands on.
             (TraitId::Std(asked), TraitId::Std(owner))
@@ -295,13 +306,22 @@ impl SwiftCodegen<'_> {
                     self.object_arguments(&shape, object, Some(span))?,
                 ))
             }
+            // A supertrait of the standard library's the object views the value as is the
+            // runtime's impl of it, through the namespace's view of the object (`viewed.rs`).
+            (TraitId::Std(asked), TraitId::User(owner))
+                if Formatted::of(proof.trait_ref.trait_id).is_none()
+                    && let Some(witness) =
+                        self.viewed_object_witness(owner, object, supertraits, asked, span)? =>
+            {
+                Some(witness)
+            }
             // An `Iterator` supertrait's is the runtime's, which steps the object through the view
             // of it its namespace declares.
             (TraitId::Std(StdTrait::Iterator), TraitId::User(owner))
                 if supertraits.last() == Some(&TraitId::Std(StdTrait::Iterator)) =>
             {
                 let shape = self.object_shape_at(owner, Some(span))?;
-                Some(Runtime::IteratingObject.ty(vec![
+                Some(Runtime::Viewed(Viewed::IteratingObject).ty(vec![
                     self.object_namespace_type(owner, Some(span))?.member(
                         ITERATOR_VIEW,
                         self.object_arguments(&shape, object, Some(span))?,
@@ -346,7 +366,7 @@ impl SwiftCodegen<'_> {
 }
 
 /// The name of the witness of `view` an object of the runtime's holds.
-const fn view_witness(view: ViewTrait) -> &'static str {
+pub(super) const fn view_witness(view: ViewTrait) -> &'static str {
     match view {
         ViewTrait::AsRef => "AsRef",
         ViewTrait::Borrow => "Borrow",

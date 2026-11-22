@@ -19,6 +19,7 @@ mod shape;
 mod standard;
 mod standard_kinds;
 mod upcast;
+mod viewed;
 mod vtable_witness;
 
 pub(crate) use made::ObjectMetadata;

@@ -9,6 +9,7 @@ use super::{Conformer, format_method_name, iterator, object_method_name, param, 
 use crate::SwiftCodegen;
 use crate::items::names::shim_name;
 use crate::items::objects::ERROR_SOURCE;
+use crate::items::objects::viewed::viewed_requirement;
 use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Literal, Statement};
 use rydshift_ir::item::RequirementCaller;
@@ -108,6 +109,19 @@ impl<'ir> SwiftCodegen<'ir> {
                     )));
                 }
                 Inherited::Error => {}
+                Inherited::Standard(standard) => {
+                    let trait_name = self.symbol_name(shape.symbol)?;
+                    if !seen.insert(viewed_requirement(&trait_name, &supertrait.witness)) {
+                        continue;
+                    }
+                    members.push(Declaration::Function(self.viewed_implementation(
+                        shape,
+                        supertrait,
+                        standard,
+                        conformer,
+                        inherited_witness,
+                    )?));
+                }
             }
         }
         Some(())

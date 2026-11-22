@@ -7,6 +7,7 @@ mod members;
 mod std_witnesses;
 mod supertraits;
 mod support;
+mod viewed;
 mod witness;
 
 use std::collections::BTreeSet;
@@ -161,6 +162,7 @@ impl<'ir> SwiftCodegen<'ir> {
             namespace_members.push(format_witness(*formatted, &object, shape));
         }
         namespace_members.extend(self.iterator_view(shape, &object, &opened, place)?);
+        namespace_members.extend(self.object_views(shape, &object, &opened, place)?);
         if shape.errors {
             namespace_members.push(error_witness(&object, shape));
         }
@@ -275,6 +277,13 @@ impl<'ir> SwiftCodegen<'ir> {
             .any(|supertrait| matches!(supertrait.inherited, Inherited::Error))
         {
             members.push(Declaration::Function(error_source_requirement()));
+        }
+        for supertrait in &shape.supertraits {
+            if let Inherited::Standard(standard) = supertrait.inherited {
+                members.push(Declaration::Function(self.viewed_requirement_declaration(
+                    shape, supertrait, standard, opened, place,
+                )?));
+            }
         }
         if let Some(item) = iterator::item(shape) {
             for made_iterator in ObjectIterator::ALL {

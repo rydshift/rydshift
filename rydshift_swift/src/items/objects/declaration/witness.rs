@@ -22,8 +22,8 @@ use crate::items::objects::shape::{Inherited, ObjectShape, Receiver, fixing, for
 use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::{ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
 use crate::items::shims::requirement_shim;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
+use crate::runtime::{Runtime, Viewed};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Literal, Statement, Type as SwiftType,
 };
@@ -164,10 +164,34 @@ impl<'ir> SwiftCodegen<'ir> {
                 // namespace declares.
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),
-                    ty: Runtime::IteratingObject.ty(vec![SwiftType::Named {
+                    ty: Runtime::Viewed(Viewed::IteratingObject).ty(vec![SwiftType::Named {
                         path: vec![ITERATOR_VIEW.to_owned()],
                         arguments: associated_arguments.clone(),
                     }]),
+                });
+            } else if let Some(supertrait) = shape
+                .supertraits
+                .iter()
+                .find(|supertrait| supertrait.trait_ref == *bound)
+                && let Inherited::Standard(_) = supertrait.inherited
+                && let TraitId::Std(asked) = bound.trait_id
+            {
+                // The runtime's impl of the supertrait, through the namespace's view of the
+                // object as the runtime's object of it.
+                let reached = self.reached_standards(owner, &opened, place)?;
+                let Some(entry) = reached.iter().find(|entry| {
+                    entry.declaring == shape.symbol && entry.witness == supertrait.witness
+                }) else {
+                    self.error(place, "rydshift: a supertrait a trait object does not hold");
+                    return None;
+                };
+                let view = SwiftType::Named {
+                    path: vec![entry.view()],
+                    arguments: associated_arguments.clone(),
+                };
+                members.push(Declaration::TypeAlias {
+                    name: bound_member(position),
+                    ty: self.viewed_witness(entry, asked, view, place)?,
                 });
             } else if let Some(supertrait) = shape
                 .supertraits

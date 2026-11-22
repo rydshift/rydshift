@@ -69,7 +69,7 @@ pub(super) fn receiver(holder: Holder, kind: Receiver, value: SwiftType) -> Opti
     }
 }
 
-fn mutable_box_reference(value: SwiftType) -> Expression {
+pub(super) fn mutable_box_reference(value: SwiftType) -> Expression {
     Expression::Call {
         callee: Box::new(Runtime::MutRef.value()),
         arguments: vec![

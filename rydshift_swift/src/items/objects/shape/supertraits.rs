@@ -1,5 +1,6 @@
 //! The supertraits a trait object holds: its formatting, the objects of its supertraits of the
-//! crate's, and `Any`, `Iterator` and `Error` of the standard library's.
+//! crate's, `Any`, `Iterator` and `Error` of the standard library's, and the runtime's object of
+//! each other supertrait of the standard library's it views the value as (`viewed.rs`).
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
@@ -7,6 +8,7 @@ use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
+use super::super::standard_kinds::Standard;
 use super::{Formatted, Inherited, ObjectAssociated, ObjectMember, ObjectSupertrait, ShapeRefusal};
 use crate::SwiftCodegen;
 use crate::witnesses::associated::bound_member;
@@ -20,6 +22,57 @@ pub(super) struct HeldSupertraits {
     pub(super) formats: Vec<Formatted>,
     /// Whether `Error` is a supertrait, directly or through one of the crate's.
     pub(super) errors: bool,
+}
+
+/// An associated type of a supertrait of the standard library's that a trait object names: the
+/// item of an `Iterator`, what a `Deref` dereferences to.
+struct StdMember {
+    kind: StdAssociatedType,
+    name: &'static str,
+    /// What the name is prefixed with until it is apart from the trait's own types.
+    prefix: &'static str,
+    needs_drop: bool,
+}
+
+impl StdMember {
+    /// Adds it to `associated` once, of `supertrait`, the bound of `trait_item` at `index`, with
+    /// what the trait binds it to where it does.
+    fn add(
+        &self,
+        associated: &mut Vec<ObjectAssociated>,
+        trait_item: &Trait,
+        supertrait: &TraitRef,
+        index: usize,
+    ) {
+        let id = AssociatedTypeId::Std(self.kind);
+        if associated
+            .iter()
+            .any(|member| member.id == ObjectMember::Associated(id.clone()))
+        {
+            return;
+        }
+        let mut name = self.name.to_owned();
+        while associated.iter().any(|member| member.name == name) {
+            name.insert_str(0, self.prefix);
+        }
+        let projection = Type::Projection {
+            trait_ref: Box::new(supertrait.clone()),
+            associated: id.clone(),
+        };
+        let bound = trait_item
+            .generics
+            .projections
+            .iter()
+            .find(|equality| equality.projection == projection)
+            .map(|equality| equality.value.clone());
+        associated.push(ObjectAssociated {
+            id: ObjectMember::Associated(id),
+            name,
+            needs_drop: self.needs_drop,
+            witness_path: vec![bound_member(index), self.name.to_owned()],
+            bound,
+        });
+    }
 }
 
 /// Adds `formatted` to `formats` once.
@@ -65,34 +118,13 @@ impl SwiftCodegen<'_> {
             let inherited = match supertrait.trait_id {
                 TraitId::Std(StdTrait::Any) => Inherited::Any,
                 TraitId::Std(StdTrait::Iterator) => {
-                    let id = AssociatedTypeId::Std(StdAssociatedType::Item);
-                    if !associated
-                        .iter()
-                        .any(|member| member.id == ObjectMember::Associated(id.clone()))
-                    {
-                        let mut name = "Item".to_owned();
-                        while associated.iter().any(|member| member.name == name) {
-                            name.insert_str(0, "Iterator");
-                        }
-                        // What the trait binds the item to, where it does.
-                        let projection = Type::Projection {
-                            trait_ref: Box::new(supertrait.clone()),
-                            associated: id.clone(),
-                        };
-                        let bound = trait_item
-                            .generics
-                            .projections
-                            .iter()
-                            .find(|equality| equality.projection == projection)
-                            .map(|equality| equality.value.clone());
-                        associated.push(ObjectAssociated {
-                            id: ObjectMember::Associated(id),
-                            name,
-                            needs_drop: true,
-                            witness_path: vec![bound_member(index), "Item".to_owned()],
-                            bound,
-                        });
-                    }
+                    let item = StdMember {
+                        kind: StdAssociatedType::Item,
+                        name: "Item",
+                        prefix: "Iterator",
+                        needs_drop: true,
+                    };
+                    item.add(associated, trait_item, supertrait, index);
                     Inherited::Iterator
                 }
                 // An error is written both ways, which the object holds as its own formatting.
@@ -119,10 +151,25 @@ impl SwiftCodegen<'_> {
                     }
                     Inherited::User(inherited)
                 }
-                TraitId::Std(_) => {
-                    return Err(Unsupported(
-                        "a trait object of a trait with a supertrait of the standard library's",
-                    ));
+                TraitId::Std(std_trait) => {
+                    let Some(standard) =
+                        Standard::of(std_trait).filter(|standard| standard.viewed())
+                    else {
+                        return Err(Unsupported(
+                            "a trait object of a trait with a supertrait of the standard library's",
+                        ));
+                    };
+                    // A dereference's object names what it dereferences to.
+                    if let Standard::Deref | Standard::DerefMut = standard {
+                        let target = StdMember {
+                            kind: StdAssociatedType::Target,
+                            name: "Target",
+                            prefix: "Deref",
+                            needs_drop: false,
+                        };
+                        target.add(associated, trait_item, supertrait, index);
+                    }
+                    Inherited::Standard(standard)
                 }
             };
             held.supertraits.push(ObjectSupertrait {

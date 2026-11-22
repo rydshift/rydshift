@@ -9,6 +9,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
+use super::standard_kinds::Standard;
 use crate::SwiftCodegen;
 use crate::drops::glues::drops_trait_parameter;
 use crate::generics::own_bound;
@@ -60,6 +61,9 @@ pub(crate) enum Inherited {
     Any,
     Iterator,
     Error,
+    /// Another of the standard library's, whose runtime object the object makes of the value it
+    /// was made of (`viewed.rs`).
+    Standard(Standard),
 }
 
 /// A supertrait whose object a trait object holds.
@@ -76,6 +80,7 @@ impl ObjectSupertrait {
             Inherited::Any => TraitId::Std(StdTrait::Any),
             Inherited::Iterator => TraitId::Std(StdTrait::Iterator),
             Inherited::Error => TraitId::Std(StdTrait::Error),
+            Inherited::Standard(_) => self.trait_ref.trait_id,
         }
     }
 }
@@ -393,8 +398,10 @@ impl<'ir> SwiftCodegen<'ir> {
                             && bound.trait_id == TraitId::Std(StdTrait::Error)
                             && is_self(&bound.self_ty))
                         || supertraits.iter().any(|supertrait| {
-                            matches!(supertrait.inherited, Inherited::Iterator)
-                                && supertrait.trait_ref == *bound
+                            matches!(
+                                supertrait.inherited,
+                                Inherited::Iterator | Inherited::Standard(_)
+                            ) && supertrait.trait_ref == *bound
                         })
                         || (!self.witnessed(bound)
                             && self.direct_protocol(bound.trait_id).is_none())

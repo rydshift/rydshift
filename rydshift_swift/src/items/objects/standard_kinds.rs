@@ -11,7 +11,7 @@ use crate::runtime::{Reading, Runtime};
 
 /// A trait of the standard library's whose trait object is the runtime's.
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Standard {
+pub(crate) enum Standard {
     Format(FmtTrait),
     Error,
     Hasher,
@@ -78,6 +78,33 @@ impl Standard {
             Some(Standard::Auto)
         } else {
             None
+        }
+    }
+
+    /// Whether a trait object of the crate's whose trait has this trait as a supertrait makes
+    /// the runtime's object of it of the value it was made of, which generic code bound by it,
+    /// and an upcast to it, is handed (`viewed.rs`).
+    pub(super) fn viewed(self) -> bool {
+        match self {
+            Standard::Format(_)
+            | Standard::Hasher
+            | Standard::IoWrite
+            | Standard::IoRead
+            | Standard::BufRead
+            | Standard::Seek
+            | Standard::FmtWrite
+            | Standard::View(_)
+            | Standard::ToString
+            | Standard::PartialEq
+            | Standard::Deref
+            | Standard::DerefMut => true,
+            Standard::Error
+            | Standard::PartialOrd
+            | Standard::Index
+            | Standard::IndexMut
+            | Standard::Assign(_)
+            | Standard::Any
+            | Standard::Auto => false,
         }
     }
 

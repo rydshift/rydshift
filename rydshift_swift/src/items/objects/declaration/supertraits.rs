@@ -58,7 +58,10 @@ impl<'ir> SwiftCodegen<'ir> {
             let symbol = match supertrait.inherited {
                 Inherited::User(symbol) => symbol,
                 // The standard library's are the object's own, as its formatting is.
-                Inherited::Any | Inherited::Iterator | Inherited::Error => continue,
+                Inherited::Any
+                | Inherited::Iterator
+                | Inherited::Error
+                | Inherited::Standard(_) => continue,
             };
             if seen.contains(&symbol) {
                 continue;

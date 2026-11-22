@@ -1,0 +1,301 @@
+//! A trait object of the crate's whose trait has a supertrait of the standard library's that the
+//! runtime has an object of: the object protocol gives the runtime's object of that supertrait,
+//! made of the value the object was made of by the impl of the supertrait the value's impl stands
+//! on. The object's namespace declares a view of each, and the runtime's `Viewed` witness of a view
+//! hands every call to the impl the runtime's object has, which is the object's impl of the
+//! supertrait: a call through the object, generic code bound by the supertrait, and formatting
+//! by it reach the value's own impl. An upcast to the supertrait's object is that object.
+
+use rydshift_ir::call::TraitId;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject};
+
+use super::shape::inherited_object;
+use super::shape::{Inherited, ObjectMember, ObjectShape, ObjectSupertrait, fixing};
+use super::standard_kinds::Standard;
+use super::vtable_witness::view_witness;
+use crate::SwiftCodegen;
+use crate::runtime::{Runtime, Viewed};
+use crate::swift::Type as SwiftType;
+
+/// The runtime's witness that views an object as each trait of the standard library's a viewed
+/// supertrait has an impl of.
+const VIEWED: [(StdTrait, Viewed); 21] = [
+    (StdTrait::Fmt(FmtTrait::Octal), Viewed::Octal),
+    (StdTrait::Fmt(FmtTrait::LowerHex), Viewed::LowerHex),
+    (StdTrait::Fmt(FmtTrait::UpperHex), Viewed::UpperHex),
+    (StdTrait::Fmt(FmtTrait::Binary), Viewed::Binary),
+    (StdTrait::Fmt(FmtTrait::LowerExp), Viewed::LowerExp),
+    (StdTrait::Fmt(FmtTrait::UpperExp), Viewed::UpperExp),
+    (StdTrait::Fmt(FmtTrait::Pointer), Viewed::Pointer),
+    (StdTrait::PartialEq, Viewed::PartialEq),
+    (StdTrait::View(ViewTrait::AsRef), Viewed::AsRef),
+    (StdTrait::View(ViewTrait::Borrow), Viewed::Borrow),
+    (StdTrait::View(ViewTrait::AsMut), Viewed::AsMut),
+    (StdTrait::View(ViewTrait::BorrowMut), Viewed::BorrowMut),
+    (StdTrait::Deref, Viewed::Deref),
+    (StdTrait::DerefMut, Viewed::DerefMut),
+    (StdTrait::ToString, Viewed::ToString),
+    (StdTrait::Hasher, Viewed::Hasher),
+    (StdTrait::IoWrite, Viewed::IoWrite),
+    (StdTrait::IoRead, Viewed::IoRead),
+    (StdTrait::BufRead, Viewed::IoBufRead),
+    (StdTrait::Seek, Viewed::IoSeek),
+    (StdTrait::FmtWrite, Viewed::FmtWrite),
+];
+
+/// The runtime's viewed witness of `asked`, where it has one.
+fn viewed_of(asked: StdTrait) -> Option<Viewed> {
+    VIEWED
+        .iter()
+        .find(|(trait_id, _)| *trait_id == asked)
+        .map(|(_, viewed)| *viewed)
+}
+
+/// The object protocol's requirement that gives the runtime's object of the supertrait the trait
+/// `trait_name` has as its bound `witness`.
+pub(super) fn viewed_requirement(trait_name: &str, witness: &str) -> String {
+    format!("{trait_name}_viewed{witness}")
+}
+
+/// The namespace's view of the same.
+pub(super) fn view_name(trait_name: &str, witness: &str) -> String {
+    format!("View_{trait_name}_{witness}")
+}
+
+/// A supertrait of the standard library's a trait object views the value it was made of as,
+/// which its trait has directly or through supertraits of the crate's.
+pub(super) struct ReachedStandard {
+    /// The trait that has it, and its name.
+    pub(super) declaring: SymbolId,
+    pub(super) trait_name: String,
+    /// The bound it is among the declaring trait's bounds.
+    pub(super) witness: String,
+    pub(super) standard: Standard,
+    pub(super) trait_id: TraitId,
+    /// The runtime's object of it, at the types of the object it was reached from.
+    pub(super) object: TraitObject,
+}
+
+impl ReachedStandard {
+    pub(super) fn requirement(&self) -> String {
+        viewed_requirement(&self.trait_name, &self.witness)
+    }
+
+    pub(super) fn view(&self) -> String {
+        view_name(&self.trait_name, &self.witness)
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// The runtime's object of `supertrait`, one `shape`'s trait has, at the types `object`, an
+    /// object of the trait, fixes.
+    pub(super) fn standard_supertrait_object(
+        &self,
+        shape: &ObjectShape<'_>,
+        supertrait: &ObjectSupertrait,
+        object: &TraitObject,
+    ) -> TraitObject {
+        let target = AssociatedTypeId::Std(StdAssociatedType::Target);
+        let associated = shape
+            .associated
+            .iter()
+            .filter(|member| {
+                member.id == ObjectMember::Associated(target.clone())
+                    && matches!(
+                        supertrait.trait_ref.trait_id,
+                        TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
+                    )
+            })
+            .filter_map(|member| Some((target.clone(), member.fixed(object)?.clone())))
+            .collect();
+        TraitObject {
+            trait_id: supertrait.trait_ref.trait_id,
+            arguments: supertrait
+                .trait_ref
+                .arguments
+                .iter()
+                .map(|argument| fixing(argument, shape.symbol, &shape.associated, object))
+                .collect(),
+            associated,
+        }
+    }
+
+    /// Each supertrait of the standard library's `shape`'s trait views the value as, directly or
+    /// through supertraits of the crate's, at the types `object`, an object of the trait, fixes,
+    /// once each.
+    pub(super) fn reached_standards(
+        &self,
+        shape: &ObjectShape<'_>,
+        object: &TraitObject,
+        place: SpanId,
+    ) -> Option<Vec<ReachedStandard>> {
+        let mut reached = Vec::new();
+        self.reach_standards(shape, object, place, &mut reached)?;
+        Some(reached)
+    }
+
+    fn reach_standards(
+        &self,
+        shape: &ObjectShape<'_>,
+        object: &TraitObject,
+        place: SpanId,
+        reached: &mut Vec<ReachedStandard>,
+    ) -> Option<()> {
+        let trait_item = self.context.index.trait_item(shape.symbol)?;
+        let trait_name = self.symbol_name(shape.symbol)?;
+        for supertrait in &shape.supertraits {
+            match supertrait.inherited {
+                Inherited::Standard(standard) => {
+                    if reached.iter().any(|seen| {
+                        seen.declaring == shape.symbol && seen.witness == supertrait.witness
+                    }) {
+                        continue;
+                    }
+                    reached.push(ReachedStandard {
+                        declaring: shape.symbol,
+                        trait_name: trait_name.clone(),
+                        witness: supertrait.witness.clone(),
+                        standard,
+                        trait_id: supertrait.trait_ref.trait_id,
+                        object: self.standard_supertrait_object(shape, supertrait, object),
+                    });
+                }
+                Inherited::User(symbol) => {
+                    let inherited_shape = self.object_shape_at(symbol, Some(place))?;
+                    let inherited_trait = self.context.index.trait_item(symbol)?;
+                    let inherited = inherited_object(
+                        shape,
+                        object,
+                        &inherited_shape,
+                        &supertrait.trait_ref,
+                        &trait_item.generics.projections,
+                        &inherited_trait.generics.projections,
+                    );
+                    self.reach_standards(&inherited_shape, &inherited, place, reached)?;
+                }
+                Inherited::Any | Inherited::Iterator | Inherited::Error => {}
+            }
+        }
+        Some(())
+    }
+
+    /// The impl the runtime's object of `standard`, `object`, has of `asked`: its trait, or a
+    /// supertrait it stands on.
+    pub(super) fn standard_inner_witness(
+        &self,
+        standard: Standard,
+        asked: StdTrait,
+        object: &TraitObject,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let member = match standard {
+            Standard::Format(format) => {
+                (asked == StdTrait::Fmt(format)).then(|| Standard::format_witness(format))
+            }
+            Standard::View(view) => {
+                if let StdTrait::View(asked_view) = asked
+                    && (view == asked_view
+                        || (view == ViewTrait::BorrowMut && asked_view == ViewTrait::Borrow))
+                {
+                    Some(view_witness(asked_view))
+                } else {
+                    None
+                }
+            }
+            Standard::PartialEq | Standard::Deref | Standard::DerefMut => {
+                standard.own_witness(asked)
+            }
+            Standard::ToString => (asked == StdTrait::ToString).then_some("ToString"),
+            Standard::Hasher => (asked == StdTrait::Hasher).then_some("Hasher"),
+            Standard::IoWrite => (asked == StdTrait::IoWrite).then_some("Write"),
+            Standard::FmtWrite => (asked == StdTrait::FmtWrite).then_some("Write"),
+            Standard::IoRead => (asked == StdTrait::IoRead).then_some("Read"),
+            Standard::BufRead => {
+                if asked == StdTrait::BufRead {
+                    Some("BufRead")
+                } else {
+                    (asked == StdTrait::IoRead).then_some("Read")
+                }
+            }
+            Standard::Seek => (asked == StdTrait::Seek).then_some("Seek"),
+            Standard::Error
+            | Standard::PartialOrd
+            | Standard::Index
+            | Standard::IndexMut
+            | Standard::Assign(_)
+            | Standard::Any
+            | Standard::Auto => None,
+        };
+        let Some(member) = member else {
+            self.error(
+                span,
+                "rydshift: a trait object's view of a supertrait of the standard library's asked for an impl it does not have",
+            );
+            return None;
+        };
+        Some(
+            self.standard_object_type(standard, object, Some(span))?
+                .member(member, Vec::new()),
+        )
+    }
+
+    /// The runtime's witness of `asked` of an object of `owner`'s trait, `object`, which views
+    /// the value it was made of as `reached`.
+    pub(super) fn viewed_witness(
+        &self,
+        reached: &ReachedStandard,
+        asked: StdTrait,
+        view: SwiftType,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Some(viewed) = viewed_of(asked) else {
+            self.error(
+                span,
+                "rydshift: a trait object's view of a supertrait of the standard library's asked for an impl it does not have",
+            );
+            return None;
+        };
+        let inner = self.standard_inner_witness(reached.standard, asked, &reached.object, span)?;
+        Some(Runtime::Viewed(viewed).ty(vec![view, inner]))
+    }
+
+    /// The witness of `asked` for an object of `owner`'s trait, `object`, whose vtable reaches it
+    /// at `steps` through the first supertrait of the standard library's there, which the object
+    /// views the value as: none where that supertrait is not one it views.
+    pub(super) fn viewed_object_witness(
+        &self,
+        owner: SymbolId,
+        object: &TraitObject,
+        steps: &[TraitId],
+        asked: StdTrait,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let Some(position) = steps
+            .iter()
+            .position(|step| matches!(step, TraitId::Std(_)))
+        else {
+            return Some(None);
+        };
+        let declaring = match position.checked_sub(1).and_then(|before| steps.get(before)) {
+            Some(TraitId::User(symbol)) => *symbol,
+            Some(TraitId::Std(_)) => return Some(None),
+            None => owner,
+        };
+        let shape = self.object_shape_at(owner, Some(span))?;
+        let reached = self.reached_standards(&shape, object, span)?;
+        let Some(entry) = reached.iter().find(|entry| {
+            entry.declaring == declaring && Some(&entry.trait_id) == steps.get(position)
+        }) else {
+            return Some(None);
+        };
+        let view = self.object_namespace_type(owner, Some(span))?.member(
+            &entry.view(),
+            self.object_arguments(&shape, object, Some(span))?,
+        );
+        Some(Some(self.viewed_witness(entry, asked, view, span)?))
+    }
+}

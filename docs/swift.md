@@ -289,6 +289,18 @@ by the trait, steps the value the object was made of in place through the view's
 and takes it by value through the owning one (`declaration/iterator.rs`,
 `iter/IteratingObject.swift`). An `Item` the trait itself binds (`trait Stream: Iterator<Item =
 u32>`) is no generic of the object's witness, which names the bound type in its place.
+A supertrait of the standard library's the runtime has an object of (the formatting traits but
+`Display` and `Debug`, `PartialEq`, the views, `Deref`, `DerefMut`, `ToString`, `fmt::Write`,
+`io::Write`, `io::Read`, `io::BufRead`, `io::Seek` and `Hasher`) is a requirement of the object
+protocol that gives that runtime object of the value, made by the impl of the supertrait the
+value's impl stands on, and the namespace declares a `View_<Trait>_<Bound>` of it. The runtime's
+`Viewed…` witness of a view hands every call to the runtime object's impl, so a call through the
+object, formatting by the supertrait and generic code bound by it reach the value's own impl, and
+an upcast to the supertrait's object is that object (`items/objects/viewed.rs`,
+`lang/ObjectViews.swift`, `io/ObjectViewedWriters.swift`). A dereference's object names its
+`Target` as an `Iterator`'s names its `Item`. An object of `Termination` handed to generic code
+takes the runtime's never-called impl (`process/DynTermination.swift`), as Rust never reports an
+unsized value.
 The object's witness is generic at the impl of each bound its trait declares on an associated
 type (`ObjectAssociatedBound<index>_<position>`, `shape/bounds.rs`), which the vtable proof carries
 in the order the trait declares them, at the types the object fixes; the witness of a supertrait

@@ -10,12 +10,14 @@ mod programs;
 mod reading;
 pub(crate) mod thrown;
 mod tries;
+mod viewed;
 
 pub(crate) use c_text::CText;
 pub(crate) use conversion::Conversion;
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
+pub(crate) use viewed::Viewed;
 
 /// The Swift module of the runtime.
 pub(crate) const MODULE: &str = "RydshiftMirror";
@@ -348,6 +350,7 @@ pub(crate) enum Runtime {
     CharFromByte,
     Conversion(Conversion),
     Reading(Reading),
+    Viewed(Viewed),
     Program(ProgramName),
     Tries(Tries),
     VecFromDeque,
@@ -375,9 +378,7 @@ pub(crate) enum Runtime {
     Itself,
     Iterable,
     IteratingAs,
-    IteratingObject,
     IteratingThrough,
-    IteratorObjectView,
     LentHeld,
     LentPlace,
     LentThrough,

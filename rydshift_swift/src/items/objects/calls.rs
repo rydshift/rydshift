@@ -11,6 +11,7 @@ use super::ERROR_SOURCE;
 use super::declaration::object_method_name;
 use super::shape::{Formatted, Inherited, Receiver};
 use super::standard_kinds::Standard;
+use super::viewed::viewed_requirement;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
@@ -328,11 +329,26 @@ impl<'ir> Lowering<'ir, '_> {
                 // error is reached on the object itself.
                 Inherited::Error if !last => reached,
                 Inherited::Error => self.error_supertrait(reached, glue.take()),
+                // The runtime's object of the supertrait, which drops the value as the object
+                // does where it is upcast from an owning one.
+                Inherited::Standard(_) => {
+                    let Some(trait_name) =
+                        current.and_then(|symbol| self.module.symbol_name(symbol))
+                    else {
+                        self.module
+                            .error(span, "rydshift: a trait the symbol table does not name");
+                        return None;
+                    };
+                    glue = None;
+                    reached
+                        .member(&viewed_requirement(&trait_name, &supertrait.witness))
+                        .call(Vec::new())
+                }
             };
             current = match supertrait.inherited {
                 Inherited::User(inherited) => Some(inherited),
                 Inherited::Error => current,
-                Inherited::Any | Inherited::Iterator => None,
+                Inherited::Any | Inherited::Iterator | Inherited::Standard(_) => None,
             };
         }
         Some(reached)
