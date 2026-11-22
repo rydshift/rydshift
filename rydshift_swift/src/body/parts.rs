@@ -322,6 +322,11 @@ impl Lowering<'_, '_> {
                 arguments,
                 value,
             )]),
+            Type::Std(StdType::SendError, arguments) => Some(vec![std_fields(
+                &[StdField::SendErrorValue],
+                arguments,
+                value,
+            )]),
             Type::Std(StdType::AssertUnwindSafe, arguments) => Some(vec![Case {
                 variant: None,
                 fields: arguments

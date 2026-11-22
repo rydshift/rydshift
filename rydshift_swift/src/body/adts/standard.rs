@@ -155,6 +155,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::Wrapping | StdConstructor::Saturating => values.into_iter().next(),
             StdConstructor::Reverse
             | StdConstructor::AssertUnwindSafe
+            | StdConstructor::SendError
             | StdConstructor::RangeFull => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(values))
             }
@@ -300,7 +301,9 @@ impl<'ir> Lowering<'ir, '_> {
                 entry_held(*map, EntryVariant::Vacant, &arguments),
             ),
             // Each wrapper is a struct of the value it holds.
-            StdConstructor::Reverse => (None, Some(place.member("_0")), arguments.first().cloned()),
+            StdConstructor::Reverse | StdConstructor::SendError => {
+                (None, Some(place.member("_0")), arguments.first().cloned())
+            }
             StdConstructor::Wrapping | StdConstructor::Saturating => {
                 (None, Some(place), arguments.first().cloned())
             }
@@ -436,7 +439,8 @@ fn field_of(
         | StdField::RangeEnd
         | StdField::ReverseValue
         | StdField::WrappingValue
-        | StdField::SaturatingValue => match std_field_member(field) {
+        | StdField::SaturatingValue
+        | StdField::SendErrorValue => match std_field_member(field) {
             Some(member) => value.member(member),
             None => value,
         },
@@ -449,7 +453,9 @@ pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str>
     match field {
         StdField::RangeStart => Some("start"),
         StdField::RangeEnd => Some("end"),
-        StdField::ReverseValue | StdField::AssertUnwindSafeValue => Some("_0"),
+        StdField::ReverseValue | StdField::AssertUnwindSafeValue | StdField::SendErrorValue => {
+            Some("_0")
+        }
         StdField::WrappingValue | StdField::SaturatingValue => None,
     }
 }

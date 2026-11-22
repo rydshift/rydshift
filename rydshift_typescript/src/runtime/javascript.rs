@@ -104,7 +104,9 @@ pub const fn std_field_member(field: StdField) -> Option<&'static str> {
     match field {
         StdField::RangeStart => Some("start"),
         StdField::RangeEnd => Some("end"),
-        StdField::ReverseValue | StdField::AssertUnwindSafeValue => Some("0"),
+        StdField::ReverseValue | StdField::AssertUnwindSafeValue | StdField::SendErrorValue => {
+            Some("0")
+        }
         StdField::WrappingValue | StdField::SaturatingValue => None,
     }
 }

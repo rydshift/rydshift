@@ -67,6 +67,7 @@ impl Lowering<'_, '_> {
                     StdConstructor::OptionSome
                     | StdConstructor::ResultOk
                     | StdConstructor::Reverse
+                    | StdConstructor::SendError
                     | StdConstructor::Wrapping
                     | StdConstructor::Saturating
                     | StdConstructor::AssertUnwindSafe

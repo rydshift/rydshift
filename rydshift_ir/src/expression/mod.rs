@@ -157,6 +157,8 @@ pub enum StdField {
     SaturatingValue,
     /// `panic::AssertUnwindSafe`'s one field.
     AssertUnwindSafeValue,
+    /// `mpsc::SendError`'s one field, what the failed send was handed.
+    SendErrorValue,
 }
 
 /// How an array repeat makes each element.

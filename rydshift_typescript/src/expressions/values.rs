@@ -20,6 +20,7 @@ use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal}
 use super::super::runtime::ordering::OrderingMember;
 use super::super::runtime::records::AssertKind;
 use super::super::runtime::scalars::RangeMethod;
+use super::super::untranslated::Untranslated;
 use super::super::{TsCodegen, index_number};
 use super::construction::AdtLiteral;
 
@@ -254,6 +255,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertNe
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
+                    | StdConstructor::SendError
                     | StdConstructor::AssertUnwindSafe
                     | StdConstructor::Wrapping
                     | StdConstructor::Saturating
@@ -289,6 +291,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Reverse, CollectionMethod::New.as_str()),
                 values,
             ),
+            StdConstructor::SendError => self.reject_untranslated(Untranslated::Channels, span),
             StdConstructor::AssertUnwindSafe => self.js.call(
                 self.runtime_member(
                     RuntimeValue::AssertUnwindSafe,

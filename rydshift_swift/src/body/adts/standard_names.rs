@@ -83,6 +83,7 @@ pub(super) fn ordering_case(constructor: &StdConstructor) -> Option<&'static str
         | StdConstructor::Wrapping
         | StdConstructor::Saturating
         | StdConstructor::AssertUnwindSafe
+        | StdConstructor::SendError
         | StdConstructor::RangeFull
         | StdConstructor::PhantomData
         | StdConstructor::FmtError

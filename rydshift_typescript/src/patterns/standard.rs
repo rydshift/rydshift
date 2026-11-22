@@ -43,7 +43,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 StdConstructor::ResultOk => place.clone().field(ResultField::Value.as_str()),
                 StdConstructor::ResultErr => place.clone().field(ResultField::Error.as_str()),
-                StdConstructor::Reverse => place.clone().index(PatternIndex::Number(0)),
+                // A `SendError` comes only of a channel, which TypeScript rejects where it is
+                // made; it is a struct of its one field as a `Reverse` is.
+                StdConstructor::Reverse | StdConstructor::SendError => {
+                    place.clone().index(PatternIndex::Number(0))
+                }
                 StdConstructor::AssertUnwindSafe => place.clone().index(PatternIndex::Number(0)),
                 // Each is the integer it holds.
                 StdConstructor::Wrapping | StdConstructor::Saturating => place.clone(),
@@ -106,6 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertNe
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
+                    | StdConstructor::SendError
                     | StdConstructor::AssertUnwindSafe
                     | StdConstructor::Wrapping
                     | StdConstructor::Saturating
@@ -148,6 +153,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.string(AssertKind::Match.as_str()),
             ),
             StdConstructor::Reverse
+            | StdConstructor::SendError
             | StdConstructor::AssertUnwindSafe
             | StdConstructor::Wrapping
             | StdConstructor::Saturating => js.bool(true),

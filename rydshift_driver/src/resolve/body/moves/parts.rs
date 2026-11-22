@@ -94,6 +94,7 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 StdConstructor::AssertUnwindSafe => {
                     Some(PartStep::StdField(StdField::AssertUnwindSafeValue))
                 }
+                StdConstructor::SendError => Some(PartStep::StdField(StdField::SendErrorValue)),
                 StdConstructor::Tagged(variant) => variant
                     .holds()
                     .then_some(PartStep::Payload(StdPayload::Tagged)),

@@ -68,6 +68,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(StdField::SaturatingValue)
             } else if field == 0 && std_type == Some(StdType::AssertUnwindSafe) {
                 Some(StdField::AssertUnwindSafeValue)
+            } else if field == 0 && std_type == Some(StdType::SendError) {
+                Some(StdField::SendErrorValue)
             } else {
                 None
             };

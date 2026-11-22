@@ -32,6 +32,8 @@ pub enum StdConstructor {
     /// `num::Saturating(value)`.
     Saturating,
     AssertUnwindSafe,
+    /// `mpsc::SendError(value)`, what a send to a closed channel gives back.
+    SendError,
     RangeFull,
     PhantomData,
     /// `fmt::Error`.
@@ -132,6 +134,9 @@ impl StdConstructor {
         }
         if ty == StdType::AssertUnwindSafe && variant == "AssertUnwindSafe" {
             return Some(Self::AssertUnwindSafe);
+        }
+        if ty == StdType::SendError && variant == "SendError" {
+            return Some(Self::SendError);
         }
         if ty == StdType::RangeFull && variant == "RangeFull" {
             return Some(Self::RangeFull);

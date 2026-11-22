@@ -110,6 +110,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::Wrapping
                             | StdConstructor::Saturating
                             | StdConstructor::AssertUnwindSafe
+                            | StdConstructor::SendError
                             | StdConstructor::OrderingLess
                             | StdConstructor::OrderingEqual
                             | StdConstructor::OrderingGreater
@@ -174,6 +175,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::Wrapping
                             | StdConstructor::Saturating
                             | StdConstructor::AssertUnwindSafe
+                            | StdConstructor::SendError
                             | StdConstructor::RangeFull
                             | StdConstructor::PhantomData
                             | StdConstructor::FmtError),
