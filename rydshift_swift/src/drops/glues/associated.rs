@@ -7,7 +7,9 @@ use rydshift_ir::types::AssociatedTypeId;
 
 use super::defaults::member_glue_name;
 use crate::SwiftCodegen;
+use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
+use crate::witnesses::associated::copied;
 
 impl SwiftCodegen<'_> {
     /// The glue type for a projection of a user trait, through the bound witness in scope.
@@ -35,5 +37,49 @@ impl SwiftCodegen<'_> {
             path,
             arguments: vec![witness],
         }))
+    }
+
+    /// The glue type of the associated type `associated` of the crate's trait `trait_id` that
+    /// the impl `witness` is gives: the runtime's of nothing where the trait says its values have
+    /// none.
+    pub(crate) fn witnessed_associated_glue(
+        &self,
+        trait_id: TraitId,
+        associated: &AssociatedTypeId,
+        witness: SwiftType,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Some(name) = self.associated_name(associated) else {
+            self.error(
+                span,
+                "rydshift: an associated type of a trait of the crate's the symbol table does not name",
+            );
+            return None;
+        };
+        let (TraitId::User(symbol), Some(declaration)) =
+            (trait_id, self.associated_declaration(trait_id, associated))
+        else {
+            self.error(
+                span,
+                "rydshift: an associated type of a trait of the crate's the trait does not declare",
+            );
+            return None;
+        };
+        if copied(declaration) || declaration.has_own_generics {
+            return Some(Runtime::NoGlue.ty(vec![witness.member(&name, Vec::new())]));
+        }
+        let Some(mut path) = self.context.index.path(self.context.krate, symbol) else {
+            self.error(span, "rydshift: a trait the Swift back end cannot name");
+            return None;
+        };
+        let Some(protocol) = path.pop() else {
+            self.error(span, "rydshift: a trait the Swift back end cannot name");
+            return None;
+        };
+        path.push(member_glue_name(&protocol, &name));
+        Some(SwiftType::Named {
+            path,
+            arguments: vec![witness],
+        })
     }
 }

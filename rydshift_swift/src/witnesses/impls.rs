@@ -3,11 +3,11 @@
 use super::Instantiated;
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedAs, ErasedOf, erased};
-use crate::generics::handed::iterated::iterated_param;
+use crate::generics::handed::iterated::{Iterated, iterated_param};
 use crate::generics::proofs::Taken;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -92,32 +92,11 @@ impl SwiftCodegen<'_> {
                 None => self.swift_type(ty, Some(span))?,
             });
         }
-        // A bound of a parameter the impl takes as a function is proved of what it takes it as,
-        // as a call of generic code hands it.
-        let owning: Vec<GenericParamId> = erased
-            .iter()
-            .filter(|known| known.held == ErasedAs::Owning)
-            .map(|known| known.param.clone())
-            .collect();
-        let witnessed = implementation
-            .generics
-            .bounds
-            .iter()
-            .filter(|bound| self.witnessed(bound));
-        for (bound, witness) in witnessed.zip(witnesses) {
-            let taken = Taken {
-                located: matches!(&bound.self_ty, Type::Parameter(param)
-                    if erased.iter().any(|known| known.param == *param)),
-                callables: !erased.is_empty(),
-                owning: &owning,
-                programs: &[],
-            };
-            let caller = self.proof_witness(bound, witness, &taken, span)?;
-            arguments.push(
-                self.crossing_view_witness(&iterated, bound, &caller, span)?
-                    .unwrap_or(caller),
-            );
-        }
+        arguments.extend(
+            self.impl_bound_witnesses(implementation, witnesses, &iterated, span)?
+                .into_iter()
+                .map(|(_, witness)| witness),
+        );
         arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
         arguments.extend(layouts);
         arguments.extend(glues);
@@ -129,5 +108,45 @@ impl SwiftCodegen<'_> {
         )?);
         arguments.extend(self.witness_projection_arguments(implementation, self_type, span)?);
         Some(SwiftType::Named { path, arguments })
+    }
+
+    /// Each witnessed bound of `implementation` with the witness its witness is instantiated at
+    /// for it by `proofs`, in order: a bound of a parameter the impl takes as a function proved of
+    /// what it takes it as, as a call of generic code hands it, and one of a parameter handed a
+    /// view among `iterated` at the view.
+    pub(crate) fn impl_bound_witnesses<'implementation>(
+        &self,
+        implementation: &'implementation Impl,
+        proofs: &[Proof],
+        iterated: &[Iterated],
+        span: SpanId,
+    ) -> Option<Vec<(&'implementation TraitRef, SwiftType)>> {
+        let erased = erased(&implementation.generics, ErasedOf::Parent);
+        let owning: Vec<GenericParamId> = erased
+            .iter()
+            .filter(|known| known.held == ErasedAs::Owning)
+            .map(|known| known.param.clone())
+            .collect();
+        let witnessed = implementation
+            .generics
+            .bounds
+            .iter()
+            .filter(|bound| self.witnessed(bound));
+        let mut witnesses = Vec::new();
+        for (bound, proof) in witnessed.zip(proofs) {
+            let taken = Taken {
+                located: matches!(&bound.self_ty, Type::Parameter(param)
+                    if erased.iter().any(|known| known.param == *param)),
+                callables: !erased.is_empty(),
+                owning: &owning,
+                programs: &[],
+            };
+            let caller = self.proof_witness(bound, proof, &taken, span)?;
+            let witness = self
+                .crossing_view_witness(iterated, bound, &caller, span)?
+                .unwrap_or(caller);
+            witnesses.push((bound, witness));
+        }
+        Some(witnesses)
     }
 }

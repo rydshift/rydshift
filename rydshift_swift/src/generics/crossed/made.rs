@@ -69,11 +69,13 @@ impl SwiftCodegen<'_> {
         let Some(trait_ref) = implementation.trait_ref.as_ref() else {
             return Some(None);
         };
-        let Some((instantiation, _)) =
+        let Some((mut instantiation, _)) =
             self.impl_instantiation(implementation, &proof.type_arguments, span)?
         else {
             return Some(None);
         };
+        instantiation.normalized =
+            self.impl_normalized(implementation, proof, &instantiation, span)?;
         let declared = TraitObject {
             trait_id: object.trait_id,
             arguments: trait_ref.arguments.clone(),

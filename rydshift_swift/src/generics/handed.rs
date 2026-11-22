@@ -281,6 +281,7 @@ impl<'ir> Lowering<'ir, '_> {
                 arguments: type_arguments.to_vec(),
                 programs: Vec::new(),
                 stand_ins: Vec::new(),
+                normalized: Vec::new(),
             };
             ranges.stand_ins = self.module.impl_selves(callee, &ranges, span)?;
             let crosses = callee
@@ -352,6 +353,7 @@ impl<'ir> Lowering<'ir, '_> {
             arguments: type_arguments.to_vec(),
             programs,
             stand_ins: Vec::new(),
+            normalized: Vec::new(),
         };
         instantiation.stand_ins = self.module.impl_selves(callee, &instantiation, span)?;
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();

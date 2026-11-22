@@ -3,18 +3,32 @@
 //! callee holds a value of it as that impl holds its `Self`, each of the impl's parameters handed
 //! a crossed iterator as that iterator, and the call hands the glue of what the callee holds.
 
-use rydshift_ir::call::ProofSource;
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::generics::{GenericParamId, TraitRef};
+use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::super::crossed::{Held, Instantiation, StandIn};
 use super::Callee;
+use super::iterated::Iterated;
 use crate::SwiftCodegen;
-use crate::drops::glues::drop_glue_parameter;
+use crate::drops::glues::{glue_shape, projected_parameter};
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use crate::types::parameter;
+
+/// The proof of `target` among `proof` and the proofs of its supertraits, as an impl proves a
+/// trait a bound of it reaches.
+fn proved<'proof>(proof: &'proof Proof, target: &TraitRef) -> Option<&'proof Proof> {
+    if proof.trait_ref.trait_id == target.trait_id {
+        return Some(proof);
+    }
+    proof
+        .supertraits
+        .iter()
+        .find_map(|supertrait| proved(supertrait, target))
+}
 
 /// Each type parameter `instantiation` holds as another type, with the glue of what it holds.
 pub(super) fn held_glues(instantiation: &Instantiation) -> Vec<(GenericParamId, SwiftType)> {
@@ -66,7 +80,7 @@ impl SwiftCodegen<'_> {
             let Some(implementation) = self.context.index.implementation(symbol) else {
                 continue;
             };
-            let Some((within, iterated)) =
+            let Some((mut within, iterated)) =
                 self.impl_instantiation(implementation, &proof.type_arguments, span)?
             else {
                 continue;
@@ -74,7 +88,8 @@ impl SwiftCodegen<'_> {
             if iterated.is_empty() {
                 continue;
             }
-            let glue = self.held_glue(&implementation.self_ty, &within, span)?;
+            within.normalized = self.impl_normalized(implementation, proof, &within, span)?;
+            let glue = self.held_glue(implementation, (&proof.nested, &iterated), &within, span)?;
             selves.push(StandIn {
                 param: param.clone(),
                 held: Held::Impl {
@@ -87,49 +102,32 @@ impl SwiftCodegen<'_> {
         Some(selves)
     }
 
-    /// The glue of a value of `declared`, of `within`'s terms, as the callee holds it: the
-    /// module's enum of it, generic at each parameter it names, at what the callee holds each
-    /// as and its glue.
+    /// The glue of a value of `implementation`'s `Self`, of `within`'s terms, as the callee
+    /// holds it: the module's enum of it, generic at each parameter and projection it names, at
+    /// what the callee holds each as and its glue. A projection is the associated type of the
+    /// witness the impl's witness is instantiated at for its bound, by `proofs`, which a
+    /// parameter among `iterated` is a view's.
     fn held_glue(
         &self,
-        declared: &Type,
+        implementation: &Impl,
+        (proofs, iterated): (&[Proof], &[Iterated]),
         within: &Instantiation,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let mut named = Vec::new();
-        declared.collect_parameters(&mut named);
-        let mut params: Vec<GenericParamId> = Vec::new();
-        for param in named {
-            if !params.contains(&param) {
-                params.push(param);
-            }
-        }
+        let declared = &implementation.self_ty;
+        let (shape, projections, params) = glue_shape(declared);
+        let witnesses = self.impl_bound_witnesses(implementation, proofs, iterated, span)?;
         let mut arguments = Vec::new();
         for param in &params {
-            let ty = Type::Parameter(param.clone());
-            let held = self.callee_type(&ty, within, span)?;
-            let glue = if let Some(stand_in) = within
-                .stand_ins
+            let projected = projections
                 .iter()
-                .find(|stand_in| stand_in.param == *param)
-            {
-                stand_in.glue.clone()
-            } else if within.erased.iter().any(|erased| erased.param == *param) {
-                match &held {
-                    SwiftType::Named { arguments, .. } if within.owning.contains(param) => {
-                        Runtime::OwningGlue.ty(arguments.clone())
-                    }
-                    SwiftType::Named { .. }
-                    | SwiftType::Tuple(_)
-                    | SwiftType::Metatype(_)
-                    | SwiftType::Function { .. }
-                    | SwiftType::Conforming
-                    | SwiftType::Existential(_)
-                    | SwiftType::Opaque(_)
-                    | SwiftType::Member { .. } => Runtime::NoGlue.ty(vec![held.clone()]),
+                .enumerate()
+                .find(|(position, _)| projected_parameter(*position) == *param);
+            let (held, glue) = match projected {
+                Some((_, projection)) => {
+                    self.projected_held(projection, (proofs, &witnesses), span)?
                 }
-            } else {
-                self.drop_glue_type(&within.instantiated(&ty), span)?
+                None => self.parameter_held(param, within, span)?,
             };
             arguments.push(held);
             arguments.push(glue);
@@ -145,9 +143,9 @@ impl SwiftCodegen<'_> {
         let outer_erased = self.erased.take();
         let outer_renamed = self.renamed.take();
         let outer_held = self.held_glues.take();
-        let glued = self.has_glue(declared, span).and_then(|runs| {
+        let path = self.has_glue(&shape, span).and_then(|runs| {
             if runs {
-                self.drop_glue_type(declared, span).map(Some)
+                self.glue_enum(&shape, &params, span).map(Some)
             } else {
                 Some(None)
             }
@@ -156,28 +154,148 @@ impl SwiftCodegen<'_> {
         self.erased.replace(outer_erased);
         self.renamed.replace(outer_renamed);
         self.held_glues.replace(outer_held);
-        match glued? {
+        match path? {
+            Some(path) => Some(SwiftType::Named { path, arguments }),
             None => Some(Runtime::NoGlue.ty(vec![self.callee_type(declared, within, span)?])),
-            Some(SwiftType::Named {
-                path,
-                arguments: generic,
-            }) if generic.len() == arguments.len()
-                && generic
-                    .iter()
-                    .zip(params.iter().flat_map(|param| {
-                        [
-                            SwiftType::named(&parameter(param), &[]),
-                            drop_glue_parameter(param),
-                        ]
-                    }))
-                    .all(|(given, expected)| *given == expected) =>
-            {
-                Some(SwiftType::Named { path, arguments })
-            }
-            Some(_) => self.unsupported(
-                Some(span),
-                "the glue of a value generic code holds as an impl holds its `Self`, of a type that names what a bound gives",
-            ),
         }
+    }
+
+    /// What the callee holds a value of `param`, of `within`'s terms, as, and its glue.
+    fn parameter_held(
+        &self,
+        param: &GenericParamId,
+        within: &Instantiation,
+        span: SpanId,
+    ) -> Option<(SwiftType, SwiftType)> {
+        let ty = Type::Parameter(param.clone());
+        let held = self.callee_type(&ty, within, span)?;
+        let glue = if let Some(stand_in) = within
+            .stand_ins
+            .iter()
+            .find(|stand_in| stand_in.param == *param)
+        {
+            stand_in.glue.clone()
+        } else if within.erased.iter().any(|erased| erased.param == *param) {
+            match &held {
+                SwiftType::Named { arguments, .. } if within.owning.contains(param) => {
+                    Runtime::OwningGlue.ty(arguments.clone())
+                }
+                SwiftType::Named { .. }
+                | SwiftType::Tuple(_)
+                | SwiftType::Metatype(_)
+                | SwiftType::Function { .. }
+                | SwiftType::Conforming
+                | SwiftType::Existential(_)
+                | SwiftType::Opaque(_)
+                | SwiftType::Member { .. } => Runtime::NoGlue.ty(vec![held.clone()]),
+            }
+        } else {
+            self.drop_glue_type(&within.instantiated(&ty), span)?
+        };
+        Some((held, glue))
+    }
+
+    /// What the callee holds a value of `projection`, of an impl's terms, as, and its glue: the
+    /// associated type of the witness the impl's witness is instantiated at for the bound that
+    /// proves it, one of `witnesses`, by the proof of it among `proofs`, and what that impl's
+    /// glue of it is.
+    fn projected_held(
+        &self,
+        projection: &Type,
+        (proofs, witnesses): (&[Proof], &[(&TraitRef, SwiftType)]),
+        span: SpanId,
+    ) -> Option<(SwiftType, SwiftType)> {
+        let Type::Projection {
+            trait_ref,
+            associated,
+        } = projection
+        else {
+            self.error(span, "rydshift: a projection of a type's glue that is none");
+            return None;
+        };
+        // The bound that proves it, itself or through its supertraits.
+        let found = witnesses
+            .iter()
+            .zip(proofs)
+            .find_map(|((bound, witness), proof)| {
+                let witness = self.user_supertrait_witness(
+                    bound,
+                    trait_ref,
+                    witness.clone(),
+                    &mut Vec::new(),
+                )?;
+                Some((witness, proved(proof, trait_ref)?))
+            });
+        let Some((witness, proof)) = found else {
+            self.error(
+                span,
+                "rydshift: a projection a type's glue names that no bound of its impl proves",
+            );
+            return None;
+        };
+        let Some(name) = self.associated_name(associated) else {
+            self.error(
+                span,
+                "rydshift: an associated type of a trait of the crate's the symbol table does not name",
+            );
+            return None;
+        };
+        let held = witness.clone().member(&name, Vec::new());
+        let glue = match associated {
+            AssociatedTypeId::Std(standard) => self.given_glue(proof, *standard, span)?,
+            AssociatedTypeId::User(_) => {
+                self.witnessed_associated_glue(trait_ref.trait_id, associated, witness, span)?
+            }
+        };
+        Some((held, glue))
+    }
+
+    /// Each projection `implementation`'s `Self` names, as `within` instantiates it, with the
+    /// type the impl that proves it gives, where the call, by `proof`, selects that impl: a
+    /// projection the caller's own bound proves stays the caller's projection.
+    pub(crate) fn impl_normalized(
+        &self,
+        implementation: &Impl,
+        proof: &Proof,
+        within: &Instantiation,
+        span: SpanId,
+    ) -> Option<Vec<(Type, Type)>> {
+        let (_, projections, _) = glue_shape(&implementation.self_ty);
+        let witnessed: Vec<&TraitRef> = implementation
+            .generics
+            .bounds
+            .iter()
+            .filter(|bound| self.witnessed(bound))
+            .collect();
+        let mut normalized = Vec::new();
+        for projection in &projections {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = projection
+            else {
+                continue;
+            };
+            let found = witnessed
+                .iter()
+                .zip(&proof.nested)
+                .find_map(|(bound, nested)| {
+                    (bound.self_ty == trait_ref.self_ty)
+                        .then(|| proved(nested, trait_ref))
+                        .flatten()
+                });
+            let Some(selected) = found else {
+                continue;
+            };
+            let known = match (&selected.source, associated) {
+                (ProofSource::Local(_), _) => self.given_associated(selected, associated, span)?,
+                (ProofSource::Standard | ProofSource::Builtin, AssociatedTypeId::Std(standard)) => {
+                    self.given_type(selected, *standard, span)?
+                }
+                (_, _) => continue,
+            };
+            normalized.push((within.instantiated(projection), known));
+        }
+        Some(normalized)
     }
 }

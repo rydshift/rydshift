@@ -347,7 +347,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// The glue type of what the impl `proof` selects gives.
-    fn given_glue(
+    pub(crate) fn given_glue(
         &self,
         proof: &Proof,
         associated: StdAssociatedType,

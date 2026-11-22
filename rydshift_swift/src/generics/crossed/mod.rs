@@ -50,6 +50,10 @@ pub(crate) struct Instantiation {
     pub(super) programs: Vec<ProgramCallable>,
     /// The type parameters the callee holds a value of as another type of its own.
     pub(crate) stand_ins: Vec<StandIn>,
+    /// Each projection the instantiation makes of the callee's types that the call knows the type
+    /// of, with that type: what an impl's `Self` names of what its bounds give, at the impls the
+    /// call selects.
+    pub(crate) normalized: Vec<(Type, Type)>,
 }
 
 /// A type parameter whose values the callee holds as another type of its own, and the glue that
@@ -92,7 +96,16 @@ impl Instantiation {
     }
 
     pub(super) fn instantiated(&self, declared: &Type) -> Type {
-        substituted(declared, &self.params, &self.arguments)
+        let instantiated = substituted(declared, &self.params, &self.arguments);
+        if self.normalized.is_empty() {
+            return instantiated;
+        }
+        instantiated.replaced(&|part| {
+            self.normalized
+                .iter()
+                .find(|(projection, _)| projection == part)
+                .map(|(_, known)| known.clone())
+        })
     }
 
     /// The callable an `AssertUnwindSafe` holds, where `declared` is a parameter of `asserted`

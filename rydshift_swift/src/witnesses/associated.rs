@@ -104,7 +104,7 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The declaration of the associated type `id` of the crate's trait `trait_id`.
-    pub(super) fn associated_declaration(
+    pub(crate) fn associated_declaration(
         &self,
         trait_id: TraitId,
         id: &AssociatedTypeId,

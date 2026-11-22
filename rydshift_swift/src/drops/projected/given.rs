@@ -153,6 +153,43 @@ impl SwiftCodegen<'_> {
             }
         }
     }
+
+    /// The type the impl of the crate's `proof` selects gives as its associated type
+    /// `associated`, of the types the proof instantiates it at.
+    pub(crate) fn given_associated(
+        &self,
+        proof: &Proof,
+        associated: &AssociatedTypeId,
+        span: SpanId,
+    ) -> Option<Type> {
+        let ProofSource::Local(symbol) = proof.source else {
+            self.error(
+                span,
+                "rydshift: the associated type of an impl of the crate's asked of another proof",
+            );
+            return None;
+        };
+        let Some(implementation) = self.context.index.implementation(symbol) else {
+            self.error(span, "rydshift: a trait impl the crate does not have");
+            return None;
+        };
+        let Some(value) = implementation
+            .associated_types
+            .iter()
+            .find(|value| value.id == *associated)
+        else {
+            self.error(
+                span,
+                "rydshift: a trait impl without an associated type its trait declares",
+            );
+            return None;
+        };
+        Some(substituted(
+            &value.ty,
+            &implementation.generics.params,
+            &proof.type_arguments,
+        ))
+    }
 }
 
 /// What `ty` forwards the iterator traits to, where it is a `&mut` or a box of an iterator.

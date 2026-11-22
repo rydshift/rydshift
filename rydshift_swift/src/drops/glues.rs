@@ -61,7 +61,37 @@ fn drop_glue_enum(index: usize) -> String {
 
 /// The type parameter a module's enum of drop glue is generic at for the projection at `index`
 /// among those the type it drops holds: past every parameter an item declares, told apart by name.
-fn projected_parameter(index: usize) -> GenericParamId {
+/// `ty` as the module's enum that drops it is written of: each projection a parameter of its own,
+/// which only the code that names the enum can name; the projections, in that order; and each
+/// parameter, of either kind, once, in the order the type names them.
+pub(crate) fn glue_shape(ty: &Type) -> (Type, Vec<Type>, Vec<GenericParamId>) {
+    let projected = RefCell::new(Vec::new());
+    let shape = ty.replaced(&|part| {
+        let Type::Projection { .. } = part else {
+            return None;
+        };
+        let mut projections = projected.borrow_mut();
+        let position = projections
+            .iter()
+            .position(|known| known == part)
+            .unwrap_or_else(|| {
+                projections.push(part.clone());
+                projections.len().saturating_sub(1)
+            });
+        Some(Type::Parameter(projected_parameter(position)))
+    });
+    let mut named = Vec::new();
+    shape.collect_parameters(&mut named);
+    let mut parameters = Vec::new();
+    for param in named {
+        if !parameters.contains(&param) {
+            parameters.push(param);
+        }
+    }
+    (shape, projected.into_inner(), parameters)
+}
+
+pub(crate) fn projected_parameter(index: usize) -> GenericParamId {
     GenericParamId {
         index: u32::MAX,
         name: format!("Projected{index}"),
@@ -262,33 +292,7 @@ impl SwiftCodegen<'_> {
         if let Type::Parameter(param) = ty {
             return self.parameter_drop_glue_type(param, span);
         }
-        // The module's enum names no projection, which only the code it is in can: it is generic
-        // at each, as at each type parameter.
-        let projected = RefCell::new(Vec::new());
-        let shape = ty.replaced(&|part| {
-            let Type::Projection { .. } = part else {
-                return None;
-            };
-            let mut projections = projected.borrow_mut();
-            let position = projections
-                .iter()
-                .position(|known| known == part)
-                .unwrap_or_else(|| {
-                    projections.push(part.clone());
-                    projections.len().saturating_sub(1)
-                });
-            Some(Type::Parameter(projected_parameter(position)))
-        });
-        let projections = projected.into_inner();
-        let mut named = Vec::new();
-        shape.collect_parameters(&mut named);
-        let mut parameters = Vec::new();
-        for param in named {
-            if parameters.contains(&param) {
-                continue;
-            }
-            parameters.push(param);
-        }
+        let (shape, projections, parameters) = glue_shape(ty);
         let mut arguments = Vec::new();
         for param in &parameters {
             match projections
@@ -309,12 +313,26 @@ impl SwiftCodegen<'_> {
                 }
             }
         }
+        Some(SwiftType::Named {
+            path: self.glue_enum(&shape, &parameters, span)?,
+            arguments,
+        })
+    }
+
+    /// The path of the module's enum that drops a value of `shape`, generic at each of
+    /// `parameters`, declared the first time.
+    pub(crate) fn glue_enum(
+        &self,
+        shape: &Type,
+        parameters: &[GenericParamId],
+        span: SpanId,
+    ) -> Option<Vec<String>> {
         let index = {
             let known = self
                 .drop_glues
                 .borrow()
                 .iter()
-                .position(|(glued, _)| *glued == shape);
+                .position(|(glued, _)| glued == shape);
             match known {
                 Some(index) => index,
                 None => {
@@ -322,7 +340,7 @@ impl SwiftCodegen<'_> {
                     // recursively declare glue for a field, which must receive the next name.
                     let index = self.drop_glues.borrow().len();
                     self.drop_glues.borrow_mut().push((shape.clone(), None));
-                    let declaration = self.drop_glue_declaration(&shape, &parameters, span)?;
+                    let declaration = self.drop_glue_declaration(shape, parameters, span)?;
                     let mut glues = self.drop_glues.borrow_mut();
                     let Some((_, reserved)) = glues.get_mut(index) else {
                         self.error(span, "rydshift: reserved drop glue has no declaration slot");
@@ -335,7 +353,7 @@ impl SwiftCodegen<'_> {
         };
         let mut path = paths::namespace(self.module);
         path.push(drop_glue_enum(index));
-        Some(SwiftType::Named { path, arguments })
+        Some(path)
     }
 
     /// The glue type in scope for a type parameter: a witness's, a function's, or no glue.
