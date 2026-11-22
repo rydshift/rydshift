@@ -1,13 +1,15 @@
 //! The runtime's recasting witnesses, `Recasting<Trait>`, one beside each `<Trait>Witness` of a
-//! trait of the standard library's an erased witness forwards but the iterator traits: an enum
-//! generic at a witness, `Handed`, and at a recaster of each associated type of it
-//! (`Recasters.swift`), whose associated types are what those make. Each requirement calls
+//! trait of the standard library's an erased witness forwards, `Iterator`'s written of its own
+//! protocols (`iterator.rs`): an enum generic at a witness, `Handed`, and at a recaster of each
+//! associated type of it (`Recasters.swift`), whose associated types are what those make. Each requirement calls
 //! `Handed`'s, each value it is handed made back as `Handed` takes it and each it gives made by
 //! the recaster, a witness it is handed whose where-clause names the associated types handed as
 //! the recasting witness of it the other way, and each witness of a supertrait the protocol names
-//! is the recasting witness of `Handed`'s. A place handed to a requirement that gives what may
-//! hold the place's borrow, a `&mut` or what a view trait lends, is a view of it, whose objects of the runtime's are views
-//! of the place's, and what the requirement gives is made so too (`Placing.swift`).
+//! is the recasting witness of `Handed`'s, the items of the impl of `Iterator` an iterator trait
+//! names made by a recaster of their own. A place handed to a requirement that gives what may
+//! hold the place's borrow, a `&mut` or what a view trait lends, is a view of it, whose objects
+//! of the runtime's are views of the place's, and what the requirement gives is made so too
+//! (`Placing.swift`).
 
 mod iterator;
 mod protocols;
@@ -27,9 +29,11 @@ pub(super) const OUTPUT: &str =
 /// The generic parameter of a recasting witness that is the witness it is handed.
 const HANDED: &str = "Handed";
 
-/// The recaster parameter of a recasting witness of the associated type `name`.
+/// The recaster parameter of a recasting witness of the associated type `name`, or of one a member
+/// holds by its path, `Bound0.Item`, named by its own name.
 fn recaster(name: &str) -> String {
-    format!("{name}Recaster")
+    let own = name.rsplit('.').next().unwrap_or(name);
+    format!("{own}Recaster")
 }
 
 /// A leaf of a requirement's type made between a recasting witness's associated type and
@@ -95,7 +99,7 @@ fn recasting_of(
         .find(|protocol| protocol.name == of)
         .ok_or_else(|| format!("no recasting witness of `{of}`"))?;
     let mut arguments = vec![witness.to_owned()];
-    for value in &protocol.values {
+    for value in protocol.values.iter().chain(&protocol.held) {
         arguments.push(fixed(value).unwrap_or_else(|| format!("SameRecaster<{witness}.{value}>")));
     }
     Ok(format!(
@@ -124,9 +128,14 @@ fn forward(
     protocols: &[Protocol],
 ) -> Result<String, String> {
     let fail = |what: String| format!("{what} of `{}` of `{}`", requirement.name, protocol.name);
+    let values: Vec<String> = protocol
+        .values
+        .iter()
+        .chain(&protocol.held)
+        .cloned()
+        .collect();
     let renamed = |name: &str| {
-        protocol
-            .values
+        values
             .iter()
             .any(|value| value == name)
             .then(|| format!("{HANDED}.{name}"))
@@ -168,7 +177,7 @@ fn forward(
         requirement,
         &Reading {
             protocol: &protocol.name,
-            values: &protocol.values,
+            values: &values,
             members: protocol
                 .members
                 .iter()
@@ -202,11 +211,13 @@ fn forward_reading(requirement: &Requirement, reading: &Reading<'_>) -> Result<S
     let mut viewed = false;
     let mut arguments = Vec::new();
     for param in &requirement.params {
-        if reading
-            .members
+        // A member's type held as a value of the witness's own, as `Bound0.Item`, names no member.
+        let unheld = reading
+            .values
             .iter()
-            .any(|member| param.ty.contains(member))
-        {
+            .filter(|value| value.contains('.'))
+            .fold(param.ty.clone(), |ty, value| ty.replace(value.as_str(), ""));
+        if reading.members.iter().any(|member| unheld.contains(member)) {
             return Err(fail(format!("a parameter of `{}`", param.ty)));
         }
         let value = if let Some((_, handed)) = adapted.iter().find(|(ty, _)| *ty == param.ty) {
@@ -343,21 +354,30 @@ fn recasting(protocol: &Protocol, protocols: &[Protocol]) -> Result<String, Stri
     let mut generics = vec![format!("{HANDED}: {name}")];
     let mut clauses = Vec::new();
     let mut members = Vec::new();
-    for value in &protocol.values {
+    for value in protocol.values.iter().chain(&protocol.held) {
         let recaster = recaster(value);
-        generics.push(format!("{recaster}: Recaster"));
+        let generic = format!("{recaster}: Recaster");
+        if generics.contains(&generic) {
+            return Err(format!("two recasters `{recaster}` of `{name}`"));
+        }
+        generics.push(generic);
         clauses.push(format!("{recaster}.Held == {HANDED}.{value}"));
-        members.push(format!(
-            "    public typealias {value} = {recaster}.Target\n"
-        ));
+        // What a member holds is the member's, which its recasting witness makes.
+        if !protocol.held.contains(value) {
+            members.push(format!(
+                "    public typealias {value} = {recaster}.Target\n"
+            ));
+        }
     }
     for member in &protocol.members {
         let fixed = |of: &str| {
+            let held = format!("{}.{of}", member.name);
             member
                 .fixed
                 .iter()
                 .find(|(name, right)| name == of && protocol.values.contains(right))
                 .map(|(_, right)| recaster(right))
+                .or_else(|| protocol.held.contains(&held).then(|| recaster(&held)))
         };
         let witness = format!("{HANDED}.{}", member.name);
         members.push(format!(

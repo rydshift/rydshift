@@ -888,3 +888,85 @@ where ValueRecaster.Held == Handed.Value, ARecaster.Held == Handed.A {
         return ValueRecaster.made(given)
     }
 }
+
+/// `Handed`'s `DoubleEndedIterator`, of values it holds as other types, each made by its recaster.
+public enum RecastingDoubleEndedIterator<Handed: DoubleEndedIteratorWitness, ValueRecaster: Recaster, ItemRecaster: Recaster>: DoubleEndedIteratorWitness
+where ValueRecaster.Held == Handed.Value, ItemRecaster.Held == Handed.Bound0.Item {
+    public typealias Value = ValueRecaster.Target
+    public typealias Bound0 = RecastingIterator<Handed.Bound0, ValueRecaster, ItemRecaster>
+
+    public static func owns(_ method: OwnedProvided) -> Swift.Bool {
+        return Handed.owns(method)
+    }
+
+    public static func advanceBackBy(_ param0: MutRef<Value>, _ param1: Swift.UInt, _ caller: Location) throws(Panic) -> RustResult<(), Swift.UInt> {
+        return try param0.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.advanceBackBy(lent0, param1, caller) }
+    }
+
+    public static func rfind(_ param0: MutRef<Value>, _ param1: Owning<Bound0.Item, Location, Location, Swift.Bool>, _ caller: Location) throws(Panic) -> Swift.Optional<Bound0.Item> {
+        let handed7: Owning<Handed.Bound0.Item, Location, Location, Swift.Bool> = param1.adapted { (owning3: Owning<Bound0.Item, Location, Location, Swift.Bool>) in { (handed4: Handed.Bound0.Item, handed5: Location, handed6: Location) throws(Panic) -> Swift.Bool in (try owning3.call(ItemRecaster.made(handed4), handed5, handed6)) } }
+        let given: Swift.Optional<Handed.Bound0.Item> = try param0.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.rfind(lent0, handed7, caller) }
+        return given.map { (part8: Handed.Bound0.Item) in ItemRecaster.made(part8) }
+    }
+
+    public static func nextBack(_ iterator: MutRef<Value>) throws(Panic) -> Bound0.Item? {
+        let given: Swift.Optional<Handed.Bound0.Item> = try iterator.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.nextBack(lent0) }
+        return given.map { (part3: Handed.Bound0.Item) in ItemRecaster.made(part3) }
+    }
+
+    public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Bound0.Item? {
+        let given: Swift.Optional<Handed.Bound0.Item> = try iterator.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.nthBack(lent0, index) }
+        return given.map { (part3: Handed.Bound0.Item) in ItemRecaster.made(part3) }
+    }
+
+    public static func rfold<Accumulated>( _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Bound0.Item, Accumulated> ) throws(Panic) -> Accumulated {
+        let handed3: Owning<Accumulated, Handed.Bound0.Item, Accumulated> = folder.adapted { (owning0: Owning<Accumulated, Bound0.Item, Accumulated>) in { (handed1: Accumulated, handed2: Handed.Bound0.Item) throws(Panic) -> Accumulated in (try owning0.call(handed1, ItemRecaster.made(handed2))) } }
+        return try Handed.rfold(ValueRecaster.back(iterator), initial, handed3)
+    }
+
+    public static func tryRfold<Accumulated, Stop>( _ iterator: MutRef<Value>, _ initial: Accumulated, _ folder: (Accumulated, Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop> ) throws(Panic) -> Flow<Accumulated, Stop> {
+        return try iterator.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.tryRfold(lent0, initial, { (handed3: Accumulated, handed4: Handed.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop> in (try folder(handed3, ItemRecaster.made(handed4))) }) }
+    }
+
+    public static func tryRfold<Accumulated, Stop>( _ iterator: MutRef<Value>, _ initial: Accumulated, _ folder: (Accumulated, Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>, at location: Location ) throws(Panic) -> Flow<Accumulated, Stop> {
+        return try iterator.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.tryRfold(lent0, initial, { (handed3: Accumulated, handed4: Handed.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop> in (try folder(handed3, ItemRecaster.made(handed4))) }, at: location) }
+    }
+
+    public static func nextBack(_ iterator: MutRef<Value>, at location: Location) throws(Panic) -> Bound0.Item? {
+        let given: Swift.Optional<Handed.Bound0.Item> = try iterator.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.nextBack(lent0, at: location) }
+        return given.map { (part3: Handed.Bound0.Item) in ItemRecaster.made(part3) }
+    }
+
+    public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt, at location: Location) throws(Panic) -> Bound0.Item? {
+        let given: Swift.Optional<Handed.Bound0.Item> = try iterator.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.nthBack(lent0, index, at: location) }
+        return given.map { (part3: Handed.Bound0.Item) in ItemRecaster.made(part3) }
+    }
+
+    public static func rfold<Accumulated>( _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Bound0.Item, Accumulated>, at location: Location ) throws(Panic) -> Accumulated {
+        let handed3: Owning<Accumulated, Handed.Bound0.Item, Accumulated> = folder.adapted { (owning0: Owning<Accumulated, Bound0.Item, Accumulated>) in { (handed1: Accumulated, handed2: Handed.Bound0.Item) throws(Panic) -> Accumulated in (try owning0.call(handed1, ItemRecaster.made(handed2))) } }
+        return try Handed.rfold(ValueRecaster.back(iterator), initial, handed3, at: location)
+    }
+}
+
+/// `Handed`'s `ExactSizeIterator`, of values it holds as other types, each made by its recaster.
+public enum RecastingExactSizeIterator<Handed: ExactSizeIteratorWitness, ValueRecaster: Recaster, ItemRecaster: Recaster>: ExactSizeIteratorWitness
+where ValueRecaster.Held == Handed.Value, ItemRecaster.Held == Handed.Bound0.Item {
+    public typealias Value = ValueRecaster.Target
+    public typealias Bound0 = RecastingIterator<Handed.Bound0, ValueRecaster, ItemRecaster>
+
+    public static func owns(_ method: OwnedProvided) -> Swift.Bool {
+        return Handed.owns(method)
+    }
+
+    public static func isEmpty(_ param0: Value, _ caller: Location) throws(Panic) -> Swift.Bool {
+        return try Handed.isEmpty(ValueRecaster.back(param0), caller)
+    }
+
+    public static func len(_ iterator: Value) throws(Panic) -> Swift.UInt {
+        return try Handed.len(ValueRecaster.back(iterator))
+    }
+
+    public static func len(_ iterator: Value, at location: Location) throws(Panic) -> Swift.UInt {
+        return try Handed.len(ValueRecaster.back(iterator), at: location)
+    }
+}

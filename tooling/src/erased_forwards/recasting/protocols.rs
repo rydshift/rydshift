@@ -1,6 +1,7 @@
 //! The runtime's witness protocols a recasting witness is written of, read from their
 //! declarations as they are: each one's associated types, the witnesses it names, its static
-//! properties and its requirements, those of a protocol it refines that its file declares first.
+//! properties and its requirements, those of a protocol it refines first, which its own file or
+//! another declares.
 
 use std::path::Path;
 
@@ -10,7 +11,7 @@ use super::super::parse::{Requirement, declarations, parse, protocol_body, split
 const SOURCES: &str = "mirror/swift/Sources/RydshiftMirror";
 
 /// Each protocol a recasting witness is written of, by the file below `SOURCES` that declares it.
-const PROTOCOLS: [(&str, &str); 59] = [
+const PROTOCOLS: [(&str, &str); 61] = [
     ("lang/Witnesses.swift", "CloneWitness"),
     ("lang/Witnesses.swift", "CopyWitness"),
     ("hash/Hasher.swift", "HashWitness"),
@@ -70,14 +71,33 @@ const PROTOCOLS: [(&str, &str); 59] = [
     ("iter/Extended.swift", "ExtendWitness"),
     ("iter/Accumulations.swift", "SumWitness"),
     ("iter/Accumulations.swift", "ProductWitness"),
+    (
+        "iter/DoubleEndedWitness.swift",
+        "DoubleEndedIteratorWitness",
+    ),
+    ("iter/Exact.swift", "ExactSizeIteratorWitness"),
 ];
+
+/// Each protocol a protocol of `PROTOCOLS` refines that another file declares than its own, by
+/// that file below `SOURCES`.
+const REFINED: [(&str, &str); 2] = [
+    ("iter/Provided.swift", "DoubleEndedProvidedWitness"),
+    ("iter/Provided.swift", "ExactSizeProvidedWitness"),
+];
+
+/// The associated types of `IteratorWitness`, which a witness of the iterator traits other than
+/// `Iterator` names its impl of as a member.
+const ITERATOR_VALUES: [&str; 2] = ["Value", "Item"];
 
 /// A witness protocol as its declaration reads: its associated types that are values, the
 /// witnesses of supertraits it names, its static properties by name and type, and its
-/// requirements.
+/// requirements. `held` is each associated type of a member's that no clause fixes and that a
+/// recasting witness makes by a recaster of its own, by its path from the protocol: the items of
+/// the impl of `Iterator` an iterator trait names, `Bound0.Item`.
 pub(super) struct Protocol {
     pub(super) name: String,
     pub(super) values: Vec<String>,
+    pub(super) held: Vec<String>,
     pub(super) members: Vec<Member>,
     pub(super) properties: Vec<(String, String)>,
     pub(super) requirements: Vec<Requirement>,
@@ -137,23 +157,41 @@ fn refined(opening: &str) -> Vec<String> {
         .collect()
 }
 
-/// The protocol `name`, read from `text`, after what each protocol it refines that `text` declares
-/// declares.
-fn read_protocol(text: &str, name: &str) -> Result<Protocol, String> {
+/// The text of the runtime's file below `SOURCES` at `file`.
+fn source(root: &Path, file: &str) -> Result<String, String> {
+    let path = root.join(SOURCES).join(file);
+    std::fs::read_to_string(&path)
+        .map_err(|error| format!("cannot read {}: {error}", path.display()))
+}
+
+/// The protocol `name`, read from `text`, after what each protocol it refines declares, which
+/// `text` declares or a file of `REFINED` below `root` does. An associated type a refined
+/// protocol declares and the protocol declares again is read once.
+fn read_protocol(root: &Path, text: &str, name: &str) -> Result<Protocol, String> {
     let opened = opening(text, name)?;
     let body = protocol_body(text, opened)?;
     let mut read = Protocol {
         name: name.to_owned(),
         values: Vec::new(),
+        held: Vec::new(),
         members: Vec::new(),
         properties: Vec::new(),
         requirements: Vec::new(),
     };
     for refined in refined(opened) {
-        if opening(text, &refined).is_err() {
-            continue;
-        }
-        let inherited = read_protocol(text, &refined)?;
+        let inherited = if opening(text, &refined).is_ok() {
+            read_protocol(root, text, &refined)?
+        } else {
+            let (file, _) = REFINED
+                .iter()
+                .find(|(_, declared)| *declared == refined)
+                .ok_or_else(|| {
+                    format!(
+                        "`{name}` refines `{refined}`, which no file the generator reads declares"
+                    )
+                })?;
+            read_protocol(root, &source(root, file)?, &refined)?
+        };
         read.values.extend(inherited.values);
         read.members.extend(inherited.members);
         read.properties.extend(inherited.properties);
@@ -163,7 +201,10 @@ fn read_protocol(text: &str, name: &str) -> Result<Protocol, String> {
         let line = line.as_str();
         if let Some(declared) = line.strip_prefix("associatedtype ") {
             let Some((member, conforms)) = declared.split_once(':') else {
-                read.values.push(declared.trim().to_owned());
+                let value = declared.trim();
+                if !read.values.iter().any(|known| known == value) {
+                    read.values.push(value.to_owned());
+                }
                 continue;
             };
             let (conforms, clauses) = conforms.split_once(" where ").unwrap_or((conforms, ""));
@@ -178,6 +219,7 @@ fn read_protocol(text: &str, name: &str) -> Result<Protocol, String> {
                     .ok_or_else(|| format!("a clause `{clause}` of `{name}`"))?;
                 fixed.push((of.to_owned(), right.to_owned()));
             }
+            read.members.retain(|known| known.name != member.trim());
             read.members.push(Member {
                 name: member.trim().to_owned(),
                 conforms: conforms.trim().to_owned(),
@@ -195,6 +237,17 @@ fn read_protocol(text: &str, name: &str) -> Result<Protocol, String> {
     for declaration in declarations(body) {
         read.requirements.push(parse(&declaration)?);
     }
+    read.held = read
+        .members
+        .iter()
+        .filter(|member| member.conforms == "IteratorWitness")
+        .flat_map(|member| {
+            ITERATOR_VALUES
+                .iter()
+                .filter(|value| !member.fixed.iter().any(|(fixed, _)| fixed == *value))
+                .map(|value| format!("{}.{value}", member.name))
+        })
+        .collect();
     Ok(read)
 }
 
@@ -202,10 +255,7 @@ fn read_protocol(text: &str, name: &str) -> Result<Protocol, String> {
 pub(super) fn read_protocols(root: &Path) -> Result<Vec<Protocol>, String> {
     let mut protocols = Vec::new();
     for (file, name) in PROTOCOLS {
-        let path = root.join(SOURCES).join(file);
-        let text = std::fs::read_to_string(&path)
-            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-        protocols.push(read_protocol(&text, name)?);
+        protocols.push(read_protocol(root, &source(root, file)?, name)?);
     }
     Ok(protocols)
 }
