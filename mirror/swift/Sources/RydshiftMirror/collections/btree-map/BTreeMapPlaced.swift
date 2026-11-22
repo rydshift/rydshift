@@ -1,0 +1,61 @@
+// A tree map in a place both sides of a call reach, where the other side holds its keys or its
+// values otherwise: a view of the original whose every change is made the original's too, in a
+// tree of the same shape, as it ends (`Placing.swift`). Each member that changes the map, and each
+// place and entry it lends, tests whether the map is a view as the change ends.
+
+extension BTreeMap {
+    /// The map as the other side of a call holds it, where both reach it as one place: a view each
+    /// of whose changes, each key made back by `keyBack` and each value by `back`, is made this
+    /// map's too, in a tree of the same shape, and which then holds this one's values made `toward`
+    /// again, in its own nodes, as `Vec.placed` holds its elements: an object of the runtime's the
+    /// view's caller puts in it and changes after is a view of this one's too, and a place or an
+    /// entry the view lent before reaches the same pair. The view compares each key made back, so
+    /// the keys' `cmp` runs as this map's would, and drops what it drops as this map would.
+    public func placed<OtherKey, Other>(
+        _ keyToward: @escaping (K) -> OtherKey, _ keyBack: @escaping (OtherKey) -> K,
+        _ toward: @escaping (V) -> Other, _ back: @escaping (Other) -> V
+    ) -> BTreeMap<OtherKey, Other> {
+        if let source = placing?.source as? BTreeMap<OtherKey, Other> { return source }
+        let writing = Placing(source: self) { [self] (changed: BTreeMap<OtherKey, Other>) in
+            root = changed.root.map { (tree: TreeNode<OtherKey, Other>) in
+                tree.crossedPairs(keyBack, back, parent: nil)
+            }
+            length = changed.length
+            placing?.written(self)
+            if let view = changed.root, let tree = root { view.refresh(tree, toward) }
+        }
+        let compare = compare
+        let made = BTreeMap<OtherKey, Other>(
+            { (key: OtherKey, other: OtherKey) throws(Panic) in try compare(keyBack(key), keyBack(other)) },
+            EntryDrops(key: crossedDrop(drops.key, keyBack), value: crossedDrop(drops.value, back)),
+            placing: writing)
+        made.root = root.map { (tree: TreeNode<K, V>) in tree.crossedPairs(keyToward, toward, parent: nil) }
+        made.length = length
+        return made
+    }
+
+    /// `placed` of a map whose keys both sides hold alike.
+    public func placed<Other>(_ toward: @escaping (V) -> Other, _ back: @escaping (Other) -> V) -> BTreeMap<K, Other> {
+        placed({ (key: K) in key }, { (key: K) in key }, toward, back)
+    }
+}
+
+extension TreeNode {
+    /// Holds the values of `source`, a tree of this one's shape, each made by `toward`, in this
+    /// node and each under it, which stay the nodes they are.
+    func refresh<SourceKey, SourceValue>(
+        _ source: TreeNode<SourceKey, SourceValue>, _ toward: (SourceValue) -> V
+    ) {
+        values = source.values.map(toward)
+        guard let edges, let sources = source.edges else { return }
+        for (child, sourceChild) in zip(edges, sources) { child.refresh(sourceChild, toward) }
+    }
+}
+
+extension BTreeSet {
+    /// The set as the other side of a call holds it, where both reach it as one place: a set of a
+    /// view of this one's map (`BTreeMap.placed`), each of whose changes is made this set's too.
+    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> BTreeSet<Other> {
+        BTreeSet<Other>(map.placed(toward, back, { () in () }, { () in () }))
+    }
+}

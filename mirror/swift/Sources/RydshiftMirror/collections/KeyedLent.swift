@@ -32,6 +32,7 @@ extension HashMap {
         table.takeBack(lent.table) { (entry: (key: LentKey, value: Lent)) -> (key: K, value: V) in
             (key: keyBack(entry.key), value: valueBack(entry.value))
         }
+        placing?.written(self)
     }
 }
 
@@ -54,6 +55,7 @@ extension HashEntry {
         table.takeBack(lent.table) { (entry: (key: LentKey, value: Lent)) -> (key: K, value: V) in
             (key: keyBack(entry.key), value: valueBack(entry.value))
         }
+        changed?()
     }
 
     /// The entry of the same bucket of the table this one's copy was made of, its key crossed back
@@ -90,6 +92,7 @@ extension BTreeMap {
     public func takeBackKeyed<LentKey, Lent>(
         _ lent: BTreeMap<LentKey, Lent>, _ keyBack: (LentKey) -> K, _ valueBack: (Lent) -> V
     ) {
+        defer { placing?.written(self) }
         root = lent.root.map { (tree: TreeNode<LentKey, Lent>) in
             tree.crossedPairs(keyBack, valueBack, parent: nil)
         }

@@ -12,10 +12,15 @@ public final class BTreeMap<K, V> {
     /// at the same pair or edge of that map once the map takes the copy back (`MapsLent.swift`).
     var origin: AnyObject?
     var repointed: [() -> Void] = []
+    /// Where the map is a view of another's place (`placed`): what makes each of its changes that
+    /// map's too, however the change ends. Any other map holds none, and a change of it costs only
+    /// the test of this (`Placing.swift`).
+    let placing: Placing<BTreeMap<K, V>>?
 
-    init(_ compare: @escaping TreeCompare<K>, _ drops: EntryDrops<K, V>) {
+    init(_ compare: @escaping TreeCompare<K>, _ drops: EntryDrops<K, V>, placing: Placing<BTreeMap<K, V>>? = nil) {
         self.compare = compare
         self.drops = drops
+        self.placing = placing
     }
 
     /// `BTreeMap::new`.
@@ -59,8 +64,17 @@ public final class BTreeMap<K, V> {
         handles.map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) }
     }
 
-    static func place(_ kv: TreeHandle<K, V>) -> MutRef<V> {
-        MutRef(get: { kv.node.values[kv.index] }, set: { (written: V) in kv.node.values[kv.index] = written })
+    /// The place of the value of `kv`, a write through which a view makes its source's too.
+    func place(_ kv: TreeHandle<K, V>) -> MutRef<V> {
+        guard let placing else {
+            return MutRef(get: { kv.node.values[kv.index] }, set: { (written: V) in kv.node.values[kv.index] = written })
+        }
+        return MutRef(
+            get: { kv.node.values[kv.index] },
+            set: { [self] (written: V) in
+                kv.node.values[kv.index] = written
+                placing.written(self)
+            })
     }
 
     /// The pair of `key`, or the leaf edge it would go at; nil for a map with no tree yet.
@@ -115,6 +129,7 @@ public final class BTreeMap<K, V> {
     /// is dropped when the entry is made, before the value is set, and a panic of that drop drops
     /// the value as it unwinds. A comparison that panics drops the key given, then the value.
     public func insert(_ key: K, _ value: V) throws(Panic) -> V? {
+        defer { placing?.written(self) }
         let found = try searching(key) { () throws(Panic) in try drops.dropPair(key, value) }
         switch found {
         case .kv(let kv):
@@ -156,13 +171,13 @@ public final class BTreeMap<K, V> {
         try found(key).map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) }
     }
 
-    public func getMut(_ key: K) throws(Panic) -> MutRef<V>? { try found(key).map(BTreeMap.place) }
+    public func getMut(_ key: K) throws(Panic) -> MutRef<V>? { try found(key).map(place) }
 
     public func getMutBorrowed<Q, Borrowing: BorrowWitness, Ordered: OrdWitness>(
         _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
     ) throws(Panic) -> MutRef<V>?
     where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
-        try foundBorrowed(key, borrowing, ordered).map(BTreeMap.place)
+        try foundBorrowed(key, borrowing, ordered).map(place)
     }
 
     public func containsKey(_ key: K) throws(Panic) -> Swift.Bool { try found(key) != nil }
@@ -193,6 +208,7 @@ public final class BTreeMap<K, V> {
     }
 
     public func removeEntry(_ key: K) throws(Panic) -> (K, V)? {
+        defer { placing?.written(self) }
         guard let kv = try found(key) else { return nil }
         let removed = remove(at: kv)
         return (removed.key, removed.value)
@@ -202,6 +218,7 @@ public final class BTreeMap<K, V> {
         _ key: Q, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type
     ) throws(Panic) -> (K, V)?
     where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
+        defer { placing?.written(self) }
         guard let kv = try foundBorrowed(key, borrowing, ordered) else { return nil }
         let removed = remove(at: kv)
         return (removed.key, removed.value)
@@ -232,6 +249,7 @@ public final class BTreeMap<K, V> {
 
     /// Empties the map, dropping its pairs as dropping the map does.
     public func clear() throws(Panic) {
+        defer { placing?.written(self) }
         let taken = dropOrder
         root = nil
         length = 0
@@ -249,16 +267,17 @@ public final class BTreeMap<K, V> {
 
     public func keys() -> Listed<K> { Listed(handles.map { (kv: TreeHandle<K, V>) in kv.key }) }
     public func values() -> Listed<V> { Listed(handles.map { (kv: TreeHandle<K, V>) in kv.value }) }
-    public func valuesMut() -> Listed<MutRef<V>> { Listed(handles.map(BTreeMap.place)) }
+    public func valuesMut() -> Listed<MutRef<V>> { Listed(handles.map(place)) }
     public func iter() -> Listed<(K, V)> { Listed(pairs) }
 
     public func iterMut() -> Listed<(K, MutRef<V>)> {
-        Listed(handles.map { (kv: TreeHandle<K, V>) in (kv.key, BTreeMap.place(kv)) })
+        Listed(handles.map { (kv: TreeHandle<K, V>) in (kv.key, place(kv)) })
     }
 
     /// The map turned into an iterator of its pairs, which leaves it empty and drops the pairs
     /// it still holds as it drops.
     public func intoIter() -> TreeIntoIter<(K, V)> {
+        defer { placing?.written(self) }
         let taken = TreeIntoIter(pairs)
         forget()
         guard drops.key != nil || drops.value != nil else { return taken }
@@ -268,6 +287,7 @@ public final class BTreeMap<K, V> {
     /// Removes the pairs `keep` says not to keep, front to back, as `extract_if` over the whole
     /// map does, and drops each as it goes. A panic of `keep` or of a destructor stops it there.
     func extracting(_ keep: (TreeHandle<K, V>) throws(Panic) -> Swift.Bool) throws(Panic) {
+        defer { placing?.written(self) }
         guard let tree = root else { return }
         var edge = tree.firstLeafEdge()
         while let kv = edge.nextKv() {
@@ -282,7 +302,7 @@ public final class BTreeMap<K, V> {
     }
 
     public func retain(_ keep: (K, MutRef<V>) throws(Panic) -> Swift.Bool) throws(Panic) {
-        try extracting { (kv: TreeHandle<K, V>) throws(Panic) in try keep(kv.key, BTreeMap.place(kv)) }
+        try extracting { (kv: TreeHandle<K, V>) throws(Panic) in try keep(kv.key, place(kv)) }
     }
 
     /// `retain` of values that are objects, which a `&mut` of is the object.
@@ -331,7 +351,7 @@ public final class BTreeMap<K, V> {
         Searching.Value == Q, Borrowing.Value == K, Borrowing.Borrowed == Q
     {
         let handles = try rangedHandles(start, end, .map, ordered, comparing, searching, borrowing)
-        return Listed(handles.map { (kv: TreeHandle<K, V>) in (kv.key, BTreeMap.place(kv)) }, counted: false)
+        return Listed(handles.map { (kv: TreeHandle<K, V>) in (kv.key, place(kv)) }, counted: false)
     }
 
     /// `range` of the map, or of the set it holds the elements of, whose name a panic says, at
@@ -419,12 +439,14 @@ public final class BTreeMap<K, V> {
     public func lastKeyValue() -> (K, V)? { lastKv().map { (kv: TreeHandle<K, V>) in (kv.key, kv.value) } }
 
     public func popFirst() -> (K, V)? {
+        defer { placing?.written(self) }
         guard let kv = firstKv() else { return nil }
         let removed = remove(at: kv)
         return (removed.key, removed.value)
     }
 
     public func popLast() -> (K, V)? {
+        defer { placing?.written(self) }
         guard let kv = lastKv() else { return nil }
         let removed = remove(at: kv)
         return (removed.key, removed.value)
@@ -432,6 +454,7 @@ public final class BTreeMap<K, V> {
 
     /// Moves the pairs from `key` on into a new map.
     public func splitOff(_ key: K) throws(Panic) -> BTreeMap<K, V> {
+        defer { placing?.written(self) }
         let upper = emptied()
         guard let tree = root, length > 0 else { return upper }
         let total = length
@@ -445,6 +468,7 @@ public final class BTreeMap<K, V> {
 
     /// `mem::replace` of the map a `&mut` is, and an assignment through one.
     public func replace(with other: BTreeMap<K, V>) -> BTreeMap<K, V> {
+        defer { placing?.written(self) }
         let old = emptied()
         old.root = root
         old.length = length
@@ -458,32 +482,5 @@ public final class BTreeMap<K, V> {
         if self === other { return }
         let held = replace(with: other)
         _ = other.replace(with: held)
-    }
-}
-
-/// Which of Rust's B-tree collections a range is of: its name, and the sites its search panics at.
-enum RangedCollection {
-    case map
-    case set
-
-    var name: Swift.String {
-        switch self {
-        case .map: "BTreeMap"
-        case .set: "BTreeSet"
-        }
-    }
-
-    var equalExcluded: Location {
-        switch self {
-        case .map: StdLocations.current.collections.btreeRangeEqualExcluded
-        case .set: StdLocations.current.collections.btreeSetRangeEqualExcluded
-        }
-    }
-
-    var reversed: Location {
-        switch self {
-        case .map: StdLocations.current.collections.btreeRangeReversed
-        case .set: StdLocations.current.collections.btreeSetRangeReversed
-        }
     }
 }

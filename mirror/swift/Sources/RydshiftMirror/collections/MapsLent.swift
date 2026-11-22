@@ -33,6 +33,7 @@ extension HashSet {
         map.table.takeBack(lent.map.table) { (entry: (key: Lent, value: ())) -> (key: T, value: ()) in
             (key: back(entry.key), value: ())
         }
+        map.placing?.written(map)
     }
 }
 
@@ -45,6 +46,7 @@ extension BTreeSet {
     public func takeBack<Lent>(_ lent: BTreeSet<Lent>, _ back: (Lent) -> T) {
         map.root = lent.map.root.map { (tree: TreeNode<Lent, ()>) in tree.crossedKeys(back, parent: nil) }
         map.length = lent.map.length
+        map.placing?.written(map)
     }
 }
 
@@ -60,6 +62,7 @@ extension BTreeMap {
     /// Takes the tree `lent`, its copy, holds, each value made by `back`, in the shape the code
     /// left it, and points each entry the code gave back of the copy at this tree.
     public func takeBack<Lent>(_ lent: BTreeMap<K, Lent>, _ back: (Lent) -> V) {
+        defer { placing?.written(self) }
         root = lent.root.map { (tree: TreeNode<K, Lent>) in tree.crossed(back, parent: nil) }
         length = lent.length
         let repointed = lent.repointed

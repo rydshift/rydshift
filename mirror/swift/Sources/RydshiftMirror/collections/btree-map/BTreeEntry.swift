@@ -18,14 +18,15 @@ public final class BTreeEntry<K, V> {
     public var key: K { kv?.key ?? given }
 
     func inserted(_ value: V) -> MutRef<V> {
-        BTreeMap.place(map.insert(at: edge, given, value))
+        defer { map.placing?.written(map) }
+        return map.place(map.insert(at: edge, given, value))
     }
 
     /// The entry's value, or `value` inserted; an occupied entry drops `value`.
     public func orInsert(_ value: V) throws(Panic) -> MutRef<V> {
         guard let kv else { return inserted(value) }
         try map.drops.dropValue(value)
-        return BTreeMap.place(kv)
+        return map.place(kv)
     }
 
     /// The drop of an entry no method consumed: the key a vacant one holds.
@@ -45,12 +46,12 @@ public final class BTreeEntry<K, V> {
 
     public func orInsertWith(_ make: () throws(Panic) -> V) throws(Panic) -> MutRef<V> {
         guard let kv else { return inserted(try making(make)) }
-        return BTreeMap.place(kv)
+        return map.place(kv)
     }
 
     public func orInsertWithKey(_ make: (K) throws(Panic) -> V) throws(Panic) -> MutRef<V> {
         guard let kv else { return inserted(try making { () throws(Panic) in try make(given) }) }
-        return BTreeMap.place(kv)
+        return map.place(kv)
     }
 
     public func orDefault<Making: DefaultWitness>(_ making: Making.Type) throws(Panic) -> MutRef<V>
@@ -59,7 +60,7 @@ public final class BTreeEntry<K, V> {
     }
 
     public func andModify(_ modify: (MutRef<V>) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<K, V> {
-        if let kv { try modify(BTreeMap.place(kv)) }
+        if let kv { try modify(map.place(kv)) }
         return self
     }
 
@@ -86,10 +87,11 @@ extension BTreeEntry {
     public func get() -> V { pair.value }
 
     /// `OccupiedEntry::get_mut` and `into_mut`.
-    public func getMut() -> MutRef<V> { BTreeMap.place(pair) }
+    public func getMut() -> MutRef<V> { map.place(pair) }
 
     /// `OccupiedEntry::insert`: the value replaced, given back.
     public func insert(_ value: V) -> V {
+        defer { map.placing?.written(map) }
         let held = pair
         let previous = held.value
         held.node.values[held.index] = value
@@ -98,6 +100,7 @@ extension BTreeEntry {
 
     /// `OccupiedEntry::remove_entry`: the pair, taken out of the tree.
     public func removeEntry() -> (K, V) {
+        defer { map.placing?.written(map) }
         let removed = map.remove(at: pair)
         return (removed.key, removed.value)
     }
@@ -114,6 +117,7 @@ extension BTreeEntry {
     public func insertEntry(_ value: V) throws(Panic) -> BTreeEntry<K, V> {
         if kv == nil {
             kv = map.insert(at: edge, given, value)
+            map.placing?.written(map)
         } else {
             let replaced = insert(value)
             try map.drops.dropValue(replaced)
@@ -162,6 +166,7 @@ extension BTreeMap {
     /// own key.
     public func append(_ other: BTreeMap<K, V>) throws(Panic) {
         if other.length == 0 { return }
+        defer { placing?.written(self) }
         guard let tree = root, length > 0 else {
             swap(with: other)
             return

@@ -46,7 +46,12 @@ deque's own operations run within a few percent of then, and only a loop that do
 write a box's value, which the test keeps from staying in a register, runs several times slower.
 A view made again of what a change made back holds a view of
 each object of the runtime's the change put in it, so one its holder puts in it and changes after
-is the other side's too. `RecastingWitnesses.swift`, which the same generator writes from
+is the other side's too. A hash map, a tree map and the sets over them are views the same way
+(`HashMapPlaced.swift`, `BTreeMapPlaced.swift`): each member that changes one, each place it lends
+and each entry it makes tests whether it is a view as the change ends, and a view's change makes its
+source's table or tree the view's, each key and value made back, then makes the view's values
+again of the source's in its own table or nodes, so a place or an entry it lent reaches the same
+pair; a view that takes another map's state gives its source hashers of that state. `RecastingWitnesses.swift`, which the same generator writes from
 the witness protocols as they are (`recasting/`), each with what a protocol it refines declares,
 in its own file or another, declares `Recasting<Trait>` beside each `<Trait>Witness` an erased
 witness forwards: generic at the witness handed and at a recaster of each of its associated types,

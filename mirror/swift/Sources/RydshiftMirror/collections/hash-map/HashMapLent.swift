@@ -37,6 +37,7 @@ extension HashMap {
         table.takeBack(lent.table) { (entry: (key: K, value: Lent)) -> (key: K, value: V) in
             (key: entry.key, value: back(entry.value))
         }
+        placing?.written(self)
     }
 }
 
@@ -57,6 +58,7 @@ extension HashEntry {
         table.takeBack(lent.table) { (entry: (key: K, value: Lent)) -> (key: K, value: V) in
             (key: entry.key, value: back(entry.value))
         }
+        changed?()
     }
 
     /// The entry of the same bucket of the table this one's copy was made of, which generic code
@@ -70,11 +72,25 @@ extension HashEntry {
 }
 
 extension HashMap {
+    /// The map as generic code on the other side of a call holds it: each value as that side
+    /// holds the value's type, in the same bucket of a table of the same state. A view of another's
+    /// place crossed back is that map, which holds each of its changes.
+    public func crossed<Crossed, Failure: Swift.Error>(_ each: (V) throws(Failure) -> Crossed) throws(Failure) -> HashMap<K, Crossed, S> {
+        if let source = placing?.source as? HashMap<K, Crossed, S> { return source }
+        return HashMap<K, Crossed, S>(
+            state, hashOf, keyEq,
+            try table.mapped { (entry: (key: K, value: V)) throws(Failure) -> (key: K, value: Crossed) in
+                (key: entry.key, value: try each(entry.value))
+            })
+    }
+
     /// The map moved to the side that holds its keys as `toward` makes them: each in the bucket it
-    /// was in, which the hash of the key it is made of, read through `back`, keeps.
+    /// was in, which the hash of the key it is made of, read through `back`, keeps. A view of
+    /// another's place crossed back is that map.
     public func crossedKeys<Other>(
         _ toward: @escaping (K) -> Other, _ back: @escaping (Other) -> K
     ) -> HashMap<Other, V, S> {
+        if let source = placing?.source as? HashMap<Other, V, S> { return source }
         let hashOf = hashOf
         let keyEq = keyEq
         return HashMap<Other, V, S>(
