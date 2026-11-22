@@ -10,8 +10,9 @@
 //! of the standard library's a standard iterator meets: `AsRef<[T]>` of a vector's `IntoIter` and
 //! `Drain` and of a slice's `Iter` and `IterMut`, the markers, the conversions and borrows of
 //! itself, `IntoIterator`, `ToOwned` and `Any`; trait objects of the crate's naming the iterator,
-//! whose methods have bounds of their own, holding at it or not; and bounds a trait declares on
-//! what it names that the call hands no witness of.
+//! whose methods have bounds of their own, holding at it or not, through a supertrait, an impl's
+//! bound and a direct call; and bounds a trait declares on what it names that the call hands no
+//! witness of.
 
 use std::any::{Any, TypeId};
 use std::borrow::{Borrow, BorrowMut};
@@ -564,10 +565,6 @@ fn reader(token: Token) -> impl Fn() -> i32 + 'static {
 
 trait Measures<T> {
     fn measure(&self, with: &T) -> usize;
-    #[expect(
-        dead_code,
-        reason = "the method is vacant in the vtable of an object over closures that do not clone"
-    )]
     fn doubled(&self, with: &T) -> usize
     where
         T: Clone;
@@ -601,6 +598,61 @@ fn recounted<I: Iterator<Item = F> + Recounted + 'static, F: Fn() -> i32>(
 ) -> (usize, i32) {
     let measured = items.recounted().measure(&items);
     (measured, items.map(|function| function()).sum())
+}
+
+fn recounted_twice<I, F>(items: I) -> (usize, usize, i32)
+where
+    I: Iterator<Item = F> + Recounted + Clone + 'static,
+    F: Fn() -> i32,
+{
+    let measures = items.recounted();
+    let measured = measures.measure(&items);
+    let doubled = measures.doubled(&items);
+    (measured, doubled, items.map(|function| function()).sum())
+}
+
+trait Remeasured: Recounted {
+    fn remeasured(&self) -> usize;
+}
+
+impl<F: Fn() -> i32 + 'static> Remeasured for std::vec::IntoIter<F> {
+    fn remeasured(&self) -> usize {
+        self.len() * 1000
+    }
+}
+
+fn remeasured_of<I, F>(items: I) -> (usize, usize, usize)
+where
+    I: Iterator<Item = F> + Remeasured + Clone + 'static,
+    F: Fn() -> i32,
+{
+    let measures = items.recounted();
+    (
+        items.remeasured(),
+        measures.measure(&items),
+        measures.doubled(&items),
+    )
+}
+
+struct Wrapped<I>(I);
+
+trait Rewrapped {
+    fn rewrapped(&self) -> (usize, usize);
+}
+
+impl<I, F> Rewrapped for Wrapped<I>
+where
+    I: Iterator<Item = F> + Recounted + Clone + 'static,
+    F: Fn() -> i32,
+{
+    fn rewrapped(&self) -> (usize, usize) {
+        let measures = self.0.recounted();
+        (measures.measure(&self.0), measures.doubled(&self.0))
+    }
+}
+
+fn rewrapped_of<W: Rewrapped>(wrapped: &W) -> (usize, usize) {
+    wrapped.rewrapped()
 }
 
 trait Taker {
@@ -694,6 +746,28 @@ fn crossed_objects() {
         "{:?}",
         recounted(vec![reader(Token(6)), reader(Token(7))].into_iter())
     );
+    println!(
+        "{:?}",
+        recounted_twice(vec![offset(base, 8), offset(base, 9)].into_iter())
+    );
+    println!(
+        "{:?}",
+        remeasured_of(vec![offset(base, 10), offset(base, 11), offset(base, 12)].into_iter())
+    );
+    println!(
+        "{:?}",
+        rewrapped_of(&Wrapped(vec![offset(base, 13)].into_iter()))
+    );
+}
+
+fn direct_objects() {
+    let base = 130;
+    let mut items = vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter();
+    let other = items.other();
+    println!("{} {}", other.shown(&items), other.measured(&items, 4));
+    println!("{}", items.shown_by(&*other));
+    let measures = items.recounted();
+    println!("{} {}", measures.measure(&items), measures.doubled(&items));
 }
 
 fn unhanded_bounds() {
@@ -723,6 +797,7 @@ pub fn main() {
     nested_bounds();
     sliced_iterators();
     crossed_objects();
+    direct_objects();
     unhanded_bounds();
     println!("end");
 }

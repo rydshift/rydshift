@@ -21,7 +21,7 @@ mod nested;
 mod objects;
 
 use nested::{nested_bounds, sliced_iterators};
-use objects::{crossed_objects, unhanded_bounds};
+use objects::{crossed_objects, direct_objects, unhanded_bounds};
 
 fn offset(base: i32, by: i32) -> impl Fn() -> i32 + Clone + 'static {
     move || base + by
@@ -358,6 +358,7 @@ pub fn main() {
     nested_bounds();
     sliced_iterators();
     crossed_objects();
+    direct_objects();
     unhanded_bounds();
     println!("end");
 }
