@@ -111,6 +111,7 @@ pub mod held_callables;
 pub mod held_objects;
 pub mod impl_choice;
 pub mod index_bounds;
+pub mod index_objects;
 pub mod integers;
 pub mod io_time;
 pub mod items;
