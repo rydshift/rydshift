@@ -312,23 +312,23 @@ impl<'a> TsCodegen<'_, 'a> {
                 Pattern::Wildcard
                 | Pattern::Never
                 | Pattern::Literal { .. }
-                | Pattern::Range { .. }
-                | Pattern::Or { .. } => {
+                | Pattern::Range { .. } => {
                     if let Some(initializer) = initializer {
                         self.expression_into(initializer, &Dest::Discard);
                     }
                 }
-                Pattern::Tuple(_)
+                Pattern::Or { .. }
+                | Pattern::Tuple(_)
                 | Pattern::Slice { .. }
                 | Pattern::BindingAt { .. }
                 | Pattern::Deref { .. }
                 | Pattern::DerefCall { .. }
                 | Pattern::Adt { .. }
-                | Pattern::StdAdt { .. } => {
-                    if let Some(initializer) = initializer {
-                        self.bind_pattern_initializer(pattern, initializer);
-                    }
-                }
+                | Pattern::StdAdt { .. } => match initializer {
+                    Some(initializer) => self.bind_pattern_initializer(pattern, initializer),
+                    // `let (first, second);` declares each local it binds, given its value later.
+                    None => self.declare_pattern_bindings(pattern),
+                },
             },
         }
     }
