@@ -130,6 +130,7 @@ pub mod linked_lists;
 pub mod net_addresses;
 pub mod never_patterns;
 pub mod numerics;
+pub mod object_reaches;
 pub mod option_result;
 pub mod os_paths;
 pub mod ownership_outside_calls;
