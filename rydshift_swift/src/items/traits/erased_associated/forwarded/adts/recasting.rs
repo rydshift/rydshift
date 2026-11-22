@@ -16,9 +16,9 @@ use std::cell::RefCell;
 use super::super::leaves::opened;
 use super::{Adts, Recast, Within, same_named};
 use crate::SwiftCodegen;
-use crate::items::recast::Leaf;
+use crate::items::recast::{Crossing, Leaf};
 use crate::items::recasters::{
-    Members, Recasting, RuntimeRecaster, recast_sides, recaster, recaster_call,
+    Members, Recasting, RuntimeRecaster, recast_sides, recaster, recaster_crossing,
 };
 use crate::swift::{
     Cast, Declaration, Expression, Function, Generic, Param, Relation, Requirement, Statement,
@@ -58,8 +58,8 @@ pub(crate) fn through_recaster<'through>(
 pub(super) fn through_made(
     through: &[String],
     value: Expression,
-    from: &SwiftType,
-    to: &SwiftType,
+    (from, to): (&SwiftType, &SwiftType),
+    crossing: Crossing,
 ) -> Option<Expression> {
     let cast = |value: Expression, ty: SwiftType| {
         Expression::Forced(Box::new(Expression::Cast {
@@ -69,15 +69,16 @@ pub(super) fn through_made(
         }))
     };
     if let Some(recaster) = through_recaster(from, through) {
-        let back = recaster_call(SwiftType::named(recaster, &[]), value, true);
+        let back = recaster_crossing(SwiftType::named(recaster, &[]), value, true, crossing);
         return Some(cast(back, to.clone()));
     }
     let recaster = through_recaster(to, through)?;
     let (held, _) = recast_sides(recaster);
-    Some(recaster_call(
+    Some(recaster_crossing(
         SwiftType::named(recaster, &[]),
         cast(value, held),
         false,
+        crossing,
     ))
 }
 
@@ -210,8 +211,9 @@ impl Recasting for Within<'_, '_, '_> {
     }
 }
 
-/// The closure that makes a value by `recaster`, toward its target or `back`.
-fn recaster_closure(recaster: &SwiftType, back: bool) -> Expression {
+/// The closure that makes a value by `recaster`, toward its target or `back`, crossing as
+/// `crossing`.
+fn recaster_closure(recaster: &SwiftType, back: bool, crossing: Crossing) -> Expression {
     let (held, target) = (
         recaster.clone().member("Held", Vec::new()),
         recaster.clone().member("Target", Vec::new()),
@@ -221,10 +223,11 @@ fn recaster_closure(recaster: &SwiftType, back: bool) -> Expression {
         params: vec![("part".to_owned(), from)],
         throws: None,
         output: to,
-        body: vec![Statement::Return(Some(recaster_call(
+        body: vec![Statement::Return(Some(recaster_crossing(
             recaster.clone(),
             Expression::name("part"),
             back,
+            crossing,
         )))],
     }
 }
@@ -241,7 +244,8 @@ impl Adts<'_, '_> {
         recasting: &dyn Recasting,
     ) -> Option<SwiftType> {
         let (path, helds, targets) = same_named(held, target)?;
-        let function = self.function(path)?;
+        let function = self.function(path, Crossing::Moved)?;
+        let placing = self.function(path, Crossing::Placed)?;
         let arguments: Option<Vec<SwiftType>> = helds
             .iter()
             .zip(targets)
@@ -262,13 +266,19 @@ impl Adts<'_, '_> {
                     .map(|part| part.clone().member(side, Vec::new()))
                     .collect(),
             };
-            let made = |back: bool| {
+            // Each way, of a value moved and of one in a place, whose function takes back what
+            // makes each part back, moved into the place.
+            let made = |back: bool, crossing: Crossing| {
                 let value = if back { "target" } else { "held" };
+                let function = match crossing {
+                    Crossing::Moved => &function,
+                    Crossing::Placed => &placing,
+                };
                 let mut arguments = vec![Expression::name(value)];
                 for part in &parts {
-                    arguments.push(recaster_closure(part, back));
+                    arguments.push(recaster_closure(part, back, crossing));
                     if function.backs {
-                        arguments.push(recaster_closure(part, !back));
+                        arguments.push(recaster_closure(part, !back, Crossing::Moved));
                     }
                 }
                 if function.recasts {
@@ -285,8 +295,14 @@ impl Adts<'_, '_> {
                 } else {
                     (at("Held"), at("Target"))
                 };
+                let name = match (crossing, back) {
+                    (Crossing::Moved, false) => "made",
+                    (Crossing::Moved, true) => "back",
+                    (Crossing::Placed, false) => "placed",
+                    (Crossing::Placed, true) => "placedBack",
+                };
                 Declaration::Function(Function {
-                    name: if back { "back" } else { "made" }.to_owned(),
+                    name: name.to_owned(),
                     is_static: true,
                     generics: Vec::new(),
                     params: vec![Param {
@@ -313,8 +329,10 @@ impl Adts<'_, '_> {
                     name: "Target".to_owned(),
                     ty: at("Target"),
                 },
-                made(false),
-                made(true),
+                made(false, Crossing::Moved),
+                made(true, Crossing::Moved),
+                made(false, Crossing::Placed),
+                made(true, Crossing::Placed),
             ];
             self.functions.borrow_mut().push(Declaration::Witness {
                 name: name.clone(),

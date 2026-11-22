@@ -1,8 +1,15 @@
 //! The members of a forwarding enum that open the impl's witness: each requirement, which calls
 //! the impl's own, and each witness its protocol names, which gives the impl's.
 
+use std::cell::Cell;
+
+use rydshift_ir::item::TraitMethod;
+use rydshift_ir::types::Type;
+
 use super::{Beside, FORWARDED, OPENED};
-use crate::items::recast::{Leaf, Remade, cast, lent_place, recast_through, runtime_arguments};
+use crate::items::recast::{
+    Crossing, Leaf, Remade, cast, lent_place, recast_crossing, recast_through, runtime_arguments,
+};
 use crate::items::traits::erased_associated::erased_result;
 use crate::runtime::Runtime;
 use crate::swift::{
@@ -53,13 +60,33 @@ pub(super) fn opening(
     }
 }
 
-/// `function`, a requirement of `protocol`, with the body that opens the impl's witness and calls
-/// its own: each parameter read back as `at_opened` writes its type, a witness `handed` names
-/// handed as what it names, and what it gives made the type `expanded` writes, the enum's, each
-/// leaf `leaf` says by Swift's cast and every other value `remade` makes. None where a value of
-/// the two crosses in no shape `recast` makes.
+/// How a value of `ty`, a type a method of the trait takes or gives, crosses: in a place where it
+/// holds a `&mut`, whose objects of the runtime's each side reaches as one, as a `&mut` of a vector
+/// is the vector itself.
+fn crossing(ty: Option<&Type>) -> Crossing {
+    let holds = Cell::new(false);
+    if let Some(ty) = ty {
+        ty.replaced(&|part| {
+            if matches!(part, Type::Reference { mutable: true, .. }) {
+                holds.set(true);
+            }
+            None
+        });
+    }
+    if holds.get() {
+        Crossing::Placed
+    } else {
+        Crossing::Moved
+    }
+}
+
+/// `function`, a requirement of `protocol` for `method`, with the body that opens the impl's
+/// witness and calls its own: each parameter read back as `at_opened` writes its type, a witness
+/// `handed` names handed as what it names, and what it gives made the type `expanded` writes, the
+/// enum's, each leaf `leaf` says by Swift's cast and every other value `remade` makes. None where
+/// a value of the two crosses in no shape `recast` makes.
 pub(super) fn forwarded_function(
-    function: &Function,
+    (function, method): (&Function, &TraitMethod),
     protocol: &SwiftType,
     expanded: &impl Fn(&SwiftType) -> SwiftType,
     at_opened: &impl Fn(&SwiftType) -> SwiftType,
@@ -96,9 +123,15 @@ pub(super) fn forwarded_function(
             runtime_arguments(&ours, Runtime::MutRef),
             runtime_arguments(&theirs, Runtime::MutRef),
         ) && !cast(ours, theirs, leaf)
+            && method
+                .lending
+                .get(position)
+                .is_some_and(|lending| lending.passed())
         {
-            // A place no cast makes the impl's is read out as the impl's type and written back
-            // as the call ends, however it ends, so what the impl changes in place is kept.
+            // A place no cast makes the impl's, whose borrow ends with the call, is read out as
+            // the impl's type and written back as the call ends, however it ends, so what the
+            // impl changes in place is kept. One whose borrow outlives the call is a view of the
+            // place, which every read reads as it is.
             let held = format!("held{position}");
             let place = value.member("value");
             body.push(Statement::Var {
@@ -112,7 +145,13 @@ pub(super) fn forwarded_function(
             }]));
             lent_place(&held, theirs.clone())
         } else {
-            recast_through(value, &ours, &theirs, leaf, remade)?
+            recast_crossing(
+                value,
+                (&ours, &theirs),
+                leaf,
+                remade,
+                crossing(method.params.get(position)),
+            )?
         };
         arguments.push(Argument {
             label: param.label.clone(),
@@ -137,12 +176,12 @@ pub(super) fn forwarded_function(
             ty: Some(given_type.clone()),
             value: Some(call),
         });
-        body.push(Statement::Return(Some(recast_through(
+        body.push(Statement::Return(Some(recast_crossing(
             Expression::name("given"),
-            &given_type,
-            &ours,
+            (&given_type, &ours),
             leaf,
             remade,
+            crossing(Some(&method.output)),
         )?)));
     }
     let open = Function {

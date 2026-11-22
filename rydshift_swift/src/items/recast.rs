@@ -2,15 +2,27 @@
 //! the same type but for leaves the one holds as another: `Any` where generic code holds a value
 //! of an associated type generic over parameters of its own and an impl's method the impl's type,
 //! or an associated type of an erased witness and of the impl's it forwards to. Each is made of
-//! the other part by part, each leaf by Swift's cast, which holds a value of the other's.
+//! the other part by part, each leaf by Swift's cast, which holds a value of the other's. A
+//! value in a place both sides reach, what a `&mut` refers to, is made with each object of the
+//! runtime's in it a view of the other's, each of whose changes is made that one's too
+//! (`Crossing::Placed`, the runtime's `Placing.swift`).
 
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Argument, Expression, Statement, Thrown, Throws, Type as SwiftType};
 
 /// The runtime's types that hold values of their one argument, each made again of them crossed:
-/// a vector and a deque, by `crossed`.
-const CROSSED: [Runtime; 2] = [Runtime::Vec, Runtime::VecDeque];
+/// a vector, a deque and a box, by `crossed`, and in a place by `placed`.
+const CROSSED: [Runtime; 3] = [Runtime::Vec, Runtime::VecDeque, Runtime::Box];
+
+/// How a value crosses: moved, a value of its own, or in a place both sides reach, where each
+/// object of the runtime's it holds is made a view of the other's, each of whose changes is made
+/// that one's too, and one made so crosses back as the one it is a view of.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Crossing {
+    Moved,
+    Placed,
+}
 
 /// Whether a value of `from` is one of `to` by Swift's cast, where the two are leaves each side
 /// holds as another type.
@@ -22,9 +34,9 @@ pub(crate) trait Remade {
     fn remade(
         &self,
         value: Expression,
-        from: &SwiftType,
-        to: &SwiftType,
+        types: (&SwiftType, &SwiftType),
         leaf: Leaf<'_>,
+        crossing: Crossing,
     ) -> Option<Expression>;
 }
 
@@ -35,9 +47,9 @@ impl Remade for Unmade {
     fn remade(
         &self,
         _: Expression,
-        _: &SwiftType,
-        _: &SwiftType,
+        _: (&SwiftType, &SwiftType),
         _: Leaf<'_>,
+        _: Crossing,
     ) -> Option<Expression> {
         None
     }
@@ -88,20 +100,25 @@ pub(crate) fn swift_arguments<'ty>(ty: &'ty SwiftType, name: &str) -> Option<&'t
     }
 }
 
-/// A closure that makes a value of `from` one of `to`, where they differ.
+/// A closure that makes a value of `from` one of `to`, where they differ, crossing as `crossing`.
 fn each(
     from: &SwiftType,
     to: &SwiftType,
     leaf: Leaf<'_>,
     remade: &dyn Remade,
+    crossing: Crossing,
 ) -> Option<Expression> {
     let part = Expression::name("part");
     Some(Expression::Closure {
         params: vec![("part".to_owned(), from.clone())],
         throws: None,
         output: to.clone(),
-        body: vec![Statement::Return(Some(recast_through(
-            part, from, to, leaf, remade,
+        body: vec![Statement::Return(Some(recast_crossing(
+            part,
+            (from, to),
+            leaf,
+            remade,
+            crossing,
         )?))],
     })
 }
@@ -125,6 +142,17 @@ pub(crate) fn recast_through(
     leaf: Leaf<'_>,
     remade: &dyn Remade,
 ) -> Option<Expression> {
+    recast_crossing(value, (from, to), leaf, remade, Crossing::Moved)
+}
+
+/// `recast_through`, of a value that crosses as `crossing`.
+pub(crate) fn recast_crossing(
+    value: Expression,
+    (from, to): (&SwiftType, &SwiftType),
+    leaf: Leaf<'_>,
+    remade: &dyn Remade,
+    crossing: Crossing,
+) -> Option<Expression> {
     if from == to {
         return Some(value);
     }
@@ -144,12 +172,12 @@ pub(crate) fn recast_through(
     {
         let mut parts = Vec::new();
         for (index, (from, to)) in froms.iter().zip(tos).enumerate() {
-            parts.push(recast_through(
+            parts.push(recast_crossing(
                 value.clone().member(&index.to_string()),
-                from,
-                to,
+                (from, to),
                 leaf,
                 remade,
+                crossing,
             )?);
         }
         return Some(Expression::Tuple(parts));
@@ -213,7 +241,7 @@ pub(crate) fn recast_through(
             return Some(
                 value
                     .member("map")
-                    .call(vec![each(from, to, leaf, remade)?]),
+                    .call(vec![each(from, to, leaf, remade, crossing)?]),
             );
         }
     }
@@ -222,20 +250,18 @@ pub(crate) fn recast_through(
             runtime_arguments(from, runtime),
             runtime_arguments(to, runtime),
         ) {
-            return Some(
-                value
+            return Some(match crossing {
+                Crossing::Moved => value
                     .member("crossed")
-                    .call(vec![each(from, to, leaf, remade)?]),
-            );
+                    .call(vec![each(from, to, leaf, remade, crossing)?]),
+                // What the other side changes in the object is made this side's too, each
+                // element made back as a value moved into it.
+                Crossing::Placed => value.member("placed").call(vec![
+                    each(from, to, leaf, remade, crossing)?,
+                    each(to, from, leaf, remade, Crossing::Moved)?,
+                ]),
+            });
         }
-    }
-    // A box is made again around what it holds.
-    if let (Some([from]), Some([to])) = (
-        runtime_arguments(from, Runtime::Box),
-        runtime_arguments(to, Runtime::Box),
-    ) {
-        let held = recast_through(value.member("value"), from, to, leaf, remade)?;
-        return Some(Runtime::Box.value().call(vec![held]));
     }
     // A result maps what it holds either way.
     if let (Some([from_ok, from_err]), Some([to_ok, to_err])) = (
@@ -247,18 +273,19 @@ pub(crate) fn recast_through(
         } else {
             value
                 .member("map")
-                .call(vec![each(from_ok, to_ok, leaf, remade)?])
+                .call(vec![each(from_ok, to_ok, leaf, remade, crossing)?])
         };
         return Some(if from_err == to_err {
             mapped
         } else {
             mapped
                 .member("mapErr")
-                .call(vec![each(from_err, to_err, leaf, remade)?])
+                .call(vec![each(from_err, to_err, leaf, remade, crossing)?])
         });
     }
     // A `&mut` is the same place read as the other type: by Swift's cast where that makes each
-    // value of the one the other's, and otherwise each read made and each write made back.
+    // value of the one the other's, and otherwise each read made as a value in the place, whose
+    // objects are views of the place's, and each write made back.
     if let (Some([from]), Some([to])) = (
         runtime_arguments(from, Runtime::MutRef),
         runtime_arguments(to, Runtime::MutRef),
@@ -270,7 +297,13 @@ pub(crate) fn recast_through(
                     .call(vec![Expression::Metatype(to.clone())]),
             );
         }
-        let read = recast_through(value.clone().member("value"), from, to, leaf, remade)?;
+        let read = recast_crossing(
+            value.clone().member("value"),
+            (from, to),
+            leaf,
+            remade,
+            Crossing::Placed,
+        )?;
         let written = recast_through(Expression::name("written"), to, from, leaf, remade)?;
         return Some(Runtime::MutRef.value().call_with(vec![
             Argument {
@@ -296,7 +329,7 @@ pub(crate) fn recast_through(
             },
         ]));
     }
-    remade.remade(value, from, to, leaf)
+    remade.remade(value, (from, to), leaf, crossing)
 }
 
 /// Whether Swift's own cast makes each value of `from` one of `to`, where they differ at leaves:

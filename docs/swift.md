@@ -977,10 +977,16 @@ the crate's that holds such an object is made by a function handed, beside its c
 recaster of each parameter, which makes the parameter either way and gives the conformer of the
 object its members' recasters, and its callers hand it the recaster of what each parameter is on
 either side. A `&mut` such a conformer or a forwarding enum's requirement is handed at a type no
-cast makes the other side's is read out made the other side's and written back as the call ends,
-however it ends, so what the callee changes in place, as a vector it pushes to, which the recast
-makes a new value of, is the caller's as Rust leaves the place, a panic's unwinding included
-(`crossed/method.rs`, `forwarded/functions.rs`, the runtime's `MutRef.lent`). A bound by
+cast makes the other side's, whose borrow ends with the call, is read out made the other side's
+and written back as the call ends, however it ends, so what the callee changes in place, as a
+vector it pushes to, which the recast makes a new value of, is the caller's as Rust leaves the
+place, a panic's unwinding included (`crossed/method.rs`, `forwarded/functions.rs`, the runtime's
+`MutRef.lent`). One whose borrow outlives the call is a view of the place, and a value in a place,
+which a `&mut` a requirement takes or gives refers to, is made with each vector, deque or box it
+holds a view of the other side's, each of whose changes is made that one's too, in place, and
+which crosses back as that one (`Crossing::Placed` in `items/recast.rs`, the runtime's
+`Placing.swift`): a vector the caller pushes to through a `&mut` the impl gives back, of what it
+was handed or of its own, is the one both hold, as Rust's `&mut` is one place. A bound by
 an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness,
 which forwards to the impl's where the bound fixes the items, as the impl's are then the same
 type, and, where it leaves them open, to the impl's read at the `Any` that holds them

@@ -125,12 +125,19 @@ impl<'ir> SwiftCodegen<'ir> {
                 fixing(passed, met.shape.symbol, &met.shape.associated, met.opened)
             });
         let requirement = met.requirement;
-        // A recasting conformer's place is read out made the original's and written back made
-        // the side's as the call ends, however it ends: a value the original changes in place
-        // through it, as a vector it pushes to, is made a new value of the other type.
+        // A recasting conformer's place whose borrow ends with the call is read out made the
+        // original's and written back made the side's as the call ends, however it ends: a value
+        // the original changes in place through it, as a vector it pushes to, is made a new value
+        // of the other type. One whose borrow outlives the call crosses as a view of the place.
         if let Some(fixed) = &fixed
             && held != *ty
             && matches!(declared.bounded, Bounded::Recast)
+            && met
+                .method
+                .method
+                .lending
+                .get(declared_position)
+                .is_some_and(|lending| lending.passed())
             && let Some((pointee, side, original)) = recast_place(fixed, ty, &held)
         {
             let inner = format!("inner{position}");

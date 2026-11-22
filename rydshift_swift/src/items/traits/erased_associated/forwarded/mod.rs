@@ -28,6 +28,7 @@ use super::erasures::erasure;
 use super::{erased_value, placed, placed_bound};
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
+use crate::items::names::shim_name;
 use crate::items::recasters::Recasting;
 use crate::runtime::MODULE;
 use crate::swift::{Declaration, Generic, Requirement, Type as SwiftType};
@@ -393,6 +394,17 @@ impl SwiftCodegen<'_> {
             let Declaration::Function(function) = requirement else {
                 continue;
             };
+            // The method the requirement is, or the shim of a method's that hands no location.
+            let Some(method) = trait_item.methods.iter().find(|method| {
+                self.symbol_name(method.symbol)
+                    .is_some_and(|name| name == function.name || shim_name(&name) == function.name)
+            }) else {
+                self.error(
+                    place,
+                    "rydshift: a forwarding enum's requirement that is no method of its trait",
+                );
+                return None;
+            };
             // A requirement whose own where-clause fixes what a witness it is handed gives by the
             // protocol's associated types hands the impl's an adapter of it at the opened
             // witness's.
@@ -400,7 +412,7 @@ impl SwiftCodegen<'_> {
             let adapted = self.adapted_witnesses(function, &prefix, &scope, visiting)?;
             enums.extend(adapted.declared);
             let Some(forwarded) = forwarded_function(
-                function,
+                (function, method),
                 protocol,
                 &expanded,
                 &at_opened,

@@ -4,7 +4,7 @@
 //! recaster its caller names for a pair of leaves or a type of the crate's, or the runtime's of a
 //! type that holds values, made around the recaster of what it holds.
 
-use crate::items::recast::{Leaf, cast, runtime_arguments, swift_arguments};
+use crate::items::recast::{Crossing, Leaf, cast, runtime_arguments, swift_arguments};
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Expression, Type as SwiftType};
 
@@ -66,11 +66,21 @@ pub(crate) fn recast_sides(recaster: &str) -> (SwiftType, SwiftType) {
     )
 }
 
-/// `value` made by the recaster `ty`, toward its target, or `back`.
-pub(crate) fn recaster_call(ty: SwiftType, value: Expression, back: bool) -> Expression {
-    Expression::TypeName(ty)
-        .member(if back { "back" } else { "made" })
-        .call(vec![value])
+/// `value` made by the recaster `ty`, toward its target, or `back`, of a value that crosses as
+/// `crossing`.
+pub(crate) fn recaster_crossing(
+    ty: SwiftType,
+    value: Expression,
+    back: bool,
+    crossing: Crossing,
+) -> Expression {
+    let member = match (crossing, back) {
+        (Crossing::Moved, false) => "made",
+        (Crossing::Moved, true) => "back",
+        (Crossing::Placed, false) => "placed",
+        (Crossing::Placed, true) => "placedBack",
+    };
+    Expression::TypeName(ty).member(member).call(vec![value])
 }
 
 /// What names the recasters a caller of `recaster` knows: of a pair of leaves it stands for, or

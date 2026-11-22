@@ -6,7 +6,8 @@
 //! itself (`kept.rs`), and a trait object of the crate's crosses as the module's crossed conformer
 //! of its trait (`objects.rs`). A type that holds an object whose trait's methods have bounds of
 //! their own is handed, beside each closure, a recaster that makes the one parameter the other
-//! (`recasting.rs`).
+//! (`recasting.rs`). A value in a place both sides reach is made by a function of its own, whose
+//! objects of the runtime's are views of the other's (`Crossing::Placed`).
 
 mod kept;
 mod objects;
@@ -24,8 +25,8 @@ use crate::body::adts::built;
 use crate::drops::KEPT_DESTRUCTOR;
 use crate::items::adts::accessor;
 use crate::items::field_name;
-use crate::items::recast::{Leaf, Remade, recast_through};
-use crate::items::recasters::{Recasting, recaster, recaster_call};
+use crate::items::recast::{Crossing, Leaf, Remade, recast_crossing};
+use crate::items::recasters::{Recasting, recaster, recaster_crossing};
 use crate::swift::{
     Argument, Declaration, Expression, Function, Generic, Param, Statement, Type as SwiftType,
 };
@@ -43,7 +44,7 @@ pub(super) struct Adts<'codegen, 'ir> {
     pub(super) place: SpanId,
     /// The recasters of the enum's associated types (`Beside::through`).
     pub(super) through: Vec<String>,
-    /// The function of each type declared so far, by the type's path.
+    /// The function of each type declared so far, by the type's path and how its value crosses.
     pub(super) declared: RefCell<Vec<(Vec<String>, RecastFunction)>>,
     /// The path of each type whose recaster is declared so far (`recasting.rs`).
     pub(super) recasters: RefCell<Vec<Vec<String>>>,
@@ -51,13 +52,16 @@ pub(super) struct Adts<'codegen, 'ir> {
 }
 
 /// The function that makes a type of the crate's of the other side's, whether it is handed what
-/// makes each of the type's parameters back as well, and whether it is handed a recaster of each,
-/// where the type holds an object whose trait's methods have bounds of their own.
+/// makes each of the type's parameters back as well, whether it is handed a recaster of each,
+/// where the type holds an object whose trait's methods have bounds of their own, and how the
+/// value it makes crosses, each object of a value in a place a view of the other's, which takes
+/// back what makes each parameter back.
 #[derive(Clone)]
 pub(super) struct RecastFunction {
     name: String,
     backs: bool,
     recasts: bool,
+    crossing: Crossing,
 }
 
 /// The paths and arguments of `from` and `to`, where both are the same named type.
@@ -85,23 +89,24 @@ fn same_named<'ty>(
     ))
 }
 
-/// The closure that makes a value of `from` one of `to`, by `recast` through `remade`.
+/// The closure that makes a value of `from` one of `to`, crossing as `crossing`, by `recast`
+/// through `remade`.
 fn part_closure(
-    from: &SwiftType,
-    to: &SwiftType,
+    (from, to): (&SwiftType, &SwiftType),
     leaf: Leaf<'_>,
     remade: &dyn Remade,
+    crossing: Crossing,
 ) -> Option<Expression> {
     Some(Expression::Closure {
         params: vec![("part".to_owned(), from.clone())],
         throws: None,
         output: to.clone(),
-        body: vec![Statement::Return(Some(recast_through(
+        body: vec![Statement::Return(Some(recast_crossing(
             Expression::name("part"),
-            from,
-            to,
+            (from, to),
             leaf,
             remade,
+            crossing,
         )?))],
     })
 }
@@ -118,9 +123,9 @@ fn called(
 ) -> Option<Expression> {
     let mut arguments = vec![value];
     for (from, to) in from.iter().zip(to) {
-        arguments.push(part_closure(from, to, leaf, remade)?);
+        arguments.push(part_closure((from, to), leaf, remade, function.crossing)?);
         if function.backs {
-            arguments.push(part_closure(to, from, leaf, remade)?);
+            arguments.push(part_closure((to, from), leaf, remade, Crossing::Moved)?);
         }
     }
     if function.recasts {
@@ -141,11 +146,11 @@ impl Remade for Adts<'_, '_> {
     fn remade(
         &self,
         value: Expression,
-        from: &SwiftType,
-        to: &SwiftType,
+        (from, to): (&SwiftType, &SwiftType),
         leaf: Leaf<'_>,
+        crossing: Crossing,
     ) -> Option<Expression> {
-        if let Some(made) = through_made(&self.through, value.clone(), from, to) {
+        if let Some(made) = through_made(&self.through, value.clone(), (from, to), crossing) {
             return Some(made);
         }
         if let Some(object) = objects::crossed_object(
@@ -159,7 +164,7 @@ impl Remade for Adts<'_, '_> {
             return Some(object);
         }
         let (path, from_arguments, to_arguments) = same_named(from, to)?;
-        let function = self.function(path)?;
+        let function = self.function(path, crossing)?;
         called(
             &function,
             value,
@@ -180,15 +185,17 @@ struct Within<'adts, 'codegen, 'ir> {
     /// What each parameter is on either side, and the recaster the function names it by, where
     /// it is handed recasters.
     recasters: Vec<(SwiftType, SwiftType, SwiftType)>,
+    /// How the value the function makes crosses.
+    crossing: Crossing,
 }
 
 impl Remade for Within<'_, '_, '_> {
     fn remade(
         &self,
         value: Expression,
-        from: &SwiftType,
-        to: &SwiftType,
+        (from, to): (&SwiftType, &SwiftType),
         leaf: Leaf<'_>,
+        crossing: Crossing,
     ) -> Option<Expression> {
         if let Some((_, _, closure)) = self
             .closures
@@ -200,13 +207,13 @@ impl Remade for Within<'_, '_, '_> {
         // A parameter the function has a recaster of is made by it either way.
         for (held, target, recaster) in &self.recasters {
             if held == from && target == to {
-                return Some(recaster_call(recaster.clone(), value, false));
+                return Some(recaster_crossing(recaster.clone(), value, false, crossing));
             }
             if held == to && target == from {
-                return Some(recaster_call(recaster.clone(), value, true));
+                return Some(recaster_crossing(recaster.clone(), value, true, crossing));
             }
         }
-        if let Some(made) = through_made(&self.adts.through, value.clone(), from, to) {
+        if let Some(made) = through_made(&self.adts.through, value.clone(), (from, to), crossing) {
             return Some(made);
         }
         if let Some(object) = objects::crossed_object(
@@ -220,7 +227,7 @@ impl Remade for Within<'_, '_, '_> {
             return Some(object);
         }
         let (path, from_arguments, to_arguments) = same_named(from, to)?;
-        let function = self.adts.function(path)?;
+        let function = self.adts.function(path, crossing)?;
         called(
             &function,
             value,
@@ -256,22 +263,27 @@ impl Recast<'_> {
 
 impl Adts<'_, '_> {
     /// The function that makes the struct or enum of the crate's at `path` of the other side's,
-    /// declared where it is not yet.
-    fn function(&self, path: &[String]) -> Option<RecastFunction> {
+    /// crossing as `crossing`, declared where it is not yet.
+    fn function(&self, path: &[String], crossing: Crossing) -> Option<RecastFunction> {
         if let Some((_, recaster)) = self
             .declared
             .borrow()
             .iter()
-            .find(|(known, _)| known.as_slice() == path)
+            .find(|(known, function)| known.as_slice() == path && function.crossing == crossing)
         {
             return Some(recaster.clone());
         }
         let (adt, names) = self.codegen.adt_written(path)?;
         let shape = adt.fields()?;
+        let made = match crossing {
+            Crossing::Moved => "recast",
+            Crossing::Placed => "place",
+        };
         let function = RecastFunction {
-            name: format!("{}_recast_{}", self.prefix, path.join("_")),
-            backs: self.keeps_within(adt, &mut Vec::new()),
+            name: format!("{}_{made}_{}", self.prefix, path.join("_")),
+            backs: crossing == Crossing::Placed || self.keeps_within(adt, &mut Vec::new()),
             recasts: self.holds_bounded(adt, &mut Vec::new()),
+            crossing,
         };
         // Declared before its body, which calls it where the type holds itself.
         self.declared
@@ -358,6 +370,7 @@ impl Adts<'_, '_> {
             adts: self,
             closures,
             recasters,
+            crossing: function.crossing,
         }
     }
 
@@ -384,12 +397,15 @@ impl Adts<'_, '_> {
                 };
                 fields.push((
                     index,
-                    recast_through(
+                    recast_crossing(
                         held.clone().member(&member),
-                        &substituted(&declared, &recast.names, &recast.from),
-                        &substituted(&declared, &recast.names, &recast.to),
+                        (
+                            &substituted(&declared, &recast.names, &recast.from),
+                            &substituted(&declared, &recast.names, &recast.to),
+                        ),
                         &no_leaf,
                         within,
+                        within.crossing,
                     )?,
                 ));
             }
