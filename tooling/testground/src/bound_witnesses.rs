@@ -4,8 +4,9 @@
 //! through an inherited associated type's bound; through a binder over every lifetime at a const
 //! parameter and over tuples; a generic associated type bounded by `Iterator`; traits that extend
 //! iterators as `itertools` does (defaults over `Self: Iterator`, a blanket impl, an impl generic
-//! over an iterator it does not fix); and methods with const parameters of their own, scalar and
-//! structural, handed on through bounds and taken as values.
+//! over an iterator it does not fix); methods with const parameters of their own, scalar and
+//! structural, handed on through bounds and taken as values; and an object of an impl bound by
+//! `ExactSizeIterator`, which reaches its items through `Iterator`.
 
 use std::fmt::{Debug, Display};
 use std::marker::ConstParamTy;
@@ -357,6 +358,26 @@ impl Stepped<5> for Plain {
     }
 }
 
+/// What measures an iterator it is handed.
+trait Gauge<T> {
+    fn gauge(&self, items: &T) -> usize;
+}
+
+struct Lengths;
+
+// `ExactSizeIterator` reaches the items' type through `Iterator`, which the impl is bound by too.
+impl<T: ExactSizeIterator> Gauge<T> for Lengths {
+    fn gauge(&self, items: &T) -> usize {
+        items.len()
+    }
+}
+
+fn gauged() {
+    let items = vec![String::from("a"), String::from("b")].into_iter();
+    let gauge: Box<dyn Gauge<std::vec::IntoIter<String>>> = Box::new(Lengths);
+    println!("gauged {}", gauge.gauge(&items));
+}
+
 pub fn main() {
     let cube = Cube(3);
     println!(
@@ -435,4 +456,5 @@ pub fn main() {
         increased.scaled::<2>(),
         structural(&increased)
     );
+    gauged();
 }

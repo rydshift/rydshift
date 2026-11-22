@@ -1,6 +1,6 @@
 //! Covers: fixtures::bound_conversions, fixtures::gathered_wrappers, fixtures::bound_views.
 //! The standard library's conversions, gatherings and views handed to generic code through a
-//! bound, and called directly.
+//! bound, and called directly, the impl of every type by its `Into` among them.
 
 use std::borrow::{Borrow, Cow};
 use std::cell::{Cell, RefCell};
@@ -103,6 +103,25 @@ fn bound_conversions() {
     }
 }
 
+#[expect(
+    clippy::unnecessary_fallible_conversions,
+    reason = "the case calls the impl of every type by its `Into` directly, which never fails"
+)]
+#[expect(
+    clippy::useless_conversion,
+    reason = "the case converts a value into its own type by the impl of every type"
+)]
+fn tried_by_into() {
+    let text: Result<String, _> = String::try_from("tried");
+    let itself: Result<Vec<u8>, _> = vec![1u8, 2].try_into();
+    let boxed_text: Result<Box<str>, _> = Box::<str>::try_from(String::from("boxed"));
+    let iterator: Result<std::vec::IntoIter<u8>, _> = vec![3u8, 4].into_iter().try_into();
+    println!(
+        "{text:?} {itself:?} {boxed_text:?} {:?}",
+        iterator.map(Iterator::sum::<u8>)
+    );
+}
+
 fn gathered<C: FromIterator<A>, A>(items: Vec<A>) -> C {
     items.into_iter().collect()
 }
@@ -186,6 +205,7 @@ fn bound_views() {
 
 pub fn main() {
     bound_conversions();
+    tried_by_into();
     gathered_wrappers();
     bound_views();
 }
