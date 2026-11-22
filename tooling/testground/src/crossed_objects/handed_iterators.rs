@@ -1,8 +1,5 @@
-//! Iterators of closures handed to an impl's methods and to a trait's default method, generic
-//! code that clones them, writes them and steps them from the back, and values and boxed or lent
-//! objects of those impls, one of whose types names what a bound gives.
-
-use std::fmt;
+//! Iterators of closures handed to an impl's methods and to a trait's default method, and values
+//! and boxed or lent objects of those impls, one of whose types names what a bound gives.
 
 use super::offset;
 
@@ -114,58 +111,6 @@ pub(super) fn iterated_impls() {
         boxed.advance(),
         boxed.advance(),
         boxed.remaining()
-    );
-}
-
-struct Named<F>(&'static str, F);
-
-impl<F> fmt::Debug for Named<F> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(formatter, "{}", self.0)
-    }
-}
-
-fn cloned_steps<I: Iterator<Item = F> + Clone, F: Fn() -> i32>(mut items: I) -> (i32, i32) {
-    let first = items.next().map_or(0, |function| function());
-    let copy = items.clone();
-    let rest: i32 = items.map(|function| function()).sum();
-    (first + rest, copy.map(|function| function()).sum())
-}
-
-fn back_steps<I: DoubleEndedIterator<Item = F> + ExactSizeIterator, F: Fn() -> i32>(
-    mut items: I,
-) -> (usize, Option<i32>, Option<i32>, usize) {
-    let length = items.len();
-    let last = items.next_back().map(|function| function());
-    let first = items.next().map(|function| function());
-    (length, last, first, items.len())
-}
-
-fn shown<I: Iterator<Item = Named<F>> + fmt::Debug, F: Fn() -> i32>(items: I) -> String {
-    let text = format!("{items:?}");
-    let total: i32 = items.map(|named| (named.1)()).sum();
-    format!("{text} {total}")
-}
-
-pub(super) fn bounded_views() {
-    let base = 90;
-    println!(
-        "{:?}",
-        cloned_steps(vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter())
-    );
-    println!(
-        "{:?}",
-        back_steps(vec![offset(base, 4), offset(base, 5), offset(base, 6)].into_iter())
-    );
-    println!(
-        "{}",
-        shown(
-            vec![
-                Named("seven", offset(base, 7)),
-                Named("eight", offset(base, 8))
-            ]
-            .into_iter()
-        )
     );
 }
 

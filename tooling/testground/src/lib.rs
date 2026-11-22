@@ -83,6 +83,7 @@ pub mod comparisons;
 pub mod consumed;
 pub mod copies;
 pub mod crossed_bounds;
+pub mod crossed_iterators;
 pub mod crossed_keys;
 pub mod crossed_lendings;
 pub mod crossed_objects;

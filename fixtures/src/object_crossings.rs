@@ -2,16 +2,14 @@
 //! of the crate's traits, boxed, lent and lent mutably, whose methods take and give the closure;
 //! a boxed `dyn Future` that gives one; a map's entries and a heap's guard handed to it, whose
 //! writes reach the caller's map and heap; projections that resolve to closures; iterators of
-//! closures handed to the methods of impls, to a trait's default method and to generic code that
-//! bound them as iterators, cloned, written and stepped from the back there as the caller's are,
-//! and values and objects of such impls, whose types name what a bound gives, handed to generic
-//! code bound by their traits; and boxed objects of an impl that takes the closure as a function,
-//! consumed by a method that takes the box.
+//! closures handed to the methods of impls and to a trait's default method, and values and objects
+//! of such impls, whose types name what a bound gives, handed to generic code bound by their
+//! traits; and boxed objects of an impl that takes the closure as a function, consumed by a method
+//! that takes the box.
 
 use std::cmp::Ordering;
 use std::collections::binary_heap::PeekMut;
 use std::collections::{BTreeMap, BinaryHeap, HashMap, btree_map, hash_map};
-use std::fmt;
 use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll, Waker};
@@ -376,58 +374,6 @@ fn iterated_impls() {
     );
 }
 
-struct Named<F>(&'static str, F);
-
-impl<F> fmt::Debug for Named<F> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(formatter, "{}", self.0)
-    }
-}
-
-fn cloned_steps<I: Iterator<Item = F> + Clone, F: Fn() -> i32>(mut items: I) -> (i32, i32) {
-    let first = items.next().map_or(0, |function| function());
-    let copy = items.clone();
-    let rest: i32 = items.map(|function| function()).sum();
-    (first + rest, copy.map(|function| function()).sum())
-}
-
-fn back_steps<I: DoubleEndedIterator<Item = F> + ExactSizeIterator, F: Fn() -> i32>(
-    mut items: I,
-) -> (usize, Option<i32>, Option<i32>, usize) {
-    let length = items.len();
-    let last = items.next_back().map(|function| function());
-    let first = items.next().map(|function| function());
-    (length, last, first, items.len())
-}
-
-fn shown<I: Iterator<Item = Named<F>> + fmt::Debug, F: Fn() -> i32>(items: I) -> String {
-    let text = format!("{items:?}");
-    let total: i32 = items.map(|named| (named.1)()).sum();
-    format!("{text} {total}")
-}
-
-fn bounded_views() {
-    let base = 90;
-    println!(
-        "{:?}",
-        cloned_steps(vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter())
-    );
-    println!(
-        "{:?}",
-        back_steps(vec![offset(base, 4), offset(base, 5), offset(base, 6)].into_iter())
-    );
-    println!(
-        "{}",
-        shown(
-            vec![
-                Named("seven", offset(base, 7)),
-                Named("eight", offset(base, 8))
-            ]
-            .into_iter()
-        )
-    );
-}
-
 trait Weighing {
     type Elem;
     fn weight(&self, elem: &Self::Elem) -> i32;
@@ -532,7 +478,6 @@ pub fn main() {
     heaps();
     projections();
     iterated_impls();
-    bounded_views();
     packed();
     boxes();
     println!("end");

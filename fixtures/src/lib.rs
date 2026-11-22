@@ -345,6 +345,7 @@ pub mod into_iter_refs;
 pub mod iterator_adapter_drops;
 pub mod iterator_clones;
 pub mod iterator_consumers;
+pub mod iterator_crossings;
 pub mod iterator_drops;
 pub mod iterator_opaque_adapter;
 pub mod keyed_crossings;
