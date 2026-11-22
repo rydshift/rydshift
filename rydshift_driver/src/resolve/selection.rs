@@ -35,6 +35,7 @@ pub(super) fn select_impl<'tcx>(
     trait_ref: TraitRef<'tcx>,
 ) -> Option<SelectedImpl<'tcx>> {
     let (infcx, param_env) = tcx.infer_ctxt().build_with_typing_env(typing_env);
+    let trait_ref = revealed_obligation(tcx, trait_ref);
     let obligation = Obligation::new(tcx, ObligationCause::dummy(), param_env, trait_ref);
     let mut selection = SelectionContext::new(&infcx);
     let source = selection.select(&obligation).ok().flatten()?;
@@ -67,18 +68,13 @@ pub(super) fn select_impl<'tcx>(
     })
 }
 
-/// An `impl Trait` obligation is proved for its hidden type.
+/// An `impl Trait` obligation is proved for its hidden type, wherever the obligation names one:
+/// selection matches an impl's types against the hidden ones, which an opaque type is not.
 pub(super) fn revealed_obligation<'tcx>(
     tcx: TyCtxt<'tcx>,
     trait_ref: TraitRef<'tcx>,
 ) -> TraitRef<'tcx> {
-    let self_ty = reveal_opaque(tcx, trait_ref.self_ty());
-    if self_ty == trait_ref.self_ty() {
-        return trait_ref;
-    }
-    let arguments =
-        std::iter::once(ty::GenericArg::from(self_ty)).chain(trait_ref.args.iter().skip(1));
-    TraitRef::new(tcx, trait_ref.def_id, arguments)
+    trait_ref.fold_with(&mut Revealed(tcx))
 }
 
 /// Each `impl Trait` in `ty` as the type it hides, wherever it is: a future pinned in a box is

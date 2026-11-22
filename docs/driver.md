@@ -66,7 +66,8 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     Const arguments retain scalar and string literals directly, lower anonymous generic const
     expression bodies at their call sites, and build aggregate values from their parts, including
     references and the standard library's `mem::Assume` record. Concrete opaque types are revealed
-    in the environment of the layout site that needs them. A coroutine coerced to the target
+    in the environment of the layout site that needs them, and wherever an obligation names one
+    when it is selected. A coroutine coerced to the target
     runtime's future object may omit its suspended Rust generator layout for soft capacity
     growth; a hard use such as type identity receives the concrete layout known at its caller.
     Where the back end composes layouts, a composed type whose identity generic code reads is a
