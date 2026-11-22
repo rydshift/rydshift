@@ -5,44 +5,47 @@
 // type it is generic at, in their order. Its drop is the original's.
 
 extension DynAsRef {
-    init(view: @escaping () -> Viewed, glue: @escaping () -> Void) {
+    init(view: @escaping () -> Viewed, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.view = view
         self.glue = glue
+        self.layout = layout
     }
 
     public func crossed<Other>(_ toward: @escaping (Viewed) -> Other, _ back: @escaping (Other) -> Viewed) -> DynAsRef<Other> {
         let view = view
-        return DynAsRef<Other>(view: { () -> Other in toward(view()) }, glue: glue)
+        return DynAsRef<Other>(view: { () -> Other in toward(view()) }, glue: glue, layout)
     }
 }
 
 extension DynBorrow {
     public func crossed<Other>(_ toward: @escaping (Viewed) -> Other, _ back: @escaping (Other) -> Viewed) -> DynBorrow<Other> {
         let view = view
-        return DynBorrow<Other>(view: { () -> Other in toward(view()) }, glue: glue)
+        return DynBorrow<Other>(view: { () -> Other in toward(view()) }, glue: glue, layout)
     }
 }
 
 extension DynAsMut {
-    init(lend: @escaping () -> Held, glue: @escaping () -> Void) {
+    init(lend: @escaping () -> Held, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.lend = lend
         self.glue = glue
+        self.layout = layout
     }
 
     public func crossed<Other>(_ toward: @escaping (Held) -> Other, _ back: @escaping (Other) -> Held) -> DynAsMut<Other> {
         let lend = lend
-        return DynAsMut<Other>(lend: { () -> Other in toward(lend()) }, glue: glue)
+        return DynAsMut<Other>(lend: { () -> Other in toward(lend()) }, glue: glue, layout)
     }
 }
 
 extension DynBorrowMut {
     init(
         view: @escaping () -> Viewed, lend: @escaping () -> Held,
-        glue: @escaping () -> Void
+        glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         self.view = view
         self.lend = lend
         self.glue = glue
+        self.layout = layout
     }
 
     public func crossed<OtherViewed, OtherHeld>(
@@ -52,7 +55,7 @@ extension DynBorrowMut {
         let (view, lend) = (view, lend)
         return DynBorrowMut<OtherViewed, OtherHeld>(
             view: { () -> OtherViewed in viewedToward(view()) },
-            lend: { () -> OtherHeld in heldToward(lend()) }, glue: glue)
+            lend: { () -> OtherHeld in heldToward(lend()) }, glue: glue, layout)
     }
 }
 
@@ -61,7 +64,7 @@ extension DynPartialEq {
         let (equal, unequal) = (equal, unequal)
         return DynPartialEq<Other>(
             equal: { (other: Other, location: Location) in equal(back(other), location) },
-            unequal: { (other: Other) in unequal(back(other)) }, glue: glue)
+            unequal: { (other: Other) in unequal(back(other)) }, glue: glue, layout)
     }
 }
 
@@ -82,7 +85,7 @@ extension DynPartialOrd {
             },
             chainedLess: { (other: Other) in original.chainedLess(back(other)) },
             chainedGreater: { (other: Other) in original.chainedGreater(back(other)) },
-            glue: glue)
+            glue: glue, layout)
     }
 }
 
@@ -97,7 +100,7 @@ extension DynPartialOrd {
         greaterOrEqual: @escaping (Rhs, Location) -> Swift.Bool,
         chainedLess: @escaping (Rhs) -> Swift.Bool?,
         chainedGreater: @escaping (Rhs) -> Swift.Bool?,
-        glue: @escaping () -> Void
+        glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         self.equal = equal
         self.unequal = unequal
@@ -109,24 +112,26 @@ extension DynPartialOrd {
         self.chainedLess = chainedLess
         self.chainedGreater = chainedGreater
         self.glue = glue
+        self.layout = layout
     }
 }
 
 extension DynDeref {
     public func crossed<Other>(_ toward: @escaping (Viewed) -> Other, _ back: @escaping (Other) -> Viewed) -> DynDeref<Other> {
         let view = view
-        return DynDeref<Other>(view: { () -> Other in toward(view()) }, glue: glue)
+        return DynDeref<Other>(view: { () -> Other in toward(view()) }, glue: glue, layout)
     }
 }
 
 extension DynDerefMut {
     init(
         view: @escaping () -> Viewed, lend: @escaping () -> Held,
-        glue: @escaping () -> Void
+        glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         self.view = view
         self.lend = lend
         self.glue = glue
+        self.layout = layout
     }
 
     public func crossed<OtherViewed, OtherHeld>(
@@ -136,19 +141,20 @@ extension DynDerefMut {
         let (view, lend) = (view, lend)
         return DynDerefMut<OtherViewed, OtherHeld>(
             view: { () -> OtherViewed in viewedToward(view()) },
-            lend: { () -> OtherHeld in heldToward(lend()) }, glue: glue)
+            lend: { () -> OtherHeld in heldToward(lend()) }, glue: glue, layout)
     }
 }
 
 extension DynBuildHasher {
-    init(build: @escaping () -> Hashed, glue: @escaping () -> Void) {
+    init(build: @escaping () -> Hashed, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.build = build
         self.glue = glue
+        self.layout = layout
     }
 
     public func crossed<Other>(_ toward: @escaping (Hashed) -> Other, _ back: @escaping (Other) -> Hashed) -> DynBuildHasher<Other> {
         let build = build
-        return DynBuildHasher<Other>(build: { () -> Other in toward(build()) }, glue: glue)
+        return DynBuildHasher<Other>(build: { () -> Other in toward(build()) }, glue: glue, layout)
     }
 }
 
@@ -160,18 +166,19 @@ extension DynIndex {
         let reading = reading
         return DynIndex<OtherKey, OtherRead>(
             reading: { (key: OtherKey, location: Location) in readToward(reading(keyBack(key), location)) },
-            glue: glue)
+            glue: glue, layout)
     }
 }
 
 extension DynIndexMut {
     init(
         reading: @escaping (Key, Location) -> Read, lend: @escaping (Key, Location) -> Held,
-        glue: @escaping () -> Void
+        glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         self.reading = reading
         self.lend = lend
         self.glue = glue
+        self.layout = layout
     }
 
     public func crossed<OtherKey, OtherRead, OtherHeld>(
@@ -183,19 +190,20 @@ extension DynIndexMut {
         return DynIndexMut<OtherKey, OtherRead, OtherHeld>(
             reading: { (key: OtherKey, location: Location) in readToward(reading(keyBack(key), location)) },
             lend: { (key: OtherKey, location: Location) in heldToward(lend(keyBack(key), location)) },
-            glue: glue)
+            glue: glue, layout)
     }
 }
 
 extension DynAssign {
-    init(assign: @escaping (Right, Location) -> Void, glue: @escaping () -> Void) {
+    init(assign: @escaping (Right, Location) -> Void, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.assign = assign
         self.glue = glue
+        self.layout = layout
     }
 
     public func crossed<Other>(_ toward: @escaping (Right) -> Other, _ back: @escaping (Other) -> Right) -> DynAssign<Other> {
         let assign = assign
         return DynAssign<Other>(
-            assign: { (right: Other, location: Location) in assign(back(right), location) }, glue: glue)
+            assign: { (right: Other, location: Location) in assign(back(right), location) }, glue: glue, layout)
     }
 }

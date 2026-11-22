@@ -52,9 +52,9 @@ public struct Panic: Error {
     public var payloadObject: DynAny {
         switch payload {
         case .literal:
-            return DynAny(TypeId.staticStr, shared: Str(bytes: message[...]), {})
+            return DynAny(TypeId.staticStr, shared: Str(bytes: message[...]), {}, RustLayout.text)
         case .formatted:
-            return DynAny(TypeId.string, shared: RustString(bytes: message), {})
+            return DynAny(TypeId.string, shared: RustString(bytes: message), {}, RustLayout.string)
         case .value(let value):
             return value.object
         }

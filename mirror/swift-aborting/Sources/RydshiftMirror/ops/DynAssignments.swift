@@ -3,37 +3,43 @@
 /// from, or what its box holds, changed through the concrete type's witness, and the glue that
 /// drops what it owns. One runtime type holds each, made by the constructor of its operator.
 
-public struct DynAssign<Right> {
+public struct DynAssign<Right>: DynamicLayout {
     let assign: (Right, Location) -> Void
     let glue: () -> Void
+    let layout: RustLayout
 
-    init(_ assign: @escaping (Right, Location) -> Void, _ glue: @escaping () -> Void) {
+    init(_ assign: @escaping (Right, Location) -> Void, _ glue: @escaping () -> Void, _ layout: RustLayout) {
         self.assign = assign
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() {
         glue()
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
 extension DynAssign {
     public static func addAssign<Changing: AddAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.addAssign(place, rhs, at: location) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.addAssign(place, rhs, at: location) }, glue, layout)
     }
 
     public static func addAssignShared<Changing: AddAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        addAssign(ObjectPlace.shared(value), changing, glue)
+        addAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func addAssignBoxed<Changing: AddAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        addAssign(ObjectPlace.boxed(value), changing, glue)
+        addAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `AddAssign`.
@@ -49,21 +55,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func subAssign<Changing: SubAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.subAssign(place, rhs, at: location) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.subAssign(place, rhs, at: location) }, glue, layout)
     }
 
     public static func subAssignShared<Changing: SubAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        subAssign(ObjectPlace.shared(value), changing, glue)
+        subAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func subAssignBoxed<Changing: SubAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        subAssign(ObjectPlace.boxed(value), changing, glue)
+        subAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `SubAssign`.
@@ -79,21 +85,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func mulAssign<Changing: MulAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.mulAssign(place, rhs, at: location) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.mulAssign(place, rhs, at: location) }, glue, layout)
     }
 
     public static func mulAssignShared<Changing: MulAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        mulAssign(ObjectPlace.shared(value), changing, glue)
+        mulAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func mulAssignBoxed<Changing: MulAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        mulAssign(ObjectPlace.boxed(value), changing, glue)
+        mulAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `MulAssign`.
@@ -109,21 +115,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func divAssign<Changing: DivAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.divAssign(place, rhs, at: location) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.divAssign(place, rhs, at: location) }, glue, layout)
     }
 
     public static func divAssignShared<Changing: DivAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        divAssign(ObjectPlace.shared(value), changing, glue)
+        divAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func divAssignBoxed<Changing: DivAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        divAssign(ObjectPlace.boxed(value), changing, glue)
+        divAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `DivAssign`.
@@ -139,21 +145,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func remAssign<Changing: RemAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.remAssign(place, rhs, at: location) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.remAssign(place, rhs, at: location) }, glue, layout)
     }
 
     public static func remAssignShared<Changing: RemAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        remAssign(ObjectPlace.shared(value), changing, glue)
+        remAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func remAssignBoxed<Changing: RemAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        remAssign(ObjectPlace.boxed(value), changing, glue)
+        remAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `RemAssign`.
@@ -169,21 +175,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func bitandAssign<Changing: BitAndAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.bitandAssign(place, rhs) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.bitandAssign(place, rhs) }, glue, layout)
     }
 
     public static func bitandAssignShared<Changing: BitAndAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        bitandAssign(ObjectPlace.shared(value), changing, glue)
+        bitandAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func bitandAssignBoxed<Changing: BitAndAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        bitandAssign(ObjectPlace.boxed(value), changing, glue)
+        bitandAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `BitAndAssign`.
@@ -199,21 +205,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func bitorAssign<Changing: BitOrAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.bitorAssign(place, rhs) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.bitorAssign(place, rhs) }, glue, layout)
     }
 
     public static func bitorAssignShared<Changing: BitOrAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        bitorAssign(ObjectPlace.shared(value), changing, glue)
+        bitorAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func bitorAssignBoxed<Changing: BitOrAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        bitorAssign(ObjectPlace.boxed(value), changing, glue)
+        bitorAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `BitOrAssign`.
@@ -229,21 +235,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func bitxorAssign<Changing: BitXorAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.bitxorAssign(place, rhs) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.bitxorAssign(place, rhs) }, glue, layout)
     }
 
     public static func bitxorAssignShared<Changing: BitXorAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        bitxorAssign(ObjectPlace.shared(value), changing, glue)
+        bitxorAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func bitxorAssignBoxed<Changing: BitXorAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        bitxorAssign(ObjectPlace.boxed(value), changing, glue)
+        bitxorAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `BitXorAssign`.
@@ -259,21 +265,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func shlAssign<Changing: ShlAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.shlAssign(place, rhs, at: location) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.shlAssign(place, rhs, at: location) }, glue, layout)
     }
 
     public static func shlAssignShared<Changing: ShlAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        shlAssign(ObjectPlace.shared(value), changing, glue)
+        shlAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func shlAssignBoxed<Changing: ShlAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        shlAssign(ObjectPlace.boxed(value), changing, glue)
+        shlAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `ShlAssign`.
@@ -289,21 +295,21 @@ extension DynAssign {
 
 extension DynAssign {
     public static func shrAssign<Changing: ShrAssignWitness>(
-        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        DynAssign({ (rhs: Right, location: Location) in Changing.shrAssign(place, rhs, at: location) }, glue)
+        DynAssign({ (rhs: Right, location: Location) in Changing.shrAssign(place, rhs, at: location) }, glue, layout)
     }
 
     public static func shrAssignShared<Changing: ShrAssignWitness>(
-        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Changing.Value, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        shrAssign(ObjectPlace.shared(value), changing, glue)
+        shrAssign(ObjectPlace.shared(value), changing, glue, layout)
     }
 
     public static func shrAssignBoxed<Changing: ShrAssignWitness>(
-        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Changing.Value>, _ changing: Changing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAssign<Right> where Changing.Rhs == Right {
-        shrAssign(ObjectPlace.boxed(value), changing, glue)
+        shrAssign(ObjectPlace.boxed(value), changing, glue, layout)
     }
 
     /// The object's own `ShrAssign`.

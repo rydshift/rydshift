@@ -45,7 +45,8 @@ extension TryFromIntError {
             { (formatter: Formatter) -> FmtResult in TryFromIntError.Display.fmt(held, formatter) },
             { (formatter: Formatter) -> FmtResult in TryFromIntError.Debug.fmt(held, formatter) },
             { () -> DynError? in nil },
-            { () -> Void in })
+            { () -> Void in },
+            RustLayout(size: 0, align: 1))
     }
 }
 

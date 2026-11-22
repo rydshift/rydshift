@@ -2,7 +2,7 @@
 /// `dyn Hasher`: each call is dispatched through the witness of the concrete mutable hasher the
 /// object borrows. The witness supplies Rust's default methods where the impl does not override
 /// them.
-public struct DynHasher {
+public struct DynHasher: DynamicLayout {
     let writeCall: (ArraySlice<UInt8>) -> Void
     let finishCall: () -> UInt64
     let writeU8Call: (UInt8) -> Void
@@ -20,11 +20,12 @@ public struct DynHasher {
     let writeLengthPrefixCall: (Swift.UInt) -> Void
     let writeStrCall: (Str) -> Void
     let glue: () -> Void
+    let layout: RustLayout
 
     public init<Hashing: HasherWitness>(
         _ hasher: MutRef<Hashing.Value>,
         _ hashing: Hashing.Type,
-        _ glue: @escaping () -> Void
+        _ glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         writeCall = { (bytes: ArraySlice<UInt8>) in Hashing.write(hasher, bytes) }
         finishCall = { () in Hashing.finish(hasher.value) }
@@ -45,33 +46,34 @@ public struct DynHasher {
         }
         writeStrCall = { (value: Str) in Hashing.writeStr(hasher, value) }
         self.glue = glue
+        self.layout = layout
     }
 
     /// A shared `dyn Hasher` can call only `finish`; its place still supplies the complete vtable.
     public static func shared<Hashing: HasherWitness>(
         _ value: Hashing.Value,
         _ hashing: Hashing.Type,
-        _ glue: @escaping () -> Void
+        _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynHasher {
         var held = value
         let place = MutRef<Hashing.Value>(
             get: { held },
             set: { (written: Hashing.Value) in held = written }
         )
-        return DynHasher(place, hashing, glue)
+        return DynHasher(place, hashing, glue, layout)
     }
 
     /// A boxed object changes the value held by its box and owns its glue.
     public static func boxed<Hashing: HasherWitness>(
         _ value: Box<Hashing.Value>,
         _ hashing: Hashing.Type,
-        _ glue: @escaping () -> Void
+        _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynHasher {
         let place = MutRef<Hashing.Value>(
             get: { value.value },
             set: { (written: Hashing.Value) in value.value = written }
         )
-        return DynHasher(place, hashing, glue)
+        return DynHasher(place, hashing, glue, layout)
     }
 
     public func drop() {
@@ -204,5 +206,9 @@ public struct DynHasher {
         public static func writeStr(_ hasher: DynHasher, _ value: Str) {
             hasher.writeStrCall(value)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

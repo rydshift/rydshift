@@ -4,44 +4,47 @@
 // the value where the object it was made from owns it.
 
 extension DynIoRead {
-    init(calls: ReadCalls, glue: @escaping () -> Void) {
+    init(calls: ReadCalls, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.calls = calls
         self.glue = glue
+        self.layout = layout
     }
 }
 
 extension DynBufRead {
     /// The `dyn Read` of the reader, by the impl of `Read` its impl of `BufRead` stands on.
     public func upcastRead() -> DynIoRead {
-        DynIoRead(calls: calls, glue: glue)
+        DynIoRead(calls: calls, glue: glue, layout)
     }
 }
 
 extension DynDeref {
-    init(view: @escaping () -> Viewed, glue: @escaping () -> Void) {
+    init(view: @escaping () -> Viewed, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.view = view
         self.glue = glue
+        self.layout = layout
     }
 }
 
 extension DynDerefMut {
     /// The `dyn Deref` of the value, by the impl of `Deref` its impl of `DerefMut` stands on.
     public func upcastDeref() -> DynDeref<Viewed> {
-        DynDeref(view: view, glue: glue)
+        DynDeref(view: view, glue: glue, layout)
     }
 }
 
 extension DynBorrow {
-    init(view: @escaping () -> Viewed, glue: @escaping () -> Void) {
+    init(view: @escaping () -> Viewed, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.view = view
         self.glue = glue
+        self.layout = layout
     }
 }
 
 extension DynBorrowMut {
     /// The `dyn Borrow` of the value, by the impl of `Borrow` its impl of `BorrowMut` stands on.
     public func upcastBorrow() -> DynBorrow<Viewed> {
-        DynBorrow(view: view, glue: glue)
+        DynBorrow(view: view, glue: glue, layout)
     }
 }
 
@@ -49,11 +52,12 @@ extension DynPartialEq {
     init(
         equal: @escaping (Rhs, Location) -> Swift.Bool,
         unequal: @escaping (Rhs) -> Swift.Bool,
-        glue: @escaping () -> Void
+        glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         self.equal = equal
         self.unequal = unequal
         self.glue = glue
+        self.layout = layout
     }
 }
 
@@ -61,20 +65,21 @@ extension DynPartialOrd {
     /// The `dyn PartialEq` of the value, by the impl of `PartialEq` its impl of `PartialOrd`
     /// stands on.
     public func upcastPartialEq() -> DynPartialEq<Rhs> {
-        DynPartialEq(equal: equal, unequal: unequal, glue: glue)
+        DynPartialEq(equal: equal, unequal: unequal, glue: glue, layout)
     }
 }
 
 extension DynIndex {
-    init(reading: @escaping (Key, Location) -> Read, glue: @escaping () -> Void) {
+    init(reading: @escaping (Key, Location) -> Read, glue: @escaping () -> Void, _ layout: RustLayout) {
         self.reading = reading
         self.glue = glue
+        self.layout = layout
     }
 }
 
 extension DynIndexMut {
     /// The `dyn Index` of the value, by the impl of `Index` its impl of `IndexMut` stands on.
     public func upcastIndex() -> DynIndex<Key, Read> {
-        DynIndex(reading: reading, glue: glue)
+        DynIndex(reading: reading, glue: glue, layout)
     }
 }

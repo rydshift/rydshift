@@ -7,7 +7,7 @@ private var unsignedIdentity: TypeId { TypeId(low: 32, high: 0x7533_3200) }
 private var textIdentity: TypeId { TypeId(low: 0x5374_7269_6e67, high: 0x7374_6400) }
 
 @Test(.stdLocations) func aDynAnyIsToldApartByTheIdentityOfItsType() {
-    let object = DynAny(unsignedIdentity, shared: UInt32(7), { () -> Void in })
+    let object = DynAny(unsignedIdentity, shared: UInt32(7), { () -> Void in }, RustLayout(size: 4, align: 4))
     #expect(object.typeId() == unsignedIdentity)
     #expect(object.holds(unsignedIdentity))
     #expect(!object.holds(textIdentity))
@@ -19,7 +19,7 @@ private var textIdentity: TypeId { TypeId(low: 0x5374_7269_6e67, high: 0x7374_64
     let boxed = Box(UInt32(41))
     let object = DynAny(
         unsignedIdentity, place: MutRef(get: { boxed.value }, set: { (written: UInt32) in boxed.value = written }),
-        { () -> Void in })
+        { () -> Void in }, RustLayout(size: 4, align: 4))
     #expect(object.downcastMut(textIdentity, RustString.self) == nil)
     let lent = try #require(object.downcastMut(unsignedIdentity, UInt32.self))
     lent.value += 1

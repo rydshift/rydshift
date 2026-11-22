@@ -110,6 +110,16 @@ public final class CrossedIter<Source, Item>: Iter<Item> {
     }
 }
 
+/// What a crossing `crossedItems` made reaches the iterator it crosses through, whatever either
+/// side holds as its items.
+protocol CrossingSource {
+    var crossingSource: Any { get }
+}
+
+extension CrossedIter: CrossingSource {
+    var crossingSource: Any { source }
+}
+
 extension Iter {
     /// This iterator, each item crossed to the other side of a generic call by `toward` as it is
     /// given, and back by `back` where it is handed back.
@@ -117,6 +127,18 @@ extension Iter {
         _ toward: @escaping (Item) -> Other, _ back: @escaping (Other) -> Item
     ) -> Iter<Other> {
         CrossedIter(self, toward, back)
+    }
+
+    /// The iterator this one, which `crossedItems` made, is the crossing of, as the side that
+    /// made it holds it: what generic code gives back of an iterator it was handed as a view is
+    /// the caller's own, stepped as the callee stepped the view.
+    public func uncrossed<Original>(_ original: Original.Type) -> Original {
+        guard let crossing = self as? any CrossingSource,
+            let source = crossing.crossingSource as? Original
+        else {
+            fatalError("rydshift: an iterator generic code gives back is no crossing of one it was handed")
+        }
+        return source
     }
 
     /// `made`, this iterator's crossing, dropping each item as this one drops it, crossed back,

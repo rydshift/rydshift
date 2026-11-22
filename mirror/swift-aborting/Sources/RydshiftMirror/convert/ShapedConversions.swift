@@ -194,9 +194,9 @@ public enum ArrayOfTuple12<Element>: FromWitness {
     public static func from(_ value: (Element, Element, Element, Element, Element, Element, Element, Element, Element, Element, Element, Element)) -> [Element] { [value.0, value.1, value.2, value.3, value.4, value.5, value.6, value.7, value.8, value.9, value.10, value.11] }
 }
 
-/// `From<E: Error>` of `Box<dyn Error>`: an object of the error's impls, which owns the error and
-/// drops it by `Glue` as it drops.
-public enum BoxErrorOfValue<Sourced: ErrorWitness, Glue: DropGlue>: FromWitness
+/// `From<E: Error>` of `Box<dyn Error>`: an object of the error's impls, which owns the error,
+/// drops it by `Glue` as it drops and keeps its layout, `Laid`'s.
+public enum BoxErrorOfValue<Sourced: ErrorWitness, Glue: DropGlue, Laid: TypeLayoutKind>: FromWitness
 where Glue.Value == Sourced.Value {
     public typealias Value = Box<DynError>
     public typealias Source = Sourced.Value
@@ -211,7 +211,8 @@ where Glue.Value == Sourced.Value {
                     Sourced.Bound0.fmt(value, formatter)
                 },
                 { () -> DynError? in Sourced.source(value) },
-                { () -> Void in Glue.drop(value) }
+                { () -> Void in Glue.drop(value) },
+                Laid.rust
             ))
     }
 }

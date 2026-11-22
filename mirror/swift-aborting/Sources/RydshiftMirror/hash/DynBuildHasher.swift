@@ -2,15 +2,17 @@
 // A trait object of `BuildHasher`: the hasher the value it was made of makes, by that value's
 // impl, and the value's glue where the object owns it.
 
-public struct DynBuildHasher<Hashed> {
+public struct DynBuildHasher<Hashed>: DynamicLayout {
     let build: () -> Hashed
     let glue: () -> Void
+    let layout: RustLayout
 
     public init<Building: BuildHasherWitness>(
-        _ value: Building.Value, _ building: Building.Type, _ glue: @escaping () -> Void
+        _ value: Building.Value, _ building: Building.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) where Building.Hashing.Value == Hashed {
         build = { () in Building.buildHasher(value) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() {
@@ -24,5 +26,9 @@ public struct DynBuildHasher<Hashed> {
         public static func buildHasher(_ state: DynBuildHasher<Hashed>) -> Hashed {
             state.build()
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

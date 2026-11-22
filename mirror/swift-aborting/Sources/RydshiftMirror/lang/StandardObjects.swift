@@ -4,16 +4,18 @@
 // its `drop` runs. A shared borrow of one is the object itself.
 
 /// `dyn Display`.
-public struct DynDisplay {
+public struct DynDisplay: DynamicLayout {
     let format: (Formatter) -> FmtResult
     let glue: () -> Void
+    let layout: RustLayout
 
     public init(
         _ format: @escaping (Formatter) -> FmtResult,
-        _ glue: @escaping () -> Void
+        _ glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         self.format = format
         self.glue = glue
+        self.layout = layout
     }
 
     /// Drops the value it was made of, where it owns it.
@@ -28,25 +30,31 @@ public struct DynDisplay {
             value.format(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
 /// `dyn Error`: it writes the error by its `Display` and its `Debug`, and gives its source.
-public struct DynError {
+public struct DynError: DynamicLayout {
     let display: (Formatter) -> FmtResult
     let debug: (Formatter) -> FmtResult
     let cause: () -> DynError?
     let glue: () -> Void
+    let layout: RustLayout
 
     public init(
         _ display: @escaping (Formatter) -> FmtResult,
         _ debug: @escaping (Formatter) -> FmtResult,
         _ cause: @escaping () -> DynError?,
-        _ glue: @escaping () -> Void
+        _ glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         self.display = display
         self.debug = debug
         self.cause = cause
         self.glue = glue
+        self.layout = layout
     }
 
     /// The standard library's error of text, which the `From` of a `String` or a `&str` boxes as
@@ -56,7 +64,8 @@ public struct DynError {
             { (formatter: Formatter) -> FmtResult in RustString.Display.fmt(text, formatter) },
             { (formatter: Formatter) -> FmtResult in RustString.Debug.fmt(text, formatter) },
             { () -> DynError? in nil },
-            { () -> Void in }
+            { () -> Void in },
+            RustLayout.string
         )
     }
 
@@ -85,18 +94,29 @@ public struct DynError {
             value.debug(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-/// An object of auto traits alone, such as `dyn Send + Sync`: nothing of the value it was made of
-/// is called through it, which it only drops, where it owns it.
-public struct DynAuto {
+/// An object of auto traits alone, such as `dyn Send + Sync`, or of a trait whose methods take
+/// the value by value: nothing of the value it was made of is called through it, which it only
+/// drops, where it owns it, and whose layout it keeps.
+public struct DynAuto: DynamicLayout {
     let glue: () -> Void
+    let layout: RustLayout
 
-    public init(_ glue: @escaping () -> Void) {
+    public init(_ glue: @escaping () -> Void, _ layout: RustLayout) {
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() {
         glue()
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

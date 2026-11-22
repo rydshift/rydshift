@@ -4,15 +4,17 @@
 /// owns. A shared view reads the value it was made of, which nothing changes while it is borrowed;
 /// a mutable one lends through the place it was made from, or what its box holds.
 
-public struct DynAsRef<Viewed> {
+public struct DynAsRef<Viewed>: DynamicLayout {
     let view: () -> Viewed
     let glue: () -> Void
+    let layout: RustLayout
 
     public init<Viewing: AsRefWitness>(
-        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) where Viewing.Target == Viewed {
         view = { () in Viewing.asRef(value) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() {
@@ -26,17 +28,23 @@ public struct DynAsRef<Viewed> {
 
         public static func asRef(_ value: DynAsRef<Viewed>) -> Viewed { value.view() }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynBorrow<Viewed> {
+public struct DynBorrow<Viewed>: DynamicLayout {
     let view: () -> Viewed
     let glue: () -> Void
+    let layout: RustLayout
 
     public init<Viewing: BorrowWitness>(
-        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) where Viewing.Borrowed == Viewed {
         view = { () in Viewing.borrow(value) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() {
@@ -50,29 +58,35 @@ public struct DynBorrow<Viewed> {
 
         public static func borrow(_ value: DynBorrow<Viewed>) -> Viewed { value.view() }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynAsMut<Held> {
+public struct DynAsMut<Held>: DynamicLayout {
     let lend: () -> Held
     let glue: () -> Void
+    let layout: RustLayout
 
     public init<Viewing: AsMutWitness>(
-        _ place: MutRef<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) where Viewing.Lent == Held {
         lend = { () in Viewing.asMut(place) }
         self.glue = glue
+        self.layout = layout
     }
 
     public static func shared<Viewing: AsMutWitness>(
-        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAsMut<Held> where Viewing.Lent == Held {
-        DynAsMut(ObjectPlace.shared(value), viewing, glue)
+        DynAsMut(ObjectPlace.shared(value), viewing, glue, layout)
     }
 
     public static func boxed<Viewing: AsMutWitness>(
-        _ value: Box<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynAsMut<Held> where Viewing.Lent == Held {
-        DynAsMut(ObjectPlace.boxed(value), viewing, glue)
+        DynAsMut(ObjectPlace.boxed(value), viewing, glue, layout)
     }
 
     public func drop() {
@@ -86,31 +100,37 @@ public struct DynAsMut<Held> {
 
         public static func asMut(_ value: MutRef<DynAsMut<Held>>) -> Held { value.value.lend() }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynBorrowMut<Viewed, Held> {
+public struct DynBorrowMut<Viewed, Held>: DynamicLayout {
     let view: () -> Viewed
     let lend: () -> Held
     let glue: () -> Void
+    let layout: RustLayout
 
     public init<Viewing: BorrowMutWitness>(
-        _ place: MutRef<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ place: MutRef<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) where Viewing.Lent == Held, Viewing.Bound0.Borrowed == Viewed {
         view = { () in Viewing.Bound0.borrow(place.value) }
         lend = { () in Viewing.borrowMut(place) }
         self.glue = glue
+        self.layout = layout
     }
 
     public static func shared<Viewing: BorrowMutWitness>(
-        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynBorrowMut<Viewed, Held> where Viewing.Lent == Held, Viewing.Bound0.Borrowed == Viewed {
-        DynBorrowMut(ObjectPlace.shared(value), viewing, glue)
+        DynBorrowMut(ObjectPlace.shared(value), viewing, glue, layout)
     }
 
     public static func boxed<Viewing: BorrowMutWitness>(
-        _ value: Box<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void
+        _ value: Box<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) -> DynBorrowMut<Viewed, Held> where Viewing.Lent == Held, Viewing.Bound0.Borrowed == Viewed {
-        DynBorrowMut(ObjectPlace.boxed(value), viewing, glue)
+        DynBorrowMut(ObjectPlace.boxed(value), viewing, glue, layout)
     }
 
     public func drop() {
@@ -135,17 +155,23 @@ public struct DynBorrowMut<Viewed, Held> {
             value.value.lend()
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynToString {
+public struct DynToString: DynamicLayout {
     let toStringCall: () -> RustString
     let glue: () -> Void
+    let layout: RustLayout
 
     public init<Showing: ToStringWitness>(
-        _ value: Showing.Value, _ showing: Showing.Type, _ glue: @escaping () -> Void
+        _ value: Showing.Value, _ showing: Showing.Type, _ glue: @escaping () -> Void, _ layout: RustLayout
     ) {
         toStringCall = { () in Showing.toString(value) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() {
@@ -157,5 +183,9 @@ public struct DynToString {
         public typealias Value = DynToString
 
         public static func toString(_ value: DynToString) -> RustString { value.toStringCall() }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }
