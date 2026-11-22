@@ -817,7 +817,18 @@ viewed (`forwarder/nested.rs`); each type parameter and associated type of the t
 callee holds what the bound hands it or fixes it at as, a type that names the view held as the
 view, crossed each way through the caller's and the impl's form of it, and the witness of each
 bound the trait declares on one the witness the call hands for that bound at the callee's types,
-or the impl's (`items/traits/forwarder/viewed.rs`, `handed/iterated/forwarded.rs`). What views a new iterator of the caller's, and crosses one
+the view's where the bound is of the view, or, where the call hands none, the one written at the
+callee's form from the proof at the caller's types the bound's proof carries of it (`Proof::members`,
+a function's `Clone` or `Copy` as a call hands it, the view's witness of a bound of the view), a
+supertrait's forwarder taking the forwarder's own witness of the same bound
+(`items/traits/forwarder/viewed.rs`, `handed/iterated/forwarded.rs`, `handed/iterated/witnessed.rs`).
+A trait object of the crate's a requirement takes or gives naming the view crosses as the
+module's crossed conformer of its trait, made inside the forwarder of the original and of a closure
+crossing each value its methods take or give as the forwarder crosses it; the methods vacant in
+the vtable of the object at the caller's types pick the conformer, and the witness of each bound of
+their own of the others, at the original's form toward either side, is a generic of the forwarder
+the code handing the view writes from the proofs the driver makes of each object a requirement of a
+callee's bound names (`forwarder/viewed/objects.rs`, `handed/iterated/objects.rs`). What views a new iterator of the caller's, and crosses one
 to such an impl, or a type the bound names otherwise, and back, the code handing the view
 registers by the two types it crosses between (`crossed/views.rs`, `iter/CrossedViews.swift`),
 and its glue, an impl's
