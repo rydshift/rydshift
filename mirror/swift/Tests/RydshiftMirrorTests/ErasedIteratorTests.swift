@@ -4,7 +4,8 @@ import Testing
 
 // The erased witnesses of the iterator traits of a value of an associated type generic over
 // parameters of its own, held as `Any`: each forwards to the impl's witness its `erased` gives,
-// the iterator read back as the impl's type, and an impl's own method is the one called.
+// the iterator read back as the impl's type, and an impl's own method is the one called. Where
+// the bound leaves the items open, the impl's are read as the `Any` that holds them.
 
 private enum ErasedRecord {
     nonisolated(unsafe) static var entries: [Swift.String] = []
@@ -205,6 +206,46 @@ private enum ErasedGatheredProduct: ErasedProduct {
     static var erased: any ProductWitness.Type { GatheredProduct.self }
 }
 
+/// The erased witnesses of bounds that leave the items open, which the enum holds as `Any`.
+private enum OpenCountdown: ErasedIterator {
+    typealias Value = Any
+    typealias Item = Any
+    static var erased: any IteratorWitness.Type { CountdownIterator.self }
+}
+
+private enum OpenCountdownBack: ErasedDoubleEndedIterator {
+    typealias Value = Any
+    typealias Bound0 = ErasedDoubleEndedIteratorIterator<Self, Any>
+    static var erased: any DoubleEndedIteratorWitness.Type { CountdownBack.self }
+}
+
+private enum OpenGatheredExtend: ErasedExtend {
+    typealias Value = Any
+    typealias A = Any
+    static var erased: any ExtendWitness.Type { GatheredExtend.self }
+}
+
+private enum OpenGatheredFrom: ErasedFromIterator {
+    typealias Value = Any
+    typealias A = Any
+    static var erased: any FromIteratorWitness.Type { GatheredFrom.self }
+}
+
+private enum OpenGatheredSum: ErasedSum {
+    typealias Value = Any
+    typealias A = Any
+    static var erased: any SumWitness.Type { GatheredSum.self }
+}
+
+private enum OpenGatheredProduct: ErasedProduct {
+    typealias Value = Any
+    typealias A = Any
+    static var erased: any ProductWitness.Type { GatheredProduct.self }
+}
+
+/// The items of the countdown's iterable, read as `Any`.
+private typealias OpenIterable = RecastIntoIteratorItems<CountdownIterable, Any>
+
 /// A place of a value held as `Any`.
 private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
     var held: Any = Countdown(items: items)
@@ -305,5 +346,66 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
         #expect((summed as! Gathered).items == [2])
         let multiplied = try ErasedGatheredProduct.product(Countdown(items: [7, 8]), CountdownIterator.self)
         #expect((multiplied as! Gathered).items == [7])
+    }
+
+    @Test(.stdLocations) func anErasedIteratorOfOpenItemsReadsTheImplsAsAny() throws {
+        let (iterator, items) = place([3, 1, 4])
+        #expect(try OpenCountdown.next(iterator) as? UInt8 == 3)
+        #expect(try OpenCountdown.nth(iterator, 1) as? UInt8 == 4)
+        #expect(items().isEmpty)
+        #expect(try OpenCountdown.count(Countdown(items: [1, 2])) == 2)
+        let largest = try OpenCountdown.max(
+            Countdown(items: [2, 9, 4]), HandedOrd<Integer<UInt8>.Ord, Any>.self,
+            HandedPartialOrd<Integer<UInt8>.PartialOrd, Any, Any>.self,
+            HandedPartialEq<Integer<UInt8>.PartialEq, Any, Any>.self,
+            Location(file: "erased.rs", line: 4, column: 1))
+        #expect(largest as? UInt8 == 9)
+        let folded = try OpenCountdown.fold(
+            Countdown(items: [5, 6]), [UInt8](),
+            RydshiftMirror.Owning({ (folded: [UInt8], item: Any) throws(Panic) in folded + [item as! UInt8] }, drop: nil))
+        #expect(folded == [5, 6])
+        #expect(ErasedRecord.entries == ["own count", "own max"])
+    }
+
+    @Test(.stdLocations) func anErasedDoubleEndedIteratorOfOpenItemsReadsTheImplsAsAny() throws {
+        let (iterator, items) = place([3, 1, 4])
+        #expect(try OpenCountdownBack.nextBack(iterator) as? UInt8 == 4)
+        #expect(try OpenCountdownBack.Bound0.next(iterator) as? UInt8 == 3)
+        #expect(items() == [1])
+        let flow = try OpenCountdownBack.tryRfold(iterator, UInt8(10)) {
+            (total: UInt8, item: Any) throws(Panic) -> Flow<UInt8, Void> in .proceed(total + (item as! UInt8))
+        }
+        #expect(flow.proceeded == 11)
+        let mapped = Flow<UInt8, Void>.proceed(2).mapProceed { (value: UInt8) in Swift.Int(value) * 3 }
+        #expect(mapped.proceeded == 6)
+    }
+
+    @Test func gatheringsOfOpenItemsTakeInTheImplsItems() throws {
+        let made = try OpenGatheredFrom.fromIter([1, 2] as [UInt8], OpenIterable.self)
+        var held: Any = made
+        let place = MutRef(get: { held }, set: { held = $0 })
+        try OpenGatheredExtend.extend(place, [3] as [UInt8], OpenIterable.self)
+        try OpenGatheredExtend.extendOne(place, UInt8(4), nil)
+        #expect((held as! Gathered).items == [1, 2, 3, 4])
+        let summed = try OpenGatheredSum.sum(Countdown(items: [7, 8]), RecastItems<CountdownIterator, Any>.self)
+        #expect((summed as! Gathered).items == [2])
+        let multiplied = try OpenGatheredProduct.product(
+            Countdown(items: [7, 8]), RecastItems<CountdownIterator, Any>.self)
+        #expect((multiplied as! Gathered).items == [7])
+    }
+
+    @Test func handedWitnessesReadTheirValuesAtAnotherType() throws {
+        let branched = try HandedTry<TryOption<UInt8>, Any>.branch(UInt8?.some(3) as Any)
+        #expect(branched.ok() == 3)
+        #expect(try HandedTry<TryOption<UInt8>, Any>.fromOutput(5) as? UInt8? == .some(5))
+        #expect(HandedCopy<Copied<UInt8>, Any>.copy(UInt8(6) as Any) as? UInt8 == 6)
+        let made = try HandedIntoIterator<CountdownIterable, Any>.intoIter([4, 5] as [UInt8] as Any)
+        #expect(made.items == [4, 5])
+        var held = Countdown(items: [7, 8])
+        let iterator = MutRef(get: { held }, set: { held = $0 })
+        typealias Back = RecastDoubleEndedItems<CountdownBack, RecastItems<CountdownIterator, Any>>
+        #expect(try Back.nextBack(iterator) as? UInt8 == 8)
+        #expect(try Back.Bound0.next(iterator) as? UInt8 == 7)
+        #expect(held.items.isEmpty)
     }
 }

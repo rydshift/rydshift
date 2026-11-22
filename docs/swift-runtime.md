@@ -12,7 +12,19 @@ stale, and in `ErasedIterables.swift`: each opens the impl's witness, whose item
 bound's, through the protocol's primary associated type, and calls its own, a provided method the
 impl writes included, and hands a requirement that asks a witness of the iterator itself the
 impl's own of `Iterator` or a recasting witness that reads the impl's iterator as the erased one
-(`ErasedRecasts.swift`). Layout
+(`ErasedRecasts.swift`). Where the bound leaves the items open, the erased witness's are the
+`Any` that holds the impl's, and it opens the impl's witness read at them: `RecastItems`, which
+the same generator writes (`tooling/src/erased_forwards/`), an `Iterator` whose every requirement
+calls the impl's, each item it gives cast to `Any` and each it is handed cast back, a closure and
+an `Owning` called through one of the impl's items, made again as they are, an iterator of the
+runtime's it gives crossed (`CrossedAdapters.swift`), and each witness the requirement is handed
+read at the impl's: one of the items through the `Erased<Trait>` whose `erased` is the witness
+handed (`HandedOrd`, `RecastClone`), `Try` and `IntoIterator` of the item alike, one of the
+iterator itself the impl's own or read so (`RecastDoubleEndedItems`, `RecastExactSize`), and one
+of what takes in items, `IntoIterator`, `FromIterator`, `Extend`, `Sum` and `Product`, taking in
+the impl's items through a `RecastItems` the other way (`RecastWitnesses.swift`); the erased
+`DoubleEndedIterator`, `Extend`, `FromIterator`, `Sum` and `Product` fall back to the same.
+Layout
 queries construct checked array layouts and return `Err(())` when their size exceeds Rust's
 `isize::MAX` limit.
 `Location` debug output names its source-coordinate field `column`, matching the pinned standard
