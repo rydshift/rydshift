@@ -3,6 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::non_zero::held_integer;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
@@ -114,33 +115,7 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             return None;
         };
-        let into = bound
-            .nested
-            .iter()
-            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Into));
-        let converted = match into {
-            // `impl<T, U: Into<T>> TryFrom<U> for T`: `Ok` of that `into`, which tracks its
-            // caller and is handed the library's line.
-            Some(into) => {
-                let mut arguments = vec![self.js.ident(parameter)];
-                arguments.extend(self.caller_location(
-                    CallerLocation::Std(StdPanicSite::Library(LibrarySite::TryFromInto)),
-                    span,
-                ));
-                let made = self.js.call(
-                    self.js
-                        .member(self.trait_record(into, span)?, TraitMethod::Into.as_str()),
-                    arguments,
-                );
-                self.js.call(self.runtime(RuntimeValue::Ok), [made])
-            }
-            None => self.try_cast(
-                self.js.ident(parameter),
-                source,
-                &bound.trait_ref.self_ty,
-                span,
-            ),
-        };
+        let converted = self.standard_try_from(bound, source, self.js.ident(parameter), span)?;
         Some(self.js.object([(
             TraitMethod::TryFrom.as_str().to_string(),
             self.js.arrow_expr(
@@ -152,6 +127,47 @@ impl<'a> TsCodegen<'_, 'a> {
                 converted,
             ),
         )]))
+    }
+
+    /// `value`, a `source`, converted by the standard library's `TryFrom` `bound` proves: by the
+    /// `Into` of the impl of every type that has one, or the fallible conversion a call of it
+    /// makes.
+    fn standard_try_from(
+        &self,
+        bound: &Proof,
+        source: &Type,
+        value: JsExpression<'a>,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let into = bound
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Into));
+        match into {
+            Some(into) => self.tried_by_into(into, value, span),
+            None => Some(self.try_cast(value, source, &bound.trait_ref.self_ty, span)),
+        }
+    }
+
+    /// `value` converted by `impl<T, U: Into<T>> TryFrom<U> for T`, of which `into` proves the
+    /// bound: `Ok` of that `into`, which tracks its caller and is handed the library's line.
+    pub(crate) fn tried_by_into(
+        &self,
+        into: &Proof,
+        value: JsExpression<'a>,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let mut arguments = vec![value];
+        arguments.extend(self.caller_location(
+            CallerLocation::Std(StdPanicSite::Library(LibrarySite::TryFromInto)),
+            span,
+        ));
+        let made = self.js.call(
+            self.js
+                .member(self.trait_record(into, span)?, TraitMethod::Into.as_str()),
+            arguments,
+        );
+        Some(self.js.call(self.runtime(RuntimeValue::Ok), [made]))
     }
 
     /// The record of `TryInto`, which every type has through the `TryFrom` of its target: that
@@ -185,7 +201,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments,
                 )
             }
-            Some(_) | None => self.try_cast(
+            // The standard library's `TryFrom` of the target converts as its record does.
+            Some(from) => self.standard_try_from(
+                from,
+                &bound.trait_ref.self_ty,
+                self.js.ident(parameter),
+                span,
+            )?,
+            None => self.try_cast(
                 self.js.ident(parameter),
                 &bound.trait_ref.self_ty,
                 target,
@@ -251,4 +274,31 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
         )]))
     }
+}
+
+/// The proof of `Into` that `proof` is or stands on where it is of the impl of every type whose
+/// `Into` makes it: the bound of `impl<T, U: Into<T>> TryFrom<U> for T`, as a call of `try_from`
+/// is handed it, or that of the `TryFrom` a `TryInto` stands on.
+pub(crate) fn blanket_into(proof: &Proof) -> Option<&Proof> {
+    let standard =
+        |proof: &Proof| matches!(proof.source, ProofSource::Standard | ProofSource::Builtin);
+    if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Into) {
+        return Some(proof);
+    }
+    if proof.trait_ref.trait_id == TraitId::Std(StdTrait::TryFrom) && standard(proof) {
+        return proof
+            .nested
+            .iter()
+            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Into));
+    }
+    None
+}
+
+/// Whether a cast makes the fallible conversion of a value of `source`: a scalar, or a `NonZero`.
+pub(crate) fn cast_scalar(source: &Type) -> bool {
+    let source = source.peel_references();
+    matches!(
+        source,
+        Type::Bool | Type::Char | Type::Int(_) | Type::Float(_)
+    ) || held_integer(source).is_some()
 }

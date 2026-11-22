@@ -2,7 +2,7 @@
 
 pub(crate) mod c_strs;
 mod clones;
-mod conversions;
+pub(crate) mod conversions;
 mod defaults;
 pub(crate) mod env;
 pub(crate) mod fixed;

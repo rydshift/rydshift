@@ -48,6 +48,7 @@ use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::calls::handed_glue::hands_drop_glue;
+use super::calls::records::conversions::{blanket_into, cast_scalar};
 use super::calls::shunted::shunted;
 use super::calls::string::StringCall;
 use super::expressions::comparisons::ComparisonCall;
@@ -414,6 +415,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(target) = result_arguments.first() else {
                     return self.rejected(span, "rydshift: TryFrom result has no success type");
                 };
+                // The impl of every type by its `Into`, where no cast of a scalar makes it.
+                if !cast_scalar(&argument.ty)
+                    && let Some(into) = impls.iter().find_map(blanket_into)
+                {
+                    return self
+                        .tried_by_into(into, value, span)
+                        .unwrap_or_else(|| self.js.undefined());
+                }
                 self.try_cast(value, &argument.ty, target, span)
             }
             StdItem::Num(NumFunction::Method(numeric, method)) => self
