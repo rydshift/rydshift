@@ -380,7 +380,7 @@ impl SwiftCodegen<'_> {
             source,
             associated: source_associated,
             bound_index,
-            supertraits: _,
+            ..
         } = &proof.source
             && matches!(source.trait_ref.trait_id, TraitId::User(_))
         {

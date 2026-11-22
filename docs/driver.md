@@ -130,7 +130,11 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     `Self: Sized`, so object back ends omit it from the vtable, and instantiates one an impl
     omits from its trait's default and selects the proofs of the default's bounds, a default
     generic over parameters of its own with those moved past the impl's, each named as the
-    associated type's (`Resolver::following`); an impl's
+    associated type's (`Resolver::following`). The bounds of a value of an associated type,
+    written or taken by default, are proved in the impl's environment with what the type
+    declares of its own parameters, as rustc checks them, each handed past the impl's bounds
+    (`body/proofs/associated_own.rs`), and a use of the type proves those at the arguments it
+    gives them. An impl's
     trait-bound proof list retains an empty place for each concrete bound that needs no
     dictionary, so it remains aligned with the trait declaration. A direct call of a trait impl
     records the layouts needed by its impl record first, then its selected function and the

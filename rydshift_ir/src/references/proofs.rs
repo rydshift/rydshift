@@ -14,7 +14,12 @@ pub(super) fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
         ProofSource::Local(symbol) => {
             symbols.symbol(*symbol);
         }
-        ProofSource::AssociatedTypeBound { source, .. } => proof_symbols(source, symbols),
+        ProofSource::AssociatedTypeBound { source, own, .. } => {
+            proof_symbols(source, symbols);
+            for proof in own.iter().flatten() {
+                proof_symbols(proof, symbols);
+            }
+        }
         ProofSource::Standard
         | ProofSource::Builtin
         | ProofSource::EnclosingBound { .. }

@@ -81,6 +81,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                 has_own_generics: generic_over_values(tcx, associated.def_id),
                 requires_sized_self: tcx.generics_require_sized_self(associated.def_id),
                 bounds: associated_item_bounds(resolver, associated.def_id),
+                own_bounds: resolver.generics(associated.def_id).bounds,
                 projections: associated_item_projections(resolver, associated.def_id),
                 default: associated.defaultness(tcx).has_value().then(|| {
                     resolver.resolve_type(

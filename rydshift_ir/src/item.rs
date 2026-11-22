@@ -234,6 +234,10 @@ pub struct AssociatedTypeDeclaration {
     /// `Self: Sized`.
     pub requires_sized_self: bool,
     pub bounds: Vec<TraitRef>,
+    /// The bounds it declares of its own parameters, `U: Debug` of `type Pair<U> where U: Debug`,
+    /// with the records they imply: the record of each of `bounds` an impl gives is made of the
+    /// records of these, which a use of the type hands at the arguments it gives its parameters.
+    pub own_bounds: Vec<TraitRef>,
     /// What its bounds fix their own associated types as: `Item = u8` of
     /// `type Bytes: Iterator<Item = u8>`.
     pub projections: Vec<ProjectionEquality>,

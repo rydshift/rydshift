@@ -376,11 +376,21 @@ impl SwiftCodegen<'_> {
             ProofSource::EnclosingBound { index, supertraits } => {
                 self.enclosing_witness(*index, supertraits, span)
             }
+            // A record of a type generic over parameters of its own is made of their records,
+            // which no protocol's associated type can be.
+            ProofSource::AssociatedTypeBound { own, .. } if own.iter().any(Option::is_some) => {
+                self.error(
+                    span,
+                    "rydshift: an associated type generic over parameters of its own, reached through a type parameter, which a Swift protocol cannot declare",
+                );
+                None
+            }
             ProofSource::AssociatedTypeBound {
                 source,
                 associated,
                 bound_index,
                 supertraits,
+                own: _,
             } => self.associated_bound_witness(source, associated, *bound_index, supertraits, span),
             // An async block's future, one of what Swift awaits and a `dyn Future` are the
             // runtime's, polled by its own `poll`.

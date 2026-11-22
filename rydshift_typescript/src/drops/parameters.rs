@@ -216,6 +216,14 @@ impl<'a> TsCodegen<'_, 'a> {
             .associated_types
             .iter()
             .find(|declared| declared.id == *associated)?;
+        // A record of a type generic over parameters of its own is made of records of theirs,
+        // which only a proof of the use hands.
+        if !self
+            .associated_own_dictionaries(declared, 0, &Clone::clone)
+            .is_empty()
+        {
+            return None;
+        }
         let position = declared
             .bounds
             .iter()

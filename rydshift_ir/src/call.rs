@@ -288,6 +288,11 @@ pub enum ProofSource {
         associated: AssociatedTypeId,
         bound_index: usize,
         supertraits: Vec<TraitId>,
+        /// The proof of each bound the associated type declares of its own parameters
+        /// (`AssociatedTypeDeclaration::own_bounds`), at the arguments the projection gives them,
+        /// none for a marker: what the record's member of a type generic over parameters of its
+        /// own is handed.
+        own: Vec<Option<Proof>>,
     },
     Vtable {
         supertraits: Vec<TraitId>,

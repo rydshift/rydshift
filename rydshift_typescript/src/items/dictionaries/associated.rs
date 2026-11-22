@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::{TSSignature, TSType};
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::super::super::TsCodegen;
@@ -34,6 +35,28 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js
                 .optional_property_signature(&self.associated_drop_member_name(associated)?, glue),
         )
+    }
+
+    /// The dictionary parameters a record's member of a bound of `declaration`, a type generic
+    /// over parameters of its own, takes of the bounds it declares of them, each with its place
+    /// among those bounds, the parameter's index `first` past it, and each bound as `at` writes it.
+    /// None where it declares none with a dictionary, and the member is the record itself.
+    pub(crate) fn associated_own_dictionaries(
+        &self,
+        declaration: &AssociatedTypeDeclaration,
+        first: usize,
+        at: &dyn Fn(&TraitRef) -> TraitRef,
+    ) -> Vec<(usize, JsParam<'a>)> {
+        declaration
+            .own_bounds
+            .iter()
+            .enumerate()
+            .filter(|(_, bound)| self.bound_dictionary(0, bound).is_some())
+            .filter_map(|(place, bound)| {
+                let parameter = self.dictionary_parameter(first.checked_add(place)?, &at(bound))?;
+                Some((place, parameter))
+            })
+            .collect()
     }
 
     pub(crate) fn associated_bound_member_name(

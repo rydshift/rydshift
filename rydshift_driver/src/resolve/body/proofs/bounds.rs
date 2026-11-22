@@ -46,6 +46,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 associated,
                 bound_index,
                 supertraits,
+                own: self.associated_own_proofs(associated_def, alias.args, span),
             });
         }
         None
@@ -263,6 +264,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 self.resolver.with_implied_records(clauses, true)
             })
             .map(|(clause, _clause_span)| clause)
+            .chain(self.following.iter().copied())
             .collect()
     }
 }
@@ -388,7 +390,7 @@ fn associated_concrete_proofs<'tcx>(
     span: Span,
 ) -> Vec<Proof> {
     let tcx = resolver.tcx;
-    let cx = ProofCx::new(resolver, impl_id.to_def_id());
+    let cx = ProofCx::associated_value(resolver, impl_id, associated_declaration, args);
     cx.associated_runtime_clauses(associated_declaration, args)
         .into_iter()
         .map(|(_, bound, bound_span)| {

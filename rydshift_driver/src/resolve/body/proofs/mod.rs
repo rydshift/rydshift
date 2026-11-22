@@ -1,5 +1,6 @@
 //! Selection of the implementation evidence carried by calls.
 
+mod associated_own;
 pub(in crate::resolve) mod bounds;
 mod collections;
 mod copies;
@@ -36,6 +37,8 @@ struct ProofCx<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
     typing_env: TypingEnv<'tcx>,
     owner: DefId,
+    /// Bounds of an associated type's own parameters that hold past `owner`'s, handed after them.
+    following: Vec<rustc_middle::ty::Clause<'tcx>>,
 }
 
 impl<'r, 'tcx> ProofCx<'r, 'tcx> {
@@ -44,6 +47,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             resolver,
             typing_env: TypingEnv::post_analysis(resolver.tcx, owner),
             owner,
+            following: Vec::new(),
         }
     }
 
@@ -52,6 +56,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             resolver,
             typing_env,
             owner,
+            following: Vec::new(),
         }
     }
 

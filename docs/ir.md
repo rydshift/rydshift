@@ -51,6 +51,10 @@ the text of `mirror/island`'s sources.
     (`host/web/workers.rs`: `ClosureInstances`, `ValueInstances`), and the same of a linked
     crate's generic functions, matched by item path (`LinkedClosureInstances`,
     `LinkedValueInstances`).
+    An associated type's declaration lists the bounds it declares of its own parameters
+    (`own_bounds`), and a proof by a bound of the type (`ProofSource::AssociatedTypeBound`) the
+    proofs of those at the arguments its use gives them, of which an impl's record of the bound
+    is made.
     A call's `Proof` keeps both its selected concrete trait reference and, when it is handed to a
     generic callee, the callee's declaration-form reference. The latter preserves representation
     decisions that depend on whether a trait argument was declared as a type parameter. It also

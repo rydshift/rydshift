@@ -433,6 +433,16 @@ impl<'a> TsCodegen<'_, 'a> {
                         TraitId::User(symbol) => self.user_dictionary_type(symbol, &selected),
                         TraitId::Std(_) => self.std_dictionary_type(&selected),
                     };
+                    // A type generic over parameters of its own is a record of their records.
+                    let own = self.associated_own_dictionaries(associated, 0, &|own| {
+                        substitute_trait_ref(own, trait_item, bound)
+                    });
+                    let ty = if own.is_empty() {
+                        ty
+                    } else {
+                        let params = own.into_iter().map(|(_, parameter)| parameter).collect();
+                        self.js.ty_function(params, ty)
+                    };
                     Some((name, ty, true))
                 })
         });

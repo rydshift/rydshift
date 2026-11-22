@@ -70,7 +70,9 @@ the callee declares a type parameter for among them, each as the call's argument
 types show it (`expressions/calls/type_arguments.rs`); a call that cannot show one leaves them
 all to inference. An impl's record resolves what the impls of its trait's bounds fix their
 associated types at from their proofs, and the standard records of `Deref`, `Index` and
-`BuildHasherDefault` carry the glue of the associated type they fix.
+`BuildHasherDefault` carry the glue of the associated type they fix. A record's member of a
+bound of an associated type generic over parameters of its own, that declares bounds of them, is
+a function of their records, which a use hands from its proof (`calls/records/own.rs`).
 Slice joining and concatenation similarly dispatch generic parts through their selected
 `Borrow<str>` or `Borrow<[T]>` record before calling the text or vector runtime operation.
 Joining slices distinguishes a single-element separator from a slice separator, whose elements

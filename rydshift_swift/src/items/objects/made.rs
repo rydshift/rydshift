@@ -319,11 +319,13 @@ impl<'ir> Lowering<'ir, '_> {
                 associated,
                 bound_index,
                 supertraits,
+                own,
             } => ProofSource::AssociatedTypeBound {
                 source: source.clone(),
                 associated: associated.clone(),
                 bound_index: *bound_index,
                 supertraits: stepped(supertraits),
+                own: own.clone(),
             },
             ProofSource::Vtable { supertraits } => ProofSource::Vtable {
                 supertraits: stepped(supertraits),
