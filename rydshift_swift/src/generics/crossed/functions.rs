@@ -182,7 +182,8 @@ impl Lowering<'_, '_> {
     }
 
     /// `value`, a `&mut` of a place of `declared`, as one of the side `toward`: a `MutRef` that
-    /// reads the place crossed toward that side and writes it what it is handed crossed back.
+    /// reads the place crossed toward that side, each object of the runtime's in it a view of the
+    /// place's (`placed.rs`), and writes it what it is handed crossed back.
     pub(super) fn crossed_place(
         &mut self,
         value: SwiftExpression,
@@ -195,7 +196,7 @@ impl Lowering<'_, '_> {
         let place = self.settle(value, out);
         let (_, to) = self.sides(declared, instantiation, toward, span)?;
         let mut read = Vec::new();
-        let crossed = self.crossed(
+        let crossed = self.placed_value(
             place.clone().member("value"),
             declared,
             instantiation,

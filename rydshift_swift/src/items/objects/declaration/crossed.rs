@@ -33,9 +33,11 @@ use crate::items::objects::callables::callable_requirement;
 use crate::items::objects::layout::layout_requirement;
 use crate::items::objects::shape::{Inherited, ObjectShape, inherited_object, opened_object};
 use crate::items::objects::viewed::ViewForm;
+use crate::items::traits::erased_associated::erased_value;
 use crate::paths;
+use crate::runtime::Runtime;
 use crate::runtime::thrown::panic_type;
-use crate::swift::{Declaration, Expression, Generic, Requirement, Type as SwiftType};
+use crate::swift::{Declaration, Expression, Generic, Requirement, Statement, Type as SwiftType};
 
 /// What a crossed conformer is declared for: the trait, and how its methods with bounds of their
 /// own are handed their witnesses at the original's members.
@@ -64,6 +66,9 @@ pub(crate) enum Bounded {
 /// The stored original object of a crossed conformer, which its memberwise initializer takes
 /// first.
 pub(crate) const ORIGINAL: &str = "original";
+
+/// The runtime's `CrossedConformer` requirement, which gives the original object.
+const CROSSED_ORIGINAL: &str = "crossedOriginal";
 
 /// What crosses a trait object of a trait of the crate's: the conformer the module declares of
 /// it, generic at the side's then the original's type of each member, then at each of `slots` in
@@ -452,15 +457,27 @@ impl<'ir> SwiftCodegen<'ir> {
                 arguments: originals.map(|name| SwiftType::named(&name, &[])).collect(),
             })),
         }];
+        // Crossed back to the original's side, the conformer is the object it holds.
+        members.push(Declaration::Computed {
+            name: CROSSED_ORIGINAL.to_owned(),
+            ty: erased_value(),
+            get: vec![Statement::Return(Some(
+                Expression::SelfValue.member(ORIGINAL),
+            ))],
+            set: None,
+        });
         members.extend(declared.stored);
         members.extend(declared.functions);
         Some(Declaration::GenericStruct {
             name: crossed_object_name(index),
             generics,
-            conforms: vec![SwiftType::Named {
-                path: protocol,
-                arguments: Vec::new(),
-            }],
+            conforms: vec![
+                SwiftType::Named {
+                    path: protocol,
+                    arguments: Vec::new(),
+                },
+                Runtime::CrossedConformer.ty(Vec::new()),
+            ],
             requirements: declared.slot_requirements,
             members,
         })

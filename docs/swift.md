@@ -1018,9 +1018,16 @@ closures reaches it through the crossing each way (`crossed/adapters.rs`, `io/Io
 a writer lent mutably is a view of the caller's that shares its buffer, a mutable slice handed
 `inout` a view of the caller's elements, and a `&mut` of a vector, a deque or a box of anything
 but a callable, which is the object, a view of the other side's whose every change is made that
-one's too, each element that is one of those a view of its own (`crossed/placed.rs`, the runtime's
-`Placing.swift`); an element that holds another object of the runtime's crosses in no shape
-written yet. A collection lent mutably, or a map's or a tree's entry
+one's too (`crossed/placed.rs`, the runtime's `Placing.swift`). Each object of the runtime's an
+element holds is a view of its own: a vector, a deque or a box, a map or a set (`HashMapPlaced.swift`,
+`BTreeMapPlaced.swift`), whose keys, which nothing changes in place, are made each way, a box of an
+object of a trait of the crate's, which holds the crossed conformer of it, and each such object in
+a struct or an enum of the crate's, a tuple, an array, an option or a result, made again around
+them (`Crossing::Placed` in `crossed/adts.rs`); a place of a `&mut` crossed as a `MutRef` reads
+its value so. An object of the runtime's in a standard type made again around what it holds, a
+list or a heap, crosses in no shape written yet. A crossed conformer crossed back to its
+original's side is the object it holds (the runtime's `CrossedObject.made`), so an object a view
+holds is the one it was however often its changes are made its source's. A collection lent mutably, or a map's or a tree's entry
 handed, is a copy the original takes back as the call ends (a tree's entry at the same pair or edge
 of its copy), and an entry or a heap's guard given back of a copy is the entry of the same bucket,
 pair or edge, or the guard, of the caller's (`crossed/lent.rs`, `HashMapLent.swift`,

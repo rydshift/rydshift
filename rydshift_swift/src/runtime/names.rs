@@ -312,6 +312,8 @@ impl Runtime {
             Runtime::OwnedSlice => "OwnedSlice",
             Runtime::OwnedClone => "OwnedClone",
             Runtime::Cow => "Cow",
+            Runtime::CrossedConformer => "CrossedConformer",
+            Runtime::CrossedObject => "CrossedObject",
             Runtime::Bound => "Bound",
             Runtime::MutSlice => "MutSlice",
             Runtime::Option => "Option",

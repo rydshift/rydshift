@@ -15,7 +15,8 @@ use crate::body::Lowering;
 use crate::generics::callables::callable;
 use crate::generics::proofs::Taken;
 use crate::items::objects::{Bounded, CrossingWay, ORIGINAL, Slot, SlotKind};
-use crate::swift::{Argument, Cast, Expression as SwiftExpression, Type as SwiftType};
+use crate::runtime::Runtime;
+use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// What a crossing site meets where the body holds no proof of a method's own bounds at the object
 /// it crosses: the driver proves those of every object a body's values hold.
@@ -91,9 +92,10 @@ impl Lowering<'_, '_> {
             reached.push(to);
             originals.push(from);
         }
+        let object = self.fresh("object");
         let mut handed = vec![Argument {
             label: Some(ORIGINAL.to_owned()),
-            value,
+            value: SwiftExpression::name(&object),
         }];
         for each in &crossing.crossings {
             // What the conformer's closure crosses, a type of the callee's.
@@ -120,7 +122,7 @@ impl Lowering<'_, '_> {
                 value: made,
             });
         }
-        let (_, to) = self.sides(declared, instantiation, toward, span)?;
+        let (from, to) = self.sides(declared, instantiation, toward, span)?;
         reached.extend(originals);
         for slot in &crossing.slots {
             reached.push(self.slot_type(slot, proved, &members, instantiation, toward, span)?);
@@ -130,11 +132,20 @@ impl Lowering<'_, '_> {
             arguments: reached,
         })
         .call_with(handed);
-        Some(SwiftExpression::Cast {
-            value: Box::new(made),
-            ty: to,
-            cast: Cast::Up,
-        })
+        // A conformer crossed back to its original's side is the object it holds.
+        Some(Runtime::CrossedObject.value().member("made").call(vec![
+            value,
+            SwiftExpression::Closure {
+                params: vec![(object, from)],
+                throws: None,
+                output: to.clone(),
+                body: vec![Statement::Return(Some(SwiftExpression::Cast {
+                    value: Box::new(made),
+                    ty: to,
+                    cast: Cast::Up,
+                }))],
+            },
+        ]))
     }
 
     /// What the crossing site writes for `slot` of a crossed conformer, from `proved`, the proofs

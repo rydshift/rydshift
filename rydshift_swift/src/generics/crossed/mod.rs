@@ -36,6 +36,7 @@ use super::callables::Erased;
 use super::programs::ProgramCallable;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
+use crate::items::recast::Crossing;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::substituted::substituted;
@@ -430,7 +431,14 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 self.crossed_object_place(value, pointee, instantiation, span, out)
             }
-            Type::Adt(..) => self.crossed_struct(value, declared, instantiation, toward, span, out),
+            Type::Adt(..) => self.crossed_struct(
+                value,
+                declared,
+                (instantiation, Crossing::Moved),
+                toward,
+                span,
+                out,
+            ),
             Type::Std(..) => {
                 self.crossed_standard(value, declared, instantiation, toward, span, out)
             }

@@ -313,6 +313,9 @@ pub(crate) enum Runtime {
     Weak,
     Bound,
     Cow,
+    /// What a trait object's crossed conformer conforms to, which gives the object it holds.
+    CrossedConformer,
+    CrossedObject,
     OwnedClone,
     OwnedSlice,
     PhantomData,

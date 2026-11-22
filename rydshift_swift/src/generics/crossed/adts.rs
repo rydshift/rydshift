@@ -1,5 +1,7 @@
 //! A struct or an enum of the crate's crossing a call: made again of each of its fields crossed,
-//! as a move of it moves each field, an enum's of the variant it is.
+//! as a move of it moves each field, an enum's of the variant it is. One in a place both sides
+//! reach is made again of each field with each object of the runtime's in it a view of the
+//! other side's (`placed.rs`).
 
 use rydshift_ir::adt::{Adt, AdtKind, Fields, Variant};
 use rydshift_ir::generics::GenericParamId;
@@ -13,6 +15,7 @@ use crate::drops::KEPT_DESTRUCTOR;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::items::adts::{VARIANT, accessor};
 use crate::items::field_name;
+use crate::items::recast::Crossing;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
@@ -21,13 +24,14 @@ use crate::swift::{
 use crate::types::substituted::substituted;
 
 impl Lowering<'_, '_> {
-    /// `value`, of `declared`, a struct or an enum of the crate's, as the side `toward` holds it.
-    /// One that keeps its destructor keeps one that runs the original's over a view of itself.
+    /// `value`, of `declared`, a struct or an enum of the crate's, as the side `toward` holds it,
+    /// each field crossing as `crossing` says. One that keeps its destructor keeps one that runs
+    /// the original's over a view of itself.
     pub(super) fn crossed_struct(
         &mut self,
         value: SwiftExpression,
         declared: &Type,
-        instantiation: &Instantiation,
+        (instantiation, crossing): (&Instantiation, Crossing),
         toward: Toward,
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -50,17 +54,17 @@ impl Lowering<'_, '_> {
         };
         // A struct met again inside itself, as a chain holds the rest of the chain, crosses
         // through the local function its outer crossing declares.
-        if let Some(recurring) = self
-            .struct_crossings
-            .iter_mut()
-            .find(|crossing| crossing.declared == *declared && crossing.toward == toward)
-        {
+        if let Some(recurring) = self.struct_crossings.iter_mut().find(|recurring| {
+            recurring.declared == *declared
+                && recurring.toward == toward
+                && recurring.crossing == crossing
+        }) {
             recurring.recurs = true;
-            return Some(
-                SwiftExpression::name(&recurring.function)
-                    .call(vec![value])
-                    .tried(),
-            );
+            let called = SwiftExpression::name(&recurring.function).call(vec![value]);
+            return Some(match crossing {
+                Crossing::Moved => called.tried(),
+                Crossing::Placed => called,
+            });
         }
         let (from, to) = self.sides(declared, instantiation, toward, span)?;
         let parameter = self.fresh("crossing");
@@ -68,6 +72,7 @@ impl Lowering<'_, '_> {
         self.struct_crossings.push(StructCrossing {
             declared: declared.clone(),
             toward,
+            crossing,
             function: function.clone(),
             recurs: false,
         });
@@ -88,7 +93,7 @@ impl Lowering<'_, '_> {
         let made = kept.and_then(|kept| {
             self.crossed_shape(
                 SwiftExpression::name(&parameter),
-                (adt, shape, arguments, &to, kept),
+                (adt, shape, arguments, &to, kept, crossing),
                 instantiation,
                 toward,
                 span,
@@ -110,6 +115,11 @@ impl Lowering<'_, '_> {
             return Some(made);
         }
         body.push(Statement::Return(Some(made)));
+        // A view's crossing calls nothing that throws, as the view calls it where nothing may.
+        let throws = match crossing {
+            Crossing::Moved => Some(panics()),
+            Crossing::Placed => None,
+        };
         out.push(Statement::Local(Function {
             name: function.clone(),
             is_static: false,
@@ -121,12 +131,17 @@ impl Lowering<'_, '_> {
                 inout: false,
                 escaping: false,
             }],
-            throws: Some(panics()),
+            throws: throws.clone(),
             output: to,
             requirements: Vec::new(),
             body: Some(body),
         }));
-        Some(SwiftExpression::name(&function).call(vec![value]).tried())
+        let called = SwiftExpression::name(&function).call(vec![value]);
+        Some(if throws.is_some() {
+            called.tried()
+        } else {
+            called
+        })
     }
 
     /// `held`, of `adt`'s `shape` at `arguments`, made again as `to` of its fields crossed: a
@@ -135,7 +150,7 @@ impl Lowering<'_, '_> {
     fn crossed_shape(
         &mut self,
         held: SwiftExpression,
-        (adt, shape, arguments, to, kept): Shape<'_>,
+        (adt, shape, arguments, to, kept, crossing): Shape<'_>,
         instantiation: &Instantiation,
         toward: Toward,
         span: SpanId,
@@ -145,7 +160,7 @@ impl Lowering<'_, '_> {
             let variant = shape.variants.first()?;
             let fields = self.crossed_fields(
                 held,
-                (adt, variant, arguments, AdtKind::Struct),
+                (adt, variant, arguments, AdtKind::Struct, crossing),
                 instantiation,
                 toward,
                 span,
@@ -165,7 +180,7 @@ impl Lowering<'_, '_> {
             let mut arm = Vec::new();
             let fields = self.crossed_fields(
                 held.clone(),
-                (adt, variant, arguments, AdtKind::Enum),
+                (adt, variant, arguments, AdtKind::Enum, crossing),
                 instantiation,
                 toward,
                 span,
@@ -231,6 +246,7 @@ impl Lowering<'_, '_> {
                 arguments,
                 from,
                 Some(SwiftExpression::name(&original)),
+                Crossing::Moved,
             ),
             instantiation,
             toward.back(),
@@ -248,6 +264,7 @@ impl Lowering<'_, '_> {
                 arguments,
                 to,
                 Some(dropped.clone().member(KEPT_DESTRUCTOR)),
+                Crossing::Moved,
             ),
             instantiation,
             toward,
@@ -300,11 +317,11 @@ impl Lowering<'_, '_> {
     }
 
     /// Each field of `held`, a struct of `adt`'s `variant` at `arguments`, crossed toward
-    /// `toward`, by its place among the fields.
+    /// `toward` as `crossing` says, by its place among the fields.
     fn crossed_fields(
         &mut self,
         held: SwiftExpression,
-        (adt, variant, arguments, kind): (&Adt, &Variant, &[Type], AdtKind),
+        (adt, variant, arguments, kind, crossing): (&Adt, &Variant, &[Type], AdtKind, Crossing),
         instantiation: &Instantiation,
         toward: Toward,
         span: SpanId,
@@ -329,7 +346,12 @@ impl Lowering<'_, '_> {
                 continue;
             }
             let part = substituted(&field.ty, &adt.generics.params, arguments);
-            let value = self.crossed(read, &part, instantiation, toward, span, out)?;
+            let value = match crossing {
+                Crossing::Moved => self.crossed(read, &part, instantiation, toward, span, out)?,
+                Crossing::Placed => {
+                    self.placed_value(read, &part, instantiation, toward, span, out)?
+                }
+            };
             // Swift's compiler crashes on a closure that throws `Panic` handed straight to a
             // property of a generic type: it is held in a constant of its type first.
             let (_, ty) = self.sides(&part, instantiation, toward, span)?;
@@ -346,13 +368,15 @@ impl Lowering<'_, '_> {
 }
 
 /// A struct or an enum of the crate's being made again: its type, the shape of its fields, its type
-/// arguments, the Swift type it is made as, and the destructor it keeps, where it keeps one.
+/// arguments, the Swift type it is made as, the destructor it keeps, where it keeps one, and how
+/// its fields cross.
 type Shape<'shape> = (
     &'shape Adt,
     &'shape Fields,
     &'shape [Type],
     &'shape SwiftType,
     Option<SwiftExpression>,
+    Crossing,
 );
 
 /// The argument a value that keeps its destructor is made with, which keeps `destructor`.
@@ -368,6 +392,7 @@ fn kept_argument(destructor: SwiftExpression) -> Argument {
 pub(crate) struct StructCrossing {
     declared: Type,
     toward: Toward,
+    crossing: Crossing,
     function: String,
     recurs: bool,
 }
