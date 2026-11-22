@@ -9,13 +9,17 @@ use crate::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 impl StdTrait {
     /// A trait whose object no call reaches into, which only holds and drops what it was made
-    /// of: a marker, or an operator, `Termination` or `IntoIterator`, whose methods take their
-    /// receiver by value, which an unsized value cannot be.
+    /// of: a marker, or an operator, `Termination`, `IntoIterator` or `SliceIndex`, whose methods
+    /// take their receiver by value, which an unsized value cannot be.
     pub const fn object_only_holds(self) -> bool {
         self.is_marker()
             || matches!(
                 self,
-                Self::Binary(_) | Self::Unary(_) | Self::Termination | Self::IntoIterator
+                Self::Binary(_)
+                    | Self::Unary(_)
+                    | Self::Termination
+                    | Self::IntoIterator
+                    | Self::SliceIndex
             )
     }
 

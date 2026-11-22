@@ -356,5 +356,6 @@ fn standard_object(trait_id: StdTrait) -> bool {
             | StdTrait::Termination
             | StdTrait::BuildHasher
             | StdTrait::IntoIterator
+            | StdTrait::SliceIndex
     )
 }
