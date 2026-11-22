@@ -7,6 +7,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
+use super::ERROR_SOURCE;
 use super::declaration::object_method_name;
 use super::shape::{Formatted, Inherited, Receiver};
 use super::standard_kinds::Standard;
@@ -274,7 +275,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let mut current = Some(own);
         let mut reached = base;
-        for step in steps {
+        for (position, step) in steps.iter().enumerate() {
             if let Some(formatted) = Formatted::of(*step) {
                 let Some(symbol) = current else {
                     self.module
@@ -312,6 +313,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: a supertrait a trait object does not hold");
                 return None;
             };
+            let last = position.saturating_add(1) == steps.len();
             reached = match supertrait.inherited {
                 Inherited::User(_) => reached,
                 Inherited::Any => reached.member("dynAny").call(Vec::new()),
@@ -322,13 +324,64 @@ impl<'ir> Lowering<'ir, '_> {
                         "borrowedIterator"
                     })
                     .call(Vec::new()),
+                // The object writes itself as its error does, so a formatting supertrait of the
+                // error is reached on the object itself.
+                Inherited::Error if !last => reached,
+                Inherited::Error => self.error_supertrait(reached, glue.take()),
             };
             current = match supertrait.inherited {
                 Inherited::User(inherited) => Some(inherited),
+                Inherited::Error => current,
                 Inherited::Any | Inherited::Iterator => None,
             };
         }
         Some(reached)
+    }
+
+    /// The `dyn Error` of `object`, written and sourced as the object is, retaining `glue` where
+    /// an owning object is upcast and otherwise dropping nothing.
+    fn error_supertrait(
+        &mut self,
+        object: SwiftExpression,
+        glue: Option<SwiftExpression>,
+    ) -> SwiftExpression {
+        let render = |lowering: &mut Self, method: &str| {
+            let formatter = lowering.fresh("formatter");
+            SwiftExpression::Closure {
+                params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
+                throws: Some(panics()),
+                output: Runtime::FmtResult.ty(Vec::new()),
+                body: vec![Statement::Return(Some(
+                    object
+                        .clone()
+                        .member(method)
+                        .call(vec![SwiftExpression::Name(formatter)])
+                        .tried(),
+                ))],
+            }
+        };
+        let display = render(self, "Display_fmt");
+        let debug = render(self, "Debug_fmt");
+        let source = SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panics()),
+            output: SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                arguments: vec![Runtime::DynError.ty(Vec::new())],
+            },
+            body: vec![Statement::Return(Some(
+                object.member(ERROR_SOURCE).call(Vec::new()).tried(),
+            ))],
+        };
+        let glue = glue.unwrap_or(SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panics()),
+            output: SwiftType::unit(),
+            body: Vec::new(),
+        });
+        Runtime::DynError
+            .value()
+            .call(vec![display, debug, source, glue])
     }
 
     /// The formatting supertrait object of `object`, retaining `glue` where an owning object is

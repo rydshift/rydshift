@@ -75,8 +75,10 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        // A trait object's vtable is the closures the object holds.
-        if matches!(proof.source, ProofSource::Vtable { .. }) {
+        // A trait object's vtable is the closures the object holds; a method bound of its own is
+        // called on the object's witness, handed the witnesses of its bounds as through a bound.
+        let vtable = matches!(proof.source, ProofSource::Vtable { .. });
+        if vtable && !self.module.object_method_bounded(proof, method) {
             let site = ObjectCallSite {
                 caller: call.caller,
                 arguments,
@@ -86,7 +88,11 @@ impl<'ir> Lowering<'ir, '_> {
             return self.object_call(method, proof, site, out);
         }
         let name = self.symbol_name(method, span)?;
-        let witness = self.module.witness_type(proof, span)?;
+        let witness = if vtable {
+            self.module.object_witness(proof, span)?
+        } else {
+            self.module.witness_type(proof, span)?
+        };
         let trait_item = match &call.item {
             CallItem::TraitMethod {
                 trait_id: TraitId::User(trait_symbol),

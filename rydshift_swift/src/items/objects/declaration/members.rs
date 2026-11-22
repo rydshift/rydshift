@@ -1,10 +1,14 @@
 //! The members of a trait object's conformer: the vtable's methods, each calling the impl's.
 
 use super::super::shape::{Inherited, ObjectMethod, ObjectShape, inherited_object};
-use super::support::{any_implementation, counted_receiver, format_implementation, receiver};
+use super::support::{
+    any_implementation, counted_receiver, error_source_implementation, format_implementation,
+    receiver,
+};
 use super::{Conformer, format_method_name, iterator, object_method_name, param, witness_value};
 use crate::SwiftCodegen;
 use crate::items::names::shim_name;
+use crate::items::objects::ERROR_SOURCE;
 use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Literal, Statement};
 use rydshift_ir::item::RequirementCaller;
@@ -30,6 +34,18 @@ impl<'ir> SwiftCodegen<'ir> {
         for method in &shape.methods {
             let name = object_method_name(&trait_name, &method.name);
             if !seen.insert(name) {
+                continue;
+            }
+            if method.bounded {
+                let trait_item = self.context.index.trait_item(shape.symbol)?;
+                members.push(Declaration::Function(self.bounded_conformer_method(
+                    method,
+                    trait_item,
+                    &trait_name,
+                    holder,
+                    witness,
+                    place,
+                )?));
                 continue;
             }
             members.push(Declaration::Function(self.conformer_method(
@@ -85,6 +101,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 Inherited::Iterator => {
                     iterator::conformer_members(shape, holder, inherited_witness, seen, members)?
                 }
+                Inherited::Error if seen.insert(ERROR_SOURCE.to_owned()) => {
+                    members.push(Declaration::Function(error_source_implementation(
+                        holder,
+                        inherited_witness,
+                    )));
+                }
+                Inherited::Error => {}
             }
         }
         Some(())

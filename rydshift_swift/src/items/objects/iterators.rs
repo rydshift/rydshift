@@ -8,8 +8,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::counted::{Counted, counted_of};
+use super::levels::{Holder, holder_of, level_reads};
 use super::made::{Pointer, pointer_of};
 use crate::body::Lowering;
+use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::iterators::Asked;
@@ -38,10 +40,7 @@ impl<'ir> Lowering<'ir, '_> {
             return self.counted_iterator_object(source, &counted, &proofs, span);
         }
         let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
-            return self.module.unsupported(
-                Some(span),
-                "a `dyn Iterator` held other than right behind a box or a `&mut`",
-            );
+            return self.fielded_iterator_object(operand, &proofs, ty, span, out);
         };
         match pointer {
             Pointer::Boxed => {
@@ -69,6 +68,100 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
         }
+    }
+
+    /// `operand`, a pointer to a struct of the crate's whose last field holds an iterator, as the
+    /// pointer `ty` of the struct made again around the `dyn Iterator` of it (`levels.rs`). A box
+    /// owns the iterator it moves into, which drops what it owns as the box drops; through a
+    /// `&mut` or an `Rc` it steps the field where it is.
+    fn fielded_iterator_object(
+        &mut self,
+        operand: &'ir Expression,
+        proofs: &[Proof],
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let Some((holder, source, target)) = holder_of(&operand.ty, ty) else {
+            return self.module.unsupported(
+                Some(span),
+                "a `dyn Iterator` held other than behind a box, a reference or an `Rc`, or a struct of the crate's behind one",
+            );
+        };
+        let (levels, concrete, _) = self.module.fielded_levels(source, target, span)?;
+        let value = self.value(operand, out)?;
+        let value = self.spill_typed(value, &operand.ty, span, out)?;
+        match holder {
+            Holder::Shared => {
+                let (reads, leaf) = level_reads(&levels, value);
+                let iterator = if yielded(&concrete).is_some() {
+                    leaf
+                } else {
+                    let borrowed = Type::Reference {
+                        mutable: false,
+                        pointee: Box::new(concrete.clone()),
+                    };
+                    self.iterator_asked(leaf, &borrowed, proofs, Asked::ByObject, span)?
+                };
+                self.rebuilt_levels(&levels, &reads, iterator, span)
+            }
+            Holder::Boxed => {
+                let (reads, leaf) = level_reads(&levels, value.member("value"));
+                let iterator =
+                    self.iterator_asked(leaf, &concrete, proofs, Asked::ByObject, span)?;
+                let made = self.rebuilt_levels(&levels, &reads, iterator, span)?;
+                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![made]))
+            }
+            Holder::Mutable => {
+                let place = value.member("value");
+                let (reads, leaf) = level_reads(&levels, place.clone());
+                let iterator = self.lent_iterator(leaf, &concrete, proofs, span)?;
+                let made = self.rebuilt_levels(&levels, &reads, iterator, span)?;
+                self.written_levels(&levels, made, place, target, span)
+            }
+            Holder::Counted => {
+                let place = self.fresh("place");
+                let (reads, leaf) = level_reads(
+                    &levels,
+                    SwiftExpression::Name(place.clone()).member("value"),
+                );
+                let iterator = self.lent_iterator(leaf, &concrete, proofs, span)?;
+                let made = self.rebuilt_levels(&levels, &reads, iterator, span)?;
+                let making = SwiftExpression::Closure {
+                    params: vec![(place, Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
+                    throws: None,
+                    output: self.ty(target, span)?,
+                    body: vec![Statement::Return(Some(made))],
+                };
+                Some(value.member("unsized").call(vec![making]))
+            }
+        }
+    }
+
+    /// The iterator object that steps `leaf`, a place of `concrete`, where it is: the iterator
+    /// itself where it is the runtime's, which changes in place, and otherwise its impl's stepping
+    /// of the `&mut` of the place.
+    fn lent_iterator(
+        &mut self,
+        leaf: SwiftExpression,
+        concrete: &Type,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        if yielded(concrete).is_some() {
+            return Some(leaf);
+        }
+        let lent = if mutable_reference_is_object(concrete) {
+            leaf
+        } else {
+            let written = self.fresh("written");
+            mut_ref(leaf, self.ty(concrete, span)?, written)
+        };
+        let borrowed = Type::Reference {
+            mutable: true,
+            pointee: Box::new(concrete.clone()),
+        };
+        self.iterator_asked(lent, &borrowed, proofs, Asked::ByObject, span)
     }
 
     /// An `Rc` of an iterator, alone or in a cell or a lock, or a box of a cell or a lock of one,

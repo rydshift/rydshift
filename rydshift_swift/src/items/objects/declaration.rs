@@ -1,8 +1,10 @@
 //! The existential protocol of a trait object and its witness-generic conformers.
 
+mod bounded;
 mod formatting;
 mod iterator;
 mod members;
+mod std_witnesses;
 mod supertraits;
 mod support;
 mod witness;
@@ -15,9 +17,10 @@ use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
+use self::std_witnesses::{any_witness, error_witness, format_witness};
 use self::support::{
     ObjectIterator, any_requirement, counted_receiver, drop_implementation, drop_requirement,
-    format_requirement, format_witness, glue_type, iterator_requirement,
+    error_source_requirement, format_requirement, glue_type, iterator_requirement,
 };
 use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirement};
 use super::shape::{
@@ -157,6 +160,12 @@ impl<'ir> SwiftCodegen<'ir> {
         for formatted in &shape.formats {
             namespace_members.push(format_witness(*formatted, &object, shape));
         }
+        if shape.errors {
+            namespace_members.push(error_witness(&object, shape));
+        }
+        if self.object_holds_any(shape) {
+            namespace_members.push(any_witness(&object, shape));
+        }
         Some(vec![
             protocol,
             Declaration::Namespace {
@@ -215,6 +224,13 @@ impl<'ir> SwiftCodegen<'ir> {
             })
             .collect::<Vec<_>>();
         for method in &shape.methods {
+            if method.bounded {
+                let trait_item = self.context.index.trait_item(shape.symbol)?;
+                members.push(Declaration::Function(
+                    self.bounded_object_requirement(method, trait_item, trait_name, place)?,
+                ));
+                continue;
+            }
             let signature = self.vtable_signature(method, shape, opened, Some(place))?;
             let (generics, mut params) = counted_receiver(method.receiver);
             params.extend(
@@ -251,6 +267,13 @@ impl<'ir> SwiftCodegen<'ir> {
             .any(|supertrait| matches!(supertrait.inherited, Inherited::Any))
         {
             members.push(Declaration::Function(any_requirement()));
+        }
+        if shape
+            .supertraits
+            .iter()
+            .any(|supertrait| matches!(supertrait.inherited, Inherited::Error))
+        {
+            members.push(Declaration::Function(error_source_requirement()));
         }
         if let Some(item) = iterator::item(shape) {
             for made_iterator in ObjectIterator::ALL {

@@ -1,0 +1,107 @@
+//! The bounds a trait declares on its associated types, which a trait object's witness of the
+//! trait names: each is a type the witness is generic at, which whoever names the witness gives
+//! from the proofs the object's vtable proof carries, in the order the trait declares them.
+
+use rydshift_ir::generics::{ProjectionEquality, TraitRef};
+use rydshift_ir::types::{TraitObject, Type};
+
+use super::{ObjectMember, ObjectShape, fixing};
+use crate::SwiftCodegen;
+
+/// A bound an associated type of a trait object's trait declares, which the impl's witness names.
+pub(crate) struct AssociatedBound<'ir> {
+    /// The associated type's position among the object's.
+    pub(crate) associated: usize,
+    /// The bound's position among the associated type's.
+    pub(crate) position: usize,
+    /// The bound's proof's position among those the vtable proof carries.
+    pub(crate) proved: usize,
+    pub(crate) bound: &'ir TraitRef,
+    pub(crate) projections: &'ir [ProjectionEquality],
+}
+
+impl<'ir> SwiftCodegen<'ir> {
+    /// The bounds of the associated types of `shape`'s trait, those a witness names, and, apart,
+    /// each bound by a protocol of Swift's, which the type itself conforms to.
+    pub(crate) fn object_associated_bounds(
+        &self,
+        shape: &ObjectShape<'ir>,
+    ) -> Option<Vec<AssociatedBound<'ir>>> {
+        let trait_item = self.context.index.trait_item(shape.symbol)?;
+        let mut bounds = Vec::new();
+        let mut proved = 0usize;
+        for declared in trait_item
+            .associated_types
+            .iter()
+            .filter(|declared| !declared.requires_sized_self)
+        {
+            let associated = shape.associated.iter().position(|associated| {
+                matches!(&associated.id, ObjectMember::Associated(id) if *id == declared.id)
+            });
+            for (position, bound) in declared.bounds.iter().enumerate() {
+                if let Some(associated) = associated
+                    && (self.witnessed(bound) || self.direct_protocol(bound.trait_id).is_some())
+                {
+                    bounds.push(AssociatedBound {
+                        associated,
+                        position,
+                        proved,
+                        bound,
+                        projections: &declared.projections,
+                    });
+                }
+                proved = proved.checked_add(1)?;
+            }
+        }
+        Some(bounds)
+    }
+
+    /// `bound`, of an associated type of `shape`'s trait, at the types `object` fixes, the trait
+    /// object itself where it names `Self`, and what its projections fix at the same.
+    pub(crate) fn fixed_object_bound(
+        &self,
+        shape: &ObjectShape<'_>,
+        object: &TraitObject,
+        bound: &AssociatedBound<'_>,
+    ) -> (TraitRef, Vec<ProjectionEquality>) {
+        let fixed = |ty: &Type| {
+            fixing(ty, shape.symbol, &shape.associated, object).replaced(&|part| match part {
+                Type::Parameter(parameter) if parameter.is_self => {
+                    Some(Type::TraitObject(Box::new(object.clone())))
+                }
+                Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::TraitObject(_)
+                | Type::Host(_) => None,
+            })
+        };
+        let trait_ref = TraitRef {
+            trait_id: bound.bound.trait_id,
+            self_ty: fixed(&bound.bound.self_ty),
+            arguments: bound.bound.arguments.iter().map(fixed).collect(),
+        };
+        let projections = bound
+            .projections
+            .iter()
+            .map(|equality| ProjectionEquality {
+                projection: fixed(&equality.projection),
+                value: fixed(&equality.value),
+            })
+            .collect();
+        (trait_ref, projections)
+    }
+}

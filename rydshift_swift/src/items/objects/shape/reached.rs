@@ -3,6 +3,7 @@
 
 use super::{Inherited, ObjectShape, ShapeRefusal};
 use crate::SwiftCodegen;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -22,6 +23,34 @@ impl<'ir> SwiftCodegen<'ir> {
         }
     }
 
+    /// Whether `method`, which `proof` proves the impl of by a trait object's vtable, declares
+    /// bounds of its own, whose witnesses it is handed through the object's witness.
+    pub(crate) fn object_method_bounded(&self, proof: &Proof, method: SymbolId) -> bool {
+        let TraitId::User(called) = proof.trait_ref.trait_id else {
+            return false;
+        };
+        self.object_shape(called).is_ok_and(|shape| {
+            shape
+                .methods
+                .iter()
+                .any(|held| held.method.symbol == method && held.bounded)
+        })
+    }
+
+    /// Whether `Any` is a supertrait of `shape`'s trait, directly or through one of the crate's.
+    pub(crate) fn object_holds_any(&self, shape: &ObjectShape<'_>) -> bool {
+        shape
+            .supertraits
+            .iter()
+            .any(|supertrait| match supertrait.inherited {
+                Inherited::Any => true,
+                Inherited::User(symbol) => self
+                    .object_shape(symbol)
+                    .is_ok_and(|inherited| self.object_holds_any(&inherited)),
+                Inherited::Iterator | Inherited::Error => false,
+            })
+    }
+
     /// Whether a trait object of the trait `symbol` calls a method of the value it is made of.
     pub(crate) fn object_reads(&self, symbol: SymbolId) -> bool {
         self.object_shape(symbol).is_ok_and(|shape| {
@@ -32,7 +61,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     .iter()
                     .any(|supertrait| match supertrait.inherited {
                         Inherited::User(symbol) => self.object_reads(symbol),
-                        Inherited::Any | Inherited::Iterator => true,
+                        Inherited::Any | Inherited::Iterator | Inherited::Error => true,
                     })
         })
     }

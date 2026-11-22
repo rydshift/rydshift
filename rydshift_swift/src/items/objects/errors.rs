@@ -7,6 +7,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
+use super::ERROR_SOURCE;
 use super::made::{Made, Making, Pointer, shared_receiver};
 use super::standard::Principal;
 use super::standard_kinds::Standard;
@@ -19,6 +20,8 @@ use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as Sw
 enum Sourced {
     /// A trait object's, which the object was made with.
     Object,
+    /// A trait object's of a trait of the crate's, whose protocol gives it.
+    UserObject,
     /// The impl's own `source`, of its witness.
     Witness(SwiftType),
     /// The trait's default, which gives none.
@@ -125,6 +128,14 @@ impl<'ir> Lowering<'ir, '_> {
     /// How `Error::source` of the error `proof` is of is reached.
     fn sourced(&self, proof: &Proof, span: SpanId) -> Option<Sourced> {
         match &proof.source {
+            ProofSource::Vtable { .. }
+                if matches!(
+                    &proof.trait_ref.self_ty,
+                    Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_))
+                ) =>
+            {
+                Some(Sourced::UserObject)
+            }
             ProofSource::Vtable { .. } => Some(Sourced::Object),
             ProofSource::Local(symbol) => Some(if self.writes_source(*symbol, span)? {
                 Sourced::Witness(self.module.witness_type(proof, span)?)
@@ -164,6 +175,10 @@ impl<'ir> Lowering<'ir, '_> {
                 .member("source")
                 .call(Vec::new())
                 .tried(),
+            Sourced::UserObject => shared_receiver(made)
+                .member(ERROR_SOURCE)
+                .call(Vec::new())
+                .tried(),
             Sourced::Witness(witness) => SwiftExpression::TypeName(witness)
                 .member("source")
                 .call(vec![shared_receiver(made)])
@@ -199,6 +214,11 @@ impl<'ir> Lowering<'ir, '_> {
         let value = self.value(receiver, out)?;
         Some(match sourced {
             Sourced::Object => value.member("source").call(Vec::new()).tried(),
+            Sourced::UserObject => self
+                .object_base(Some(&receiver.ty), value, span)?
+                .member(ERROR_SOURCE)
+                .call(Vec::new())
+                .tried(),
             Sourced::Witness(witness) => SwiftExpression::TypeName(witness)
                 .member("source")
                 .call(vec![value])

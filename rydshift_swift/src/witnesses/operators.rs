@@ -106,6 +106,12 @@ impl Operation {
 }
 
 /// The name of the trait that overloads `op`.
+/// The name of the operator trait `trait_id`, which names its witness in the namespace of a
+/// type: `Add`, `Neg`.
+pub(crate) fn operator_name(trait_id: TraitId) -> Option<String> {
+    Operation::of(trait_id).and_then(Operation::name)
+}
+
 /// The name of the compound assignment of `op`, which names its witness in the namespace of a
 /// type: `AddAssign`.
 pub(crate) fn assign_name(op: BinaryOp) -> Option<String> {

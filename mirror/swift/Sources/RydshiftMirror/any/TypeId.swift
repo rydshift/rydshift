@@ -106,10 +106,17 @@ public protocol TypeIdentity {
     static func id() -> TypeId
 }
 
-/// `Any` of `Value`: the identity of its type.
+/// `Any` of `Value`: the identity of its type, and `type_id` of a value of it, which is the same
+/// but where `Value` is a trait object, whose vtable gives the identity of the value it was made
+/// of.
 public protocol AnyWitness {
     associatedtype Value
     static func typeId() -> TypeId
+    static func typeId(of value: Value) -> TypeId
+}
+
+extension AnyWitness {
+    public static func typeId(of value: Value) -> TypeId { typeId() }
 }
 
 /// `impl<T: 'static + ?Sized> Any for T` of a type the program names, whose identity `Identity`
@@ -205,6 +212,16 @@ public struct DynAny {
 }
 
 extension DynAny {
+    /// `Any` of `dyn Any`, whose own identity `Identity` gives: `type_id` of one is that of the
+    /// value it was made of.
+    public enum Vtable<Identity: AnyWitness>: AnyWitness {
+        public typealias Value = DynAny
+
+        public static func typeId() -> TypeId { Identity.typeId() }
+
+        public static func typeId(of value: DynAny) -> TypeId { value.typeId() }
+    }
+
     /// `impl Debug for dyn Any`, which writes nothing of the value.
     public enum Debug: DebugWitness {
         public typealias Value = DynAny

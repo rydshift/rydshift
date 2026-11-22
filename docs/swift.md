@@ -246,8 +246,18 @@ each with the drop glue of a value it owns, and a `dyn Iterator`
 the runtime's `Iter` of its items, whether boxed, borrowed mutably or shared, or held by an
 `Rc` alone or in a `RefCell`, whose allocation and borrow flag remain shared). Calling
 `Any::type_id` on another standard trait object dispatches statically and identifies that object
-type rather than its concrete value. One held in the last field of a struct of the crate's makes
-the struct again around it (`items/objects/fields.rs`), and a `self: Box<Self>` method is handed
+type rather than its concrete value. One held in the last field of a struct of the crate's, or a
+struct nested there, makes the struct again around it, behind a box, a reference or an `Rc`
+(`items/objects/levels.rs`, `fields.rs`, and `iterators.rs` for a `dyn Iterator`); behind a `&mut`
+the struct is a `MutRef` that makes it again each time it is read and writes its other fields back
+to the value it was made of. An operator's object (`dyn Neg<Output = i32>`) is a `DynAuto`, whose
+impl of its operator generic code is handed is the runtime's, never called, as Rust applies no
+operator to an unsized value (`ops/DynOperators.swift`). `Any` of a `dyn Any` is the runtime's
+`DynAny.Vtable`, and of an object whose trait has `Any` as a supertrait its namespace's
+`AnyVtable`, each generic at the identity of the object's type, which the vtable proof carries
+last: `TypeId::of` of it gives that, and `type_id` of a value, which generic code asks of the
+witness (`AnyWitness.typeId(of:)`), the identity of the value the object was made of. A
+`self: Box<Self>` method is handed
 the box it was made of. A pin is what it pins, so a method taking `Pin<&mut Self>`, `Pin<&Self>`
 or `Pin<Box<Self>>` is held as one taking the pointer it pins. A mutable projection of a
 `Pin<Box<T>>` is a `MutRef` over the box's value, so writes keep the box as their place. An object of a trait with
@@ -262,6 +272,10 @@ of `Error::source` through `Box` and `Arc` use the held error's witness, includi
 holds a concrete error or an `Arc` holds an erased one.
 Upcasting a user trait object to its `Debug` or `Display` supertrait makes the corresponding
 runtime object from the vtable's formatting entry and retains the owned object's drop entry.
+An `Error` supertrait makes `Display` and `Debug` the object's own formatting, reached through
+the impl's `Error` witness, and adds `Error_source` to the object protocol; the object's namespace
+declares its `Error` witness, which generic code bound by `Error` and the object's own witness
+are handed, and an upcast to `dyn Error` makes the runtime's `DynError` of the object.
 Upcasting a `dyn Error` to either formatting supertrait does the same from the runtime error
 object's `Debug` or `Display` witness. An upcast held by an `Rc` makes the supertrait object
 through the same allocation and counts, retaining the source object's drop entry where the
@@ -269,6 +283,11 @@ supertrait is a formatting object.
 An `Iterator` supertrait adds its fixed `Item` and borrowed and owning iterator views to the
 object protocol. Direct iterator calls and upcasts use those views and the impl's inherited
 iterator witness.
+The object's witness is generic at the impl of each bound its trait declares on an associated
+type (`ObjectAssociatedBound<index>_<position>`, `shape/bounds.rs`), which the vtable proof carries
+in the order the trait declares them, at the types the object fixes; the witness of a supertrait
+whose associated types are bound is not declared, as only an object of that trait is handed what
+it is generic at.
 Associated types fixed by the object are primary associated types of
 its protocol, including the fixed type parameters and associated types of a user supertrait;
 one declared with `where Self: Sized` is absent from the object as Rust requires,

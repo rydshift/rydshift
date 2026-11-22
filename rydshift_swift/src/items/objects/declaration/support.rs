@@ -2,12 +2,12 @@
 
 use super::{COUNTED, GLUE, Holder, VALUE_FIELD, format_method_name, param, witness_value};
 use crate::drops::glues::VALUE;
+use crate::items::objects::ERROR_SOURCE;
 use crate::items::objects::shape::{Formatted, Receiver};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
-    Argument, Declaration, Expression, Function as SwiftFunction, Generic, Param, Statement,
-    Type as SwiftType,
+    Argument, Expression, Function as SwiftFunction, Generic, Param, Statement, Type as SwiftType,
 };
 
 pub(super) fn glue_type() -> SwiftType {
@@ -192,6 +192,36 @@ pub(super) fn any_implementation(holder: Holder, witness: SwiftType) -> SwiftFun
     function
 }
 
+pub(super) fn error_source_requirement() -> SwiftFunction {
+    SwiftFunction {
+        name: ERROR_SOURCE.to_owned(),
+        is_static: false,
+        generics: Vec::new(),
+        params: Vec::new(),
+        throws: Some(panics()),
+        output: SwiftType::Named {
+            path: vec!["Swift".to_owned(), "Optional".to_owned()],
+            arguments: vec![Runtime::DynError.ty(Vec::new())],
+        },
+        requirements: Vec::new(),
+        body: None,
+    }
+}
+
+/// The source of the value `holder` holds, by `witness`, the impl of `Error` its impl stands on.
+pub(super) fn error_source_implementation(holder: Holder, witness: SwiftType) -> SwiftFunction {
+    let called_on = receiver(holder, Receiver::Shared, witness_value(&witness))
+        .unwrap_or(Expression::SelfValue.member(VALUE_FIELD));
+    let mut function = error_source_requirement();
+    function.body = Some(vec![Statement::Return(Some(
+        Expression::TypeName(witness)
+            .member("source")
+            .call(vec![called_on])
+            .tried(),
+    ))]);
+    function
+}
+
 pub(super) fn iterator_requirement(name: &str, item: &str) -> SwiftFunction {
     SwiftFunction {
         name: name.to_owned(),
@@ -297,48 +327,4 @@ pub(super) fn iterator_implementation(
     let mut function = iterator_requirement(made_iterator.member(), item);
     function.body = Some(body);
     function
-}
-
-pub(super) fn format_witness(
-    formatted: Formatted,
-    object: &SwiftType,
-    shape: &super::super::shape::ObjectShape<'_>,
-) -> Declaration {
-    Declaration::Witness {
-        name: formatted.witness().to_owned(),
-        generics: shape
-            .associated
-            .iter()
-            .map(|associated| crate::swift::Generic {
-                name: associated.name.clone(),
-                conforms: None,
-            })
-            .collect(),
-        conforms: vec![formatted.protocol().ty(Vec::new())],
-        requirements: Vec::new(),
-        members: vec![
-            Declaration::TypeAlias {
-                name: VALUE.to_owned(),
-                ty: object.clone(),
-            },
-            Declaration::Function(SwiftFunction {
-                name: "fmt".to_owned(),
-                is_static: true,
-                generics: Vec::new(),
-                params: vec![
-                    param("value", object.clone()),
-                    param("formatter", Runtime::Formatter.ty(Vec::new())),
-                ],
-                throws: Some(panics()),
-                output: Runtime::FmtResult.ty(Vec::new()),
-                requirements: Vec::new(),
-                body: Some(vec![Statement::Return(Some(
-                    Expression::name("value")
-                        .member(format_method_name(formatted))
-                        .call(vec![Expression::name("formatter")])
-                        .tried(),
-                ))]),
-            }),
-        ],
-    }
 }

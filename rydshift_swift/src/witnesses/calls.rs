@@ -15,7 +15,7 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 
 /// Whether the impl `proof` selects is one a bound hands in or the crate writes, whose methods
@@ -373,7 +373,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `Any::type_id` of what `arguments` borrows: the identity the witness of `proof` gives,
-    /// once what is borrowed is evaluated.
+    /// once what is borrowed is evaluated. A witness generic code is handed is asked of the value,
+    /// as a trait object's gives the identity of the value it was made of.
     fn type_id_of(
         &mut self,
         proof: &Proof,
@@ -383,6 +384,26 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         if let ProofSource::Vtable { .. } = proof.source {
             return self.object_type_id(proof, arguments, span, out);
+        }
+        if let ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. } =
+            proof.source
+        {
+            let mut values = self.operands(arguments.iter(), out)?.into_iter();
+            let Some(value) = values.next() else {
+                self.module.error(
+                    span,
+                    "rydshift: a call of `Any::type_id` without its receiver",
+                );
+                return None;
+            };
+            return Some(
+                self.witness(proof, span)?
+                    .member("typeId")
+                    .call_with(vec![Argument {
+                        label: Some("of".to_owned()),
+                        value,
+                    }]),
+            );
         }
         for value in self.operands(arguments.iter(), out)? {
             out.push(Statement::Assign {

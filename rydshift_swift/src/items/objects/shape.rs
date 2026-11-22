@@ -19,8 +19,10 @@ use crate::witnesses::associated::copied;
 
 mod inherited;
 pub(crate) use inherited::inherited_object;
+mod bounds;
 mod fixed;
 mod reached;
+mod supertraits;
 pub(crate) use fixed::{fixing, opened_object};
 
 /// How a method in a vtable takes the value the object was made of.
@@ -44,15 +46,20 @@ pub(crate) struct ObjectMethod<'ir> {
     /// The name the trait declares it by, which each impl's witness names it by.
     pub(crate) name: String,
     pub(crate) receiver: Receiver,
+    /// Whether the method declares bounds of its own, on the trait's parameters, whose witnesses
+    /// it is handed as the trait's requirement is (`declaration/bounded.rs`).
+    pub(crate) bounded: bool,
 }
 
-/// A supertrait whose object a trait object holds: one of the crate's, whose struct it is, or
-/// `Any`, whose object is the runtime's `DynAny`.
+/// A supertrait whose object a trait object holds: one of the crate's, whose struct it is,
+/// `Any`, whose object is the runtime's `DynAny`, `Iterator`, whose is the runtime's `Iter`, or
+/// `Error`, whose is the runtime's `DynError`.
 #[derive(Clone, Copy)]
 pub(crate) enum Inherited {
     User(SymbolId),
     Any,
     Iterator,
+    Error,
 }
 
 /// A supertrait whose object a trait object holds.
@@ -68,6 +75,7 @@ impl ObjectSupertrait {
             Inherited::User(symbol) => TraitId::User(symbol),
             Inherited::Any => TraitId::Std(StdTrait::Any),
             Inherited::Iterator => TraitId::Std(StdTrait::Iterator),
+            Inherited::Error => TraitId::Std(StdTrait::Error),
         }
     }
 }
@@ -162,6 +170,9 @@ pub(crate) struct ObjectShape<'ir> {
     pub(crate) omitted_methods: Vec<&'ir TraitMethod>,
     pub(crate) supertraits: Vec<ObjectSupertrait>,
     pub(crate) formats: Vec<Formatted>,
+    /// Whether `Error` is a supertrait of the trait, directly or through one of the crate's: the
+    /// object gives its source, and has a witness of it.
+    pub(crate) errors: bool,
     /// Whether the trait's protocol asks for no associated type or bound the object cannot name,
     /// so the object has a witness of the trait. Its omitted methods get unreachable bodies.
     pub(crate) complete: bool,
@@ -217,7 +228,8 @@ fn receiver_of(receiver: &Type) -> Option<Receiver> {
 
 impl<'ir> SwiftCodegen<'ir> {
     /// How a trait object's vtable holds `method` of the trait `symbol`, whose associated types
-    /// `opened` stand for: none where Rust leaves it out (generic, or of `Self: Sized`), where it
+    /// `opened` stand for, and whether it declares bounds of its own on the trait's parameters:
+    /// none where Rust leaves it out (generic, or bound on `Self`, as by `Self: Sized`), where it
     /// takes its receiver other than by reference or in a box, or where what it takes or gives
     /// names `Self` other than by those.
     fn object_receiver(
@@ -226,29 +238,43 @@ impl<'ir> SwiftCodegen<'ir> {
         method: &TraitMethod,
         members: &[ObjectAssociated],
         opened: &TraitObject,
-    ) -> Option<Receiver> {
+    ) -> Option<(Receiver, bool)> {
         let generic = method.generics.params.iter().any(|param| !param.id.is_self);
-        let handed = method.generics.bounds.iter().any(|bound| {
-            (bound.trait_id == TraitId::Std(StdTrait::Sized) && is_self(&bound.self_ty))
-                || self.witnessed(bound)
-                || self.direct_protocol(bound.trait_id).is_some()
+        let handed: Vec<&TraitRef> = method
+            .generics
+            .bounds
+            .iter()
+            .filter(|bound| {
+                (bound.trait_id == TraitId::Std(StdTrait::Sized) && is_self(&bound.self_ty))
+                    || self.witnessed(bound)
+                    || self.direct_protocol(bound.trait_id).is_some()
+            })
+            .collect();
+        let of_self = handed.iter().any(|bound| {
+            let mut named = Vec::new();
+            bound.self_ty.collect_parameters(&mut named);
+            for argument in &bound.arguments {
+                argument.collect_parameters(&mut named);
+            }
+            named.iter().any(|parameter| parameter.is_self)
         });
         let (receiver, rest) = method.params.split_first()?;
         let mut mentioned = Vec::new();
         for ty in rest.iter().chain(std::iter::once(&method.output)) {
             fixing(ty, symbol, members, opened).collect_parameters(&mut mentioned);
         }
-        if generic || handed || !mentioned.is_empty() {
+        if generic || of_self || !mentioned.is_empty() {
             return None;
         }
-        match receiver_of(receiver)? {
-            Receiver::Mutable if requirement_place(method, 0).is_some() => Some(Receiver::Passed),
+        let kind = match receiver_of(receiver)? {
+            Receiver::Mutable if requirement_place(method, 0).is_some() => Receiver::Passed,
             kind @ (Receiver::Shared
             | Receiver::Mutable
             | Receiver::Passed
             | Receiver::Boxed
-            | Receiver::Counted) => Some(kind),
-        }
+            | Receiver::Counted) => kind,
+        };
+        Some((kind, !handed.is_empty()))
     }
 
     /// What a trait object of the trait `symbol` holds, or why it is not translated.
@@ -329,114 +355,22 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         // What a method names of the associated types is the object's: no `Self` is left in it.
         let opened = opened_object(symbol, &associated, |_, _| Type::Unit);
-        let mut supertraits = Vec::new();
-        let mut witnessed_supertraits = Vec::new();
-        let mut formats = Vec::new();
-        for supertrait in &trait_item.supertraits {
-            if !self.witnessed(supertrait) {
-                continue;
-            }
-            if let Some(formatted) = Formatted::of(supertrait.trait_id) {
-                formats.push(formatted);
-                continue;
-            }
-            if supertrait.trait_id == TraitId::Std(StdTrait::Any) {
-                let Some(index) = trait_item
-                    .generics
-                    .bounds
-                    .iter()
-                    .position(|bound| bound == supertrait)
-                else {
-                    return Err(Internal(
-                        "rydshift: a supertrait of a trait object's trait that is not one of its bounds",
-                    ));
-                };
-                supertraits.push(ObjectSupertrait {
-                    inherited: Inherited::Any,
-                    witness: crate::witnesses::associated::bound_member(index),
-                    trait_ref: supertrait.clone(),
-                });
-                continue;
-            }
-            if supertrait.trait_id == TraitId::Std(StdTrait::Iterator) {
-                let Some(index) = trait_item
-                    .generics
-                    .bounds
-                    .iter()
-                    .position(|bound| bound == supertrait)
-                else {
-                    return Err(Internal(
-                        "rydshift: an iterator supertrait that is not one of the trait's bounds",
-                    ));
-                };
-                let id = AssociatedTypeId::Std(rydshift_ir::types::StdAssociatedType::Item);
-                if !associated
-                    .iter()
-                    .any(|member| member.id == ObjectMember::Associated(id.clone()))
-                {
-                    let mut name = "Item".to_owned();
-                    while associated.iter().any(|member| member.name == name) {
-                        name.insert_str(0, "Iterator");
-                    }
-                    associated.push(ObjectAssociated {
-                        id: ObjectMember::Associated(id),
-                        name,
-                        needs_drop: true,
-                        witness_path: vec![
-                            crate::witnesses::associated::bound_member(index),
-                            "Item".to_owned(),
-                        ],
-                    });
-                }
-                supertraits.push(ObjectSupertrait {
-                    inherited: Inherited::Iterator,
-                    witness: crate::witnesses::associated::bound_member(index),
-                    trait_ref: supertrait.clone(),
-                });
-                continue;
-            }
-            let TraitId::User(inherited) = supertrait.trait_id else {
-                return Err(Unsupported(
-                    "a trait object of a trait with a supertrait of the standard library's",
-                ));
-            };
-            let inherited_shape = self.object_shape(inherited)?;
-            for formatted in inherited_shape.formats {
-                if !formats.contains(&formatted) {
-                    formats.push(formatted);
-                }
-            }
-            let Some(index) = trait_item
-                .generics
-                .bounds
-                .iter()
-                .position(|bound| bound == supertrait)
-            else {
-                return Err(Internal(
-                    "rydshift: a supertrait of a trait object's trait that is not one of its bounds",
-                ));
-            };
-            if inherited_shape.complete {
-                witnessed_supertraits.push(supertrait.clone());
-            }
-            supertraits.push(ObjectSupertrait {
-                inherited: Inherited::User(inherited),
-                witness: crate::witnesses::associated::bound_member(index),
-                trait_ref: supertrait.clone(),
-            });
-        }
+        let supertraits::HeldSupertraits {
+            supertraits,
+            witnessed: witnessed_supertraits,
+            formats,
+            errors,
+        } = self.held_supertraits(trait_item, &mut associated)?;
         // The protocol of a trait with bounds but its own has their witnesses, which no object's
-        // witness could declare: the object's `Value` is not the impl's.
+        // witness could declare: the object's `Value` is not the impl's. The witnesses of the
+        // bounds of its associated types are what the witness is generic at
+        // (`object_associated_bounds`), but one set aside for `Self: Sized` the object has none
+        // of.
         let own = own_bound(trait_item);
         let associated_complete = !trait_item
             .associated_types
             .iter()
-            .any(|associated| associated.requires_sized_self)
-            && trait_item.associated_types.iter().all(|associated| {
-                associated.bounds.iter().all(|bound| {
-                    !self.witnessed(bound) && self.direct_protocol(bound.trait_id).is_none()
-                })
-            });
+            .any(|associated| associated.requires_sized_self);
         // A formatting supertrait the vtable holds is the object's own witness of it, and a
         // complete supertrait of the crate's the object's witness of that, which the object's
         // witness names as its bound.
@@ -450,13 +384,18 @@ impl<'ir> SwiftCodegen<'ir> {
                     Some(position) == own
                         || formatted_bound(bound, &formats).is_some()
                         || witnessed_supertraits.contains(bound)
+                        || (errors
+                            && bound.trait_id == TraitId::Std(StdTrait::Error)
+                            && is_self(&bound.self_ty))
                         || (!self.witnessed(bound)
                             && self.direct_protocol(bound.trait_id).is_none())
                 });
         let mut methods = Vec::new();
         let mut omitted_methods = Vec::new();
         for method in &trait_item.methods {
-            let Some(receiver) = self.object_receiver(symbol, method, &associated, &opened) else {
+            let Some((receiver, bounded)) =
+                self.object_receiver(symbol, method, &associated, &opened)
+            else {
                 omitted_methods.push(method);
                 continue;
             };
@@ -469,6 +408,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 method,
                 name,
                 receiver,
+                bounded,
             });
         }
         Ok(ObjectShape {
@@ -478,6 +418,7 @@ impl<'ir> SwiftCodegen<'ir> {
             omitted_methods,
             supertraits,
             formats,
+            errors,
             complete,
         })
     }

@@ -13,30 +13,42 @@ pub(crate) mod errors;
 mod fields;
 mod iterators;
 mod layout;
+mod levels;
 mod made;
 mod shape;
 mod standard;
 mod standard_kinds;
 mod upcast;
+mod vtable_witness;
 
 pub(crate) use made::ObjectMetadata;
 
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::item::Trait;
-use rydshift_ir::std_item::traits::ViewTrait;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
-use self::shape::Formatted;
 use self::standard_kinds::Standard;
 use super::Placed;
 use crate::SwiftCodegen;
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 
 /// The impl of a trait for a trait object of it, declared in the object's struct.
 const WITNESS: &str = "Witness";
+
+/// The impl of `Error` for a trait object of a trait it is a supertrait of, in the object's
+/// namespace, which `DynError`'s is named as too.
+const ERROR_WITNESS: &str = "Error";
+
+/// The impl of `Any` for a trait object of a trait it is a supertrait of, in the object's
+/// namespace, generic at the witness of the identity of the object's type.
+const ANY_WITNESS: &str = "AnyVtable";
+
+/// The requirement of an object protocol that gives the source of the error the object was made
+/// of, where `Error` is a supertrait of its trait.
+const ERROR_SOURCE: &str = "Error_source";
 
 /// The name of the witness of the supertrait whose path is `path`, for the object of a trait it
 /// is a supertrait of, in that object's namespace.
@@ -108,10 +120,14 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(arguments)
     }
 
+    /// What the witness of `object`, whose vtable `proof` proves an impl by, is generic at: the
+    /// types the object fixes, the glue of each it drops, and the impl of each bound of its
+    /// associated types, which `proof` carries.
     fn object_witness_arguments(
         &self,
         shape: &shape::ObjectShape<'_>,
         object: &TraitObject,
+        proof: &Proof,
         span: SpanId,
     ) -> Option<Vec<SwiftType>> {
         let mut arguments = self.object_arguments(shape, object, Some(span))?;
@@ -127,6 +143,19 @@ impl<'ir> SwiftCodegen<'ir> {
                 return None;
             };
             arguments.push(self.drop_glue_type(ty, span)?);
+        }
+        for bound in self.object_associated_bounds(shape)? {
+            if !self.witnessed(bound.bound) {
+                continue;
+            }
+            let Some(bounded) = proof.nested.get(bound.proved) else {
+                self.error(
+                    span,
+                    "rydshift: a trait object's vtable proof without the impl of a bound of its associated type",
+                );
+                return None;
+            };
+            arguments.push(self.witness_type(bounded, span)?);
         }
         Some(arguments)
     }
@@ -157,228 +186,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 Some(standard) => self.standard_object_type(standard, object, span),
                 None => self.unsupported(span, "a trait object"),
             },
-        }
-    }
-
-    /// The witness of an impl for a trait object that `proof` proves by the object's vtable: the
-    /// object's `Witness` for its own trait, and its `Display` or `Debug` for a supertrait of
-    /// `std::fmt`'s it has itself.
-    pub(crate) fn object_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
-            (&proof.source, &proof.trait_ref.self_ty)
-        else {
-            self.error(
-                span,
-                "rydshift: a vtable proof handed as a witness is not of a trait object",
-            );
-            return None;
-        };
-        match (proof.trait_ref.trait_id, object.trait_id) {
-            // A supertrait's is the witness of it the object's namespace declares.
-            (TraitId::User(symbol), TraitId::User(owner)) if !supertraits.is_empty() => {
-                let shape = self.object_shape_at(owner, Some(span))?;
-                if !shape.complete {
-                    return self.unsupported(
-                        Some(span),
-                        "the impl of a supertrait for a trait object whose vtable does not hold all of it",
-                    );
-                }
-                let Some(path) = self.context.index.path(self.context.krate, symbol) else {
-                    self.error(
-                        span,
-                        "rydshift: a supertrait the Swift back end cannot name",
-                    );
-                    return None;
-                };
-                Some(self.object_namespace_type(owner, Some(span))?.member(
-                    &supertrait_witness_name(&path),
-                    self.object_witness_arguments(&shape, object, span)?,
-                ))
-            }
-            (TraitId::User(symbol), TraitId::User(_) | TraitId::Std(_)) => {
-                let shape = self.object_shape_at(symbol, Some(span))?;
-                if !supertraits.is_empty() || !shape.complete {
-                    return self.unsupported(
-                        Some(span),
-                        "the impl of a trait for a trait object whose vtable does not hold all of it",
-                    );
-                }
-                Some(self.object_namespace_type(symbol, Some(span))?.member(
-                    WITNESS,
-                    self.object_witness_arguments(&shape, object, span)?,
-                ))
-            }
-            // A `dyn Error` is its own `Error`.
-            (TraitId::Std(StdTrait::Error), TraitId::Std(StdTrait::Error))
-                if supertraits.is_empty() =>
-            {
-                Some(Runtime::DynError.ty(Vec::new()).member("Error", Vec::new()))
-            }
-            // A `dyn io::Write` dispatches through the closures captured from its concrete witness.
-            (TraitId::Std(StdTrait::IoWrite), TraitId::Std(StdTrait::IoWrite))
-                if supertraits.is_empty() =>
-            {
-                Some(
-                    Runtime::DynIoWrite
-                        .ty(Vec::new())
-                        .member("Write", Vec::new()),
-                )
-            }
-            // A `dyn io::Read`, `dyn io::BufRead` and `dyn io::Seek` read through the closures
-            // captured from the concrete reader's witnesses; a `dyn BufRead` reads as its `Read`
-            // supertrait too.
-            (TraitId::Std(StdTrait::IoRead), TraitId::Std(StdTrait::IoRead))
-                if supertraits.is_empty() =>
-            {
-                Some(
-                    Runtime::Reading(Reading::DynIoRead)
-                        .ty(Vec::new())
-                        .member("Read", Vec::new()),
-                )
-            }
-            (
-                TraitId::Std(StdTrait::IoRead | StdTrait::BufRead),
-                TraitId::Std(StdTrait::BufRead),
-            ) => {
-                let member = if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead) {
-                    "Read"
-                } else {
-                    "BufRead"
-                };
-                Some(
-                    Runtime::Reading(Reading::DynBufRead)
-                        .ty(Vec::new())
-                        .member(member, Vec::new()),
-                )
-            }
-            (TraitId::Std(StdTrait::Seek), TraitId::Std(StdTrait::Seek))
-                if supertraits.is_empty() =>
-            {
-                Some(
-                    Runtime::Reading(Reading::DynSeek)
-                        .ty(Vec::new())
-                        .member("Seek", Vec::new()),
-                )
-            }
-            // A view's object views through the concrete type's witness, and a `dyn BorrowMut`
-            // borrows as its `Borrow` supertrait too; a `dyn ToString` writes through its own.
-            (TraitId::Std(StdTrait::View(view)), TraitId::Std(StdTrait::View(owner)))
-                if view == owner && supertraits.is_empty() =>
-            {
-                let standard = Standard::View(owner);
-                Some(
-                    self.standard_object_type(standard, object, Some(span))?
-                        .member(view_witness(view), Vec::new()),
-                )
-            }
-            (
-                TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
-                TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)),
-            ) => Some(
-                self.standard_object_type(
-                    Standard::View(ViewTrait::BorrowMut),
-                    object,
-                    Some(span),
-                )?
-                .member(view_witness(ViewTrait::Borrow), Vec::new()),
-            ),
-            (TraitId::Std(StdTrait::ToString), TraitId::Std(StdTrait::ToString))
-                if supertraits.is_empty() =>
-            {
-                Some(
-                    Runtime::DynToString
-                        .ty(Vec::new())
-                        .member("ToString", Vec::new()),
-                )
-            }
-            // A compound assignment's object assigns through its own witness of its operator.
-            (TraitId::Std(StdTrait::Assign(op)), TraitId::Std(StdTrait::Assign(owner)))
-                if op == owner =>
-            {
-                let Some(name) = crate::witnesses::operators::assign_name(op) else {
-                    self.error(span, "rydshift: a compound assignment's object of an operator that assigns nothing");
-                    return None;
-                };
-                Some(
-                    self.standard_object_type(Standard::Assign(op), object, Some(span))?
-                        .member(&name, Vec::new()),
-                )
-            }
-            // A comparison's, a dereference's or an index's object is its own impl of its trait
-            // and of the supertrait it stands on.
-            (TraitId::Std(asked), TraitId::Std(owner))
-                if let Some(standard) = Standard::of(owner)
-                    && let Some(member) = standard.own_witness(asked) =>
-            {
-                Some(
-                    self.standard_object_type(standard, object, Some(span))?
-                        .member(member, Vec::new()),
-                )
-            }
-            // A `dyn fmt::Write` dispatches through the closures captured from its concrete witness.
-            (TraitId::Std(StdTrait::FmtWrite), TraitId::Std(StdTrait::FmtWrite))
-                if supertraits.is_empty() =>
-            {
-                Some(
-                    Runtime::DynFmtWrite
-                        .ty(Vec::new())
-                        .member("Write", Vec::new()),
-                )
-            }
-            // A `dyn Hasher` dispatches through the closures captured from its concrete witness.
-            (TraitId::Std(StdTrait::Hasher), TraitId::Std(StdTrait::Hasher))
-                if supertraits.is_empty() =>
-            {
-                Some(
-                    Runtime::DynHasher
-                        .ty(Vec::new())
-                        .member("Hasher", Vec::new()),
-                )
-            }
-            (TraitId::Std(StdTrait::Fmt(format)), TraitId::Std(StdTrait::Fmt(owner)))
-                if format == owner && supertraits.is_empty() =>
-            {
-                let standard = Standard::of(StdTrait::Fmt(owner))?;
-                Some(
-                    standard
-                        .runtime()
-                        .ty(Vec::new())
-                        .member(Standard::format_witness(format), Vec::new()),
-                )
-            }
-            // An object of the runtime's is its own `Display` or `Debug`, where it has it.
-            (TraitId::Std(_), TraitId::Std(owner))
-                if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id)
-                    && let Some(standard) = Standard::of(owner)
-                    && standard.formats().contains(&formatted) =>
-            {
-                Some(
-                    standard
-                        .runtime()
-                        .ty(Vec::new())
-                        .member(formatted.witness(), Vec::new()),
-                )
-            }
-            (TraitId::Std(_), TraitId::User(owner))
-                if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id) =>
-            {
-                let shape = self.object_shape_at(owner, Some(span))?;
-                if supertraits.last() != Some(&formatted.trait_id())
-                    || !shape.formats.contains(&formatted)
-                {
-                    return self.unsupported(
-                        Some(span),
-                        "the formatting of a trait object by a supertrait of its trait's supertraits",
-                    );
-                }
-                Some(self.object_namespace_type(owner, Some(span))?.member(
-                    formatted.witness(),
-                    self.object_arguments(&shape, object, Some(span))?,
-                ))
-            }
-            (TraitId::Std(_), TraitId::User(_) | TraitId::Std(_)) => {
-                self.unsupported(Some(span), "an impl a generic item is handed")
-            }
         }
     }
 
@@ -431,15 +238,5 @@ pub(crate) fn object_behind(ty: &Type) -> Option<&TraitObject> {
         | Type::Adt(..)
         | Type::Std(..)
         | Type::Host(_) => None,
-    }
-}
-
-/// The name of the witness of `view` an object of the runtime's holds.
-const fn view_witness(view: ViewTrait) -> &'static str {
-    match view {
-        ViewTrait::AsRef => "AsRef",
-        ViewTrait::Borrow => "Borrow",
-        ViewTrait::AsMut => "AsMut",
-        ViewTrait::BorrowMut => "BorrowMut",
     }
 }
