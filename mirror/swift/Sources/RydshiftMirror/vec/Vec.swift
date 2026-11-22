@@ -2,10 +2,13 @@
 /// which Rust never reaches again through the place it moved from, so a `&mut` of a vector is
 /// the vector itself.
 public final class Vec<T> {
-    public var elements: [T]
+    public var elements: [T] { didSet { placing?.written(self) } }
     /// What its capacity grows by, and `RawVec`'s cap (`Capacity.swift`).
-    var growth: VecGrowth
-    var cap: Cap
+    var growth: VecGrowth { didSet { placing?.written(self) } }
+    var cap: Cap { didSet { placing?.written(self) } }
+    /// Where the vector is a view of another's place (`placed`): what makes each of its changes
+    /// that vector's too.
+    var placing: Placing<Vec<T>>?
 
     init(elements: [T], growth: VecGrowth, cap: Cap) {
         self.elements = elements
@@ -25,8 +28,32 @@ public final class Vec<T> {
 
     /// The vector as generic code on the other side of a call holds it: each element as that
     /// side holds the element's type, in a buffer of the same capacity and growth.
+    /// A view of another's place crossed back is that vector, which holds each of its changes.
     public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> Vec<Crossed> {
-        Vec<Crossed>(elements: try elements.map(each), growth: growth, cap: cap)
+        if let source = placing?.source as? Vec<Crossed> { return source }
+        return Vec<Crossed>(elements: try elements.map(each), growth: growth, cap: cap)
+    }
+
+    /// The vector as the other side of a call holds it, where both reach it as one place: a view
+    /// each of whose changes, made back by `back`, is made this vector's too, in place.
+    public func placed<Other>(_ toward: (T) -> Other, _ back: @escaping (Other) -> T) -> Vec<Other> {
+        if let source = placing?.source as? Vec<Other> { return source }
+        let made = Vec<Other>(elements: elements.map(toward), growth: growth, cap: cap)
+        made.placing = Placing(source: self) { [self] (changed: Vec<Other>) in
+            take(changed.elements.map(back), changed.growth, changed.cap)
+        }
+        return made
+    }
+
+    /// What a view of the vector's place holds, as one change of it.
+    func take(_ elements: [T], _ growth: VecGrowth, _ cap: Cap) {
+        let placing = self.placing
+        self.placing = nil
+        self.elements = elements
+        self.growth = growth
+        self.cap = cap
+        self.placing = placing
+        placing?.written(self)
     }
 
     /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds

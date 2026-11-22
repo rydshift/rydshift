@@ -4,12 +4,16 @@
 // one of a type that holds values made around the recaster of what it holds
 // (`RecastingWitnesses.swift`, `docs/swift-runtime.md`).
 
-/// What makes a value of `Held` one of `Target`, and back.
+/// What makes a value of `Held` one of `Target`, and back, and the same of a value in a place
+/// both sides reach, each object of the runtime's in it made a view of the other's that makes
+/// each of its changes that one's too (`Placing.swift`).
 public protocol Recaster {
     associatedtype Held
     associatedtype Target
     static func made(_ held: Held) -> Target
     static func back(_ target: Target) -> Held
+    static func placed(_ held: Held) -> Target
+    static func placedBack(_ target: Target) -> Held
 }
 
 /// A value of a type both sides hold alike, made as itself.
@@ -22,6 +26,12 @@ public enum SameRecaster<Value>: Recaster {
 
     @inlinable
     public static func back(_ target: Value) -> Value { target }
+
+    @inlinable
+    public static func placed(_ held: Value) -> Value { held }
+
+    @inlinable
+    public static func placedBack(_ target: Value) -> Value { target }
 }
 
 /// Two types Swift's cast makes each of the other: `Any` and what it holds, or tuples, optionals
@@ -32,6 +42,12 @@ public enum CastRecaster<Held, Target>: Recaster {
 
     @inlinable
     public static func back(_ target: Target) -> Held { target as! Held }
+
+    @inlinable
+    public static func placed(_ held: Held) -> Target { held as! Target }
+
+    @inlinable
+    public static func placedBack(_ target: Target) -> Held { target as! Held }
 }
 
 /// `Inverted` the other way.
@@ -44,6 +60,12 @@ public enum InverseRecaster<Inverted: Recaster>: Recaster {
 
     @inlinable
     public static func back(_ target: Inverted.Held) -> Inverted.Target { Inverted.made(target) }
+
+    @inlinable
+    public static func placed(_ held: Inverted.Target) -> Inverted.Held { Inverted.placedBack(held) }
+
+    @inlinable
+    public static func placedBack(_ target: Inverted.Held) -> Inverted.Target { Inverted.placed(target) }
 }
 
 /// `First`, then `Second` of what it makes.
@@ -57,6 +79,14 @@ where First.Target == Second.Held {
 
     @inlinable
     public static func back(_ target: Second.Target) -> First.Held { First.back(Second.back(target)) }
+
+    @inlinable
+    public static func placed(_ held: First.Held) -> Second.Target { Second.placed(First.placed(held)) }
+
+    @inlinable
+    public static func placedBack(_ target: Second.Target) -> First.Held {
+        First.placedBack(Second.placedBack(target))
+    }
 }
 
 /// A Swift optional, what it holds made by `Part`.
@@ -67,6 +97,10 @@ public enum OptionalRecaster<Part: Recaster>: Recaster {
     public static func made(_ held: Part.Held?) -> Part.Target? { held.map(Part.made) }
 
     public static func back(_ target: Part.Target?) -> Part.Held? { target.map(Part.back) }
+
+    public static func placed(_ held: Part.Held?) -> Part.Target? { held.map(Part.placed) }
+
+    public static func placedBack(_ target: Part.Target?) -> Part.Held? { target.map(Part.placedBack) }
 }
 
 /// A Swift array, each element made by `Part`.
@@ -77,6 +111,10 @@ public enum ArrayRecaster<Part: Recaster>: Recaster {
     public static func made(_ held: [Part.Held]) -> [Part.Target] { held.map(Part.made) }
 
     public static func back(_ target: [Part.Target]) -> [Part.Held] { target.map(Part.back) }
+
+    public static func placed(_ held: [Part.Held]) -> [Part.Target] { held.map(Part.placed) }
+
+    public static func placedBack(_ target: [Part.Target]) -> [Part.Held] { target.map(Part.placedBack) }
 }
 
 /// A vector, made again of each element made by `Part`.
@@ -87,6 +125,14 @@ public enum VecRecaster<Part: Recaster>: Recaster {
     public static func made(_ held: Vec<Part.Held>) -> Vec<Part.Target> { held.crossed(Part.made) }
 
     public static func back(_ target: Vec<Part.Target>) -> Vec<Part.Held> { target.crossed(Part.back) }
+
+    public static func placed(_ held: Vec<Part.Held>) -> Vec<Part.Target> {
+        held.placed(Part.placed, Part.back)
+    }
+
+    public static func placedBack(_ target: Vec<Part.Target>) -> Vec<Part.Held> {
+        target.placed(Part.placedBack, Part.made)
+    }
 }
 
 /// A deque, made again of each element made by `Part`.
@@ -101,6 +147,14 @@ public enum VecDequeRecaster<Part: Recaster>: Recaster {
     public static func back(_ target: VecDeque<Part.Target>) -> VecDeque<Part.Held> {
         target.crossed(Part.back)
     }
+
+    public static func placed(_ held: VecDeque<Part.Held>) -> VecDeque<Part.Target> {
+        held.placed(Part.placed, Part.back)
+    }
+
+    public static func placedBack(_ target: VecDeque<Part.Target>) -> VecDeque<Part.Held> {
+        target.placed(Part.placedBack, Part.made)
+    }
 }
 
 /// A box, made again around what it holds made by `Part`.
@@ -108,9 +162,17 @@ public enum BoxRecaster<Part: Recaster>: Recaster {
     public typealias Held = Box<Part.Held>
     public typealias Target = Box<Part.Target>
 
-    public static func made(_ held: Box<Part.Held>) -> Box<Part.Target> { Box(Part.made(held.value)) }
+    public static func made(_ held: Box<Part.Held>) -> Box<Part.Target> { held.crossed(Part.made) }
 
-    public static func back(_ target: Box<Part.Target>) -> Box<Part.Held> { Box(Part.back(target.value)) }
+    public static func back(_ target: Box<Part.Target>) -> Box<Part.Held> { target.crossed(Part.back) }
+
+    public static func placed(_ held: Box<Part.Held>) -> Box<Part.Target> {
+        held.placed(Part.placed, Part.back)
+    }
+
+    public static func placedBack(_ target: Box<Part.Target>) -> Box<Part.Held> {
+        target.placed(Part.placedBack, Part.made)
+    }
 }
 
 /// A result, what it holds either way made by `Ok` or `Err`.
@@ -121,20 +183,31 @@ public enum ResultRecaster<Ok: Recaster, Err: Recaster>: Recaster {
     public static func made(_ held: Held) -> Target { held.map(Ok.made).mapErr(Err.made) }
 
     public static func back(_ target: Target) -> Held { target.map(Ok.back).mapErr(Err.back) }
+
+    public static func placed(_ held: Held) -> Target { held.map(Ok.placed).mapErr(Err.placed) }
+
+    public static func placedBack(_ target: Target) -> Held {
+        target.map(Ok.placedBack).mapErr(Err.placedBack)
+    }
 }
 
-/// A `&mut`, the same place read made by `Part` and written made back.
+/// A `&mut`, the same place read made by `Part` as a value in a place, whose objects are views of
+/// the place's, and written made back.
 public enum MutRefRecaster<Part: Recaster>: Recaster {
     public typealias Held = MutRef<Part.Held>
     public typealias Target = MutRef<Part.Target>
 
     public static func made(_ held: MutRef<Part.Held>) -> MutRef<Part.Target> {
-        held.crossed(Part.made, Part.back)
+        held.crossed(Part.placed, Part.back)
     }
 
     public static func back(_ target: MutRef<Part.Target>) -> MutRef<Part.Held> {
-        target.crossed(Part.back, Part.made)
+        target.crossed(Part.placedBack, Part.made)
     }
+
+    public static func placed(_ held: MutRef<Part.Held>) -> MutRef<Part.Target> { made(held) }
+
+    public static func placedBack(_ target: MutRef<Part.Target>) -> MutRef<Part.Held> { back(target) }
 }
 
 /// A tuple, each part made by its recaster.
@@ -145,6 +218,12 @@ public struct TupleRecaster<each Part: Recaster>: Recaster {
     public static func made(_ held: Held) -> Target { (repeat (each Part).made(each held)) }
 
     public static func back(_ target: Target) -> Held { (repeat (each Part).back(each target)) }
+
+    public static func placed(_ held: Held) -> Target { (repeat (each Part).placed(each held)) }
+
+    public static func placedBack(_ target: Target) -> Held {
+        (repeat (each Part).placedBack(each target))
+    }
 }
 
 /// `Glue`'s glue of a value of `Through.Target`, which `Through` makes back one of `Glue`'s: what

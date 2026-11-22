@@ -30,13 +30,19 @@ Where the two sides hold a value as types Swift's cast makes no value of one of 
 `Target` and back: `SameRecaster`, `CastRecaster` of two types Swift casts each of the other,
 `InverseRecaster` the other way, `ComposedRecaster` of one after another, and the recaster of an optional, an array, a vector, a deque, a
 box, a result, a `&mut` (through `MutRef.crossed`) and a tuple (a type pack), made around the
-recaster of what each holds. `RecastingWitnesses.swift`, which the same generator writes from
+recaster of what each holds. Its `placed` and `placedBack` make a value in a place both sides
+reach, which a `&mut` refers to: each vector, deque or box in it is made a view of the other
+side's (`Vec.placed`, `VecDeque.placed`, `Box.placed`, `Placing.swift`), whose every change, made
+by an observer of what it stores, is made that one's too, in place, and which `crossed` and
+`placed` give back as that one, so the place each side reaches is one as Rust's is however long
+its borrow lives; a `&mut`'s recaster reads its place so. `RecastingWitnesses.swift`, which the same generator writes from
 the witness protocols as they are (`recasting.rs`), declares `Recasting<Trait>` beside each
 `<Trait>Witness` an erased witness forwards but the iterator traits': generic at the witness
 handed and at a recaster of each of its associated types, whose associated types are what those
 make, each requirement calls the handed witness's, each value it is handed made back and each it
 gives made, a place read out and written back as the call ends however it ends (`MutRef.lent`),
-so what the handed witness changes in place is kept, a witness of glue or of a trait it is handed whose clauses
+so what the handed witness changes in place is kept, or, handed to a requirement that gives what
+may hold its borrow, `as_mut` and its kin, a view of it, what it gives made a value in the place, a witness of glue or of a trait it is handed whose clauses
 name the associated types handed as the recasting one the other way (`RecastGlueThrough`), and
 each witness of a supertrait the protocol names is the recasting witness of the handed one's.
 Layout

@@ -712,8 +712,8 @@ where ValueRecaster.Held == Handed.Value, LentRecaster.Held == Handed.Lent {
     public typealias Lent = LentRecaster.Target
 
     public static func asMut(_ value: MutRef<Value>) throws(Panic) -> Lent {
-        let given: Handed.Lent = try value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.asMut(lent0) }
-        return LentRecaster.made(given)
+        let given: Handed.Lent = try Handed.asMut(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }))
+        return LentRecaster.placed(given)
     }
 }
 
@@ -725,8 +725,8 @@ where ValueRecaster.Held == Handed.Value, LentRecaster.Held == Handed.Lent {
     public typealias Bound0 = RecastingBorrow<Handed.Bound0, ValueRecaster, SameRecaster<Handed.Bound0.Borrowed>>
 
     public static func borrowMut(_ value: MutRef<Value>) throws(Panic) -> Lent {
-        let given: Handed.Lent = try value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.borrowMut(lent0) }
-        return LentRecaster.made(given)
+        let given: Handed.Lent = try Handed.borrowMut(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }))
+        return LentRecaster.placed(given)
     }
 }
 
@@ -738,8 +738,8 @@ where ValueRecaster.Held == Handed.Value, LentRecaster.Held == Handed.Lent {
     public typealias Bound0 = RecastingDeref<Handed.Bound0, ValueRecaster, SameRecaster<Handed.Bound0.Target>>
 
     public static func derefMut(_ value: MutRef<Value>) throws(Panic) -> Lent {
-        let given: Handed.Lent = try value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.derefMut(lent0) }
-        return LentRecaster.made(given)
+        let given: Handed.Lent = try Handed.derefMut(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }))
+        return LentRecaster.placed(given)
     }
 }
 
@@ -765,8 +765,8 @@ where ValueRecaster.Held == Handed.Value, IdxRecaster.Held == Handed.Idx, LentRe
     public typealias Bound0 = RecastingIndex<Handed.Bound0, ValueRecaster, IdxRecaster, SameRecaster<Handed.Bound0.Output>>
 
     public static func indexMut( _ value: MutRef<Value>, _ index: Idx, at location: Location ) throws(Panic) -> Lent {
-        let given: Handed.Lent = try value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) throws(Panic) in try Handed.indexMut(lent0, IdxRecaster.back(index), at: location) }
-        return LentRecaster.made(given)
+        let given: Handed.Lent = try Handed.indexMut(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }), IdxRecaster.back(index), at: location)
+        return LentRecaster.placed(given)
     }
 }
 

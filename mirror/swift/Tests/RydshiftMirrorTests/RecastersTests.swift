@@ -163,3 +163,44 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
     }
     #expect(held.elements.isEmpty)
 }
+
+@Test func aPlacedVectorMakesEachOfItsChangesTheSourcesInPlace() throws {
+    let source = Vec(elements: [Tile(mark: 1)])
+    let placed = Erased.placed(source)
+    try placed.push(Tile(mark: 2))
+    placed.elements[0] = Tile(mark: 3)
+    #expect(source.elements == [Tile(mark: 3), Tile(mark: 2)])
+    // Crossed back, the view is the vector it is a view of.
+    #expect(Erased.back(placed) === source)
+    #expect(InverseRecaster<Erased>.placed(placed) === source)
+    #expect(throws: Panic.self) {
+        placed.elements.removeAll()
+        throw Panic("cleared", at: testPanicLocation)
+    }
+    #expect(source.elements.isEmpty)
+}
+
+@Test func aPlaceRecastReadsViewsOfTheObjectsItHolds() throws {
+    var held = Vec(elements: [Tile(mark: 1)])
+    let place = MutRef(get: { held }, set: { held = $0 })
+    let recast = MutRefRecaster<Erased>.made(place)
+    try recast.value.push(Tile(mark: 2))
+    #expect(held.elements == [Tile(mark: 1), Tile(mark: 2)])
+    recast.value = erased([4])
+    #expect(held.elements == [Tile(mark: 4)])
+}
+
+@Test func aPlacedDequeAndBoxMakeEachOfTheirChangesTheSourcesInPlace() throws {
+    let deque = VecDeque<Tile>(growth: .unknown)
+    let placed = VecDequeRecaster<CastRecaster<Tile, Any>>.placed(deque)
+    try placed.pushBack(Tile(mark: 1))
+    try placed.pushBack(Tile(mark: 2))
+    #expect(deque.elements == [Tile(mark: 1), Tile(mark: 2)])
+    #expect(VecDequeRecaster<CastRecaster<Tile, Any>>.back(placed) === deque)
+    let box = Box(Vec(elements: [Tile(mark: 5)]))
+    let boxed = BoxRecaster<Erased>.placed(box)
+    try boxed.value.push(Tile(mark: 6))
+    #expect(box.value.elements == [Tile(mark: 5), Tile(mark: 6)])
+    boxed.value = erased([7])
+    #expect(box.value.elements == [Tile(mark: 7)])
+}

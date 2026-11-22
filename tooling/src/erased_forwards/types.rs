@@ -208,6 +208,14 @@ impl Fresh {
         Fresh { count: 0, leaf }
     }
 
+    /// What `body` makes, each leaf made by `leaf` instead.
+    pub(super) fn with_leaf<T>(&mut self, leaf: Leaf, body: impl FnOnce(&mut Fresh) -> T) -> T {
+        let outer = std::mem::replace(&mut self.leaf, leaf);
+        let made = body(self);
+        self.leaf = outer;
+        made
+    }
+
     pub(super) fn name(&mut self, stem: &str) -> String {
         let name = format!("{stem}{}", self.count);
         self.count = self.count.saturating_add(1);

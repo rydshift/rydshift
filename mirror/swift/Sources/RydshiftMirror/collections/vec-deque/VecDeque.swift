@@ -7,13 +7,16 @@
 /// shares the object, so a `&mut` of a deque is the deque itself.
 public final class VecDeque<T> {
     /// The ring of slots; a deque of zero-sized elements holds them in order here.
-    var ring: [T?]
-    var head = 0
-    var count = 0
-    var growth: VecGrowth
-    var cap: Cap
+    var ring: [T?] { didSet { placing?.written(self) } }
+    var head = 0 { didSet { placing?.written(self) } }
+    var count = 0 { didSet { placing?.written(self) } }
+    var growth: VecGrowth { didSet { placing?.written(self) } }
+    var cap: Cap { didSet { placing?.written(self) } }
     /// Where a deque of zero-sized elements begins, in Rust's capacity of `usize::MAX`.
-    var zeroHead: Swift.UInt = 0
+    var zeroHead: Swift.UInt = 0 { didSet { placing?.written(self) } }
+    /// Where the deque is a view of another's place (`placed`): what makes each of its changes
+    /// that deque's too.
+    var placing: Placing<VecDeque<T>>?
 
     init(ring: [T?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap) {
         self.ring = ring
@@ -47,7 +50,9 @@ public final class VecDeque<T> {
 
     /// The deque as generic code on the other side of a call holds it: each element as that
     /// side holds the element's type, in the same places of a ring of the same capacity.
+    /// A view of another's place crossed back is that deque, which holds each of its changes.
     public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> VecDeque<Crossed> {
+        if let source = placing?.source as? VecDeque<Crossed> { return source }
         var ring: [Crossed?] = []
         ring.reserveCapacity(self.ring.count)
         for slot in self.ring {

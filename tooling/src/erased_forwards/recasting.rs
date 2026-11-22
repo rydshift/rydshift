@@ -5,7 +5,9 @@
 //! `Handed`'s, each value it is handed made back as `Handed` takes it and each it gives made by
 //! the recaster, a witness it is handed whose where-clause names the associated types handed as
 //! the recasting witness of it the other way, and each witness of a supertrait the protocol names
-//! is the recasting witness of `Handed`'s.
+//! is the recasting witness of `Handed`'s. A place handed to a requirement that gives what may
+//! hold the place's borrow, a `&mut` or what a view trait lends, is a view of it, whose objects of the runtime's are views
+//! of the place's, and what the requirement gives is made so too (`Placing.swift`).
 
 use std::path::Path;
 
@@ -123,6 +125,30 @@ fn recast_leaf(value: &str, from: &Ty, to: &Ty) -> String {
         (None, Some(own)) => format!("{}.made({value})", recaster(own)),
         (None, None) => format!("({value} as! {to})"),
     }
+}
+
+/// `recast_leaf` of a value in a place both sides reach, each object of the runtime's in it made a
+/// view of the other's.
+fn placed_leaf(value: &str, from: &Ty, to: &Ty) -> String {
+    let named = |ty: &Ty| match ty {
+        Ty::Named(name, _) => name.clone(),
+        Ty::Tuple(_) | Ty::Function { .. } => String::new(),
+    };
+    let (from, to) = (named(from), named(to));
+    match (to.strip_prefix("Handed."), from.strip_prefix("Handed.")) {
+        (Some(own), _) => format!("{}.placedBack({value})", recaster(own)),
+        (None, Some(own)) => format!("{}.placed({value})", recaster(own)),
+        (None, None) => format!("({value} as! {to})"),
+    }
+}
+
+/// Whether a requirement's output, `output`, may hold the borrow of a place it is handed: a
+/// `&mut`, or what a view trait lends.
+fn holds_place(output: &str) -> bool {
+    output.contains("MutRef")
+        || output
+            .split(|character: char| !character.is_alphanumeric())
+            .any(|word| word == "Lent")
 }
 
 /// The line of `text` that opens the declaration of the protocol `name`.
@@ -258,6 +284,8 @@ fn forward(
     let mut prelude = Vec::new();
     // Each place read out as `Handed` takes it, by what it is lent as and the call that lends it.
     let mut lent = Vec::new();
+    // Whether a place is handed as a view of it, whose borrow what the requirement gives holds.
+    let mut viewed = false;
     let mut arguments = Vec::new();
     for param in &requirement.params {
         if protocol
@@ -277,6 +305,25 @@ fn forward(
                 && declared != theirs
                 && let ([ours], [held]) = (ours.as_slice(), held.as_slice())
             {
+                // A place whose borrow what the requirement gives may hold is a view of it: each
+                // read a value in the place, whose objects are views of the place's, and each
+                // write made back.
+                if requirement.output.as_deref().is_some_and(holds_place) {
+                    let toward = fresh.with_leaf(placed_leaf, |fresh| closure(ours, held, fresh));
+                    let back = closure(held, ours, &mut fresh).map_err(fail)?;
+                    viewed = true;
+                    arguments.push(format!(
+                        "{}{}.crossed({}, {back})",
+                        if param.label == "_" {
+                            String::new()
+                        } else {
+                            format!("{}: ", param.label)
+                        },
+                        param.name,
+                        toward.map_err(fail)?
+                    ));
+                    continue;
+                }
                 // A place is read out and written back as the call ends, however it ends, so
                 // what `Handed` changes in place is kept.
                 if !requirement.throws {
@@ -334,7 +381,14 @@ fn forward(
             let body = if given == declared {
                 vec![format!("return {call}")]
             } else {
-                let made = converted("given", &given, &declared, &mut fresh).map_err(fail)?;
+                let made = if viewed {
+                    fresh.with_leaf(placed_leaf, |fresh| {
+                        converted("given", &given, &declared, fresh)
+                    })
+                } else {
+                    converted("given", &given, &declared, &mut fresh)
+                }
+                .map_err(fail)?;
                 vec![
                     format!("let given: {} = {call}", given.text()),
                     format!("return {made}"),
