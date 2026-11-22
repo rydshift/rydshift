@@ -4,19 +4,24 @@
 //! the crate's traits the caller's iterator implements, by an impl over the standard library's
 //! iterator and by one over every iterator, traits that name the closure or the iterator inside
 //! another type, bound what they name, and take or give the iterator inside another type, a
-//! function or an object, and bounds it by every other trait of the standard library's a standard
-//! iterator meets, `AsRef<[T]>` of each iterator that has one among them.
+//! function, an object or a trait object of the crate's, and bounds it by every other trait of the
+//! standard library's a standard iterator meets, `AsRef<[T]>` of each iterator that has one among
+//! them.
 //!
 //! The traits naming the iterator inside another type or bounding what they name, the iterator
-//! inside a function or an object, and the slices iterators view are in `nested`.
+//! inside a function or an object, and the slices iterators view are in `nested`; the trait
+//! objects naming the iterator and the bounds of what a trait names the call hands no witness of
+//! are in `objects`.
 
 use std::any::{Any, TypeId};
 use std::borrow::{Borrow, BorrowMut};
 use std::fmt;
 
 mod nested;
+mod objects;
 
 use nested::{nested_bounds, sliced_iterators};
+use objects::{crossed_objects, unhanded_bounds};
 
 fn offset(base: i32, by: i32) -> impl Fn() -> i32 + Clone + 'static {
     move || base + by
@@ -352,5 +357,7 @@ pub fn main() {
     standard_bounds();
     nested_bounds();
     sliced_iterators();
+    crossed_objects();
+    unhanded_bounds();
     println!("end");
 }
