@@ -12,13 +12,13 @@ use rydshift_ir::types::{FloatType, IntType, Type};
 use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
 use super::super::super::js::Param as JsParam;
-use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::iterator::IterMethod;
 use super::super::super::runtime::javascript::ReferenceField;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
+use super::super::super::runtime::{RuntimeType, RuntimeValue};
 use crate::calls::std_trait_items::from_iterator_item;
 use crate::decisions::Single;
 
@@ -389,11 +389,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 combine.as_str(),
             ),
         };
-        // A target lent as the object itself, as a `Cow<str>` is, takes the result in place; any
-        // other is a reference object, whose value is replaced.
+        // A target lent as the object itself, as a `Cow<str>` is, is handed by generic code in a
+        // reference object, as generic code lends whatever it holds, and by its own type's code
+        // as itself: the record reads it and assigns through it either way. Any other is a
+        // reference object, whose value is replaced.
         let in_place = !self.reference_is_boxed(self_ty);
         let current = if in_place {
-            js.ident(target)
+            js.call(self.runtime(RuntimeValue::Deref), [js.ident(target)])
         } else {
             js.member(js.ident(target), ReferenceField::Value.as_str())
         };
@@ -405,7 +407,7 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         let store = if in_place {
             js.call(
-                self.runtime(RuntimeValue::AssignInPlace),
+                self.runtime(RuntimeValue::AssignThrough),
                 [js.ident(target), combined],
             )
         } else {
@@ -414,14 +416,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 combined,
             )
         };
+        let target_type = if in_place {
+            js.ty_union(vec![
+                self.compile_type(self_ty),
+                self.runtime_type_with_arguments(
+                    RuntimeType::Ref,
+                    vec![self.compile_type(self_ty)],
+                ),
+            ])
+        } else {
+            self.compile_type(&Type::Reference {
+                mutable: true,
+                pointee: Box::new(self_ty.clone()),
+            })
+        };
         let function = js.arrow(
             vec![
                 JsParam {
                     name: target.to_string(),
-                    ty: Some(self.compile_type(&Type::Reference {
-                        mutable: true,
-                        pointee: Box::new(self_ty.clone()),
-                    })),
+                    ty: Some(target_type),
                     optional: false,
                 },
                 JsParam {
