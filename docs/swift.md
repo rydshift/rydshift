@@ -793,7 +793,10 @@ one's elements crossed, an adapter around a view of what it adapts whose items c
 given, and its closures handed what they were written for crossed back, and one the runtime holds
 as its `Iter` as such a view, an object of an iterator trait among them; one lent mutably is such
 a crossing, whose state the original takes back as the call ends (`crossed/iterators.rs`,
-`iter/Crossed*.swift`). A box of a function, as a `dyn Fn` is held, crosses as the function; a
+`iter/Crossed*.swift`). So does one handed for a type parameter of the function's own that it
+bounds as an iterator of what it holds otherwise (`I: Iterator<Item = F>`), wherever a value
+names the parameter, and the call hands the crossed class's witness of the bound and its glue
+(`handed/iterated.rs`). A box of a function, as a `dyn Fn` is held, crosses as the function; a
 lock's poison and a failed send are made again around what they hold crossed; a join handle is a
 handle of the same thread whose join crosses what the thread gives; and a channel's end is a view
 of the caller's, which shares its counts and crosses each message back as it is sent and each it
@@ -820,10 +823,18 @@ the conformer's requirement unreachable, so the module declares a conformer per 
 vacant methods. A trait whose own bound by a function trait erases a parameter takes it, in its
 protocol and its objects' alike, as the `Owning` or function the bound spells out, whatever the
 object fixes it at, and a call through such an object is a call of the object's witness, handed
-what a call through a bound hands (`declaration/erased.rs`). An object made of a value whose impl
+what a call through a bound hands (`declaration/erased.rs`). Each conformer holds such a
+parameter as that form, as the impl's bounds give it. A supertrait of the standard library's
+whose object names such a parameter is viewed in two forms: at the types the object fixes, which
+an upcast, a call of the supertrait's methods and generic code bound by it at those types take,
+and as the trait's protocol writes it (`Erased<Bound>`), which the object's witness of the trait
+gives; a conformer gives both of the value, and a crossed one gives the original's second form as
+itself (`ViewForm`, `objects/viewed.rs`). An object made of a value whose impl
 takes a parameter as a function is made at the impl's types, of the value crossed to the impl (a
 copy where it is lent shared, a view of its place where the object owns it or lends it
-mutably), and crosses back to its maker's as an object given back does (`crossed/made.rs`). A
+mutably), and crosses back to its maker's as an object given back does (`crossed/made.rs`), an
+object of the standard library's as one generic code gives back crosses. A method that takes
+the box is handed a box of what the view reads, which the call consumes with the object. A
 projection is the associated type of the witness the caller hands,
 of the caller's types, so a value of one is the same on both sides and crosses as itself. A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
