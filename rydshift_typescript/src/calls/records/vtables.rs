@@ -108,14 +108,20 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::BuildHasher) => {
                 self.forwarding_object(bound, DynRecord::ObjectBuildHasher, false, steps, span)
             }
-            // `report` takes the value by value, which Rust never does of an unsized one.
+            // `report` and `into_iter` take the value by value, which Rust never does of an
+            // unsized one.
             TraitId::Std(StdTrait::Termination) => Some(self.never_called_record(
                 TraitMethod::Report,
                 "rydshift: a trait object's `report`, which Rust cannot call on an unsized value",
             )),
+            TraitId::Std(StdTrait::IntoIterator) => Some(self.never_called_record(
+                TraitMethod::IntoIter,
+                "rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value",
+            )),
             // A callable's object is a function, and of every other trait no object reaches
-            // generic code through a vtable: it is a marker, which hands nothing on, or it is not
-            // dyn compatible, as it needs `Self: Sized`, names `Self` or has generic methods.
+            // generic code through a vtable: it is a marker, which hands nothing on, or rustc
+            // rejects its object (E0038), as it needs `Self: Sized`, names `Self` or has generic
+            // methods.
             TraitId::Std(
                 StdTrait::Fn
                 | StdTrait::FnMut
@@ -139,7 +145,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::TryFrom
                 | StdTrait::Into
                 | StdTrait::TryInto
-                | StdTrait::IntoIterator
                 | StdTrait::FromIterator
                 | StdTrait::Drop
                 | StdTrait::Try
