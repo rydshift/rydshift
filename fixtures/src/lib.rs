@@ -394,6 +394,7 @@ pub mod associated_shaped_bounds;
 pub mod associated_standard_bounds;
 pub mod associated_through_parameters;
 pub mod associated_type_defaults;
+pub mod associated_walked_bounds;
 pub mod borrowed_collection_keys;
 pub mod bound_conversions;
 pub mod bound_views;
