@@ -5,7 +5,8 @@
 //! fixtures::associated_open_items, fixtures::associated_object_requirements,
 //! fixtures::associated_kept_destructors, fixtures::associated_constant_records,
 //! fixtures::associated_bounded_objects, fixtures::associated_open_projections,
-//! fixtures::associated_glued_objects, fixtures::associated_contained_objects.
+//! fixtures::associated_glued_objects, fixtures::associated_contained_objects,
+//! fixtures::associated_mutated_places.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
@@ -22,7 +23,8 @@
 //! trait objects of the crate's (`objected.rs`), of a trait whose methods have bounds of their own
 //! (`bounded.rs`), one of which gives what its bound leaves open (`glued.rs`), whose parameter
 //! holds the associated type inside another type, or which a type of the crate's holds
-//! (`contained.rs`), inside types that keep their destructors (`kept.rs`), inside types generic at a
+//! (`contained.rs`), whose places are changed in place as the other side holds them
+//! (`mutated.rs`), inside types that keep their destructors (`kept.rs`), inside types generic at a
 //! constant or holding a projection (`shaped.rs`), and holding the item of an associated type its
 //! bound by `IntoIterator` leaves open (`bagged.rs`), and one held by a type generic code holds as
 //! the impl of a bound of a parameter holds its `Self` (`held.rs`).
@@ -38,6 +40,7 @@ mod held;
 mod iterated;
 mod laid;
 mod kept;
+mod mutated;
 mod objected;
 mod opened;
 mod shaped;
@@ -132,6 +135,7 @@ pub fn main() {
     bagged::open_projections();
     glued::glued_objects();
     contained::contained_objects();
+    mutated::mutated_places();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);
     let listed: <Listed as Labelled<u8>>::Pair<u16> = vec![1, 2, Listed.tag().into()];

@@ -216,7 +216,7 @@ impl Fresh {
 }
 
 /// The closure that makes a value of `from` one of `to`.
-fn closure(from: &Ty, to: &Ty, fresh: &mut Fresh) -> Result<String, String> {
+pub(super) fn closure(from: &Ty, to: &Ty, fresh: &mut Fresh) -> Result<String, String> {
     let part = fresh.name("part");
     let made = converted(&part, from, to, fresh)?;
     Ok(format!("{{ ({part}: {}) in {made} }}", from.text()))
@@ -335,9 +335,6 @@ fn held(
         }
         ("ArraySlice", [from], [to]) => {
             closure(from, to, fresh).map(|made| format!("ArraySlice({value}.map {made})"))
-        }
-        ("MutRef", [_], [_]) => {
-            closures(&pairs, fresh).map(|made| format!("{value}.crossed({made})"))
         }
         ("RustResult", [from_ok, from_err], [to_ok, to_err]) => {
             let mut made = value.to_owned();

@@ -316,3 +316,30 @@ pub(crate) fn cast(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> bool {
         )
     })
 }
+
+/// A `&mut` of the local variable `inner`, of `ty`.
+pub(crate) fn lent_place(inner: &str, ty: SwiftType) -> Expression {
+    Runtime::MutRef.value().call_with(vec![
+        Argument {
+            label: Some("get".to_owned()),
+            value: Expression::Closure {
+                params: Vec::new(),
+                throws: None,
+                output: ty.clone(),
+                body: vec![Statement::Return(Some(Expression::name(inner)))],
+            },
+        },
+        Argument {
+            label: Some("set".to_owned()),
+            value: Expression::Closure {
+                params: vec![("written".to_owned(), ty)],
+                throws: None,
+                output: SwiftType::unit(),
+                body: vec![Statement::Assign {
+                    target: Expression::name(inner),
+                    value: Expression::name("written"),
+                }],
+            },
+        },
+    ])
+}

@@ -163,3 +163,17 @@ extension MutRef {
             exchange: { (written: Other) in toward(exchange(back(written))) })
     }
 }
+
+extension MutRef {
+    /// This place read out made by `toward` for `body`, and written back made by `back` as it
+    /// ends, however it ends: what `body` changes in place, as a vector it pushes to, which
+    /// `toward` makes a new value of, is the place's as Rust's `&mut` leaves it.
+    public func lent<Other, Given>(
+        _ toward: (T) -> Other, _ back: (Other) -> T,
+        _ body: (MutRef<Other>) throws(Panic) -> Given
+    ) throws(Panic) -> Given {
+        var held = toward(value)
+        defer { value = back(held) }
+        return try body(MutRef<Other>(get: { held }, set: { held = $0 }))
+    }
+}

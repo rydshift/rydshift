@@ -949,7 +949,11 @@ type fixed, which makes the opened witness's its own, and `RecastGlueThrough` of
 the crate's that holds such an object is made by a function handed, beside its closures, a
 recaster of each parameter, which makes the parameter either way and gives the conformer of the
 object its members' recasters, and its callers hand it the recaster of what each parameter is on
-either side. A bound by
+either side. A `&mut` such a conformer or a forwarding enum's requirement is handed at a type no
+cast makes the other side's is read out made the other side's and written back as the call ends,
+however it ends, so what the callee changes in place, as a vector it pushes to, which the recast
+makes a new value of, is the caller's as Rust leaves the place, a panic's unwinding included
+(`crossed/method.rs`, `forwarded/functions.rs`, the runtime's `MutRef.lent`). A bound by
 an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness,
 which forwards to the impl's where the bound fixes the items, as the impl's are then the same
 type, and, where it leaves them open, to the impl's read at the `Any` that holds them

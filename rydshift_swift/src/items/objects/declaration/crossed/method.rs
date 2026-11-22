@@ -1,16 +1,42 @@
 //! The requirement of a crossed conformer for a method of the object's trait: the original's,
 //! called with each value it takes that names a member crossed back, and what it gives crossed.
 
-use rydshift_ir::types::TraitObject;
+use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::param;
 use super::super::support::counted_receiver;
-use super::{CrossingWay, Declared, original, stored};
+use super::{Bounded, CrossingWay, Declared, original, stored};
 use crate::SwiftCodegen;
 use crate::items::inout::requirement_place;
 use crate::items::objects::shape::{ObjectMethod, ObjectShape, fixing};
+use crate::items::recast::{lent_place, runtime_arguments};
+use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression, Function as SwiftFunction, Statement, Type as SwiftType};
+
+/// What a `&mut` of `fixed` refers to, where the conformer's value of it, `ty`, and the
+/// original's, `held`, are places of the runtime's of types Swift's cast does not make the one
+/// the other.
+fn recast_place<'ty>(
+    fixed: &Type,
+    ty: &'ty SwiftType,
+    held: &'ty SwiftType,
+) -> Option<(Type, &'ty SwiftType, &'ty SwiftType)> {
+    let Type::Reference {
+        mutable: true,
+        pointee,
+    } = fixed
+    else {
+        return None;
+    };
+    match (
+        runtime_arguments(ty, Runtime::MutRef),
+        runtime_arguments(held, Runtime::MutRef),
+    ) {
+        (Some([side]), Some([original])) => Some(((**pointee).clone(), side, original)),
+        _ => None,
+    }
+}
 
 /// The method of an object's trait a crossed conformer meets the requirement `requirement` of, at
 /// `opened`, the object whose members are the conformer's.
@@ -99,6 +125,42 @@ impl<'ir> SwiftCodegen<'ir> {
                 fixing(passed, met.shape.symbol, &met.shape.associated, met.opened)
             });
         let requirement = met.requirement;
+        // A recasting conformer's place is read out made the original's and written back made
+        // the side's as the call ends, however it ends: a value the original changes in place
+        // through it, as a vector it pushes to, is made a new value of the other type.
+        if let Some(fixed) = &fixed
+            && held != *ty
+            && matches!(declared.bounded, Bounded::Recast)
+            && let Some((pointee, side, original)) = recast_place(fixed, ty, &held)
+        {
+            let inner = format!("inner{position}");
+            let into = format!("{requirement}_in{position}");
+            let back = format!("{requirement}_back{position}");
+            let (side, original) = (side.clone(), original.clone());
+            declared.store(
+                &into,
+                pointee.clone(),
+                CrossingWay::PlacedIn,
+                (side.clone(), original.clone()),
+            );
+            declared.store(
+                &back,
+                pointee,
+                CrossingWay::PlacedBack,
+                (original.clone(), side),
+            );
+            let place = Expression::name(name).member("value");
+            body.push(Statement::Var {
+                name: inner.clone(),
+                ty: Some(original.clone()),
+                value: Some(stored(&into).call(vec![place.clone()])),
+            });
+            body.push(Statement::Defer(vec![Statement::Assign {
+                target: place,
+                value: stored(&back).call(vec![Expression::name(&inner)]),
+            }]));
+            return lent_place(&inner, original);
+        }
         match fixed {
             Some(fixed) if held != *ty && parameter.inout => {
                 let inner = format!("inner{position}");

@@ -383,6 +383,7 @@ pub mod associated_held_projections;
 pub mod associated_iterated_bounds;
 pub mod associated_laid_bounds;
 pub mod associated_kept_destructors;
+pub mod associated_mutated_places;
 pub mod associated_name_collision;
 pub mod associated_object_requirements;
 pub mod associated_open_items;

@@ -147,3 +147,19 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
     #expect(marks(longer) == [2, 3])
     #expect(tilesDropped == 1)
 }
+
+@Test func aLentPlaceKeepsWhatTheBodyChangesInPlaceHoweverItEnds() throws {
+    var held = Vec(elements: [Tile(mark: 1)])
+    let place = MutRef(get: { held }, set: { held = $0 })
+    try place.lent(Erased.made, Erased.back) { (lent: MutRef<Vec<Any>>) throws(Panic) in
+        try lent.value.push(Tile(mark: 2))
+    }
+    #expect(held.elements == [Tile(mark: 1), Tile(mark: 2)])
+    #expect(throws: Panic.self) {
+        try place.lent(Erased.made, Erased.back) { (lent: MutRef<Vec<Any>>) throws(Panic) in
+            lent.value.elements.removeAll()
+            throw Panic("cleared", at: testPanicLocation)
+        }
+    }
+    #expect(held.elements.isEmpty)
+}

@@ -2,8 +2,9 @@
 //! the impl's own, and each witness its protocol names, which gives the impl's.
 
 use super::{Beside, FORWARDED, OPENED};
-use crate::items::recast::{Leaf, Remade, recast_through};
+use crate::items::recast::{Leaf, Remade, cast, lent_place, recast_through, runtime_arguments};
 use crate::items::traits::erased_associated::erased_result;
+use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Declaration, Expression, Function, Generic, Param, Statement, Type as SwiftType,
 };
@@ -91,6 +92,25 @@ pub(super) fn forwarded_function(
             Expression::InOut(Box::new(Expression::name(&held)))
         } else if param.inout {
             Expression::InOut(Box::new(value))
+        } else if let (Some([ours]), Some([theirs])) = (
+            runtime_arguments(&ours, Runtime::MutRef),
+            runtime_arguments(&theirs, Runtime::MutRef),
+        ) && !cast(ours, theirs, leaf)
+        {
+            // A place no cast makes the impl's is read out as the impl's type and written back
+            // as the call ends, however it ends, so what the impl changes in place is kept.
+            let held = format!("held{position}");
+            let place = value.member("value");
+            body.push(Statement::Var {
+                name: held.clone(),
+                ty: Some(theirs.clone()),
+                value: Some(recast_through(place.clone(), ours, theirs, leaf, remade)?),
+            });
+            body.push(Statement::Defer(vec![Statement::Assign {
+                target: place,
+                value: recast_through(Expression::name(&held), theirs, ours, leaf, remade)?,
+            }]));
+            lent_place(&held, theirs.clone())
         } else {
             recast_through(value, &ours, &theirs, leaf, remade)?
         };

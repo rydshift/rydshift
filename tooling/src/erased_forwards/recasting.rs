@@ -10,7 +10,7 @@
 use std::path::Path;
 
 use super::parse::{Requirement, declarations, parse, protocol_body, split_top};
-use super::types::{Fresh, Ty, converted};
+use super::types::{Fresh, Ty, closure, converted};
 
 /// Where the recasting witnesses are written, below the repository's root.
 pub(super) const OUTPUT: &str =
@@ -256,6 +256,8 @@ fn forward(
     }
     let mut fresh = Fresh::leaves(recast_leaf);
     let mut prelude = Vec::new();
+    // Each place read out as `Handed` takes it, by what it is lent as and the call that lends it.
+    let mut lent = Vec::new();
     let mut arguments = Vec::new();
     for param in &requirement.params {
         if protocol
@@ -270,7 +272,28 @@ fn forward(
         } else {
             let declared = Ty::parse(&param.ty)?;
             let theirs = declared.renamed(&renamed);
-            if param.ty.starts_with("inout ") && declared != theirs {
+            if let (Ty::Named(place, ours), Ty::Named(_, held)) = (&declared, &theirs)
+                && place == "MutRef"
+                && declared != theirs
+                && let ([ours], [held]) = (ours.as_slice(), held.as_slice())
+            {
+                // A place is read out and written back as the call ends, however it ends, so
+                // what `Handed` changes in place is kept.
+                if !requirement.throws {
+                    return Err(fail(
+                        "a place handed to a requirement that does not throw".to_owned(),
+                    ));
+                }
+                let name = fresh.name("lent");
+                let toward = closure(ours, held, &mut fresh).map_err(fail)?;
+                let back = closure(held, ours, &mut fresh).map_err(fail)?;
+                lent.push(format!(
+                    "{}.lent({toward}, {back}) {{ ({name}: MutRef<{}>) throws(Panic) in ",
+                    param.name,
+                    held.text()
+                ));
+                name
+            } else if param.ty.starts_with("inout ") && declared != theirs {
                 let held = fresh.name("held");
                 let toward =
                     converted(&param.name, &declared, &theirs, &mut fresh).map_err(fail)?;
@@ -296,11 +319,14 @@ fn forward(
     } else {
         ""
     };
-    let call = format!(
+    let mut call = format!(
         "{tried}{HANDED}.{}({})",
         requirement.name,
         arguments.join(", ")
     );
+    for lending in lent.iter().rev() {
+        call = format!("try {lending}{call} }}");
+    }
     let (mut body, output) = match requirement.output.as_deref() {
         Some(output) => {
             let declared = Ty::parse(output)?;
