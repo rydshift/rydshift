@@ -13,7 +13,7 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 
 use crate::SwiftCodegen;
-use crate::items::traits::forwarder::converted::converted_runtime;
+use crate::items::traits::forwarder::converted::{FormMember, converted_runtime};
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 
@@ -22,23 +22,24 @@ use crate::swift::Type as SwiftType;
 const UNMET: &str = "rydshift: the witness at the impl's form of a standard iterator of a trait no standard iterator has one of";
 
 /// The impl's form of a standard iterator the caller holds otherwise: the iterator, and what it
-/// yields, as the impl holds them.
+/// yields, as the impl holds them, and the iterator as the caller holds it.
 pub(crate) struct ImplForm {
     pub(crate) form: SwiftType,
     pub(crate) item: Option<SwiftType>,
+    pub(crate) caller: SwiftType,
 }
 
 impl SwiftCodegen<'_> {
     /// The witness at `form` of `on`, a bound of a crossed object's method on the impl's own type,
     /// of which `caller` is the caller's impl at the caller's form; `element` is the impl's form
     /// of the elements an `AsRef<[T]>` gives, and `members` the impl's form of each parameter of
-    /// a trait of the crate's, by name, the impl holds otherwise than the caller.
+    /// a trait of the crate's the impl holds otherwise than the caller, with the caller's.
     pub(crate) fn form_witness(
         &self,
         form: &ImplForm,
         (on, caller): (&TraitRef, &SwiftType),
         element: Option<&SwiftType>,
-        members: &[(String, SwiftType)],
+        members: &[FormMember],
         span: SpanId,
     ) -> Option<SwiftType> {
         let held = || form.form.clone();
@@ -51,7 +52,13 @@ impl SwiftCodegen<'_> {
                 self.error(span, UNMET);
                 return None;
             };
-            return self.converted_forwarder(symbol, caller.clone(), (held(), item), members, span);
+            return self.converted_forwarder(
+                symbol,
+                caller.clone(),
+                (held(), item, form.caller.clone()),
+                members,
+                span,
+            );
         };
         if let Some(converted) = converted_runtime(on.trait_id) {
             return Some(Runtime::Viewed(converted).ty(vec![caller.clone(), held()]));

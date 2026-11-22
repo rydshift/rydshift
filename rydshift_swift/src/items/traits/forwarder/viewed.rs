@@ -61,6 +61,12 @@ fn seen_name(name: &str) -> String {
     format!("Seen_{name}")
 }
 
+/// The generic parameter of a view's forwarder that is what the caller holds the member `name` of
+/// the trait's protocol as, which the forwarder crosses a value of the member through.
+fn caller_name(name: &str) -> String {
+    format!("Caller_{name}")
+}
+
 impl<'ir> SwiftCodegen<'ir> {
     /// The witness at `view` of the trait of the crate's `symbol`, met by `caller`, the caller's
     /// impl: the module's forwarder of its views.
@@ -102,24 +108,27 @@ impl<'ir> SwiftCodegen<'ir> {
             view.source_item.clone(),
             view.item.clone(),
         ];
-        arguments.extend(self.forwarder_seen_arguments(
-            trait_item,
-            &caller,
-            (seen.members, seen.bounds),
-        ));
+        arguments.extend(self.forwarder_seen_arguments(trait_item, &caller, seen));
         arguments.extend(instances.slots());
         Some(SwiftType::Named { path, arguments })
     }
 
     /// What the forwarder of views of `trait_item`, met by `caller`, is handed for each member
     /// `view_crossed_members` names and each bound `view_crossed_bounds` names: what `seen` says,
-    /// and the caller's own where it says nothing.
+    /// and the caller's own where it says nothing; and what it says the caller holds each member
+    /// as, the impl's where it says nothing, whose values then never cross.
     pub(super) fn forwarder_seen_arguments(
         &self,
         trait_item: &Trait,
         caller: &SwiftType,
-        (seen, seen_bounds): (&[Option<SwiftType>], &[Option<SwiftType>]),
+        seen: Seen<'_>,
     ) -> Vec<SwiftType> {
+        let Seen {
+            members: seen,
+            bounds: seen_bounds,
+            callers,
+            ..
+        } = seen;
         let mut arguments = Vec::new();
         for (position, (name, _)) in self.view_crossed_members(trait_item).iter().enumerate() {
             arguments.push(
@@ -132,6 +141,15 @@ impl<'ir> SwiftCodegen<'ir> {
         for (position, (name, _)) in self.view_crossed_bounds(trait_item).iter().enumerate() {
             arguments.push(
                 seen_bounds
+                    .get(position)
+                    .cloned()
+                    .flatten()
+                    .unwrap_or_else(|| caller.clone().member(name, Vec::new())),
+            );
+        }
+        for (position, (name, _)) in self.view_crossed_members(trait_item).iter().enumerate() {
+            arguments.push(
+                callers
                     .get(position)
                     .cloned()
                     .flatten()
@@ -299,7 +317,8 @@ impl<'ir> SwiftCodegen<'ir> {
                                 bound,
                                 &impl_member(name),
                                 Seen {
-                                    members: &self.supertrait_seen(trait_item, bound),
+                                    members: &self.supertrait_seen(trait_item, bound, seen_name),
+                                    callers: &self.supertrait_seen(trait_item, bound, caller_name),
                                     bounds: &seen_bounds,
                                     objects: supertraits
                                         .iter()
@@ -399,6 +418,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 right: of_forwarder(&requirement.right),
             }));
         }
+        generics.extend(crossed.iter().map(|member_name| Generic {
+            name: caller_name(member_name),
+            conforms: None,
+        }));
         generics.extend(slots.generics);
         requirements.extend(slots.requirements);
         Some(Declaration::Witness {

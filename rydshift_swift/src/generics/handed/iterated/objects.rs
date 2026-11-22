@@ -297,6 +297,10 @@ impl SwiftCodegen<'_> {
                                 Some(item) => Some(self.callee_type(&item, &within, span)?),
                                 None => None,
                             },
+                            caller: self.swift_type(
+                                &within.instantiated(&implementation.self_ty),
+                                Some(span),
+                            )?,
                         },
                         self_ty: implementation.self_ty.clone(),
                         within,

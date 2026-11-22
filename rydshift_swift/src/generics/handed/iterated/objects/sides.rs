@@ -17,6 +17,7 @@ use super::super::witnessed::Handing;
 use super::OTHERWISE;
 use crate::SwiftCodegen;
 use crate::generics::proofs::Taken;
+use crate::items::traits::forwarder::converted::FormMember;
 use crate::swift::Type as SwiftType;
 use crate::types::yielded;
 use crate::witnesses::Witnessed;
@@ -234,13 +235,13 @@ impl SwiftCodegen<'_> {
     }
 
     /// The impl's form of each parameter of the trait of `on`, a bound of the crate's of the
-    /// impl's own iterator, by name, that the impl holds otherwise than the caller.
+    /// impl's own iterator, that the impl holds otherwise than the caller, and the caller's.
     fn form_members(
         &self,
         on: &TraitRef,
         held: &ImplHeld,
         span: SpanId,
-    ) -> Option<Vec<(String, SwiftType)>> {
+    ) -> Option<Vec<FormMember>> {
         let TraitId::User(symbol) = on.trait_id else {
             return Some(Vec::new());
         };
@@ -261,10 +262,11 @@ impl SwiftCodegen<'_> {
             if *argument == on.self_ty || !self.held_otherwise(argument, &held.within) {
                 continue;
             }
-            members.push((
-                param.id.name.clone(),
-                self.callee_type(argument, &held.within, span)?,
-            ));
+            members.push(FormMember {
+                name: param.id.name.clone(),
+                held: self.callee_type(argument, &held.within, span)?,
+                caller: self.swift_type(&held.within.instantiated(argument), Some(span))?,
+            });
         }
         Some(members)
     }

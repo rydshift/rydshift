@@ -14,9 +14,10 @@ use super::super::members::impl_member;
 use super::crossable::in_forwarder;
 use super::members::ViewLeaves;
 use super::objects::{ForwardedObject, ObjectInstance, instantiated};
-use super::{HELD_ITEM, seen_name};
+use super::{HELD_ITEM, caller_name, seen_name};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
+use crate::generics::handed::iterated::Seen;
 use crate::generics::own_bound;
 use crate::runtime::Runtime;
 use crate::swift::{Generic, Requirement, Type as SwiftType};
@@ -252,7 +253,12 @@ impl SwiftCodegen<'_> {
             let handed = self.forwarder_seen_arguments(
                 supertrait,
                 &caller,
-                (&self.supertrait_seen(trait_item, bound), &seen_bounds),
+                Seen {
+                    members: &self.supertrait_seen(trait_item, bound, seen_name),
+                    bounds: &seen_bounds,
+                    callers: &self.supertrait_seen(trait_item, bound, caller_name),
+                    objects: None,
+                },
             );
             let mut names: Vec<(String, SwiftType)> = vec![(IMPL.to_owned(), caller)];
             let seen_names = self
@@ -263,6 +269,11 @@ impl SwiftCodegen<'_> {
                     self.view_crossed_bounds(supertrait)
                         .into_iter()
                         .map(|(name, _)| seen_name(&name)),
+                )
+                .chain(
+                    self.view_crossed_members(supertrait)
+                        .into_iter()
+                        .map(|(name, _)| caller_name(&name)),
                 );
             names.extend(seen_names.zip(handed));
             for generic in &slots.generics {

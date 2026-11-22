@@ -222,14 +222,16 @@ impl SwiftCodegen<'_> {
         bounds
     }
 
-    /// What generic code holds each member `view_crossed_members` names of the trait `bound`, a bound
-    /// on `Self` of `trait_item`, a trait of the crate's, as, inside the forwarder of views of
-    /// `trait_item`: the forwarder's own of a parameter of `trait_item` it crosses that `bound`
-    /// hands it, and the impl's otherwise.
+    /// What generic code, or the caller as `named` names the forwarder's generics, holds each
+    /// member `view_crossed_members` names of the trait `bound`, a bound on `Self` of
+    /// `trait_item`, a trait of the crate's, as, inside the forwarder of views of `trait_item`:
+    /// the forwarder's own of a parameter of `trait_item` it crosses that `bound` hands it, and
+    /// the impl's otherwise.
     pub(super) fn supertrait_seen(
         &self,
         trait_item: &Trait,
         bound: &TraitRef,
+        named: fn(&str) -> String,
     ) -> Vec<Option<SwiftType>> {
         let TraitId::User(symbol) = bound.trait_id else {
             return Vec::new();
@@ -241,7 +243,7 @@ impl SwiftCodegen<'_> {
         let seen_of = |ty: &Type| {
             own.iter().find_map(|(name, member)| match member {
                 Crossable::Parameter(_, param) if *ty == Type::Parameter(param.clone()) => {
-                    Some(SwiftType::named(&seen_name(name), &[]))
+                    Some(SwiftType::named(&named(name), &[]))
                 }
                 Crossable::Parameter(..) | Crossable::Associated(_) => None,
             })

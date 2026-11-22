@@ -42,6 +42,18 @@ public enum CrossedViews {
         return make(value)
     }
 
+    /// `value` as `Other`, both forms the callee side holds of what the caller holds as `Via`:
+    /// itself where the two are alike, and otherwise crossed to the caller's form and from it, as
+    /// the code that handed the view registered each. Every registration is keyed by the caller's
+    /// type and a callee's form of it, so two calls whose callers hold the value as different
+    /// types never share one.
+    public static func converted<Value, Via, Other>(
+        _ value: Value, via: Via.Type, as other: Other.Type
+    ) -> Other {
+        if let same = value as? Other { return same }
+        return converted(converted(value, as: via), as: other)
+    }
+
     /// What the caller's impl of a trait of the crate's, whose `Self` is `Taken`, takes of
     /// `view`: the view itself where the impl's witness is instantiated at it, the caller's
     /// iterator, a `Source`, where the impl holds it as the caller does, and otherwise that

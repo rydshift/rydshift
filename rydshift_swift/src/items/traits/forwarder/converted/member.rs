@@ -5,6 +5,7 @@
 use super::super::IMPL;
 use super::super::members::{impl_member, member_name};
 use super::super::nested::{Leaves, Toward, crossed, impl_type};
+use super::caller_form;
 use crate::drops::glues::VALUE;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Argument, Expression, Function as SwiftFunction, Statement, Type as SwiftType};
@@ -13,12 +14,17 @@ use crate::swift::{Argument, Expression, Function as SwiftFunction, Statement, T
 /// type nothing crosses.
 const NESTED: &str = "a requirement that takes or gives a form of a type the caller holds otherwise inside a type nothing crosses, as the bound of a trait object's method";
 
-/// `value` as `other`, by what the code that handed a view registered of the two.
-fn converted(value: Expression, other: SwiftType) -> Expression {
+/// `value` as `other`, through `via`, what the caller holds it as, by what the code that handed a
+/// view registered of each with it.
+fn converted(value: Expression, via: SwiftType, other: SwiftType) -> Expression {
     Expression::TypeName(Runtime::Viewed(Viewed::CrossedViews).ty(Vec::new()))
         .member("converted")
         .call_with(vec![
             Argument { label: None, value },
+            Argument {
+                label: Some("via".to_owned()),
+                value: Expression::Metatype(via),
+            },
             Argument {
                 label: Some("as".to_owned()),
                 value: Expression::Metatype(other),
@@ -64,9 +70,10 @@ impl Leaves for FormLeaves<'_> {
     }
 
     fn crossed_leaf(&self, value: Expression, member: &str, toward: Toward) -> Expression {
+        let via = SwiftType::named(&caller_form(member), &[]);
         match toward {
-            Toward::Impl => converted(value, impl_member(member)),
-            Toward::Generic => converted(value, SwiftType::named(member, &[])),
+            Toward::Impl => converted(value, via, impl_member(member)),
+            Toward::Generic => converted(value, via, SwiftType::named(member, &[])),
         }
     }
 

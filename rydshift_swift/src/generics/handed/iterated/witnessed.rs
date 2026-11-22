@@ -135,6 +135,7 @@ impl SwiftCodegen<'_> {
             caller,
             Seen {
                 members: &forwarded.seen,
+                callers: &forwarded.callers,
                 bounds: &seen_bounds,
                 objects: instances.as_ref(),
             },

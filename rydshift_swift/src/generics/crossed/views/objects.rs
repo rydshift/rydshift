@@ -1,10 +1,10 @@
 //! The registrations, for a bound of the crate's of a parameter handed a view, of what a converted
-//! forwarder crosses between the form the impl giving a crossed object holds a type as and the one
-//! the impl proving the bound of the object's method holds it as, where that is neither the
-//! caller's nor the giving impl's (`objects/conversions.rs`): composed through the caller's. And
-//! the same for the objects each supertrait of the crate's gives, whose impl, where it holds its
-//! own type otherwise than the caller, has it and what the bounds of those objects' methods name
-//! crossed to and from the caller's as the bound's impl has.
+//! forwarder crosses through the caller's form toward the form the impl proving the bound of a
+//! crossed object's method holds a type as, where that is neither the caller's nor the giving
+//! impl's (`objects/conversions.rs`): what crosses the caller's form to and from it. And the same
+//! for the objects each supertrait of the crate's gives, whose impl, where it holds its own type
+//! otherwise than the caller, has it and what the bounds of those objects' methods name crossed to
+//! and from the caller's as the bound's impl has.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::{Impl, Trait};
@@ -37,18 +37,14 @@ impl Lowering<'_, '_> {
             match &converted.proved {
                 // The caller's form, whose crossing to and from the giving impl's is registered.
                 Proved::Caller { .. } => {}
+                // The forwarder crosses through the caller's form, which crosses to and from the
+                // giving impl's as registered, and to and from the proving impl's as here.
                 Proved::Impl {
                     ty,
                     within: proving,
                 } => {
-                    for toward in [Toward::Caller, Toward::Callee] {
-                        self.registered_composed(
-                            (&converted.ty, within),
-                            (ty, proving),
-                            toward,
-                            span,
-                            out,
-                        )?;
+                    for toward in [Toward::Callee, Toward::Caller] {
+                        self.registered_once(ty, proving, toward, span, out)?;
                     }
                 }
             }
@@ -179,35 +175,6 @@ impl Lowering<'_, '_> {
         if from != to && !self.module.crossing_recorded(&from, &to) {
             out.push(self.registration(declared, instantiation, toward, span)?);
         }
-        Some(())
-    }
-
-    /// The registration, to `out`, of what crosses a value of `ty`, of `within`'s terms, between
-    /// the giving impl's form and the proving impl's form of `proved`, of `proving`'s terms,
-    /// through the caller's: toward the proving impl where `toward` is the caller, back where it
-    /// is the callee. None where the proving impl's form is the giving impl's or the caller's,
-    /// whose crossing is registered, or where the crossing is registered already.
-    fn registered_composed(
-        &mut self,
-        (ty, within): (&Type, &Instantiation),
-        (proved, proving): (&Type, &Instantiation),
-        toward: Toward,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        let (given, caller) = self.sides(ty, within, Toward::Caller, span)?;
-        let proved_form = self.module.callee_type(proved, proving, span)?;
-        if proved_form == given || proved_form == caller {
-            return Some(());
-        }
-        let (from, to) = match toward {
-            Toward::Caller => (&given, &proved_form),
-            Toward::Callee => (&proved_form, &given),
-        };
-        if self.module.crossing_recorded(from, to) {
-            return Some(());
-        }
-        out.push(self.composed_registration((ty, within), (proved, proving), toward, span)?);
         Some(())
     }
 }

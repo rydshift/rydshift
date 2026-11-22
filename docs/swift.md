@@ -846,10 +846,15 @@ each supertrait's witness the one at the form. The impl proving such a bound may
 iterator, or a type the bound names, as a form of its own, neither the caller's nor the giving
 impl's: an impl over every iterator holds it as its view, of the item its bound names, and one
 over the standard library's iterator as that iterator; the code handing the view then registers
-what crosses between the giving impl's form and the proving impl's through the caller's, for each
-bound the proof of the object's methods carries and for the objects of each supertrait of the
-crate's, whose impl's own type crosses to and from the caller's as the bound's impl's does
-(`crossed/views/objects.rs`, `objects/conversions.rs`). Each pair of forms a converted forwarder
+what crosses the caller's form to and from the proving impl's, for each bound the proof of the
+object's methods carries and for the objects of each supertrait of the crate's, whose impl's own
+type crosses to and from the caller's as the bound's impl's does (`crossed/views/objects.rs`,
+`objects/conversions.rs`). A forwarder, of views or converted, crosses a value between two forms
+on the callee's side through what the caller holds it as, a generic of the forwarder
+(`Caller_<name>`, `CrossedViews.converted(_:via:as:)`), so every registration is keyed by the
+caller's type and one form, and two calls whose callers hold a value as different types, as a
+closure that owns nothing and one that owns a value with glue, never share one, however their
+calls interleave. Each pair of forms a converted forwarder
 crosses is proved as its witness is written to be one type, or two the code handing the view
 registered the crossing of each way, and a witness written before the code registers, as a trait
 object's impl's is, once it has; any other is a defect of the compiler reported as one

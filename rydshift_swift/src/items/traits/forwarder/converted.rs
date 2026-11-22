@@ -8,6 +8,9 @@
 //! of the form and what it yields, `FormItem`. A parameter of the trait the form holds otherwise
 //! than the impl, as a closure the iterator yields, is generic at the form too, `Form_<name>`,
 //! and crossed as the form is (`member.rs`); a forwarder is declared per trait and set of them.
+//! Each crosses through what the caller holds it as, `Caller` and `Caller_<name>`, to and from
+//! which the code handing the view registered each form, so no crossing depends on a caller the
+//! registration does not name.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
@@ -36,6 +39,24 @@ mod member;
 /// iterator, and what that form yields.
 const FORM: &str = "Form";
 const FORM_ITEM: &str = "FormItem";
+
+/// A form of the trait's parameter `name` a converted forwarder is generic at, `held`, and what
+/// the caller holds it as, `caller`.
+pub(crate) struct FormMember {
+    pub(crate) name: String,
+    pub(crate) held: SwiftType,
+    pub(crate) caller: SwiftType,
+}
+
+/// The generic of a converted forwarder that is what the caller holds `member`, `Value` or a
+/// parameter of the trait, as.
+fn caller_form(member: &str) -> String {
+    if member == VALUE {
+        "Caller".to_owned()
+    } else {
+        format!("Caller_{member}")
+    }
+}
 
 /// The runtime's witness of `trait_id` at a form of a type the caller holds otherwise, by the
 /// caller's impl through the crossing of the two forms, where it has one.
@@ -71,22 +92,24 @@ fn member_form(member: &str) -> String {
 
 impl<'ir> SwiftCodegen<'ir> {
     /// The witness at `form` of the trait of the crate's `symbol`, met by `caller`, the caller's
-    /// impl at its form of the type, each of `members`, a parameter of the trait by name, held as
-    /// its form: the module's converted forwarder of the trait and those parameters.
+    /// impl, where `item` is what the form yields and `held` what the caller holds the type as,
+    /// and each of `members` a parameter of the trait held as its form: the module's converted
+    /// forwarder of the trait and those parameters.
     pub(crate) fn converted_forwarder(
         &self,
         symbol: SymbolId,
         caller: SwiftType,
-        (form, item): (SwiftType, SwiftType),
-        members: &[(String, SwiftType)],
+        (form, item, held): (SwiftType, SwiftType, SwiftType),
+        members: &[FormMember],
         place: SpanId,
     ) -> Option<SwiftType> {
-        let names: Vec<String> = members.iter().map(|(name, _)| name.clone()).collect();
+        let names: Vec<String> = members.iter().map(|member| member.name.clone()).collect();
         let index = self.converted_forwarder_index(symbol, names, place)?;
         let mut path = paths::namespace(self.module);
         path.push(forwarder_name(index));
-        let mut arguments = vec![caller, form, item];
-        arguments.extend(members.iter().map(|(_, held)| held.clone()));
+        let mut arguments = vec![caller, form, item, held];
+        arguments.extend(members.iter().map(|member| member.held.clone()));
+        arguments.extend(members.iter().map(|member| member.caller.clone()));
         Some(SwiftType::Named { path, arguments })
     }
 
@@ -243,9 +266,17 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: FORM_ITEM.to_owned(),
                 conforms: None,
             },
+            Generic {
+                name: caller_form(VALUE),
+                conforms: None,
+            },
         ];
         generics.extend(members.iter().map(|member| Generic {
             name: member_form(member),
+            conforms: None,
+        }));
+        generics.extend(members.iter().map(|member| Generic {
+            name: caller_form(member),
             conforms: None,
         }));
         Some(Declaration::Witness {
@@ -285,6 +316,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let form = ImplForm {
             form: SwiftType::named(FORM, &[]),
             item: Some(SwiftType::named(FORM_ITEM, &[])),
+            caller: SwiftType::named(&caller_form(VALUE), &[]),
         };
         self.form_witness(&form, (bound, &caller), element.as_ref(), &[], place)
     }

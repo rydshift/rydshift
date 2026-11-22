@@ -4,7 +4,9 @@
 //! (`items/traits/forwarder/viewed.rs`): what views a new iterator of the caller's as the callee
 //! holds it, and, where that impl holds its `Self` otherwise than the caller does, what crosses
 //! the caller's iterator to the impl and back (`iter/CrossedViews.swift`). Each is keyed by the
-//! two types it crosses between, which decide how it crosses.
+//! two types it crosses between, which decide how it crosses, one of them what the caller holds:
+//! two forms on the callee's side cross through the caller's (`converted(_:via:as:)`), so two
+//! callers that hold a value as different types never share a registration.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{Generics, TraitRef};
@@ -227,7 +229,8 @@ impl Lowering<'_, '_> {
             self.registered_objects(trait_item, (implementation, &within), proof, span, out)?;
         }
         // Each type the bound names that the callee holds otherwise crosses to and from what the
-        // impl holds it as, which the impl's witness names it as, through the caller's.
+        // impl holds it as, which the impl's witness names it as, through the caller's, which
+        // crosses to and from each.
         let Some(trait_ref) = implementation.trait_ref.as_ref() else {
             self.module
                 .error(span, "rydshift: a trait impl without its trait");
@@ -249,67 +252,16 @@ impl Lowering<'_, '_> {
             matched.push((value, &declared.ty));
         }
         for (ty, implemented) in matched {
-            if !self.module.held_otherwise(ty, instantiation) {
+            if !self.module.held_otherwise(ty, instantiation)
+                || !self.module.held_otherwise(implemented, &within)
+            {
                 continue;
             }
             for toward in [Toward::Callee, Toward::Caller] {
-                out.push(self.composed_registration(
-                    (ty, instantiation),
-                    (implemented, &within),
-                    toward,
-                    span,
-                )?);
+                out.push(self.registration(implemented, &within, toward, span)?);
             }
         }
         Some(())
-    }
-
-    /// The registration of what crosses a value of `ty`, a type of `instantiation`'s callee,
-    /// between the callee and the impl that holds it as `implemented`, of `within`'s terms,
-    /// through the caller: toward the impl where `toward` is the caller, back where it is the
-    /// callee.
-    fn composed_registration(
-        &mut self,
-        (ty, instantiation): (&Type, &Instantiation),
-        (implemented, within): (&Type, &Instantiation),
-        toward: Toward,
-        span: SpanId,
-    ) -> Option<Statement> {
-        let (held, _) = self.sides(ty, instantiation, Toward::Caller, span)?;
-        let (_, impl_held) = self.sides(implemented, within, Toward::Callee, span)?;
-        let (first, second, from, to) = match toward {
-            Toward::Caller => (
-                self.placed_crossing(ty, instantiation, Toward::Caller, span)?,
-                self.placed_crossing(implemented, within, Toward::Callee, span)?,
-                held,
-                impl_held,
-            ),
-            Toward::Callee => (
-                self.placed_crossing(implemented, within, Toward::Caller, span)?,
-                self.placed_crossing(ty, instantiation, Toward::Callee, span)?,
-                impl_held,
-                held,
-            ),
-        };
-        self.module.record_crossing(&from, &to);
-        let name = self.fresh("crossing");
-        let composed = SwiftExpression::Closure {
-            params: vec![(name.clone(), from.clone())],
-            throws: None,
-            output: to.clone(),
-            body: vec![Statement::Return(Some(
-                second.call(vec![first.call(vec![SwiftExpression::name(&name)])]),
-            ))],
-        };
-        Some(Statement::Expression(
-            SwiftExpression::TypeName(Runtime::Viewed(Viewed::CrossedViews).ty(Vec::new()))
-                .member("register")
-                .call(vec![
-                    SwiftExpression::Metatype(from),
-                    SwiftExpression::Metatype(to),
-                    composed,
-                ]),
-        ))
     }
 
     /// The registration of what crosses a value of `declared` toward `toward`, by the types it

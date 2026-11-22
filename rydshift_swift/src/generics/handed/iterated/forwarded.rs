@@ -35,6 +35,8 @@ pub(crate) struct Forwarded {
     /// What the callee holds each member `view_crossed_members` names as, where it holds it
     /// otherwise than the caller.
     pub(super) seen: Vec<Option<SwiftType>>,
+    /// What the caller holds each of those members as, where the callee holds it otherwise.
+    pub(super) callers: Vec<Option<SwiftType>>,
     /// Each bound `view_crossed_bounds` names, where the callee holds the member it is of
     /// otherwise.
     pub(super) bounds: Vec<Option<MemberBound>>,
@@ -227,6 +229,7 @@ impl SwiftCodegen<'_> {
         let empty = || Forwarded {
             bound: bound.clone(),
             seen: Vec::new(),
+            callers: Vec::new(),
             bounds: Vec::new(),
             callee: callee.clone(),
         };
@@ -237,6 +240,7 @@ impl SwiftCodegen<'_> {
             return Some(Forwarded {
                 bound: bound.clone(),
                 seen: vec![Some(self.callee_type(element, viewing, span)?)],
+                callers: Vec::new(),
                 bounds: Vec::new(),
                 callee,
             });
@@ -282,11 +286,20 @@ impl SwiftCodegen<'_> {
         };
         let crossable = self.view_crossed_members(trait_item);
         let mut seen = Vec::new();
+        let mut callers = Vec::new();
         for (_, member) in &crossable {
-            seen.push(match handed_member(member) {
-                Some(ty) if crosses(ty) => Some(self.callee_type(ty, viewing, span)?),
-                Some(_) | None => None,
-            });
+            match handed_member(member) {
+                Some(ty) if crosses(ty) => {
+                    seen.push(Some(self.callee_type(ty, viewing, span)?));
+                    callers.push(Some(
+                        self.swift_type(&instantiation.instantiated(ty), Some(span))?,
+                    ));
+                }
+                Some(_) | None => {
+                    seen.push(None);
+                    callers.push(None);
+                }
+            }
         }
         // Each bound of a member the callee holds otherwise, at the callee's types, with how it
         // holds what the bound bounds.
@@ -341,6 +354,7 @@ impl SwiftCodegen<'_> {
         Some(Forwarded {
             bound: bound.clone(),
             seen,
+            callers,
             bounds,
             callee,
         })

@@ -1,5 +1,6 @@
-//! What a converted forwarder crosses between the form the impl giving a crossed object holds a
-//! type as and the form of it the witness the forwarder is handed holds (`forwarder/converted.rs`):
+//! What a converted forwarder crosses, through what the caller holds it as, between the form the
+//! impl giving a crossed object holds a type as and the form of it the witness the forwarder is
+//! handed holds (`forwarder/converted.rs`):
 //! the impl's own type, the forwarder's `Value`, and each type the bound of the object's method
 //! hands its trait that the giving impl holds otherwise. That witness is the caller's, by the impl
 //! proving the bound, which holds each as the caller does, or, where it takes some of its
@@ -148,7 +149,13 @@ impl SwiftCodegen<'_> {
         for converted in self.converted_crossings(on, proof, &held.within, span)? {
             let form = self.callee_type(&converted.ty, &held.within, span)?;
             let other = self.proved_form(&converted.proved, span)?;
-            self.crossing_proved((&form, &other), span)?;
+            // The forwarder crosses through what the caller holds the type as.
+            if form != other {
+                let caller =
+                    self.swift_type(&held.within.instantiated(&converted.ty), Some(span))?;
+                self.crossing_proved((&form, &caller), span)?;
+                self.crossing_proved((&caller, &other), span)?;
+            }
         }
         Some(())
     }

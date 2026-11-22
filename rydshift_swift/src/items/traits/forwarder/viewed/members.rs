@@ -6,6 +6,7 @@
 use super::super::IMPL;
 use super::super::members::{impl_member, member_name};
 use super::super::nested::{Leaves, Toward, crossed, crossing, impl_type};
+use super::caller_name;
 use super::objects::{ForwardedObject, crossed_object};
 use crate::drops::glues::VALUE;
 use crate::runtime::{Runtime, Viewed};
@@ -33,10 +34,15 @@ fn of_source(name: &str, value: Expression, last: Argument) -> Expression {
     ])
 }
 
-/// `value` as `other`, by what the code that handed the view registered of the two.
-fn converted(value: Expression, other: SwiftType) -> Expression {
+/// `value` as `other`, through `via`, what the caller holds it as, by what the code that handed
+/// the view registered of each with it.
+fn converted(value: Expression, via: SwiftType, other: SwiftType) -> Expression {
     views().member("converted").call_with(vec![
         Argument { label: None, value },
+        Argument {
+            label: Some("via".to_owned()),
+            value: Expression::Metatype(via),
+        },
         Argument {
             label: Some("as".to_owned()),
             value: Expression::Metatype(other),
@@ -46,7 +52,8 @@ fn converted(value: Expression, other: SwiftType) -> Expression {
 
 /// The leaves of a view's forwarder: the view, which the impl takes as what it takes of it and
 /// gives back viewed as `holder` is, and the members of `crossed`, which the two sides hold
-/// otherwise, crossed as the code that handed the view registered; and the objects it crosses,
+/// otherwise, crossed through what the caller holds them as, `Caller_<name>`, as the code that
+/// handed the view registered; and the objects it crosses,
 /// `objects`.
 pub(super) struct ViewLeaves<'leaves> {
     pub(super) crossed: &'leaves [String],
@@ -106,8 +113,16 @@ impl Leaves for ViewLeaves<'_> {
                         .unwrap_or(Expression::Literal(Literal::Nil)),
                 },
             ),
-            (false, Toward::Impl) => converted(value, impl_member(member)),
-            (false, Toward::Generic) => converted(value, SwiftType::named(member, &[])),
+            (false, Toward::Impl) => converted(
+                value,
+                SwiftType::named(&caller_name(member), &[]),
+                impl_member(member),
+            ),
+            (false, Toward::Generic) => converted(
+                value,
+                SwiftType::named(&caller_name(member), &[]),
+                SwiftType::named(member, &[]),
+            ),
         }
     }
 

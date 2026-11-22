@@ -56,6 +56,9 @@ pub(crate) struct Iterated {
 #[derive(Clone, Copy, Default)]
 pub(crate) struct Seen<'seen> {
     pub(crate) members: &'seen [Option<SwiftType>],
+    /// What the caller holds each of those members as, which the forwarder crosses a value of it
+    /// through.
+    pub(crate) callers: &'seen [Option<SwiftType>],
     pub(crate) bounds: &'seen [Option<SwiftType>],
     pub(crate) objects: Option<&'seen ForwardedInstances>,
 }
