@@ -102,7 +102,9 @@ impl<'tcx> Resolver<'tcx> {
 
     /// What every call of a method of a trait of the crate's that other crates may implement
     /// hands it: the identity of each of the method's own type parameters, which an impl of
-    /// another crate's keys what it is handed from the table by.
+    /// another crate's keys what it is handed from the table by. So does every use of a bound of
+    /// such a trait's associated type of each of the type's own type parameters
+    /// (`associated.rs`).
     fn exported_requirements(&self) -> Needs<'tcx> {
         let tcx = self.tcx;
         let visibilities = tcx.effective_visibilities(());
@@ -112,7 +114,10 @@ impl<'tcx> Resolver<'tcx> {
                 continue;
             }
             for item in tcx.associated_items(local).in_definition_order() {
-                if tcx.def_kind(item.def_id) != DefKind::AssocFn {
+                if !matches!(
+                    tcx.def_kind(item.def_id),
+                    DefKind::AssocFn | DefKind::AssocTy
+                ) {
                     continue;
                 }
                 let parent = tcx.generics_of(item.def_id).parent_count;

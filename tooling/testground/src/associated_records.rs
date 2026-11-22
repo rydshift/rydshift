@@ -5,7 +5,8 @@
 //! fixtures::associated_object_requirements, fixtures::associated_kept_destructors,
 //! fixtures::associated_constant_records, fixtures::associated_bounded_objects,
 //! fixtures::associated_open_projections, fixtures::associated_glued_objects,
-//! fixtures::associated_contained_objects, fixtures::associated_mutated_places.
+//! fixtures::associated_contained_objects, fixtures::associated_mutated_places,
+//! fixtures::associated_shaped_bounds.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
@@ -22,7 +23,8 @@
 //! bound by `IntoIterator` leaves open (`bagged.rs`); one held by a type generic code holds as the
 //! impl of a bound of a parameter holds its `Self` (`held.rs`); and those whose impls' proofs of
 //! their bounds read the layouts of what the type's own parameters build, which each use of a
-//! bound hands (`laid.rs`).
+//! bound hands (`laid.rs`), and of a projection of the impl's parameter at them, which the
+//! program's table holds (`mixed.rs`).
 
 use std::fmt::Debug;
 
@@ -35,6 +37,7 @@ mod held;
 mod iterated;
 mod kept;
 mod laid;
+mod mixed;
 mod mutated;
 mod objected;
 mod opened;
@@ -122,6 +125,7 @@ pub fn main() {
     iterated::iterated_bounds();
     crated::crate_bounds();
     laid::laid_bounds();
+    mixed::shaped_bounds();
     opened::open_items();
     objected::object_requirements();
     kept::kept_destructors();

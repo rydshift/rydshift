@@ -187,6 +187,11 @@ pub struct PortableTemplate {
     /// Whether generic code is handed its codec from the table.
     #[serde(default)]
     pub coded: bool,
+    /// The associated type generic over parameters of its own, a bound of which the impl that
+    /// owns the template proves: the type is written in the impl's generics, the type's own
+    /// parameters past them, and its instances are those of the uses of the type's bounds.
+    #[serde(default)]
+    pub associated: Option<SymbolId>,
 }
 
 /// A type an item needs the layout of, and how its callers hand it.

@@ -4,6 +4,7 @@
 //! set aside. A build script hands it a value, and a macro it exports names its items through
 //! `$crate`.
 
+pub mod held;
 pub mod shapes;
 pub mod values;
 

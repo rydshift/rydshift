@@ -266,17 +266,17 @@ impl<'tcx> Resolver<'tcx> {
         needs: &Needs<'tcx>,
         span: Span,
     ) -> Option<ArgumentLayout> {
-        let held = match self.scoped_requirement(owner, atom) {
-            Some(required) => required.map(ArgumentLayout::Requirement),
-            None => needs
-                .get(&owner)
-                .and_then(|needed| {
-                    needed
-                        .iter()
-                        .position(|need: &LayoutNeed<'tcx>| need.ty == atom)
-                })
-                .map(ArgumentLayout::Need),
-        };
+        if let Some(held) = self.scoped_atom(owner, atom, needs, span) {
+            return held;
+        }
+        let held = needs
+            .get(&owner)
+            .and_then(|needed| {
+                needed
+                    .iter()
+                    .position(|need: &LayoutNeed<'tcx>| need.ty == atom)
+            })
+            .map(ArgumentLayout::Need);
         if held.is_none() {
             self.error_in(owner, span, "rydshift: a layout its item is not handed");
         }

@@ -63,8 +63,12 @@ need what those parameters build as a trait's method needs what its own type par
 the type's declaration requires it, in its generics, of each use of a bound of the type, whose
 proof hands it to the record's member of the bound, and the impl's proofs compose it with what
 the record holds of the impl's parameters (`layouts/associated.rs`). A part built of both those
-parameters and an impl's parameter that no trait argument names, which neither knows whole, is an
-error.
+parameters and an impl's parameter that no trait argument names, which neither knows whole, and
+one another crate's declaration requires of no use, is looked up in the program's table by the
+identities of its parameters, which the record and the use each hand of their own: every use of
+a bound of an associated type of a trait other crates may implement hands the identity of each of
+its own type parameters, and the table holds each instance a use rustc's monomorphization reaches
+selects, the projections a monomorphized body names (`layouts/associated_table.rs`).
 
 ## Cleanup aborts as Rust's does
 

@@ -5,6 +5,7 @@
 //! known, and one of what its item needs otherwise.
 
 mod associated;
+mod associated_table;
 pub(in crate::resolve) mod codecs;
 mod composed;
 mod concrete;
@@ -144,6 +145,31 @@ impl<'tcx> Resolver<'tcx> {
         // A method that looks a codec up in the program's table is handed the layouts of what
         // keys it, whose identities it reads.
         let settled_codecs = self.codec_needs(&demands, codec_demands);
+        // So does an impl's record that looks up the codec a site of the proof of a bound of an
+        // associated type hands, of each parameter its type is built of.
+        for (owner, proved, atom) in &settled_codecs.associated {
+            for parameter in associated::keyed_parameters(self.tcx, *atom) {
+                let holder = if self.past_owner(*owner, parameter) {
+                    let Some(moved) = self.to_declaration(*owner, *proved, parameter) else {
+                        continue;
+                    };
+                    (proved.declaration, moved)
+                } else {
+                    (*owner, parameter)
+                };
+                if holder.0.is_local() {
+                    add_need(
+                        &mut needs,
+                        &mut overgrown,
+                        holder.0,
+                        LayoutNeed {
+                            ty: holder.1,
+                            kind: NeedKind::Whole,
+                        },
+                    );
+                }
+            }
+        }
         for (owner, ty) in &settled_codecs.tabled {
             for atom in Self::tabled_atoms(*ty) {
                 add_need(
@@ -165,8 +191,9 @@ impl<'tcx> Resolver<'tcx> {
                     continue;
                 };
                 for need in demanded {
-                    // What the type's own parameters build is reported where the site settles.
-                    let Ok(split) = self.split_past(demand, need) else {
+                    // A site that proves no bound of an associated type is reported where it
+                    // settles.
+                    let Some(split) = self.split_past(demand, need) else {
                         continue;
                     };
                     // What another crate's declaration requires its crate settled.
@@ -232,7 +259,12 @@ impl<'tcx> Resolver<'tcx> {
             self.member_sites(record, &needs, &requirements, &mut layouts);
         }
         self.reject_unhanded(&records, &needs, &requirements);
-        let codec_needs = self.settle_codecs(&demands, settled_codecs, &needs, &mut layouts);
+        let codec_needs = self.settle_codecs(
+            &demands,
+            settled_codecs,
+            (&needs, &requirements),
+            &mut layouts,
+        );
         let mut portable = Vec::new();
         for (owner, types) in &needs {
             // What an associated type's bounds' proofs need of its own parameters each use hands,

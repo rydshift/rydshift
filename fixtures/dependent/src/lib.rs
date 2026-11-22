@@ -1,5 +1,6 @@
 // Fixture modules that reach into crates the package depends on.
 
+pub mod across_associated;
 pub mod across_crates;
 pub mod awaited;
 pub mod deps;

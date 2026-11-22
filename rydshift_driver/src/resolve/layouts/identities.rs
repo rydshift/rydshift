@@ -30,18 +30,22 @@ pub(super) fn composed_whole(need: LayoutNeed<'_>) -> bool {
 
 /// A composed type of `owner`'s generics whose identity generic code reads.
 pub(in crate::resolve) struct Template<'tcx> {
-    owner: DefId,
-    ty: Ty<'tcx>,
-    atoms: Vec<Ty<'tcx>>,
-    template: TypeIdentity,
+    pub(super) owner: DefId,
+    pub(super) ty: Ty<'tcx>,
+    pub(super) atoms: Vec<Ty<'tcx>>,
+    pub(super) template: TypeIdentity,
     /// Whether generic code is handed the layout of its instances from the table.
-    laid_out: bool,
+    pub(super) laid_out: bool,
     /// Whether generic code is handed the codec of its instances from the table.
-    coded: bool,
+    pub(super) coded: bool,
+    /// The associated type generic over parameters of its own a bound of which `owner`, an
+    /// impl, proves, whose own parameters `ty` names past the impl's: its instances are those of
+    /// the uses of the type's bounds (`associated_table.rs`).
+    pub(super) associated: Option<DefId>,
 }
 
 /// The entries of the program's table, by what each is looked up by.
-type Entries = BTreeMap<(TypeIdentity, Vec<TypeIdentity>), IdentityEntry>;
+pub(super) type Entries = BTreeMap<(TypeIdentity, Vec<TypeIdentity>), IdentityEntry>;
 
 /// Adds `entry` to `entries`, with the layout any entry of its key has.
 pub(in crate::resolve) fn add_entry(entries: &mut Entries, entry: IdentityEntry) {
@@ -127,12 +131,27 @@ impl<'tcx> Resolver<'tcx> {
         laid_out: bool,
         coded: bool,
     ) -> TypeIdentity {
+        self.owned_template((owner, None), ty, atoms, laid_out, coded)
+    }
+
+    /// The template of `ty`, as `marked_template`, of `owner` and, where it is one of the proof
+    /// of a bound of an associated type generic over parameters of its own, that type.
+    pub(super) fn owned_template(
+        &self,
+        (owner, associated): (DefId, Option<DefId>),
+        ty: Ty<'tcx>,
+        atoms: Vec<Ty<'tcx>>,
+        laid_out: bool,
+        coded: bool,
+    ) -> TypeIdentity {
         let template = TypeIdentity(self.tcx.type_id_hash(ty).as_u128());
         let mut templates = self.identity_templates.borrow_mut();
-        match templates
-            .iter_mut()
-            .find(|known| known.owner == owner && known.ty == ty && known.atoms == atoms)
-        {
+        match templates.iter_mut().find(|known| {
+            known.owner == owner
+                && known.associated == associated
+                && known.ty == ty
+                && known.atoms == atoms
+        }) {
             Some(known) => {
                 known.laid_out |= laid_out;
                 known.coded |= coded;
@@ -144,6 +163,7 @@ impl<'tcx> Resolver<'tcx> {
                 template,
                 laid_out,
                 coded,
+                associated,
             }),
         }
         template
@@ -167,6 +187,10 @@ impl<'tcx> Resolver<'tcx> {
                         .collect(),
                     laid_out: template.laid_out,
                     coded: template.coded,
+                    associated: match template.associated {
+                        Some(associated) => Some(self.symbol_of(associated)?),
+                        None => None,
+                    },
                 })
             })
             .collect();
@@ -200,6 +224,7 @@ impl<'tcx> Resolver<'tcx> {
                         self.tabulate_owner(own, owner, arguments, entries);
                     }
                 }
+                self.tabulate_uses(own, *instance, &mut instantiated, entries);
             }
         }
     }
@@ -249,7 +274,11 @@ impl<'tcx> Resolver<'tcx> {
         arguments: GenericArgsRef<'tcx>,
         entries: &mut Entries,
     ) {
-        for template in own.iter().filter(|template| template.owner == owner) {
+        // A template of the proof of an associated type's bound is tabulated by its uses.
+        for template in own
+            .iter()
+            .filter(|template| template.owner == owner && template.associated.is_none())
+        {
             self.tabulate_instance(
                 owner,
                 Tabulated {
@@ -272,7 +301,7 @@ impl<'tcx> Resolver<'tcx> {
         for template in self
             .linked_templates
             .iter()
-            .filter(|template| template.owner == symbol)
+            .filter(|template| template.owner == symbol && template.associated.is_none())
         {
             let rebuilt = portable::rebuild(self.tcx, &template.ty).and_then(|ty| {
                 template
@@ -307,7 +336,7 @@ impl<'tcx> Resolver<'tcx> {
 
     /// Adds rustc's identity of the template `tabulated` of `owner` at `arguments`, and its
     /// layout where the template is laid out.
-    fn tabulate_instance(
+    pub(super) fn tabulate_instance(
         &self,
         owner: DefId,
         tabulated: Tabulated<'_, 'tcx>,
@@ -386,10 +415,10 @@ impl<'tcx> Resolver<'tcx> {
 }
 
 /// A template one instance of which is tabulated.
-struct Tabulated<'atoms, 'tcx> {
-    template: TypeIdentity,
-    ty: Ty<'tcx>,
-    atoms: &'atoms [Ty<'tcx>],
-    laid_out: bool,
-    coded: bool,
+pub(super) struct Tabulated<'atoms, 'tcx> {
+    pub(super) template: TypeIdentity,
+    pub(super) ty: Ty<'tcx>,
+    pub(super) atoms: &'atoms [Ty<'tcx>],
+    pub(super) laid_out: bool,
+    pub(super) coded: bool,
 }

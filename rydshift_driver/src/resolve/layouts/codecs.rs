@@ -16,7 +16,7 @@ use rydshift_ir::link::{NeedKind, PortableType};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
-use super::{Demand, DemandKind, LayoutNeed};
+use super::{Demand, DemandKind, LayoutNeed, ProvedAssociated};
 use crate::resolve::Resolver;
 use crate::resolve::host::web::messages::{Handed, MessageCx, Messages, uncopied_message};
 
@@ -70,21 +70,6 @@ fn codec_callee<'tcx>(kind: &DemandKind<'tcx>) -> Option<(DefId, GenericArgsRef<
     }
 }
 
-impl<'tcx> Resolver<'tcx> {
-    /// The atom of `ty`, which a site of `demand` hands the codec of, built of the own parameters
-    /// of the associated type a bound of which the site proves and of its impl's that no use of
-    /// the bound can name.
-    fn mixed_codec_atom(&self, demand: &Demand<'tcx>, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
-        codec_atoms(ty).into_iter().find(|atom| {
-            self.past_owner(demand.owner, *atom)
-                && demand
-                    .associated
-                    .and_then(|proved| self.to_declaration(demand.owner, proved, *atom))
-                    .is_none()
-        })
-    }
-}
-
 /// Whether a call of the standard library's method at `path` from the program hands the codecs
 /// an impl's own needs of what the method's type parameters build; any other standard method's
 /// impl holds handles in their place.
@@ -100,6 +85,9 @@ pub(in crate::resolve) fn hands_codecs(path: &str) -> bool {
 pub(super) struct SettledCodecs<'tcx> {
     needs: CodecNeeds<'tcx>,
     pub(super) tabled: Vec<(DefId, Ty<'tcx>)>,
+    /// The atoms an impl's record looks the codec of up in the program's table for a site of the
+    /// proof of a bound of an associated type, built of the type's own parameters, by the impl.
+    pub(super) associated: Vec<(DefId, ProvedAssociated, Ty<'tcx>)>,
 }
 
 pub(super) fn add_need<'tcx>(needs: &mut CodecNeeds<'tcx>, owner: DefId, need: Ty<'tcx>) -> bool {
@@ -144,6 +132,7 @@ impl<'tcx> Resolver<'tcx> {
         spawns: Vec<(DefId, Vec<Ty<'tcx>>)>,
     ) -> SettledCodecs<'tcx> {
         let mut needs: CodecNeeds<'tcx> = FxHashMap::default();
+        let mut associated = Vec::new();
         for (owner, types) in spawns {
             for ty in types {
                 for atom in codec_atoms(ty) {
@@ -171,15 +160,25 @@ impl<'tcx> Resolver<'tcx> {
                             continue;
                         }
                         // Built of an associated type's own parameters, a bound of which the
-                        // site proves: each use of the bound hands it, and one of the impl's too
-                        // is reported where the codecs settle.
-                        let required = demand.associated.and_then(|proved| {
-                            proved.declaration.is_local().then_some(())?;
-                            self.to_declaration(demand.owner, proved, atom)
-                                .map(|moved| (proved.declaration, moved))
-                        });
-                        if let Some((declaration, moved)) = required {
-                            changed |= add_need(&mut needs, declaration, moved);
+                        // site proves: each use of the bound hands it, or, built of the impl's
+                        // too, or another crate's declaration requiring it of no use, the impl's
+                        // record looks it up in the program's table (`associated_table.rs`).
+                        let Some(proved) = demand.associated else {
+                            continue;
+                        };
+                        let required = match self.to_declaration(demand.owner, proved, atom) {
+                            Some(moved) if proved.declaration.is_local() => {
+                                changed |= add_need(&mut needs, proved.declaration, moved);
+                                true
+                            }
+                            Some(moved) => self
+                                .codec_needs_of(proved.declaration, &needs)
+                                .is_ok_and(|required| required.contains(&moved)),
+                            None => false,
+                        };
+                        let entry = (demand.owner, proved, atom);
+                        if !required && !associated.contains(&entry) {
+                            associated.push(entry);
                         }
                     }
                 }
@@ -224,7 +223,11 @@ impl<'tcx> Resolver<'tcx> {
                 .collect();
             needs.insert(*function, met);
         }
-        SettledCodecs { needs, tabled }
+        SettledCodecs {
+            needs,
+            tabled,
+            associated,
+        }
     }
 
     /// Whether `need`, of `owner`, a method of an impl whose parameters are the first `parent`,
@@ -336,11 +339,18 @@ impl<'tcx> Resolver<'tcx> {
         &self,
         demands: &[Demand<'tcx>],
         settled: SettledCodecs<'tcx>,
-        layout_needs: &super::Needs<'tcx>,
+        (layout_needs, requirements): (&super::Needs<'tcx>, &super::Needs<'tcx>),
         layouts: &mut Layouts,
     ) -> Vec<(SymbolId, Vec<PortableType>)> {
         let tcx = self.tcx;
-        let SettledCodecs { needs, tabled } = settled;
+        let SettledCodecs {
+            needs,
+            tabled,
+            associated,
+        } = settled;
+        for (owner, proved, atom) in associated {
+            self.tabled_past_codec((owner, proved), atom, (layout_needs, requirements), layouts);
+        }
         for (owner, ty) in tabled {
             let span = tcx.def_span(owner);
             let Some(symbol) = self.symbol_of(owner) else {
@@ -425,16 +435,6 @@ impl<'tcx> Resolver<'tcx> {
             let mut handed = Vec::new();
             for need in callee_needs {
                 let ty = self.codec_at(need, arguments, demand.owner);
-                if let Some(mixed) = self.mixed_codec_atom(demand, ty) {
-                    self.error_in(
-                        demand.owner,
-                        demand.span,
-                        format!(
-                            "rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the codec of `{mixed}`, built of those parameters and of the impl's own, which neither the impl's record nor a use of the bound knows whole"
-                        ),
-                    );
-                    continue;
-                }
                 let mut walk = Messages::new();
                 if let Some(uncopied) = messages.uncopied(ty, &mut walk, demand.span) {
                     self.error_in(demand.owner, demand.span, uncopied_message(uncopied, ty));

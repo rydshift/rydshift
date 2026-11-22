@@ -7,8 +7,9 @@
 //! member of the bound is handed by the use and hands the site.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, Const, GenericArgKind, GenericArgs, Ty, TypeFoldable};
-use rydshift_ir::layout::ArgumentLayout;
+use rustc_middle::ty::{self, Const, GenericArgKind, GenericArgs, Ty, TyCtxt, TypeFoldable};
+use rustc_span::Span;
+use rydshift_ir::layout::{ArgumentLayout, ComposedIdentity, Layouts};
 use rydshift_ir::link::NeedKind;
 
 use super::requirements::Rebasing;
@@ -17,7 +18,7 @@ use crate::resolve::Resolver;
 
 /// An associated type generic over parameters of its own, a bound of which an impl's proof
 /// proves.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub(in crate::resolve) struct ProvedAssociated {
     /// The trait's declaration of the type.
     pub(in crate::resolve) declaration: DefId,
@@ -47,13 +48,27 @@ impl Drop for ProvingGuard<'_, '_> {
     }
 }
 
-/// Why a need of a site past its owner's parameters has no holder.
-pub(super) enum Unheld<'tcx> {
-    /// A part of it is built of the impl's parameters a use of the bound cannot name, and of
-    /// the type's own, which the impl's record does not know.
-    Mixed(Ty<'tcx>),
-    /// The site proves no bound of an associated type.
-    Unowned,
+/// The parameters `ty` is built of, which key its instances in the program's table: a const
+/// parameter as `[(); N]`, a type whose identity is a function of `N`.
+pub(super) fn keyed_parameters<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> Vec<Ty<'tcx>> {
+    let mut parameters = Vec::new();
+    for part in ty.walk() {
+        let parameter = match part.kind() {
+            GenericArgKind::Type(ty) if matches!(ty.kind(), ty::TyKind::Param(_)) => ty,
+            GenericArgKind::Const(constant)
+                if matches!(constant.kind(), ty::ConstKind::Param(_)) =>
+            {
+                Ty::new_array_with_const_len(tcx, tcx.types.unit, constant)
+            }
+            GenericArgKind::Type(_) | GenericArgKind::Const(_) | GenericArgKind::Lifetime(_) => {
+                continue;
+            }
+        };
+        if !parameters.contains(&parameter) {
+            parameters.push(parameter);
+        }
+    }
+    parameters
 }
 
 impl<'tcx> Resolver<'tcx> {
@@ -140,43 +155,84 @@ impl<'tcx> Resolver<'tcx> {
     /// Where each part of `need`, which `demand` demands, is held: one built of the owner's
     /// parameters by the owner, and one built of the own parameters of the associated type a
     /// bound of which the site proves by the type's declaration, which each use of the bound
-    /// hands it. A type's identity is no function of its parts' and is held whole.
+    /// hands it. One neither holds is looked up in the program's table by the identities of its
+    /// parameters, which each holds of its own. A type's identity is no function of its parts'
+    /// and is held whole. None where the site proves no bound of an associated type.
     pub(super) fn split_past(
         &self,
         demand: &Demand<'tcx>,
         need: LayoutNeed<'tcx>,
-    ) -> Result<Vec<(DefId, LayoutNeed<'tcx>)>, Unheld<'tcx>> {
+    ) -> Option<Vec<(DefId, LayoutNeed<'tcx>)>> {
         let owner = demand.owner;
         if !self.past_owner(owner, need.ty) {
-            return Ok(self
-                .needed(owner, need)
-                .into_iter()
-                .map(|need| (owner, need))
-                .collect());
+            return Some(
+                self.needed(owner, need)
+                    .into_iter()
+                    .map(|need| (owner, need))
+                    .collect(),
+            );
         }
-        let proved = demand.associated.ok_or(Unheld::Unowned)?;
+        let proved = demand.associated?;
         let parts = match need.kind {
             NeedKind::Whole => vec![need],
             NeedKind::Soft | NeedKind::Hard => self.needed(owner, need),
         };
-        parts
-            .into_iter()
-            .map(|part| {
-                if !self.past_owner(owner, part.ty) {
-                    return Ok((owner, part));
-                }
-                let moved = self
-                    .to_declaration(owner, proved, part.ty)
-                    .ok_or(Unheld::Mixed(part.ty))?;
-                Ok((
+        let mut held = Vec::new();
+        for part in parts {
+            if !self.past_owner(owner, part.ty) {
+                held.push((owner, part));
+                continue;
+            }
+            if let Some(moved) = self.required_past(owner, proved, part.ty) {
+                held.push((
                     proved.declaration,
                     LayoutNeed {
                         ty: moved,
                         kind: part.kind,
                     },
-                ))
-            })
-            .collect()
+                ));
+                continue;
+            }
+            for parameter in keyed_parameters(self.tcx, part.ty) {
+                let holder = if self.past_owner(owner, parameter) {
+                    (
+                        proved.declaration,
+                        self.to_declaration(owner, proved, parameter)?,
+                    )
+                } else {
+                    (owner, parameter)
+                };
+                held.push((
+                    holder.0,
+                    LayoutNeed {
+                        ty: holder.1,
+                        kind: NeedKind::Whole,
+                    },
+                ));
+            }
+        }
+        Some(held)
+    }
+
+    /// `ty`, built of `proved`'s own parameters, in the generics of its declaration, where a use
+    /// of the bound hands it: a declaration of the crate's requires it of each use, and another
+    /// crate's where its crate settled it. None where it is built of an impl parameter no trait
+    /// argument names, or another crate's declaration requires it of no use.
+    pub(super) fn required_past(
+        &self,
+        owner: DefId,
+        proved: ProvedAssociated,
+        ty: Ty<'tcx>,
+    ) -> Option<Ty<'tcx>> {
+        let moved = self.to_declaration(owner, proved, ty)?;
+        if proved.declaration.is_local() {
+            return Some(moved);
+        }
+        self.requirements_of(proved.declaration, &Needs::default())
+            .ok()?
+            .iter()
+            .any(|need| need.ty == moved)
+            .then_some(moved)
     }
 
     /// What a site of the proof of a bound of an associated type in an impl hands for `need`,
@@ -190,26 +246,13 @@ impl<'tcx> Resolver<'tcx> {
         requirements: &Needs<'tcx>,
     ) -> Option<ArgumentLayout> {
         let owner = demand.owner;
-        let proved = match (self.split_past(demand, need), demand.associated) {
-            (Ok(_), Some(proved)) => proved,
-            (Err(Unheld::Mixed(ty)), _) => {
-                self.error_in(
-                    owner,
-                    demand.span,
-                    format!(
-                        "rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the layout of `{ty}`, built of those parameters and of the impl's own, which neither the impl's record nor a use of the bound knows whole"
-                    ),
-                );
-                return None;
-            }
-            (Ok(_) | Err(Unheld::Unowned), None) | (Err(Unheld::Unowned), Some(_)) => {
-                self.error_in(
-                    owner,
-                    demand.span,
-                    "rydshift: a site demands a layout of parameters past its item's, and proves no bound of an associated type; this is a bug in rydshift",
-                );
-                return None;
-            }
+        let (Some(_), Some(proved)) = (self.split_past(demand, need), demand.associated) else {
+            self.error_in(
+                owner,
+                demand.span,
+                "rydshift: a site demands a layout of parameters past its item's, and proves no bound of an associated type; this is a bug in rydshift",
+            );
+            return None;
         };
         let required = match self.requirements_of(proved.declaration, requirements) {
             Ok(required) => required,
@@ -224,41 +267,146 @@ impl<'tcx> Resolver<'tcx> {
                 return None;
             }
         };
-        if need.kind == NeedKind::Whole {
-            let position = self
-                .to_declaration(owner, proved, need.ty)
-                .and_then(|moved| required.iter().position(|known| known.ty == moved));
-            if position.is_none() {
-                self.error_in(
-                    owner,
-                    demand.span,
-                    "rydshift: a layout its item is not handed",
-                );
-            }
-            return position.map(ArgumentLayout::Requirement);
-        }
-        self.layout_demands.borrow_mut().scope = Some(RequirementScope {
+        let scope = RequirementScope {
             owner,
             proved,
             required,
-        });
+        };
+        if need.kind == NeedKind::Whole {
+            return self.past_atom(&scope, need.ty, needs, demand.span);
+        }
+        self.layout_demands.borrow_mut().scope = Some(scope);
         let handed = self.handed(owner, need, needs, demand.span);
         self.layout_demands.borrow_mut().scope = None;
         handed
     }
 
+    /// What a site in `scope` hands for `atom`, built of its associated type's own parameters:
+    /// what the uses of the bound hand of it, or its layout in the program's table, by the
+    /// identities of its parameters, which the impl's record and the use each hand of their own.
+    fn past_atom(
+        &self,
+        scope: &RequirementScope<'tcx>,
+        atom: Ty<'tcx>,
+        needs: &Needs<'tcx>,
+        span: Span,
+    ) -> Option<ArgumentLayout> {
+        let owner = scope.owner;
+        let required = |ty: Ty<'tcx>| scope.required.iter().position(|need| need.ty == ty);
+        if let Some(position) = self
+            .required_past(owner, scope.proved, atom)
+            .and_then(required)
+        {
+            return Some(ArgumentLayout::Requirement(position));
+        }
+        let parameters = keyed_parameters(self.tcx, atom);
+        let Some(layouts) = self.keyed_layouts(scope, &parameters, needs) else {
+            self.error_in(owner, span, "rydshift: a layout its item is not handed");
+            return None;
+        };
+        let template = self.owned_template(
+            (owner, Some(scope.proved.declaration)),
+            atom,
+            parameters,
+            true,
+            false,
+        );
+        Some(ArgumentLayout::Tabled(Box::new(ComposedIdentity {
+            template,
+            atoms: layouts,
+        })))
+    }
+
     /// Where the site being settled proves a bound of an associated type in `owner` and `atom` is
-    /// built of the type's own parameters: the position of what the uses of the bound hand of it
-    /// among the declaration's requirements, none where they hand nothing of it. None otherwise.
-    pub(super) fn scoped_requirement(&self, owner: DefId, atom: Ty<'tcx>) -> Option<Option<usize>> {
+    /// built of the type's own parameters, what it hands for `atom` (`past_atom`). None otherwise.
+    pub(super) fn scoped_atom(
+        &self,
+        owner: DefId,
+        atom: Ty<'tcx>,
+        needs: &Needs<'tcx>,
+        span: Span,
+    ) -> Option<Option<ArgumentLayout>> {
         let scope = self.layout_demands.borrow().scope.clone()?;
         if scope.owner != owner || !self.past_owner(owner, atom) {
             return None;
         }
-        Some(
-            self.to_declaration(owner, scope.proved, atom)
-                .and_then(|moved| scope.required.iter().position(|need| need.ty == moved)),
-        )
+        Some(self.past_atom(&scope, atom, needs, span))
+    }
+
+    /// Adds to the codecs the record of `owner`, an impl, looks up in the program's table the
+    /// codec of `atom`, which a site of the proof of a bound of `proved` hands: built of the
+    /// type's own parameters and of the impl's, or of the type's own that another crate's
+    /// declaration requires of no use, keyed by the identities of its parameters, which the
+    /// record and the use each hand of their own.
+    pub(super) fn tabled_past_codec(
+        &self,
+        (owner, proved): (DefId, ProvedAssociated),
+        atom: Ty<'tcx>,
+        (needs, requirements): (&Needs<'tcx>, &Needs<'tcx>),
+        layouts: &mut Layouts,
+    ) {
+        let span = self.tcx.def_span(owner);
+        let Some(symbol) = self.symbol_of(owner) else {
+            return;
+        };
+        let required = self
+            .requirements_of(proved.declaration, requirements)
+            .unwrap_or_default();
+        let scope = RequirementScope {
+            owner,
+            proved,
+            required,
+        };
+        let parameters = keyed_parameters(self.tcx, atom);
+        let Some(keyed) = self.keyed_layouts(&scope, &parameters, needs) else {
+            self.error_in(owner, span, "rydshift: a layout its item is not handed");
+            return;
+        };
+        let template = self.owned_template(
+            (owner, Some(proved.declaration)),
+            atom,
+            parameters,
+            false,
+            true,
+        );
+        let resolved = self.resolving_in(owner, Some(proved), || self.resolve_type(atom, span));
+        layouts.tabled_codecs.entry(symbol).or_default().push((
+            resolved,
+            ComposedIdentity {
+                template,
+                atoms: keyed,
+            },
+        ));
+    }
+
+    /// What a site in `scope` hands of each of `parameters`, which key a type in the program's
+    /// table: what the impl's record holds of the impl's, and what the use of the bound hands of
+    /// the type's own.
+    fn keyed_layouts(
+        &self,
+        scope: &RequirementScope<'tcx>,
+        parameters: &[Ty<'tcx>],
+        needs: &Needs<'tcx>,
+    ) -> Option<Vec<ArgumentLayout>> {
+        let owner = scope.owner;
+        parameters
+            .iter()
+            .map(|parameter| {
+                if self.past_owner(owner, *parameter) {
+                    let moved = self.to_declaration(owner, scope.proved, *parameter)?;
+                    scope
+                        .required
+                        .iter()
+                        .position(|need| need.ty == moved)
+                        .map(ArgumentLayout::Requirement)
+                } else {
+                    needs
+                        .get(&owner)
+                        .and_then(|needed| needed.iter().position(|need| need.ty == *parameter))
+                        .map(ArgumentLayout::Need)
+                }
+            })
+            .collect()
     }
 
     /// Runs `resolving` where the types a site of `demand` names resolve: in its owner's
@@ -269,7 +417,18 @@ impl<'tcx> Resolver<'tcx> {
         demand: &Demand<'tcx>,
         resolving: impl FnOnce() -> Resolved,
     ) -> Resolved {
-        match demand.associated {
+        self.resolving_in(demand.owner, demand.associated, resolving)
+    }
+
+    /// Runs `resolving` where the types `owner` names resolve, with the own parameters of
+    /// `associated`, a bound of which it proves, past its own.
+    pub(super) fn resolving_in<Resolved>(
+        &self,
+        owner: DefId,
+        associated: Option<ProvedAssociated>,
+        resolving: impl FnOnce() -> Resolved,
+    ) -> Resolved {
+        match associated {
             Some(ProvedAssociated {
                 value: Some(value), ..
             }) => {
@@ -280,12 +439,12 @@ impl<'tcx> Resolver<'tcx> {
                 declaration,
                 value: None,
             }) => {
-                let _owner = self.declaring(demand.owner);
+                let _owner = self.declaring(owner);
                 let _following = self.following(declaration);
                 resolving()
             }
             None => {
-                let _declaration = self.declaring(demand.owner);
+                let _declaration = self.declaring(owner);
                 resolving()
             }
         }
