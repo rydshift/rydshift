@@ -259,6 +259,13 @@ impl SwiftCodegen<'_> {
                     ],
                 ))
             }
+            // An object of `SliceIndex` only holds the value, which Rust never indexes by, as
+            // that would move it: its impl is the runtime's, never called.
+            (TraitId::Std(StdTrait::SliceIndex), TraitId::Std(StdTrait::SliceIndex))
+                if supertraits.is_empty() =>
+            {
+                self.object_slice_index_witness(object, span)
+            }
             // A comparison's, a dereference's or an index's object is its own impl of its trait
             // and of the supertrait it stands on.
             (TraitId::Std(asked), TraitId::Std(owner))

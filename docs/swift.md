@@ -300,8 +300,10 @@ an upcast to the supertrait's object is that object (`items/objects/viewed.rs`,
 `lang/ObjectViews.swift`, `io/ObjectViewedWriters.swift`). A dereference's object names its
 `Target` as an `Iterator`'s names its `Item`. An object of `Termination` handed to generic code
 takes the runtime's never-called impl (`process/DynTermination.swift`), as Rust never reports an
-unsized value, and so does one of `IntoIterator` (`iter/DynIntoIterator.swift`). A `PartialOrd`
-supertrait's object compares for equality by the value's impl of the `PartialEq` it stands on,
+unsized value, and so does one of `IntoIterator` (`iter/DynIntoIterator.swift`), and one of
+`SliceIndex`, generic at what it indexes and reaches, each borrowed and lent, as generic code
+bound by it names them, as Rust indexes by no unsized index (`slice/DynSliceIndex.swift`). A
+`PartialOrd` supertrait's object compares for equality by the value's impl of the `PartialEq` it stands on,
 which no impl of the trait names: each conformer is generic at it (`ObjectImpliedEq_…`), and the
 object is made with the impl the object's proof carries. A `DoubleEndedIterator` or
 `ExactSizeIterator` supertrait is an iterator supertrait whose item its `Iterator` names: the

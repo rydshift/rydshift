@@ -59,3 +59,25 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
     try object.drop()
     #expect(dropped.value == ["kept"])
 }
+
+/// The object generic code bound by `SliceIndex<[u32]>` is handed, as the generated code names it:
+/// by what it indexes, borrowed and lent.
+func indexedBy<Indexing: SliceIndexWitness>(_ index: Indexing.Value, _ witness: Indexing.Type) -> Indexing.Value
+where Indexing.Container == ArraySlice<Swift.UInt32>, Indexing.Lending == MutSlice<Swift.UInt32> {
+    index
+}
+
+@Test(.stdLocations) func anObjectOfSliceIndexIsHandedAsItsOwnImplAndDropsWhatItWasMadeOf() throws {
+    let dropped = Box<[Swift.String]>([])
+    let object = DynAuto { () throws(Panic) -> Void in dropped.value.append("range") }
+    let ranges = DynAuto.SliceIndex<
+        ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>, ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>
+    >.self
+    let position = DynAuto.SliceIndex<
+        ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>, Swift.UInt32, MutRef<Swift.UInt32>
+    >.self
+    let handed = indexedBy(indexedBy(object, ranges), position)
+    #expect(dropped.value.isEmpty)
+    try handed.drop()
+    #expect(dropped.value == ["range"])
+}
