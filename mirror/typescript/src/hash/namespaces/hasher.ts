@@ -17,4 +17,4 @@ export {
 	writeStr,
 	finish,
 } from "../hash.ts";
-export { dynamic, dynamicHybrid, dynamicWide, of, ofHybrid, ofWide, original } from "../forwarding.ts";
+export { dynamic, dynamicHybrid, dynamicWide, of, ofHybrid, ofWide, original, record } from "../forwarding.ts";

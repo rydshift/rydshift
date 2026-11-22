@@ -114,6 +114,8 @@ pub enum HasherForwarding {
     Dynamic,
     DynamicHybrid,
     DynamicWide,
+    /// The record of `Hasher` of a hasher of the runtime's.
+    Record,
 }
 
 impl HasherForwarding {
@@ -126,6 +128,7 @@ impl HasherForwarding {
             Self::Dynamic => "dynamic",
             Self::DynamicHybrid => "dynamicHybrid",
             Self::DynamicWide => "dynamicWide",
+            Self::Record => "record",
         }
     }
 

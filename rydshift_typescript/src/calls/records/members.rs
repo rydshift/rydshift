@@ -65,13 +65,15 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Assign(op)) => {
                 TraitRecordMember::of_binary(op).map(|member| format!("{}Assign", member.as_str()))
             }
+            TraitId::Std(StdTrait::BuildHasher) => {
+                Some(TraitRecordMember::BuildHasher.as_str().to_string())
+            }
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
                 | StdTrait::Eq
                 | StdTrait::Ord
                 | StdTrait::Hash
-                | StdTrait::BuildHasher
                 | StdTrait::Default
                 | StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone

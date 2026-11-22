@@ -150,6 +150,29 @@ class ForwardingHasher<T, P extends number | bigint> extends Hasher {
 	}
 }
 
+/**
+ * The record of `Hasher` of a hasher of the runtime's, as a `DefaultHasher` is: each method its
+ * own, which a trait object made of it calls through its vtable.
+ */
+export const record: HasherRecord<Hasher, number | bigint> = {
+	write: (target, bytes) => target.write(bytes),
+	finish: (target) => target.finish(),
+	writeU8: (target, value) => target.writeU8(value),
+	writeU16: (target, value) => target.writeU16(value),
+	writeU32: (target, value) => target.writeU32(value),
+	writeU64: (target, value) => target.writeU64(value),
+	writeU128: (target, value) => target.writeU128(value),
+	writeUsize: (target, value) => target.writeUsize(value),
+	writeI8: (target, value) => target.writeI8(value),
+	writeI16: (target, value) => target.writeI16(value),
+	writeI32: (target, value) => target.writeI32(value),
+	writeI64: (target, value) => target.writeI64(value),
+	writeI128: (target, value) => target.writeI128(value),
+	writeIsize: (target, value) => target.writeIsize(value),
+	writeLengthPrefix: (target, length) => target.writeLengthPrefix(Number(length)),
+	writeStr: (target, value) => target.writeStr(value),
+};
+
 /** The program's value inside a runtime hasher, or an unwrapped value unchanged. */
 export function original<T>(value: Hasher): T;
 export function original<T>(value: T | ForwardingHasher<T, number | bigint>): T;

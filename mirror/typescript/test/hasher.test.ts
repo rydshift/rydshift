@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { of } from "../src/hash/forwarding.ts";
+import { dynamic, of, record } from "../src/hash/forwarding.ts";
 import type { Hasher } from "../src/hash/hash.ts";
 import { CloneRandomState, newRandomState } from "../src/hash/random.ts";
 import { cloneDefaultHasher, DebugDefaultHasher, DefaultHasher, keyedDefaultHasher } from "../src/hash/sip.ts";
@@ -103,5 +103,20 @@ describe("RandomState", () => {
 		expect(second.k1).toBe(first.k1);
 		const cloned = CloneRandomState.clone(second);
 		expect([cloned.k0, cloned.k1]).toEqual([second.k0, second.k1]);
+	});
+});
+
+describe("a runtime hasher's record", () => {
+	// A `dyn Hasher` made of a `DefaultHasher` writes through the record its vtable holds.
+	it("hashes through an object made of a DefaultHasher as the hasher itself does", () => {
+		const direct = new DefaultHasher();
+		direct.writeU32(7);
+		direct.writeStr("ab");
+		const held = new DefaultHasher();
+		const object = dynamic({ data: held, vtable: record });
+		object.writeU32(7);
+		object.writeStr("ab");
+		expect(object.finish()).toBe(direct.finish());
+		expect(held.finish()).toBe(direct.finish());
 	});
 });
