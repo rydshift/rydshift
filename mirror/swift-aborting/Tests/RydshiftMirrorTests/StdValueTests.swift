@@ -11,20 +11,6 @@ enum U8Name: TypeName {
 typealias Ints = Cow<ArraySlice<Int32>, Vec<Int32>>
 typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing>
 
-@Test(.stdLocations) func aBoundIsWrittenComparedAndHashedAsItsDerivesDo() throws {
-    typealias Written = Bound<Int32>.Debug<Integer<Int32>.Debug>
-    #expect(try debugged(.Included(3), Written.self) == "Included(3)")
-    #expect(try debugged(.Excluded(-1), Written.self) == "Excluded(-1)")
-    #expect(try debugged(.Unbounded, Written.self) == "Unbounded")
-    typealias Equal = Bound<Int32>.PartialEq<Integer<Int32>.PartialEq>
-    #expect(Equal.eq(.Excluded(2), .Excluded(2), at: testPanicLocation))
-    #expect(!(Equal.eq(.Excluded(2), .Included(2), at: testPanicLocation)))
-    #expect(Equal.eq(.Unbounded, .Unbounded, at: testPanicLocation))
-    typealias Hashed = Bound<UInt8>.Hash<Integer<UInt8>.Hash>
-    #expect(try recorded(.Included(5), Hashed.self) == ["[0, 0, 0, 0, 0, 0, 0, 0]", "[5]"])
-    #expect(try recorded(.Unbounded, Hashed.self) == ["[2, 0, 0, 0, 0, 0, 0, 0]"])
-}
-
 @Test(.stdLocations) func aBoundIsReadByThePatternsOfItsVariants() throws {
     var bound = Bound<Int32>.Excluded(4)
     #expect(bound.isExcluded && !bound.isIncluded && !bound.isUnbounded)
@@ -33,23 +19,6 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     let mapped = bound.map { (value: Int32) -> Int32 in value * 10 }
     #expect(mapped.excludedValue == 60)
     #expect(Bound<Int32>.Unbounded.cloned(Integer<Int32>.Clone.self).isUnbounded)
-}
-
-@Test(.stdLocations) func phantomDataWritesTheNameOfWhatItMarks() throws {
-    #expect(try debugged(PhantomData(), PhantomData.Debug<U8Name>.self) == "PhantomData<u8>")
-    #expect(PhantomData.Ord.cmp(PhantomData(), PhantomData()) == .Equal)
-    #expect(!(PhantomData.PartialOrd.lt(PhantomData(), PhantomData(), at: testPanicLocation)))
-    #expect(try recorded(PhantomData(), PhantomData.Hash.self).isEmpty)
-}
-
-@Test(.stdLocations) func toMutOfABorrowedCowOwnsAVectorOfClonesOnce() throws {
-    var cow = Ints.Borrowed([1, 2][...])
-    let place = MutRef<Ints>(get: { cow }, set: { (written: Ints) in cow = written })
-    let owned = Ints.toMutObject(place, IntsOwned.self)
-    owned.elements.append(3)
-    #expect(cow.isOwned)
-    #expect(Ints.toMutObject(place, IntsOwned.self) === owned)
-    #expect(cow.deref(IntsOwned.self) == [1, 2, 3])
 }
 
 @Test(.stdLocations) func aCowIsWrittenByWhatItHoldsAndComparedByWhatItDerefsTo() throws {

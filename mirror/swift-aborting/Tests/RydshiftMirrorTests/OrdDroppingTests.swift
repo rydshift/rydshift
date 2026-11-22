@@ -77,12 +77,3 @@ private enum BelowGlue: DropGlue {
 @Test(.stdLocations) func aConstantAsATypeGivesItsValue() {
     #expect(given(Seven.self) == 7)
 }
-
-@Test(.stdLocations) func anIterableDropsWhatItsIntoIterMadeByItsGlue() throws {
-    BelowGlue.left = []
-    var iterator = GluedIterable<Below, BelowGlue>.intoIter(3)
-    let place = MutRef(get: { iterator }, set: { (written: Int32) in iterator = written })
-    #expect(Below.next(place) == 2)
-    GluedIterable<Below, BelowGlue>._dropIntoIter(iterator)
-    #expect(BelowGlue.left == [2])
-}

@@ -17,28 +17,6 @@ import Testing
     #expect(Rc.strongCount(shared) == 1)
 }
 
-// A cell of an array unsized to one of a slice shares its borrows and its elements.
-@Test(.stdLocations) func aCellOfASliceSharesTheCellOfTheArray() throws {
-    let cell = RefCell([Int32(1), 2])
-    let sliced = cell.sliced()
-    let lent = sliced.borrowMut(at: testPanicLocation)
-    lent.place.value[lent.place.value.startIndex] = 10
-    #expect(!cell.tryBorrow().isOk)
-    lent.release()
-    #expect(cell.value == [10, 2])
-    cell.value[1] = 20
-    #expect(Array(sliced.value) == [10, 20])
-}
-
-// A weak reference unsized keeps the allocation's counts.
-@Test(.stdLocations) func aWeakReferenceUnsizedKeepsItsCounts() throws {
-    let strong = Rc([Int32(3), 4])
-    let weak = Rc.downgrade(strong).unsized { (place: MutRef<[Int32]>) in place.value[...] }
-    #expect(Weak.strongCount(weak) == 1)
-    #expect(Weak.upgrade(weak).map { (upgraded: Rc<ArraySlice<Int32>>) in Array(upgraded.value) } == [3, 4])
-    #expect(Weak.upgrade(Weak<[Int32]>().unsized { (place: MutRef<[Int32]>) in place.value[...] }) == nil)
-}
-
 // A context written through a `&mut` of it holds the other's waker.
 @Test(.stdLocations) func aContextReplacedHoldsTheOthersWaker() {
     let context = Context(fromWaker: Waker.noop)

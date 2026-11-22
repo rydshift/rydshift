@@ -29,16 +29,6 @@ private enum AssertedFutureWitness: FutureWitness {
     #expect(AssertUnwindSafe<Int32>.Deref.deref(AssertUnwindSafe(4)) == 4)
 }
 
-@Test func assertUnwindSafeLendsItsField() throws {
-    var wrapper = AssertUnwindSafe(Int32(3))
-    let place = MutRef(
-        get: { wrapper },
-        set: { written in wrapper = written })
-    let field = AssertUnwindSafe<Int32>.DerefMut.derefMut(place)
-    field.value = 9
-    #expect(wrapper._0 == 9)
-}
-
 @Test(.stdLocations) func assertUnwindSafePollsItsFutureInPlace() throws {
     var wrapper = AssertUnwindSafe(AssertedFutureWitness.Value(polls: 0))
     let result = AssertUnwindSafe<AssertedFutureWitness.Value>

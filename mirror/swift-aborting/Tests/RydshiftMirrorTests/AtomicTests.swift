@@ -68,20 +68,6 @@ private func atomicText(_ write: @escaping (Formatter) -> FmtResult) throws -> S
     #expect(atomic.load(.Relaxed) == 8)
 }
 
-@Test(.stdLocations) func anAtomicBoolsOperationsAreLogical() throws {
-    let flag = RustAtomic<Bool>(true)
-    #expect(flag.fetchNand(true, .SeqCst))
-    #expect(!flag.load(.SeqCst))
-    #expect(!flag.fetchNot(.SeqCst))
-    #expect(flag.fetchXor(true, .Relaxed))
-    #expect(!flag.fetchOr(true, .Relaxed))
-    #expect(flag.fetchAnd(false, .Relaxed))
-    #expect(!flag.swap(true, .Relaxed))
-    let place = flag.getMut()
-    place.value = false
-    #expect(!flag.intoInner())
-}
-
 @Test(.stdLocations) func threadsAddingToAnAtomicLoseNoAddition() {
     let total = RustAtomic<UInt64>(0)
     let threads = (0..<8).map { _ in

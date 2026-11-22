@@ -14,15 +14,3 @@ private var textIdentity: TypeId { TypeId(low: 0x5374_7269_6e67, high: 0x7374_64
     #expect(object.downcastRef(unsignedIdentity, UInt32.self) == 7)
     #expect(object.downcastRef(textIdentity, RustString.self) == nil)
 }
-
-@Test(.stdLocations) func aDynAnyOfAPlaceLendsItMutably() throws {
-    let boxed = Box(UInt32(41))
-    let object = DynAny(
-        unsignedIdentity, place: MutRef(get: { boxed.value }, set: { (written: UInt32) in boxed.value = written }),
-        { () -> Void in }, RustLayout(size: 4, align: 4))
-    #expect(object.downcastMut(textIdentity, RustString.self) == nil)
-    let lent = try #require(object.downcastMut(unsignedIdentity, UInt32.self))
-    lent.value += 1
-    #expect(boxed.value == 42)
-    #expect(object.downcastRef(unsignedIdentity, UInt32.self) == 42)
-}

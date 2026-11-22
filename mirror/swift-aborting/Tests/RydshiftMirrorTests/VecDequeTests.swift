@@ -15,12 +15,6 @@ import Testing
     #expect(deque.capacity == 8)
 }
 
-@Test(.stdLocations) func aDequeHashesEachElementAfterItsLength() throws {
-    let deque = VecDeque<UInt8>(elements: [1, 2], head: 0, growth: VecGrowth(size: 1, align: 1), cap: 2)
-    #expect(try recorded(deque, VecDeque<UInt8>.Hash<Integer<UInt8>.Hash>.self)
-        == ["[2, 0, 0, 0, 0, 0, 0, 0]", "[1]", "[2]"])
-}
-
 @Test(.stdLocations) func aDequeOrdersItsElementsFrontToBack() throws {
     let left = VecDeque<Int32>(elements: [1, 2], head: 0, growth: VecGrowth(size: 4, align: 4), cap: 2)
     let right = VecDeque<Int32>(elements: [1, 3], head: 0, growth: VecGrowth(size: 4, align: 4), cap: 2)

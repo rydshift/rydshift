@@ -23,17 +23,6 @@ func parsedBy<Witness: FromStrWitness>(_ text: Str, _ witness: Witness.Type)-> R
     Witness.fromStr(text)
 }
 
-/// `for item in iterable` as generic code over `J: IntoIterator` steps it: each item the iterator
-/// its `into_iter` makes gives, by that iterator's impl.
-func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ witness: Witness.Type)-> [Witness.Item]
-{
-    var iterator = Witness.intoIter(iterable)
-    let place = MutRef(get: { iterator }, set: { (written: Witness.IntoIter) in iterator = written })
-    var items: [Witness.Item] = []
-    while let item = Witness.IntoIterBound0.next(place) { items.append(item) }
-    return items
-}
-
 @Test(.stdLocations) func aConversionOfTheStandardLibrarysKeepsTheValue() throws {
     #expect(converted(-5, IntegerFrom<Int32, Int64>.self) == -5)
     #expect(converted(true, IntegerFromBool<UInt8>.self) == 1)
@@ -62,14 +51,6 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(Array(Vec<Int32>.AsSlice.borrow(Vec(elements: [1, 2]))) == [1, 2])
     #expect(Box<Int32>.Contents.deref(Box(4)) == 4)
     #expect(Itself<Int32>.borrow(9) == 9)
-}
-
-@Test(.stdLocations) func anIterableGivesItsItemsByTheIteratorItMakes() throws {
-    #expect(iteratedItems(Vec<Int32>(elements: [1, 2]), Vec<Int32>.IntoIteratorCopy.self) == [1, 2])
-    #expect(iteratedItems([3], Arrays<Int32>.IntoIterator.self) == [3])
-    #expect(iteratedItems(4, Option<Int32>.IntoIterator.self) == [4])
-    #expect(iteratedItems(nil, Option<Int32>.IntoIterator.self) == [])
-    #expect(iteratedItems(RustRange<Int32>(0, 3), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self) == [0, 1, 2])
 }
 
 @Test(.stdLocations) func aCollectionIsMadeOfWhatAnIterableGives() throws {

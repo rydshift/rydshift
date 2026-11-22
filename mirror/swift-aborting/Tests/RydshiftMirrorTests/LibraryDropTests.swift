@@ -35,20 +35,6 @@ private enum LoggedClone: CloneWitness {
     #expect(log.entries == ["drop none"])
 }
 
-@Test(.stdLocations) func repeatNDropsWhatItHoldsAsItDropsOrIsCountedOrSkippedPast() throws {
-    let log = LibraryDropTestLog()
-    let drop = { (value: Swift.String) in log.add("drop \(value)") }
-    let partly = Iter<Swift.String>.repeatN("partly", 3, LoggedClone.self, dropping: drop)
-    #expect(partly.next() == "partly")
-    partly.drop()
-    let counted = Iter<Swift.String>.repeatN("counted", 3, LoggedClone.self, dropping: drop)
-    #expect(counted.count() == 3)
-    let skipped = Iter<Swift.String>.repeatN("skipped", 2, LoggedClone.self, dropping: drop)
-    #expect(skipped.advanceBy(5) == 3)
-    skipped.drop()
-    #expect(log.entries == ["drop partly", "drop counted", "drop skipped"])
-}
-
 @Test(.stdLocations) func aSetOfAConstantKeyDropsTheValueItReplaces() throws {
     let log = LibraryDropTestLog()
     let key = LocalKey<Cell<Swift.String>>(

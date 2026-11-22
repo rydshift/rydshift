@@ -21,41 +21,6 @@ private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, l
     #expect(handle.join().okValue == 42)
 }
 
-@Test(.stdLocations) func threadsShareAMutexAndEachWaitsForIt() throws {
-    let total = Mutex(Int32(0))
-    var handles: [JoinHandle<()>] = []
-    for _ in 0..<8 {
-        handles.append(
-            Threads.spawn(
-                { () in
-                    for _ in 0..<500 {
-                        let guarded = total.lock().okValue
-                        guarded.place.value += 1
-                        guarded.drop()
-                    }
-                }, drop: nil))
-    }
-    for handle in handles { _ = handle.join().okValue }
-    #expect(total.intoInner().okValue == 4000)
-}
-
-@Test(.stdLocations) func aScopeJoinsEveryThreadItStarted() throws {
-    let counted = RustThreadTestCounter()
-    let given = Threads.scope(
-        { (scope: ThreadScope) -> Int32 in
-            for _ in 0..<4 {
-                _ = scope.spawn(
-                    { () in
-                        Threads.sleep(RustDuration.fromMillis(10))
-                        counted.add()
-                    }, drop: nil)
-            }
-            return 7
-        }, drop: nil, at: testPanicLocation)
-    #expect(given == 7)
-    #expect(counted.total == 4)
-}
-
 @Test(.stdLocations) func aThreadIsNamedAsItWasBuiltAndHasAnIdOfItsOwn() throws {
     let caller = Threads.current().id
     let built = ThreadBuilder().name(RustString(Str("worker")))

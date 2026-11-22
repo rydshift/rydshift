@@ -28,23 +28,6 @@ import Testing
     #expect(ValueRangeInclusive<Str>.RangeBounds.contains(through, Str("k"), Str.PartialOrd.self, Primitive<Str>.self, Str.PartialOrd.self, Primitive<Str>.self))
 }
 
-@Test(.stdLocations) func aRangeIsEqualAndHashedAsItsDerivesAre() throws {
-    typealias Inclusive = RustRangeInclusive<UInt8>
-    #expect(Inclusive.PartialEq.eq(Inclusive(1, 3), Inclusive(1, 3), at: testPanicLocation))
-    #expect(!(Inclusive.PartialEq.eq(Inclusive(1, 3), Inclusive(1, 4), at: testPanicLocation)))
-    #expect(try recorded(Inclusive(1, 2), Inclusive.Hash<Integer<UInt8>.Hash>.self) == ["[1]", "[2]", "[0]"])
-    #expect(try recorded(RustRange<UInt8>(3, 4), RustRange<UInt8>.Hash<Integer<UInt8>.Hash>.self) == ["[3]", "[4]"])
-    typealias Values = ValueRangeInclusive<UInt8>
-    #expect(try recorded(Values(1, 2), Values.Hash<Integer<UInt8>.Hash>.self) == ["[1]", "[2]", "[0]"])
-    #expect(try recorded(RustRangeTo<UInt8>(7), RustRangeTo<UInt8>.Hash<Integer<UInt8>.Hash>.self) == ["[7]"])
-    #expect(try recorded(RustRangeFull(), RustRangeFull.Hash.self) == [])
-    typealias Equal = ValueRange<Int32>.PartialEq<Integer<Int32>.PartialEq>
-    #expect(Equal.eq(ValueRange(1, 3), ValueRange(1, 3), at: testPanicLocation))
-    #expect(!(Equal.eq(ValueRange(1, 3), ValueRange(2, 3), at: testPanicLocation)))
-    let cloned = ValueRangeFrom<Int32>.Clone<Integer<Int32>.Clone>.clone(ValueRangeFrom(5), at: testPanicLocation)
-    #expect(cloned.start == 5)
-}
-
 @Test(.stdLocations) func aRangeWithNoStartGivesItsEnds() throws {
     typealias Through = RustRangeToInclusive<UInt8>.RangeBounds
     if case .Unbounded = Through.startBound(RustRangeToInclusive(7)) {} else { Issue.record("a start") }

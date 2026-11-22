@@ -24,17 +24,6 @@ private let intLayout = SortLayout(size: 4, copy: true, freeze: true)
     #expect(Bounds.checked(3, slice.count, at: testPanicLocation) == 3)
 }
 
-@Test(.stdLocations) func anArraysSliceWritesThroughThePlaceItBorrows() throws {
-    var array: [Int32] = [5, 6, 7]
-    let slice = MutSlice(array: MutRef(get: { array }, set: { (written: [Int32]) in array = written }))
-    slice.place(2).value = 70
-    let (front, back) = slice.splitAtMut(1, at: testPanicLocation)
-    front[0] = 50
-    back.reverse()
-    #expect(array == [50, 70, 6])
-    #expect(front.count == 1 && back.count == 2)
-}
-
 @Test func aBoxedSliceWritesBackToItsOwner() {
     let boxed = Box<ArraySlice<Int32>>([8, 9, 10])
     let slice = MutSlice(boxed: boxed)

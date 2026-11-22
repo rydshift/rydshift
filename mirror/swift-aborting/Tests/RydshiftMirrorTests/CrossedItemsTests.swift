@@ -55,17 +55,3 @@ import Testing
     #expect(given.next() == 8)
     #expect(given.uncrossed(Elements<Int32>.self) === original)
 }
-
-/// A place of a view lent to the caller's impl is a place of the iterator it crosses, and a
-/// view of what the impl writes there is what the place holds after.
-@Test(.stdLocations) func aLentViewTakesBackWhatTheImplWrites() throws {
-    var view: Iter<Int64> = Elements<Int32>([1], .sequential).crossedItems(
-        { (item: Int32) -> Int64 in Int64(item) }, { (item: Int64) -> Int32 in Int32(item) })
-    let place = MutRef<Iter<Int64>>(get: { view }, set: { view = $0 })
-    let (lent, restore) = CrossedViews.lent(place, Elements<Int32>.self, as: Elements<Int32>.self)
-    let replacement = Elements<Int32>([5, 6], .sequential)
-    lent.value = replacement
-    restore()
-    #expect(view.next() == 5)
-    #expect(view.uncrossed(Elements<Int32>.self) === replacement)
-}

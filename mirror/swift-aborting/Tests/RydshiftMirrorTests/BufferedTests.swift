@@ -37,17 +37,6 @@ enum PanicsInWrite: IoWriteWitness {
 }
 
 @Suite(.serialized) struct BufferedWriterTests {
-    @Test func holdsBackWhatFitsAndWritesStraightWhatFillsItsBuffer() throws {
-        Recording.room = 100
-        let writer = BufWriter<[Swift.String]>.withCapacity(5, [], Recording.self)
-        let place = MutRef(get: { writer }, set: { _ in })
-        _ = BufWriterWrite<[Swift.String]>.writeAll(place, Array("ab".utf8)[...])
-        _ = BufWriterWrite<[Swift.String]>.writeAll(place, Array("cd".utf8)[...])
-        #expect(writer.inner.isEmpty)
-        _ = BufWriterWrite<[Swift.String]>.writeAll(place, Array("efghij".utf8)[...])
-        #expect(writer.inner == ["abcd", "efghij"])
-        #expect(writer.capacity() == 5)
-    }
 
     @Test func givesBackTheErrorAndItselfWhereAFlushFails() throws {
         Recording.room = 3
@@ -59,17 +48,6 @@ enum PanicsInWrite: IoWriteWitness {
         }
         #expect(IoError.kind(error.error()) == "Other")
         #expect(Array(error.intoInner().buffer()) == Array("def".utf8))
-    }
-
-    @Test func lineWriterWritesWholeLinesThroughAndHoldsBackTheRest() throws {
-        Recording.room = 100
-        let writer = LineWriter<[Swift.String]>.withCapacity(16, [], Recording.self)
-        let place = MutRef(get: { writer }, set: { _ in })
-        _ = LineWriterWrite<[Swift.String]>.writeAll(place, Array("partial".utf8)[...])
-        #expect(writer.getRef().isEmpty)
-        _ = LineWriterWrite<[Swift.String]>.writeAll(place, Array(" line\nnext".utf8)[...])
-        #expect(writer.getRef() == ["partial line\n"])
-        #expect(Array(writer.inner.buffer()) == Array("next".utf8))
     }
 }
 

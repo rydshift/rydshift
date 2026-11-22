@@ -3,21 +3,21 @@
 // generic code is handed: each made of what an iterable or an iterator a bound steps gives.
 
 /// `FromIterator<A>` of `Value`, made of the items of an iterable of `A`s.
-public protocol FromIteratorWitness {
+public protocol FromIteratorWitness<A> {
     associatedtype Value
     associatedtype A
     static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Value where Witness0.Value == I, Witness0.Item == A
 }
 
 /// `Sum<A>` of `Value`, made of the items of an iterator of `A`s.
-public protocol SumWitness {
+public protocol SumWitness<A> {
     associatedtype Value
     associatedtype A
     static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)-> Value where Witness0.Value == I, Witness0.Item == A
 }
 
 /// `Product<A>` of `Value`, made of the items of an iterator of `A`s.
-public protocol ProductWitness {
+public protocol ProductWitness<A> {
     associatedtype Value
     associatedtype A
     static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)-> Value where Witness0.Value == I, Witness0.Item == A

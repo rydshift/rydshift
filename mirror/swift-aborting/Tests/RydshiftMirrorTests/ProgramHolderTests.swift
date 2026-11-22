@@ -7,9 +7,3 @@ import Testing
 private struct Tally: Equatable {
     var count: UInt32
 }
-
-/// What counts a call of a tally, in its place.
-private func counted(_ place: MutRef<Tally>) -> UInt32 {
-    place.value.count += 1
-    return place.value.count
-}

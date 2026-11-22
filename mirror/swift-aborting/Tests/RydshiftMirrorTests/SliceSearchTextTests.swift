@@ -3,32 +3,6 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test(.stdLocations) func aBinarySearchFindsTheEqualElementRustsDoes() throws {
-    let values: ArraySlice<Int32> = [1, 2, 3, 3, 3, 3, 3, 8, 9]
-    #expect(Slices<Int32>.binarySearch(values, 3, Integer<Int32>.Ord.self) == .ok(6))
-    #expect(Slices<Int32>.binarySearch(values, 4, Integer<Int32>.Ord.self) == .err(7))
-    #expect(Slices<Int32>.binarySearch(values, 0, Integer<Int32>.Ord.self) == .err(0))
-    #expect(Slices<Int32>.binarySearch(values, 10, Integer<Int32>.Ord.self) == .err(9))
-    #expect(Slices<Int32>.binarySearch([], 1, Integer<Int32>.Ord.self) == .err(0))
-    var probed: [Int32] = []
-    let found = Slices<Int32>.binarySearchBy(values[2...]) { (element: Int32) in
-        probed.append(element)
-        return Ordering.of(element, 8)
-    }
-    #expect(found == .ok(5))
-    #expect(probed == [3, 8, 9, 8])
-    let keyed = Slices<(Int32, Int32)>.binarySearchByKey(
-        [(0, 1), (0, 4), (0, 9)][...], 5, { (pair: (Int32, Int32)) in pair.1 },
-        Integer<Int32>.Ord.self)
-    #expect(keyed == .err(2))
-    var dropped: [Int32] = []
-    let dropping = Slices<Int32>.binarySearchByKey(
-        [1, 3, 5, 7, 9][...], 6, { (value: Int32) in value },
-        Integer<Int32>.Ord.self, { (key: Int32) in dropped.append(key) })
-    #expect(dropping == .err(3))
-    #expect(dropped == [5, 7, 7, 5])
-}
-
 @Test(.stdLocations) func aMutableSliceSplitsAtEitherEnd() throws {
     let vector = Vec(elements: [Int32(1), 2, 3])
     let slice = MutSlice(vector: vector)

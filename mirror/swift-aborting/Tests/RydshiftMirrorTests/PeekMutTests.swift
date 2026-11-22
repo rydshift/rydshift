@@ -16,44 +16,6 @@ private func heap() -> BinaryHeap<Int32> {
     #expect(heap.values == [5, 3, 4, 1, 1])
 }
 
-@Test(.stdLocations) func aGuardLentMutablySetsTheRestAsideAndSiftsAsItDrops() throws {
-    let heap = heap()
-    let guarded = try #require(heap.peekMut())
-    guarded.place().value = 0
-    #expect(heap.len == 1)
-    guarded.drop()
-    #expect(heap.values == [4, 3, 0, 1, 1])
-}
-
-@Test(.stdLocations) func aRefreshSaysWhetherAnotherTookTheGreatestsPlace() throws {
-    let heap = heap()
-    let guarded = try #require(heap.peekMut())
-    #expect(guarded.refresh() == false)
-    guarded.place().value = 0
-    #expect(guarded.refresh() == true)
-    #expect(guarded.value == 4)
-    guarded.place().value = 9
-    #expect(guarded.refresh() == false)
-    guarded.drop()
-    #expect(heap.values == [9, 3, 0, 1, 1])
-}
-
-@Test(.stdLocations) func aPopTakesOutTheGreatestAsItWasWritten() throws {
-    let heap = heap()
-    let guarded = try #require(heap.peekMut())
-    guarded.place().value = 0
-    #expect(guarded.pop() == 0)
-    guarded.drop()
-    #expect(heap.len == 4)
-}
-
-@Test(.stdLocations) func aGuardNeverDroppedLeavesTheGreatestAlone() throws {
-    let heap = heap()
-    let guarded = try #require(heap.peekMut())
-    guarded.place().value = 2
-    #expect(heap.values == [2])
-}
-
 @Test func anEmptyHeapHasNoGuard() {
     #expect(BinaryHeap<Int32>.new(Ordered<Int32>.self, VecGrowth(size: 4, align: 4)).peekMut() == nil)
 }

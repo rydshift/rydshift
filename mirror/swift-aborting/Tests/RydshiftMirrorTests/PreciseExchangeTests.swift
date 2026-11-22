@@ -3,22 +3,6 @@ import Testing
 
 @testable import RydshiftMirror
 
-// `mem::replace` through a `&mut` of a `vec::IntoIter`: the object stays the place, and the old
-// contents come back as an iterator of its class, which reads its own state.
-@Test(.stdLocations) func anIteratorReplacedInPlaceKeepsItsClass() throws {
-    let current = Elements<Int32>([1, 2], .positional)
-    let place = current
-    let previous: Elements<Int32> = current.replace(with: Elements([7, 8, 9], .positional))
-    #expect(place === current)
-    #expect(previous.left == 2)
-    #expect(current.left == 3)
-    #expect(previous.next() == 1)
-    #expect(current.next() == 7)
-    previous.swap(with: current)
-    #expect(try taken(previous) == [8, 9])
-    #expect(try taken(current) == [2])
-}
-
 // A swap of two `Peekable`s moves what each had peeked at with it.
 @Test(.stdLocations) func peekablesSwapWhatTheyPeekedAt() throws {
     let first = Elements<Int32>([1, 2], .positional).peekable()

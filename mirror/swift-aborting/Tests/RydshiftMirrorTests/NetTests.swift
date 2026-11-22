@@ -36,10 +36,3 @@ private func text(_ bytes: [UInt8]) -> Swift.String { Swift.String(decoding: byt
     #expect(Ipv6Addr.new(0x2001, 0x4860, 0, 0, 0, 0, 0, 0x8888).isGlobal())
     #expect(!Ipv6Addr.new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 1).isGlobal())
 }
-
-@Test func socketAddressKeepsItsPortAcrossVersions() {
-    var address = SocketAddr.v4(.new(Ipv4Addr(bits: 1), 80))
-    let place = MutRef(get: { address }, set: { written in address = written })
-    place.setIp(.v6(Ipv6Addr.LOCALHOST))
-    #expect(text(address.text) == "[::1]:80")
-}

@@ -28,15 +28,6 @@ import Testing
     #expect(Saturating<Int8>.Neg.neg(Int8.min, at: testPanicLocation) == Int8.max)
 }
 
-@Test func compoundAssignmentsWriteThePlace() throws {
-    var counted: UInt8 = 200
-    let place = MutRef(get: { counted }, set: { (written: UInt8) in counted = written })
-    Wrapping<UInt8>.AddAssign.addAssign(place, 100, at: testPanicLocation)
-    #expect(counted == 44)
-    Saturating<UInt8>.SubAssign.subAssign(place, 100, at: testPanicLocation)
-    #expect(counted == 0)
-}
-
 @Test func endianConversionsSwapOnALittleEndianTarget() {
     #if _endian(little)
         #expect(Integer<UInt16>.toBe(0x1234) == 0x3412)

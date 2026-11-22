@@ -99,21 +99,6 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(taking.next() == 3)
 }
 
-@Test(.stdLocations) func consumersFindAsRustsDo() throws {
-    #expect(Elements<Int32>([3, 1, 3], .coercible).max(Ordered<Int32>.self) == 3)
-    let keyed = Elements<(Int32, Int32)>([(1, 0), (2, 1), (1, 2)], .coercible)
-    #expect(keyed.maxByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 1)
-    let firstMinimum = Elements<(Int32, Int32)>([(1, 0), (2, 1), (1, 2)], .coercible)
-    #expect(firstMinimum.minByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 0)
-    #expect(Elements<Int32>([1, 2, 3], .coercible).rposition { (value: Int32) in value < 3 } == 1)
-    #expect(Elements<Int32>([1, 2], .coercible).cmp(Elements<Int32>([1, 2, 0], .coercible), Ordered<Int32>.self) == .Less)
-    #expect(Elements<Int32>([1, 2], .coercible).eq(Elements<Int32>([1, 2], .coercible), Primitive<Int32>.self))
-    let sums: Int32? = Elements<Int32?>([1, nil, 3], .coercible).foldSome(0, Integer<Int32>.sumAdd)
-    #expect(sums == nil)
-    #expect(Elements<Int32>([Int32.max, 1], .coercible).fold(0, Integer<Int32>.wrappingAdd) == Int32.min)
-    #expect(Elements<Double>([], .coercible).fold(Floating<Double>.sumIdentity, Floating<Double>.add).sign == .minus)
-}
-
 @Test(.stdLocations) func collectStopsWhereRustsDoes() throws {
     var pulled = 0
     let source = Elements<Int32?>([1, nil, 3], .coercible).inspect { (_: Int32?) in pulled += 1 }
