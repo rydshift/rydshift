@@ -108,10 +108,12 @@ impl Lowering<'_, '_> {
         let mut taken = Vec::new();
         let mut body = Vec::new();
         let mut handed = Vec::new();
+        // The function made lives on the side it crosses to, which hands it what that side holds
+        // of each parameter, crossed back to the side `value` takes it on.
         for param in &params {
-            let (from, _) = self.sides(param, instantiation, toward, span)?;
+            let (_, held) = self.sides(param, instantiation, toward, span)?;
             let name = self.fresh("argument");
-            taken.push((name.clone(), from));
+            taken.push((name.clone(), held));
             handed.push(self.crossed(
                 SwiftExpression::name(&name),
                 param,
