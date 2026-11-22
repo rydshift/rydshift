@@ -318,12 +318,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let member = match bound.trait_ref.trait_id {
             // A hasher of the runtime's is its own record, which an object made of it holds.
             TraitId::Std(StdTrait::Hasher)
-                if matches!(bound.trait_ref.self_ty, Type::Std(StdType::DefaultHasher, _)) =>
+                if matches!(
+                    bound.trait_ref.self_ty,
+                    Type::Std(StdType::DefaultHasher, _)
+                ) =>
             {
-                return Some(self.runtime_member(
-                    RuntimeValue::Hasher,
-                    HasherForwarding::Record.as_str(),
-                ));
+                return Some(
+                    self.runtime_member(RuntimeValue::Hasher, HasherForwarding::Record.as_str()),
+                );
             }
             TraitId::Std(StdTrait::Fmt(_)) => return self.fmt_record_for_bound(bound, span),
             TraitId::Std(StdTrait::Termination) => return self.termination_record(bound, span),
