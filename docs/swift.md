@@ -880,7 +880,7 @@ method there hands, toward the caller what a call of generic code hands for a bo
 type. Where a bound does not hold at the object, the method's entry in the vtable is vacant and
 the conformer's requirement unreachable, so the module declares a conformer per trait and set of
 vacant methods, and one per trait whose methods adapt the witnesses their callers hand them
-instead, which a forwarding enum crosses an object by. A trait whose own bound by a function trait erases a parameter takes it, in its
+instead, which a forwarding enum crosses an object by, by Swift's cast or by recasters. A trait whose own bound by a function trait erases a parameter takes it, in its
 protocol and its objects' alike, as the `Owning` or function the bound spells out, whatever the
 object fixes it at, and a call through such an object is a call of the object's witness, handed
 what a call through a bound hands (`declaration/erased.rs`). Each conformer holds such a
@@ -920,7 +920,7 @@ it is handed gives by the protocol's associated types hands the impl's an adapte
 beside the enum, generic at the witness and at the opened witness's types: the runtime's erased
 witness of a trait of the standard library's, whose `erased` is the witness handed, or an enum of
 the crate's trait's protocol that forwards to it, and the runtime's `RecastGlue` of glue
-(`forwarded/adapters.rs`); glue of what an adapted witness gives is handed as itself where the
+(`forwarded/adapters/`); glue of what an adapted witness gives is handed as itself where the
 adapter gives what the witness does, and as `RecastGlue` at what a clause fixes. A struct or an enum of the crate's a requirement takes or gives is made
 again of each field recast, of the variant it is, by a function of the type's declared beside the
 enum, generic at what each of its parameters is on either side and handed what makes one of the
@@ -933,9 +933,23 @@ written (`adts/kept.rs`), and a trait object of the crate's crosses as the modul
 conformer of its trait, each value its methods take or give made the other side's as the enum
 makes any (`adts/objects.rs`); a method of it with bounds of its own hands the original's an
 adapter of each witness its caller hands it, at the original's members, which Swift casts each
-value of as an adapter of a requirement's witness does (`forwarded/adapters.rs`), so the method
+value of as an adapter of a requirement's witness does (`forwarded/adapters/`), so the method
 is reachable wherever its caller proves its bounds, as the vtable of the object at the types Rust
-runs it at has it, and a member one side holds inside a type other than a tuple is refused. A bound by
+runs it at has it. Where Swift's cast makes no value of a member as one side holds it one of the
+other's, as a member that holds the associated type inside a vector, an option, a box, an array,
+a result or a type of the crate's, the conformer is generic at a recaster of each member too
+(`items/recasters.rs`, `Recasters.swift`), which the crossing site writes of the two forms: the
+runtime's of each type that holds a value, made around the recaster of what it holds, a cast
+where Swift's makes each the other, and a recaster of a type of the crate's declared beside the
+enum, generic at the recaster of each of its parameters, that calls the type's function each way
+(`adts/recasting.rs`). Each adapter then reads every value through the recaster of what its
+clauses fix, the runtime's `Recasting<Trait>` of a trait of the standard library's but the
+iterator traits, an enum of a crate's trait's protocol generic at a recaster of each associated
+type fixed, which makes the opened witness's its own, and `RecastGlueThrough` of glue. A type of
+the crate's that holds such an object is made by a function handed, beside its closures, a
+recaster of each parameter, which makes the parameter either way and gives the conformer of the
+object its members' recasters, and its callers hand it the recaster of what each parameter is on
+either side. A bound by
 an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness,
 which forwards to the impl's where the bound fixes the items, as the impl's are then the same
 type, and, where it leaves them open, to the impl's read at the `Any` that holds them

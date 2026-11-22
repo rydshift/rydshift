@@ -138,6 +138,7 @@ impl SwiftCodegen<'_> {
                                     generics,
                                     requirements: witnesses.requirements.clone(),
                                     unfixed: None,
+                                    through: Vec::new(),
                                 };
                                 let forwarding = self.forwarded_members(
                                     declaration,

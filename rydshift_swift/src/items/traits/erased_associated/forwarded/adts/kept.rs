@@ -3,22 +3,27 @@
 //! reads that value made back, keeping the original's destructor, and writes it made again,
 //! keeping the one it keeps, as Rust runs it over the value itself.
 
-use super::{Adts, Recast, Recaster, declared_function};
+use super::recasting::recaster_generic;
+use super::{Adts, Recast, RecastFunction, declared_function};
 use crate::drops::KEPT_DESTRUCTOR;
+use crate::items::recasters::RuntimeRecaster;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{Argument, Expression, Function, Param, Statement, Type as SwiftType};
 
 impl Adts<'_, '_> {
-    /// The functions of `recast`'s type, which keeps its destructor: `recaster`'s, which makes
+    /// The functions of `recast`'s type, which keeps its destructor: `function`'s, which makes
     /// the destructor what it makes keeps, and the one beside it that makes a value keeping the
     /// destructor it is handed, which both call.
     pub(super) fn kept_functions(
         &self,
-        recaster: &Recaster,
+        function: &RecastFunction,
         recast: &Recast<'_>,
     ) -> Option<Vec<Function>> {
-        let keeping = format!("{}_keeping", recaster.name);
+        let keeping = RecastFunction {
+            name: format!("{}_keeping", function.name),
+            ..function.clone()
+        };
         let destructor = |of: &[SwiftType]| SwiftType::Function {
             params: vec![Runtime::MutRef.ty(vec![recast.at(of)])],
             throws: Some(Box::new(panic_type())),
@@ -35,11 +40,21 @@ impl Adts<'_, '_> {
             back.push(returning);
             back.push(part);
         }
+        // The recaster of each parameter, and its inverse toward the other way.
+        if function.recasts {
+            for position in 0..recast.names.len() {
+                let recaster = SwiftType::named(&recaster_generic(position), &[]);
+                toward.push(Expression::Metatype(recaster.clone()));
+                back.push(Expression::Metatype(
+                    RuntimeRecaster::Inverse.ty(vec![recaster]),
+                ));
+            }
+        }
         let made = |value: Expression, closures: &[Expression], kept: Expression| {
             let mut arguments = vec![value];
             arguments.extend(closures.iter().cloned());
             arguments.push(kept);
-            Expression::name(&keeping).call(arguments)
+            Expression::name(&keeping.name).call(arguments)
         };
         let place = Expression::name("place").member("value");
         let read = made(place.clone(), &back, Expression::name("destructor"));
@@ -98,7 +113,7 @@ impl Adts<'_, '_> {
                 Expression::name("kept"),
             ))),
         ];
-        let within = self.within(recast, true);
+        let within = self.within(recast, &keeping);
         let keeping_body = self.rebuilt(
             Expression::name("held"),
             recast,
@@ -113,8 +128,8 @@ impl Adts<'_, '_> {
             escaping: true,
         };
         Some(vec![
-            declared_function(&recaster.name, recast, true, None, body),
-            declared_function(&keeping, recast, true, Some(kept), keeping_body),
+            declared_function(function, recast, None, body),
+            declared_function(&keeping, recast, Some(kept), keeping_body),
         ])
     }
 }

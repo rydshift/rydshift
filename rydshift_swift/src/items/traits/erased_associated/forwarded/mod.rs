@@ -19,8 +19,9 @@ use std::cell::RefCell;
 
 use adapters::Scope;
 use adts::Adts;
+use adts::recasting::through_recaster;
 use functions::{forwarded_function, opening};
-use leaves::{opened_members, renamed_leaves};
+use leaves::{opened_leaf, opened_members, renamed_leaves};
 
 use super::enums::ERASED;
 use super::erasures::erasure;
@@ -47,6 +48,9 @@ pub(super) struct Beside {
     /// The witness whose associated types are the enum's where nothing fixes them, as an
     /// adapter's are the witness's it is handed: none where they are `Any`, holding the impl's.
     pub(super) unfixed: Option<SwiftType>,
+    /// The recasters the enum is generic at, of a recasting adapter, each of whose `Target` is an
+    /// associated type of the enum, which it makes of the opened witness's.
+    pub(super) through: Vec<String>,
 }
 
 impl Beside {
@@ -69,6 +73,7 @@ impl Beside {
             generics: self.generics.clone(),
             requirements: self.requirements.clone(),
             unfixed: None,
+            through: self.through.clone(),
         }
     }
 }
@@ -352,7 +357,14 @@ impl SwiftCodegen<'_> {
         let scope = Scope {
             at_opened: &at_opened,
             traits: &traits,
+            recasting: None,
             place,
+        };
+        // An associated type a recaster of the enum's makes is no leaf Swift casts.
+        let leaf = |from: &SwiftType, to: &SwiftType| {
+            opened_leaf(from, to)
+                && through_recaster(from, &beside.through).is_none()
+                && through_recaster(to, &beside.through).is_none()
         };
         // A struct or an enum of the crate's a requirement takes or gives is made again of its
         // fields recast.
@@ -360,7 +372,9 @@ impl SwiftCodegen<'_> {
             codegen: self,
             prefix: beside.name.clone(),
             place,
+            through: beside.through.clone(),
             declared: RefCell::new(Vec::new()),
+            recasters: RefCell::new(Vec::new()),
             functions: RefCell::new(Vec::new()),
         };
         for (index, requirement) in requirements.iter().enumerate() {
@@ -379,7 +393,7 @@ impl SwiftCodegen<'_> {
                 &expanded,
                 &at_opened,
                 &adapted.handed,
-                &adts,
+                (&leaf, &adts),
             ) else {
                 return self.unsupported(
                     Some(place),

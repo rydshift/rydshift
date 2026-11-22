@@ -55,7 +55,7 @@ pub(crate) fn erased_form(required: &SwiftType, own: &SwiftType) -> bool {
 }
 
 /// Whether `ty` is the runtime's `runtime`, and what it is generic at.
-fn runtime_arguments(ty: &SwiftType, runtime: Runtime) -> Option<&[SwiftType]> {
+pub(crate) fn runtime_arguments(ty: &SwiftType, runtime: Runtime) -> Option<&[SwiftType]> {
     match ty {
         SwiftType::Named { path, arguments } if matches!(path.as_slice(), [module, name] if module == MODULE && name == runtime.as_str()) => {
             Some(arguments)
@@ -72,7 +72,7 @@ fn runtime_arguments(ty: &SwiftType, runtime: Runtime) -> Option<&[SwiftType]> {
 }
 
 /// Whether `ty` is Swift's `name`, and what it is generic at.
-fn swift_arguments<'ty>(ty: &'ty SwiftType, name: &str) -> Option<&'ty [SwiftType]> {
+pub(crate) fn swift_arguments<'ty>(ty: &'ty SwiftType, name: &str) -> Option<&'ty [SwiftType]> {
     match ty {
         SwiftType::Named { path, arguments } if matches!(path.as_slice(), [module, named] if module == "Swift" && named == name) => {
             Some(arguments)
@@ -301,7 +301,7 @@ pub(crate) fn recast_through(
 
 /// Whether Swift's own cast makes each value of `from` one of `to`, where they differ at leaves:
 /// through optionals, arrays and tuples, which it casts part by part.
-fn cast(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> bool {
+pub(crate) fn cast(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> bool {
     if from == to || *to == erased_value() || leaf(from, to) {
         return true;
     }

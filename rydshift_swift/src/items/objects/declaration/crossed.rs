@@ -8,7 +8,8 @@
 //! A method with bounds of its own is handed their witnesses at the original's members by slots
 //! the conformer is generic at, or by adapters of those its caller hands it (`crossed/bounded.rs`).
 //! The module declares one per trait it crosses an object of and set of methods vacant in that
-//! object's vtable, and one per trait whose methods adapt.
+//! object's vtable, one per trait whose methods adapt by Swift's cast, and one per trait whose
+//! methods adapt by recasters.
 
 mod bounded;
 mod forwarded;
@@ -49,11 +50,15 @@ pub(crate) enum Bounded {
     /// crosses, and unreachable.
     Slotted(Vec<SymbolId>),
     /// By an adapter of each witness the caller of the conformer's method hands it, which reads
-    /// each value back as the original's members hold it (`forwarded/adapters.rs`): where one
+    /// each value back as the original's members hold it (`forwarded/adapters/`): where one
     /// side holds a member as `Any` that holds the other's, as a forwarding enum holds the
     /// impl's, Swift casts each value, and a method is reachable wherever its caller proves its
     /// bounds.
     Adapted,
+    /// As `Adapted`, where Swift's cast makes no value of one side's members one of the other's:
+    /// the conformer is generic at a recaster of each member, which makes its type one of the
+    /// original's (`items/recasters.rs`), and each adapter reads each value through it.
+    Recast,
 }
 
 /// The stored original object of a crossed conformer, which its memberwise initializer takes
@@ -225,14 +230,15 @@ impl<'ir> SwiftCodegen<'ir> {
                 .iter()
                 .map(|associated| (associated.name.clone(), original_name(&associated.name)))
                 .collect(),
-            bounded,
+            bounded: bounded.clone(),
             slots: Vec::new(),
             slot_generics: Vec::new(),
             slot_requirements: Vec::new(),
             adapters: Vec::new(),
-            adapter_prefix: format!("_CrossedAdapted{}", symbol.index),
+            adapter_prefix: bounded.adapter_prefix(symbol),
             span,
         };
+        declared.recaster_generics(&shape);
         // The conformer is declared apart from the code being generated, whose own parameters
         // a member's placeholder may share an identity with.
         let scope = (

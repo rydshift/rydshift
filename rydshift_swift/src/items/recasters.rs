@@ -1,0 +1,155 @@
+//! A recaster of the runtime's (`lang/erased/Recasters.swift`) as a type: what makes a value one
+//! side of a call holds one of the type the other side holds, and back, where what converts it is
+//! a witness handed as a metatype, which holds no closure. It is the same type, Swift's cast, the
+//! recaster its caller names for a pair of leaves or a type of the crate's, or the runtime's of a
+//! type that holds values, made around the recaster of what it holds.
+
+use crate::items::recast::{Leaf, cast, runtime_arguments, swift_arguments};
+use crate::runtime::{MODULE, Runtime};
+use crate::swift::{Expression, Type as SwiftType};
+
+/// The runtime's recasters, and the protocol they conform to.
+#[derive(Clone, Copy)]
+pub(crate) enum RuntimeRecaster {
+    Protocol,
+    Same,
+    Cast,
+    Inverse,
+    Optional,
+    Array,
+    Vec,
+    VecDeque,
+    Box,
+    Result,
+    MutRef,
+    Tuple,
+    /// Glue of a value a recaster makes back one of the glue's.
+    Glue,
+}
+
+impl RuntimeRecaster {
+    fn as_str(self) -> &'static str {
+        match self {
+            RuntimeRecaster::Protocol => "Recaster",
+            RuntimeRecaster::Same => "SameRecaster",
+            RuntimeRecaster::Cast => "CastRecaster",
+            RuntimeRecaster::Inverse => "InverseRecaster",
+            RuntimeRecaster::Optional => "OptionalRecaster",
+            RuntimeRecaster::Array => "ArrayRecaster",
+            RuntimeRecaster::Vec => "VecRecaster",
+            RuntimeRecaster::VecDeque => "VecDequeRecaster",
+            RuntimeRecaster::Box => "BoxRecaster",
+            RuntimeRecaster::Result => "ResultRecaster",
+            RuntimeRecaster::MutRef => "MutRefRecaster",
+            RuntimeRecaster::Tuple => "TupleRecaster",
+            RuntimeRecaster::Glue => "RecastGlueThrough",
+        }
+    }
+
+    /// The type, generic at `arguments`.
+    pub(crate) fn ty(self, arguments: Vec<SwiftType>) -> SwiftType {
+        SwiftType::Named {
+            path: vec![MODULE.to_owned(), self.as_str().to_owned()],
+            arguments,
+        }
+    }
+}
+
+/// What a recaster `recaster` makes a value of, as a type, toward it: `held`, and the other way:
+/// `target`.
+pub(crate) fn recast_sides(recaster: &str) -> (SwiftType, SwiftType) {
+    (
+        SwiftType::named(recaster, &["Held"]),
+        SwiftType::named(recaster, &["Target"]),
+    )
+}
+
+/// `value` made by the recaster `ty`, toward its target, or `back`.
+pub(crate) fn recaster_call(ty: SwiftType, value: Expression, back: bool) -> Expression {
+    Expression::TypeName(ty)
+        .member(if back { "back" } else { "made" })
+        .call(vec![value])
+}
+
+/// What names the recasters a caller of `recaster` knows: of a pair of leaves it stands for, or
+/// of a type of the crate's.
+pub(crate) trait Recasting {
+    fn known(&self, held: &SwiftType, target: &SwiftType, leaf: Leaf<'_>) -> Option<SwiftType>;
+}
+
+/// The pairs of leaves of a crossed conformer's members, each member by its name and its
+/// original's, and the recaster it is generic at that makes the one the other.
+pub(crate) struct Members<'members> {
+    pub(crate) pairs: &'members [(SwiftType, SwiftType, SwiftType)],
+}
+
+impl Recasting for Members<'_> {
+    fn known(&self, held: &SwiftType, target: &SwiftType, _: Leaf<'_>) -> Option<SwiftType> {
+        self.pairs.iter().find_map(|(side, original, recaster)| {
+            if side == held && original == target {
+                Some(recaster.clone())
+            } else if side == target && original == held {
+                Some(RuntimeRecaster::Inverse.ty(vec![recaster.clone()]))
+            } else {
+                None
+            }
+        })
+    }
+}
+
+/// The recaster of a value of `held` and one of `target`, where the two are the same type but
+/// for leaves: none where no recaster makes the one the other.
+pub(crate) fn recaster(
+    held: &SwiftType,
+    target: &SwiftType,
+    leaf: Leaf<'_>,
+    recasting: &dyn Recasting,
+) -> Option<SwiftType> {
+    if held == target {
+        return Some(RuntimeRecaster::Same.ty(vec![held.clone()]));
+    }
+    if let Some(known) = recasting.known(held, target, leaf) {
+        return Some(known);
+    }
+    if cast(held, target, leaf) && cast(target, held, leaf) {
+        return Some(RuntimeRecaster::Cast.ty(vec![held.clone(), target.clone()]));
+    }
+    let each = |helds: &[SwiftType], targets: &[SwiftType]| -> Option<Vec<SwiftType>> {
+        if helds.len() != targets.len() {
+            return None;
+        }
+        helds
+            .iter()
+            .zip(targets)
+            .map(|(held, target)| recaster(held, target, leaf, recasting))
+            .collect()
+    };
+    if let (SwiftType::Tuple(helds), SwiftType::Tuple(targets)) = (held, target) {
+        return Some(RuntimeRecaster::Tuple.ty(each(helds, targets)?));
+    }
+    for (name, runtime) in [
+        ("Optional", RuntimeRecaster::Optional),
+        ("Array", RuntimeRecaster::Array),
+    ] {
+        if let (Some(helds), Some(targets)) =
+            (swift_arguments(held, name), swift_arguments(target, name))
+        {
+            return Some(runtime.ty(each(helds, targets)?));
+        }
+    }
+    for (holding, runtime) in [
+        (Runtime::Vec, RuntimeRecaster::Vec),
+        (Runtime::VecDeque, RuntimeRecaster::VecDeque),
+        (Runtime::Box, RuntimeRecaster::Box),
+        (Runtime::MutRef, RuntimeRecaster::MutRef),
+        (Runtime::RustResult, RuntimeRecaster::Result),
+    ] {
+        if let (Some(helds), Some(targets)) = (
+            runtime_arguments(held, holding),
+            runtime_arguments(target, holding),
+        ) {
+            return Some(runtime.ty(each(helds, targets)?));
+        }
+    }
+    None
+}

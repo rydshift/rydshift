@@ -5,9 +5,11 @@
 //! holds the original and a closure for each value a requirement of it takes or gives that names
 //! a member, made one of the other as the enum makes any value of its requirements. A method of
 //! the trait with bounds of its own hands the original's an adapter of each witness its caller
-//! hands it, which Swift casts each value of at the other side's members: neither side's proofs
-//! decide whether the method is reachable, its caller's do, as the vtable of the object at the
-//! types Rust runs it at does.
+//! hands it, which Swift casts each value of at the other side's members, or, where Swift's cast
+//! makes no value of one side's member a value of the other's, which reads each through a
+//! recaster of the member the conformer is generic at (`items/recasters.rs`): neither side's
+//! proofs decide whether the method is reachable, its caller's do, as the vtable of the object at
+//! the types Rust runs it at does.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::SpanId;
@@ -16,6 +18,7 @@ use super::super::leaves::renamed_leaves;
 use crate::SwiftCodegen;
 use crate::items::objects::{Bounded, CrossingWay, ORIGINAL};
 use crate::items::recast::{Leaf, Remade, recast_through};
+use crate::items::recasters::{Recasting, recaster};
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Cast, Expression, Statement, Type as SwiftType};
@@ -55,14 +58,16 @@ fn castable(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> bool {
 
 /// `value`, an object of the existential `from`, as one of `to`, the same object protocol at
 /// other members: the crossed conformer of the trait, each value it crosses made the other's by
-/// `remade` and Swift's cast at `leaf`. None where either is no object of a trait of the crate's.
+/// `remade` and Swift's cast at `leaf`, and, where its methods adapt and Swift's cast makes no
+/// value of a member the other side's, each member by a recaster, of which `recasting` names
+/// those of the leaves. None where either is no object of a trait of the crate's.
 pub(super) fn crossed_object(
     codegen: &SwiftCodegen<'_>,
     place: SpanId,
     value: Expression,
     (from, to): (&SwiftType, &SwiftType),
     leaf: Leaf<'_>,
-    remade: &dyn Remade,
+    (remade, recasting): (&dyn Remade, &dyn Recasting),
 ) -> Option<Expression> {
     let (path, originals) = existential(from)?;
     let (reached_path, reached) = existential(to)?;
@@ -70,21 +75,34 @@ pub(super) fn crossed_object(
         return None;
     }
     let symbol = codegen.object_trait_at(path)?;
-    let bounded = if codegen.object_bounded(TraitId::User(symbol)) {
+    let bounded = if !codegen.object_bounded(TraitId::User(symbol)) {
+        Bounded::Slotted(Vec::new())
+    } else if originals
+        .iter()
+        .zip(reached)
+        .all(|(original, side)| castable(side, original, leaf))
+    {
         // An adapter reads each value of a witness it adapts back by Swift's cast.
-        if originals
-            .iter()
-            .zip(reached)
-            .any(|(original, side)| !castable(side, original, leaf))
-        {
-            return codegen.unsupported(
-                Some(place),
-                "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a trait object whose trait's methods have bounds of their own, at a type that holds the trait's associated type inside a type other than a tuple, reached through a type parameter",
-            );
-        }
         Bounded::Adapted
     } else {
-        Bounded::Slotted(Vec::new())
+        Bounded::Recast
+    };
+    let recasters = match bounded {
+        Bounded::Recast => {
+            let made: Option<Vec<SwiftType>> = reached
+                .iter()
+                .zip(originals)
+                .map(|(side, original)| recaster(side, original, leaf, recasting))
+                .collect();
+            let Some(made) = made else {
+                return codegen.unsupported(
+                    Some(place),
+                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a trait object whose trait's methods have bounds of their own, at a type that holds the trait's associated type inside a type no recaster makes again as the other side holds it, reached through a type parameter",
+                );
+            };
+            made
+        }
+        Bounded::Slotted(_) | Bounded::Adapted => Vec::new(),
     };
     let crossing = codegen.crossed_object(symbol, bounded, place)?;
     let at = |members: &[SwiftType], ty: &SwiftType| {
@@ -124,6 +142,7 @@ pub(super) fn crossed_object(
     }
     let mut arguments = reached.to_vec();
     arguments.extend(originals.iter().cloned());
+    arguments.extend(recasters);
     let made = Expression::TypeName(SwiftType::Named {
         path: crossing.path,
         arguments,

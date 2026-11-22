@@ -4,10 +4,13 @@
 //! move of it moves each field, an enum's of the variant it is, by a function of the type's. One
 //! that keeps its destructor keeps, made again, one that runs the original's over a view of
 //! itself (`kept.rs`), and a trait object of the crate's crosses as the module's crossed conformer
-//! of its trait (`objects.rs`).
+//! of its trait (`objects.rs`). A type that holds an object whose trait's methods have bounds of
+//! their own is handed, beside each closure, a recaster that makes the one parameter the other
+//! (`recasting.rs`).
 
 mod kept;
 mod objects;
+pub(super) mod recasting;
 mod written;
 
 use std::cell::RefCell;
@@ -22,9 +25,11 @@ use crate::drops::KEPT_DESTRUCTOR;
 use crate::items::adts::accessor;
 use crate::items::field_name;
 use crate::items::recast::{Leaf, Remade, recast_through};
+use crate::items::recasters::{Recasting, recaster, recaster_call};
 use crate::swift::{
     Argument, Declaration, Expression, Function, Generic, Param, Statement, Type as SwiftType,
 };
+use recasting::{recaster_params, through_made};
 use written::{arms_body, substituted};
 
 /// What makes a struct or an enum of the crate's of the other side's: a function of the type's
@@ -36,17 +41,23 @@ pub(super) struct Adts<'codegen, 'ir> {
     pub(super) prefix: String,
     /// Where what the enum cannot make is reported.
     pub(super) place: SpanId,
+    /// The recasters of the enum's associated types (`Beside::through`).
+    pub(super) through: Vec<String>,
     /// The function of each type declared so far, by the type's path.
-    pub(super) declared: RefCell<Vec<(Vec<String>, Recaster)>>,
+    pub(super) declared: RefCell<Vec<(Vec<String>, RecastFunction)>>,
+    /// The path of each type whose recaster is declared so far (`recasting.rs`).
+    pub(super) recasters: RefCell<Vec<Vec<String>>>,
     pub(super) functions: RefCell<Vec<Declaration>>,
 }
 
-/// The function that makes a type of the crate's of the other side's, and whether it is handed
-/// what makes each of the type's parameters back as well.
+/// The function that makes a type of the crate's of the other side's, whether it is handed what
+/// makes each of the type's parameters back as well, and whether it is handed a recaster of each,
+/// where the type holds an object whose trait's methods have bounds of their own.
 #[derive(Clone)]
-pub(super) struct Recaster {
+pub(super) struct RecastFunction {
     name: String,
     backs: bool,
+    recasts: bool,
 }
 
 /// The paths and arguments of `from` and `to`, where both are the same named type.
@@ -95,23 +106,29 @@ fn part_closure(
     })
 }
 
-/// A call of `recaster` with `value`, of a type whose parameters are `from` on its side and `to`
-/// on the other, handed for each what makes one of the other, and back where it takes that.
+/// A call of `function` with `value`, of a type whose parameters are `from` on its side and `to`
+/// on the other, handed for each what makes one of the other, and back where it takes that, and
+/// the recaster of each `recasting` names where it takes those.
 fn called(
-    recaster: &Recaster,
+    function: &RecastFunction,
     value: Expression,
     (from, to): (&[SwiftType], &[SwiftType]),
     leaf: Leaf<'_>,
-    remade: &dyn Remade,
+    (remade, recasting): (&dyn Remade, &dyn Recasting),
 ) -> Option<Expression> {
     let mut arguments = vec![value];
     for (from, to) in from.iter().zip(to) {
         arguments.push(part_closure(from, to, leaf, remade)?);
-        if recaster.backs {
+        if function.backs {
             arguments.push(part_closure(to, from, leaf, remade)?);
         }
     }
-    Some(Expression::name(&recaster.name).call(arguments))
+    if function.recasts {
+        for (from, to) in from.iter().zip(to) {
+            arguments.push(Expression::Metatype(recaster(from, to, leaf, recasting)?));
+        }
+    }
+    Some(Expression::name(&function.name).call(arguments))
 }
 
 /// A leaf no value is cast at: what a type's function makes of its parameters it is handed
@@ -128,29 +145,41 @@ impl Remade for Adts<'_, '_> {
         to: &SwiftType,
         leaf: Leaf<'_>,
     ) -> Option<Expression> {
+        if let Some(made) = through_made(&self.through, value.clone(), from, to) {
+            return Some(made);
+        }
         if let Some(object) = objects::crossed_object(
             self.codegen,
             self.place,
             value.clone(),
             (from, to),
             leaf,
-            self,
+            (self, self),
         ) {
             return Some(object);
         }
         let (path, from_arguments, to_arguments) = same_named(from, to)?;
-        let recaster = self.function(path)?;
-        called(&recaster, value, (from_arguments, to_arguments), leaf, self)
+        let function = self.function(path)?;
+        called(
+            &function,
+            value,
+            (from_arguments, to_arguments),
+            leaf,
+            (self, self),
+        )
     }
 }
 
 /// Where a type's function is written: each of its parameters is made one of the other, `From{n}`
-/// of `To{n}` and back, by the closure of the function's it names, and any type of the crate's by
-/// its function.
+/// of `To{n}` and back, by the closure of the function's it names, or by the recaster it names
+/// where it is handed those, and any type of the crate's by its function.
 struct Within<'adts, 'codegen, 'ir> {
     adts: &'adts Adts<'codegen, 'ir>,
     /// What each closure the function is handed makes of what, by its name.
     closures: Vec<(SwiftType, SwiftType, String)>,
+    /// What each parameter is on either side, and the recaster the function names it by, where
+    /// it is handed recasters.
+    recasters: Vec<(SwiftType, SwiftType, SwiftType)>,
 }
 
 impl Remade for Within<'_, '_, '_> {
@@ -168,19 +197,37 @@ impl Remade for Within<'_, '_, '_> {
         {
             return Some(Expression::name(closure).call(vec![value]));
         }
+        // A parameter the function has a recaster of is made by it either way.
+        for (held, target, recaster) in &self.recasters {
+            if held == from && target == to {
+                return Some(recaster_call(recaster.clone(), value, false));
+            }
+            if held == to && target == from {
+                return Some(recaster_call(recaster.clone(), value, true));
+            }
+        }
+        if let Some(made) = through_made(&self.adts.through, value.clone(), from, to) {
+            return Some(made);
+        }
         if let Some(object) = objects::crossed_object(
             self.adts.codegen,
             self.adts.place,
             value.clone(),
             (from, to),
             leaf,
-            self,
+            (self, self),
         ) {
             return Some(object);
         }
         let (path, from_arguments, to_arguments) = same_named(from, to)?;
-        let recaster = self.adts.function(path)?;
-        called(&recaster, value, (from_arguments, to_arguments), leaf, self)
+        let function = self.adts.function(path)?;
+        called(
+            &function,
+            value,
+            (from_arguments, to_arguments),
+            leaf,
+            (self, self),
+        )
     }
 }
 
@@ -210,7 +257,7 @@ impl Recast<'_> {
 impl Adts<'_, '_> {
     /// The function that makes the struct or enum of the crate's at `path` of the other side's,
     /// declared where it is not yet.
-    fn function(&self, path: &[String]) -> Option<Recaster> {
+    fn function(&self, path: &[String]) -> Option<RecastFunction> {
         if let Some((_, recaster)) = self
             .declared
             .borrow()
@@ -221,14 +268,15 @@ impl Adts<'_, '_> {
         }
         let (adt, names) = self.codegen.adt_written(path)?;
         let shape = adt.fields()?;
-        let recaster = Recaster {
+        let function = RecastFunction {
             name: format!("{}_recast_{}", self.prefix, path.join("_")),
             backs: self.keeps_within(adt, &mut Vec::new()),
+            recasts: self.holds_bounded(adt, &mut Vec::new()),
         };
         // Declared before its body, which calls it where the type holds itself.
         self.declared
             .borrow_mut()
-            .push((path.to_vec(), recaster.clone()));
+            .push((path.to_vec(), function.clone()));
         let recast = Recast {
             shape,
             projections: &adt.projections,
@@ -242,22 +290,16 @@ impl Adts<'_, '_> {
             names,
         };
         let declared = if self.codegen.kept_destructor_impl(adt).is_some() {
-            self.kept_functions(&recaster, &recast)?
+            self.kept_functions(&function, &recast)?
         } else {
-            let within = self.within(&recast, recaster.backs);
+            let within = self.within(&recast, &function);
             let body = self.rebuilt(Expression::name("held"), &recast, &within, None)?;
-            vec![declared_function(
-                &recaster.name,
-                &recast,
-                recaster.backs,
-                None,
-                body,
-            )]
+            vec![declared_function(&function, &recast, None, body)]
         };
         self.functions
             .borrow_mut()
             .extend(declared.into_iter().map(Declaration::Function));
-        Some(recaster)
+        Some(function)
     }
 
     /// Whether a value of `adt` keeps its destructor, or holds one of a type of the crate's that
@@ -294,19 +336,28 @@ impl Adts<'_, '_> {
         found
     }
 
-    /// Where `recast`'s function is written: handed `part{n}`, and `back{n}` where it takes
-    /// what makes its parameters back.
-    fn within(&self, recast: &Recast<'_>, backs: bool) -> Within<'_, '_, '_> {
+    /// Where `recast`'s function `function` is written: handed `part{n}`, `back{n}` where it
+    /// takes what makes its parameters back, and a recaster of each where it takes those.
+    fn within(&self, recast: &Recast<'_>, function: &RecastFunction) -> Within<'_, '_, '_> {
         let mut closures = Vec::new();
+        let mut recasters = Vec::new();
         for (position, (from, to)) in recast.from.iter().zip(&recast.to).enumerate() {
             closures.push((from.clone(), to.clone(), format!("part{position}")));
-            if backs {
+            if function.backs {
                 closures.push((to.clone(), from.clone(), format!("back{position}")));
+            }
+            if function.recasts {
+                recasters.push((
+                    from.clone(),
+                    to.clone(),
+                    SwiftType::named(&recasting::recaster_generic(position), &[]),
+                ));
             }
         }
         Within {
             adts: self,
             closures,
+            recasters,
         }
     }
 
@@ -358,13 +409,13 @@ impl Adts<'_, '_> {
     }
 }
 
-/// The function `name` of `recast`'s type, generic at what each of its parameters is on either
-/// side, handed `part{n}` that makes one of the other and `back{n}` where `backs` says, and
-/// `kept`, the destructor what it makes keeps, where it is handed that.
+/// The function `function.name` of `recast`'s type, generic at what each of its parameters is on
+/// either side, handed `part{n}` that makes one of the other, `back{n}` where `function.backs`
+/// says, a recaster of each where `function.recasts` says, and `kept`, the destructor what it
+/// makes keeps, where it is handed that.
 fn declared_function(
-    name: &str,
+    function: &RecastFunction,
     recast: &Recast<'_>,
-    backs: bool,
     kept: Option<Param>,
     body: Vec<Statement>,
 ) -> Function {
@@ -397,19 +448,23 @@ fn declared_function(
             conforms: None,
         });
         params.push(closure(format!("part{position}"), from, to));
-        if backs {
+        if function.backs {
             params.push(closure(format!("back{position}"), to, from));
         }
     }
+    let mut requirements = Vec::new();
+    if function.recasts {
+        recaster_params(recast, &mut generics, &mut params, &mut requirements);
+    }
     params.extend(kept);
     Function {
-        name: name.to_owned(),
+        name: function.name.clone(),
         is_static: false,
         generics,
         params,
         throws: None,
         output: recast.at(&recast.to),
-        requirements: Vec::new(),
+        requirements,
         body: Some(body),
     }
 }

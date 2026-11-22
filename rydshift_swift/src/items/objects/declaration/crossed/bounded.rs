@@ -6,22 +6,82 @@
 //! as the requirement ties its own to the side's. Where a bound does not hold at the object, the
 //! method's entry in the vtable is vacant and nothing calls it. A conformer whose methods adapt
 //! hands the original's instead an adapter of each witness its own caller hands it, at the
-//! original's members (`forwarded/adapters.rs`).
+//! original's members (`forwarded/adapters/`).
 
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::method::Met;
-use super::{Bounded, Declared, Slot, SlotKind, original};
+use super::{Bounded, Declared, Slot, SlotKind, original, original_name};
 use crate::SwiftCodegen;
 use crate::drops::projected::ProjectedGlue;
 use crate::generics::witness_parameter;
-use crate::items::objects::shape::fixing;
+use crate::items::objects::shape::{ObjectShape, fixing};
+use crate::items::recasters::{Members, RuntimeRecaster, recast_sides};
 use crate::swift::{
-    Expression, Function as SwiftFunction, Generic, Literal, Requirement, Statement,
+    Expression, Function as SwiftFunction, Generic, Literal, Relation, Requirement, Statement,
     Type as SwiftType,
 };
+
+/// The generic parameter of a recasting crossed conformer that makes the member `name` the
+/// original's.
+pub(crate) fn recaster_name(name: &str) -> String {
+    format!("Recaster_{name}")
+}
+
+impl Bounded {
+    /// What the names of the adapters of the conformer of the trait `symbol` begin with: the
+    /// conformer of a trait whose methods adapt one way is its only one.
+    pub(super) fn adapter_prefix(&self, symbol: SymbolId) -> String {
+        match self {
+            Bounded::Recast => format!("_CrossedRecast{}", symbol.index),
+            Bounded::Slotted(_) | Bounded::Adapted => format!("_CrossedAdapted{}", symbol.index),
+        }
+    }
+}
+
+impl Declared {
+    /// A recasting conformer's recaster of each member of `shape`, which it is generic at after
+    /// the members, tied to the member and to its original's.
+    pub(super) fn recaster_generics(&mut self, shape: &ObjectShape<'_>) {
+        if !matches!(self.bounded, Bounded::Recast) {
+            return;
+        }
+        for associated in &shape.associated {
+            let recaster = recaster_name(&associated.name);
+            let (held, target) = recast_sides(&recaster);
+            self.slot_generics.push(Generic {
+                name: recaster,
+                conforms: Some(RuntimeRecaster::Protocol.ty(Vec::new())),
+            });
+            for (side, member) in [
+                (held, associated.name.clone()),
+                (target, original_name(&associated.name)),
+            ] {
+                self.slot_requirements.push(Requirement {
+                    left: side,
+                    relation: Relation::Same,
+                    right: SwiftType::named(&member, &[]),
+                });
+            }
+        }
+    }
+
+    /// The recaster the conformer is generic at of each pair of a member and its original's.
+    pub(super) fn recaster_pairs(&self) -> Vec<(SwiftType, SwiftType, SwiftType)> {
+        self.renames
+            .iter()
+            .map(|(member, original)| {
+                (
+                    SwiftType::named(member, &[]),
+                    SwiftType::named(original, &[]),
+                    SwiftType::named(&recaster_name(member), &[]),
+                )
+            })
+            .collect()
+    }
+}
 
 /// What a struct's generic standing for the requirement `requirement`'s own `generic` at the
 /// original's members is named.
@@ -47,7 +107,7 @@ impl<'ir> SwiftCodegen<'ir> {
         declared: &mut Declared,
     ) -> Option<SwiftFunction> {
         let handed = match &declared.bounded {
-            Bounded::Adapted => self.adapters(met, &requirement, declared)?,
+            Bounded::Adapted | Bounded::Recast => self.adapters(met, &requirement, declared)?,
             Bounded::Slotted(vacant) if vacant.contains(&met.method.method.symbol) => {
                 return Some(SwiftFunction {
                     body: Some(vec![Statement::Expression(
@@ -154,11 +214,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 traits.push((self.witness_protocol(bound.trait_id, span)?, bound.trait_id));
             }
         }
+        let pairs = declared.recaster_pairs();
+        let members = Members { pairs: &pairs };
         let adapted = self.adapted_requirement(
             requirement,
             &format!("{}_{}", declared.adapter_prefix, met.requirement),
             &declared.renames,
             &traits,
+            matches!(declared.bounded, Bounded::Recast).then_some(&members),
             span,
         )?;
         declared.adapters.extend(adapted.declared);

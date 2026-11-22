@@ -4,19 +4,21 @@
 //! the witness handed and at the opened witness's types, that forwards to it what the impl's
 //! asks, each value read back as the type the witness handed takes. A crossed conformer whose
 //! methods adapt hands the original's the same of each witness its caller hands it, at the
-//! original's members (`objects/declaration/crossed/bounded.rs`).
+//! original's members (`objects/declaration/crossed/bounded.rs`), and where Swift's cast makes
+//! no value of the one the other, a recasting adapter, which reads each value through the
+//! recaster of its type (`items/recasters.rs`).
+
+mod kinds;
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
-use super::super::enums::ERASED;
 use super::super::erased_result;
-use super::super::erasures::erasure;
-use super::{Beside, FORWARDED};
 use crate::SwiftCodegen;
-use crate::runtime::{MODULE, Runtime};
+use crate::items::recasters::{Recasting, RuntimeRecaster, recaster};
+use crate::runtime::Runtime;
 use crate::swift::{
-    Declaration, Expression, Function, Generic, Relation, Requirement, Statement, Type as SwiftType,
+    Declaration, Expression, Function, Relation, Requirement, Statement, Type as SwiftType,
 };
 
 /// The generic parameter of an adapter that is the witness it is handed.
@@ -25,9 +27,11 @@ const HANDED: &str = "Handed";
 /// Where a requirement whose witnesses are adapted is written: `at_opened` writes a type of the
 /// side the requirement is called at as the other side's, the opened witness's or the original
 /// object's, and `traits` names the trait of each witness protocol the requirement is handed.
+/// Where the adapters read each value through a recaster, `recasting` names those of the leaves.
 pub(super) struct Scope<'scope> {
     pub(super) at_opened: &'scope dyn Fn(&SwiftType) -> SwiftType,
     pub(super) traits: &'scope [(SwiftType, TraitId)],
+    pub(super) recasting: Option<&'scope dyn Recasting>,
     pub(super) place: SpanId,
 }
 
@@ -40,11 +44,29 @@ pub(crate) struct Adapted {
     pub(crate) declared: Vec<Declaration>,
 }
 
-/// What a clause fixes an associated type of a witness to: its name, and what it is at the opened
-/// witness's types.
+/// What a clause fixes an associated type of a witness to: its name, and what it is on the side
+/// the requirement is called at and at the opened witness's types.
 struct Fixed {
     name: String,
+    side: SwiftType,
     opened: SwiftType,
+}
+
+impl Fixed {
+    /// The recaster of what the clause fixes, from the side's type to the opened witness's, of
+    /// which `recasting` names the recasters of the leaves.
+    fn recaster(&self, recasting: &dyn Recasting) -> Option<SwiftType> {
+        recaster(&self.side, &self.opened, &|_, _| false, recasting)
+    }
+}
+
+/// The adapter of a witness being declared: its name, the protocol it conforms to, the witness
+/// handed, and what the requirement's clauses fix of the witness.
+struct Adapter<'fixed> {
+    name: String,
+    conforms: SwiftType,
+    witness: SwiftType,
+    fixed: &'fixed [Fixed],
 }
 
 /// The generic parameter of an adapter that is what the clauses fix its associated type `name`
@@ -139,18 +161,21 @@ impl SwiftCodegen<'_> {
     /// What a crossed conformer's requirement `function`, of a method with bounds of its own whose
     /// witnesses are of `traits`, hands the original's in place of each witness its where-clause
     /// ties to a member of the object, of which `renames` writes each as the original's: an
-    /// adapter of it at the original's members, each named after `prefix`.
+    /// adapter of it at the original's members, each named after `prefix`, which reads each value
+    /// through the recaster of its type where `recasting` names those of the leaves.
     pub(crate) fn adapted_requirement(
         &self,
         function: &Function,
         prefix: &str,
         renames: &[(String, String)],
         traits: &[(SwiftType, TraitId)],
+        recasting: Option<&dyn Recasting>,
         place: SpanId,
     ) -> Option<Adapted> {
         let scope = Scope {
             at_opened: &|ty: &SwiftType| ty.renamed(renames),
             traits,
+            recasting,
             place,
         };
         self.adapted_witnesses(function, prefix, &scope, &mut Vec::new())
@@ -184,6 +209,7 @@ impl SwiftCodegen<'_> {
             };
             let fixed = Fixed {
                 name: name.to_owned(),
+                side: clause.right.clone(),
                 opened: opened_right,
             };
             match by_witness.iter_mut().find(|(known, _)| known == generic) {
@@ -204,18 +230,19 @@ impl SwiftCodegen<'_> {
             if by_witness.iter().any(|(known, _)| known == glue) {
                 continue;
             }
-            let opened = fixed
+            let sides = fixed
                 .iter()
                 .find(|fixed| fixed.name == member)
-                .map(|fixed| fixed.opened.clone());
-            glued.push((clause, glue.to_owned(), opened));
+                .map(|fixed| (fixed.side.clone(), fixed.opened.clone()));
+            glued.push((clause, glue.to_owned(), sides));
         }
-        for (_, glue, opened) in &glued {
-            if let Some(opened) = opened {
+        for (_, glue, sides) in &glued {
+            if let Some((side, opened)) = sides {
                 by_witness.push((
                     glue.clone(),
                     vec![Fixed {
                         name: "Value".to_owned(),
+                        side: side.clone(),
                         opened: opened.clone(),
                     }],
                 ));
@@ -274,7 +301,15 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 };
-                Runtime::RecastGlue.ty(vec![witness, value.opened.clone()])
+                match scope.recasting {
+                    Some(recasting) => {
+                        let Some(through) = value.recaster(recasting) else {
+                            return self.unrecast(place);
+                        };
+                        RuntimeRecaster::Glue.ty(vec![witness, through])
+                    }
+                    None => Runtime::RecastGlue.ty(vec![witness, value.opened.clone()]),
+                }
             } else {
                 let Some(trait_id) = scope
                     .traits
@@ -288,21 +323,20 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 };
-                let (declared, arguments) = match trait_id {
-                    TraitId::Std(_) => {
-                        self.standard_adapter(&name, &conforms, trait_id, &fixed, place)?
-                    }
+                let adapter = Adapter {
+                    name,
+                    conforms,
+                    witness,
+                    fixed: &fixed,
+                };
+                let (declared, handed) = match trait_id {
+                    TraitId::Std(_) => self.standard_adapter(&adapter, trait_id, scope)?,
                     TraitId::User(symbol) => {
-                        self.crate_adapter(&name, &conforms, symbol, &fixed, place, visiting)?
+                        self.crate_adapter(&adapter, symbol, scope, visiting)?
                     }
                 };
                 adapted.declared.extend(declared);
-                let mut all = vec![witness];
-                all.extend(arguments);
-                SwiftType::Named {
-                    path: vec![name],
-                    arguments: all,
-                }
+                handed
             };
             adapted
                 .handed
@@ -311,146 +345,11 @@ impl SwiftCodegen<'_> {
         Some(adapted)
     }
 
-    /// The adapter `name` of a witness of `conforms`, the protocol of `trait_id`, a trait of the
-    /// standard library's: the runtime's erased witness of it, whose `erased` is the witness
-    /// handed, each associated type `fixed` names what it gives and every other the handed
-    /// witness's. Its arguments past the witness handed are what `fixed` gives.
-    fn standard_adapter(
-        &self,
-        name: &str,
-        conforms: &SwiftType,
-        trait_id: TraitId,
-        fixed: &[Fixed],
-        place: SpanId,
-    ) -> Option<(Vec<Declaration>, Vec<SwiftType>)> {
-        let Some(shape) = erasure(trait_id) else {
-            return self.unsupported(
-                Some(place),
-                &format!(
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method whose where-clause fixes what a witness of `{trait_id:?}` gives by the trait's associated types, reached through a type parameter"
-                ),
-            );
-        };
-        if let Some(unknown) = fixed
-            .iter()
-            .find(|fixed| fixed.name != "Value" && !shape.types.contains(&fixed.name.as_str()))
-        {
-            self.error(
-                place,
-                format!(
-                    "rydshift: a where-clause fixes `{}`, which the erased witness of its trait does not declare",
-                    unknown.name
-                ),
-            );
-            return None;
-        }
-        let mut generics = vec![Generic {
-            name: HANDED.to_owned(),
-            conforms: Some(conforms.clone()),
-        }];
-        let mut members = Vec::new();
-        let mut arguments = Vec::new();
-        for associated in std::iter::once("Value").chain(shape.types.iter().copied()) {
-            let ty = match fixed.iter().find(|fixed| fixed.name == associated) {
-                Some(fixed) => {
-                    let parameter = fixed_parameter(associated);
-                    generics.push(Generic {
-                        name: parameter.clone(),
-                        conforms: None,
-                    });
-                    arguments.push(fixed.opened.clone());
-                    SwiftType::named(&parameter, &[])
-                }
-                None => SwiftType::named(HANDED, &[associated]),
-            };
-            members.push(Declaration::TypeAlias {
-                name: associated.to_owned(),
-                ty,
-            });
-        }
-        for member in shape.members {
-            let mut member_arguments = vec![SwiftType::Conforming];
-            member_arguments.extend(
-                member
-                    .types
-                    .iter()
-                    .map(|name| SwiftType::named(HANDED, &[member.name, name])),
-            );
-            members.push(Declaration::TypeAlias {
-                name: member.name.to_owned(),
-                ty: SwiftType::Named {
-                    path: vec![MODULE.to_owned(), member.runtime.to_owned()],
-                    arguments: member_arguments,
-                },
-            });
-        }
-        members.push(handed_member(ERASED, conforms));
-        Some((
-            vec![Declaration::Witness {
-                name: name.to_owned(),
-                generics,
-                conforms: vec![self.erased_protocol(conforms, place)?],
-                requirements: Vec::new(),
-                members,
-            }],
-            arguments,
-        ))
-    }
-
-    /// The adapter `name` of a witness of `conforms`, the protocol of the crate's trait `symbol`:
-    /// an enum that conforms to it, forwarding each requirement to the witness handed, each
-    /// associated type `fixed` names what it gives and every other the handed witness's, beside
-    /// the enums of the witnesses its protocol names. Its arguments past the witness handed are what `fixed` gives.
-    fn crate_adapter(
-        &self,
-        name: &str,
-        conforms: &SwiftType,
-        symbol: SymbolId,
-        fixed: &[Fixed],
-        place: SpanId,
-        visiting: &mut Vec<SymbolId>,
-    ) -> Option<(Vec<Declaration>, Vec<SwiftType>)> {
-        if visiting.contains(&symbol) {
-            return self.unsupported(
-                Some(place),
-                "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method whose where-clause fixes what a witness of the trait itself gives by its associated types, reached through a type parameter",
-            );
-        }
-        let mut generics = vec![Generic {
-            name: HANDED.to_owned(),
-            conforms: Some(conforms.clone()),
-        }];
-        let mut named = Vec::new();
-        let mut arguments = Vec::new();
-        for fixed in fixed {
-            let parameter = fixed_parameter(&fixed.name);
-            generics.push(Generic {
-                name: parameter.clone(),
-                conforms: None,
-            });
-            named.push((fixed.name.clone(), SwiftType::named(&parameter, &[])));
-            arguments.push(fixed.opened.clone());
-        }
-        let beside = Beside {
-            name: name.to_owned(),
-            generics,
-            requirements: Vec::new(),
-            unfixed: Some(SwiftType::named(HANDED, &[])),
-        };
-        visiting.push(symbol);
-        let forwarding = self.forwarding(symbol, conforms, &named, &beside, place, visiting);
-        visiting.pop();
-        let forwarding = forwarding?;
-        let mut members = forwarding.members;
-        members.push(handed_member(FORWARDED, conforms));
-        let mut declared = vec![Declaration::Witness {
-            name: name.to_owned(),
-            generics: beside.generics.clone(),
-            conforms: vec![conforms.clone()],
-            requirements: Vec::new(),
-            members,
-        }];
-        declared.extend(forwarding.beside);
-        Some((declared, arguments))
+    /// Where no recaster makes what a clause fixes of a witness one of the other side's.
+    fn unrecast<T>(&self, place: SpanId) -> Option<T> {
+        self.unsupported(
+            Some(place),
+            "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a trait object whose trait's methods have bounds of their own, whose where-clauses fix what a witness gives at a type no recaster makes again as the other side holds it, reached through a type parameter",
+        )
     }
 }

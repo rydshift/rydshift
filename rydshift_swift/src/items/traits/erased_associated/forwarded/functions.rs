@@ -1,9 +1,8 @@
 //! The members of a forwarding enum that open the impl's witness: each requirement, which calls
 //! the impl's own, and each witness its protocol names, which gives the impl's.
 
-use super::leaves::opened_leaf;
 use super::{Beside, FORWARDED, OPENED};
-use crate::items::recast::{Remade, recast_through};
+use crate::items::recast::{Leaf, Remade, recast_through};
 use crate::items::traits::erased_associated::erased_result;
 use crate::swift::{
     Argument, Declaration, Expression, Function, Generic, Param, Statement, Type as SwiftType,
@@ -55,15 +54,16 @@ pub(super) fn opening(
 
 /// `function`, a requirement of `protocol`, with the body that opens the impl's witness and calls
 /// its own: each parameter read back as `at_opened` writes its type, a witness `handed` names
-/// handed as what it names, and what it gives made the type `expanded` writes, the enum's. None where a value of the two crosses in no shape
-/// `recast` makes.
+/// handed as what it names, and what it gives made the type `expanded` writes, the enum's, each
+/// leaf `leaf` says by Swift's cast and every other value `remade` makes. None where a value of
+/// the two crosses in no shape `recast` makes.
 pub(super) fn forwarded_function(
     function: &Function,
     protocol: &SwiftType,
     expanded: &impl Fn(&SwiftType) -> SwiftType,
     at_opened: &impl Fn(&SwiftType) -> SwiftType,
     handed: &[(String, Expression)],
-    remade: &dyn Remade,
+    (leaf, remade): (Leaf<'_>, &dyn Remade),
 ) -> Option<Function> {
     let mut body = Vec::new();
     let mut arguments = Vec::new();
@@ -82,29 +82,17 @@ pub(super) fn forwarded_function(
             body.push(Statement::Var {
                 name: held.clone(),
                 ty: Some(theirs.clone()),
-                value: Some(recast_through(
-                    value.clone(),
-                    &ours,
-                    &theirs,
-                    &opened_leaf,
-                    remade,
-                )?),
+                value: Some(recast_through(value.clone(), &ours, &theirs, leaf, remade)?),
             });
             body.push(Statement::Defer(vec![Statement::Assign {
                 target: value,
-                value: recast_through(
-                    Expression::name(&held),
-                    &theirs,
-                    &ours,
-                    &opened_leaf,
-                    remade,
-                )?,
+                value: recast_through(Expression::name(&held), &theirs, &ours, leaf, remade)?,
             }]));
             Expression::InOut(Box::new(Expression::name(&held)))
         } else if param.inout {
             Expression::InOut(Box::new(value))
         } else {
-            recast_through(value, &ours, &theirs, &opened_leaf, remade)?
+            recast_through(value, &ours, &theirs, leaf, remade)?
         };
         arguments.push(Argument {
             label: param.label.clone(),
@@ -133,7 +121,7 @@ pub(super) fn forwarded_function(
             Expression::name("given"),
             &given_type,
             &ours,
-            &opened_leaf,
+            leaf,
             remade,
         )?)));
     }
