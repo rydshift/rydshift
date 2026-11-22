@@ -251,6 +251,7 @@ impl Runtime {
             Runtime::LentThrough => "LentThrough",
             Runtime::LentPlace => "LentPlace",
             Runtime::LentExchanged => "LentExchanged",
+            Runtime::LentIter => "LentIter",
             Runtime::LentHeld => "LentHeld",
             Runtime::IteratingAs => "IteratingAs",
             Runtime::IteratingThrough => "IteratingThrough",

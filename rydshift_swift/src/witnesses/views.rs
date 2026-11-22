@@ -15,7 +15,7 @@ use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
-use crate::types::mutable_reference_is_object;
+use crate::types::{mutable_reference_is_object, yielded};
 
 /// What a type of the standard library's is viewed as by its own impls.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -119,7 +119,7 @@ impl SwiftCodegen<'_> {
                     runtime_type(Runtime::Itself, vec![swift(held)?])
                 }
                 ViewTrait::AsMut | ViewTrait::BorrowMut => {
-                    runtime_type(lent(lends_held, held), vec![swift(held)?])
+                    self.lent_view(lends_held, held, held, span)?
                 }
             });
         }
@@ -205,7 +205,7 @@ impl SwiftCodegen<'_> {
                     Some(runtime_type(Runtime::BorrowedThrough, vec![swift(target)?]))
                 }
                 ViewTrait::BorrowMut if *mutable && as_value && **pointee == *target => {
-                    Some(runtime_type(lent(lends_held, target), vec![swift(held)?]))
+                    self.lent_view(lends_held, target, held, span)
                 }
                 ViewTrait::BorrowMut if *mutable && **pointee == *target => {
                     Some(runtime_type(Runtime::LentThrough, vec![swift(target)?]))
@@ -473,22 +473,33 @@ pub(super) fn viewed_bytes(trait_id: TraitId) -> Proof {
     )
 }
 
-/// The runtime's witness of a mutable view of `target` as itself: the object, where the view's
-/// target is the object's type; and where it is generic, so a `MutRef` of it, one that the object
-/// takes what is written into in place, where Swift holds `target` as an object that does, or the
-/// place.
-fn lent(lends_held: bool, target: &Type) -> Runtime {
-    if lends_held {
-        Runtime::LentHeld
-    } else if matches!(
-        target,
-        Type::Std(
-            StdType::String | StdType::Vec | StdType::Waker | StdType::Context,
-            _
-        )
-    ) {
-        Runtime::LentExchanged
-    } else {
-        Runtime::LentPlace
+impl SwiftCodegen<'_> {
+    /// The runtime's witness of a mutable view of `held`, which Swift holds as `target` is held, as
+    /// `target` itself: the object, where the view's target is the object's type. Where it is
+    /// generic, a `MutRef` of it: one whose writes the object takes in place, where Swift holds
+    /// `target` as an object of the runtime's, an iterator by swapping with what is written; the
+    /// place otherwise.
+    fn lent_view(
+        &self,
+        lends_held: bool,
+        target: &Type,
+        held: &Type,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let swift_held = self.swift_type(held, Some(span))?;
+        if lends_held {
+            return Some(runtime_type(Runtime::LentHeld, vec![swift_held]));
+        }
+        if mutable_reference_is_object(target) {
+            if let Some(item) = yielded(target) {
+                let item = self.swift_type(&item, Some(span))?;
+                return Some(runtime_type(Runtime::LentIter, vec![swift_held, item]));
+            }
+            // Nothing is written into an unsized trait object.
+            if !matches!(target, Type::TraitObject(_)) {
+                return Some(runtime_type(Runtime::LentExchanged, vec![swift_held]));
+            }
+        }
+        Some(runtime_type(Runtime::LentPlace, vec![swift_held]))
     }
 }

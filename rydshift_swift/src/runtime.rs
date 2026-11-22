@@ -381,6 +381,7 @@ pub(crate) enum Runtime {
     IteratingThrough,
     LentExchanged,
     LentHeld,
+    LentIter,
     LentPlace,
     LentThrough,
     NumberProduct,
