@@ -2,32 +2,48 @@
 /// reaches again through the place it moved from, so a `&mut` of a box is the box itself, and a
 /// type may hold itself through one, which a Swift value cannot.
 public final class Box<T> {
-    public var value: T { didSet { placing?.written(self) } }
+    @usableFromInline var storedValue: T
     /// Where the box is a view of another's place (`placed`): what makes each of its changes
-    /// that box's too.
-    var placing: Placing<Box<T>>?
+    /// that box's too, however the change ends. Any other box holds none, and a change of it
+    /// costs only the test of this, which a loop of changes makes once (`Placing.swift`).
+    @usableFromInline let placing: Placing<Box<T>>?
+
+    @inlinable public var value: T {
+        _read { yield storedValue }
+        _modify {
+            defer { placing?.written(self) }
+            yield &storedValue
+        }
+    }
 
     /// `Box::new`.
     public init(_ value: T) {
-        self.value = value
+        storedValue = value
+        placing = nil
+    }
+
+    init(_ value: T, placing: Placing<Box<T>>) {
+        storedValue = value
+        self.placing = placing
     }
 
     /// The box as generic code on the other side of a call holds it, around what it holds made
     /// by `each`; a view of another's place crossed back is that box.
     public func crossed<Other>(_ each: (T) -> Other) -> Box<Other> {
         if let source = placing?.source as? Box<Other> { return source }
-        return Box<Other>(each(value))
+        return Box<Other>(each(storedValue))
     }
 
     /// The box as the other side of a call holds it, where both reach it as one place: a view
-    /// each of whose changes, made back by `back`, is made this box's too, in place.
-    public func placed<Other>(_ toward: (T) -> Other, _ back: @escaping (Other) -> T) -> Box<Other> {
+    /// each of whose changes, made back by `back`, is made this box's too, in place, and which
+    /// then holds what this one holds made `toward` again, as `Vec.placed` holds its elements.
+    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> Box<Other> {
         if let source = placing?.source as? Box<Other> { return source }
-        let made = Box<Other>(toward(value))
-        made.placing = Placing(source: self) { [self] (changed: Box<Other>) in
-            value = back(changed.value)
+        let writing = Placing(source: self) { [self] (changed: Box<Other>) in
+            value = back(changed.storedValue)
+            changed.storedValue = toward(storedValue)
         }
-        return made
+        return Box<Other>(toward(storedValue), placing: writing)
     }
 
     /// `mem::replace` of the box a `&mut` is, and an assignment through one: it holds

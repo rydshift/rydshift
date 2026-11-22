@@ -6,29 +6,34 @@
 /// kept as Rust keeps it in a capacity of `usize::MAX`, which the slices read. A move of a deque
 /// shares the object, so a `&mut` of a deque is the deque itself.
 public final class VecDeque<T> {
-    /// The ring of slots; a deque of zero-sized elements holds them in order here.
-    var ring: [T?] { didSet { placing?.written(self) } }
-    var head = 0 { didSet { placing?.written(self) } }
-    var count = 0 { didSet { placing?.written(self) } }
-    var growth: VecGrowth { didSet { placing?.written(self) } }
-    var cap: Cap { didSet { placing?.written(self) } }
-    /// Where a deque of zero-sized elements begins, in Rust's capacity of `usize::MAX`.
-    var zeroHead: Swift.UInt = 0 { didSet { placing?.written(self) } }
+    /// What the deque holds, each part changed through its own member (`DequeParts.swift`).
+    var storedRing: [T?]
+    var storedHead: Swift.Int
+    var storedCount: Swift.Int
+    var storedGrowth: VecGrowth
+    var storedCap: Cap
+    var storedZeroHead: Swift.UInt = 0
     /// Where the deque is a view of another's place (`placed`): what makes each of its changes
-    /// that deque's too.
-    var placing: Placing<VecDeque<T>>?
+    /// that deque's too, however the change ends. Any other deque holds none, and a change of it
+    /// costs only the test of this (`Placing.swift`).
+    let placing: Placing<VecDeque<T>>?
 
-    init(ring: [T?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap) {
-        self.ring = ring
-        self.head = head
-        self.count = count
-        self.growth = growth
-        self.cap = cap
+    init(
+        ring: [T?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap,
+        placing: Placing<VecDeque<T>>? = nil
+    ) {
+        storedRing = ring
+        storedHead = head
+        storedCount = count
+        storedGrowth = growth
+        storedCap = cap
+        self.placing = placing
     }
 
-    /// `VecDeque::new`.
+    /// `VecDeque::new`. Its cap is unknown where its elements' layout is, so its ring grows as
+    /// the runtime likes, as `withCapacity`'s does.
     public convenience init(growth: VecGrowth) {
-        self.init(ring: [], head: 0, count: 0, growth: growth, cap: 0)
+        self.init(ring: [], head: 0, count: 0, growth: growth, cap: growth.element == nil ? nil : 0)
     }
 
     /// `elements` from `head` on, in a buffer of `cap`, as a vector's buffer or a deque's own
@@ -108,33 +113,33 @@ public final class VecDeque<T> {
         return vector
     }
 
-    var zeroSized: Swift.Bool { growth.element?.isZeroSized == true }
+    var zeroSized: Swift.Bool { storedGrowth.element?.isZeroSized == true }
 
     /// `capacity`: `usize::MAX` for zero-sized elements.
     public var capacity: Swift.UInt { growth.capacity(cap, of: "deque") }
 
-    public var len: Swift.UInt { Swift.UInt(count) }
-    public var isEmpty: Swift.Bool { count == 0 }
+    public var len: Swift.UInt { Swift.UInt(storedCount) }
+    public var isEmpty: Swift.Bool { storedCount == 0 }
 
     /// Where the element `index` from the front is in the ring.
     func slot(_ index: Swift.Int) -> Swift.Int {
-        zeroSized ? index : wrap(head + index)
+        zeroSized ? index : wrap(storedHead + index)
     }
 
     /// `index`, at most twice round the ring, brought into it.
     func wrap(_ index: Swift.Int) -> Swift.Int {
-        index >= ring.count ? index - ring.count : index
+        index >= storedRing.count ? index - storedRing.count : index
     }
 
     /// `wrap_sub`: `index` moved back `amount` round the ring.
     func wrapSub(_ index: Swift.Int, _ amount: Swift.Int) -> Swift.Int {
         let moved = index - amount
-        return moved < 0 ? moved + ring.count : moved
+        return moved < 0 ? moved + storedRing.count : moved
     }
 
     /// The element in the slot `position`, which holds one.
     func held(_ position: Swift.Int) -> T {
-        guard let element = ring[position] else { preconditionFailure("rydshift: a deque's element is missing") }
+        guard let element = storedRing[position] else { preconditionFailure("rydshift: a deque's element is missing") }
         return element
     }
 
@@ -183,7 +188,7 @@ public final class VecDeque<T> {
 
     /// Whether the deque holds as many elements as it has room for.
     var isFull: Swift.Bool {
-        zeroSized ? len == Swift.UInt.max : count == ring.count
+        zeroSized ? len == Swift.UInt.max : storedCount == storedRing.count
     }
 
     /// `grow`: the buffer grown as `RawVec::grow_one` grows a full one.
@@ -305,14 +310,17 @@ public final class VecDeque<T> {
         zeroWrapAdd(index &- amount, Swift.UInt.max)
     }
 
+    /// `push_back`, `pop_back` and `pop_front` change the stored parts themselves, and a view's
+    /// source once.
     public func pushBack(_ value: T) throws(Panic) {
         if isFull { try grow() }
+        defer { placing?.written(self) }
         if zeroSized {
-            ring.append(value)
+            storedRing.append(value)
         } else {
-            ring[slot(count)] = value
+            storedRing[slot(storedCount)] = value
         }
-        count += 1
+        storedCount += 1
     }
 
     public func pushFront(_ value: T) throws(Panic) {
@@ -328,24 +336,26 @@ public final class VecDeque<T> {
     }
 
     public func popBack() -> T? {
-        guard count > 0 else { return nil }
-        count -= 1
-        if zeroSized { return ring.removeLast() }
-        let position = slot(count)
-        defer { ring[position] = nil }
-        return ring[position]
+        guard storedCount > 0 else { return nil }
+        defer { placing?.written(self) }
+        storedCount -= 1
+        if zeroSized { return storedRing.removeLast() }
+        let position = slot(storedCount)
+        defer { storedRing[position] = nil }
+        return storedRing[position]
     }
 
     public func popFront() -> T? {
-        guard count > 0 else { return nil }
-        count -= 1
+        guard storedCount > 0 else { return nil }
+        defer { placing?.written(self) }
+        storedCount -= 1
         if zeroSized {
-            zeroHead = zeroWrapAdd(zeroHead, 1)
-            return ring.removeFirst()
+            storedZeroHead = zeroWrapAdd(storedZeroHead, 1)
+            return storedRing.removeFirst()
         }
-        let taken = ring[head]
-        ring[head] = nil
-        head = wrap(head + 1)
+        let taken = storedRing[storedHead]
+        storedRing[storedHead] = nil
+        storedHead = wrap(storedHead + 1)
         return taken
     }
 

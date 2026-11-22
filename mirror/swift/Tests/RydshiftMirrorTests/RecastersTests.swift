@@ -204,3 +204,19 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
     boxed.value = erased([7])
     #expect(box.value.elements == [Tile(mark: 7)])
 }
+
+@Test func aVectorPutInAPlacedVectorAndChangedAfterIsTheSourcesToo() throws {
+    let rows = Vec(elements: [Vec(elements: [Tile(mark: 1)])])
+    let placed = VecRecaster<Erased>.placed(rows)
+    try placed.push(erased([2]))
+    // What the view holds after the push is a view of what the source holds.
+    try placed.elements[1].push(Tile(mark: 3))
+    try placed.elements[0].push(Tile(mark: 4))
+    #expect(rows.elements.map(\.elements) == [[Tile(mark: 1), Tile(mark: 4)], [Tile(mark: 2), Tile(mark: 3)]])
+    #expect(Erased.back(placed.elements[1]) === rows.elements[1])
+    let boxed = Box(Vec(elements: [Tile(mark: 5)]))
+    let view = BoxRecaster<Erased>.placed(boxed)
+    view.value = erased([6])
+    try view.value.push(Tile(mark: 7))
+    #expect(boxed.value.elements == [Tile(mark: 6), Tile(mark: 7)])
+}
