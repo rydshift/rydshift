@@ -7,6 +7,7 @@ mod iterated;
 mod iterators;
 mod standard;
 
+use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -379,10 +380,15 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::TraitObject(object) => match self.dyn_vtable_type(object) {
                 // An object whose trait has a function supertrait holds the function it is.
                 Some(vtable) => match self.callable_object_function(ty) {
-                    Some(function) => self.runtime_type_with_arguments(
-                        RuntimeType::Dyn,
-                        vec![vtable, self.compile_type(&function)],
-                    ),
+                    // One made of a mutable borrow holds the place it was borrowed from.
+                    Some(function) => {
+                        let function = self.compile_type(&function);
+                        let held = js.ty_union(vec![
+                            function.clone_in(js.allocator()),
+                            self.runtime_type_with_arguments(RuntimeType::Ref, vec![function]),
+                        ]);
+                        self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable, held])
+                    }
                     None => self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable]),
                 },
                 None => js.ty_unknown(),

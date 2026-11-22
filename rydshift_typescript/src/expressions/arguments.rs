@@ -34,6 +34,11 @@ impl<'a> TsCodegen<'_, 'a> {
         let callable = self
             .callable_parameter_type(&declared, callee.parent_generics, &callee.function.generics)
             .is_some();
+        // A borrow of a type parameter generic code takes as a function.
+        let lent_callable = matches!(declared.as_ref(), Type::Reference { pointee, .. }
+            if self
+                .callable_parameter_type(pointee, callee.parent_generics, &callee.function.generics)
+                .is_some());
         let value = match &argument.ty {
             ty if callable && self.generic_reference(ty) => {
                 self.js.call(self.runtime(RuntimeValue::Deref), [value])
@@ -44,8 +49,11 @@ impl<'a> TsCodegen<'_, 'a> {
             } if callable && self.reference_is_boxed(pointee) => {
                 self.js.member(value, ReferenceField::Value.as_str())
             }
-            // An object whose trait has a function supertrait is the function it holds.
-            ty if callable && self.callable_object(ty) => self.object_function(value),
+            // An object whose trait has a function supertrait is the function it holds, and a
+            // borrow of one the function, which generic code calls through the borrow.
+            ty if (callable || lent_callable) && self.callable_object(ty) => {
+                self.object_function(value)
+            }
             // A value of a type of the program's that implements a function trait is the
             // function generic code takes, there or inside what holds it.
             ty if callable => self.program_callable(value, ty, call, span),

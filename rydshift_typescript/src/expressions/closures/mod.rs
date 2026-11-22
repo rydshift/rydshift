@@ -354,11 +354,14 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Parameter(_)
             | Type::Projection { .. } => called,
         };
-        // An object whose trait has a function supertrait is called as the function it holds.
-        let called = if self.callable_object(&callee.ty) {
-            self.object_function(called)
-        } else {
-            called
+        // An object whose trait has a function supertrait is called as the function it holds,
+        // and dropped, where the call consumes it, as the object.
+        let function = |object: JsExpression<'a>| {
+            if self.callable_object(&callee.ty) {
+                self.object_function(object)
+            } else {
+                object
+            }
         };
         let arguments: Vec<&Expression> = arguments.iter().collect();
         // What may be a `#[track_caller]` closure is handed the locations the driver gives.
@@ -370,11 +373,11 @@ impl<'a> TsCodegen<'_, 'a> {
             values
         };
         if receiver == CallReceiver::Borrowed || !self.needs_drop(&callee.ty) {
-            return js.call(called, located(self.operands(&arguments)));
+            return js.call(function(called), located(self.operands(&arguments)));
         }
         let name = self.spill("once", called, &callee.ty);
         let values = located(self.operands(&arguments));
-        let call = js.call(js.ident(&name), values);
+        let call = js.call(function(js.ident(&name)), values);
         let finalizer: Vec<_> = self
             .drop_call(&callee.ty, js.ident(&name))
             .into_iter()

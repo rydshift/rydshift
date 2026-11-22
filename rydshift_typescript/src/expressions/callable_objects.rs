@@ -12,6 +12,7 @@ use rydshift_ir::types::{
 
 use super::super::TsCodegen;
 use super::super::items::substitutions::substitute_trait_type;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -163,6 +164,10 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The function the object `value` holds: the value it was made of.
     pub(crate) fn object_function(&self, value: JsExpression<'a>) -> JsExpression<'a> {
-        self.js.member(value, DynField::Data.as_str())
+        // An object made of a mutable borrow of a function holds the place it was borrowed from.
+        self.js.call(
+            self.runtime(RuntimeValue::Deref),
+            [self.js.member(value, DynField::Data.as_str())],
+        )
     }
 }
