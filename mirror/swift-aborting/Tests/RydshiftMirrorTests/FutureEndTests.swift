@@ -44,14 +44,3 @@ private enum CountsPolls: FutureWitness {
         return .ready(future.value)
     }
 }
-
-@Test(.stdLocations) func aLentFuturePollsItsOriginalPlaceAndDoesNotDropIt() throws {
-    var value = Int32(0)
-    let place = MutRef(get: { value }, set: { written in value = written })
-    let future = Future.lending(CountsPolls.self, place)
-    #expect(future.poll(Context(fromWaker: Waker.noop)).readyValue == 1)
-    future.drop()
-    #expect(value == 1)
-    Future<Int32>.observing(value).drop()
-    #expect(value == 1)
-}

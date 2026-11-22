@@ -3,193 +3,335 @@
 // of, and what extends it or makes an iterator of it: each the value's own impl, stepping the
 // place the holder holds it in (`ProgramHolder.swift`).
 
-/// The `Iterator` of the program's value a function generic code holds was made of.
-public struct ProgramIterator<Own: IteratorWitness, Held: ProgramHolder>: IteratorWitness {
-    public typealias Value = Held
-    public typealias Item = Own.Item
+/// The `Iterator` of the program's value a function generic code holds was made of, or of the
+/// iterator such a value makes: each member the impl's, stepping the impl's own value `Access`
+/// reaches, and each item crossing to generic code as `ItemSide` says, made of the iterator.
+public struct ProgramIterator<Own: IteratorWitness, Access: ProgramAccess, ItemSide: ProgramSide>: IteratorWitness
+    where Access.Own == Own.Value, ItemSide.Own == Own.Item, ItemSide.Holder == Access.Value
+{
+    public typealias Value = Access.Value
+    public typealias Item = ItemSide.Seen
 
-    public static func next(_ iterator: MutRef<Held>) -> Item? {
-        Own.next(iterator.value.programPlace(Own.Value.self))
+    static func seen(_ item: Own.Item?, _ holder: Value) -> Item? {
+        item.map { (item: Own.Item) -> Item in ItemSide.seen(item, from: holder) }
     }
 
-    public static func sizeHint(_ iterator: Held) -> SizeHint {
-        Own.sizeHint(iterator.programValue(Own.Value.self))
+    static func seen<Stop>(_ flow: Flow<Own.Item?, Stop>, _ holder: Value) -> Flow<Item?, Stop> {
+        switch flow {
+        case .proceed(let item): .proceed(seen(item, holder))
+        case .stop(let stop): .stop(stop)
+        }
     }
 
-    public static func nth(_ iterator: MutRef<Held>, _ index: Swift.UInt) -> Item? {
-        Own.nth(iterator.value.programPlace(Own.Value.self), index)
+    /// What the impl folds with of what generic code folds with: each item crossed first.
+    static func folding<Accumulated>(_ folder: Owning<Accumulated, Item, Accumulated>, _ holder: Value)
+        -> Owning<Accumulated, Own.Item, Accumulated>
+    {
+        Owning(
+            { (accumulated: Accumulated, item: Own.Item) -> Accumulated in
+                folder.call(accumulated, ItemSide.seen(item, from: holder))
+            }, drop: { () in folder.drop() })
     }
 
-    public static func count(_ iterator: Held) -> Swift.UInt {
-        Own.count(iterator.programValue(Own.Value.self))
+    static func visiting(_ visitor: Owning<Item, Void>, _ holder: Value) -> Owning<Own.Item, Void> {
+        Owning(
+            { (item: Own.Item) in visitor.call(ItemSide.seen(item, from: holder)) },
+            drop: { () in visitor.drop() })
     }
 
-    public static func last(_ iterator: Held) -> Item? {
-        Own.last(iterator.programValue(Own.Value.self))
+    static func reducing(_ reducer: @escaping (Item, Item) -> Item, _ holder: Value)
+        -> (Own.Item, Own.Item) -> Own.Item
+    {
+        { (first: Own.Item, second: Own.Item) -> Own.Item in
+            ItemSide.own(reducer(ItemSide.seen(first, from: holder), ItemSide.seen(second, from: holder)))
+        }
     }
 
-    public static func count(_ iterator: Held, at location: Location) -> Swift.UInt {
-        Own.count(iterator.programValue(Own.Value.self), at: location)
+    static func comparing(_ compare: @escaping (Item, Item) -> Ordering, _ holder: Value)
+        -> (Own.Item, Own.Item) -> Ordering
+    {
+        { (first: Own.Item, second: Own.Item) -> Ordering in
+            compare(ItemSide.seen(first, from: holder), ItemSide.seen(second, from: holder))
+        }
     }
 
-    public static func last(_ iterator: Held, at location: Location) -> Item? {
-        Own.last(iterator.programValue(Own.Value.self), at: location)
+    public static func next(_ iterator: MutRef<Value>) -> Item? {
+        let holder = iterator.value
+        return seen(Own.next(Access.place(iterator)), holder)
     }
 
-    public static func fold<Accumulated>(_ iterator: Held, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>) -> Accumulated {
-        Own.fold(iterator.programValue(Own.Value.self), initial, folder)
+    public static func sizeHint(_ iterator: Value) -> SizeHint {
+        Own.sizeHint(Access.value(iterator))
     }
 
-    public static func tryFold<Accumulated, Stop>(_ iterator: MutRef<Held>, _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>) -> Flow<Accumulated, Stop> {
-        Own.tryFold(iterator.value.programPlace(Own.Value.self), initial, folder)
+    public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt) -> Item? {
+        let holder = iterator.value
+        return seen(Own.nth(Access.place(iterator), index), holder)
     }
 
-    public static func fold<Accumulated>(_ iterator: Held, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>, at location: Location) -> Accumulated {
-        Own.fold(iterator.programValue(Own.Value.self), initial, folder, at: location)
+    public static func count(_ iterator: Value) -> Swift.UInt {
+        Own.count(Access.value(iterator))
     }
 
-    public static func tryFold<Accumulated, Stop>(_ iterator: MutRef<Held>, _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>, at location: Location) -> Flow<Accumulated, Stop> {
-        Own.tryFold(iterator.value.programPlace(Own.Value.self), initial, folder, at: location)
+    public static func last(_ iterator: Value) -> Item? {
+        seen(Own.last(Access.value(iterator)), iterator)
     }
 
-    public static func forEach(_ iterator: Held, _ visitor: Owning<Item, Void>) {
-        Own.forEach(iterator.programValue(Own.Value.self), visitor)
+    public static func count(_ iterator: Value, at location: Location) -> Swift.UInt {
+        Own.count(Access.value(iterator), at: location)
     }
 
-    public static func tryForEach<Stop>(_ iterator: MutRef<Held>, _ visitor: (Item) -> Flow<Void, Stop>) -> Flow<Void, Stop> {
-        Own.tryForEach(iterator.value.programPlace(Own.Value.self), visitor)
+    public static func last(_ iterator: Value, at location: Location) -> Item? {
+        seen(Own.last(Access.value(iterator), at: location), iterator)
     }
 
-    public static func tryFind<Stop>(_ iterator: MutRef<Held>, _ predicate: (Item) -> Flow<Swift.Bool, Stop>) -> Flow<Item?, Stop> {
-        Own.tryFind(iterator.value.programPlace(Own.Value.self), predicate)
+    public static func fold<Accumulated>(_ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>) -> Accumulated {
+        Own.fold(Access.value(iterator), initial, folding(folder, iterator))
     }
 
-    public static func tryReduce<Stop>(_ iterator: MutRef<Held>, _ reducer: (Item, Item) -> Flow<Item, Stop>) -> Flow<Item?, Stop> {
-        Own.tryReduce(iterator.value.programPlace(Own.Value.self), reducer)
+    public static func tryFold<Accumulated, Stop>(_ iterator: MutRef<Value>, _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>) -> Flow<Accumulated, Stop> {
+        let holder = iterator.value
+        return withoutActuallyEscaping(folder) { (folder) in
+            Own.tryFold(Access.place(iterator), initial) { (accumulated: Accumulated, item: Own.Item) in
+                folder(accumulated, ItemSide.seen(item, from: holder))
+            }
+        }
     }
 
-    public static func any(_ iterator: MutRef<Held>, _ predicate: (Item) -> Swift.Bool) -> Swift.Bool {
-        Own.any(iterator.value.programPlace(Own.Value.self), predicate)
+    public static func fold<Accumulated>(_ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Item, Accumulated>, at location: Location) -> Accumulated {
+        Own.fold(Access.value(iterator), initial, folding(folder, iterator), at: location)
     }
 
-    public static func all(_ iterator: MutRef<Held>, _ predicate: (Item) -> Swift.Bool) -> Swift.Bool {
-        Own.all(iterator.value.programPlace(Own.Value.self), predicate)
+    public static func tryFold<Accumulated, Stop>(_ iterator: MutRef<Value>, _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>, at location: Location) -> Flow<Accumulated, Stop> {
+        let holder = iterator.value
+        return withoutActuallyEscaping(folder) { (folder) in
+            Own.tryFold(Access.place(iterator), initial, { (accumulated: Accumulated, item: Own.Item) in
+                folder(accumulated, ItemSide.seen(item, from: holder))
+            }, at: location)
+        }
     }
 
-    public static func find(_ iterator: MutRef<Held>, _ predicate: (Item) -> Swift.Bool) -> Item? {
-        Own.find(iterator.value.programPlace(Own.Value.self), predicate)
+    public static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>) {
+        Own.forEach(Access.value(iterator), visiting(visitor, iterator))
     }
 
-    public static func position(_ iterator: MutRef<Held>, _ predicate: (Item) -> Swift.Bool) -> Swift.UInt? {
-        Own.position(iterator.value.programPlace(Own.Value.self), predicate)
+    public static func tryForEach<Stop>(_ iterator: MutRef<Value>, _ visitor: (Item) -> Flow<Void, Stop>) -> Flow<Void, Stop> {
+        let holder = iterator.value
+        return withoutActuallyEscaping(visitor) { (visitor) in
+            Own.tryForEach(Access.place(iterator)) { (item: Own.Item) in
+                visitor(ItemSide.seen(item, from: holder))
+            }
+        }
     }
 
-    public static func findMap<Mapped>(_ iterator: MutRef<Held>, _ mapper: (Item) -> Mapped?) -> Mapped? {
-        Own.findMap(iterator.value.programPlace(Own.Value.self), mapper)
+    public static func tryFind<Stop>(_ iterator: MutRef<Value>, _ predicate: (Item) -> Flow<Swift.Bool, Stop>) -> Flow<Item?, Stop> {
+        let holder = iterator.value
+        let found = withoutActuallyEscaping(predicate) { (predicate) in
+            Own.tryFind(Access.place(iterator)) { (item: Own.Item) in
+                predicate(ItemSide.seen(item, from: holder))
+            }
+        }
+        return seen(found, holder)
     }
 
-    public static func reduce(_ iterator: Held, _ reducer: (Item, Item) -> Item) -> Item? {
-        Own.reduce(iterator.programValue(Own.Value.self), reducer)
+    public static func tryReduce<Stop>(_ iterator: MutRef<Value>, _ reducer: (Item, Item) -> Flow<Item, Stop>) -> Flow<Item?, Stop> {
+        let holder = iterator.value
+        let reduced = withoutActuallyEscaping(reducer) { (reducer) in
+            Own.tryReduce(Access.place(iterator)) { (first: Own.Item, second: Own.Item) -> Flow<Own.Item, Stop> in
+                switch reducer(ItemSide.seen(first, from: holder), ItemSide.seen(second, from: holder)) {
+                case .proceed(let item): .proceed(ItemSide.own(item))
+                case .stop(let stop): .stop(stop)
+                }
+            }
+        }
+        return seen(reduced, holder)
     }
 
-    public static func next(_ iterator: MutRef<Held>, at location: Location) -> Item? {
-        Own.next(iterator.value.programPlace(Own.Value.self), at: location)
+    public static func any(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool) -> Swift.Bool {
+        let holder = iterator.value
+        return withoutActuallyEscaping(predicate) { (predicate) in
+            Own.any(Access.place(iterator)) { (item: Own.Item) in predicate(ItemSide.seen(item, from: holder)) }
+        }
     }
 
-    public static func nth(_ iterator: MutRef<Held>, _ index: Swift.UInt, at location: Location) -> Item? {
-        Own.nth(iterator.value.programPlace(Own.Value.self), index, at: location)
+    public static func all(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool) -> Swift.Bool {
+        let holder = iterator.value
+        return withoutActuallyEscaping(predicate) { (predicate) in
+            Own.all(Access.place(iterator)) { (item: Own.Item) in predicate(ItemSide.seen(item, from: holder)) }
+        }
     }
 
-    public static func findMap<Mapped>(_ iterator: MutRef<Held>, _ mapper: (Item) -> Mapped?, at location: Location) -> Mapped? {
-        Own.findMap(iterator.value.programPlace(Own.Value.self), mapper, at: location)
+    public static func find(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool) -> Item? {
+        let holder = iterator.value
+        let found = withoutActuallyEscaping(predicate) { (predicate) in
+            Own.find(Access.place(iterator)) { (item: Own.Item) in predicate(ItemSide.seen(item, from: holder)) }
+        }
+        return seen(found, holder)
     }
 
-    public static func sizeHint(_ iterator: Held, at location: Location) -> SizeHint {
-        Own.sizeHint(iterator.programValue(Own.Value.self), at: location)
+    public static func position(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool) -> Swift.UInt? {
+        let holder = iterator.value
+        return withoutActuallyEscaping(predicate) { (predicate) in
+            Own.position(Access.place(iterator)) { (item: Own.Item) in predicate(ItemSide.seen(item, from: holder)) }
+        }
     }
 
-    public static func forEach(_ iterator: Held, _ visitor: Owning<Item, Void>, at location: Location) {
-        Own.forEach(iterator.programValue(Own.Value.self), visitor, at: location)
+    public static func findMap<Mapped>(_ iterator: MutRef<Value>, _ mapper: (Item) -> Mapped?) -> Mapped? {
+        let holder = iterator.value
+        return withoutActuallyEscaping(mapper) { (mapper) in
+            Own.findMap(Access.place(iterator)) { (item: Own.Item) in mapper(ItemSide.seen(item, from: holder)) }
+        }
     }
 
-    public static func any(_ iterator: MutRef<Held>, _ predicate: (Item) -> Swift.Bool, at location: Location) -> Swift.Bool {
-        Own.any(iterator.value.programPlace(Own.Value.self), predicate, at: location)
+    public static func reduce(_ iterator: Value, _ reducer: (Item, Item) -> Item) -> Item? {
+        let reduced = withoutActuallyEscaping(reducer) { (reducer) in
+            Own.reduce(Access.value(iterator), reducing(reducer, iterator))
+        }
+        return seen(reduced, iterator)
     }
 
-    public static func find(_ iterator: MutRef<Held>, _ predicate: (Item) -> Swift.Bool, at location: Location) -> Item? {
-        Own.find(iterator.value.programPlace(Own.Value.self), predicate, at: location)
+    public static func next(_ iterator: MutRef<Value>, at location: Location) -> Item? {
+        let holder = iterator.value
+        return seen(Own.next(Access.place(iterator), at: location), holder)
     }
 
-    public static func all(_ iterator: MutRef<Held>, _ predicate: (Item) -> Swift.Bool, at location: Location) -> Swift.Bool {
-        Own.all(iterator.value.programPlace(Own.Value.self), predicate, at: location)
+    public static func nth(_ iterator: MutRef<Value>, _ index: Swift.UInt, at location: Location) -> Item? {
+        let holder = iterator.value
+        return seen(Own.nth(Access.place(iterator), index, at: location), holder)
     }
 
-    public static func reduce(_ iterator: Held, _ reducer: (Item, Item) -> Item, at location: Location) -> Item? {
-        Own.reduce(iterator.programValue(Own.Value.self), reducer, at: location)
+    public static func findMap<Mapped>(_ iterator: MutRef<Value>, _ mapper: (Item) -> Mapped?, at location: Location) -> Mapped? {
+        let holder = iterator.value
+        return withoutActuallyEscaping(mapper) { (mapper) in
+            Own.findMap(Access.place(iterator), { (item: Own.Item) in mapper(ItemSide.seen(item, from: holder)) }, at: location)
+        }
     }
 
-    public static func maxBy(_ iterator: Held, _ compare: (Item, Item) -> Ordering) -> Item? {
-        Own.maxBy(iterator.programValue(Own.Value.self), compare)
+    public static func sizeHint(_ iterator: Value, at location: Location) -> SizeHint {
+        Own.sizeHint(Access.value(iterator), at: location)
     }
 
-    public static func minBy(_ iterator: Held, _ compare: (Item, Item) -> Ordering) -> Item? {
-        Own.minBy(iterator.programValue(Own.Value.self), compare)
+    public static func forEach(_ iterator: Value, _ visitor: Owning<Item, Void>, at location: Location) {
+        Own.forEach(Access.value(iterator), visiting(visitor, iterator), at: location)
     }
 
-    public static func _dropValue(_ iterator: Held) {
-        Own._dropValue(iterator.programValue(Own.Value.self))
+    public static func any(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool, at location: Location) -> Swift.Bool {
+        let holder = iterator.value
+        return withoutActuallyEscaping(predicate) { (predicate) in
+            Own.any(Access.place(iterator), { (item: Own.Item) in predicate(ItemSide.seen(item, from: holder)) }, at: location)
+        }
+    }
+
+    public static func find(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool, at location: Location) -> Item? {
+        let holder = iterator.value
+        let found = withoutActuallyEscaping(predicate) { (predicate) in
+            Own.find(Access.place(iterator), { (item: Own.Item) in predicate(ItemSide.seen(item, from: holder)) }, at: location)
+        }
+        return seen(found, holder)
+    }
+
+    public static func all(_ iterator: MutRef<Value>, _ predicate: (Item) -> Swift.Bool, at location: Location) -> Swift.Bool {
+        let holder = iterator.value
+        return withoutActuallyEscaping(predicate) { (predicate) in
+            Own.all(Access.place(iterator), { (item: Own.Item) in predicate(ItemSide.seen(item, from: holder)) }, at: location)
+        }
+    }
+
+    public static func reduce(_ iterator: Value, _ reducer: (Item, Item) -> Item, at location: Location) -> Item? {
+        let reduced = withoutActuallyEscaping(reducer) { (reducer) in
+            Own.reduce(Access.value(iterator), reducing(reducer, iterator), at: location)
+        }
+        return seen(reduced, iterator)
+    }
+
+    public static func maxBy(_ iterator: Value, _ compare: (Item, Item) -> Ordering) -> Item? {
+        let found = withoutActuallyEscaping(compare) { (compare) in
+            Own.maxBy(Access.value(iterator), comparing(compare, iterator))
+        }
+        return seen(found, iterator)
+    }
+
+    public static func minBy(_ iterator: Value, _ compare: (Item, Item) -> Ordering) -> Item? {
+        let found = withoutActuallyEscaping(compare) { (compare) in
+            Own.minBy(Access.value(iterator), comparing(compare, iterator))
+        }
+        return seen(found, iterator)
+    }
+
+    public static func _dropValue(_ iterator: Value) {
+        Own._dropValue(Access.value(iterator))
     }
 }
 
-/// The `DoubleEndedIterator` of the program's value a function generic code holds was made of.
-public struct ProgramDoubleEndedIterator<Own: DoubleEndedIteratorWitness, Held: ProgramHolder>: DoubleEndedIteratorWitness {
-    public typealias Value = Held
-    public typealias Bound0 = ProgramIterator<Own.Bound0, Held>
+/// The `DoubleEndedIterator` of the program's value a function generic code holds was made of, or
+/// of the iterator such a value makes, each item crossing as its `Iterator`'s do.
+public struct ProgramDoubleEndedIterator<Own: DoubleEndedIteratorWitness, Access: ProgramAccess, ItemSide: ProgramSide>: DoubleEndedIteratorWitness
+    where Access.Own == Own.Bound0.Value, ItemSide.Own == Own.Bound0.Item, ItemSide.Holder == Access.Value
+{
+    public typealias Value = Access.Value
+    public typealias Bound0 = ProgramIterator<Own.Bound0, Access, ItemSide>
 
-    public static func nextBack(_ iterator: MutRef<Held>) -> Bound0.Item? {
-        Own.nextBack(iterator.value.programPlace(Own.Value.self))
+    public static func nextBack(_ iterator: MutRef<Value>) -> Bound0.Item? {
+        let holder = iterator.value
+        return Bound0.seen(Own.nextBack(Access.place(iterator)), holder)
     }
 
-    public static func nthBack(_ iterator: MutRef<Held>, _ index: Swift.UInt) -> Bound0.Item? {
-        Own.nthBack(iterator.value.programPlace(Own.Value.self), index)
+    public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) -> Bound0.Item? {
+        let holder = iterator.value
+        return Bound0.seen(Own.nthBack(Access.place(iterator), index), holder)
     }
 
-    public static func rfold<Accumulated>(_ iterator: Held, _ initial: Accumulated, _ folder: Owning<Accumulated, Bound0.Item, Accumulated>) -> Accumulated {
-        Own.rfold(iterator.programValue(Own.Value.self), initial, folder)
+    public static func rfold<Accumulated>(_ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Bound0.Item, Accumulated>) -> Accumulated {
+        Own.rfold(Access.value(iterator), initial, Bound0.folding(folder, iterator))
     }
 
-    public static func tryRfold<Accumulated, Stop>(_ iterator: MutRef<Held>, _ initial: Accumulated, _ folder: (Accumulated, Bound0.Item) -> Flow<Accumulated, Stop>) -> Flow<Accumulated, Stop> {
-        Own.tryRfold(iterator.value.programPlace(Own.Value.self), initial, folder)
+    public static func tryRfold<Accumulated, Stop>(_ iterator: MutRef<Value>, _ initial: Accumulated, _ folder: (Accumulated, Bound0.Item) -> Flow<Accumulated, Stop>) -> Flow<Accumulated, Stop> {
+        let holder = iterator.value
+        return withoutActuallyEscaping(folder) { (folder) in
+            Own.tryRfold(Access.place(iterator), initial) { (accumulated: Accumulated, item: Own.Bound0.Item) in
+                folder(accumulated, ItemSide.seen(item, from: holder))
+            }
+        }
     }
 
-    public static func tryRfold<Accumulated, Stop>(_ iterator: MutRef<Held>, _ initial: Accumulated, _ folder: (Accumulated, Bound0.Item) -> Flow<Accumulated, Stop>, at location: Location) -> Flow<Accumulated, Stop> {
-        Own.tryRfold(iterator.value.programPlace(Own.Value.self), initial, folder, at: location)
+    public static func tryRfold<Accumulated, Stop>(_ iterator: MutRef<Value>, _ initial: Accumulated, _ folder: (Accumulated, Bound0.Item) -> Flow<Accumulated, Stop>, at location: Location) -> Flow<Accumulated, Stop> {
+        let holder = iterator.value
+        return withoutActuallyEscaping(folder) { (folder) in
+            Own.tryRfold(Access.place(iterator), initial, { (accumulated: Accumulated, item: Own.Bound0.Item) in
+                folder(accumulated, ItemSide.seen(item, from: holder))
+            }, at: location)
+        }
     }
 
-    public static func nextBack(_ iterator: MutRef<Held>, at location: Location) -> Bound0.Item? {
-        Own.nextBack(iterator.value.programPlace(Own.Value.self), at: location)
+    public static func nextBack(_ iterator: MutRef<Value>, at location: Location) -> Bound0.Item? {
+        let holder = iterator.value
+        return Bound0.seen(Own.nextBack(Access.place(iterator), at: location), holder)
     }
 
-    public static func nthBack(_ iterator: MutRef<Held>, _ index: Swift.UInt, at location: Location) -> Bound0.Item? {
-        Own.nthBack(iterator.value.programPlace(Own.Value.self), index, at: location)
+    public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt, at location: Location) -> Bound0.Item? {
+        let holder = iterator.value
+        return Bound0.seen(Own.nthBack(Access.place(iterator), index, at: location), holder)
     }
 
-    public static func rfold<Accumulated>(_ iterator: Held, _ initial: Accumulated, _ folder: Owning<Accumulated, Bound0.Item, Accumulated>, at location: Location) -> Accumulated {
-        Own.rfold(iterator.programValue(Own.Value.self), initial, folder, at: location)
+    public static func rfold<Accumulated>(_ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Bound0.Item, Accumulated>, at location: Location) -> Accumulated {
+        Own.rfold(Access.value(iterator), initial, Bound0.folding(folder, iterator), at: location)
     }
 }
 
-/// The `ExactSizeIterator` of the program's value a function generic code holds was made of.
-public struct ProgramExactSizeIterator<Own: ExactSizeIteratorWitness, Held: ProgramHolder>: ExactSizeIteratorWitness {
-    public typealias Value = Held
-    public typealias Bound0 = ProgramIterator<Own.Bound0, Held>
+/// The `ExactSizeIterator` of the program's value a function generic code holds was made of, or of
+/// the iterator such a value makes.
+public struct ProgramExactSizeIterator<Own: ExactSizeIteratorWitness, Access: ProgramAccess, ItemSide: ProgramSide>: ExactSizeIteratorWitness
+    where Access.Own == Own.Bound0.Value, ItemSide.Own == Own.Bound0.Item, ItemSide.Holder == Access.Value
+{
+    public typealias Value = Access.Value
+    public typealias Bound0 = ProgramIterator<Own.Bound0, Access, ItemSide>
 
-    public static func len(_ iterator: Held) -> Swift.UInt {
-        Own.len(iterator.programValue(Own.Value.self))
+    public static func len(_ iterator: Value) -> Swift.UInt {
+        Own.len(Access.value(iterator))
     }
 
-    public static func len(_ iterator: Held, at location: Location) -> Swift.UInt {
-        Own.len(iterator.programValue(Own.Value.self), at: location)
+    public static func len(_ iterator: Value, at location: Location) -> Swift.UInt {
+        Own.len(Access.value(iterator), at: location)
     }
 }
 
@@ -211,12 +353,16 @@ public struct ProgramExtend<Own: ExtendWitness, Held: ProgramHolder>: ExtendWitn
     }
 }
 
-/// The `IntoIterator` of the program's value a function generic code holds was made of.
-public struct ProgramIntoIterator<Own: IntoIteratorWitness, Held: ProgramHolder>: IntoIteratorWitness {
+/// The `IntoIterator` of the program's value a function generic code holds was made of: the
+/// impl's own iterator, each item crossing as `ItemSide` says, made by the maker where it is the
+/// value's own type, as the holder is gone once the iterator is made.
+public struct ProgramIntoIterator<Own: IntoIteratorWitness, Held: ProgramHolder, ItemSide: ProgramSide>: IntoIteratorWitness
+    where ItemSide.Own == Own.Item, ItemSide.Holder == Own.IntoIter
+{
     public typealias Value = Held
-    public typealias Item = Own.Item
+    public typealias Item = ItemSide.Seen
     public typealias IntoIter = Own.IntoIter
-    public typealias IntoIterBound0 = Own.IntoIterBound0
+    public typealias IntoIterBound0 = ProgramIterator<Own.IntoIterBound0, ProgramDirect<Own.IntoIter>, ItemSide>
 
     public static func intoIter(_ value: Held) -> IntoIter {
         Own.intoIter(value.programValue(Own.Value.self))

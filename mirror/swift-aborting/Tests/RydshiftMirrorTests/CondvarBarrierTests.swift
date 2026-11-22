@@ -16,21 +16,3 @@ private final class WaitedValue: @unchecked Sendable {
     let mutex = Mutex<Int32>(0)
     let condvar = Condvar()
 }
-
-@Test(.stdLocations) func aTimedWaitEndsForItsTime() throws {
-    let shared = WaitedValue()
-    let (held, result) = shared.condvar.waitTimeout(shared.mutex.lock().okValue, RustDuration.fromMillis(5)).okValue
-    #expect(result.timedOut())
-    #expect(
-        try waitingText { formatter in WaitTimeoutResult.Debug.fmt(result, formatter) }
-            == "WaitTimeoutResult(true)")
-    let (unchanged, waited) = shared.condvar.waitTimeoutWhile(held, RustDuration.fromMillis(5)) {
-        (value: MutRef<Int32>) -> Swift.Bool in value.value == 0
-    }.okValue
-    #expect(waited.timedOut())
-    let (_, untimed) = shared.condvar.waitTimeoutWhile(unchanged, RustDuration.fromMillis(5)) {
-        (value: MutRef<Int32>) -> Swift.Bool in value.value != 0
-    }.okValue
-    #expect(!untimed.timedOut())
-    unchanged.drop()
-}

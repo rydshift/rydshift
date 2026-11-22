@@ -11,6 +11,11 @@ private enum HeapGlue: DropGlue {
     static func drop(_ value: Int32) { heapCloneDrops.append(value) }
 }
 
+/// The clones a panicking clone already made, which both tests log into one list: serialized so
+/// that neither reads what the other dropped.
+@Suite(.serialized) struct HeapCloneDropTests {
+}
+
 @Test(.stdLocations) func linesEndAtEachNewlineAndDropACarriageReturnBeforeOne() throws {
     let lines = Str("one\r\ntwo\n\nthree\r").lines().collectVec().elements
     #expect(lines == [Str("one"), Str("two"), Str(""), Str("three\r")])

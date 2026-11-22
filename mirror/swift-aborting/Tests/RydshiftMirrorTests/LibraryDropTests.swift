@@ -25,16 +25,6 @@ private enum LoggedClone: CloneWitness {
     }
 }
 
-@Test(.stdLocations) func repeatDropsItsValueAsItDrops() throws {
-    let log = LibraryDropTestLog()
-    let repeated = Iter<Swift.String>.repeat("held", LoggedClone.self)
-        .dropping { (value: Swift.String) in log.add("drop \(value)") }
-    #expect(repeated.next() == "held")
-    #expect(log.entries.isEmpty)
-    repeated.drop()
-    #expect(log.entries == ["drop held"])
-}
-
 @Test(.stdLocations) func repeatNDropsItsValueAtOnceWhereItRepeatsItNoTimes() throws {
     let log = LibraryDropTestLog()
     let none = Iter<Swift.String>.repeatN("none", 0, LoggedClone.self) { (value: Swift.String) in

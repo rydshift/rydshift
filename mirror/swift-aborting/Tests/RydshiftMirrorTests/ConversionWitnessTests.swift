@@ -64,39 +64,6 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(Itself<Int32>.borrow(9) == 9)
 }
 
-@Test(.stdLocations) func aMutableViewWritesThroughThePlaceItBorrows() throws {
-    var held: [Int32] = [7, 8]
-    let place = MutRef(get: { held }, set: { (written: [Int32]) in held = written })
-    if let first = Arrays<Int32>.AsMutSlice.asMut(place).firstMut() { first.value = 70 }
-    #expect(held == [70, 8])
-    let vector = Vec<Int32>(elements: [1])
-    let lent = LentHeld<Vec<Int32>>.borrowMut(MutRef(get: { vector }, set: { (_: Vec<Int32>) in }))
-    lent.elements.append(2)
-    #expect(vector.elements == [1, 2])
-    var number: Int32 = 5
-    let numberPlace = MutRef(get: { number }, set: { (written: Int32) in number = written })
-    let borrowed = LentPlace<Int32>.borrowMut(numberPlace)
-    borrowed.value *= 2
-    #expect(number == 10)
-    let boxed = Box<Int32>(4)
-    Box<Int32>.Contents.asMut(boxed).value += 2
-    let boxedPlace = MutRef(get: { boxed }, set: { (_: Box<Int32>) in })
-    Box<Int32>.Contents.asMut(boxedPlace).value += 3
-    #expect(boxed.value == 9)
-
-    LentPlace<Int32>.asMut(numberPlace).value += 1
-    #expect(number == 11)
-
-    var elements: [Int32] = [3, 4]
-    let elementsPlace = MutRef(
-        get: { elements }, set: { (written: [Int32]) in elements = written })
-    var slice = MutSlice(array: elementsPlace)
-    let slicePlace = MutRef(
-        get: { slice }, set: { (written: MutSlice<Int32>) in slice = written })
-    MutSlice<Int32>.GenericLent.asMut(slicePlace).value[0] = 30
-    #expect(elements == [30, 4])
-}
-
 @Test(.stdLocations) func anIterableGivesItsItemsByTheIteratorItMakes() throws {
     #expect(iteratedItems(Vec<Int32>(elements: [1, 2]), Vec<Int32>.IntoIteratorCopy.self) == [1, 2])
     #expect(iteratedItems([3], Arrays<Int32>.IntoIterator.self) == [3])

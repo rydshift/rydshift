@@ -46,7 +46,7 @@ public struct ProgramCopy<Copied: CopyWitness, Held: ProgramHolder>: CopyWitness
 /// was made of takes or gives a value of a type the trait names: the impl's own type, `Own`, as
 /// generic code holds it, `Seen`, made of what holds the value where it is one of its type.
 public protocol ProgramSide {
-    associatedtype Holder: ProgramHolder
+    associatedtype Holder
     associatedtype Own
     associatedtype Seen
     /// What the impl takes of what generic code hands.
@@ -56,7 +56,7 @@ public protocol ProgramSide {
 }
 
 /// A type the trait names that is not the program's type: as the impl has it.
-public enum ProgramAsIs<Holder: ProgramHolder, Own>: ProgramSide {
+public enum ProgramAsIs<Holder, Own>: ProgramSide {
     public typealias Seen = Own
 
     public static func own(_ seen: Own) -> Own { seen }
@@ -72,4 +72,42 @@ public enum ProgramHeld<Holder: ProgramHolder, Own>: ProgramSide {
     public static func own(_ seen: Holder) -> Own { seen.programValue(Own.self) }
 
     public static func seen(_ own: Own, from holder: Holder) -> Holder { holder.remade(own) }
+}
+
+/// The program's type itself, given back where no holder of the value is at hand, as what its
+/// maker makes of it.
+public enum ProgramMadeSide<Holder, Making: ProgramMaking>: ProgramSide {
+    public typealias Own = Making.Program
+    public typealias Seen = Making.Held
+
+    public static func own(_ seen: Making.Held) -> Making.Program { seen.programValue(Making.Program.self) }
+
+    public static func seen(_ own: Making.Program, from holder: Holder) -> Making.Held { Making.made(own) }
+}
+
+/// How a forwarder reaches the impl's own value of what generic code hands it.
+public protocol ProgramAccess {
+    associatedtype Value
+    associatedtype Own
+    static func place(_ value: MutRef<Value>) -> MutRef<Own>
+    static func value(_ value: Value) -> Own
+}
+
+/// Through what holds a value of the program's, where generic code holds it as a function.
+public enum ProgramThrough<Held: ProgramHolder, Own>: ProgramAccess {
+    public typealias Value = Held
+
+    public static func place(_ value: MutRef<Held>) -> MutRef<Own> { value.value.programPlace(Own.self) }
+
+    public static func value(_ value: Held) -> Own { value.programValue(Own.self) }
+}
+
+/// As generic code holds it, where it holds the impl's own value: the iterator a value of the
+/// program's makes.
+public enum ProgramDirect<Own>: ProgramAccess {
+    public typealias Value = Own
+
+    public static func place(_ value: MutRef<Own>) -> MutRef<Own> { value }
+
+    public static func value(_ value: Own) -> Own { value }
 }

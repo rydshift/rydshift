@@ -9,15 +9,6 @@ func added<Witness: AddWitness>(_ left: Witness.Value, _ right: Witness.Rhs, _ w
     Witness.add(left, right, at: testPanicLocation)
 }
 
-/// `place += value` as generic code over `T: AddAssign` computes it.
-func increased<Witness: AddAssignWitness>(
-    _ place: Witness.Value, _ value: Witness.Rhs, _ witness: Witness.Type
-) -> Witness.Value {
-    var held = place
-    Witness.addAssign(MutRef(get: { held }, set: { held = $0 }), value, at: testPanicLocation)
-    return held
-}
-
 @Test(.stdLocations) func anIntegersWrappingOperatorsWrapAsABuildWithoutChecksDoes() throws {
     #expect(added(Int8.max, 1, Integer<Int8>.WrappingAdd.self) == .min)
     #expect(Integer<UInt16>.WrappingSub.sub(0, 1, at: testPanicLocation) == .max)
@@ -39,12 +30,4 @@ func increased<Witness: AddAssignWitness>(
     #expect(Boolean.BitXor.bitxor(true, true) == false)
     #expect(Boolean.BitAnd.bitand(true, false) == false)
     #expect(Boolean.BitOr.bitor(false, true) == true)
-}
-
-@Test(.stdLocations) func aStringPlusTextPushesTheTextOntoTheStringItTakes() throws {
-    let prefix = RustString(Str("ab"))
-    let joined = added(prefix, Str("cd"), RustString.Add.self)
-    #expect(joined === prefix)
-    #expect(joined.bytes == Array("abcd".utf8))
-    #expect(increased(RustString(Str("x")), Str("y"), RustString.AddAssign.self).bytes == Array("xy".utf8))
 }

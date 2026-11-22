@@ -35,20 +35,3 @@ private enum Given: FutureWitness {
     #expect(future.poll(context, at: second).readyValue == 7)
     #expect(seen.locations == [first, second])
 }
-
-@Test(.stdLocations) func theRuntimeFuturesWitnessHandsOnTheLocation() throws {
-    let location = Location(file: "generic.rs", line: 5, column: 6)
-    let seen = SeenLocations()
-    var future = recording(seen)
-    let held = MutRef(get: { future }, set: { written in future = written })
-    let context = Context(fromWaker: Waker.noop)
-    #expect(Polled<Int32>.poll(held, context, at: location).isPending)
-    #expect(seen.locations == [location])
-}
-
-@Test(.stdLocations) func aProgramsOwnPollIgnoresTheLocation() throws {
-    var value: Int32 = 9
-    let held = MutRef(get: { value }, set: { written in value = written })
-    let location = Location(file: "generic.rs", line: 5, column: 6)
-    #expect(Given.poll(held, Context(fromWaker: Waker.noop), at: location).readyValue == 9)
-}

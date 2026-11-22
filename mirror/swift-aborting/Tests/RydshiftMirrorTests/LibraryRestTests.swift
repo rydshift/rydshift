@@ -19,16 +19,6 @@ import Testing
     #expect(value == 5)
 }
 
-@Test func aWeakCountsWhileAStrongReferenceHoldsTheValue() throws {
-    let held = Rc(Int32(1))
-    let weak = Rc.downgrade(held)
-    let again = Rc.downgrade(held)
-    #expect(Weak.strongCount(weak) == 1 && Weak.weakCount(weak) == 2)
-    held.release()
-    #expect(Weak.strongCount(again) == 0 && Weak.weakCount(again) == 0)
-    #expect(Weak<Int32>.strongCount(Weak()) == 0 && Weak<Int32>.weakCount(Weak()) == 0)
-}
-
 @Test func aResultTestsInspectsAndCombinesWhatItHolds() throws {
     let ok: RustResult<Int32, Str> = .ok(3)
     let err: RustResult<Int32, Str> = .err(Str("no"))

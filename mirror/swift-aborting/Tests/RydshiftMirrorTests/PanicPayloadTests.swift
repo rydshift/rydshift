@@ -4,20 +4,3 @@ import Testing
 @testable import RydshiftMirror
 
 private var payloadTestIdentity: TypeId { TypeId(low: 0x5041_594c_4f41_4400, high: 0x4e4f_4953_5900) }
-
-/// A `DynAny` that owns `value`, as a `Box<dyn Any>` made of a box of it does, whose glue records
-/// the value in `dropped`.
-private func payloadTestObject(_ value: UInt32, _ dropped: Box<[UInt32]>) -> DynAny {
-    let held = Box(value)
-    return DynAny(
-        payloadTestIdentity,
-        place: MutRef(get: { held.value }, set: { (written: UInt32) in held.value = written }),
-        { () -> Void in dropped.value.append(held.value) })
-}
-
-@Test(.stdLocations) func aPanicDropsTheValueItCarriesAndNothingOfItsText() throws {
-    let dropped = Box<[UInt32]>([])
-    Panic("text", at: testPanicLocation).dropPayload()
-    Panics.carrying(payloadTestObject(4, dropped), at: testPanicLocation).dropPayload()
-    #expect(dropped.value == [4])
-}

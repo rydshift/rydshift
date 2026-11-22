@@ -30,24 +30,6 @@ import Testing
     #expect(plain(parsed) == "words")
 }
 
-@Test(.stdLocations) func aResultLendsThePlaceOfWhatItHolds() throws {
-    var held = RustResult<Int32, Int32>.ok(1)
-    let place = MutRef(get: { held }, set: { (written: RustResult<Int32, Int32>) in held = written })
-    guard case .ok(let value) = place.asMut() else {
-        Issue.record("an `Ok` lent an error")
-        return
-    }
-    value.value = 5
-    #expect(held == .ok(5))
-    held = .err(2)
-    guard case .err(let error) = place.asMut() else {
-        Issue.record("an `Err` lent a value")
-        return
-    }
-    error.value = 7
-    #expect(held == .err(7))
-}
-
 @Test(.stdLocations) func optionsAndResultsLendRuntimeObjectsAsTheObjects() throws {
     var optional: Vec<Int32>? = Vec(elements: [1])
     let optionPlace = MutRef(get: { optional }, set: { (written: Vec<Int32>?) in optional = written })

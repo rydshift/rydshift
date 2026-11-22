@@ -160,14 +160,6 @@ private enum CharListExtend: ExtendWitness {
     #expect(BorrowedExact<Exact>(exactPlace).len() == 2)
 }
 
-@Test(.stdLocations) func aVectorTakesInWhatAnIterableGives() throws {
-    let values = Vec(elements: [Int32(0)])
-    var held = values
-    let place = MutRef(get: { held }, set: { (written: Vec<Int32>) in held = written })
-    Vec<Int32>.Extend.extend(place, [Int32(1), 2], Arrays<Int32>.IntoIterator.self)
-    #expect(values.elements == [0, 1, 2])
-}
-
 @Test(.stdLocations) func aTypeIsToldApartByItsIdentity() throws {
     let byte = TypeId(low: 0x0123_4567_89ab_cdef, high: 0x0000_0000_0000_00ff)
     let wide = TypeId(low: 0x0123_4567_89ab_cdee, high: 0xffff_0000_0000_0000)

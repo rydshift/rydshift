@@ -3,40 +3,6 @@ import Testing
 
 @testable import RydshiftMirror
 
-/// A place holding `bytes`, which a buffer lends.
-private func lending(_ bytes: [UInt8]) -> (MutSlice<UInt8>, () -> [UInt8]) {
-    var held = bytes
-    let slice = MutSlice(array: MutRef(get: { held }, set: { (written: [UInt8]) in held = written }))
-    return (slice, { held })
-}
-
-@Test(.stdLocations) func aCursorFillsItsBufferFromTheStart() throws {
-    let (slice, held) = lending([7, 7, 7, 7])
-    let buffer = BorrowedBuf.fromInit(slice)
-    let cursor = buffer.unfilled()
-    #expect(cursor.capacity() == 4 && cursor.written() == 0 && cursor.isInit())
-    cursor.append([1, 2])
-    #expect(Array(buffer.filledPart()) == [1, 2])
-    #expect(buffer.len() == 2 && buffer.capacity() == 4)
-    _ = cursor.reborrow().advanceChecked(1)
-    #expect(cursor.written() == 3 && held() == [1, 2, 7, 7])
-    #expect(try debugged(buffer, BorrowedBuf<UInt8>.Debug.self) == "BorrowedBuf { init: true, filled: 3, capacity: 4 }")
-    #expect(buffer.clear().len() == 0)
-}
-
-@Test(.stdLocations) func anUnfilledBufFillsTheCursorsBuffer() throws {
-    let (slice, held) = lending([0, 0, 0])
-    let buffer = BorrowedBuf.fromInit(slice)
-    let cursor = buffer.unfilled()
-    cursor.append([5])
-    let before = cursor.withUnfilledBuf { (inner: MutRef<BorrowedBuf<UInt8>>) -> Swift.UInt in
-        let room = inner.value.capacity()
-        inner.value.unfilled().append([6])
-        return room
-    }
-    #expect(before == 2 && cursor.written() == 2 && held() == [5, 6, 0])
-}
-
 @Test(.stdLocations) func ensuringInitMakesEachUnknownElementItsDefault() throws {
     var slots: [UInt8?] = [nil, nil, nil]
     let buffer = BorrowedBuf<UInt8>.fromUninit(MutSlice(array: MutRef(

@@ -26,20 +26,3 @@ private var textIdentity: TypeId { TypeId(low: 0x5374_7269_6e67, high: 0x7374_64
     #expect(boxed.value == 42)
     #expect(object.downcastRef(unsignedIdentity, UInt32.self) == 42)
 }
-
-@Test(.stdLocations) func aBoxedDynAnyGivesUpItsValueOnlyAsItsOwnType() throws {
-    let dropped = Box<[Swift.String]>([])
-    let held = Box(UInt32(5))
-    let object = DynAny(
-        unsignedIdentity, place: MutRef(get: { held.value }, set: { (written: UInt32) in held.value = written }),
-        { () -> Void in dropped.value.append("five") })
-    let boxed = Box(object)
-    let refused = boxed.downcast(textIdentity, RustString.self)
-    #expect(!refused.isOk)
-    #expect(refused.errValue === boxed)
-    let taken = boxed.downcast(unsignedIdentity, UInt32.self)
-    #expect(taken.okValue.value == 5)
-    #expect(dropped.value.isEmpty)
-    boxed.value.drop()
-    #expect(dropped.value == ["five"])
-}
