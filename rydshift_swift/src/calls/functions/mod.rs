@@ -10,7 +10,7 @@ mod boxed_selves;
 mod glues;
 pub(super) mod trait_methods;
 
-use rydshift_ir::call::{Call, ConstArgument, TraitId};
+use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::Function;
@@ -129,9 +129,21 @@ impl<'ir> Lowering<'ir, '_> {
                     call.layouts,
                     span,
                 )?;
+                // The call proves each of the impl's bounds that bears a proof, a function trait's
+                // among them, and its witness is generic at the impls of those it witnesses, as
+                // the proof of an impl nests them.
+                let witnessed: Vec<Proof> = implementation
+                    .generics
+                    .bounds
+                    .iter()
+                    .filter(|bound| self.module.proof_bearing(bound))
+                    .zip(&call.proofs)
+                    .filter(|(bound, _)| self.module.witnessed(bound))
+                    .map(|(_, proof)| proof.clone())
+                    .collect();
                 let instantiated = Instantiated {
                     types: &call.type_arguments,
-                    proofs: &call.proofs,
+                    proofs: &witnessed,
                     consts: &call.const_arguments,
                     self_type: call.selected_self_ty.as_ref(),
                 };
