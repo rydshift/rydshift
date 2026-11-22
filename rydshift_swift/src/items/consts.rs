@@ -98,6 +98,7 @@ pub(crate) fn scalar_literal(value: &Literal, ty: &Type) -> Option<SwiftExpressi
         | Literal::Char(_)
         | Literal::Str(_)
         | Literal::Bytes(_)
+        | Literal::CStr(_)
         | Literal::Float(_)
         | Literal::Std(_)
         | Literal::ConstParameter(_) => None,

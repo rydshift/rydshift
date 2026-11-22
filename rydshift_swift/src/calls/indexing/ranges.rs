@@ -81,7 +81,9 @@ impl<'ir> End<'ir> {
                 | TaggedVariant::VarErrorNotPresent
                 | TaggedVariant::VarErrorNotUnicode
                 | TaggedVariant::FsTryLockError
-                | TaggedVariant::FsTryLockWouldBlock,
+                | TaggedVariant::FsTryLockWouldBlock
+                | TaggedVariant::FromBytesInteriorNul
+                | TaggedVariant::FromBytesNotNulTerminated,
                 _,
             ) => None,
         }

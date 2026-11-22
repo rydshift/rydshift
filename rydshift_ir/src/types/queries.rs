@@ -299,6 +299,7 @@ impl Type {
             | StdType::Stdin
             | StdType::StdinLock
             | StdType::Path(_)
+            | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_) => 0,
         };

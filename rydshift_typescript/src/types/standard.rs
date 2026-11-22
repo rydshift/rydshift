@@ -26,6 +26,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(StdType::String | StdType::TypeId | StdType::FpCategory, _) => js.ty_string(),
             Type::Std(StdType::Path(path), _) => self.path_type(*path),
+            Type::Std(StdType::CStr(text), _) => self.c_str_type(*text),
             Type::Std(StdType::Fs(fs), _) => self.fs_type(*fs),
             Type::Std(StdType::Env(env), _) => self.env_type(*env),
             // An `Ipv6MulticastScope` is its discriminant.

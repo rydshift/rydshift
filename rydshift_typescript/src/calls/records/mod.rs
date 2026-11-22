@@ -1,5 +1,6 @@
 //! Trait records and runtime dictionaries.
 
+pub(crate) mod c_strs;
 mod clones;
 mod conversions;
 mod defaults;
@@ -24,6 +25,7 @@ mod vtables;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
@@ -300,6 +302,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Rc, TraitRecordMember::Default.as_str()),
                 vec![self.compile_type(inner)],
                 [empty],
+            ));
+        }
+        // An `Rc` or an `Arc` of a `CStr` holds an empty one.
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Default)
+            && let Type::Std(StdType::Rc, held) = &bound.trait_ref.self_ty
+            && let Some(inner @ Type::Std(StdType::CStr(CStrType::CStr), _)) = held.first()
+        {
+            return Some(self.js.call_typed(
+                self.runtime_member(RuntimeValue::Rc, TraitRecordMember::Default.as_str()),
+                vec![self.compile_type(inner)],
+                [self.runtime_member(RuntimeValue::CStr, TraitRecordMember::Default.as_str())],
             ));
         }
         let member = match bound.trait_ref.trait_id {

@@ -10,6 +10,7 @@ mod ranges;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::{CStrType, c_str_type};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::slice::generic_index;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
@@ -23,6 +24,7 @@ use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
+use crate::witnesses::c_strs::INDEXED_FROM;
 
 /// What an index is lowered for: a value read, or a place written. An array is a Swift value,
 /// so a write indexes its place where a read may index a copy.
@@ -164,6 +166,23 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if let Some(kind) = CollectionKind::of(&base.ty) {
             return self.collection_index(kind, site, location, proof, span, out);
+        }
+        // A `CString` indexed by `..` is the bytes of the `CStr` it owns. A `CStr` indexed from a
+        // position panics at a line of the library's that the location table does not hold.
+        match c_str_type(&base.ty) {
+            Some(CStrType::CString) => return self.value(base, out),
+            Some(CStrType::CStr) => {
+                return self.module.unsupported(Some(span), INDEXED_FROM);
+            }
+            Some(
+                CStrType::NulError
+                | CStrType::FromVecWithNulError
+                | CStrType::IntoStringError
+                | CStrType::FromBytesWithNulError
+                | CStrType::FromBytesUntilNulError
+                | CStrType::Display,
+            )
+            | None => {}
         }
         if !matches!(index.ty.peel_references(), Type::Int(_)) {
             return self.sliced(base, index, Lent::Shared, location, span, out);

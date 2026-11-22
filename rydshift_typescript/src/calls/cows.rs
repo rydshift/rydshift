@@ -5,6 +5,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -90,7 +91,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// borrowed where it is what a `Cow` borrows.
     pub(crate) fn cow_made(&self, source: &Type, value: JsExpression<'a>) -> JsExpression<'a> {
         let owned = matches!(source, Type::Std(StdType::Vec | StdType::String, _))
-            || matches!(source, Type::Std(StdType::Path(path), _) if path.owns());
+            || matches!(source, Type::Std(StdType::Path(path), _) if path.owns())
+            || matches!(source, Type::Std(StdType::CStr(CStrType::CString), _));
         let (variant, value) = if owned {
             (TaggedVariant::CowOwned, value)
         } else {

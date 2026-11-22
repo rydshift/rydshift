@@ -236,6 +236,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::PanicHookInfo
                     | StdType::PanicLocation
                     | StdType::Path(_)
+                    | StdType::CStr(_)
                     | StdType::Env(_)
                     | StdType::Fs(_) => 0,
                 };

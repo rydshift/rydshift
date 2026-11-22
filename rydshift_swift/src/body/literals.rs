@@ -7,7 +7,7 @@ use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
 use crate::items::consts::scalar_literal;
-use crate::runtime::Runtime;
+use crate::runtime::{CText, Runtime};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal as SwiftLiteral, Type as SwiftType,
 };
@@ -59,6 +59,21 @@ impl<'ir> Lowering<'ir, '_> {
                         ty: types::integer(IntType::U8),
                     })
                     .collect(),
+            )),
+            // A C string is the runtime's vector of its bytes, its nul last.
+            Literal::CStr(bytes) => Some(CText::CStrs.value().member("literal").call(
+                vec![SwiftExpression::Array(
+                    bytes
+                        .iter()
+                        .map(|byte| SwiftExpression::Typed {
+                            literal: SwiftLiteral::Integer {
+                                magnitude: u128::from(*byte),
+                                negative: false,
+                            },
+                            ty: types::integer(IntType::U8),
+                        })
+                        .collect(),
+                )],
             )),
             Literal::Std(constant) => Some(std_constant(*constant)),
             Literal::ConstParameter(id) => self.module.const_value(id, span),

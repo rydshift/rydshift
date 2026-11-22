@@ -69,6 +69,8 @@ environment: rydshift: there is no cache directory to build the island of {} in:
 environment: rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME
 environment: rydshift: {} cannot be on the library path: {error}
 
+internal: rydshift: `CString::new` without the `Into<Vec<u8>>` it is bound by
+internal: rydshift: `CString::new` without what it is made of
 internal: rydshift: `Location::caller` reached ordinary unwind lowering
 internal: rydshift: `Location::caller` without its caller location
 internal: rydshift: `Ord::clamp` without its caller location
@@ -258,6 +260,7 @@ internal: rydshift: an operand owned before it was held
 internal: rydshift: a source of iterators that yields nothing
 internal: rydshift: a struct with no variant
 internal: rydshift: a tagged variant without its values
+internal: rydshift: a C string function without its C string
 internal: rydshift: a path function without what it views
 internal: rydshift: a path function without the `AsRef` it views its operand by
 internal: rydshift: a path function without its text

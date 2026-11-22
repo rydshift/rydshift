@@ -1,6 +1,7 @@
-//! The TypeScript types of the standard library's paths, files and environment.
+//! The TypeScript types of the standard library's paths, C strings, files and environment.
 
 use oxc_ast::ast::TSType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
@@ -22,6 +23,24 @@ impl<'a> TsCodegen<'_, 'a> {
             PathType::PrefixComponent => self.runtime_type(RuntimeType::PathPrefixComponent),
             PathType::StripPrefixError => self.runtime_type(RuntimeType::StripPrefixError),
             PathType::NormalizeError => self.runtime_type(RuntimeType::NormalizeError),
+        }
+    }
+
+    /// A C string is its bytes, the nul last, and an error of making one the runtime's.
+    pub(super) fn c_str_type(&self, text: CStrType) -> TSType<'a> {
+        match text {
+            CStrType::CStr | CStrType::CString | CStrType::Display => {
+                self.js.ty_array(self.js.ty_number())
+            }
+            CStrType::NulError => self.runtime_type(RuntimeType::NulError),
+            CStrType::FromVecWithNulError => self.runtime_type(RuntimeType::FromVecWithNulError),
+            CStrType::IntoStringError => self.runtime_type(RuntimeType::IntoStringError),
+            CStrType::FromBytesWithNulError => {
+                self.runtime_type(RuntimeType::FromBytesWithNulError)
+            }
+            CStrType::FromBytesUntilNulError => {
+                self.runtime_type(RuntimeType::FromBytesUntilNulError)
+            }
         }
     }
 

@@ -5,6 +5,7 @@ use convert_case::{Case, Casing};
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::non_zero::held_integer;
 use rydshift_ir::std_item::num::{NumFunction, NumMethod, Numeric};
 use rydshift_ir::symbol::SpanId;
@@ -12,7 +13,7 @@ use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
 use crate::calls::net::net_runtime_of;
-use crate::runtime::Runtime;
+use crate::runtime::{CText, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{float, integer};
 
@@ -105,6 +106,10 @@ impl<'ir> Lowering<'ir, '_> {
                     .tried(),
             );
         }
+        // A `String` of a `CString` is its `into_string`.
+        if matches!(source, Type::Std(StdType::CStr(CStrType::CString), _)) {
+            return Some(CText::CStrs.value().member("intoString").call(vec![value]));
+        }
         let pair = (source.peel_references(), target.peel_references());
         // A `NonZero` is made of its integer where it is not zero, and of a `NonZero` of another
         // as the integers convert, since a value that converts is the same value.
@@ -164,6 +169,7 @@ impl Lowering<'_, '_> {
             Some(Type::Bool) => Runtime::Boolean.ty(Vec::new()),
             Some(Type::Char) => Runtime::Char.ty(Vec::new()),
             Some(Type::Std(StdType::String, _)) => Runtime::RustString.ty(Vec::new()),
+            Some(Type::Std(StdType::CStr(CStrType::CString), _)) => CText::CStrs.ty(Vec::new()),
             Some(Type::Std(standard, _)) if let Some(address) = net_runtime_of(*standard) => {
                 address.ty(Vec::new())
             }

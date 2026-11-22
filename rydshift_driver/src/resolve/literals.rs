@@ -20,6 +20,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Some(match literal {
             LitKind::Str(symbol, _) => Literal::Str(symbol.as_str().to_string()),
             LitKind::ByteStr(bytes, _) => Literal::Bytes(bytes.as_byte_str().to_vec()),
+            // rustc ends a C string's bytes with their nul already.
+            LitKind::CStr(bytes, _) => {
+                let mut bytes = bytes.as_byte_str().to_vec();
+                if bytes.last() != Some(&0) {
+                    bytes.push(0);
+                }
+                Literal::CStr(bytes)
+            }
             LitKind::Char(character) => Literal::Char(*character),
             LitKind::Bool(value) => Literal::Bool(*value),
             LitKind::Byte(byte) => Literal::Int {
@@ -52,7 +60,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     }
                 }
             }
-            LitKind::CStr(..) | LitKind::Err(_) => return None,
+            LitKind::Err(_) => return None,
         })
     }
 

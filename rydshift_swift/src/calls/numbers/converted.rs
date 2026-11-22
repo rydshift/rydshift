@@ -3,6 +3,7 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::c_str::holds_c_text;
 use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -49,6 +50,26 @@ impl Lowering<'_, '_> {
             && let Some(from) = proofs
                 .iter()
                 .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From))
+        {
+            return Some(
+                SwiftExpression::TypeName(self.module.witness_type(from, span)?)
+                    .member("from")
+                    .call(vec![value])
+                    .tried(),
+            );
+        }
+        // A C string, and what holds one, converts by the runtime's witness of the impl.
+        if (holds_c_text(source) || holds_c_text(target))
+            && let Some(from) = proofs.iter().find_map(|proof| {
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
+                    Some(proof)
+                } else {
+                    proof
+                        .nested
+                        .iter()
+                        .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::From))
+                }
+            })
         {
             return Some(
                 SwiftExpression::TypeName(self.module.witness_type(from, span)?)

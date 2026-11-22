@@ -167,6 +167,7 @@ impl Held {
             | StdType::AddrParseError
             | StdType::TryReserveError
             | StdType::Path(_)
+            | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(
                 FsType::OpenOptions

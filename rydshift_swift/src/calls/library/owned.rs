@@ -3,6 +3,7 @@
 
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -10,7 +11,7 @@ use rydshift_ir::types::Type;
 use super::proved;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{CText, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -114,6 +115,13 @@ impl SwiftCodegen<'_> {
         // Operating-system text and a path own a copy of their bytes.
         if matches!(&proof.trait_ref.self_ty, Type::Std(StdType::Path(path), _) if path.is_text()) {
             return Some(Runtime::OsStrs.ty(Vec::new()).member("ToOwned", Vec::new()));
+        }
+        // A `CStr` owns a `CString` of a copy of its bytes.
+        if matches!(
+            &proof.trait_ref.self_ty,
+            Type::Std(StdType::CStr(CStrType::CStr), _)
+        ) {
+            return Some(CText::CStrs.ty(Vec::new()).member("ToOwned", Vec::new()));
         }
         let Some(clone) = proof
             .nested

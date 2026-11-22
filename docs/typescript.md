@@ -383,6 +383,10 @@ viewed as one by its UTF-8 (`path/`). A path is read by a port of Rust's `Compon
 two-ended state machine of a Unix path, so its comparisons, its hash, `parent`, `file_name` and the
 rest are Rust's; its `Debug` and `display` write as `Utf8Chunks::debug` and `ByteStr` do, call by
 call. `Component` and `Prefix` are tagged objects, `Prefix`'s server variants holding two values.
+`CStr` and `CString` are the array of their bytes, the nul last, a box or a shared pointer of
+one the same array, and a `CString` a box whose room is its bytes, so `into_bytes` keeps that
+room and `CString::new` of a borrow copies into room for the nul; a C string's `Debug` writes as
+`ByteStr`'s, and its errors are classes, `FromBytesWithNulError` a tagged object (`ffi/`).
 `std::env` reads the host process under Deno and Node: its arguments past the runtime's own, its
 environment in the host's order, and its working directory (`env/`). The environment is held as
 Rust's process holds it, as bytes in its order. What the program sets is set on the host too, and

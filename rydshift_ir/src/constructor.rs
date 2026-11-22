@@ -1,6 +1,7 @@
 //! The constructors of the standard library's types that the IR builds and matches by name.
 
 use super::format::Align;
+use super::std_item::c_str::CStrType;
 use super::std_item::collection::CollectionKind;
 use super::std_item::env::EnvType;
 use super::std_item::fs::FsType;
@@ -231,6 +232,13 @@ impl StdConstructor {
                 _ => None,
             };
         }
+        if ty == StdType::CStr(CStrType::FromBytesWithNulError) {
+            return match variant {
+                "InteriorNul" => Some(Self::Tagged(TaggedVariant::FromBytesInteriorNul)),
+                "NotNulTerminated" => Some(Self::Tagged(TaggedVariant::FromBytesNotNulTerminated)),
+                _ => None,
+            };
+        }
         if ty == StdType::Fs(FsType::TryLockError) {
             return match variant {
                 "Error" => Some(Self::Tagged(TaggedVariant::FsTryLockError)),
@@ -290,6 +298,10 @@ pub enum TaggedVariant {
     /// holds.
     FsTryLockError,
     FsTryLockWouldBlock,
+    /// A variant of `ffi::FromBytesWithNulError`: the position of an interior nul, or none at
+    /// the end.
+    FromBytesInteriorNul,
+    FromBytesNotNulTerminated,
 }
 
 impl TaggedVariant {
@@ -327,6 +339,8 @@ impl TaggedVariant {
             Self::VarErrorNotUnicode => "NotUnicode",
             Self::FsTryLockError => "Error",
             Self::FsTryLockWouldBlock => "WouldBlock",
+            Self::FromBytesInteriorNul => "InteriorNul",
+            Self::FromBytesNotNulTerminated => "NotNulTerminated",
         }
     }
 
@@ -358,7 +372,8 @@ impl TaggedVariant {
             | Self::PrefixDeviceNs
             | Self::PrefixDisk
             | Self::VarErrorNotUnicode
-            | Self::FsTryLockError => 1,
+            | Self::FsTryLockError
+            | Self::FromBytesInteriorNul => 1,
             Self::PrefixVerbatimUnc | Self::PrefixUnc => 2,
             Self::PollPending
             | Self::BoundUnbounded
@@ -367,7 +382,8 @@ impl TaggedVariant {
             | Self::ComponentCurDir
             | Self::ComponentParentDir
             | Self::VarErrorNotPresent
-            | Self::FsTryLockWouldBlock => 0,
+            | Self::FsTryLockWouldBlock
+            | Self::FromBytesNotNulTerminated => 0,
         }
     }
 

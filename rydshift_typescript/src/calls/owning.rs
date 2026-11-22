@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -196,12 +197,18 @@ impl<'a> TsCodegen<'_, 'a> {
         if *self_ty == Type::Str {
             return Some(value);
         }
-        // Operating-system text and a path own a copy of their bytes.
+        // Operating-system text and a path own a copy of their bytes, and so does a C string.
         if matches!(self_ty, Type::Std(StdType::Path(path), _) if path.is_text()) {
             return Some(self.js.call(
                 self.runtime_member(RuntimeValue::OsStr, "toOsString"),
                 [value],
             ));
+        }
+        if matches!(self_ty, Type::Std(StdType::CStr(CStrType::CStr), _)) {
+            return Some(
+                self.js
+                    .call(self.runtime_member(RuntimeValue::CStr, "toOwned"), [value]),
+            );
         }
         let Some(clone) = proof
             .nested
@@ -239,6 +246,9 @@ fn owned_type(self_ty: &Type) -> Type {
         }
         Type::Std(StdType::Path(PathType::Path), _) => {
             Type::Std(StdType::Path(PathType::PathBuf), Vec::new())
+        }
+        Type::Std(StdType::CStr(CStrType::CStr), _) => {
+            Type::Std(StdType::CStr(CStrType::CString), Vec::new())
         }
         Type::Unit
         | Type::Never

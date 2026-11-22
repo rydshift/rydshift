@@ -1,4 +1,5 @@
-//! The patterns of `path::Component`, `path::Prefix`, `env::VarError` and `fs::TryLockError`:
+//! The patterns of `path::Component`, `path::Prefix`, `env::VarError`, `fs::TryLockError` and
+//! `ffi::FromBytesWithNulError`:
 //! the runtime's enums, whose `variant` is their variant's place in Rust's declaration and whose
 //! members give what a variant holds.
 
@@ -19,11 +20,13 @@ pub(super) const fn path_variant(variant: TaggedVariant) -> Option<u128> {
         TaggedVariant::ComponentPrefix
         | TaggedVariant::PrefixVerbatim
         | TaggedVariant::VarErrorNotPresent
-        | TaggedVariant::FsTryLockError => 0,
+        | TaggedVariant::FsTryLockError
+        | TaggedVariant::FromBytesInteriorNul => 0,
         TaggedVariant::ComponentRootDir
         | TaggedVariant::PrefixVerbatimUnc
         | TaggedVariant::VarErrorNotUnicode
-        | TaggedVariant::FsTryLockWouldBlock => 1,
+        | TaggedVariant::FsTryLockWouldBlock
+        | TaggedVariant::FromBytesNotNulTerminated => 1,
         TaggedVariant::ComponentCurDir | TaggedVariant::PrefixVerbatimDisk => 2,
         TaggedVariant::ComponentParentDir | TaggedVariant::PrefixDeviceNs => 3,
         TaggedVariant::ComponentNormal | TaggedVariant::PrefixUnc => 4,
@@ -57,6 +60,8 @@ enum Held {
     Buffer,
     /// The `io::Error` a `TryLockError` holds.
     Error,
+    /// The position of the interior nul a `FromBytesWithNulError` holds.
+    Position,
 }
 
 impl Held {
@@ -70,6 +75,7 @@ impl Held {
             Self::Prefix => Type::Std(StdType::Path(PathType::PrefixComponent), Vec::new()),
             Self::Buffer => Type::Std(StdType::Path(PathType::OsString), Vec::new()),
             Self::Error => Type::Std(StdType::IoError, Vec::new()),
+            Self::Position => Type::Int(IntType::Usize),
         }
     }
 }
@@ -86,11 +92,13 @@ const fn variant_fields(variant: TaggedVariant) -> &'static [(&'static str, Held
         TaggedVariant::PrefixVerbatimDisk | TaggedVariant::PrefixDisk => &[("disk", Held::Disk)],
         TaggedVariant::VarErrorNotUnicode => &[("notUnicodeValue", Held::Buffer)],
         TaggedVariant::FsTryLockError => &[("errorValue", Held::Error)],
+        TaggedVariant::FromBytesInteriorNul => &[("interiorNulValue", Held::Position)],
         TaggedVariant::ComponentRootDir
         | TaggedVariant::ComponentCurDir
         | TaggedVariant::ComponentParentDir
         | TaggedVariant::VarErrorNotPresent
         | TaggedVariant::FsTryLockWouldBlock
+        | TaggedVariant::FromBytesNotNulTerminated
         | TaggedVariant::PollReady
         | TaggedVariant::PollPending
         | TaggedVariant::BoundIncluded

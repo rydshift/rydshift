@@ -247,6 +247,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::AtomicOrdering
             | StdType::Ipv6MulticastScope
             | StdType::Path(_)
+            | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
             | StdType::IoError
@@ -437,6 +438,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::AtomicOrdering
             | StdType::Ipv6MulticastScope
             | StdType::Path(_)
+            | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
             | StdType::IoError

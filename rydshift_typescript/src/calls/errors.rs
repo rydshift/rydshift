@@ -14,6 +14,7 @@ use super::super::runtime::dynamic::DynField;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
+use super::records::c_strs::c_str_error_namespace;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `Error`. A box, a shared pointer and a reference give
@@ -55,6 +56,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitMethod::Source.as_str(),
                 ),
                 [target],
+            )
+        } else if let Some(namespace) = c_str_error_namespace(self_ty) {
+            // An error of making a C string gives the source its runtime's record gives.
+            self.js.call(
+                self.js.member(
+                    self.runtime_member(namespace, TraitRecordMember::Error.as_str()),
+                    TraitMethod::Source.as_str(),
+                ),
+                [value()],
             )
         } else if matches!(self_ty, Type::Never)
             || matches!(self_ty, Type::Std(std_type, _) if sourceless(*std_type))

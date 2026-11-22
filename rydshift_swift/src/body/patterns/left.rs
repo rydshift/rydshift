@@ -118,7 +118,9 @@ impl Lowering<'_, '_> {
                         | TaggedVariant::VarErrorNotPresent
                         | TaggedVariant::VarErrorNotUnicode
                         | TaggedVariant::FsTryLockError
-                        | TaggedVariant::FsTryLockWouldBlock,
+                        | TaggedVariant::FsTryLockWouldBlock
+                        | TaggedVariant::FromBytesInteriorNul
+                        | TaggedVariant::FromBytesNotNulTerminated,
                     )
                     | StdConstructor::OrderingLess
                     | StdConstructor::OrderingEqual

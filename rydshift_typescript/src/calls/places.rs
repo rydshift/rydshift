@@ -5,6 +5,7 @@ mod index;
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -274,6 +275,13 @@ fn standard_target(ty: &Type, objects: bool) -> Option<(Held, Type)> {
     }
     if *std_type == StdType::Vec {
         return Some((Held::Shared, Type::Slice(Box::new(first()?))));
+    }
+    // A `CString` is the bytes of the `CStr` it dereferences to.
+    if *std_type == StdType::CStr(CStrType::CString) {
+        return Some((
+            Held::Shared,
+            Type::Std(StdType::CStr(CStrType::CStr), Vec::new()),
+        ));
     }
     if matches!(std_type, StdType::Box | StdType::ManuallyDrop) {
         return Some((Held::Shared, first()?));

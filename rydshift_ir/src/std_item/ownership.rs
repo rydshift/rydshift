@@ -2,6 +2,7 @@
 //! they store it, return it, or hand it to a closure. The others drop one inside the library,
 //! where a back end has to run its drop glue.
 
+use super::c_str::CStrFunction;
 use super::cell::CellFunction;
 use super::clone::CloneFunction;
 use super::cmp::CmpFunction;
@@ -58,6 +59,8 @@ impl StdItem {
             // A function handed a value it views as text by `AsRef` owns it, and drops it.
             Self::Path(function) => Drops::unless(!function.takes_viewed_value()),
             Self::Env(function) => Drops::unless(!function.takes_values()),
+            // `CString::new` makes a vector of what it takes, which it gives back in its error.
+            Self::CStr(function) => Drops::unless(function != CStrFunction::CStringNew),
             Self::Fs(function) => Drops::unless(function.viewed().is_empty() && !function.views_after_receiver()),
             // The target drops what it held.
             Self::Clone(CloneFunction::CloneFrom) => Drops::Anything,

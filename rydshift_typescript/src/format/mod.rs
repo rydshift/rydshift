@@ -1,6 +1,7 @@
 //! Formatting and printing: `format_args!` templates and the calls around them.
 
 mod borrowed_buf;
+mod c_strs;
 mod calls;
 mod discards;
 mod env;
@@ -272,6 +273,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdItem::Path(function) => {
                 self.path_call(function, impls, arguments, output, values.collect(), span)
+            }
+            StdItem::CStr(function) => {
+                self.c_str_call(function, impls, arguments, values.collect(), span)
             }
             StdItem::Env(function) => {
                 self.env_call(function, impls, arguments, output, values.collect(), span)

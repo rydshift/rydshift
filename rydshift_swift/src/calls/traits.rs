@@ -122,9 +122,15 @@ impl<'ir> Lowering<'ir, '_> {
                     },
                 )
             }
-            // A buffer of text or of a path is the vector of the bytes it dereferences to.
+            // A buffer of text or of a path is the vector of the bytes it dereferences to, and a
+            // `CString` the bytes of the `CStr` it dereferences to.
             StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
                 if matches!(self_type, Some(Type::Std(StdType::Path(path), _)) if path.is_text()) =>
+            {
+                self.one(arguments, span, out)
+            }
+            StdTraitMethodName::Deref
+                if matches!(self_type, Some(Type::Std(StdType::CStr(text), _)) if text.is_text()) =>
             {
                 self.one(arguments, span, out)
             }

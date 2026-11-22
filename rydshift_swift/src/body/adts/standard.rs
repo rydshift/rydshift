@@ -132,7 +132,9 @@ impl<'ir> Lowering<'ir, '_> {
                 | TaggedVariant::VarErrorNotPresent
                 | TaggedVariant::VarErrorNotUnicode
                 | TaggedVariant::FsTryLockError
-                | TaggedVariant::FsTryLockWouldBlock),
+                | TaggedVariant::FsTryLockWouldBlock
+                | TaggedVariant::FromBytesInteriorNul
+                | TaggedVariant::FromBytesNotNulTerminated),
             ) => case(variant.tag(), values, self),
             StdConstructor::PhantomData => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(Vec::new()))
@@ -273,7 +275,9 @@ impl<'ir> Lowering<'ir, '_> {
                     | TaggedVariant::VarErrorNotPresent
                     | TaggedVariant::VarErrorNotUnicode
                     | TaggedVariant::FsTryLockError
-                    | TaggedVariant::FsTryLockWouldBlock => None,
+                    | TaggedVariant::FsTryLockWouldBlock
+                    | TaggedVariant::FromBytesInteriorNul
+                    | TaggedVariant::FromBytesNotNulTerminated => None,
                 };
                 (
                     Some(place.clone().member(case)),

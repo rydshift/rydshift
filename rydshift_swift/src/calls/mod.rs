@@ -2,6 +2,7 @@
 
 mod arrays;
 mod atomics;
+mod c_strs;
 mod cells;
 mod chars;
 mod chosen;
@@ -252,6 +253,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Path(function) => {
                 self.path_call(function, call, arguments, &expression.ty, span, out)
             }
+            StdItem::CStr(function) => self.c_str_call(function, call, arguments, span, out),
             StdItem::Env(function) => {
                 self.env_call(function, call, arguments, &expression.ty, span, out)
             }

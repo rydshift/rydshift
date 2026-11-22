@@ -2,6 +2,7 @@
 
 use super::any::AnyFunction;
 use super::atomic::AtomicFunction;
+use super::c_str::CStrFunction;
 use super::cell::CellFunction;
 use super::char::CharFunction;
 use super::clone::CloneFunction;
@@ -64,6 +65,7 @@ impl StdItem {
                     .or_else(|| OpsFunction::parse(path).map(Self::Ops))
                     .or_else(|| PanicFunction::parse(path).map(Self::Panic))
                     .or_else(|| PathFunction::parse(path).map(Self::Path))
+                    .or_else(|| CStrFunction::parse(path).map(Self::CStr))
                     .or_else(|| EnvFunction::parse(path).map(Self::Env))
                     .or_else(|| FsFunction::parse(path).map(Self::Fs))
                     .or_else(|| RangeFunction::parse(path).map(Self::Range))

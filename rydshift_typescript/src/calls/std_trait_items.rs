@@ -3,6 +3,7 @@
 use super::super::types::boxed::boxed_mutable_reference;
 use crate::index::CrateIndex;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::item::StdItem;
@@ -64,6 +65,8 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
         Type::Std(StdType::Path(path), _) if path.is_text() => {
             StdItem::String(StringFunction::Deref)
         }
+        // A `CString` is the bytes of the `CStr` it dereferences to.
+        Type::Std(StdType::CStr(CStrType::CString), _) => StdItem::String(StringFunction::Deref),
         // Nothing else has a standard impl: a type parameter's is the record its bound hands.
         Type::Unit
         | Type::Never
@@ -255,10 +258,13 @@ pub(super) fn index_item(ty: &Type) -> Option<StdItem> {
     if let Some(kind) = CollectionKind::of(ty) {
         return Some(StdItem::Collection(CollectionFunction::Index(kind)));
     }
-    // `OsString`'s only index is `..`, the text it owns.
+    // `OsString`'s only index is `..`, the text it owns, and so is `CString`'s.
     if matches!(
         ty.peel_references(),
-        Type::Std(StdType::Path(PathType::OsString), _)
+        Type::Std(
+            StdType::Path(PathType::OsString) | StdType::CStr(CStrType::CString),
+            _
+        )
     ) {
         return Some(StdItem::String(StringFunction::Deref));
     }

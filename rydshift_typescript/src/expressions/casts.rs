@@ -84,6 +84,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Ok(made) => return made,
             Err(value) => value,
         };
+        let value = match self.c_str_try_cast(value, from, to) {
+            Ok(made) => return made,
+            Err(value) => value,
+        };
         // `TryFrom<&OsStr> for &str`: the text, or where its bytes stop being UTF-8.
         if matches!(
             from.peel_references(),
@@ -158,6 +162,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Err(value) => value,
         };
         let value = match self.path_converted(value, from, to, impls, span) {
+            Ok(converted) => return converted,
+            Err(value) => value,
+        };
+        let value = match self.c_str_converted(value, from, to) {
             Ok(converted) => return converted,
             Err(value) => value,
         };

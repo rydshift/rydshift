@@ -79,10 +79,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.collection_method_impls(call, generic_args, site, span)
             }
             StdItem::Duration(_) | StdItem::Net(_) => Vec::new(),
-            // A path, environment or file system function's bound views what it is handed.
-            StdItem::Io(_) | StdItem::Path(_) | StdItem::Env(_) | StdItem::Fs(_) => {
-                self.call_proofs(def_id, generic_args, span)
-            }
+            // A path, environment or file system function's bound views what it is handed, and
+            // `CString::new`'s makes a vector of it.
+            StdItem::Io(_)
+            | StdItem::Path(_)
+            | StdItem::CStr(_)
+            | StdItem::Env(_)
+            | StdItem::Fs(_) => self.call_proofs(def_id, generic_args, span),
             StdItem::Cell(function) => self.cell_impls(function, generic_args, span),
             StdItem::Char(
                 CharFunction::IsAlphabetic

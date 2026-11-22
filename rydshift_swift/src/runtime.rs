@@ -1,5 +1,6 @@
 //! What generated code names of the `RydshiftMirror` runtime.
 
+mod c_text;
 pub(crate) mod cancellation;
 mod conversion;
 pub(crate) mod island;
@@ -10,6 +11,7 @@ mod reading;
 pub(crate) mod thrown;
 mod tries;
 
+pub(crate) use c_text::CText;
 pub(crate) use conversion::Conversion;
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;

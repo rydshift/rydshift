@@ -1,6 +1,7 @@
 //! How each standard type crosses.
 
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::iterator_type::{Lender, Owner, StdIterator};
@@ -211,6 +212,14 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::Fs(FsType::DirEntry) => Carried::Value(Value::FsDirEntry),
         StdType::Fs(FsType::DirBuilder) => Carried::Value(Value::FsDirBuilder),
         StdType::Fs(FsType::FileTimes) => Carried::Value(Value::FsFileTimes),
+        StdType::CStr(text) => Carried::Value(match text {
+            CStrType::CStr | CStrType::CString | CStrType::Display => Value::CBytes,
+            CStrType::NulError => Value::NulError,
+            CStrType::FromVecWithNulError => Value::FromVecWithNulError,
+            CStrType::IntoStringError => Value::IntoStringError,
+            CStrType::FromBytesWithNulError => Value::FromBytesWithNulError,
+            CStrType::FromBytesUntilNulError => Value::FromBytesUntilNulError,
+        }),
         StdType::Env(env) => Carried::Value(match env {
             EnvType::VarError => Value::VarError,
             EnvType::JoinPathsError => Value::JoinPathsError,

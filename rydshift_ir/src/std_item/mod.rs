@@ -6,6 +6,7 @@ mod macros;
 pub mod any;
 pub mod atomic;
 pub mod borrowed_buf;
+pub mod c_str;
 pub mod cell;
 pub mod char;
 pub mod clone;
@@ -56,6 +57,7 @@ pub mod unwind;
 pub mod vec;
 
 use super::operator::{BinaryOp, UnaryOp};
+use c_str::CStrType;
 use env::EnvType;
 use fmt::FmtTrait;
 use fs::FsType;
@@ -342,6 +344,8 @@ pub enum StdType {
     PanicLocation,
     /// A type of `std::path`, or of `std::ffi`'s operating-system text, other than an iterator.
     Path(PathType),
+    /// A type of `std::ffi`'s C strings.
+    CStr(CStrType),
     /// A type of `std::env` other than an iterator.
     Env(EnvType),
     /// A type of `std::fs` other than its iterator.

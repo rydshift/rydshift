@@ -145,6 +145,13 @@ pub(super) enum Value {
     StripPrefixError,
     VarError,
     JoinPathsError,
+    /// A C string, as its bytes with the nul, and the errors of making one.
+    CBytes,
+    NulError,
+    FromVecWithNulError,
+    IntoStringError,
+    FromBytesWithNulError,
+    FromBytesUntilNulError,
     /// What of `std::fs` holds values alone: what `stat` gave, a file's type and permissions,
     /// the options of a file and a directory, the times to set, and a directory's entry.
     FsOpenOptions,

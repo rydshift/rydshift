@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -229,6 +230,11 @@ impl<'a> TsCodegen<'_, 'a> {
             (Type::Std(StdType::Cow, held), _) if !mutable && held.first() == Some(to) => {
                 return Some(self.cow_deref(bound, value, span));
             }
+            // A `CString` is the bytes of the `CStr` it views.
+            (
+                Type::Std(StdType::CStr(CStrType::CString), _),
+                Type::Std(StdType::CStr(CStrType::CStr), _),
+            ) if !mutable => true,
             // Operating-system text and paths share their bytes; text is viewed as its UTF-8.
             (_, Type::Std(StdType::Path(PathType::OsStr | PathType::Path), _)) if !mutable => {
                 return self.path_text_of(value, from);

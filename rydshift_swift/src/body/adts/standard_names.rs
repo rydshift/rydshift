@@ -40,7 +40,9 @@ pub(super) fn tagged_members(
         | TaggedVariant::VarErrorNotPresent
         | TaggedVariant::VarErrorNotUnicode
         | TaggedVariant::FsTryLockError
-        | TaggedVariant::FsTryLockWouldBlock => return None,
+        | TaggedVariant::FsTryLockWouldBlock
+        | TaggedVariant::FromBytesInteriorNul
+        | TaggedVariant::FromBytesNotNulTerminated => return None,
     })
 }
 

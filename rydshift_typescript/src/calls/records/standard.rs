@@ -22,6 +22,10 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(record) = self.path_comparison(member, &bound.trait_ref) {
             return Some(record);
         }
+        // A C string's impls, and those of the errors of making one, are the runtime's.
+        if let Some(record) = self.c_str_record(member, &bound.trait_ref, span) {
+            return Some(record);
+        }
         // A clone of a shared pointer shares its value, so the record takes none for it. One that
         // holds a trait object is its pair with the vtable, whose clone shares the value beside
         // the same vtable; a method of the pointer is lowered on the pointer the pair holds.

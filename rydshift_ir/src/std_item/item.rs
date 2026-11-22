@@ -2,6 +2,7 @@
 
 use super::any::AnyFunction;
 use super::atomic::AtomicFunction;
+use super::c_str::CStrFunction;
 use super::cell::CellFunction;
 use super::char::CharFunction;
 use super::clone::CloneFunction;
@@ -59,6 +60,7 @@ pub enum StdItem {
     Ops(OpsFunction),
     Panic(PanicFunction),
     Path(PathFunction),
+    CStr(CStrFunction),
     Env(EnvFunction),
     Fs(FsFunction),
     Range(RangeFunction),

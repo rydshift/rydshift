@@ -56,6 +56,8 @@ pub enum Literal {
     Char(char),
     Str(String),
     Bytes(Vec<u8>),
+    /// A `c"..."` literal: the bytes of the C string, its nul last.
+    CStr(Vec<u8>),
     /// An integer by magnitude and sign; its type says how wide it is.
     Int {
         magnitude: u128,
@@ -76,7 +78,9 @@ impl PartialEq for Literal {
             (Self::Bool(left), Self::Bool(right)) => left == right,
             (Self::Char(left), Self::Char(right)) => left == right,
             (Self::Str(left), Self::Str(right)) => left == right,
-            (Self::Bytes(left), Self::Bytes(right)) => left == right,
+            (Self::Bytes(left), Self::Bytes(right)) | (Self::CStr(left), Self::CStr(right)) => {
+                left == right
+            }
             (
                 Self::Int {
                     magnitude: left_magnitude,
@@ -96,6 +100,7 @@ impl PartialEq for Literal {
                 | Self::Char(_)
                 | Self::Str(_)
                 | Self::Bytes(_)
+                | Self::CStr(_)
                 | Self::Int { .. }
                 | Self::Float(_)
                 | Self::Std(_)
@@ -116,7 +121,7 @@ impl std::hash::Hash for Literal {
             Self::Bool(value) => value.hash(state),
             Self::Char(value) => value.hash(state),
             Self::Str(value) => value.hash(state),
-            Self::Bytes(value) => value.hash(state),
+            Self::Bytes(value) | Self::CStr(value) => value.hash(state),
             Self::Int {
                 magnitude,
                 negative,

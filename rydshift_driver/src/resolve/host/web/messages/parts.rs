@@ -33,6 +33,8 @@ pub(super) fn parts(standard: StdType) -> Parts {
         // The bytes of operating-system text and of a path, and what a path is made of, and an
         // error of the environment: what is not UTF-8 of a variable, or nothing.
         | StdType::Path(_)
+        // The bytes of a C string, and the errors of making one, which hold bytes and positions.
+        | StdType::CStr(_)
         | StdType::Env(_)
         // What of the file system holds values alone, beside a descriptor and a stream of this
         // side's, and an error that holds an `io::Error`.

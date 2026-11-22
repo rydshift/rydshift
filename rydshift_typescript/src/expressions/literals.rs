@@ -23,6 +23,11 @@ impl<'a> TsCodegen<'_, 'a> {
             Literal::Char(character) => js.string(&character.to_string()),
             Literal::Str(text) => js.string(text),
             Literal::Bytes(bytes) => js.array(bytes.iter().map(|byte| js.number(f64::from(*byte)))),
+            // A C string is its bytes, the nul last.
+            Literal::CStr(bytes) => js.call(
+                self.runtime_member(RuntimeValue::CStr, "literal"),
+                [js.array(bytes.iter().map(|byte| js.number(f64::from(*byte))))],
+            ),
             Literal::Float(value) => js.number(*value),
             Literal::ConstParameter(parameter) => js.ident(&self.const_parameter(parameter)),
             Literal::Std(constant) => {

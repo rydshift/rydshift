@@ -1,10 +1,11 @@
 //! The Swift type each of Rust's types is written as.
 
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{CText, Runtime};
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::fs::FsType;
@@ -114,6 +115,18 @@ impl SwiftCodegen<'_> {
                 PathType::PrefixComponent => Runtime::PrefixComponent.ty(Vec::new()),
                 PathType::StripPrefixError => Runtime::StripPrefixError.ty(Vec::new()),
                 PathType::NormalizeError => Runtime::NormalizeError.ty(Vec::new()),
+            },
+            // A C string is the runtime's vector of its bytes, its nul last, and an error of
+            // making one the runtime's struct or enum.
+            Type::Std(StdType::CStr(text), _) => match text {
+                CStrType::CStr | CStrType::CString | CStrType::Display => {
+                    Runtime::Vec.ty(vec![integer(IntType::U8)])
+                }
+                CStrType::NulError => CText::NulError.ty(Vec::new()),
+                CStrType::FromVecWithNulError => CText::FromVecWithNulError.ty(Vec::new()),
+                CStrType::IntoStringError => CText::IntoStringError.ty(Vec::new()),
+                CStrType::FromBytesWithNulError => CText::FromBytesWithNulError.ty(Vec::new()),
+                CStrType::FromBytesUntilNulError => CText::FromBytesUntilNulError.ty(Vec::new()),
             },
             Type::Std(StdType::Fs(fs), _) => match fs {
                 FsType::File => Runtime::FsFile.ty(Vec::new()),
