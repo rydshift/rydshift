@@ -1,7 +1,7 @@
 //! The adapter of a witness of a trait of the standard library's, the runtime's erased witness of
 //! it or, where the adapter reads each value through a recaster, its recasting witness
-//! (`lang/erased/RecastingWitnesses.swift`), and of one of the crate's, an enum that forwards to
-//! it.
+//! (`lang/erased/RecastingWitnesses.swift`, `RecastingIterators.swift`), and of one of the
+//! crate's, an enum that forwards to it.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::StdTrait;
@@ -17,19 +17,12 @@ use crate::runtime::MODULE;
 use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftType};
 
 /// Whether the runtime writes a recasting witness of the trait of the standard library's
-/// `standard`: of each an erased witness forwards but the iterator traits, whose requirements
-/// hand and give iterators of the items.
+/// `standard`: of each an erased witness forwards but `DoubleEndedIterator` and
+/// `ExactSizeIterator`, whose requirements give the items of the impl of `Iterator` beside them.
 fn recasting_witness(standard: StdTrait) -> bool {
     !matches!(
         standard,
-        StdTrait::Iterator
-            | StdTrait::DoubleEndedIterator
-            | StdTrait::ExactSizeIterator
-            | StdTrait::IntoIterator
-            | StdTrait::Extend
-            | StdTrait::FromIterator
-            | StdTrait::Sum
-            | StdTrait::Product
+        StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator
     )
 }
 
