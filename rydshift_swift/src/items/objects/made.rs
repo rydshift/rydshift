@@ -5,8 +5,8 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::counted::{counted_of, undropped};
 use super::object_behind;
@@ -15,7 +15,7 @@ use super::standard::Principal;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
-use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 
 /// The pointer a trait object is made behind.
@@ -235,7 +235,7 @@ impl<'ir> Lowering<'ir, '_> {
             layout,
             glue,
         };
-        let object = self.made_object(principal, proof, &made, object, span)?;
+        let object = self.made_object(principal, proof, &made, object, span, out)?;
         match pointer {
             Pointer::Boxed => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![object]))
@@ -285,56 +285,6 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let object = self.spill(object, out);
         Some(unwritten(object, self.ty(pointee, span)?))
-    }
-
-    /// The existential `object` of `symbol` made over `made`, whose conformer is generic over the
-    /// impl witness `proof` selects.
-    pub(super) fn object_value(
-        &mut self,
-        symbol: SymbolId,
-        proof: &Proof,
-        made: &Made<'_>,
-        object: &TraitObject,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let witness = self.module.witness_type(proof, span)?;
-        let (holder, value) = match made.pointer {
-            // A box of a function is the function's `Owning`; the holder boxes the function.
-            Pointer::Boxed if self.module.callable_signature(made.concrete).is_some() => (
-                "Boxed",
-                Runtime::Box
-                    .value()
-                    .call(vec![made.held.clone().member("function")]),
-            ),
-            Pointer::Boxed => ("Boxed", made.held.clone()),
-            Pointer::Shared => ("Lent", made.held.clone()),
-            Pointer::Mutable if mutable_reference_is_object(made.concrete) => (
-                "Placed",
-                unwritten(made.held.clone(), self.ty(made.concrete, span)?),
-            ),
-            Pointer::Mutable => ("Placed", made.held.clone()),
-        };
-        let Some(layout) = made.layout.clone() else {
-            self.module.error(
-                span,
-                "rydshift: a trait object of the crate's made without its value's layout",
-            );
-            return None;
-        };
-        let mut arguments = vec![witness];
-        arguments.extend(self.implied_equalities(symbol, proof, object, span)?);
-        let conformer = self
-            .module
-            .object_namespace_type(symbol, Some(span))?
-            .member(holder, arguments);
-        let mut arguments = vec![value, layout, made.glue.clone()];
-        arguments.extend(self.object_callables(symbol, made, object, span)?);
-        let made = SwiftExpression::TypeName(conformer).call(arguments);
-        Some(SwiftExpression::Cast {
-            value: Box::new(made),
-            ty: self.module.object_type_of(object, Some(span))?,
-            cast: Cast::Up,
-        })
     }
 
     /// The proof of the impl of the supertrait `trait_id` that `proof`'s impl stands on: one the

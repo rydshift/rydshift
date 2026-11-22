@@ -157,6 +157,7 @@ impl Lowering<'_, '_> {
             &made,
             object,
             span,
+            &mut body,
         )?;
         body.push(Statement::Return(Some(made_object)));
         let making = SwiftExpression::Closure {

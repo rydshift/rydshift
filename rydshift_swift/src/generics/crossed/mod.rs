@@ -14,6 +14,7 @@ mod functions;
 mod inout;
 mod iterators;
 mod lent;
+pub(crate) mod made;
 mod objects;
 mod shared;
 mod sides;

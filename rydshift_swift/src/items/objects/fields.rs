@@ -134,7 +134,8 @@ impl<'ir> Lowering<'ir, '_> {
             layout: Some(fielded.layout.clone()),
             glue,
         };
-        let value = self.made_object(fielded.principal, proof, &made, &fielded.object, span)?;
+        let value =
+            self.made_object(fielded.principal, proof, &made, &fielded.object, span, out)?;
         self.rebuilt_levels(&fielded.levels, &reads, value, span)
     }
 }

@@ -20,7 +20,7 @@ use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::operators::assign_method;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
     /// The runtime's type of an object of `standard`, `object`, generic at what it is made of.
@@ -170,9 +170,10 @@ impl<'ir> Lowering<'ir, '_> {
         made: &Made<'_>,
         object: &TraitObject,
         span: SpanId,
+        out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         match principal {
-            Principal::User(symbol) => self.object_value(symbol, proof, made, object, span),
+            Principal::User(symbol) => self.object_value(symbol, proof, made, object, span, out),
             Principal::Standard(standard) => self.standard_value(standard, proof, made, span),
         }
     }
