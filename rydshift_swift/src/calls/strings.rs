@@ -11,7 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use self::searched::Searched;
-use super::indexing::TextSlice;
+use super::indexing::text::TextSlice;
 use super::iterators::owning::Called;
 use super::vecs::slice_bounds;
 use crate::body::Lowering;
