@@ -827,8 +827,12 @@ module's crossed conformer of its trait, made inside the forwarder of the origin
 crossing each value its methods take or give as the forwarder crosses it; the methods vacant in
 the vtable of the object at the caller's types pick the conformer, and the witness of each bound of
 their own of the others, at the original's form toward either side, is a generic of the forwarder
-the code handing the view writes from the proofs the driver makes of each object a requirement of a
-callee's bound names (`forwarder/viewed/objects.rs`, `handed/iterated/objects.rs`). What views a new iterator of the caller's, and crosses one
+the code handing the view writes from the proofs the proof of the bound carries of each object its
+trait's methods name (`Proof::objects`), a forwarder handing the forwarder of each supertrait of
+the crate's the generics that stand for that one's; where the impl holds the type such a bound
+bounds otherwise than the caller, its witness is the caller's reached through the crossing the code
+handing the view registered of the two forms (`iter/ConvertedWitnesses.swift`)
+(`forwarder/viewed/objects.rs`, `handed/iterated/objects.rs`). What views a new iterator of the caller's, and crosses one
 to such an impl, or a type the bound names otherwise, and back, the code handing the view
 registers by the two types it crosses between (`crossed/views.rs`, `iter/CrossedViews.swift`),
 and its glue, an impl's
