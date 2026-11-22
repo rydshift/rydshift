@@ -56,6 +56,18 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         element: Ty<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
+        let outer = self.resolver.constructing.replace(true);
+        let proofs = self.construction_records(kind, element, span);
+        self.resolver.constructing.set(outer);
+        proofs
+    }
+
+    fn construction_records(
+        &self,
+        kind: CollectionKind,
+        element: Ty<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
         match kind {
             CollectionKind::HashMap | CollectionKind::HashSet => vec![
                 self.prove(StdTrait::Hash, element, &[], span),

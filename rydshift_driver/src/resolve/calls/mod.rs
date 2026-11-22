@@ -1,6 +1,7 @@
 //! Calls: the callee is resolved to a function of the crate or to a std item.
 
 mod accumulation;
+pub(in crate::resolve) mod addressed;
 mod arguments;
 mod called;
 mod caller;
@@ -132,6 +133,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return made;
         }
         let span = site.span;
+        self.refuse_addressed_bounds(def_id, generic_args, span);
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
         let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);

@@ -3,10 +3,12 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{Ty, TyKind, Unnormalized};
 use rustc_span::Span;
-use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::ProofCx;
+use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
@@ -126,4 +128,21 @@ pub(super) fn insert_bound_part(parts: &mut Vec<Proof>, proof: Proof) {
         return;
     }
     parts.push(proof);
+}
+
+/// Parts a `Copy` impl copies through a bound. Empty for every other impl.
+pub(in crate::resolve) fn copy_impl_parts<'tcx>(
+    resolver: &Resolver<'tcx>,
+    impl_id: DefId,
+    self_ty: Ty<'tcx>,
+    span: Span,
+    trait_ref: Option<&TraitRef>,
+) -> Vec<Proof> {
+    let Some(trait_ref) = trait_ref else {
+        return Vec::new();
+    };
+    if trait_ref.trait_id != TraitId::Std(StdTrait::Copy) {
+        return Vec::new();
+    }
+    ProofCx::new(resolver, impl_id).copy_bound_parts(self_ty, span)
 }

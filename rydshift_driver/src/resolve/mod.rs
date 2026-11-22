@@ -139,6 +139,9 @@ pub struct Resolver<'tcx> {
     /// Whether what cannot be translated goes unreported, while a type's fields are searched
     /// for their projections: resolving the type reports it.
     quiet: Cell<bool>,
+    /// Whether the proofs being made are what a collection is built with, whose keys Rust hashes
+    /// and orders only where a method bound by that is called.
+    constructing: Cell<bool>,
     /// Whether a projection of a known type is kept as written, as the side of a bound's
     /// equality that names what the equality pins.
     pinning: Cell<bool>,
@@ -455,6 +458,7 @@ pub fn declare_crate(
         adt_projections: RefCell::default(),
         recorded_projections: RefCell::default(),
         quiet: Cell::new(false),
+        constructing: Cell::new(false),
         pinning: Cell::new(false),
         crossing_closures: RefCell::default(),
         closure_spans: RefCell::default(),

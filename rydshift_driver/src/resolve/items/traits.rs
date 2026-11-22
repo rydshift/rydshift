@@ -19,7 +19,7 @@ use super::super::body::proofs::bounds::{
     associated_default_proofs, associated_item_bounds, associated_item_projections,
     associated_value_proofs, trait_bound_proofs, trait_record_supertraits,
 };
-use super::super::body::proofs::copy_impl_parts;
+use super::super::body::proofs::copy_parts::copy_impl_parts;
 use super::associated_type_id;
 use super::resolve_constant;
 use super::resolve_function;

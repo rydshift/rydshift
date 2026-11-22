@@ -3,7 +3,7 @@
 pub(in crate::resolve) mod bounds;
 mod collections;
 mod copies;
-mod copy_parts;
+pub(in crate::resolve) mod copy_parts;
 mod defaults;
 mod entry;
 mod specialized;
@@ -29,6 +29,7 @@ use super::super::paths::{is_erased_runtime_type, std_path};
 use super::super::selection::{
     SelectedImpl, obligation_arguments, revealed_obligation, select_impl, std_trait_def,
 };
+use crate::resolve::calls::addressed::{ADDRESSED, addressed};
 use crate::resolve::layouts::DemandKind;
 
 struct ProofCx<'r, 'tcx> {
@@ -227,12 +228,10 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             );
         }
         // A function pointer is hashed and ordered by its address, which no function has here.
-        if matches!(
-            trait_ref.trait_id,
-            TraitId::Std(StdTrait::Hash | StdTrait::PartialOrd | StdTrait::Ord)
-        ) && matches!(trait_ref.self_ty, Type::Function { .. })
-        {
-            self.resolver.error(span, "rydshift: a function pointer hashed or ordered, which Rust does by its address, which no function of the translated program has");
+        // A collection is built with the records of its keys, which it uses only where a method
+        // bound by them is called, which is refused there (`calls/addressed.rs`).
+        if !self.resolver.constructing.get() && addressed(&trait_ref) {
+            self.resolver.error(span, ADDRESSED);
         }
         // `Debug` of `chunks_mut` and its kin writes the address of the slice it windows.
         if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
@@ -483,21 +482,4 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         select_impl(self.resolver.tcx, self.typing_env, selected)?;
         Some(self.selected_proof(selected, span))
     }
-}
-
-/// Parts a `Copy` impl copies through a bound. Empty for every other impl.
-pub(in crate::resolve) fn copy_impl_parts<'tcx>(
-    resolver: &Resolver<'tcx>,
-    impl_id: DefId,
-    self_ty: Ty<'tcx>,
-    span: Span,
-    trait_ref: Option<&TraitRef>,
-) -> Vec<Proof> {
-    let Some(trait_ref) = trait_ref else {
-        return Vec::new();
-    };
-    if trait_ref.trait_id != TraitId::Std(StdTrait::Copy) {
-        return Vec::new();
-    }
-    ProofCx::new(resolver, impl_id).copy_bound_parts(self_ty, span)
 }
