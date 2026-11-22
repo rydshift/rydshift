@@ -286,6 +286,11 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
         ExpressionKind::Call { call, arguments } => {
             symbols.call(call);
             call_item_symbols(&call.item, symbols);
+            // What the call is instantiated at is named where code it hands values of those types
+            // spells them.
+            for ty in &call.type_arguments {
+                type_symbols(ty, symbols);
+            }
             for proof in &call.proofs {
                 proof_symbols(proof, symbols);
             }
