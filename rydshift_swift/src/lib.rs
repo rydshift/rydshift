@@ -171,6 +171,10 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
     /// What the bounds of the item being generated pin each projection they name to.
     pub(crate) pinned: RefCell<Vec<rydshift_ir::generics::ProjectionEquality>>,
+    /// The proofs of the bounds of associated types generic over parameters of their own whose
+    /// associated types the values of the bodies generated are of, each with where its body is:
+    /// the witness a projection of one is the associated type of (`Body::erased`).
+    pub(crate) erased_proofs: RefCell<Vec<(rydshift_ir::call::Proof, rydshift_ir::symbol::SpanId)>>,
     /// The type parameters of the function being generated whose values it may drop, each with
     /// its glue metatype parameter, which its caller hands it.
     pub(crate) dropping: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
@@ -286,6 +290,7 @@ impl<'ir> SwiftCodegen<'ir> {
             held_glues: RefCell::new(Vec::new()),
             held_projections: RefCell::new(Vec::new()),
             pinned: RefCell::new(Vec::new()),
+            erased_proofs: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             layouts: RefCell::new(layouts::LayoutScope::None),
             required: RefCell::new(Vec::new()),

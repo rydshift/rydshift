@@ -16,6 +16,33 @@ const CROSSED: [Runtime; 2] = [Runtime::Vec, Runtime::VecDeque];
 /// holds as another type.
 pub(crate) type Leaf<'leaf> = &'leaf dyn Fn(&SwiftType, &SwiftType) -> bool;
 
+/// How a value of a type `recast` knows no shape of, as a struct or an enum of the crate's, is
+/// made of the other's: none where the caller makes none.
+pub(crate) trait Remade {
+    fn remade(
+        &self,
+        value: Expression,
+        from: &SwiftType,
+        to: &SwiftType,
+        leaf: Leaf<'_>,
+    ) -> Option<Expression>;
+}
+
+/// What makes no value of a type `recast` knows no shape of.
+struct Unmade;
+
+impl Remade for Unmade {
+    fn remade(
+        &self,
+        _: Expression,
+        _: &SwiftType,
+        _: &SwiftType,
+        _: Leaf<'_>,
+    ) -> Option<Expression> {
+        None
+    }
+}
+
 /// The leaves of a requirement's type that generic code holds as `Any`.
 pub(crate) fn erased_leaf(from: &SwiftType, _: &SwiftType) -> bool {
     *from == erased_value()
@@ -62,13 +89,20 @@ fn swift_arguments<'ty>(ty: &'ty SwiftType, name: &str) -> Option<&'ty [SwiftTyp
 }
 
 /// A closure that makes a value of `from` one of `to`, where they differ.
-fn each(from: &SwiftType, to: &SwiftType, leaf: Leaf<'_>) -> Option<Expression> {
+fn each(
+    from: &SwiftType,
+    to: &SwiftType,
+    leaf: Leaf<'_>,
+    remade: &dyn Remade,
+) -> Option<Expression> {
     let part = Expression::name("part");
     Some(Expression::Closure {
         params: vec![("part".to_owned(), from.clone())],
         throws: None,
         output: to.clone(),
-        body: vec![Statement::Return(Some(recast(part, from, to, leaf)?))],
+        body: vec![Statement::Return(Some(recast_through(
+            part, from, to, leaf, remade,
+        )?))],
     })
 }
 
@@ -79,6 +113,17 @@ pub(crate) fn recast(
     from: &SwiftType,
     to: &SwiftType,
     leaf: Leaf<'_>,
+) -> Option<Expression> {
+    recast_through(value, from, to, leaf, &Unmade)
+}
+
+/// `recast`, where `remade` makes a value of a type it knows no shape of.
+pub(crate) fn recast_through(
+    value: Expression,
+    from: &SwiftType,
+    to: &SwiftType,
+    leaf: Leaf<'_>,
+    remade: &dyn Remade,
 ) -> Option<Expression> {
     if from == to {
         return Some(value);
@@ -99,11 +144,12 @@ pub(crate) fn recast(
     {
         let mut parts = Vec::new();
         for (index, (from, to)) in froms.iter().zip(tos).enumerate() {
-            parts.push(recast(
+            parts.push(recast_through(
                 value.clone().member(&index.to_string()),
                 from,
                 to,
                 leaf,
+                remade,
             )?);
         }
         return Some(Expression::Tuple(parts));
@@ -129,7 +175,13 @@ pub(crate) fn recast(
         let mut arguments = Vec::new();
         for (position, (from, to)) in froms.iter().zip(tos).enumerate() {
             let name = format!("handed{position}");
-            arguments.push(recast(Expression::name(&name), to, from, leaf)?);
+            arguments.push(recast_through(
+                Expression::name(&name),
+                to,
+                from,
+                leaf,
+                remade,
+            )?);
             params.push((name, to.clone()));
         }
         let called = value.call(arguments);
@@ -145,11 +197,12 @@ pub(crate) fn recast(
                 thrown: Thrown::Panic,
             }),
             output: (**to_output).clone(),
-            body: vec![Statement::Return(Some(recast(
+            body: vec![Statement::Return(Some(recast_through(
                 called,
                 from_output,
                 to_output,
                 leaf,
+                remade,
             )?))],
         });
     }
@@ -157,7 +210,11 @@ pub(crate) fn recast(
     for name in ["Optional", "Array"] {
         if let (Some([from]), Some([to])) = (swift_arguments(from, name), swift_arguments(to, name))
         {
-            return Some(value.member("map").call(vec![each(from, to, leaf)?]));
+            return Some(
+                value
+                    .member("map")
+                    .call(vec![each(from, to, leaf, remade)?]),
+            );
         }
     }
     for runtime in CROSSED {
@@ -165,7 +222,11 @@ pub(crate) fn recast(
             runtime_arguments(from, runtime),
             runtime_arguments(to, runtime),
         ) {
-            return Some(value.member("crossed").call(vec![each(from, to, leaf)?]));
+            return Some(
+                value
+                    .member("crossed")
+                    .call(vec![each(from, to, leaf, remade)?]),
+            );
         }
     }
     // A box is made again around what it holds.
@@ -173,7 +234,7 @@ pub(crate) fn recast(
         runtime_arguments(from, Runtime::Box),
         runtime_arguments(to, Runtime::Box),
     ) {
-        let held = recast(value.member("value"), from, to, leaf)?;
+        let held = recast_through(value.member("value"), from, to, leaf, remade)?;
         return Some(Runtime::Box.value().call(vec![held]));
     }
     // A result maps what it holds either way.
@@ -184,14 +245,16 @@ pub(crate) fn recast(
         let mapped = if from_ok == to_ok {
             value
         } else {
-            value.member("map").call(vec![each(from_ok, to_ok, leaf)?])
+            value
+                .member("map")
+                .call(vec![each(from_ok, to_ok, leaf, remade)?])
         };
         return Some(if from_err == to_err {
             mapped
         } else {
             mapped
                 .member("mapErr")
-                .call(vec![each(from_err, to_err, leaf)?])
+                .call(vec![each(from_err, to_err, leaf, remade)?])
         });
     }
     // A `&mut` is the same place read as the other type: by Swift's cast where that makes each
@@ -207,8 +270,8 @@ pub(crate) fn recast(
                     .call(vec![Expression::Metatype(to.clone())]),
             );
         }
-        let read = recast(value.clone().member("value"), from, to, leaf)?;
-        let written = recast(Expression::name("written"), to, from, leaf)?;
+        let read = recast_through(value.clone().member("value"), from, to, leaf, remade)?;
+        let written = recast_through(Expression::name("written"), to, from, leaf, remade)?;
         return Some(Runtime::MutRef.value().call_with(vec![
             Argument {
                 label: Some("get".to_owned()),
@@ -233,7 +296,7 @@ pub(crate) fn recast(
             },
         ]));
     }
-    None
+    remade.remade(value, from, to, leaf)
 }
 
 /// Whether Swift's own cast makes each value of `from` one of `to`, where they differ at leaves:

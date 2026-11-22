@@ -44,6 +44,11 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         };
+        // An associated type of a bound of such a type the bound leaves open is held as `Any`
+        // too, which holds the impl's: one it fixes is what rustc reads it as.
+        if self.erased_member(trait_ref) {
+            return Some(erased_value());
+        }
         // A Swift protocol declares no associated type generic over parameters of its own:
         // generic code holds a value of one as `Any`, which the impl's witness gives the glue and
         // the witnesses of.
@@ -210,6 +215,19 @@ impl<'ir> SwiftCodegen<'ir> {
                 &associated_bound_member(StdAssociatedType::TryType.as_str(), 0),
                 Vec::new(),
             ));
+        }
+        // The bound of a type generic over parameters of its own is the enum its witness's
+        // requirement gives at the arguments a projection gives it, which the proof the body holds
+        // of it names.
+        if self.erased_member(trait_ref) {
+            let proven = self
+                .erased_proofs
+                .borrow()
+                .iter()
+                .find(|(proof, _)| proof.trait_ref == *trait_ref)
+                .cloned();
+            let (proof, span) = proven?;
+            return self.witness_type(&proof, span);
         }
         if let Type::Projection {
             trait_ref: inner,

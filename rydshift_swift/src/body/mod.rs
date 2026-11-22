@@ -137,6 +137,20 @@ pub(crate) struct Lowering<'ir, 'module> {
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
     pub(crate) fn new(module: &'module SwiftCodegen<'ir>, body: &'ir Body, item: SymbolId) -> Self {
+        // A projection of an associated type of an erased value's bound is the associated type
+        // of the witness the body's proof of that bound gives, which each projection of it is
+        // read through wherever the item's scope is.
+        {
+            let mut erased = module.erased_proofs.borrow_mut();
+            for proof in &body.erased {
+                if !erased
+                    .iter()
+                    .any(|(known, _)| known.trait_ref == proof.trait_ref)
+                {
+                    erased.push((proof.clone(), body.value.span));
+                }
+            }
+        }
         Lowering {
             module,
             body,

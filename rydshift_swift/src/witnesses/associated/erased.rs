@@ -105,7 +105,25 @@ impl SwiftCodegen<'_> {
         else {
             return false;
         };
-        self.erased_projection(trait_ref, associated)
+        self.erased_member(trait_ref)
+            || self
+                .erased_projection(trait_ref, associated)
+                .is_some_and(|(_, trait_only, _)| {
+                    self.bound_projected_witness(&trait_only).is_some()
+                })
+    }
+
+    /// Whether `trait_ref` is a bound of a value generic code holds as `Any` of an associated
+    /// type generic over parameters of its own, whose own associated types it holds as `Any` too.
+    pub(crate) fn erased_member(&self, trait_ref: &TraitRef) -> bool {
+        let Type::Projection {
+            trait_ref: held,
+            associated,
+        } = &trait_ref.self_ty
+        else {
+            return false;
+        };
+        self.erased_projection(held, associated)
             .is_some_and(|(_, trait_only, _)| self.bound_projected_witness(&trait_only).is_some())
     }
 

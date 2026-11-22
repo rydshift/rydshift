@@ -258,6 +258,11 @@ impl<'ir> CrateIndex<'ir> {
         self.adts.get(&symbol).copied()
     }
 
+    /// Each struct and enum of the crate's.
+    pub(crate) fn adts(&self) -> impl Iterator<Item = &'ir Adt> + '_ {
+        self.adts.values().copied()
+    }
+
     /// The Swift path of the namespace of the module `symbol` is declared in, from the module
     /// `krate` is generated in: for another crate's, that crate's Swift module first.
     fn namespace(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {

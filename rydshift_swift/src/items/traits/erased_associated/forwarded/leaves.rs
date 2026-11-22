@@ -1,0 +1,73 @@
+//! The leaves of a requirement's types that name a protocol's associated types: as the forwarding
+//! enum declares them and as the opened impl's witness does.
+
+use super::OPENED;
+use crate::swift::Type as SwiftType;
+
+/// `ty`, each of `names`, the associated types of a protocol, as `named` makes it.
+pub(super) fn renamed_leaves(
+    ty: &SwiftType,
+    names: &[String],
+    named: &impl Fn(&str) -> SwiftType,
+) -> SwiftType {
+    let each = |parts: &[SwiftType]| -> Vec<SwiftType> {
+        parts
+            .iter()
+            .map(|part| renamed_leaves(part, names, named))
+            .collect()
+    };
+    match ty {
+        SwiftType::Named { path, arguments } => match path.as_slice() {
+            [name] if arguments.is_empty() && names.contains(name) => named(name),
+            _ => SwiftType::Named {
+                path: path.clone(),
+                arguments: each(arguments),
+            },
+        },
+        SwiftType::Member {
+            base,
+            name,
+            arguments,
+        } if **base == SwiftType::Conforming && arguments.is_empty() && names.contains(name) => {
+            named(name)
+        }
+        SwiftType::Member {
+            base,
+            name,
+            arguments,
+        } => SwiftType::Member {
+            base: Box::new(renamed_leaves(base, names, named)),
+            name: name.clone(),
+            arguments: each(arguments),
+        },
+        SwiftType::Tuple(parts) => SwiftType::Tuple(each(parts)),
+        SwiftType::Metatype(inner) => {
+            SwiftType::Metatype(Box::new(renamed_leaves(inner, names, named)))
+        }
+        SwiftType::Existential(inner) => {
+            SwiftType::Existential(Box::new(renamed_leaves(inner, names, named)))
+        }
+        SwiftType::Function {
+            params,
+            throws,
+            output,
+        } => SwiftType::Function {
+            params: each(params),
+            throws: throws.clone(),
+            output: Box::new(renamed_leaves(output, names, named)),
+        },
+        SwiftType::Opaque(parts) => SwiftType::Opaque(each(parts)),
+        SwiftType::Conforming => SwiftType::Conforming,
+    }
+}
+
+/// Whether `ty` is an associated type of the opened witness.
+pub(super) fn opened(ty: &SwiftType) -> bool {
+    matches!(ty, SwiftType::Named { path, .. } if path.first().is_some_and(|root| root == OPENED))
+}
+
+/// Whether the leaves `from` and `to` of a requirement's type are one an associated type of the
+/// enum's and the other the opened witness's of the same, which Swift casts.
+pub(super) fn opened_leaf(from: &SwiftType, to: &SwiftType) -> bool {
+    opened(from) || opened(to)
+}

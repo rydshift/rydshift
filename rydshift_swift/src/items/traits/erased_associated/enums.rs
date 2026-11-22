@@ -132,6 +132,7 @@ impl SwiftCodegen<'_> {
                                 name: name.clone(),
                                 generics,
                                 requirements: witnesses.requirements.clone(),
+                                unfixed: None,
                             };
                             let forwarding = self.forwarded_members(
                                 declaration,
