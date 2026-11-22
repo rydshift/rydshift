@@ -48,21 +48,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let Some(part) = part.as_type() else {
                     continue;
                 };
+                // A part under a higher-ranked binder, as the object in `for<'a> fn(&'a dyn T)`,
+                // names that binder's lifetimes escaping; a method's proofs ask nothing of them.
+                let part = fold_regions(tcx, part, |region, binder| match region.kind() {
+                    RegionKind::ReBound(BoundVarIndexKind::Bound(debruijn), _)
+                        if debruijn >= binder =>
+                    {
+                        tcx.lifetimes.re_erased
+                    }
+                    _ => region,
+                });
                 match part.kind() {
                     TyKind::Dynamic(predicates, ..) => {
                         let Some(principal) = predicates.principal() else {
                             continue;
                         };
-                        // An object under a higher-ranked binder, as in `for<'a> fn(&'a dyn T)`,
-                        // names its lifetimes escaping; a method's proofs ask nothing of them.
-                        let part = fold_regions(tcx, part, |region, binder| match region.kind() {
-                            RegionKind::ReBound(BoundVarIndexKind::Bound(debruijn), _)
-                                if debruijn >= binder =>
-                            {
-                                tcx.lifetimes.re_erased
-                            }
-                            _ => region,
-                        });
                         if !walked.insert(part) {
                             continue;
                         }
