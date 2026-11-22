@@ -3,7 +3,7 @@
 
 use rydshift_ir::std_item::StdType;
 
-use crate::runtime::{LayoutName, Reading, Runtime};
+use crate::runtime::{Concurrency, LayoutName, Reading, Runtime};
 
 /// What the runtime's type is generic at.
 #[derive(Clone, Copy)]
@@ -124,23 +124,39 @@ pub(crate) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
         (StdType::LazyLock, Runtime::LazyCell, Holds::First),
         (StdType::Ref, Runtime::Ref, Holds::Arguments),
         (StdType::RefMut, Runtime::RefMut, Holds::Arguments),
-        (StdType::Mutex, Runtime::Mutex, Holds::Arguments),
-        (StdType::MutexGuard, Runtime::MutexGuard, Holds::Arguments),
-        (StdType::RwLock, Runtime::RwLock, Holds::Arguments),
+        (
+            StdType::Mutex,
+            Runtime::Concurrency(Concurrency::Mutex),
+            Holds::Arguments,
+        ),
+        (
+            StdType::MutexGuard,
+            Runtime::Concurrency(Concurrency::MutexGuard),
+            Holds::Arguments,
+        ),
+        (
+            StdType::RwLock,
+            Runtime::Concurrency(Concurrency::RwLock),
+            Holds::Arguments,
+        ),
         (
             StdType::RwLockReadGuard,
-            Runtime::RwLockReadGuard,
+            Runtime::Concurrency(Concurrency::RwLockReadGuard),
             Holds::Arguments,
         ),
         (
             StdType::RwLockWriteGuard,
-            Runtime::RwLockWriteGuard,
+            Runtime::Concurrency(Concurrency::RwLockWriteGuard),
             Holds::Arguments,
         ),
-        (StdType::PoisonError, Runtime::PoisonError, Holds::Arguments),
+        (
+            StdType::PoisonError,
+            Runtime::Concurrency(Concurrency::PoisonError),
+            Holds::Arguments,
+        ),
         (
             StdType::TryLockError,
-            Runtime::TryLockError,
+            Runtime::Concurrency(Concurrency::TryLockError),
             Holds::Arguments,
         ),
         (StdType::Instant, Runtime::Instant, Holds::Nothing),

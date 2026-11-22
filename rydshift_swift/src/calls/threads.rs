@@ -14,7 +14,7 @@ use super::cells::held;
 use super::proof_of;
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
-use crate::runtime::Runtime;
+use crate::runtime::{Concurrency, Runtime};
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 
@@ -31,7 +31,7 @@ impl<'ir> Lowering<'ir, '_> {
         // A thread's closure keeps the isolation of the code it is written in, which Swift does not
         // check where the runtime runs it: Rust's `Send` holds it to nothing bound to the main
         // thread, and only the main thread is given a `MainThread`.
-        let threads = || Runtime::Threads.value();
+        let threads = || Runtime::Concurrency(Concurrency::Threads).value();
         let mut values = self.operands(arguments.iter(), out)?;
         let owned = if matches!(
             function,
@@ -63,9 +63,10 @@ impl<'ir> Lowering<'ir, '_> {
                 threads().member("availableParallelism").call(Vec::new())
             }
             ThreadFunction::ThreadIdAsU64 => method(self, "asU64", rest)?,
-            ThreadFunction::BuilderNew => {
-                SwiftExpression::TypeName(Runtime::ThreadBuilder.ty(Vec::new())).call(Vec::new())
-            }
+            ThreadFunction::BuilderNew => SwiftExpression::TypeName(
+                Runtime::Concurrency(Concurrency::ThreadBuilder).ty(Vec::new()),
+            )
+            .call(Vec::new()),
             ThreadFunction::Current => threads().member("current").call(Vec::new()),
             ThreadFunction::Park => threads().member("park").call(Vec::new()),
             ThreadFunction::Sleep => threads().member("sleep").call(values),

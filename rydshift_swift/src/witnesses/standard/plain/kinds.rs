@@ -1,7 +1,7 @@
 //! The plain values of the standard library, by what their impls are.
 
 use super::super::super::Witnessed;
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{Concurrency, Reading, Runtime};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 
@@ -159,7 +159,7 @@ impl Plain {
             (
                 StdType::ThreadId,
                 library(
-                    Runtime::ThreadId,
+                    Runtime::Concurrency(Concurrency::ThreadId),
                     &[
                         DEBUG,
                         Witnessed::Clone,
@@ -171,30 +171,60 @@ impl Plain {
             ),
             (
                 StdType::Thread,
-                library(Runtime::RustThread, &[DEBUG, Witnessed::Clone]),
+                library(
+                    Runtime::Concurrency(Concurrency::RustThread),
+                    &[DEBUG, Witnessed::Clone],
+                ),
             ),
-            (StdType::Condvar, library(Runtime::Condvar, &[DEBUG])),
+            (
+                StdType::Condvar,
+                library(Runtime::Concurrency(Concurrency::Condvar), &[DEBUG]),
+            ),
             (
                 StdType::WaitTimeoutResult,
-                library(Runtime::WaitTimeoutResult, copied),
+                library(Runtime::Concurrency(Concurrency::WaitTimeoutResult), copied),
             ),
-            (StdType::Barrier, library(Runtime::Barrier, &[DEBUG])),
+            (
+                StdType::Barrier,
+                library(Runtime::Concurrency(Concurrency::Barrier), &[DEBUG]),
+            ),
             (
                 StdType::BarrierWaitResult,
-                library(Runtime::BarrierWaitResult, &[DEBUG]),
+                library(
+                    Runtime::Concurrency(Concurrency::BarrierWaitResult),
+                    &[DEBUG],
+                ),
             ),
             (
                 StdType::Sender,
-                generic(Runtime::Sender, &[DEBUG, Witnessed::Clone]),
+                generic(
+                    Runtime::Concurrency(Concurrency::Sender),
+                    &[DEBUG, Witnessed::Clone],
+                ),
             ),
             (
                 StdType::SyncSender,
-                generic(Runtime::SyncSender, &[DEBUG, Witnessed::Clone]),
+                generic(
+                    Runtime::Concurrency(Concurrency::SyncSender),
+                    &[DEBUG, Witnessed::Clone],
+                ),
             ),
-            (StdType::Receiver, generic(Runtime::Receiver, &[DEBUG])),
-            (StdType::SendError, holding(Runtime::SendError)),
-            (StdType::TrySendError, holding(Runtime::TrySendError)),
-            (StdType::RecvError, library(Runtime::RecvError, failure)),
+            (
+                StdType::Receiver,
+                generic(Runtime::Concurrency(Concurrency::Receiver), &[DEBUG]),
+            ),
+            (
+                StdType::SendError,
+                holding(Runtime::Concurrency(Concurrency::SendError)),
+            ),
+            (
+                StdType::TrySendError,
+                holding(Runtime::Concurrency(Concurrency::TrySendError)),
+            ),
+            (
+                StdType::RecvError,
+                library(Runtime::Concurrency(Concurrency::RecvError), failure),
+            ),
             (
                 StdType::BorrowError,
                 library(Runtime::BorrowError, &[DEBUG, DISPLAY]),
@@ -205,17 +235,17 @@ impl Plain {
             ),
             (
                 StdType::TryRecvError,
-                library(Runtime::TryRecvError, failure),
+                library(Runtime::Concurrency(Concurrency::TryRecvError), failure),
             ),
             (
                 StdType::RecvTimeoutError,
-                library(Runtime::RecvTimeoutError, failure),
+                library(Runtime::Concurrency(Concurrency::RecvTimeoutError), failure),
             ),
             (StdType::Atomic, Plain::Atomic),
             (
                 StdType::AtomicOrdering,
                 library(
-                    Runtime::AtomicOrdering,
+                    Runtime::Concurrency(Concurrency::AtomicOrdering),
                     &[
                         DEBUG,
                         Witnessed::Clone,
@@ -229,7 +259,10 @@ impl Plain {
                 StdType::IoError,
                 library(Runtime::IoError, &[DEBUG, DISPLAY]),
             ),
-            (StdType::AccessError, library(Runtime::AccessError, failure)),
+            (
+                StdType::AccessError,
+                library(Runtime::Concurrency(Concurrency::AccessError), failure),
+            ),
             (StdType::IpAddr, library(Runtime::IpAddr, ADDRESS)),
             (StdType::Ipv4Addr, library(Runtime::Ipv4Addr, ADDRESS)),
             (StdType::Ipv6Addr, library(Runtime::Ipv6Addr, ADDRESS)),

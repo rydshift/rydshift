@@ -9,7 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Concurrency, Runtime};
 use crate::swift::{Relation, Requirement};
 
 impl SwiftCodegen<'_> {
@@ -29,7 +29,7 @@ impl SwiftCodegen<'_> {
         Some(vec![Requirement {
             left: self.swift_type(&bound.self_ty, Some(span))?,
             relation: Relation::Conforms,
-            right: Runtime::RustAtomicValue.ty(Vec::new()),
+            right: Runtime::Concurrency(Concurrency::RustAtomicValue).ty(Vec::new()),
         }])
     }
 }

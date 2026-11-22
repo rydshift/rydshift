@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 
 use super::super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Concurrency, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types::yielded;
 
@@ -47,8 +47,11 @@ impl SwiftCodegen<'_> {
         // a message drops those the standard library drops.
         if let Some((name, message)) = received(ty) {
             return Some(
-                runtime_type(Runtime::Receiver, vec![swift(message)?])
-                    .member(name, vec![self.drop_glue_type(message, span)?]),
+                runtime_type(
+                    Runtime::Concurrency(Concurrency::Receiver),
+                    vec![swift(message)?],
+                )
+                .member(name, vec![self.drop_glue_type(message, span)?]),
             );
         }
         match ty {

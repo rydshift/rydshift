@@ -16,7 +16,7 @@ use super::standard_names::{assert_kind_condition, comparison, ordering_case, ta
 use crate::body::Lowering;
 use crate::body::patterns::Matched;
 use crate::calls::fmt::alignment_case;
-use crate::runtime::Runtime;
+use crate::runtime::{Concurrency, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -167,7 +167,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(Runtime::Alignment.value().member(alignment_case(*align)))
             }
             StdConstructor::AtomicOrdering(ordering) => Some(
-                Runtime::AtomicOrdering
+                Runtime::Concurrency(Concurrency::AtomicOrdering)
                     .value()
                     .member(memory_ordering_case(*ordering)),
             ),
@@ -348,7 +348,7 @@ impl<'ir> Lowering<'ir, '_> {
                     operator: "==",
                     lhs: Box::new(place),
                     rhs: Box::new(
-                        Runtime::AtomicOrdering
+                        Runtime::Concurrency(Concurrency::AtomicOrdering)
                             .value()
                             .member(memory_ordering_case(*ordering)),
                     ),

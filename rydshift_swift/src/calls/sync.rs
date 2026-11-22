@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 use super::iterators::owning::Called as ClosureCall;
 use super::library::called::{Called, Panics};
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{Concurrency, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
 
@@ -42,7 +42,13 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let (called, panics) = match function {
-            SyncFunction::CondvarNew => return Some(Runtime::Condvar.value().call(Vec::new())),
+            SyncFunction::CondvarNew => {
+                return Some(
+                    Runtime::Concurrency(Concurrency::Condvar)
+                        .value()
+                        .call(Vec::new()),
+                );
+            }
             // A wait panics where Rust's does: with a mutex other than the one it first waited with.
             SyncFunction::CondvarWait => (Called::Method("wait"), Panics::May),
             SyncFunction::CondvarWaitWhile => {
@@ -59,7 +65,11 @@ impl<'ir> Lowering<'ir, '_> {
             SyncFunction::WaitTimeoutResultTimedOut => (Called::Method("timedOut"), Panics::Never),
             SyncFunction::BarrierNew => {
                 let values = self.operands(arguments.iter(), out)?;
-                return Some(Runtime::Barrier.value().call(values));
+                return Some(
+                    Runtime::Concurrency(Concurrency::Barrier)
+                        .value()
+                        .call(values),
+                );
             }
             SyncFunction::BarrierWait => (Called::Method("wait"), Panics::Never),
             SyncFunction::BarrierWaitResultIsLeader => (Called::Method("isLeader"), Panics::Never),
@@ -128,7 +138,8 @@ impl<'ir> Lowering<'ir, '_> {
         let message_drop = self.glue_drop(message, span)?;
         let mut values = self.operands(arguments.iter(), out)?;
         values.extend(message_drop);
-        let receiver = Runtime::Receiver.ty(vec![self.ty(message, span)?]);
+        let receiver =
+            Runtime::Concurrency(Concurrency::Receiver).ty(vec![self.ty(message, span)?]);
         Some(
             SwiftExpression::TypeName(receiver)
                 .member(made_by)

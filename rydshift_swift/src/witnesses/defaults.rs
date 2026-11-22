@@ -11,7 +11,7 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{Concurrency, Reading, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
@@ -85,7 +85,7 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::DefaultHasher, _) => named(Runtime::DefaultHasher),
             Type::Std(StdType::RandomState, _) => named(Runtime::RandomState),
             Type::Std(StdType::ExitCode, _) => named(Runtime::ExitCode),
-            Type::Std(StdType::Condvar, _) => named(Runtime::Condvar),
+            Type::Std(StdType::Condvar, _) => named(Runtime::Concurrency(Concurrency::Condvar)),
             // A box or an `Rc` of a `str` or a slice holds an empty one, which no bound makes.
             Type::Std(StdType::Box | StdType::Rc, held) if held.first() == Some(&Type::Str) => self
                 .swift_type(ty, Some(span))?

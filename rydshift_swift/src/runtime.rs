@@ -2,6 +2,7 @@
 
 mod c_text;
 pub(crate) mod cancellation;
+mod concurrency;
 mod conversion;
 pub(crate) mod island;
 mod layouts;
@@ -14,6 +15,7 @@ mod tries;
 mod viewed;
 
 pub(crate) use c_text::CText;
+pub(crate) use concurrency::Concurrency;
 pub(crate) use conversion::Conversion;
 pub(crate) use layouts::LayoutName;
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
@@ -205,8 +207,6 @@ pub(crate) enum Runtime {
     MutableReference,
     MutSlice,
     Memory,
-    Mutex,
-    MutexGuard,
     OnMainActor,
     Option,
     OrdWitness,
@@ -308,11 +308,6 @@ pub(crate) enum Runtime {
     RefCell,
     RefMut,
     Weak,
-    PoisonError,
-    RwLock,
-    RwLockReadGuard,
-    RwLockWriteGuard,
-    TryLockError,
     Bound,
     Cow,
     OwnedClone,
@@ -350,6 +345,7 @@ pub(crate) enum Runtime {
     BorrowWitness,
     BorrowedThrough,
     CharFromByte,
+    Concurrency(Concurrency),
     Conversion(Conversion),
     Reading(Reading),
     Viewed(Viewed),
@@ -469,32 +465,8 @@ pub(crate) enum Runtime {
     IslandHandle,
     IslandReader,
     IslandWriter,
-    Threads,
-    JoinHandle,
-    ScopedJoinHandle,
-    ThreadScope,
-    ThreadBuilder,
-    RustThread,
-    ThreadId,
-    LocalKey,
     PanicHookInfo,
-    Condvar,
-    WaitTimeoutResult,
-    Barrier,
-    BarrierWaitResult,
-    Sender,
-    SyncSender,
-    Receiver,
-    SendError,
-    TrySendError,
-    RecvError,
-    TryRecvError,
-    RecvTimeoutError,
-    RustAtomic,
-    RustAtomicValue,
-    AtomicOrdering,
     IoError,
-    AccessError,
 }
 
 #[cfg(test)]

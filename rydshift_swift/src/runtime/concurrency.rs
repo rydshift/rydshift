@@ -1,0 +1,76 @@
+//! The runtime's threads, the locks, channels and atomics they share, and what each of them
+//! fails with (`thread/`, `sync/`).
+
+/// A declaration of the runtime's threads and their synchronization.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Concurrency {
+    Threads,
+    JoinHandle,
+    ScopedJoinHandle,
+    ThreadScope,
+    ThreadBuilder,
+    RustThread,
+    ThreadId,
+    LocalKey,
+    AccessError,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+    RwLock,
+    RwLockReadGuard,
+    RwLockWriteGuard,
+    TryLockError,
+    Condvar,
+    WaitTimeoutResult,
+    Barrier,
+    BarrierWaitResult,
+    Sender,
+    SyncSender,
+    Receiver,
+    SendError,
+    TrySendError,
+    RecvError,
+    TryRecvError,
+    RecvTimeoutError,
+    RustAtomic,
+    RustAtomicValue,
+    AtomicOrdering,
+}
+
+impl Concurrency {
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            Self::Threads => "Threads",
+            Self::JoinHandle => "JoinHandle",
+            Self::ScopedJoinHandle => "ScopedJoinHandle",
+            Self::ThreadScope => "ThreadScope",
+            Self::ThreadBuilder => "ThreadBuilder",
+            Self::RustThread => "RustThread",
+            Self::ThreadId => "ThreadId",
+            Self::LocalKey => "LocalKey",
+            Self::AccessError => "AccessError",
+            Self::Mutex => "Mutex",
+            Self::MutexGuard => "MutexGuard",
+            Self::PoisonError => "PoisonError",
+            Self::RwLock => "RwLock",
+            Self::RwLockReadGuard => "RwLockReadGuard",
+            Self::RwLockWriteGuard => "RwLockWriteGuard",
+            Self::TryLockError => "TryLockError",
+            Self::Condvar => "Condvar",
+            Self::WaitTimeoutResult => "WaitTimeoutResult",
+            Self::Barrier => "Barrier",
+            Self::BarrierWaitResult => "BarrierWaitResult",
+            Self::Sender => "Sender",
+            Self::SyncSender => "SyncSender",
+            Self::Receiver => "Receiver",
+            Self::SendError => "SendError",
+            Self::TrySendError => "TrySendError",
+            Self::RecvError => "RecvError",
+            Self::TryRecvError => "TryRecvError",
+            Self::RecvTimeoutError => "RecvTimeoutError",
+            Self::RustAtomic => "RustAtomic",
+            Self::RustAtomicValue => "RustAtomicValue",
+            Self::AtomicOrdering => "AtomicOrdering",
+        }
+    }
+}

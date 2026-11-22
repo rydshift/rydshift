@@ -10,7 +10,7 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::library::called::{Called, Panics};
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{Concurrency, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 
@@ -37,7 +37,7 @@ impl<'ir> Lowering<'ir, '_> {
             // A fence panics where Rust's does: of `Relaxed`.
             AtomicFunction::Fence => {
                 return self.runtime_call(
-                    Called::Made(Runtime::AtomicOrdering, "fence"),
+                    Called::Made(Runtime::Concurrency(Concurrency::AtomicOrdering), "fence"),
                     Panics::May,
                     arguments,
                     span,
@@ -46,7 +46,10 @@ impl<'ir> Lowering<'ir, '_> {
             }
             AtomicFunction::CompilerFence => {
                 return self.runtime_call(
-                    Called::Made(Runtime::AtomicOrdering, "compilerFence"),
+                    Called::Made(
+                        Runtime::Concurrency(Concurrency::AtomicOrdering),
+                        "compilerFence",
+                    ),
                     Panics::May,
                     arguments,
                     span,
@@ -58,7 +61,8 @@ impl<'ir> Lowering<'ir, '_> {
         let held = self.atomic_value(method, arguments, span)?;
         match lowered(method) {
             Lowered::Made => {
-                let atomic = Runtime::RustAtomic.ty(vec![self.ty(held, span)?]);
+                let atomic =
+                    Runtime::Concurrency(Concurrency::RustAtomic).ty(vec![self.ty(held, span)?]);
                 let values = self.operands(arguments.iter(), out)?;
                 Some(SwiftExpression::TypeName(atomic).call(values))
             }
