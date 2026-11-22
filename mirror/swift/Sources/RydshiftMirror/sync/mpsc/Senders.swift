@@ -2,15 +2,15 @@
 /// of one is an object of its own, which its drop gives up.
 public final class Sender<T>: @unchecked Sendable {
     // Its one field is a constant; Rust's `Send` bound on `T` is what lets it cross threads.
-    let core: ChannelCore<T>
+    let end: ChannelEnd<T>
 
-    init(_ core: ChannelCore<T>) {
-        self.core = core
+    init(_ end: ChannelEnd<T>) {
+        self.end = end
     }
 
     /// `Sender::send`: the message given back where the receiver is gone.
     public func send(_ message: T) -> RustResult<(), SendError<T>> {
-        switch core.send(message, core.waitNever) {
+        switch end.send(message, .never) {
         case .sent: return .ok(())
         // A list always has room, so a send only fails where nothing will receive.
         case .disconnected(let message), .unready(let message): return .err(SendError(message))
@@ -19,13 +19,13 @@ public final class Sender<T>: @unchecked Sendable {
 
     /// `Clone::clone`: another sender of the channel.
     public func cloned() -> Sender<T> {
-        core.acquireSender()
-        return Sender(core)
+        end.acquireSender()
+        return Sender(end)
     }
 
     /// The drop: once no sender is left, a receive that waits ends.
     public func drop() throws(Panic) {
-        core.releaseSender()
+        end.releaseSender()
     }
 
     public enum Clone: CloneWitness {
@@ -47,16 +47,16 @@ public final class Sender<T>: @unchecked Sendable {
 /// room, for the receive that takes each message.
 public final class SyncSender<T>: @unchecked Sendable {
     // Its one field is a constant; Rust's `Send` bound on `T` is what lets it cross threads.
-    let core: ChannelCore<T>
+    let end: ChannelEnd<T>
 
-    init(_ core: ChannelCore<T>) {
-        self.core = core
+    init(_ end: ChannelEnd<T>) {
+        self.end = end
     }
 
     /// `SyncSender::send`: waits as long as it must, and gives the message back where the
     /// receiver is gone.
     public func send(_ message: T) -> RustResult<(), SendError<T>> {
-        switch core.send(message, core.waitForever) {
+        switch end.send(message, .forever) {
         case .sent: return .ok(())
         // A send that waits as long as it must is never given up.
         case .disconnected(let message), .unready(let message): return .err(SendError(message))
@@ -65,7 +65,7 @@ public final class SyncSender<T>: @unchecked Sendable {
 
     /// `SyncSender::try_send`: the message given back where the channel has no room for it now.
     public func trySend(_ message: T) -> RustResult<(), TrySendError<T>> {
-        switch core.send(message, core.waitNever) {
+        switch end.send(message, .never) {
         case .sent: return .ok(())
         case .disconnected(let message): return .err(.Disconnected(message))
         case .unready(let message): return .err(.Full(message))
@@ -74,13 +74,13 @@ public final class SyncSender<T>: @unchecked Sendable {
 
     /// `Clone::clone`: another sender of the channel.
     public func cloned() -> SyncSender<T> {
-        core.acquireSender()
-        return SyncSender(core)
+        end.acquireSender()
+        return SyncSender(end)
     }
 
     /// The drop: once no sender is left, a receive that waits ends.
     public func drop() throws(Panic) {
-        core.releaseSender()
+        end.releaseSender()
     }
 
     public enum Clone: CloneWitness {

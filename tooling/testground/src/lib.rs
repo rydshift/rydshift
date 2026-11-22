@@ -110,6 +110,7 @@ pub mod heaps;
 pub mod held_callables;
 pub mod held_crossings;
 pub mod held_objects;
+pub mod held_standards;
 pub mod holding_objects;
 pub mod impl_choice;
 pub mod index_bounds;

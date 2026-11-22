@@ -139,6 +139,13 @@ impl SwiftCodegen<'_> {
             Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
                 parts.iter().any(otherwise)
             }
+            // An object is written of its trait's arguments and the types it binds, as an
+            // iterator's of what it yields.
+            Type::TraitObject(object) => object
+                .arguments
+                .iter()
+                .chain(object.associated.iter().map(|(_, bound)| bound))
+                .any(otherwise),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -147,7 +154,6 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Projection { .. }
-            | Type::TraitObject(_)
             | Type::Host(_) => false,
         }
     }

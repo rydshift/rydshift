@@ -7,7 +7,7 @@ use rydshift_ir::std_item::StdType;
 use crate::runtime::Runtime;
 
 /// The runtime's type of `std_type`, where it is a type of threads.
-pub(super) fn threaded(std_type: StdType) -> Option<Runtime> {
+pub(crate) fn threaded(std_type: StdType) -> Option<Runtime> {
     [
         (StdType::JoinHandle, Runtime::JoinHandle),
         (StdType::ScopedJoinHandle, Runtime::ScopedJoinHandle),

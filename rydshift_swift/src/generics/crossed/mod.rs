@@ -2,8 +2,9 @@
 //! holds what the call instantiates it at otherwise. It crosses the call as the side it reaches
 //! holds it: an argument is made the callee's and what the call gives the caller's, part by part.
 //! What the callee holds a type as is `types.rs`, how a function value crosses `functions.rs`, a
-//! struct `adts.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, and
-//! what Swift writes alike on both sides `alike.rs`.
+//! struct `adts.rs`, a type of the standard library's `standard.rs`, an iterator `iterators.rs`, a
+//! range, an io adapter or a guard `adapters.rs`, a pointer, cell or lock `shared.rs`, a place
+//! handed `inout` `inout.rs`, and what Swift writes alike on both sides `alike.rs`.
 
 pub(super) mod adapters;
 pub(crate) mod adts;
@@ -362,6 +363,13 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Adt(..) => self.crossed_struct(value, declared, instantiation, toward, span, out),
             Type::Std(..) => {
                 self.crossed_standard(value, declared, instantiation, toward, span, out)
+            }
+            // An object of an iterator trait is the runtime's `Iter`, which crosses as a view.
+            Type::TraitObject(_)
+                if let Some(crossed) =
+                    self.crossed_iterator(&value, declared, instantiation, toward, span) =>
+            {
+                crossed
             }
             // What Swift writes alike on both sides crosses as itself.
             Type::Projection { .. } | Type::TraitObject(_)

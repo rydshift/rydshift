@@ -106,27 +106,64 @@ final class ThreadPacket<T>: @unchecked Sendable {
     }
 }
 
-/// `thread::JoinHandle<T>`: the thread, and what its join gives.
+/// `thread::JoinHandle<T>`: the thread, and what its join gives: its packet's outcome, or, for a
+/// handle that crosses a call to generic code holding what the thread gives otherwise, the
+/// caller's outcome crossed.
 public struct JoinHandle<T> {
-    let packet: ThreadPacket<T>
+    let joined: () -> ThreadOutcome<T>?
+    let finished: () -> Swift.Bool
+    let detached: () -> Void
     /// `JoinHandle::thread`.
     public let thread: RustThread
+
+    init(packet: ThreadPacket<T>, thread: RustThread) {
+        joined = packet.join
+        finished = { packet.isFinished }
+        detached = packet.detach
+        self.thread = thread
+    }
+
+    init(
+        joined: @escaping () -> ThreadOutcome<T>?, finished: @escaping () -> Swift.Bool,
+        detached: @escaping () -> Void, thread: RustThread
+    ) {
+        self.joined = joined
+        self.finished = finished
+        self.detached = detached
+        self.thread = thread
+    }
 
     /// `JoinHandle::join`: waits for the thread to end, and gives what its closure gave, or the
     /// payload of the panic that ended it.
     @discardableResult
     public func join() -> RustResult<T, Box<DynAny>> {
-        Threads.joined(packet.join())
+        Threads.joined(joined())
     }
 
     /// `JoinHandle::is_finished`.
     public func isFinished() -> Swift.Bool {
-        packet.isFinished
+        finished()
     }
 
     /// The drop of a handle of a thread whose value has glue.
     public func drop() {
-        packet.detach()
+        detached()
+    }
+
+    /// `JoinHandle<T>` as generic code that holds what the thread gives otherwise holds it: a
+    /// handle of the same thread, whose join gives what this one's would, crossed by `toward`.
+    /// Unjoined, the thread's value is dropped as this one's would be.
+    public func crossed<Other>(_ toward: @escaping (T) -> Other) -> JoinHandle<Other> {
+        let joined = self.joined
+        return JoinHandle<Other>(
+            joined: { () -> ThreadOutcome<Other>? in
+                switch joined() {
+                case .some(.returned(let value)): .returned(toward(value))
+                case .some(.panicked(let panic)): .panicked(panic)
+                case .none: nil
+                }
+            },
+            finished: finished, detached: detached, thread: thread)
     }
 }
 

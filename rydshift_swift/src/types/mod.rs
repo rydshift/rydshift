@@ -5,8 +5,8 @@ mod copied;
 pub(crate) use copied::holds_remade;
 pub(crate) mod iterators;
 mod passed;
-mod plain;
-mod threads;
+pub(crate) mod plain;
+pub(crate) mod threads;
 mod written;
 
 use rydshift_ir::call::TraitId;

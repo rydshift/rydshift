@@ -7,7 +7,7 @@ use crate::runtime::{Reading, Runtime};
 
 /// What the runtime's type is generic at.
 #[derive(Clone, Copy)]
-pub(super) enum Holds {
+pub(crate) enum Holds {
     /// Each of the Rust type's arguments.
     Arguments,
     /// Its first: what a lazy cell makes, beside the closure it is a value of.
@@ -16,7 +16,7 @@ pub(super) enum Holds {
 }
 
 /// The runtime's type of `std_type`, and what it is generic at, where it is one of these.
-pub(super) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
+pub(crate) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
     [
         (StdType::FmtError, Runtime::FmtError, Holds::Nothing),
         (StdType::Layout, Runtime::RustLayout, Holds::Nothing),

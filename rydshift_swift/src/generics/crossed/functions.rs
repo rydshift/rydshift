@@ -1,5 +1,6 @@
 //! A function value crossing a call, and a `&mut` of a place that holds one.
 
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
@@ -13,8 +14,9 @@ use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl Lowering<'_, '_> {
-    /// `value`, a function value of `declared`, as one of the side `toward`: a function that
-    /// crosses what it is handed back, calls `value` with it and crosses what it gives.
+    /// `value`, a function value of `declared`, or a box of one, as one of the side `toward`: a
+    /// function that crosses what it is handed back, calls `value` with it and crosses what it
+    /// gives.
     pub(super) fn crossed_function(
         &mut self,
         value: SwiftExpression,
@@ -31,6 +33,17 @@ impl Lowering<'_, '_> {
                 caller,
                 ..
             } => (params.clone(), (**output).clone(), caller.tracks()),
+            // A box of a function, as a `dyn Fn` is held, is the `Owning` of it on both sides.
+            Type::Std(StdType::Box, held)
+                if let Some(Type::Function {
+                    params,
+                    output,
+                    caller,
+                    ..
+                }) = held.first() =>
+            {
+                (params.clone(), (**output).clone(), caller.tracks())
+            }
             Type::Parameter(param) => {
                 let Some(erased) = instantiation
                     .erased

@@ -11,6 +11,8 @@ use crate::SwiftCodegen;
 use crate::generics::callables::ErasedAs;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
+use crate::types::plain::{Holds, plain};
+use crate::types::threads::threaded;
 
 impl SwiftCodegen<'_> {
     /// The Swift type the callee holds a value of `declared`, a type of its own, as.
@@ -102,52 +104,63 @@ impl SwiftCodegen<'_> {
             // A `MaybeUninit` holds its value once one is written into it.
             Type::Std(StdType::Option | StdType::MaybeUninit, parts) => Some(SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: each(parts.get(..1).unwrap_or_default())?,
+                arguments: each(first(parts))?,
             }),
             Type::Std(StdType::Result | StdType::ControlFlow, parts) => {
                 Some(Runtime::RustResult.ty(each(parts)?))
             }
-            Type::Std(StdType::Poll, parts) => {
-                Some(Runtime::Poll.ty(each(parts.get(..1).unwrap_or_default())?))
-            }
+            Type::Std(StdType::Poll, parts) => Some(Runtime::Poll.ty(each(first(parts))?)),
             Type::Std(StdType::Bound, parts) => Some(Runtime::Bound.ty(each(parts)?)),
-            Type::Std(StdType::LazyCell | StdType::LazyLock, parts) => {
-                Some(Runtime::LazyCell.ty(each(parts.get(..1).unwrap_or_default())?))
-            }
-            Type::Std(..) if let Some(class) = self.iterator_class(declared) => {
+            Type::Std(..) | Type::TraitObject(_)
+                if let Some(class) = self.iterator_class(declared) =>
+            {
                 Some(class.runtime.ty(each(&class.parts)?))
             }
-            Type::Std(StdType::Vec, parts) => Some(Runtime::Vec.ty(each(parts)?)),
-            Type::Std(StdType::VecDeque, parts) => Some(Runtime::VecDeque.ty(each(parts)?)),
-            Type::Std(StdType::HashMap, parts) => Some(Runtime::HashMap.ty(each(parts)?)),
-            Type::Std(StdType::Rc, parts) => Some(Runtime::Rc.ty(each(parts)?)),
-            Type::Std(StdType::Weak, parts) => Some(Runtime::Weak.ty(each(parts)?)),
-            Type::Std(StdType::Cell, parts) => Some(Runtime::Cell.ty(each(parts)?)),
-            Type::Std(StdType::RefCell, parts) => Some(Runtime::RefCell.ty(each(parts)?)),
-            Type::Std(StdType::Mutex, parts) => Some(Runtime::Mutex.ty(each(parts)?)),
-            Type::Std(StdType::RwLock, parts) => Some(Runtime::RwLock.ty(each(parts)?)),
+            Type::Std(StdType::Vec, parts) => Some(Runtime::Vec.ty(each(first(parts))?)),
             Type::Std(StdType::Pin | StdType::ManuallyDrop | StdType::UnsafeCell, parts)
                 if let Some(held) = parts.first() =>
             {
                 self.callee_type(held, instantiation, span)
             }
+            // A box of a function is the runtime's `Owning` of what the callee calls it with.
             Type::Std(StdType::Box, parts)
-                if parts
-                    .first()
-                    .is_some_and(|held| self.callable_signature(held).is_none()) =>
+                if let Some(Type::Function {
+                    params,
+                    output,
+                    caller,
+                    ..
+                }) = parts.first() =>
             {
-                Some(Runtime::Box.ty(each(parts.get(..1).unwrap_or_default())?))
+                let mut held = each(params)?;
+                if caller.tracks() {
+                    held.push(Runtime::Location.ty(Vec::new()));
+                    held.push(Runtime::Location.ty(Vec::new()));
+                }
+                held.push(self.callee_type(output, instantiation, span)?);
+                Some(Runtime::Owning.ty(held))
             }
+            Type::Std(StdType::Box, parts)
+                if let Some(Type::Parameter(param)) = parts.first()
+                    && let Some(erased) = instantiation
+                        .erased
+                        .iter()
+                        .find(|erased| erased.param == *param) =>
+            {
+                let mut held = each(&erased.params)?;
+                if erased.located {
+                    held.push(Runtime::Location.ty(Vec::new()));
+                    held.push(Runtime::Location.ty(Vec::new()));
+                }
+                held.push(self.callee_type(&erased.output, instantiation, span)?);
+                Some(Runtime::Owning.ty(held))
+            }
+            Type::Std(StdType::Box, parts) => Some(Runtime::Box.ty(each(first(parts))?)),
             Type::Std(StdType::Reverse, parts) => Some(Runtime::Reverse.ty(each(parts)?)),
             Type::Std(StdType::AssertUnwindSafe, parts)
                 if !crate::types::erased_assertion(declared) =>
             {
                 Some(Runtime::AssertUnwindSafe.ty(each(parts)?))
             }
-            Type::Std(StdType::OnceCell | StdType::OnceLock, parts) => {
-                Some(Runtime::OnceCell.ty(each(parts)?))
-            }
-            Type::Std(StdType::LinkedList, parts) => Some(Runtime::LinkedList.ty(each(parts)?)),
             // A `Cow` borrows what its first argument is, and owns what its second is.
             Type::Std(StdType::Cow, parts) if let [borrowed, owned] = parts.as_slice() => {
                 let lent = Type::Reference {
@@ -159,7 +172,28 @@ impl SwiftCodegen<'_> {
                     self.callee_type(owned, instantiation, span)?,
                 ]))
             }
-            Type::Std(StdType::BTreeMap, parts) => Some(Runtime::BTreeMap.ty(each(parts)?)),
+            // A range of what holds a closure is never stepped, and is a value.
+            Type::Std(StdType::Range, parts) => Some(Runtime::ValueRange.ty(each(parts)?)),
+            Type::Std(StdType::RangeInclusive, parts) => {
+                Some(Runtime::ValueRangeInclusive.ty(each(parts)?))
+            }
+            Type::Std(StdType::RangeFrom, parts) => Some(Runtime::ValueRangeFrom.ty(each(parts)?)),
+            Type::Std(StdType::RangeTo, parts) => Some(Runtime::RustRangeTo.ty(each(parts)?)),
+            Type::Std(StdType::RangeToInclusive, parts) => {
+                Some(Runtime::RustRangeToInclusive.ty(each(parts)?))
+            }
+            Type::Std(StdType::HashEntry(_), parts) => Some(Runtime::HashEntry.ty(each(parts)?)),
+            Type::Std(StdType::BTreeEntry(_), parts) => Some(Runtime::BTreeEntry.ty(each(parts)?)),
+            Type::Std(standard, parts) if let Some((runtime, holds)) = plain(*standard) => {
+                Some(runtime.ty(match holds {
+                    Holds::Arguments => each(parts)?,
+                    Holds::First => each(first(parts))?,
+                    Holds::Nothing => Vec::new(),
+                }))
+            }
+            Type::Std(standard, parts) if let Some(runtime) = threaded(*standard) => {
+                Some(runtime.ty(each(first(parts))?))
+            }
             Type::Slice(element) => Some(SwiftType::Named {
                 path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
                 arguments: vec![self.callee_type(element, instantiation, span)?],
@@ -263,4 +297,9 @@ impl SwiftCodegen<'_> {
         };
         owns || self.is_owning(&instantiation.instantiated(declared))
     }
+}
+
+/// The first of `parts`, what a type written of no more than what it holds is generic at.
+fn first(parts: &[Type]) -> &[Type] {
+    parts.get(..1).unwrap_or_default()
 }

@@ -347,6 +347,7 @@ pub mod iterator_drops;
 pub mod iterator_opaque_adapter;
 pub mod partial_moves;
 pub mod projected_drops;
+pub mod standard_holders;
 pub mod trait_bounds;
 pub mod trait_concrete_bounds;
 pub mod vec_slices;

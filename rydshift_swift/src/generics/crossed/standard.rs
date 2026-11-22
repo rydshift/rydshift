@@ -90,6 +90,12 @@ impl Lowering<'_, '_> {
                 )?;
                 Some(Runtime::Box.value().call(vec![held_value]))
             }
+            // A box of a function, as a `dyn Fn` is held, crosses as the function.
+            Type::Std(StdType::Box, parts)
+                if matches!(parts.first(), Some(Type::Function { .. })) =>
+            {
+                self.crossed_function(value, declared, instantiation, toward, span, out)
+            }
             Type::Std(StdType::Reverse, parts) if let Some(held) = parts.first() => {
                 let held_value =
                     self.crossed(value.member("_0"), held, instantiation, toward, span, out)?;
@@ -159,7 +165,34 @@ impl Lowering<'_, '_> {
                     mapped.member("mapErr").call(vec![errs.clone()]),
                 ))
             }
-
+            // A lock's poison, a send that failed and what a thread will give hold what they hold
+            // crossed: a thread's, as its join gives it.
+            Type::Std(
+                StdType::PoisonError
+                | StdType::TryLockError
+                | StdType::SendError
+                | StdType::TrySendError,
+                parts,
+            ) if let Some(held) = parts.first() => {
+                let each = self.crossing(held, instantiation, toward, span)?;
+                Some(tried_where(
+                    &each,
+                    value.member("crossed").call(vec![each.clone()]),
+                ))
+            }
+            Type::Std(StdType::JoinHandle | StdType::ScopedJoinHandle, parts)
+                if let Some(held) = parts.first() =>
+            {
+                let there = self.placed_crossing(held, instantiation, toward, span)?;
+                Some(value.member("crossed").call(vec![there]))
+            }
+            // A channel's end is a view of the caller's, which sends each message crossed back
+            // and receives each crossed.
+            Type::Std(StdType::Sender | StdType::SyncSender | StdType::Receiver, parts)
+                if let Some(held) = parts.first() =>
+            {
+                self.crossed_placed(value, held, instantiation, toward, span)
+            }
             // A lazy cell is made again of what it holds, and one not yet made of a closure that
             // forces the original's.
             Type::Std(StdType::LazyCell | StdType::LazyLock, parts)

@@ -37,9 +37,15 @@ impl IteratorClass {
 
 impl SwiftCodegen<'_> {
     /// The runtime class that holds `ty`, where it is an iterator of the standard library's held
-    /// as a class generic at what it yields or at what its sources yield. A `char`'s and a
-    /// string's own iterators, which yield what no closure is, come before it.
+    /// as a class generic at what it yields or at what its sources yield, or an object of an
+    /// iterator trait, which is the runtime's `Iter`. A `char`'s and a string's own iterators,
+    /// which yield what no closure is, come before it.
     pub(crate) fn iterator_class(&self, ty: &Type) -> Option<IteratorClass> {
+        if let Type::TraitObject(object) = ty {
+            return object
+                .iterator_item()
+                .map(|item| IteratorClass::of(Runtime::Iter, &[item]));
+        }
         let Type::Std(standard, arguments) = ty else {
             return None;
         };

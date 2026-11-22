@@ -108,3 +108,20 @@ extension DebugStruct {
             { () throws(Panic) in release() })
     }
 }
+
+extension PoisonError {
+    /// `PoisonError<T>` as generic code that holds what it holds otherwise holds it.
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> PoisonError<Other> {
+        PoisonError<Other>(try crossing(guarded))
+    }
+}
+
+extension TryLockError {
+    /// `TryLockError<T>` as generic code that holds what its poison holds otherwise holds it.
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> TryLockError<Other> {
+        switch self {
+        case .poisoned(let error): .poisoned(try error.crossed(crossing))
+        case .wouldBlock: .wouldBlock
+        }
+    }
+}
