@@ -4,6 +4,8 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
@@ -399,7 +401,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 values,
             ),
             // Any other type is parsed by its own `FromStr`: one of the program's, one generic
-            // code is handed, and `bool`, `char` and `String`, whose records the runtime has.
+            // code is handed, and `bool`, `char`, `String`, a `CString` and the buffers of
+            // operating-system text and paths, whose records the runtime has.
             Some(
                 Type::Adt(..)
                 | Type::Parameter(_)
@@ -414,7 +417,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::Ipv6Addr
                     | StdType::SocketAddr
                     | StdType::SocketAddrV4
-                    | StdType::SocketAddrV6,
+                    | StdType::SocketAddrV6
+                    | StdType::CStr(CStrType::CString)
+                    | StdType::Path(PathType::OsString | PathType::PathBuf),
                     _,
                 ),
             ) => {

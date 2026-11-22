@@ -13,6 +13,7 @@ use super::super::super::types::boxed::boxed_mutable_reference;
 use super::super::records::slice_index::slice_index_proof;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::slice::generic_index;
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -36,6 +37,16 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if let Some(index) = index.filter(|index| generic_index(index)) {
             return self.generic_index_record(bound, index, mutable, span);
+        }
+        // A `CString`'s index by `..` and a `CStr`'s from a position are the runtime's records.
+        let c_str =
+            |kind: CStrType| matches!(self_ty, Type::Std(StdType::CStr(held), _) if *held == kind);
+        let by = |range: StdType| matches!(index, Some(Type::Std(held, _)) if *held == range);
+        if !mutable && c_str(CStrType::CString) && by(StdType::RangeFull) {
+            return Some(self.runtime_member(RuntimeValue::CStr, "Index"));
+        }
+        if !mutable && c_str(CStrType::CStr) && by(StdType::RangeFrom) {
+            return Some(self.runtime_member(RuntimeValue::CStr, "IndexFrom"));
         }
         // An element by a position, or a range of them as a slice.
         let output = index.and_then(|index| match self_ty {

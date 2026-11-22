@@ -5,6 +5,7 @@ use oxc_span::SPAN;
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -192,7 +193,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SocketAddrV6
                 | StdType::AddrParseError
                 | StdType::TryReserveError
-                | StdType::FmtError,
+                | StdType::FmtError
+                // An error of a C string's bytes that holds nothing.
+                | StdType::CStr(CStrType::FromBytesUntilNulError),
                 _,
             ) => true,
             Type::Tuple(fields) => fields.iter().all(|field| self.identity_clone(field)),

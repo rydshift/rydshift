@@ -5,6 +5,7 @@ use oxc_span::SPAN;
 use rydshift_ir::adt::{Adt, AdtKind};
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SpanId;
@@ -262,15 +263,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::SocketAddrV6
                 | StdType::FmtError
                 | StdType::IoSlice
-                | StdType::Fs(FsType::FileType | FsType::FileTimes),
+                | StdType::Fs(FsType::FileType | FsType::FileTimes)
+                | StdType::CStr(CStrType::FromBytesUntilNulError),
                 _,
             ) => value,
-            // An address and a part of a path are a tag and what the variant holds, and a binding
-            // may replace what it holds in place.
+            // An address, a part of a path and an error of a C string's bytes are a tag and what
+            // the variant holds, and a binding may replace what it holds in place.
             Type::Std(
                 StdType::IpAddr
                 | StdType::SocketAddr
-                | StdType::Path(PathType::Component | PathType::Prefix),
+                | StdType::Path(PathType::Component | PathType::Prefix)
+                | StdType::CStr(CStrType::FromBytesWithNulError),
                 _,
             ) => self.js.object_with_spread(value, Vec::new()),
             // What a path's prefix holds is its own, which nothing changes.

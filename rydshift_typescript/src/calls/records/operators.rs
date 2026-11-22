@@ -192,10 +192,11 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// The record of an operator trait or of `Index` for a number, a bool, text or a time value: a
-    /// member of the type's namespace. A `NonZero`'s operators are those of the integer it holds,
-    /// and a `Wrapping`'s and a `Saturating`'s its wrapping and saturating functions. The runtime
-    /// has none for a compound assignment, which is the operator applied to what the target holds.
+    /// The record of an operator trait or of `Index` for a number, a bool, text, a time value or an
+    /// IP address: a member of the type's namespace. A `NonZero`'s operators are those of the
+    /// integer it holds, and a `Wrapping`'s and a `Saturating`'s its wrapping and saturating
+    /// functions. The runtime has none for a compound assignment, which is the operator applied to
+    /// what the target holds.
     pub(super) fn operator_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         if let TraitId::Std(StdTrait::Binary(op)) = bound.trait_ref.trait_id
             && matches!(
@@ -228,6 +229,9 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::Duration, _) => RuntimeValue::Duration,
             Type::Std(StdType::Instant, _) => RuntimeValue::Instant,
             Type::Std(StdType::SystemTime, _) => RuntimeValue::SystemTime,
+            // An address's `Not`, `BitAnd` and `BitOr`, of its bits.
+            Type::Std(StdType::Ipv4Addr, _) => RuntimeValue::Ipv4Addr,
+            Type::Std(StdType::Ipv6Addr, _) => RuntimeValue::Ipv6Addr,
             Type::Unit
             | Type::Never
             | Type::Char
