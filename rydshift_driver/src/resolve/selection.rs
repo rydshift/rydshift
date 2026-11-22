@@ -11,6 +11,7 @@ use rustc_middle::ty::{
 };
 use rustc_span::{Symbol, kw, sym};
 use rustc_trait_selection::traits::SelectionContext;
+use rustc_trait_selection::traits::query::evaluate_obligation::InferCtxtExt;
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -66,6 +67,22 @@ pub(super) fn select_impl<'tcx>(
             },
         },
     })
+}
+
+/// Whether `clause` holds where `typing_env` sees it.
+pub(super) fn holds<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    typing_env: TypingEnv<'tcx>,
+    clause: ty::Clause<'tcx>,
+) -> bool {
+    let (infcx, param_env) = tcx.infer_ctxt().build_with_typing_env(typing_env);
+    let obligation = Obligation::new(
+        tcx,
+        ObligationCause::dummy(),
+        param_env,
+        clause.fold_with(&mut Revealed(tcx)),
+    );
+    infcx.predicate_must_hold_modulo_regions(&obligation)
 }
 
 /// An `impl Trait` obligation is proved for its hidden type, wherever the obligation names one:

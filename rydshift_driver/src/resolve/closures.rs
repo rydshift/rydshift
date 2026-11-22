@@ -36,9 +36,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let _owner = self.resolver.enter(constant);
         let mut inner = BodyResolver::new(self.resolver, &thir, constant);
         inner.tracked = self.tracked;
+        inner.objects = std::mem::take(&mut self.objects);
         inner.locals.clone_from(&self.locals);
         inner.temporary_scopes.clone_from(&self.temporary_scopes);
         let value = inner.expr(root);
+        self.objects = inner.object_proofs();
         self.locals = inner.locals;
         self.temporary_scopes = inner.temporary_scopes;
         value
@@ -53,6 +55,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let _owner = self.resolver.enter(closure.closure_id.to_def_id());
         let mut inner = BodyResolver::new(self.resolver, &thir, closure.closure_id.to_def_id());
         inner.captured_places.clone_from(&self.captured_places);
+        inner.objects = std::mem::take(&mut self.objects);
         let mut captures: Vec<Capture> = Vec::new();
         let mut lent: Vec<Capture> = Vec::new();
         let mut borrowed: Vec<LocalId> = Vec::new();
@@ -156,6 +159,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let clone = self.closure_clone(&ty, &taken_types, span);
         let params = inner.params(true);
         let body = inner.expr(root);
+        self.objects = inner.object_proofs();
         self.locals = inner.locals;
         self.temporary_scopes = inner.temporary_scopes;
         Expression {

@@ -87,6 +87,11 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     Whether a closure's clone makes it again is decided where the closure is made, in that
     item's environment: a closure of a generic function is not `Clone` of a type parameter the
     function does not bound by `Clone`, whatever it is instantiated with.
+    Each body records the trait objects of the crate's traits its values hold, and those a part
+    of one or a method of its trait reaches, with the proofs at each object of the bounds each
+    method declares of its own, or none where one does not hold and the method's entry in the
+    vtable is vacant (`body/objects.rs`): a back end that crosses an object to code holding its
+    trait's parameters otherwise hands them to the original's methods.
     A call of `RangeBounds::contains` hands the `PartialOrd` of the end with the item and of
     the item with the end, then the `PartialEq` each is bound by: an impl's own `contains` takes
     every record the trait's declares.

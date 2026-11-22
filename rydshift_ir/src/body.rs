@@ -1,9 +1,10 @@
 //! Function bodies: locals, blocks and statements.
 
+use super::call::Proof;
 use super::expression::{Expression, ExpressionKind, Literal, TemporaryScope};
 use super::pattern::{AlternativesId, Pattern};
-use super::symbol::{LocalId, SpanId};
-use super::types::Type;
+use super::symbol::{LocalId, SpanId, SymbolId};
+use super::types::{TraitObject, Type};
 
 /// A variable or parameter of a body.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -108,6 +109,28 @@ pub struct Body {
     pub unsupported_moves: Vec<UnsupportedMove>,
     pub partial_moves: Vec<PartialMove>,
     pub value: Expression,
+    /// The trait objects of the crate's traits its values hold, each once.
+    pub objects: Vec<ObjectProofs>,
+}
+
+/// A trait object of a trait of the crate's that a value of a body holds, or that a part of one
+/// or a method of its trait reaches, with the proofs of the bounds each method of the trait and
+/// of its supertraits of the crate's declares of its own, at the object: what code that hands the
+/// object to code holding the trait's parameters otherwise hands the methods the object is of.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ObjectProofs {
+    pub object: TraitObject,
+    /// Each method with bounds of its own.
+    pub methods: Vec<MethodProofs>,
+}
+
+/// The proof of each bound a method of a trait object's trait declares of its own, as a call of
+/// the method hands them, or none where one does not hold at the object: the method's entry in
+/// the object's vtable is vacant, and nothing calls it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct MethodProofs {
+    pub method: SymbolId,
+    pub proofs: Option<Vec<Proof>>,
 }
 
 impl Body {
@@ -118,6 +141,7 @@ impl Body {
             locals: Vec::new(),
             unsupported_moves: Vec::new(),
             partial_moves: Vec::new(),
+            objects: Vec::new(),
             value: Expression {
                 kind: ExpressionKind::Literal(Literal::Unit),
                 ty: Type::Unit,

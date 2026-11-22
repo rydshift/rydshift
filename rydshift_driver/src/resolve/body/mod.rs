@@ -3,6 +3,7 @@
 mod bindings;
 mod deref_patterns;
 mod moves;
+mod objects;
 mod patterns;
 pub(in crate::resolve) mod proofs;
 mod temporaries;
@@ -15,7 +16,9 @@ use rustc_middle::middle::region;
 use rustc_middle::thir::{BlockId, ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind, Thir};
 use rustc_middle::ty::{Ty, TyKind, TypingEnv};
 use rustc_span::{DesugaringKind, Span};
-use rydshift_ir::body::{Block, Body, Local, LocalInitialization, LocalUsage, Statement};
+use rydshift_ir::body::{
+    Block, Body, Local, LocalInitialization, LocalUsage, ObjectProofs, Statement,
+};
 use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdTrait;
@@ -48,6 +51,8 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(in crate::resolve) std_called: FxHashMap<ExprId, FnTrait>,
     /// Each place an assignment writes, which stays the place it names.
     pub(in crate::resolve) assigned: FxHashSet<ExprId>,
+    /// The trait objects the values of the closures in this body hold (`objects.rs`).
+    pub(in crate::resolve) objects: Vec<ObjectProofs>,
 }
 
 /// The trait of the `Fn` family a function value is called through.
@@ -97,6 +102,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             reified: FxHashSet::default(),
             std_called: FxHashMap::default(),
             assigned: FxHashSet::default(),
+            objects: Vec::new(),
         }
     }
 
@@ -110,11 +116,13 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
 
     pub fn finish(mut self, params: &[Param], value: Expression) -> Body {
         let moves = moves::record_local_usage(params, &value, &mut self.locals);
+        let objects = self.object_proofs();
         Body {
             locals: self.locals,
             unsupported_moves: moves.unsupported,
             partial_moves: moves.partial,
             value,
+            objects,
         }
     }
 

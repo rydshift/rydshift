@@ -111,7 +111,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The proof of each bound that `def_id` declares itself.
-    pub(super) fn own_proofs(
+    pub(in crate::resolve) fn own_proofs(
         &self,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
