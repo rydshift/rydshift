@@ -5,53 +5,66 @@
 //! the call hands it (`generics/crossed/objects.rs`). Each requirement, its supertraits' of the
 //! crate's and `Iterator`'s among them, calls the original's with what it takes crossed back and
 //! crosses what it gives; a place handed `inout` is crossed back as the call ends, however it ends.
-//! The module declares one per trait it crosses an object of.
+//! A method with bounds of its own is handed their witnesses at the original's members by slots
+//! the conformer is generic at (`crossed/bounded.rs`). The module declares one per trait it
+//! crosses an object of and set of methods vacant in that object's vtable.
 
+mod bounded;
 mod forwarded;
+mod method;
 
 use std::collections::BTreeSet;
 
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use self::forwarded::forwarded;
+use self::method::Met;
 use super::support::{
-    any_requirement, counted_receiver, drop_requirement, error_source_requirement,
-    format_requirement,
+    any_requirement, drop_requirement, error_source_requirement, format_requirement,
 };
-use super::{format_method_name, object_method_name, param};
+use super::{format_method_name, object_method_name};
 use crate::SwiftCodegen;
-use crate::items::inout::requirement_place;
 use crate::items::objects::ERROR_SOURCE;
 use crate::items::objects::callables::callable_requirement;
 use crate::items::objects::layout::layout_requirement;
-use crate::items::objects::shape::{
-    Inherited, ObjectMethod, ObjectShape, fixing, inherited_object, opened_object,
-};
+use crate::items::objects::shape::{Inherited, ObjectShape, inherited_object, opened_object};
 use crate::paths;
-use crate::runtime::thrown::{panic_type, panics};
-use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Statement, Type as SwiftType,
-};
+use crate::runtime::thrown::panic_type;
+use crate::swift::{Declaration, Expression, Generic, Requirement, Type as SwiftType};
 
-/// What no crossed conformer meets yet: a method with bounds of its own on a member the conformer
-/// crosses, whose requirement takes the witnesses of those bounds at the side's types while the
-/// original's takes them at its own, which only proofs at the original's types, which the call that
-/// crosses the object is not handed, would give.
-const UNCROSSED: &str = "a trait object handed to or given back by generic code that takes a closure it names as a function, where a method of its trait with bounds of its own names that closure";
+/// What a crossed conformer is declared for: the trait, and the methods vacant in the vtable of
+/// the objects it crosses.
+pub(crate) type CrossedKey = (SymbolId, Vec<SymbolId>);
 
 /// The stored original object of a crossed conformer, which its memberwise initializer takes
 /// first.
 pub(crate) const ORIGINAL: &str = "original";
 
 /// What crosses a trait object of a trait of the crate's: the conformer the module declares of
-/// it, generic at the side's then the original's type of each member, and made with the original
-/// and a closure for each of `crossings` in their order.
+/// it, generic at the side's then the original's type of each member, then at each of `slots` in
+/// their order, and made with the original and a closure for each of `crossings` in theirs.
 pub(crate) struct CrossedObject {
     /// The conformer's type, without the types it is generic at.
     pub(crate) path: Vec<String>,
     pub(crate) crossings: Vec<Crossing>,
+    pub(crate) slots: Vec<Slot>,
+}
+
+/// A type a crossed conformer is generic at for a method with bounds of its own, at the original's
+/// members: what the crossing site writes from the proofs of the method's bounds at the object.
+pub(crate) struct Slot {
+    pub(crate) method: SymbolId,
+    pub(crate) kind: SlotKind,
+}
+
+pub(crate) enum SlotKind {
+    /// The witness of the method's own bound at `position`, which is `bound` written of each
+    /// member of the object as a parameter of the member's name.
+    Witness { position: usize, bound: TraitRef },
+    /// The glue of what the method's own bounds give at `index`, of `projection`, written so.
+    Glue { index: usize, projection: Type },
 }
 
 /// A closure a crossed conformer is made with, under `label`: what crosses a value of `declared`,
@@ -94,13 +107,19 @@ fn original_name(name: &str) -> String {
 }
 
 /// A crossed conformer being declared: its stored closures and its requirements, the names of
-/// those already met, and what renames a type of the side's members to the original's.
+/// those already met, what renames a type of the side's members to the original's, the methods
+/// whose entries in the vtable are vacant, and the slots of the methods with bounds of their own,
+/// with what ties those to the original's members.
 struct Declared {
     crossings: Vec<Crossing>,
     stored: Vec<Declaration>,
     functions: Vec<Declaration>,
     seen: BTreeSet<String>,
     renames: Vec<(String, String)>,
+    vacant: Vec<SymbolId>,
+    slots: Vec<Slot>,
+    slot_generics: Vec<Generic>,
+    slot_requirements: Vec<Requirement>,
     span: SpanId,
 }
 
@@ -143,9 +162,14 @@ fn stored(label: &str) -> Expression {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// What crosses a trait object of the trait `symbol`, its conformer declared in the module
-    /// the first time.
-    pub(crate) fn crossed_object(&self, symbol: SymbolId, span: SpanId) -> Option<CrossedObject> {
+    /// What crosses a trait object of the trait `symbol` whose methods `vacant` are vacant in its
+    /// vtable, its conformer declared in the module the first time.
+    pub(crate) fn crossed_object(
+        &self,
+        symbol: SymbolId,
+        vacant: Vec<SymbolId>,
+        span: SpanId,
+    ) -> Option<CrossedObject> {
         let shape = self.object_shape_at(symbol, Some(span))?;
         let mut declared = Declared {
             crossings: Vec::new(),
@@ -157,6 +181,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 .iter()
                 .map(|associated| (associated.name.clone(), original_name(&associated.name)))
                 .collect(),
+            vacant,
+            slots: Vec::new(),
+            slot_generics: Vec::new(),
+            slot_requirements: Vec::new(),
             span,
         };
         // The conformer is declared apart from the code being generated, whose own parameters
@@ -180,25 +208,29 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         let crossings = std::mem::take(&mut declared.crossings);
+        let slots = std::mem::take(&mut declared.slots);
+        let key = (symbol, declared.vacant.clone());
         let known = self
             .crossed_objects
             .borrow()
             .iter()
-            .position(|(held, _)| *held == symbol);
+            .position(|(held, _)| *held == key);
         let index = match known {
             Some(index) => index,
             None => {
                 let index = self.crossed_objects.borrow().len();
                 let declaration = self.crossed_declaration(&shape, declared, index)?;
-                self.crossed_objects
-                    .borrow_mut()
-                    .push((symbol, declaration));
+                self.crossed_objects.borrow_mut().push((key, declaration));
                 index
             }
         };
         let mut path = paths::namespace(self.module);
         path.push(crossed_object_name(index));
-        Some(CrossedObject { path, crossings })
+        Some(CrossedObject {
+            path,
+            crossings,
+            slots,
+        })
     }
 
     /// The requirements of `shape`'s protocol, at `opened`, and of its supertraits', each once.
@@ -215,13 +247,19 @@ impl<'ir> SwiftCodegen<'ir> {
             if !declared.seen.insert(requirement.clone()) {
                 continue;
             }
+            let met = Met {
+                shape,
+                method,
+                opened,
+                requirement: &requirement,
+            };
             let function = if method.bounded {
                 let trait_item = self.context.index.trait_item(shape.symbol)?;
                 let bounded =
                     self.bounded_object_requirement(method, trait_item, &trait_name, span)?;
-                self.crossed_as_is(bounded, declared)?
+                self.crossed_bounded(&met, bounded, declared)?
             } else {
-                self.crossed_method(shape, method, opened, requirement, declared)?
+                self.crossed_method(&met, declared)?
             };
             declared.functions.push(Declaration::Function(function));
         }
@@ -298,103 +336,6 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(())
     }
 
-    /// The requirement `requirement` of `method`, at `opened`: the original's method called with
-    /// each value it takes that names a member crossed, and what it gives crossed.
-    fn crossed_method(
-        &self,
-        shape: &ObjectShape<'ir>,
-        method: &ObjectMethod<'_>,
-        opened: &TraitObject,
-        requirement: String,
-        declared: &mut Declared,
-    ) -> Option<SwiftFunction> {
-        let signature = self.vtable_signature(method, shape, opened, Some(declared.span))?;
-        let (generics, mut params) = counted_receiver(method.receiver);
-        let mut arguments: Vec<Expression> = params
-            .iter()
-            .map(|counted| Expression::name(&counted.name))
-            .collect();
-        let mut body = Vec::new();
-        for ((position, declared_position), (ty, inout)) in
-            (0_usize..).zip(1_usize..).zip(signature.params)
-        {
-            let name = format!("param{position}");
-            let held = ty.renamed(&declared.renames);
-            // What the method declares at this position; the location a tracked one is handed
-            // after what it takes names no member.
-            let fixed = method.method.params.get(declared_position).map(|taken| {
-                let passed = requirement_place(method.method, declared_position).unwrap_or(taken);
-                fixing(passed, shape.symbol, &shape.associated, opened)
-            });
-            let mut parameter = param(&name, ty.clone());
-            parameter.inout = inout;
-            params.push(parameter);
-            let argument = match fixed {
-                Some(fixed) if held != ty && inout => {
-                    let inner = format!("inner{position}");
-                    let into = format!("{requirement}_in{position}");
-                    let back = format!("{requirement}_back{position}");
-                    declared.store(
-                        &into,
-                        fixed.clone(),
-                        CrossingWay::PlacedIn,
-                        (ty.clone(), held.clone()),
-                    );
-                    declared.store(&back, fixed, CrossingWay::PlacedBack, (held, ty));
-                    body.push(Statement::Var {
-                        name: inner.clone(),
-                        ty: None,
-                        value: Some(stored(&into).call(vec![Expression::name(&name)])),
-                    });
-                    body.push(Statement::Defer(vec![Statement::Assign {
-                        target: Expression::name(&name),
-                        value: stored(&back).call(vec![Expression::name(&inner)]),
-                    }]));
-                    Expression::InOut(Box::new(Expression::name(&inner)))
-                }
-                Some(fixed) if held != ty => {
-                    let label = format!("{requirement}_param{position}");
-                    declared.store(&label, fixed, CrossingWay::Taken, (ty, held));
-                    stored(&label).call(vec![Expression::name(&name)]).tried()
-                }
-                Some(_) | None if inout => Expression::InOut(Box::new(Expression::name(&name))),
-                Some(_) | None => Expression::name(&name),
-            };
-            arguments.push(argument);
-        }
-        let called = original().member(&requirement).call(arguments).tried();
-        let held = signature.output.renamed(&declared.renames);
-        let given = if held == signature.output {
-            called
-        } else {
-            let label = format!("{requirement}_output");
-            let fixed = fixing(
-                &method.method.output,
-                shape.symbol,
-                &shape.associated,
-                opened,
-            );
-            declared.store(
-                &label,
-                fixed,
-                CrossingWay::Given,
-                (held, signature.output.clone()),
-            );
-            stored(&label).call(vec![called]).tried()
-        };
-        body.push(Statement::Return(Some(given)));
-        Some(SwiftFunction {
-            name: requirement,
-            is_static: false,
-            generics,
-            params,
-            throws: Some(panics()),
-            output: signature.output,
-            requirements: Vec::new(),
-            body: Some(body),
-        })
-    }
-
     fn crossed_declaration(
         &self,
         shape: &ObjectShape<'ir>,
@@ -417,6 +358,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 name,
                 conforms: None,
             })
+            .chain(declared.slot_generics)
             .collect();
         let mut members = vec![Declaration::Stored {
             name: ORIGINAL.to_owned(),
@@ -434,7 +376,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 path: protocol,
                 arguments: Vec::new(),
             }],
-            requirements: Vec::new(),
+            requirements: declared.slot_requirements,
             members,
         })
     }

@@ -1,47 +1,19 @@
 //! The requirements of a crossed conformer met by the original's: as they are, where nothing they
-//! take or give names a member, the function a function-trait bound gives, crossed, and the
-//! iterators of an `Iterator` subtrait, of items crossed as they are given.
+//! take or give names a member, the runtime's object of a supertrait of the standard library's
+//! and the function a function-trait bound gives, crossed, and the iterators of an `Iterator`
+//! subtrait, of items crossed as they are given.
 
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::iterator;
 use super::super::support::{ObjectIterator, iterator_requirement};
-use super::{CrossingWay, Declared, UNCROSSED, original, stored};
+use super::{CrossingWay, Declared, original, stored};
 use crate::SwiftCodegen;
 use crate::items::objects::callables::ObjectCallable;
 use crate::items::objects::shape::{ObjectShape, fixing};
-use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
-};
+use crate::swift::{Declaration, Expression, Function as SwiftFunction, Statement};
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// `requirement` met by the original's as it is, where nothing it takes or gives names a
-    /// member of the object: what the conformer cannot cross, where one does, is refused.
-    pub(super) fn crossed_as_is(
-        &self,
-        requirement: SwiftFunction,
-        declared: &Declared,
-    ) -> Option<SwiftFunction> {
-        let names = |ty: &SwiftType| ty.renamed(&declared.renames) != *ty;
-        let generic = requirement.generics.iter().any(|generic| {
-            declared
-                .renames
-                .iter()
-                .any(|(member, _)| *member == generic.name)
-        });
-        if generic
-            || names(&requirement.output)
-            || requirement.params.iter().any(|taken| names(&taken.ty))
-            || requirement
-                .requirements
-                .iter()
-                .any(|bound| names(&bound.left) || names(&bound.right))
-        {
-            return self.unsupported(Some(declared.span), UNCROSSED);
-        }
-        Some(forwarded(requirement))
-    }
-
     /// `requirement`, which gives the runtime's object `object` of a supertrait of the standard
     /// library's: the original's, crossed as any such object crosses where it names a member.
     pub(super) fn crossed_viewed(

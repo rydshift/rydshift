@@ -29,6 +29,7 @@ use std::path::PathBuf;
 
 use decisions::SwiftProgram;
 use index::CrateIndex;
+use items::objects::CrossedKey;
 use items::{Member, Placed};
 use rydshift_ir::backend::{
     BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
@@ -246,8 +247,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
     /// The conformer each trait object of the crate's the module crosses a generic call as, by its
-    /// trait (`items/objects/declaration/crossed.rs`).
-    pub(crate) crossed_objects: RefCell<Vec<(rydshift_ir::symbol::SymbolId, Declaration)>>,
+    /// trait and the methods vacant in its vtable (`items/objects/declaration/crossed.rs`).
+    pub(crate) crossed_objects: RefCell<Vec<(CrossedKey, Declaration)>>,
     /// How many state machines the module has named, each numbered in the module's order.
     pub(crate) machines_named: Cell<usize>,
 }

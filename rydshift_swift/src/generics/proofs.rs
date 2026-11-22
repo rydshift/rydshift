@@ -1,6 +1,6 @@
 //! The witness metatypes a generic call is handed for its proof-bearing bounds.
 
-use rydshift_ir::call::{Call, Proof};
+use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -10,9 +10,19 @@ use super::callables::{asserted_function, callable};
 use super::programs::ProgramCallable;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
-use crate::swift::Expression;
+use crate::swift::{Expression, Type as SwiftType};
 use crate::witnesses::Witnessed;
 use crate::witnesses::owning::Held;
+
+/// How a callee takes the type a bound of its bounds: whether as a function, by a bound of it by a
+/// trait a closure meets, whether it takes any type so, those it holds as the runtime's `Owning`,
+/// and the values of the program's the call hands it as functions.
+pub(crate) struct Taken<'taken> {
+    pub(crate) located: bool,
+    pub(crate) callables: bool,
+    pub(crate) owning: &'taken [GenericParamId],
+    pub(crate) programs: &'taken [ProgramCallable],
+}
 
 impl SwiftCodegen<'_> {
     /// The witnesses a call of a function with `bounds` passes, from the call's proofs; the
@@ -52,56 +62,77 @@ impl SwiftCodegen<'_> {
             );
             return None;
         }
+        let callables = all_bounds
+            .iter()
+            .any(|candidate| callable(candidate.trait_id));
         let mut witnesses = Vec::new();
         for (bound, proof) in proof_bounds.into_iter().zip(proofs) {
             if !self.witnessed(bound) {
                 continue;
             }
-            let located_callable = matches!(&bound.self_ty, Type::Parameter(param)
+            let located = matches!(&bound.self_ty, Type::Parameter(param)
             if all_bounds.iter().any(|candidate| {
                 candidate.self_ty == Type::Parameter(param.clone())
                     && callable(candidate.trait_id)
             }));
-            let callable_clone = Witnessed::of(proof.trait_ref.trait_id).filter(|kind| {
-                matches!(kind, Witnessed::Clone | Witnessed::Copy)
-                    && matches!(proof.trait_ref.self_ty, Type::Function { .. })
-            });
-            let asserted_callable = all_bounds
-                .iter()
-                .any(|candidate| callable(candidate.trait_id))
-                .then(|| asserted_function(&proof.trait_ref.self_ty))
-                .flatten();
-            let asserted_wrapper = match proof.trait_ref.trait_id {
-                rydshift_ir::call::TraitId::Std(StdTrait::Deref) => {
-                    Some(Runtime::AssertUnwindSafeFunctionDeref)
-                }
-                rydshift_ir::call::TraitId::Std(StdTrait::DerefMut) => {
-                    Some(Runtime::AssertUnwindSafeFunctionDerefMut)
-                }
-                rydshift_ir::call::TraitId::Std(_) | rydshift_ir::call::TraitId::User(_) => None,
+            let taken = Taken {
+                located,
+                callables,
+                owning,
+                programs,
             };
-            let program = if let Type::Parameter(param) = &bound.self_ty {
-                programs.iter().find(|program| {
-                    program.param == *param && program.program == proof.trait_ref.self_ty
-                })
-            } else {
-                None
-            };
-            let witness = if let Some(program) = program {
-                self.program_witness(program, proof, span)?
-            } else if let (Some(signature), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
-                self.callable_wrapper_type(wrapper, &signature.located(), Some(span))?
-            } else if located_callable && let Some(kind) = callable_clone {
-                let held = match &bound.self_ty {
-                    Type::Parameter(param) if owning.contains(param) => Held::Owning,
-                    _ => Held::AsItself,
-                };
-                self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, held, span)?
-            } else {
-                self.witness_type(proof, span)?
-            };
-            witnesses.push(Expression::Metatype(witness));
+            witnesses.push(Expression::Metatype(
+                self.proof_witness(bound, proof, &taken, span)?,
+            ));
         }
         Some(witnesses)
+    }
+
+    /// The witness a call hands for `bound`, a bound of its callee's, by `proof`, as `taken` says
+    /// the callee takes the type it bounds.
+    pub(crate) fn proof_witness(
+        &self,
+        bound: &TraitRef,
+        proof: &Proof,
+        taken: &Taken<'_>,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let callable_clone = Witnessed::of(proof.trait_ref.trait_id).filter(|kind| {
+            matches!(kind, Witnessed::Clone | Witnessed::Copy)
+                && matches!(proof.trait_ref.self_ty, Type::Function { .. })
+        });
+        let asserted_callable = taken
+            .callables
+            .then(|| asserted_function(&proof.trait_ref.self_ty))
+            .flatten();
+        let asserted_wrapper = match proof.trait_ref.trait_id {
+            TraitId::Std(StdTrait::Deref) => Some(Runtime::AssertUnwindSafeFunctionDeref),
+            TraitId::Std(StdTrait::DerefMut) => Some(Runtime::AssertUnwindSafeFunctionDerefMut),
+            TraitId::Std(_) | TraitId::User(_) => None,
+        };
+        let program = if let Type::Parameter(param) = &bound.self_ty {
+            taken.programs.iter().find(|program| {
+                program.param == *param && program.program == proof.trait_ref.self_ty
+            })
+        } else {
+            None
+        };
+        if let Some(program) = program {
+            self.program_witness(program, proof, span)
+        } else if let (Some(signature), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
+            self.callable_wrapper_type(wrapper, &signature.located(), Some(span))
+        } else if taken.located
+            && let Some(kind) = callable_clone
+        {
+            let held = if matches!(&bound.self_ty, Type::Parameter(param) if taken.owning.contains(param))
+            {
+                Held::Owning
+            } else {
+                Held::AsItself
+            };
+            self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, held, span)
+        } else {
+            self.witness_type(proof, span)
+        }
     }
 }

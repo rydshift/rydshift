@@ -25,7 +25,7 @@ mod upcast;
 mod viewed;
 mod vtable_witness;
 
-pub(crate) use declaration::crossed::{CrossingWay, ORIGINAL};
+pub(crate) use declaration::crossed::{CrossedKey, CrossingWay, ORIGINAL, Slot, SlotKind};
 pub(crate) use made::ObjectMetadata;
 
 use rydshift_ir::call::{Proof, TraitId};

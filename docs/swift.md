@@ -808,9 +808,16 @@ requirement, its supertraits' of the crate's and `Iterator`'s too, calls the ori
 it takes crossed back and crosses what it gives, a place handed `inout` crossed back as the call
 ends however it ends, and its drop is the original's (`crossed/objects.rs`). The runtime's
 object of a supertrait of the standard library's it gives, and such an object handed on its own,
-crosses as one of what reaches the value crossed each way (`lang/DynCrossed.swift`); a method with
-bounds of its own on a member it crosses is refused, as its requirement takes witnesses at the
-side's types the original's needs at its own. A projection is the associated type of the witness the caller hands,
+crosses as one of what reaches the value crossed each way (`lang/DynCrossed.swift`). A method with
+bounds of its own is handed their witnesses, and the glue of what they give, at the side's types,
+which the original's takes at its own: the conformer is generic at those too, tied to the
+original's members as the requirement ties its own to the side's (`crossed/bounded.rs`), and the
+crossing site writes them from the proofs of the method's bounds at the object, which the driver
+makes of each object a body's values hold (`Body::objects`): toward the callee what a call of the
+method there hands, toward the caller what a call of generic code hands for a bound of the same
+type. Where a bound does not hold at the object, the method's entry in the vtable is vacant and
+the conformer's requirement unreachable, so the module declares a conformer per trait and set of
+vacant methods. A projection is the associated type of the witness the caller hands,
 of the caller's types, so a value of one is the same on both sides and crosses as itself. A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the

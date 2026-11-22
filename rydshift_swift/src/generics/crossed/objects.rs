@@ -4,14 +4,23 @@
 //! original and of a closure crossing each value a requirement takes or gives that names a member
 //! (`items/objects/declaration/crossed.rs`). The original is dropped where the conformer is.
 
+use rydshift_ir::body::ObjectProofs;
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::{CROSSING, Instantiation, Toward};
 use crate::body::Lowering;
-use crate::items::objects::{CrossingWay, ORIGINAL};
+use crate::generics::callables::callable;
+use crate::generics::proofs::Taken;
+use crate::items::objects::{CrossingWay, ORIGINAL, Slot, SlotKind};
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Type as SwiftType};
+
+/// What a crossing site meets where the body holds no proof of a method's own bounds at the object
+/// it crosses: the driver proves those of every object a body's values hold.
+const UNPROVED: &str =
+    "rydshift: a trait object crossing generic code without the proofs of its methods' own bounds";
 
 impl Lowering<'_, '_> {
     /// `value`, an object of `declared`, of a trait of the crate's, as the side `toward` holds it.
@@ -30,7 +39,21 @@ impl Lowering<'_, '_> {
             return self.module.unsupported(Some(span), CROSSING);
         };
         let shape = self.module.object_shape_at(symbol, Some(span))?;
-        let crossing = self.module.crossed_object(symbol, span)?;
+        // The proofs of the methods' own bounds at the object, as the caller holds it.
+        let body = self.body;
+        let instantiated = instantiation.instantiated(declared);
+        let proved = body.objects.iter().find(
+            |entry| matches!(&instantiated, Type::TraitObject(held) if entry.object == **held),
+        );
+        let vacant = proved.map_or_else(Vec::new, |entry| {
+            entry
+                .methods
+                .iter()
+                .filter(|method| method.proofs.is_none())
+                .map(|method| method.method)
+                .collect()
+        });
+        let crossing = self.module.crossed_object(symbol, vacant, span)?;
         let mut members = Vec::new();
         for associated in &shape.associated {
             let Some(member) = associated.fixed(object) else {
@@ -80,6 +103,9 @@ impl Lowering<'_, '_> {
         }
         let (_, to) = self.sides(declared, instantiation, toward, span)?;
         reached.extend(originals);
+        for slot in &crossing.slots {
+            reached.push(self.slot_type(slot, proved, &members, instantiation, toward, span)?);
+        }
         let made = SwiftExpression::TypeName(SwiftType::Named {
             path: crossing.path.clone(),
             arguments: reached,
@@ -90,5 +116,112 @@ impl Lowering<'_, '_> {
             ty: to,
             cast: Cast::Up,
         })
+    }
+
+    /// What the crossing site writes for `slot` of a crossed conformer, from `proved`, the proofs
+    /// at the object of its methods' own bounds: toward the callee, the original is the caller's,
+    /// and the slot is what a call of the method there hands; toward the caller, it is the
+    /// callee's, whose members the bound names as `members` are, and the slot is what a call of
+    /// generic code hands for a bound of the same type.
+    fn slot_type(
+        &mut self,
+        slot: &Slot,
+        proved: Option<&ObjectProofs>,
+        members: &[(String, Type)],
+        instantiation: &Instantiation,
+        toward: Toward,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let proofs = proved
+            .and_then(|entry| {
+                entry
+                    .methods
+                    .iter()
+                    .find(|method| method.method == slot.method)
+            })
+            .and_then(|method| method.proofs.as_ref());
+        let (Some(proofs), Some(method)) =
+            (proofs, self.module.context.index.trait_method(slot.method))
+        else {
+            self.module.error(span, UNPROVED);
+            return None;
+        };
+        let named = |ty: &Type| {
+            ty.with_parameters(&|parameter| {
+                members
+                    .iter()
+                    .find(|(name, _)| *name == parameter.name)
+                    .map(|(_, member)| member.clone())
+            })
+        };
+        let own = &method.generics.bounds;
+        match &slot.kind {
+            SlotKind::Witness { position, bound } => {
+                let index = own
+                    .iter()
+                    .take(*position)
+                    .filter(|held| self.module.proof_bearing(held))
+                    .count();
+                let (Some(proof), Some(declared_bound)) = (proofs.get(index), own.get(*position))
+                else {
+                    self.module.error(span, UNPROVED);
+                    return None;
+                };
+                match toward {
+                    Toward::Callee => {
+                        let located = matches!(&declared_bound.self_ty, Type::Parameter(_)
+                        if own.iter().any(|candidate| {
+                            candidate.self_ty == declared_bound.self_ty
+                                && callable(candidate.trait_id)
+                        }));
+                        let taken = Taken {
+                            located,
+                            callables: own.iter().any(|candidate| callable(candidate.trait_id)),
+                            owning: &[],
+                            programs: &[],
+                        };
+                        self.module
+                            .proof_witness(declared_bound, proof, &taken, span)
+                    }
+                    Toward::Caller => {
+                        let fixed = TraitRef {
+                            trait_id: bound.trait_id,
+                            self_ty: named(&bound.self_ty),
+                            arguments: bound.arguments.iter().map(named).collect(),
+                        };
+                        let located = matches!(&fixed.self_ty, Type::Parameter(param)
+                            if instantiation.erased.iter().any(|erased| erased.param == *param));
+                        let taken = Taken {
+                            located,
+                            callables: !instantiation.erased.is_empty(),
+                            owning: &instantiation.owning,
+                            programs: &instantiation.programs,
+                        };
+                        self.module.proof_witness(&fixed, proof, &taken, span)
+                    }
+                }
+            }
+            SlotKind::Glue { index, projection } => {
+                // The glue of what the bound gives at the caller's types, which is the callee's
+                // where the two hold it alike.
+                if toward == Toward::Caller {
+                    let (from, to) = self.sides(&named(projection), instantiation, toward, span)?;
+                    if from != to {
+                        return self.module.unsupported(Some(span), CROSSING);
+                    }
+                }
+                let glues = self.module.projected_glue_types(
+                    own.iter(),
+                    &method.generics.projections,
+                    proofs,
+                    span,
+                )?;
+                let Some(glue) = glues.get(*index) else {
+                    self.module.error(span, UNPROVED);
+                    return None;
+                };
+                Some(glue.clone())
+            }
+        }
     }
 }

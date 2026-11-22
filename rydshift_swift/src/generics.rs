@@ -11,7 +11,7 @@ pub(crate) mod handed;
 mod methods;
 pub(crate) mod program_witnesses;
 pub(crate) mod programs;
-mod proofs;
+pub(crate) mod proofs;
 pub(crate) mod values;
 
 use rydshift_ir::call::TraitId;
