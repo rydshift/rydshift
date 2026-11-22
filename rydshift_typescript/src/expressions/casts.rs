@@ -10,7 +10,6 @@ use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::crossing::CrossingMethod;
 use super::super::runtime::integer::IntMethod;
 use super::super::runtime::javascript::{
@@ -20,6 +19,7 @@ use super::super::runtime::methods::FloatMethod;
 use super::super::runtime::scalars::CharMethod;
 use super::super::runtime::vec::VecMethod;
 use super::super::types::{is_bigint, is_hybrid};
+use super::held_casts::made_by_new;
 use crate::calls::once::once_namespace;
 use crate::decisions::IntegerHolding;
 use crate::decisions::Single;
@@ -269,11 +269,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     .js
                     .call(self.runtime_member(namespace, "from"), [value]);
             }
-            if let Some(holder) = holder_of(*std_type).filter(|_| made_from_part) {
-                return self.js.call(
-                    self.runtime_member(holder, CollectionMethod::New.as_str()),
-                    [value],
-                );
+            if made_from_part && made_by_new(*std_type) {
+                return self.held_made(*std_type, source, value);
             }
             if *std_type == StdType::Poll && made_from_part {
                 return self.js.object([
@@ -477,19 +474,4 @@ impl<'a> TsCodegen<'_, 'a> {
 pub(crate) fn signed_number(magnitude: u128, negative: bool) -> f64 {
     let value = magnitude.to_string().parse::<f64>().unwrap_or_default();
     if negative { -value } else { value }
-}
-
-/// The runtime's namespace whose `new` makes a value of `std_type` holding a value: a shared
-/// pointer, a cell or a lock.
-fn holder_of(std_type: StdType) -> Option<RuntimeValue> {
-    [
-        (StdType::Rc, RuntimeValue::Rc),
-        (StdType::Cell, RuntimeValue::Cell),
-        (StdType::RefCell, RuntimeValue::RefCell),
-        (StdType::Mutex, RuntimeValue::Mutex),
-        (StdType::RwLock, RuntimeValue::RwLock),
-    ]
-    .into_iter()
-    .find(|(held, _)| *held == std_type)
-    .map(|(_, holder)| holder)
 }
