@@ -47,15 +47,25 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // Where the vtable erases the iterator's type, each member is a method, which checks
         // its iterator bivariantly and so holds the record of whatever type the object was made
-        // of; elsewhere a member is a function of the iterator's own type.
+        // of; elsewhere a member is a function of the iterator's own type. One an impl may leave
+        // out is the method's type, which a record that writes it `undefined` meets too.
         let erased = self.erase_dyn.get();
         let member =
             |name: &str, params: Vec<JsParam<'a>>, output: TSType<'a>, optional: bool| match (
                 erased, optional,
             ) {
-                (true, true) => self
-                    .js
-                    .optional_method_signature(name, Vec::new(), params, output),
+                (true, true) => self.js.optional_property_signature(
+                    name,
+                    self.js.ty_indexed(
+                        self.js.ty_literal(vec![self.js.method_signature(
+                            name,
+                            Vec::new(),
+                            params,
+                            output,
+                        )]),
+                        self.js.ty_string_literal(name),
+                    ),
+                ),
                 (true, false) => self.js.method_signature(name, Vec::new(), params, output),
                 (false, true) => self
                     .js
