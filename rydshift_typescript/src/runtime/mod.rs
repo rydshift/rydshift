@@ -465,6 +465,7 @@ pub mod island;
 pub mod island_imports;
 pub mod island_iterators;
 pub mod iterator;
+pub mod iterator_defaults;
 pub mod iterator_overrides;
 pub mod javascript;
 pub mod kernels;

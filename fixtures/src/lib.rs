@@ -115,6 +115,7 @@ pub mod io_write;
 pub mod io_writers;
 pub mod ip_addr;
 pub mod iterator_bound_overrides;
+pub mod iterator_defaults;
 pub mod iterator_steps;
 pub mod iterator_try_fold;
 pub mod iterators;

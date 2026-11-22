@@ -199,3 +199,23 @@ export {
 export { shuntedSome, shuntedOk } from "../shunt.ts";
 export { tryFindOption, tryFindResult, tryReduceOption, tryReduceResult } from "../try-consumers.ts";
 export { cloneOnceWith, cloneRepeatWith, onceWith, repeatWith } from "../with.ts";
+export {
+	defaultChain,
+	defaultCloned,
+	defaultCopied,
+	defaultCrossedEnumerate,
+	defaultDeque,
+	defaultEnumerate,
+	defaultEnumerateWide,
+	defaultFlatten,
+	defaultFlattenInto,
+	defaultFuse,
+	defaultFuseFused,
+	defaultIntoKeys,
+	defaultIntoValues,
+	defaultList,
+	defaultListed,
+	defaultRanged,
+	defaultRepeatN,
+	defaultRev,
+} from "../defaults.ts";

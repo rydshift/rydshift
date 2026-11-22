@@ -9,6 +9,7 @@ pub(crate) mod held;
 mod implied;
 mod io_reads;
 mod io_writes;
+mod iterator_defaults;
 pub(crate) mod members;
 mod net;
 mod operators;

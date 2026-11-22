@@ -11,7 +11,7 @@ import type { Option } from "../../option/index.ts";
 import { deref, type Ref } from "../../lang/ref.ts";
 
 /** Rust's name of the iterator. */
-type Lending = "Iter" | "IterMut";
+export type Lending = "Iter" | "IterMut";
 
 export class DequeIter<T> extends ArrayIter<T> {
   /**

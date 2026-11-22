@@ -152,7 +152,12 @@ binary heaps, atomics, pinned pointers, manually dropped values, and process exi
 standard representations and selected nested witnesses. `[T; 0]` and a box or an `Rc` of a `str`
 or a slice default to empty values, asking no `Default` of what they hold, as their impls bound
 none. A slice iterator, mutable slice iterator, vector owning iterator, or `Empty` defaults to the
-runtime's empty element source. Mutable slices and strings default to their empty views.
+runtime's empty element source; a collection's other iterators to what the collection makes of
+nothing, and `Chain`, `Rev`, `Fuse`, `Enumerate`, `Copied`, `Cloned` and `Flatten` of standard
+iterators to the adapter of their defaults, a fuse keeping a `FusedIterator`
+(`witnesses/iterator_defaults.rs`, `iter/IterDefaults.swift`); one of the crate's iterators an
+adapter holds is stepped through an impl `Default` is not handed, and is refused. A box of an
+`OsStr` defaults to an empty one. Mutable slices and strings default to their empty views.
 `Deref` of a cell's or a lock's guard and of a heap's `PeekMut` reads what it lends, and of
 a `ManuallyDrop` is the value Swift holds it as. `Deref` of a `&mut` reads what its place holds
 (`BorrowedThrough`); a `&mut [T]` is viewed as its elements and lent again as the window it is

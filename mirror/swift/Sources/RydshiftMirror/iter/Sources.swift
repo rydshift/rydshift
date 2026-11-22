@@ -297,6 +297,13 @@ public final class RepeatN<Item>: Iter<Item> {
         self.clone = clone
     }
 
+    /// `Default`'s, which holds nothing and so never clones.
+    init(empty: ()) {
+        value = nil
+        remaining = 0
+        clone = { (held: Item) throws(Panic) -> Item in held }
+    }
+
     /// A clone's: `value`, as many times as `original` has left.
     init(holding value: Item?, as original: RepeatN<Item>) {
         self.value = value

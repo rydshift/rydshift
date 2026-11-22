@@ -4,6 +4,7 @@ use rydshift_ir::TableGroup;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Literal;
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{ArrayLength, IntType, Type};
@@ -25,6 +26,9 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftType> {
         let named =
             |runtime: Runtime| runtime_type(runtime, Vec::new()).member("Default", Vec::new());
+        if let Some(iterator) = self.iterator_default_witness(ty, proof, span) {
+            return iterator;
+        }
         Some(match ty {
             Type::Int(int) => Runtime::Integer
                 .ty(vec![types::integer(*int)])
@@ -67,7 +71,10 @@ impl SwiftCodegen<'_> {
             // Each default iterator is the empty element source the runtime represents it by.
             Type::Std(StdType::SliceIter | StdType::SliceIterMut, _)
             | Type::Std(
-                StdType::Iterated(StdIterator::Owning(Owner::Vec) | StdIterator::Empty),
+                StdType::Iterated(
+                    StdIterator::Owning(Owner::Vec | Owner::Array | Owner::LinkedList)
+                    | StdIterator::Empty,
+                ),
                 _,
             ) => self
                 .swift_type(ty, Some(span))?
@@ -83,6 +90,16 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Box | StdType::Rc, held) if held.first() == Some(&Type::Str) => self
                 .swift_type(ty, Some(span))?
                 .member("Default", vec![named(Runtime::Str)]),
+            // A box of operating-system text holds an empty one.
+            Type::Std(StdType::Box, held)
+                if matches!(
+                    held.first(),
+                    Some(Type::Std(StdType::Path(PathType::OsStr), _))
+                ) =>
+            {
+                self.swift_type(ty, Some(span))?
+                    .member("Default", vec![named(Runtime::OsStrs)])
+            }
             Type::Std(StdType::Box | StdType::Rc, held)
                 if let Some(Type::Slice(element)) = held.first() =>
             {

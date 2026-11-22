@@ -4,6 +4,7 @@ pub(in crate::resolve) mod bounds;
 mod collections;
 mod copies;
 mod copy_parts;
+mod defaults;
 mod entry;
 mod specialized;
 mod standard;
@@ -115,6 +116,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             Some(SelectedImpl::Impl { impl_id, arguments }) => {
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
                 nested.extend(self.default_key_proofs(selected, span));
+                nested.extend(self.default_adapter_proofs(selected, span));
                 layouts = self.default_growth(selected, span);
                 // A collection gathered through a bound's record is built as `collect` builds it.
                 if let Some((building, sorted)) = self.collected(selected, span) {

@@ -78,6 +78,7 @@ pub mod comparisons;
 pub mod consumed;
 pub mod copies;
 pub mod default_consumers;
+pub mod defaulted_iterators;
 pub mod discards;
 pub mod drop_bounds;
 pub mod drop_order;

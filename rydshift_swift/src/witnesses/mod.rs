@@ -17,6 +17,7 @@ mod fs;
 mod identity;
 mod impls;
 mod iterables;
+mod iterator_defaults;
 mod iterators;
 pub(crate) mod names;
 pub(crate) mod operators;

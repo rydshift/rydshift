@@ -102,6 +102,11 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.trait_record(future, span);
         }
+        if member == TraitRecordMember::Default
+            && let Some(record) = self.iterator_default_record(bound, span)
+        {
+            return Some(record);
+        }
         if let Some(record) = self.nested_std_record(bound, member, span) {
             return Some(record);
         }
