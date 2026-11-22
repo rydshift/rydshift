@@ -25,7 +25,7 @@ const UNMET: &str =
     "rydshift: the witness at the view of an iterator of a trait no standard iterator has one of";
 
 /// The type arguments of `caller`, a witness of the runtime's.
-fn arguments(caller: &SwiftType) -> &[SwiftType] {
+pub(super) fn arguments(caller: &SwiftType) -> &[SwiftType] {
     match caller {
         SwiftType::Named { arguments, .. } => arguments,
         SwiftType::Member { .. }

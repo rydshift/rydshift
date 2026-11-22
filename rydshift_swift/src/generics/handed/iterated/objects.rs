@@ -13,12 +13,12 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::super::crossed::Instantiation;
+use super::converted::ImplForm;
 use super::forwarded::{Forwarded, at_callee};
 use super::{Seen, View};
 use crate::SwiftCodegen;
@@ -27,8 +27,8 @@ use crate::items::objects::{Slot, SlotKind};
 use crate::items::traits::forwarder::viewed::{
     ForwardedInstances, ObjectInstance, supertrait_terms,
 };
-use crate::runtime::{Runtime, Viewed};
 use crate::swift::Type as SwiftType;
+use crate::types::yielded;
 use crate::witnesses::Witnessed;
 
 /// What the code handing a view meets where the driver proved nothing of an object a requirement
@@ -38,20 +38,6 @@ const UNGATHERED: &str = "rydshift: a view of an iterator handed without the pro
 /// What a slot of a crossed conformer is written at a side whose forms are other than the
 /// caller's.
 const OTHERWISE: &str = "a trait object a requirement of a trait of the crate's takes or gives whose method has a bound of its own on a type holding a closure or an iterator of closures inside another, or by a trait of the crate's, as the bound of a type parameter generic code takes an iterator of a closure for";
-
-/// The runtime's witness of `trait_id` at a form of a type the caller holds otherwise, through
-/// the caller's impl, where it has one.
-fn converted_witness(trait_id: TraitId) -> Option<Viewed> {
-    if trait_id == TraitId::Std(StdTrait::Clone) {
-        Some(Viewed::ConvertedClone)
-    } else if trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) {
-        Some(Viewed::ConvertedDebug)
-    } else if trait_id == TraitId::Std(StdTrait::Default) {
-        Some(Viewed::ConvertedDefault)
-    } else {
-        None
-    }
-}
 
 /// `object` with each type it holds `at` gives it.
 fn object_at(object: &TraitObject, at: &dyn Fn(&Type) -> Type) -> TraitObject {
@@ -142,7 +128,7 @@ enum Held<'side> {
 struct ImplHeld {
     within: Instantiation,
     self_ty: Type,
-    form: SwiftType,
+    form: ImplForm,
 }
 
 impl SwiftCodegen<'_> {
@@ -272,7 +258,13 @@ impl SwiftCodegen<'_> {
                 Some((within, _)) => SlotSide {
                     object: object_at(object, &|ty| at_impl(ty, trait_item, implementation)),
                     held: Held::Impl(Box::new(ImplHeld {
-                        form: self.callee_type(&implementation.self_ty, &within, span)?,
+                        form: ImplForm {
+                            form: self.callee_type(&implementation.self_ty, &within, span)?,
+                            item: match yielded(&implementation.self_ty) {
+                                Some(item) => Some(self.callee_type(&item, &within, span)?),
+                                None => None,
+                            },
+                        },
                         self_ty: implementation.self_ty.clone(),
                         within,
                     })),
@@ -379,7 +371,8 @@ impl SwiftCodegen<'_> {
 
     /// The witness of `on`, a bound at the types of the code `held` says holds them, by `proof`,
     /// its proof at the caller's: as it is where that code holds them as the caller does, the
-    /// view's of a bound of the view, and a function's `Clone` or `Copy` as a call hands it.
+    /// view's of a bound of the view, the impl's form's of a bound of the impl's own type, and a
+    /// function's `Clone` or `Copy` as a call hands it.
     fn side_witness(
         &self,
         on: &TraitRef,
@@ -387,10 +380,11 @@ impl SwiftCodegen<'_> {
         held: &Held<'_>,
         span: SpanId,
     ) -> Option<SwiftType> {
+        // A bound may name the type it bounds again, as a conversion of a type into itself does.
         if on
             .arguments
             .iter()
-            .any(|argument| self.held_at(argument, held))
+            .any(|argument| *argument != on.self_ty && self.held_at(argument, held))
         {
             return self.unsupported(Some(span), OTHERWISE);
         }
@@ -401,32 +395,50 @@ impl SwiftCodegen<'_> {
             Witnessed::of(on.trait_id),
             Some(Witnessed::Clone | Witnessed::Copy)
         );
+        let erased_param = |instantiation: &Instantiation| match &on.self_ty {
+            Type::Parameter(param)
+                if functional
+                    && instantiation
+                        .erased
+                        .iter()
+                        .any(|erased| erased.param == *param) =>
+            {
+                Some(param.clone())
+            }
+            Type::Parameter(_)
+            | Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Projection { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => None,
+        };
         match held {
             Held::Alike => self.witness_type(proof, span),
             Held::Callee { forwarded, view } => {
                 let callee = &forwarded.callee;
-                if on.self_ty == forwarded.bound.self_ty
-                    && matches!(on.trait_id, TraitId::Std(_))
-                    && on.trait_id != TraitId::Std(StdTrait::View(ViewTrait::AsRef))
-                {
-                    let caller = self.witness_type(proof, span)?;
-                    return self.crossed_view_witness(view, on, &caller, Seen::default(), span);
+                if on.self_ty == forwarded.bound.self_ty {
+                    return self.view_bound_witness((view, on), proof, span);
                 }
-                if let Type::Parameter(param) = &on.self_ty
-                    && functional
-                    && callee
-                        .instantiation
-                        .erased
-                        .iter()
-                        .any(|erased| erased.param == *param)
-                {
-                    let owning = if callee.instantiation.owning.contains(param) {
+                if let Some(param) = erased_param(&callee.instantiation) {
+                    let owning = if callee.instantiation.owning.contains(&param) {
                         vec![param.clone()]
                     } else {
                         Vec::new()
                     };
                     let taken = Taken {
-                        located: callee.located.contains(param),
+                        located: callee.located.contains(&param),
                         callables: callee.callables,
                         owning: &owning,
                         programs: &[],
@@ -436,28 +448,17 @@ impl SwiftCodegen<'_> {
                 self.unsupported(Some(span), OTHERWISE)
             }
             Held::Impl(held) => {
-                let ImplHeld {
-                    within,
-                    self_ty,
-                    form,
-                } = held.as_ref();
                 // The impl's own type, which the code handing the view registered the crossing
-                // of each way, by the caller's impl through that crossing.
-                if on.self_ty == *self_ty
-                    && on.arguments.is_empty()
-                    && let Some(converted) = converted_witness(on.trait_id)
-                {
+                // of each way, at the impl's form.
+                if on.self_ty == held.self_ty {
                     let caller = self.witness_type(proof, span)?;
-                    return Some(Runtime::Viewed(converted).ty(vec![caller, form.clone()]));
+                    return self.form_witness(&held.form, on, &caller, span);
                 }
-                if let Type::Parameter(param) = &on.self_ty
-                    && functional
-                    && within.erased.iter().any(|erased| erased.param == *param)
-                {
+                if erased_param(&held.within).is_some() {
                     let taken = Taken {
                         located: true,
                         callables: true,
-                        owning: &within.owning,
+                        owning: &held.within.owning,
                         programs: &[],
                     };
                     return self.proof_witness(on, proof, &taken, span);
@@ -465,5 +466,33 @@ impl SwiftCodegen<'_> {
                 self.unsupported(Some(span), OTHERWISE)
             }
         }
+    }
+
+    /// The view's witness of `on`, a bound of the view, by `proof`, its proof at the caller's
+    /// types: of one of the standard library's as the view meets it, and of one of the crate's
+    /// whose forwarder crosses nothing beside the view by the module's forwarder of views.
+    fn view_bound_witness(
+        &self,
+        (view, on): (&View, &TraitRef),
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        if on.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef)) {
+            return self.unsupported(Some(span), OTHERWISE);
+        }
+        if let TraitId::User(symbol) = on.trait_id {
+            let Some(trait_item) = self.context.index.trait_item(symbol) else {
+                self.error(span, "rydshift: a trait the crate does not have");
+                return None;
+            };
+            if !self.view_crossed_members(trait_item).is_empty()
+                || !self.view_crossed_bounds(trait_item).is_empty()
+                || self.forwarder_bounded(trait_item)
+            {
+                return self.unsupported(Some(span), OTHERWISE);
+            }
+        }
+        let caller = self.witness_type(proof, span)?;
+        self.crossed_view_witness(view, on, &caller, Seen::default(), span)
     }
 }

@@ -23,6 +23,7 @@ use crate::runtime::{Form, ProgramName, Runtime, SideHolder, SideOf};
 use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftType};
 use crate::witnesses::associated::{associated_bound_member, bound_member};
 
+pub(crate) mod converted;
 mod members;
 pub(crate) mod nested;
 pub(crate) mod viewed;
