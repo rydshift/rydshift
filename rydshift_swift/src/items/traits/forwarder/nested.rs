@@ -8,6 +8,7 @@
 use super::MAKING;
 use super::members::{impl_member, member_name, names_value, self_member};
 use crate::drops::glues::VALUE;
+use crate::runtime::thrown::panics;
 use crate::swift::{Expression, Statement, Type as SwiftType};
 
 /// The members of a trait's protocol that hold the value's type, each by its name and its type as
@@ -139,6 +140,53 @@ pub(crate) enum Toward {
     Generic,
 }
 
+impl Toward {
+    /// The other side: what a function takes crosses the other way to what it gives.
+    fn back(self) -> Toward {
+        match self {
+            Toward::Impl => Toward::Generic,
+            Toward::Generic => Toward::Impl,
+        }
+    }
+}
+
+/// The sides a value of `ty`, as generic code writes it, crosses from and to, toward `toward`.
+fn sides_of(ty: &SwiftType, leaves: &dyn Leaves, toward: Toward) -> (SwiftType, SwiftType) {
+    match toward {
+        Toward::Impl => (ty.clone(), impl_type(ty, leaves)),
+        Toward::Generic => (impl_type(ty, leaves), ty.clone()),
+    }
+}
+
+/// The function that calls `function`, of `params` and `output` as generic code writes them,
+/// toward `toward`: what it is handed crossed back first, and what it gives crossed.
+fn crossed_function(
+    function: Expression,
+    (params, output, throws): (&[SwiftType], &SwiftType, bool),
+    leaves: &dyn Leaves,
+    toward: Toward,
+) -> Option<Expression> {
+    let mut taken = Vec::new();
+    let mut handed = Vec::new();
+    for (index, param) in params.iter().enumerate() {
+        let name = format!("argument{index}");
+        let (_, to) = sides_of(param, leaves, toward);
+        let argument = crossed(Expression::name(&name), param, leaves, toward.back())?
+            .unwrap_or_else(|| Expression::name(&name));
+        taken.push((name, to));
+        handed.push(argument);
+    }
+    let called = function.call(handed);
+    let called = if throws { called.tried() } else { called };
+    let given = crossed(called.clone(), output, leaves, toward)?.unwrap_or(called);
+    Some(Expression::Closure {
+        params: taken,
+        throws: throws.then(panics),
+        output: sides_of(output, leaves, toward).1,
+        body: vec![Statement::Return(Some(given))],
+    })
+}
+
 /// `ty` as the impl writes it: each member that is a leaf its own, `Impl.member`.
 pub(crate) fn impl_type(ty: &SwiftType, leaves: &dyn Leaves) -> SwiftType {
     if let Some(member) = leaves.leaf(ty) {
@@ -196,10 +244,7 @@ pub(crate) fn crossing(
     let name = "part".to_owned();
     let crossed_part = crossed(Expression::name(&name), part, leaves, toward)?
         .unwrap_or_else(|| Expression::name(&name));
-    let (from, to) = match toward {
-        Toward::Impl => (part.clone(), impl_type(part, leaves)),
-        Toward::Generic => (impl_type(part, leaves), part.clone()),
-    };
+    let (from, to) = sides_of(part, leaves, toward);
     Some(Expression::Closure {
         params: vec![(name, from)],
         throws: None,
@@ -252,6 +297,42 @@ pub(crate) fn crossed(
                             .call(vec![held]),
                     ))
                 }
+                // A view of an iterator crosses its items each way.
+                (["RydshiftMirror", "Iter"], [part]) => {
+                    Some(Some(value.member("crossedItems").call(vec![
+                        each(part)?,
+                        crossing(part, leaves, toward.back())?,
+                    ])))
+                }
+                // A function object calls the original with what it is handed crossed back, and
+                // crosses what it gives; it drops, clones and copies as the original does.
+                (["RydshiftMirror", "Owning"], [params @ .., output]) => {
+                    let (from, _) = sides_of(ty, leaves, toward);
+                    let adapted = "adapted".to_owned();
+                    let function = crossed_function(
+                        Expression::name(&adapted).member("call"),
+                        (params, output, true),
+                        leaves,
+                        toward,
+                    )?;
+                    let (_, function_type) = sides_of(
+                        &SwiftType::Function {
+                            params: params.to_vec(),
+                            throws: Some(Box::new(panics().ty)),
+                            output: Box::new(output.clone()),
+                        },
+                        leaves,
+                        toward,
+                    );
+                    Some(Some(value.member("adapted").call(vec![
+                        Expression::Closure {
+                            params: vec![(adapted, from)],
+                            throws: None,
+                            output: function_type,
+                            body: vec![Statement::Return(Some(function))],
+                        },
+                    ])))
+                }
                 (["RydshiftMirror", "RustResult"], [payload, failure]) => {
                     let mut made = value;
                     if leaves.holds(payload) {
@@ -273,10 +354,7 @@ pub(crate) fn crossed(
                 let field = Expression::name(&whole).member(&index.to_string());
                 made.push(crossed(field.clone(), part, leaves, toward)?.unwrap_or(field));
             }
-            let (from, to) = match toward {
-                Toward::Impl => (ty.clone(), impl_type(ty, leaves)),
-                Toward::Generic => (impl_type(ty, leaves), ty.clone()),
-            };
+            let (from, to) = sides_of(ty, leaves, toward);
             Some(Some(
                 Expression::Closure {
                     params: vec![(whole, from)],
@@ -287,10 +365,33 @@ pub(crate) fn crossed(
                 .call(vec![value]),
             ))
         }
+        // A function value is read once, and called through a function of the other side's.
+        SwiftType::Function {
+            params,
+            throws,
+            output,
+        } => {
+            let whole = "whole".to_owned();
+            let (from, to) = sides_of(ty, leaves, toward);
+            let function = crossed_function(
+                Expression::name(&whole),
+                (params, output, throws.is_some()),
+                leaves,
+                toward,
+            )?;
+            Some(Some(
+                Expression::Closure {
+                    params: vec![(whole, from)],
+                    throws: None,
+                    output: to,
+                    body: vec![Statement::Return(Some(function))],
+                }
+                .call(vec![value]),
+            ))
+        }
         SwiftType::Opaque(_)
         | SwiftType::Metatype(_)
         | SwiftType::Existential(_)
-        | SwiftType::Function { .. }
         | SwiftType::Member { .. }
         | SwiftType::Conforming => None,
     }
