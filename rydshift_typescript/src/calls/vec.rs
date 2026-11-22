@@ -124,6 +124,13 @@ impl<'a> TsCodegen<'_, 'a> {
             };
         }
         let mut values: Vec<JsExpression<'a>> = values.collect();
+        // An option or a result is extended by as an iterator of what it holds.
+        if function == VecFunction::Extend
+            && let (Some(iterable), Some(value)) = (arguments.get(1), values.get_mut(1))
+        {
+            let taken = std::mem::replace(value, self.js.null());
+            *value = self.other_iterator(taken, iterable.ty.peel_references());
+        }
         if function == VecFunction::Extend
             && let Some(kind) = arguments
                 .first()
