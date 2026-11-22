@@ -405,7 +405,8 @@ callable parameter of an impl or trait is its Swift function signature where it 
 glue, and otherwise the runtime's `Owning`, which runs the captured values' Rust drop glue when
 the callable is consumed. Bounds and proof slots stay aligned even where a callable or concrete
 bound emits no Swift witness. An inherent impl at given types extends the type, each function
-declaring the impl's type parameters the type does not hold in their places, which the type the
+declaring the impl's type parameters the type does not hold in their places but those it takes
+as functions, which the type the
 call names gives. An impl at selected const arguments uses unique private member names because
 Swift erases those arguments, and each call names the member of the impl Rust selected
 (`items/inherent.rs`, `index.rs`); a value naming one of its functions is named at that same
@@ -793,10 +794,11 @@ one's elements crossed, an adapter around a view of what it adapts whose items c
 given, and its closures handed what they were written for crossed back, and one the runtime holds
 as its `Iter` as such a view, an object of an iterator trait among them; one lent mutably is such
 a crossing, whose state the original takes back as the call ends (`crossed/iterators.rs`,
-`iter/Crossed*.swift`). So does one handed for a type parameter of the function's own that it
-bounds as an iterator of what it holds otherwise (`I: Iterator<Item = F>`), wherever a value
-names the parameter, and the call hands the crossed class's witness of the bound and its glue
-(`handed/iterated.rs`). A box of a function, as a `dyn Fn` is held, crosses as the function; a
+`iter/Crossed*.swift`). So does one handed for a type parameter that the function, its impl or its
+trait bounds as an iterator of what it holds otherwise (`I: Iterator<Item = F>`), wherever a value
+names the parameter: the call hands the crossed class's witness of the bound and its glue, an
+impl's witness is instantiated at the crossed class, and an inherent impl's function is named at
+its type as the callee holds it (`handed/iterated.rs`). A box of a function, as a `dyn Fn` is held, crosses as the function; a
 lock's poison and a failed send are made again around what they hold crossed; a join handle is a
 handle of the same thread whose join crosses what the thread gives; and a channel's end is a view
 of the caller's, which shares its counts and crosses each message back as it is sent and each it
