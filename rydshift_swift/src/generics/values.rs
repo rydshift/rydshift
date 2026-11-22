@@ -131,6 +131,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: &function.output,
             folds: None,
             proofs: &call.proofs,
+            named_at: None,
         };
         let argument_types: Vec<&Type> = instantiated.iter().collect();
         let handed = self.handed_callables(
@@ -333,6 +334,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: &declared.output,
             folds: None,
             proofs: &own.proofs,
+            named_at: None,
         };
         let argument_types: Vec<&Type> = params.iter().collect();
         let handed = self.handed_callables(

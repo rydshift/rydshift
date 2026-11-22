@@ -229,6 +229,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: site.output,
             folds: None,
             proofs: site.proofs,
+            named_at: None,
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(

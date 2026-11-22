@@ -3,6 +3,7 @@
 use super::Instantiated;
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedAs, ErasedOf, erased};
+use crate::generics::handed::iterated::{iterated_param, iterated_witness};
 use crate::generics::proofs::Taken;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
@@ -71,13 +72,25 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        let glues = self.handed_glues(implementation, types, span)?;
+        // A parameter bound as an iterator of what the impl takes as a function, at an iterator of
+        // the standard library's, is the crossed iterator a call of its methods hands.
+        let iterated = self.impl_iterated(implementation, types, span)?;
+        let mut glues = self.handed_glues(implementation, types, span)?;
+        for (glue, param) in glues.iter_mut().zip(self.witness_dropped(implementation)) {
+            if let Some(crossed) = iterated_param(&iterated, &param.id) {
+                *glue = crossed.glue().clone();
+            }
+        }
         let erased = erased(&implementation.generics, ErasedOf::Parent);
         let mut arguments = Vec::new();
         for (param, ty) in crate::generics::type_params(&implementation.generics).zip(types) {
-            if !erased.iter().any(|known| known.param == param.id) {
-                arguments.push(self.swift_type(ty, Some(span))?);
+            if erased.iter().any(|known| known.param == param.id) {
+                continue;
             }
+            arguments.push(match iterated_param(&iterated, &param.id) {
+                Some(crossed) => crossed.held().clone(),
+                None => self.swift_type(ty, Some(span))?,
+            });
         }
         // A bound of a parameter the impl takes as a function is proved of what it takes it as,
         // as a call of generic code hands it.
@@ -99,7 +112,10 @@ impl SwiftCodegen<'_> {
                 owning: &owning,
                 programs: &[],
             };
-            arguments.push(self.proof_witness(bound, witness, &taken, span)?);
+            arguments.push(match iterated_witness(&iterated, bound) {
+                Some(crossed) => crossed.clone(),
+                None => self.proof_witness(bound, witness, &taken, span)?,
+            });
         }
         arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
         arguments.extend(layouts);

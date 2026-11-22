@@ -64,7 +64,7 @@ impl<'ir> Lowering<'ir, '_> {
             &call.proofs,
             span,
         )?;
-        let (callee, witnesses) = match owner {
+        let (mut callee, witnesses) = match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let qualified = context
                     .index
@@ -223,6 +223,14 @@ impl<'ir> Lowering<'ir, '_> {
                 Owner::Module | Owner::Inherent(_) | Owner::Trait(_) => None,
             },
             proofs: &call.proofs,
+            named_at: match owner {
+                Owner::Inherent(implementation)
+                    if self.module.named_at_arguments(implementation) =>
+                {
+                    Some(&implementation.self_ty)
+                }
+                Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => None,
+            },
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(
@@ -235,6 +243,11 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         passed_arguments.deferred.extend(handed.deferred);
         let given = handed.given;
+        // An inherent impl's function the call hands a crossed iterator is named at the type as
+        // the callee holds it.
+        if let Some(named_at) = handed.named_at.clone() {
+            callee = SwiftExpression::TypeName(named_at).member(&name);
+        }
         let (mut witnesses, mut drops) = (witnesses, drops);
         self.iterated_handed(
             owner,

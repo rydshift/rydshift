@@ -29,7 +29,7 @@ use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
 use crate::items::folds::{Fold, fit_folders};
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use iterated::Iterated;
 use positions::{function_position, generic_position};
 
@@ -45,6 +45,9 @@ pub(crate) struct Handed {
     /// The parameters the call hands a crossed iterator for, whose witnesses and glues the call
     /// hands of it (`iterated.rs`).
     pub(crate) iterated: Vec<Iterated>,
+    /// The type the call names the function at, as the callee holds it, where it hands a crossed
+    /// iterator for a parameter that type names.
+    pub(crate) named_at: Option<SwiftType>,
 }
 
 /// A function of the crate's a call hands values to.
@@ -61,6 +64,9 @@ pub(crate) struct Callee<'callee> {
     /// The proofs of the call's bounds, which say which values of the program's it hands as
     /// functions are of which impls.
     pub(crate) proofs: &'callee [Proof],
+    /// The type the call names the function at, of the callee's: an inherent impl's of a
+    /// parameter it takes as a function.
+    pub(crate) named_at: Option<&'callee Type>,
 }
 
 /// The parameter of `owning` that `ty` is, where it is one.
@@ -330,9 +336,10 @@ impl<'ir> Lowering<'ir, '_> {
             arguments: type_arguments.to_vec(),
             programs,
         };
+        let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
         let iterated = self
             .module
-            .iterated_params(callee.own, &instantiation, span)?;
+            .iterated_params(&generics, &instantiation, span)?;
         if iterated.is_empty() {
             return self.crossed_arguments(
                 values,
@@ -343,32 +350,14 @@ impl<'ir> Lowering<'ir, '_> {
                 out,
             );
         }
-        // Each parameter handed a crossed iterator is that iterator where a value names it.
-        let named = |declared: &Type| {
-            declared.replaced(&|part| {
-                iterated.iter().find_map(|crossed| {
-                    (*part == Type::Parameter(crossed.param.clone()))
-                        .then(|| crossed.declared.clone())
-                })
-            })
-        };
-        let output = named(callee.output);
-        let crossing = Callee {
-            parent: callee.parent,
-            own: callee.own,
-            params: callee
-                .params
-                .iter()
-                .map(|declared| Cow::Owned(named(declared)))
-                .collect(),
-            output: &output,
-            folds: callee.folds,
-            proofs: callee.proofs,
-        };
-        let mut handed =
-            self.crossed_arguments(values, argument_types, &crossing, instantiation, span, out)?;
-        handed.iterated = iterated;
-        Some(handed)
+        self.iterated_arguments(
+            values,
+            argument_types,
+            callee,
+            (instantiation, iterated),
+            span,
+            out,
+        )
     }
 
     /// `values`, of `argument_types`, crossed to `callee` as `instantiation` makes them, and how
@@ -479,6 +468,7 @@ impl<'ir> Lowering<'ir, '_> {
             deferred,
             programs,
             iterated: Vec::new(),
+            named_at: None,
         })
     }
 }

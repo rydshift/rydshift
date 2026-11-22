@@ -140,6 +140,7 @@ impl<'ir> Lowering<'ir, '_> {
                 output: &made.ty,
                 folds: None,
                 proofs,
+                named_at: None,
             };
             self.handed_callables(
                 &mut values,
@@ -260,6 +261,7 @@ impl<'ir> Lowering<'ir, '_> {
             output: &declared_field.ty,
             folds: None,
             proofs: &[],
+            named_at: None,
         };
         let handed = self.handed_callables(&mut [], &[], &callee, type_arguments, span, out)?;
         self.given_back(read, handed.given, span, out)
