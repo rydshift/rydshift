@@ -99,7 +99,7 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
         return
     }
     #expect(marks(ok) == [5])
-    guard case .err(let err) = Made.back(.err(6 as Any)) else {
+    guard case .err(let err) = Made.back(.err(Int32(6) as Any)) else {
         Issue.record("an error made an ok")
         return
     }
