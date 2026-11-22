@@ -351,6 +351,7 @@ pub mod iterator_opaque_adapter;
 pub mod keyed_crossings;
 pub mod lent_crossings;
 pub mod object_crossings;
+pub mod object_placed_rows;
 pub mod partial_moves;
 pub mod projected_drops;
 pub mod standard_holders;
