@@ -24,11 +24,18 @@ the text of `mirror/island`'s sources.
     `std_item/ownership.rs` says what each can drop inside the library. A type is substituted
     by one walk, `Type::replaced` and `Type::with_parameters` (`types/replace.rs`), which every
     back end uses, so a projection, a function's types and a trait object's are reached as the
-    rest are. `pattern.rs` retains a never pattern as an explicit pattern whose condition is
+    rest are; `Type::with_arguments` and `TraitRef::with_arguments` substitute const parameters
+    beside type parameters, wherever a type names one, which code that puts a trait's or an
+    impl's arguments in place of a declaration's uses so that the result compares equal to what
+    the driver resolved. A `TraitRef` holds the trait's arguments after `Self` in declaration
+    order, each a type or a constant (`GenericArgument`), and a projection's the associated
+    type's own after them, so `Packs<4>` and `Packs<8>` are two traits and `Self::Buffer<4>` and
+    `Self::Buffer<8>` two types; the constants an impl gives its trait, which a default method is
+    handed, are its trait reference's (`TraitRef::constants`). `pattern.rs` retains a never pattern as an explicit pattern whose condition is
     always false. A type of the crate's lists the projections its fields name (`Adt::projections`,
     as `Fuse<I>` names `<I as Iterator>::Item`), and a `Type::Adt` holds each, normalized where
     the type is named, after its type arguments; a field's type at a value's arguments is
-    `Adt::field_type`. A `TraitObject` holds its trait's type arguments after `Self` beside the
+    `Adt::field_type`. A `TraitObject` holds its trait's arguments after `Self` beside the
     associated types it fixes, so `dyn Convert<u64>` and `dyn Convert<u8>` are two types. An ADT
     type also carries its const arguments, including parameters and structural constants, so
     drop glue and witness selection preserve the instantiation being handled. An `ExpressionKind::Adt` or `Constructor` with a destructor carries

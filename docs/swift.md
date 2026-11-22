@@ -930,9 +930,10 @@ the call ends (`items/recast.rs`); a place an impl's method takes is its require
 impl's types (`adapted/mod.rs`'s `place_at_impl`). A call that knows the impl, by the proof of
 the callee's bound, hands such a value as itself and reads back what the callee gives
 (`crossed/erased.rs`), and generic code whose type parameter is held as an impl's `Self` holds a
-projection of one as `Any`, dropped by the enum's glue (`handed/selves.rs`). An associated type
-generic over a constant of its own is not translated: a projection does not carry the constants
-it gives. A place the callee takes `inout` is handed a temporary of
+projection of one as `Any`, dropped by the enum's glue (`handed/selves.rs`). A constant of such a
+type's own is a placeholder kind its requirements and enums are generic at after the glue of its
+type parameters (`ConstValue`, handed as a metatype), which a projection gives as the kind of the
+constant it names and the impl's member reads its own constant from. A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
 crate's met again inside itself crosses through a local function of its own that calls itself
