@@ -7,7 +7,9 @@
 //! `AsRef<[T]>` is instantiated at what the callee holds the elements as.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::generics::{
+    GenericParamId, GenericParamKind, Generics, ProjectionEquality, TraitRef,
+};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -41,12 +43,14 @@ pub(crate) struct Forwarded {
 }
 
 /// How the callee of the code handing a view holds the types it names: as `instantiation` holds
-/// them, each associated type of the bound's trait it fixes as `fixed` says, each parameter it
-/// takes as a function by a bound of it by a function trait where it is among `located`, and as
-/// any where `callables`.
+/// them, a type naming the view as `viewing` does, each associated type it fixes as `projections`
+/// say, those of the bound's trait as `fixed` says, each parameter it takes as a function by a
+/// bound of it by a function trait where it is among `located`, and as any where `callables`.
 #[derive(Clone)]
 pub(crate) struct Callee {
     pub(super) instantiation: Instantiation,
+    pub(super) viewing: Instantiation,
+    pub(super) projections: Vec<ProjectionEquality>,
     pub(super) fixed: Vec<(AssociatedTypeId, Type)>,
     pub(super) located: Vec<GenericParamId>,
     pub(super) callables: bool,
@@ -139,23 +143,45 @@ impl SwiftCodegen<'_> {
         (instantiation, viewing): (&Instantiation, &Instantiation),
         span: SpanId,
     ) -> Option<Forwarded> {
-        self.forwarded_at(bound, generics, (instantiation, viewing), 0, span)
+        let all = || generics.iter().flat_map(|held| &held.bounds);
+        let base = Callee {
+            instantiation: instantiation.clone(),
+            viewing: viewing.clone(),
+            projections: generics
+                .iter()
+                .flat_map(|held| &held.projections)
+                .cloned()
+                .collect(),
+            fixed: Vec::new(),
+            located: all()
+                .filter(|candidate| callable(candidate.trait_id))
+                .filter_map(|candidate| {
+                    if let Type::Parameter(param) = &candidate.self_ty {
+                        Some(param.clone())
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
+            callables: all().any(|candidate| callable(candidate.trait_id)),
+        };
+        self.forwarded_at(bound, &base, 0, span)
     }
 
-    fn forwarded_at(
+    /// What the forwarder of views of `bound` is instantiated at, of the callee `base` says
+    /// holds the types it names, `depth` bounds of members deep.
+    pub(super) fn forwarded_at(
         &self,
         bound: &TraitRef,
-        generics: &[&Generics],
-        (instantiation, viewing): (&Instantiation, &Instantiation),
+        base: &Callee,
         depth: usize,
         span: SpanId,
     ) -> Option<Forwarded> {
-        let all = || generics.iter().flat_map(|held| &held.bounds);
+        let (instantiation, viewing) = (&base.instantiation, &base.viewing);
         let callee = Callee {
-            instantiation: instantiation.clone(),
-            fixed: generics
+            fixed: base
+                .projections
                 .iter()
-                .flat_map(|held| &held.projections)
                 .filter_map(|equality| {
                     if let Type::Projection {
                         trait_ref,
@@ -169,17 +195,7 @@ impl SwiftCodegen<'_> {
                     }
                 })
                 .collect(),
-            located: all()
-                .filter(|candidate| callable(candidate.trait_id))
-                .filter_map(|candidate| {
-                    if let Type::Parameter(param) = &candidate.self_ty {
-                        Some(param.clone())
-                    } else {
-                        None
-                    }
-                })
-                .collect(),
-            callables: all().any(|candidate| callable(candidate.trait_id)),
+            ..base.clone()
         };
         let empty = || Forwarded {
             bound: bound.clone(),
@@ -213,9 +229,9 @@ impl SwiftCodegen<'_> {
                 .any(|parameter| Type::Parameter((*parameter).clone()) == bound.self_ty)
         };
         let crosses = |ty: &Type| names_view(ty) || self.held_otherwise(ty, instantiation);
-        let fixed: Vec<(&AssociatedTypeId, &Type)> = generics
+        let fixed: Vec<(&AssociatedTypeId, &Type)> = base
+            .projections
             .iter()
-            .flat_map(|held| &held.projections)
             .filter_map(|equality| {
                 if let Type::Projection {
                     trait_ref,
@@ -267,8 +283,7 @@ impl SwiftCodegen<'_> {
             } else if on.self_ty == bound.self_ty && depth < NESTED {
                 MemberHeld::Viewed(Box::new(self.forwarded_at(
                     &on,
-                    generics,
-                    (instantiation, viewing),
+                    base,
                     depth.saturating_add(1),
                     span,
                 )?))

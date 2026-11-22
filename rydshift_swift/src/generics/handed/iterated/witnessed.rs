@@ -21,6 +21,17 @@ use crate::witnesses::Witnessed;
 /// bound its trait declares on a member: the driver proves each, at the bound's types.
 const UNPROVED: &str = "rydshift: a view of an iterator handed without the proof of a bound a trait of the crate's declares on what it names";
 
+/// What a view's forwarder of `forwarded`'s bound is written for: the bound, the view of the
+/// parameter it bounds among `iterated`, and what the call hands for each bound of the callee's,
+/// `handed`.
+#[derive(Clone, Copy)]
+pub(super) struct Handing<'handing> {
+    pub(super) forwarded: &'handing Forwarded,
+    pub(super) view: &'handing View,
+    pub(super) iterated: &'handing [Iterated],
+    pub(super) handed: &'handing dyn Fn(&TraitRef) -> Option<SwiftType>,
+}
+
 impl SwiftCodegen<'_> {
     /// The witness at the view of each of `handed`, the bounds a call hands a witness of with the
     /// proof of each, whose witnesses are `originals`, where it is of a parameter handed a view
@@ -108,7 +119,13 @@ impl SwiftCodegen<'_> {
                     self.error(span, "rydshift: a trait the crate does not have");
                     return None;
                 };
-                Some(self.object_instances(trait_item, (forwarded, view), proof, span)?)
+                let handing = Handing {
+                    forwarded,
+                    view,
+                    iterated,
+                    handed,
+                };
+                Some(self.object_instances(trait_item, handing, proof, span)?)
             }
             TraitId::Std(_) => None,
         };
@@ -198,5 +215,26 @@ impl SwiftCodegen<'_> {
                 "a bound a trait of the crate's declares on a type holding a closure or an iterator of closures inside another, where the call hands no witness of it, as the bound of a type parameter generic code takes an iterator of a closure for",
             ),
         }
+    }
+
+    /// The view's witness of `on`, a bound of the view the call hands no witness of, by `proof`,
+    /// its proof at the caller's types: written as a bound of the callee's the call does not hand
+    /// is, its forwarder instantiated at what `proof` carries of its members and objects.
+    pub(super) fn view_bound_witness(
+        &self,
+        handing: Handing<'_>,
+        on: &TraitRef,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let caller = self.witness_type(proof, span)?;
+        let forwarded = self.forwarded_at(on, &handing.forwarded.callee, 0, span)?;
+        self.forwarded_view_witness(
+            handing.iterated,
+            (handing.view, &forwarded),
+            (&caller, Some(proof)),
+            handing.handed,
+            span,
+        )
     }
 }

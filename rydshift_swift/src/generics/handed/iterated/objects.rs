@@ -12,15 +12,13 @@ use rydshift_ir::body::ObjectProofs;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, Trait};
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::super::crossed::Instantiation;
 use super::converted::ImplForm;
-use super::forwarded::{Forwarded, at_callee};
-use super::{Seen, View};
+use super::forwarded::at_callee;
+use super::witnessed::Handing;
 use crate::SwiftCodegen;
 use crate::generics::proofs::Taken;
 use crate::items::objects::{Slot, SlotKind};
@@ -114,11 +112,8 @@ struct SlotSide<'side> {
 enum Held<'side> {
     /// As the caller does.
     Alike,
-    /// As the callee of the code handing the view, which holds `view` as the view.
-    Callee {
-        forwarded: &'side Forwarded,
-        view: &'side View,
-    },
+    /// As the callee of the code handing the view does.
+    Callee(Handing<'side>),
     /// As an impl that takes some of its parameters as functions holds them.
     Impl(Box<ImplHeld>),
 }
@@ -138,10 +133,11 @@ impl SwiftCodegen<'_> {
     pub(super) fn object_instances(
         &self,
         trait_item: &Trait,
-        (forwarded, view): (&Forwarded, &View),
+        handing: Handing<'_>,
         proof: Option<&Proof>,
         span: SpanId,
     ) -> Option<ForwardedInstances> {
+        let forwarded = handing.forwarded;
         let fixed: Vec<_> = forwarded
             .callee
             .fixed
@@ -149,7 +145,7 @@ impl SwiftCodegen<'_> {
             .map(|(id, ty)| (id, ty))
             .collect();
         let to_callee = |ty: &Type| at_callee(ty, trait_item, &forwarded.bound, &fixed);
-        self.instances_at(trait_item, (forwarded, view), proof, &to_callee, span)
+        self.instances_at(trait_item, handing, proof, &to_callee, span)
     }
 
     /// The same of `trait_item`, a trait whose terms `to_callee` writes at the callee's, proved by
@@ -157,12 +153,12 @@ impl SwiftCodegen<'_> {
     fn instances_at(
         &self,
         trait_item: &Trait,
-        (forwarded, view): (&Forwarded, &View),
+        handing: Handing<'_>,
         proof: Option<&Proof>,
         to_callee: &dyn Fn(&Type) -> Type,
         span: SpanId,
     ) -> Option<ForwardedInstances> {
-        let callee = &forwarded.callee;
+        let callee = &handing.forwarded.callee;
         let mut own = Vec::new();
         for object in self.forwarded_objects(trait_item) {
             let TraitId::User(symbol) = object.trait_id else {
@@ -192,7 +188,7 @@ impl SwiftCodegen<'_> {
             let crossing = self.crossed_object(symbol, vacant.clone(), span)?;
             let toward_impl = SlotSide {
                 object: at_callee_object,
-                held: Held::Callee { forwarded, view },
+                held: Held::Callee(handing),
             };
             let toward_generic = self.impl_side(trait_item, &object, proof, span)?;
             let mut slots = [Vec::new(), Vec::new()];
@@ -220,13 +216,7 @@ impl SwiftCodegen<'_> {
             });
             let at_callee =
                 |ty: &Type| to_callee(&supertrait_terms(ty, (trait_item, supertrait), bound));
-            supertraits.push(self.instances_at(
-                supertrait,
-                (forwarded, view),
-                inherited,
-                &at_callee,
-                span,
-            )?);
+            supertraits.push(self.instances_at(supertrait, handing, inherited, &at_callee, span)?);
         }
         Some(ForwardedInstances { own, supertraits })
     }
@@ -357,7 +347,7 @@ impl SwiftCodegen<'_> {
     fn held_at(&self, ty: &Type, held: &Held<'_>) -> bool {
         match held {
             Held::Alike => false,
-            Held::Callee { forwarded, .. } => {
+            Held::Callee(Handing { forwarded, .. }) => {
                 let mut named = Vec::new();
                 ty.collect_parameters(&mut named);
                 named
@@ -426,10 +416,10 @@ impl SwiftCodegen<'_> {
         };
         match held {
             Held::Alike => self.witness_type(proof, span),
-            Held::Callee { forwarded, view } => {
-                let callee = &forwarded.callee;
-                if on.self_ty == forwarded.bound.self_ty {
-                    return self.view_bound_witness((view, on), proof, span);
+            Held::Callee(handing) => {
+                let callee = &handing.forwarded.callee;
+                if on.self_ty == handing.forwarded.bound.self_ty {
+                    return self.view_bound_witness(*handing, on, proof, span);
                 }
                 if let Some(param) = erased_param(&callee.instantiation) {
                     let owning = if callee.instantiation.owning.contains(&param) {
@@ -452,7 +442,12 @@ impl SwiftCodegen<'_> {
                 // of each way, at the impl's form.
                 if on.self_ty == held.self_ty {
                     let caller = self.witness_type(proof, span)?;
-                    return self.form_witness(&held.form, on, &caller, span);
+                    let element = if let Some(Type::Slice(element)) = on.arguments.first() {
+                        Some(self.callee_type(element, &held.within, span)?)
+                    } else {
+                        None
+                    };
+                    return self.form_witness(&held.form, (on, &caller), element.as_ref(), span);
                 }
                 if erased_param(&held.within).is_some() {
                     let taken = Taken {
@@ -466,33 +461,5 @@ impl SwiftCodegen<'_> {
                 self.unsupported(Some(span), OTHERWISE)
             }
         }
-    }
-
-    /// The view's witness of `on`, a bound of the view, by `proof`, its proof at the caller's
-    /// types: of one of the standard library's as the view meets it, and of one of the crate's
-    /// whose forwarder crosses nothing beside the view by the module's forwarder of views.
-    fn view_bound_witness(
-        &self,
-        (view, on): (&View, &TraitRef),
-        proof: &Proof,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        if on.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef)) {
-            return self.unsupported(Some(span), OTHERWISE);
-        }
-        if let TraitId::User(symbol) = on.trait_id {
-            let Some(trait_item) = self.context.index.trait_item(symbol) else {
-                self.error(span, "rydshift: a trait the crate does not have");
-                return None;
-            };
-            if !self.view_crossed_members(trait_item).is_empty()
-                || !self.view_crossed_bounds(trait_item).is_empty()
-                || self.forwarder_bounded(trait_item)
-            {
-                return self.unsupported(Some(span), OTHERWISE);
-            }
-        }
-        let caller = self.witness_type(proof, span)?;
-        self.crossed_view_witness(view, on, &caller, Seen::default(), span)
     }
 }

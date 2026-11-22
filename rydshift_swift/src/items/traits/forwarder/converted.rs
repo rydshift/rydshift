@@ -4,12 +4,15 @@
 //! the form it takes crossed to the caller's form and one it gives crossed back, each as the code
 //! that handed a view registered of the two (`iter/CrossedViews.swift`), inside the types
 //! `nested.rs` crosses; each associated type is the impl's, and the witness of a bound on `Self`
-//! the one at the form of the bound's impl.
+//! the one at the form as a bound on the impl's own iterator is (`handed/iterated/converted.rs`),
+//! of the form and what it yields, `FormItem`.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -18,6 +21,7 @@ use super::members::{impl_member, member_name};
 use super::nested::{Leaves, Toward, crossed, impl_type};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
+use crate::generics::handed::iterated::converted::ImplForm;
 use crate::generics::own_bound;
 use crate::paths;
 use crate::runtime::{Runtime, Viewed};
@@ -27,8 +31,10 @@ use crate::swift::{
 };
 use crate::witnesses::associated::bound_member;
 
-/// The generic parameter of a converted forwarder that is the form it meets the trait at.
+/// The generic parameters of a converted forwarder that are the form it meets the trait at, an
+/// iterator, and what that form yields.
 const FORM: &str = "Form";
+const FORM_ITEM: &str = "FormItem";
 
 /// What a converted forwarder meets where what a requirement takes or gives holds the form in a
 /// type nothing crosses.
@@ -246,7 +252,7 @@ impl<'ir> SwiftCodegen<'ir> {
         &self,
         symbol: SymbolId,
         caller: SwiftType,
-        form: SwiftType,
+        (form, item): (SwiftType, SwiftType),
         place: SpanId,
     ) -> Option<SwiftType> {
         let index = self.converted_forwarder_index(symbol, place)?;
@@ -254,7 +260,7 @@ impl<'ir> SwiftCodegen<'ir> {
         path.push(forwarder_name(index));
         Some(SwiftType::Named {
             path,
-            arguments: vec![caller, form],
+            arguments: vec![caller, form, item],
         })
     }
 
@@ -341,9 +347,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         })
                         .map(|(_, bound)| bound);
                     let ty = match on_self {
-                        Some(bound) => {
-                            self.form_supertrait(bound.trait_id, impl_member(&name), &form, place)?
-                        }
+                        Some(bound) => self.form_supertrait(bound, impl_member(&name), place)?,
                         None => impl_member(&name),
                     };
                     forwarded.push(Declaration::TypeAlias { name, ty });
@@ -392,6 +396,10 @@ impl<'ir> SwiftCodegen<'ir> {
                     name: FORM.to_owned(),
                     conforms: None,
                 },
+                Generic {
+                    name: FORM_ITEM.to_owned(),
+                    conforms: None,
+                },
             ],
             conforms: vec![protocol],
             requirements: Vec::new(),
@@ -399,26 +407,36 @@ impl<'ir> SwiftCodegen<'ir> {
         })
     }
 
-    /// The witness at `form` of a supertrait `trait_id` whose impl's witness, at the caller's
-    /// form, is `caller`: the converted forwarder of one of the crate's, and the runtime's
-    /// converted witness of the standard library's that has one.
+    /// The witness at the forwarder's form of `bound`, a supertrait whose impl's witness, at the
+    /// caller's form, is `caller`, as a bound on the impl's own iterator is
+    /// (`handed/iterated/converted.rs`): the elements of an `AsRef<[T]>` are what the trait names
+    /// them as, which names none of its parameters.
     fn form_supertrait(
         &self,
-        trait_id: TraitId,
+        bound: &TraitRef,
         caller: SwiftType,
-        form: &SwiftType,
         place: SpanId,
     ) -> Option<SwiftType> {
-        let TraitId::User(symbol) = trait_id else {
-            let Some(converted) = converted_runtime(trait_id) else {
+        let element = if bound.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef))
+            && let Some(Type::Slice(element)) = bound.arguments.first()
+        {
+            let mut named = Vec::new();
+            element.collect_parameters(&mut named);
+            if !named.is_empty() {
                 return self.unsupported(
                     Some(place),
-                    "a supertrait of the standard library's beside `Clone`, `Debug` and `Default` of a trait of the crate's bounding a trait object's method on a form of a type the caller holds otherwise",
+                    "an `AsRef<[T]>` supertrait of a trait of the crate's whose elements name its parameters, bounding a trait object's method on a form of a type the caller holds otherwise",
                 );
-            };
-            return Some(Runtime::Viewed(converted).ty(vec![caller, form.clone()]));
+            }
+            Some(self.swift_type(element, Some(place))?)
+        } else {
+            None
         };
-        self.converted_forwarder(symbol, caller, form.clone(), place)
+        let form = ImplForm {
+            form: SwiftType::named(FORM, &[]),
+            item: Some(SwiftType::named(FORM_ITEM, &[])),
+        };
+        self.form_witness(&form, (bound, &caller), element.as_ref(), place)
     }
 
     /// The converted forwarders the module declares.

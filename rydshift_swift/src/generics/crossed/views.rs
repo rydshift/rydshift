@@ -15,6 +15,7 @@ use super::{Held, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::yielded;
 
 /// Whether the code that hands a view of an iterator of the caller's registers what views a new
 /// one, which the witness of a bound of the parameter that makes one, or that meets a trait of the
@@ -45,11 +46,12 @@ impl Lowering<'_, '_> {
                     ..
                 } => {}
                 Held::Iterator {
+                    item,
                     remade: Remade::Registered,
-                    ..
                 } => {
                     let declared = Type::Parameter(stand_in.param.clone());
                     out.push(self.registration(&declared, instantiation, Toward::Callee, span)?);
+                    self.registered_elements(item, instantiation, span, out)?;
                     for bound in generics
                         .iter()
                         .flat_map(|held| &held.bounds)
@@ -63,6 +65,44 @@ impl Lowering<'_, '_> {
                 Held::Impl { within, .. } => {
                     self.registered_views(within, (&[], &[]), span, out)?
                 }
+            }
+        }
+        Some(())
+    }
+
+    /// The registrations, to `out`, of what crosses each way an iterator's `item`, of
+    /// `instantiation`'s terms, or the element a reference to one is of, which the elements an
+    /// `AsRef<[T]>` of the iterator gives are, where the callee holds it otherwise.
+    fn registered_elements(
+        &mut self,
+        item: &Type,
+        instantiation: &Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let element = match item {
+            Type::Reference { pointee, .. } => pointee.as_ref(),
+            Type::Parameter(_)
+            | Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Projection { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => item,
+        };
+        if self.module.held_otherwise(element, instantiation) {
+            for toward in [Toward::Callee, Toward::Caller] {
+                out.push(self.registration(element, instantiation, toward, span)?);
             }
         }
         Some(())
@@ -138,6 +178,9 @@ impl Lowering<'_, '_> {
         if self.module.held_otherwise(&implementation.self_ty, &within) {
             for toward in [Toward::Callee, Toward::Caller] {
                 out.push(self.registration(&implementation.self_ty, &within, toward, span)?);
+            }
+            if let Some(item) = yielded(&implementation.self_ty) {
+                self.registered_elements(&item, &within, span, out)?;
             }
         }
         // Each type the bound names that the callee holds otherwise crosses to and from what the

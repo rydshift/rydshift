@@ -2,9 +2,9 @@
 //! the impl holds otherwise than the caller, at the impl's form of it: written at that form as at
 //! any iterator where the bound's impl is the standard library's of every iterator or of every
 //! type, and otherwise the caller's impl reached through the crossing the code handing the view
-//! registered of the two forms: the runtime's converted witnesses of the standard library's
-//! traits (`iter/ConvertedWitnesses.swift`) and the module's converted forwarder of one of the
-//! crate's (`items/traits/forwarder/converted.rs`).
+//! registered of the two forms, and of what an `AsRef<[T]>` gives, the elements: the runtime's
+//! converted witnesses of the standard library's traits (`iter/ConvertedWitnesses.swift`) and the
+//! module's converted forwarder of one of the crate's (`items/traits/forwarder/converted.rs`).
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
@@ -12,7 +12,6 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 
-use super::standard::arguments;
 use crate::SwiftCodegen;
 use crate::items::traits::forwarder::converted::converted_runtime;
 use crate::runtime::{Runtime, Viewed};
@@ -24,19 +23,20 @@ const UNMET: &str = "rydshift: the witness at the impl's form of a standard iter
 
 /// The impl's form of a standard iterator the caller holds otherwise: the iterator, and what it
 /// yields, as the impl holds them.
-pub(super) struct ImplForm {
-    pub(super) form: SwiftType,
-    pub(super) item: Option<SwiftType>,
+pub(crate) struct ImplForm {
+    pub(crate) form: SwiftType,
+    pub(crate) item: Option<SwiftType>,
 }
 
 impl SwiftCodegen<'_> {
     /// The witness at `form` of `on`, a bound of a crossed object's method on the impl's own type,
-    /// of which `caller` is the caller's impl at the caller's form.
-    pub(super) fn form_witness(
+    /// of which `caller` is the caller's impl at the caller's form; `element` is the impl's form
+    /// of the elements an `AsRef<[T]>` gives.
+    pub(crate) fn form_witness(
         &self,
         form: &ImplForm,
-        on: &TraitRef,
-        caller: &SwiftType,
+        (on, caller): (&TraitRef, &SwiftType),
+        element: Option<&SwiftType>,
         span: SpanId,
     ) -> Option<SwiftType> {
         let held = || form.form.clone();
@@ -45,7 +45,11 @@ impl SwiftCodegen<'_> {
                 self.error(span, UNMET);
                 return None;
             };
-            return self.converted_forwarder(symbol, caller.clone(), held(), span);
+            let Some(item) = form.item.clone() else {
+                self.error(span, UNMET);
+                return None;
+            };
+            return self.converted_forwarder(symbol, caller.clone(), (held(), item), span);
         };
         if let Some(converted) = converted_runtime(on.trait_id) {
             return Some(Runtime::Viewed(converted).ty(vec![caller.clone(), held()]));
@@ -83,25 +87,17 @@ impl SwiftCodegen<'_> {
         } else if standard == StdTrait::View(ViewTrait::BorrowMut) && reflexive {
             Runtime::LentIter.ty(vec![held(), item()?])
         } else if standard == StdTrait::ToOwned {
-            // `impl<T: Clone> ToOwned for T`, which clones by the caller's iterator's `Clone`.
-            let Some(cloned) = arguments(caller).first() else {
-                self.error(span, UNMET);
-                return None;
-            };
-            let crossed = Runtime::Viewed(Viewed::ConvertedClone).ty(vec![cloned.clone(), held()]);
-            Runtime::OwnedClone.ty(vec![crossed])
+            Runtime::Viewed(Viewed::ConvertedToOwned).ty(vec![caller.clone(), held()])
         } else if standard == StdTrait::Any {
-            // The identity of the caller's iterator's type, which is Rust's type of the impl's.
-            let Some(identity) = arguments(caller).get(1) else {
-                self.error(span, UNMET);
-                return None;
-            };
-            Runtime::Identified.ty(vec![held(), identity.clone()])
-        } else if standard == StdTrait::View(ViewTrait::AsRef) {
-            return self.unsupported(
-                Some(span),
-                "`AsRef<[T]>` of a standard iterator an impl that takes a parameter as a function holds, as the bound of a trait object's method, whose elements cross as nothing registers",
-            );
+            Runtime::Viewed(Viewed::ConvertedAny).ty(vec![caller.clone(), held()])
+        } else if standard == StdTrait::View(ViewTrait::AsRef)
+            && let Some(element) = element
+        {
+            Runtime::Viewed(Viewed::ConvertedAsRef).ty(vec![
+                caller.clone(),
+                held(),
+                element.clone(),
+            ])
         } else {
             self.error(span, UNMET);
             return None;

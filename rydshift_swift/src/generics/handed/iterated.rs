@@ -25,7 +25,7 @@ use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::yielded;
 
-mod converted;
+pub(crate) mod converted;
 mod forwarded;
 mod objects;
 mod standard;
