@@ -360,6 +360,17 @@ impl<'ir> Lowering<'ir, '_> {
                 // error is reached on the object itself.
                 Inherited::Error if !last => reached,
                 Inherited::Error => self.error_supertrait(reached, glue.take()),
+                // An object of a supertrait whose methods take the value only holds it, and drops
+                // it as the object does where it is upcast from an owning one.
+                Inherited::Held => {
+                    let glue = glue.take().unwrap_or(SwiftExpression::Closure {
+                        params: Vec::new(),
+                        throws: Some(panics()),
+                        output: SwiftType::unit(),
+                        body: Vec::new(),
+                    });
+                    Runtime::DynAuto.value().call(vec![glue])
+                }
                 // The runtime's object of the supertrait, which drops the value as the object
                 // does where it is upcast from an owning one.
                 Inherited::Standard(_) => {
@@ -379,7 +390,9 @@ impl<'ir> Lowering<'ir, '_> {
             current = match supertrait.inherited {
                 Inherited::User(inherited) => Some(inherited),
                 Inherited::Error => current,
-                Inherited::Any | Inherited::Iterator | Inherited::Standard(_) => None,
+                Inherited::Any | Inherited::Iterator | Inherited::Standard(_) | Inherited::Held => {
+                    None
+                }
             };
         }
         Some(reached)

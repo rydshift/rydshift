@@ -61,7 +61,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 Inherited::Any
                 | Inherited::Iterator
                 | Inherited::Error
-                | Inherited::Standard(_) => continue,
+                | Inherited::Standard(_)
+                | Inherited::Held => continue,
             };
             if seen.contains(&symbol) {
                 continue;

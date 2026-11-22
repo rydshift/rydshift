@@ -230,6 +230,7 @@ impl Runtime {
             Runtime::DynBuildHasher => "DynBuildHasher",
             Runtime::DynDisplay => "DynDisplay",
             Runtime::DynAuto => "DynAuto",
+            Runtime::HoldingObject => "HoldingObject",
             Runtime::DynAsRef => "DynAsRef",
             Runtime::DynBorrow => "DynBorrow",
             Runtime::DynAsMut => "DynAsMut",

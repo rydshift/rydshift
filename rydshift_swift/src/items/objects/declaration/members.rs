@@ -126,8 +126,9 @@ impl<'ir> SwiftCodegen<'ir> {
                     )));
                 }
                 Inherited::Any => {}
-                // The conformer's iterator is the iterator source's (`iterator_members`).
-                Inherited::Iterator => {}
+                // The conformer's iterator is the iterator source's (`iterator_members`), and a
+                // held supertrait has nothing the conformer gives (`holding.rs`).
+                Inherited::Iterator | Inherited::Held => {}
                 Inherited::Error if seen.insert(ERROR_SOURCE.to_owned()) => {
                     members.push(Declaration::Function(error_source_implementation(
                         holder,

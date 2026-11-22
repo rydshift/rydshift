@@ -1,9 +1,9 @@
 //! What the witnesses of a trait object are generic at, and the types of the object at those
 //! generics.
 
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::generics::{GenericParamId, ProjectionEquality};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
 use super::super::param;
 use crate::SwiftCodegen;
@@ -45,6 +45,38 @@ impl SwiftCodegen<'_> {
             requirements.extend(self.bound_requirements(
                 &SwiftType::named(&name, &[]),
                 &fixed,
+                &projections,
+                place,
+            )?);
+        }
+        // The impl of `Iterator` of what each held `IntoIterator` supertrait makes.
+        for iterable in self.reached_iterables(shape, &opened, place)? {
+            let Some(iterator) = iterable.types.iterator() else {
+                self.error(
+                    place,
+                    "rydshift: a trait object without the type it binds its trait's associated type to",
+                );
+                return None;
+            };
+            let projections = iterable
+                .types
+                .item
+                .iter()
+                .map(|item| ProjectionEquality {
+                    projection: Type::Projection {
+                        trait_ref: Box::new(iterator.clone()),
+                        associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+                    },
+                    value: item.clone(),
+                })
+                .collect::<Vec<_>>();
+            generics.push(Generic {
+                name: iterable.generic.clone(),
+                conforms: Some(self.witness_protocol(iterator.trait_id, place)?),
+            });
+            requirements.extend(self.bound_requirements(
+                &SwiftType::named(&iterable.generic, &[]),
+                &iterator,
                 &projections,
                 place,
             )?);

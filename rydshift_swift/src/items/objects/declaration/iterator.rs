@@ -106,7 +106,7 @@ impl SwiftCodegen<'_> {
                         return Some(found);
                     }
                 }
-                Inherited::Any | Inherited::Error | Inherited::Standard(_) => {}
+                Inherited::Any | Inherited::Error | Inherited::Standard(_) | Inherited::Held => {}
             }
         }
         None
@@ -187,7 +187,7 @@ impl SwiftCodegen<'_> {
                         return Some(Some(item));
                     }
                 }
-                Inherited::Any | Inherited::Error | Inherited::Standard(_) => {}
+                Inherited::Any | Inherited::Error | Inherited::Standard(_) | Inherited::Held => {}
             }
         }
         Some(None)

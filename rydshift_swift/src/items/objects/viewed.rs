@@ -192,7 +192,7 @@ impl SwiftCodegen<'_> {
                     stepped.push(symbol);
                     self.reach_standards(&inherited_shape, &inherited, place, &stepped, reached)?;
                 }
-                Inherited::Any | Inherited::Iterator | Inherited::Error => {}
+                Inherited::Any | Inherited::Iterator | Inherited::Error | Inherited::Held => {}
             }
         }
         Some(())

@@ -12,6 +12,7 @@ mod counted;
 mod declaration;
 pub(crate) mod errors;
 mod fields;
+mod holding;
 mod iterators;
 mod layout;
 mod levels;
@@ -179,6 +180,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 return None;
             };
             arguments.push(self.witness_type(bounded, span)?);
+        }
+        for iterable in self.reached_iterables(shape, object, span)? {
+            arguments.push(self.held_iterator_witness(proof, &iterable.types, span)?);
         }
         Some(arguments)
     }

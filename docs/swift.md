@@ -251,8 +251,8 @@ struct nested there, makes the struct again around it, behind a box, a reference
 (`items/objects/levels.rs`, `fields.rs`, and `iterators.rs` for a `dyn Iterator`); behind a `&mut`
 the struct is a `MutRef` that makes it again each time it is read and writes its other fields back
 to the value it was made of. An operator's object (`dyn Neg<Output = i32>`) is a `DynAuto`, whose
-impl of its operator generic code is handed is the runtime's, never called, as Rust applies no
-operator to an unsized value (`ops/DynOperators.swift`). `Any` of a `dyn Any` is the runtime's
+impl of its operator generic code is handed is the runtime's `HoldingObject` one at `DynAuto`,
+never called, as Rust applies no operator to an unsized value (`ops/HoldingOperators.swift`). `Any` of a `dyn Any` is the runtime's
 `DynAny.Vtable`, and of an object whose trait has `Any` as a supertrait its namespace's
 `AnyVtable`, each generic at the identity of the object's type, which the vtable proof carries
 last: `TypeId::of` of it gives that, and `type_id` of a value, which generic code asks of the
@@ -299,10 +299,18 @@ object, formatting by the supertrait and generic code bound by it reach the valu
 an upcast to the supertrait's object is that object (`items/objects/viewed.rs`,
 `lang/ObjectViews.swift`, `io/ObjectViewedWriters.swift`). A dereference's object names its
 `Target` as an `Iterator`'s names its `Item`. An object of `Termination` handed to generic code
-takes the runtime's never-called impl (`process/DynTermination.swift`), as Rust never reports an
-unsized value, and so does one of `IntoIterator` (`iter/DynIntoIterator.swift`), and one of
+takes the runtime's never-called impl (`process/HoldingTermination.swift`), as Rust never reports
+an unsized value, and so does one of `IntoIterator` (`iter/HoldingIntoIterator.swift`), and one of
 `SliceIndex`, generic at what it indexes and reaches, each borrowed and lent, as generic code
-bound by it names them, as Rust indexes by no unsized index (`slice/DynSliceIndex.swift`). A
+bound by it names them, as Rust indexes by no unsized index (`slice/HoldingSliceIndex.swift`).
+Each `HoldingObject` impl is generic at the object it is of (`lang/HoldingObject.swift`). A
+supertrait of those traits, or of the operators, is held (`Inherited::Held`,
+`items/objects/holding.rs`): the object's witness names that `HoldingObject` impl at the object as
+the supertrait's bound, generic code bound by the supertrait is handed it, each type the trait
+leaves open is the object's, and an upcast to the supertrait's object is a `DynAuto` that drops
+the value as the source object does. An `IntoIterator` supertrait's witness is generic at the
+impl of `Iterator` of what it makes (`ObjectHeldIterator_<Trait>_<Bound>`), which the vtable proof
+carries after those of its own trait's associated types. A
 `PartialOrd` supertrait's object compares for equality by the value's impl of the `PartialEq` it stands on,
 which no impl of the trait names: each conformer is generic at it (`ObjectImpliedEq_…`), and the
 object is made with the impl the object's proof carries. A `DoubleEndedIterator` or

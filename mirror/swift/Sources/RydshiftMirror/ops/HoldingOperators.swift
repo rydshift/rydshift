@@ -1,103 +1,80 @@
-// The impls of the operator traits for an object of one, `DynAuto`, which generic code is handed
-// and Rust never calls: an operator takes its operand by value, and an unsized object is none.
+// The impls of the operator traits of an object that only holds its value, which generic code is
+// handed and Rust never calls: an operator takes its operand by value, and an unsized object is
+// none.
 
-extension DynAuto {
+extension HoldingObject {
     static func unmoved() -> Never {
         fatalError("rydshift: an operator applied to a trait object, which Rust cannot move")
     }
 
-    public enum Add<Rhs, Output>: AddWitness {
-        public typealias Value = DynAuto
-
-        public static func add(_ value: DynAuto, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
+    public enum Add<Value, Rhs, Output>: AddWitness {
+        public static func add(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Sub<Rhs, Output>: SubWitness {
-        public typealias Value = DynAuto
-
-        public static func sub(_ value: DynAuto, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
+    public enum Sub<Value, Rhs, Output>: SubWitness {
+        public static func sub(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Mul<Rhs, Output>: MulWitness {
-        public typealias Value = DynAuto
-
-        public static func mul(_ value: DynAuto, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
+    public enum Mul<Value, Rhs, Output>: MulWitness {
+        public static func mul(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Div<Rhs, Output>: DivWitness {
-        public typealias Value = DynAuto
-
-        public static func div(_ value: DynAuto, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
+    public enum Div<Value, Rhs, Output>: DivWitness {
+        public static func div(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Rem<Rhs, Output>: RemWitness {
-        public typealias Value = DynAuto
-
-        public static func rem(_ value: DynAuto, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
+    public enum Rem<Value, Rhs, Output>: RemWitness {
+        public static func rem(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum BitAnd<Rhs, Output>: BitAndWitness {
-        public typealias Value = DynAuto
-
-        public static func bitand(_ value: DynAuto, _ rhs: Rhs) throws(Panic) -> Output {
+    public enum BitAnd<Value, Rhs, Output>: BitAndWitness {
+        public static func bitand(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum BitOr<Rhs, Output>: BitOrWitness {
-        public typealias Value = DynAuto
-
-        public static func bitor(_ value: DynAuto, _ rhs: Rhs) throws(Panic) -> Output {
+    public enum BitOr<Value, Rhs, Output>: BitOrWitness {
+        public static func bitor(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum BitXor<Rhs, Output>: BitXorWitness {
-        public typealias Value = DynAuto
-
-        public static func bitxor(_ value: DynAuto, _ rhs: Rhs) throws(Panic) -> Output {
+    public enum BitXor<Value, Rhs, Output>: BitXorWitness {
+        public static func bitxor(_ value: Value, _ rhs: Rhs) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Shl<Rhs, Output>: ShlWitness {
-        public typealias Value = DynAuto
-
-        public static func shl(_ value: DynAuto, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
+    public enum Shl<Value, Rhs, Output>: ShlWitness {
+        public static func shl(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Shr<Rhs, Output>: ShrWitness {
-        public typealias Value = DynAuto
-
-        public static func shr(_ value: DynAuto, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
+    public enum Shr<Value, Rhs, Output>: ShrWitness {
+        public static func shr(_ value: Value, _ rhs: Rhs, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Neg<Output>: NegWitness {
-        public typealias Value = DynAuto
-
-        public static func neg(_ value: DynAuto, at location: Location) throws(Panic) -> Output {
+    public enum Neg<Value, Output>: NegWitness {
+        public static func neg(_ value: Value, at location: Location) throws(Panic) -> Output {
             unmoved()
         }
     }
 
-    public enum Not<Output>: NotWitness {
-        public typealias Value = DynAuto
-
-        public static func not(_ value: DynAuto) throws(Panic) -> Output {
+    public enum Not<Value, Output>: NotWitness {
+        public static func not(_ value: Value) throws(Panic) -> Output {
             unmoved()
         }
     }

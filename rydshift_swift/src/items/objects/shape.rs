@@ -65,6 +65,10 @@ pub(crate) enum Inherited {
     /// Another of the standard library's, whose runtime object the object makes of the value it
     /// was made of (`viewed.rs`).
     Standard(Standard),
+    /// One of the standard library's whose methods take the value by value, which Rust never
+    /// calls on an unsized one: an operator, `Termination`, `IntoIterator` or `SliceIndex`. Its
+    /// impl is the runtime's, never called, and its object only holds the value (`holding.rs`).
+    Held,
 }
 
 /// A supertrait whose object a trait object holds.
@@ -398,7 +402,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         || supertraits.iter().any(|supertrait| {
                             matches!(
                                 supertrait.inherited,
-                                Inherited::Iterator | Inherited::Standard(_)
+                                Inherited::Iterator | Inherited::Standard(_) | Inherited::Held
                             ) && supertrait.trait_ref == *bound
                         })
                         || (!self.witnessed(bound)

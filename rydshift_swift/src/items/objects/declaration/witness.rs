@@ -18,6 +18,7 @@ use crate::body::locations::CALLER;
 use crate::drops::glues::{VALUE, drops_self};
 use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
+use crate::items::objects::holding::held_iterator_generic;
 use crate::items::objects::shape::{Inherited, ObjectShape, Receiver, fixing, formatted_bound};
 use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::vtable_witness::iterating_object;
@@ -194,6 +195,32 @@ impl<'ir> SwiftCodegen<'ir> {
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),
                     ty: self.viewed_witness(entry, asked, view, place)?,
+                });
+            } else if let Some(supertrait) = shape
+                .supertraits
+                .iter()
+                .find(|supertrait| supertrait.trait_ref == *bound)
+                && let Inherited::Held = supertrait.inherited
+                && let TraitId::Std(asked) = bound.trait_id
+            {
+                // The runtime's impl of the supertrait, never called, of the object; of an
+                // `IntoIterator`, at the impl of `Iterator` the witness is generic at.
+                let types = self.held_types(shape, supertrait, &conformed.object)?;
+                let iterated = (asked == StdTrait::IntoIterator).then(|| {
+                    SwiftType::named(
+                        &held_iterator_generic(&trait_name, &supertrait.witness),
+                        &[],
+                    )
+                });
+                members.push(Declaration::TypeAlias {
+                    name: bound_member(position),
+                    ty: self.holding_witness(
+                        asked,
+                        SwiftType::named(VALUE, &[]),
+                        &types,
+                        iterated,
+                        place,
+                    )?,
                 });
             } else if let Some(supertrait) = shape
                 .supertraits

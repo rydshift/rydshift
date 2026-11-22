@@ -1,0 +1,429 @@
+//! The impls of a trait object that only holds its value, of a trait of the standard library's
+//! whose methods take the value by value: an operator, `Termination`, `IntoIterator` and
+//! `SliceIndex`. Generic code is handed the runtime's `HoldingObject` impl, generic at the object
+//! and the types the trait names, and Rust never calls it. The object is the runtime's `DynAuto`
+//! of an object of the trait itself, and a trait object of the crate's whose trait has the trait
+//! as a supertrait, held (`Inherited::Held`).
+
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
+
+use super::shape::{
+    Inherited, ObjectMember, ObjectShape, ObjectSupertrait, fixing, inherited_object,
+};
+use crate::SwiftCodegen;
+use crate::runtime::Runtime;
+use crate::swift::Type as SwiftType;
+
+/// What the runtime's impl of a trait whose object only holds its value is generic at beside the
+/// object: what the trait takes, an operator's right side or what an index indexes, and the
+/// types its object fixes.
+pub(crate) struct HeldTypes {
+    pub(crate) argument: Option<Type>,
+    pub(crate) output: Option<Type>,
+    pub(crate) item: Option<Type>,
+    pub(crate) into_iter: Option<Type>,
+}
+
+impl HeldTypes {
+    /// Of an object of the trait itself, which fixes each.
+    pub(crate) fn of_object(object: &TraitObject) -> HeldTypes {
+        let fixed = |name: StdAssociatedType| {
+            object
+                .associated
+                .iter()
+                .find(|(id, _)| *id == AssociatedTypeId::Std(name))
+                .map(|(_, ty)| ty.clone())
+        };
+        HeldTypes {
+            argument: object.arguments.first().cloned(),
+            output: fixed(StdAssociatedType::Output),
+            item: fixed(StdAssociatedType::Item),
+            into_iter: fixed(StdAssociatedType::IntoIter),
+        }
+    }
+
+    /// The iterator an `IntoIterator` makes, as the impl of `Iterator` of it is proved for.
+    pub(crate) fn iterator(&self) -> Option<TraitRef> {
+        Some(TraitRef {
+            trait_id: TraitId::Std(StdTrait::Iterator),
+            self_ty: self.into_iter.clone()?,
+            arguments: Vec::new(),
+        })
+    }
+}
+
+/// A held `IntoIterator` supertrait of a trait object's trait, or of a supertrait of the crate's
+/// it reaches: the object's witness is generic at the impl of `Iterator` of what it makes.
+pub(crate) struct ReachedIterable {
+    /// The name of that generic.
+    pub(crate) generic: String,
+    /// What the supertrait names, at the types of the object it is reached for.
+    pub(crate) types: HeldTypes,
+}
+
+/// The name of the generic of an object's witness that is the impl of `Iterator` of what the
+/// `IntoIterator` supertrait at `bound` of `declaring`, a trait of the crate's, makes.
+pub(crate) fn held_iterator_generic(declaring: &str, bound: &str) -> String {
+    format!("ObjectHeldIterator_{declaring}_{bound}")
+}
+
+impl SwiftCodegen<'_> {
+    /// What `held`, a supertrait of `shape`'s trait its object holds, names at the types `object`
+    /// fixes: each type the trait binds, at those, and each it leaves open, the object's.
+    pub(crate) fn held_types(
+        &self,
+        shape: &ObjectShape<'_>,
+        held: &ObjectSupertrait,
+        object: &TraitObject,
+    ) -> Option<HeldTypes> {
+        let trait_item = self.context.index.trait_item(shape.symbol)?;
+        let fixed = |ty: &Type| fixing(ty, shape.symbol, &shape.associated, object);
+        let named = |name: StdAssociatedType| {
+            let projection = Type::Projection {
+                trait_ref: Box::new(held.trait_ref.clone()),
+                associated: AssociatedTypeId::Std(name),
+            };
+            let bound = trait_item
+                .generics
+                .projections
+                .iter()
+                .find(|equality| equality.projection == projection);
+            match bound {
+                Some(equality) => Some(fixed(&equality.value)),
+                None => shape
+                    .associated
+                    .iter()
+                    .find(|member| {
+                        member.id == ObjectMember::Associated(AssociatedTypeId::Std(name))
+                    })
+                    .and_then(|member| member.fixed(object))
+                    .cloned(),
+            }
+        };
+        Some(HeldTypes {
+            argument: held.trait_ref.arguments.first().map(fixed),
+            output: named(StdAssociatedType::Output),
+            item: named(StdAssociatedType::Item),
+            into_iter: named(StdAssociatedType::IntoIter),
+        })
+    }
+
+    /// Each held `IntoIterator` supertrait of `shape`'s trait, and of each supertrait of the
+    /// crate's it reaches, once each, at the types `object`, its object, fixes.
+    pub(crate) fn reached_iterables(
+        &self,
+        shape: &ObjectShape<'_>,
+        object: &TraitObject,
+        place: SpanId,
+    ) -> Option<Vec<ReachedIterable>> {
+        let mut reached = Vec::new();
+        self.reach_iterables(shape, object, place, &mut vec![shape.symbol], &mut reached)?;
+        Some(reached)
+    }
+
+    fn reach_iterables(
+        &self,
+        shape: &ObjectShape<'_>,
+        object: &TraitObject,
+        place: SpanId,
+        seen: &mut Vec<SymbolId>,
+        reached: &mut Vec<ReachedIterable>,
+    ) -> Option<()> {
+        let trait_item = self.context.index.trait_item(shape.symbol)?;
+        for supertrait in &shape.supertraits {
+            match supertrait.inherited {
+                Inherited::Held
+                    if supertrait.trait_id() == TraitId::Std(StdTrait::IntoIterator) =>
+                {
+                    reached.push(ReachedIterable {
+                        generic: held_iterator_generic(
+                            &self.symbol_name(shape.symbol)?,
+                            &supertrait.witness,
+                        ),
+                        types: self.held_types(shape, supertrait, object)?,
+                    });
+                }
+                Inherited::User(symbol) if !seen.contains(&symbol) => {
+                    seen.push(symbol);
+                    let inherited_shape = self.object_shape_at(symbol, Some(place))?;
+                    let inherited = inherited_object(
+                        shape,
+                        object,
+                        &inherited_shape,
+                        &supertrait.trait_ref,
+                        &trait_item.generics.projections,
+                        &self.context.index.trait_item(symbol)?.generics.projections,
+                    );
+                    self.reach_iterables(&inherited_shape, &inherited, place, seen, reached)?;
+                }
+                Inherited::Held
+                | Inherited::User(_)
+                | Inherited::Any
+                | Inherited::Iterator
+                | Inherited::Error
+                | Inherited::Standard(_) => {}
+            }
+        }
+        Some(())
+    }
+
+    /// The runtime's impl of `asked`, a trait whose object only holds its value, for the object
+    /// `value` is the type of, at `types`; `iterated` is the impl of `Iterator` of what an
+    /// `IntoIterator` makes.
+    pub(crate) fn holding_witness(
+        &self,
+        asked: StdTrait,
+        value: SwiftType,
+        types: &HeldTypes,
+        iterated: Option<SwiftType>,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let missing = || {
+            self.error(
+                span,
+                "rydshift: a trait object without the type it binds its trait's associated type to",
+            );
+            None
+        };
+        let swift = |ty: &Option<Type>| match ty {
+            Some(ty) => self.swift_type(ty, Some(span)),
+            None => missing(),
+        };
+        let lent = |ty: &Option<Type>| {
+            ty.as_ref().map(|ty| Type::Reference {
+                mutable: true,
+                pointee: Box::new(ty.clone()),
+            })
+        };
+        let (name, arguments) = match asked {
+            StdTrait::Binary(_) | StdTrait::Unary(_) => {
+                let Some(name) = crate::witnesses::operators::operator_name(TraitId::Std(asked))
+                else {
+                    self.error(
+                        span,
+                        "rydshift: an operator's object of an operator no trait overloads",
+                    );
+                    return None;
+                };
+                let mut arguments = vec![value];
+                if let StdTrait::Binary(_) = asked {
+                    let Some(rhs) = &types.argument else {
+                        self.error(
+                            span,
+                            "rydshift: an operator's object without what it takes on its right",
+                        );
+                        return None;
+                    };
+                    arguments.push(self.swift_type(rhs, Some(span))?);
+                }
+                arguments.push(swift(&types.output)?);
+                (name, arguments)
+            }
+            StdTrait::Termination => ("Termination".to_owned(), vec![value]),
+            StdTrait::IntoIterator => {
+                let Some(iterated) = iterated else {
+                    self.error(
+                        span,
+                        "rydshift: a trait object's vtable proof without the impl of a bound of its associated type",
+                    );
+                    return None;
+                };
+                (
+                    "IntoIterator".to_owned(),
+                    vec![
+                        value,
+                        swift(&types.item)?,
+                        swift(&types.into_iter)?,
+                        iterated,
+                    ],
+                )
+            }
+            StdTrait::SliceIndex => (
+                "SliceIndex".to_owned(),
+                vec![
+                    value,
+                    swift(&types.argument)?,
+                    swift(&lent(&types.argument))?,
+                    swift(&types.output)?,
+                    swift(&lent(&types.output))?,
+                ],
+            ),
+            StdTrait::Fmt(_)
+            | StdTrait::Clone
+            | StdTrait::Copy
+            | StdTrait::PartialEq
+            | StdTrait::Eq
+            | StdTrait::PartialOrd
+            | StdTrait::Ord
+            | StdTrait::Hash
+            | StdTrait::Hasher
+            | StdTrait::FmtWrite
+            | StdTrait::IoWrite
+            | StdTrait::IoRead
+            | StdTrait::BufRead
+            | StdTrait::Seek
+            | StdTrait::BuildHasher
+            | StdTrait::Default
+            | StdTrait::StructuralPartialEq
+            | StdTrait::TrivialClone
+            | StdTrait::Iterator
+            | StdTrait::Freeze
+            | StdTrait::Tuple
+            | StdTrait::FusedIterator
+            | StdTrait::TrustedLen
+            | StdTrait::Sized
+            | StdTrait::MetaSized
+            | StdTrait::Assign(_)
+            | StdTrait::Deref
+            | StdTrait::DerefMut
+            | StdTrait::Index
+            | StdTrait::IndexMut
+            | StdTrait::From
+            | StdTrait::FromStr
+            | StdTrait::TryFrom
+            | StdTrait::Into
+            | StdTrait::TryInto
+            | StdTrait::FromIterator
+            | StdTrait::Drop
+            | StdTrait::Future
+            | StdTrait::Try
+            | StdTrait::FromResidual
+            | StdTrait::Residual
+            | StdTrait::Fn
+            | StdTrait::FnMut
+            | StdTrait::FnOnce
+            | StdTrait::Error
+            | StdTrait::Destruct
+            | StdTrait::Send
+            | StdTrait::Sync
+            | StdTrait::UnwindSafe
+            | StdTrait::RefUnwindSafe
+            | StdTrait::Unpin
+            | StdTrait::ConstParamTy
+            | StdTrait::DerefPure
+            | StdTrait::Any
+            | StdTrait::View(_)
+            | StdTrait::ToString
+            | StdTrait::ToOwned
+            | StdTrait::DoubleEndedIterator
+            | StdTrait::ExactSizeIterator
+            | StdTrait::Sum
+            | StdTrait::Product
+            | StdTrait::Extend
+            | StdTrait::RangeBounds
+            | StdTrait::AtomicPrimitive => {
+                self.error(
+                    span,
+                    "rydshift: the impl of a trait object that only holds its value, of a trait whose methods reach into it",
+                );
+                return None;
+            }
+        };
+        Some(
+            Runtime::HoldingObject
+                .ty(Vec::new())
+                .member(&name, arguments),
+        )
+    }
+
+    /// The impl of `Iterator` `proof`, a trait object's vtable proof, carries of what the
+    /// `IntoIterator` that `types` are of makes.
+    pub(crate) fn held_iterator_witness(
+        &self,
+        proof: &Proof,
+        types: &HeldTypes,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let iterator = types.iterator();
+        let Some(iterated) = proof
+            .nested
+            .iter()
+            .find(|nested| Some(&nested.trait_ref) == iterator.as_ref())
+        else {
+            self.error(
+                span,
+                "rydshift: a trait object's vtable proof without the impl of a bound of its associated type",
+            );
+            return None;
+        };
+        self.witness_type(iterated, span)
+    }
+
+    /// The runtime's impl of `asked`, a held supertrait of the trait of `object`, an object of
+    /// `owner`'s trait whose vtable proof `proof` reaches it at `steps`: generic at the object.
+    pub(crate) fn held_object_witness(
+        &self,
+        owner: SymbolId,
+        object: &TraitObject,
+        steps: &[TraitId],
+        asked: StdTrait,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let (declaring, reached) = self.declaring_object(owner, object, steps, span)?;
+        let Some(held) = declaring.supertraits.iter().find(|supertrait| {
+            matches!(supertrait.inherited, Inherited::Held)
+                && supertrait.trait_id() == TraitId::Std(asked)
+        }) else {
+            self.error(span, "rydshift: a supertrait a trait object does not hold");
+            return None;
+        };
+        let types = self.held_types(&declaring, held, &reached)?;
+        let iterated = if asked == StdTrait::IntoIterator {
+            Some(self.held_iterator_witness(proof, &types, span)?)
+        } else {
+            None
+        };
+        let value = self.object_type_of(object, Some(span))?;
+        self.holding_witness(asked, value, &types, iterated, span)
+    }
+
+    /// The shape of the trait of the crate's that declares the last of `steps`, the supertraits
+    /// through which an object of `owner`'s trait, `object`, reaches it, and the object of that
+    /// trait at the types `object` fixes.
+    fn declaring_object(
+        &self,
+        owner: SymbolId,
+        object: &TraitObject,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<(ObjectShape<'_>, TraitObject)> {
+        let mut shape = self.object_shape_at(owner, Some(span))?;
+        let mut reached = object.clone();
+        for step in steps.split_last().map_or(&[][..], |(_, before)| before) {
+            let TraitId::User(symbol) = *step else {
+                self.error(span, "rydshift: a supertrait a trait object does not hold");
+                return None;
+            };
+            let Some(supertrait) = shape
+                .supertraits
+                .iter()
+                .find(|supertrait| supertrait.trait_id() == *step)
+            else {
+                self.error(span, "rydshift: a supertrait a trait object does not hold");
+                return None;
+            };
+            let inherited_shape = self.object_shape_at(symbol, Some(span))?;
+            let inherited = inherited_object(
+                &shape,
+                &reached,
+                &inherited_shape,
+                &supertrait.trait_ref,
+                &self
+                    .context
+                    .index
+                    .trait_item(shape.symbol)?
+                    .generics
+                    .projections,
+                &self.context.index.trait_item(symbol)?.generics.projections,
+            );
+            shape = inherited_shape;
+            reached = inherited;
+        }
+        Some((shape, reached))
+    }
+}

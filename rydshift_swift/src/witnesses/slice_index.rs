@@ -1,14 +1,12 @@
 //! The witnesses of the standard library's impls of `SliceIndex`: a position or a range of them
-//! over a slice, a range over text, and a pair of `Bound`s over either; the runtime's of an
-//! object of it; and the `Index` of a slice, a vector or text by an index generic code is handed,
-//! which reaches what its `SliceIndex` does.
+//! over a slice, a range over text, and a pair of `Bound`s over either; and the `Index` of a slice,
+//! a vector or text by an index generic code is handed, which reaches what its `SliceIndex` does.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type};
+use rydshift_ir::types::{IntType, Type};
 
-use super::conversions::Lending;
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -112,36 +110,6 @@ impl SwiftCodegen<'_> {
             | Type::Std(_, _)
             | Type::Host(_) => unsupported(),
         }
-    }
-
-    /// The runtime's impl of `SliceIndex` of an object of it, `object`, which Rust never calls, as
-    /// each method takes the index by value and an unsized object is none: generic at what it
-    /// indexes and what it reaches, each borrowed and lent, as generic code bound by it names them.
-    pub(crate) fn object_slice_index_witness(
-        &self,
-        object: &TraitObject,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        let output = object
-            .associated
-            .iter()
-            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Output));
-        let (Some(container), Some((_, output))) = (object.arguments.first(), output) else {
-            self.error(
-                span,
-                "rydshift: a trait object without the type it binds its trait's associated type to",
-            );
-            return None;
-        };
-        Some(Runtime::DynAuto.ty(Vec::new()).member(
-            "SliceIndex",
-            vec![
-                self.swift_type(container, Some(span))?,
-                self.swift_type(&Lending::Mutable.of(container), Some(span))?,
-                self.swift_type(output, Some(span))?,
-                self.swift_type(&Lending::Mutable.of(output), Some(span))?,
-            ],
-        ))
     }
 
     /// The witness of `Index` or `IndexMut` of a slice, a vector or text by an index generic code

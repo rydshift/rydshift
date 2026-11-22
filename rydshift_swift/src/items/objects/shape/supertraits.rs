@@ -40,6 +40,20 @@ struct StdMember {
 }
 
 impl StdMember {
+    /// What `trait_item` binds it to of `supertrait`, where it does.
+    fn bound(&self, trait_item: &Trait, supertrait: &TraitRef) -> Option<Type> {
+        let projection = Type::Projection {
+            trait_ref: Box::new(supertrait.clone()),
+            associated: AssociatedTypeId::Std(self.kind),
+        };
+        trait_item
+            .generics
+            .projections
+            .iter()
+            .find(|equality| equality.projection == projection)
+            .map(|equality| equality.value.clone())
+    }
+
     /// Adds it to `associated` once, of `supertrait`, the bound of `trait_item` at `index`, with
     /// what the trait binds it to where it does.
     fn add(
@@ -60,16 +74,7 @@ impl StdMember {
         while associated.iter().any(|member| member.name == name) {
             name.insert_str(0, self.prefix);
         }
-        let projection = Type::Projection {
-            trait_ref: Box::new(supertrait.clone()),
-            associated: id.clone(),
-        };
-        let bound = trait_item
-            .generics
-            .projections
-            .iter()
-            .find(|equality| equality.projection == projection)
-            .map(|equality| equality.value.clone());
+        let bound = self.bound(trait_item, supertrait);
         associated.push(ObjectAssociated {
             id: ObjectMember::Associated(id),
             name,
@@ -79,6 +84,103 @@ impl StdMember {
                 .collect(),
             bound,
         });
+    }
+}
+
+/// What a supertrait whose object only holds its value names of its associated types: what an
+/// operator or an index gives, and what an `IntoIterator` yields and makes.
+fn held_members(std_trait: StdTrait) -> &'static [StdMember] {
+    const OUTPUT: StdMember = StdMember {
+        kind: StdAssociatedType::Output,
+        name: "Output",
+        prefix: "Held",
+        needs_drop: false,
+        through: &["Output"],
+    };
+    const ITERATED: [StdMember; 2] = [
+        StdMember {
+            kind: StdAssociatedType::Item,
+            name: "Item",
+            prefix: "IntoIterator",
+            needs_drop: false,
+            through: &["Item"],
+        },
+        StdMember {
+            kind: StdAssociatedType::IntoIter,
+            name: "IntoIter",
+            prefix: "IntoIterator",
+            needs_drop: false,
+            through: &["IntoIter"],
+        },
+    ];
+    match std_trait {
+        StdTrait::Binary(_) | StdTrait::Unary(_) | StdTrait::SliceIndex => &[OUTPUT],
+        StdTrait::IntoIterator => &ITERATED,
+        StdTrait::Fmt(_)
+        | StdTrait::Clone
+        | StdTrait::Copy
+        | StdTrait::PartialEq
+        | StdTrait::Eq
+        | StdTrait::PartialOrd
+        | StdTrait::Ord
+        | StdTrait::Hash
+        | StdTrait::Hasher
+        | StdTrait::FmtWrite
+        | StdTrait::IoWrite
+        | StdTrait::IoRead
+        | StdTrait::BufRead
+        | StdTrait::Seek
+        | StdTrait::BuildHasher
+        | StdTrait::Default
+        | StdTrait::StructuralPartialEq
+        | StdTrait::TrivialClone
+        | StdTrait::Iterator
+        | StdTrait::Freeze
+        | StdTrait::Tuple
+        | StdTrait::FusedIterator
+        | StdTrait::TrustedLen
+        | StdTrait::Sized
+        | StdTrait::MetaSized
+        | StdTrait::Assign(_)
+        | StdTrait::Deref
+        | StdTrait::DerefMut
+        | StdTrait::Index
+        | StdTrait::IndexMut
+        | StdTrait::From
+        | StdTrait::FromStr
+        | StdTrait::TryFrom
+        | StdTrait::Into
+        | StdTrait::TryInto
+        | StdTrait::FromIterator
+        | StdTrait::Drop
+        | StdTrait::Future
+        | StdTrait::Try
+        | StdTrait::FromResidual
+        | StdTrait::Residual
+        | StdTrait::Fn
+        | StdTrait::FnMut
+        | StdTrait::FnOnce
+        | StdTrait::Error
+        | StdTrait::Destruct
+        | StdTrait::Send
+        | StdTrait::Sync
+        | StdTrait::UnwindSafe
+        | StdTrait::RefUnwindSafe
+        | StdTrait::Unpin
+        | StdTrait::ConstParamTy
+        | StdTrait::DerefPure
+        | StdTrait::Any
+        | StdTrait::View(_)
+        | StdTrait::ToString
+        | StdTrait::ToOwned
+        | StdTrait::DoubleEndedIterator
+        | StdTrait::ExactSizeIterator
+        | StdTrait::Sum
+        | StdTrait::Product
+        | StdTrait::Extend
+        | StdTrait::RangeBounds
+        | StdTrait::Termination
+        | StdTrait::AtomicPrimitive => &[],
     }
 }
 
@@ -185,6 +287,19 @@ impl SwiftCodegen<'_> {
                         held.witnessed.push(supertrait.clone());
                     }
                     Inherited::User(inherited)
+                }
+                // A supertrait whose methods take the value by value is held, and the types it
+                // leaves open are the object's: those the trait binds are named where they are
+                // bound, as another such supertrait may name its own alike.
+                TraitId::Std(std_trait)
+                    if std_trait.object_only_holds() && !std_trait.is_marker() =>
+                {
+                    for member in held_members(std_trait) {
+                        if member.bound(trait_item, supertrait).is_none() {
+                            member.add(associated, trait_item, supertrait, index);
+                        }
+                    }
+                    Inherited::Held
                 }
                 TraitId::Std(std_trait) => {
                     let Some(standard) =

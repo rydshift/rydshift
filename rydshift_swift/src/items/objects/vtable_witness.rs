@@ -6,8 +6,9 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::Type;
 
+use super::holding::HeldTypes;
 use super::shape::Formatted;
 use super::standard_kinds::Standard;
 use super::{ANY_WITNESS, ERROR_WITNESS, ITERATOR_VIEW, WITNESS, supertrait_witness_name};
@@ -160,55 +161,41 @@ impl SwiftCodegen<'_> {
                         .member(&name, Vec::new()),
                 )
             }
-            // An operator's object only holds the value, of which Rust applies no operator, which
-            // would move it: its impl is the runtime's, never called.
-            (
-                TraitId::Std(asked @ (StdTrait::Binary(_) | StdTrait::Unary(_))),
-                TraitId::Std(owner),
-            ) if asked == owner && supertraits.is_empty() => {
-                let Some(name) = crate::witnesses::operators::operator_name(TraitId::Std(asked))
-                else {
-                    self.error(
-                        span,
-                        "rydshift: an operator's object of an operator no trait overloads",
-                    );
-                    return None;
-                };
-                let output = object
-                    .associated
-                    .iter()
-                    .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Output));
-                let Some((_, output)) = output else {
-                    self.error(
-                        span,
-                        "rydshift: a trait object without the type it binds its trait's associated type to",
-                    );
-                    return None;
-                };
-                let mut arguments = Vec::new();
-                if let StdTrait::Binary(_) = asked {
-                    let Some(rhs) = object.arguments.first() else {
+            // An object of a trait whose methods take the value by value only holds the value,
+            // which Rust never moves: its impl is the runtime's, never called, generic at the
+            // types the object fixes, and of an `IntoIterator`, at the impl of `Iterator` of what
+            // it makes, which the vtable proof carries.
+            (TraitId::Std(asked), TraitId::Std(owner))
+                if asked == owner && asked.object_only_holds() && supertraits.is_empty() =>
+            {
+                let types = HeldTypes::of_object(object);
+                let iterated = if asked == StdTrait::IntoIterator {
+                    let Some(iterated) = proof.nested.first() else {
                         self.error(
                             span,
-                            "rydshift: an operator's object without what it takes on its right",
+                            "rydshift: a trait object's vtable proof without the impl of a bound of its associated type",
                         );
                         return None;
                     };
-                    arguments.push(self.swift_type(rhs, Some(span))?);
-                }
-                arguments.push(self.swift_type(output, Some(span))?);
-                Some(Runtime::DynAuto.ty(Vec::new()).member(&name, arguments))
-            }
-            // An object of `Termination` only holds the value, which Rust never reports by value:
-            // its impl is the runtime's, never called.
-            (TraitId::Std(StdTrait::Termination), TraitId::Std(StdTrait::Termination))
-                if supertraits.is_empty() =>
-            {
-                Some(
-                    Runtime::DynAuto
-                        .ty(Vec::new())
-                        .member("Termination", Vec::new()),
+                    Some(self.witness_type(iterated, span)?)
+                } else {
+                    None
+                };
+                self.holding_witness(
+                    asked,
+                    Runtime::DynAuto.ty(Vec::new()),
+                    &types,
+                    iterated,
+                    span,
                 )
+            }
+            // A supertrait whose methods take the value by value the object holds: its impl is
+            // the runtime's, never called, of the object.
+            (TraitId::Std(asked), TraitId::User(owner))
+                if asked.object_only_holds()
+                    && supertraits.last() == Some(&TraitId::Std(asked)) =>
+            {
+                self.held_object_witness(owner, object, supertraits, asked, proof, span)
             }
             // What makes a hasher makes it by the impl it was made of, and the hasher it makes is
             // stepped by that hasher's impl, which the vtable proof carries.
@@ -226,45 +213,6 @@ impl SwiftCodegen<'_> {
                     self.standard_object_type(Standard::BuildHasher, object, Some(span))?
                         .member("BuildHasher", vec![self.witness_type(hashing, span)?]),
                 )
-            }
-            // An object of `IntoIterator` only holds the value, which Rust never makes an iterator
-            // of by value: its impl is the runtime's, never called, at the iterator's impl.
-            (TraitId::Std(StdTrait::IntoIterator), TraitId::Std(StdTrait::IntoIterator))
-                if supertraits.is_empty() =>
-            {
-                let fixed = |name: StdAssociatedType| {
-                    object
-                        .associated
-                        .iter()
-                        .find(|(id, _)| *id == AssociatedTypeId::Std(name))
-                        .map(|(_, ty)| ty)
-                };
-                let (Some(item), Some(iterator), Some(iterated)) = (
-                    fixed(StdAssociatedType::Item),
-                    fixed(StdAssociatedType::IntoIter),
-                    proof.nested.first(),
-                ) else {
-                    self.error(
-                        span,
-                        "rydshift: a trait object without the type it binds its trait's associated type to",
-                    );
-                    return None;
-                };
-                Some(Runtime::DynAuto.ty(Vec::new()).member(
-                    "IntoIterator",
-                    vec![
-                        self.swift_type(item, Some(span))?,
-                        self.swift_type(iterator, Some(span))?,
-                        self.witness_type(iterated, span)?,
-                    ],
-                ))
-            }
-            // An object of `SliceIndex` only holds the value, which Rust never indexes by, as
-            // that would move it: its impl is the runtime's, never called.
-            (TraitId::Std(StdTrait::SliceIndex), TraitId::Std(StdTrait::SliceIndex))
-                if supertraits.is_empty() =>
-            {
-                self.object_slice_index_witness(object, span)
             }
             // A comparison's, a dereference's or an index's object is its own impl of its trait
             // and of the supertrait it stands on.

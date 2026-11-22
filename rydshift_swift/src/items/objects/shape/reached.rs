@@ -47,7 +47,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 Inherited::User(symbol) => self
                     .object_shape(symbol)
                     .is_ok_and(|inherited| self.object_holds_any(&inherited)),
-                Inherited::Iterator | Inherited::Error | Inherited::Standard(_) => false,
+                Inherited::Iterator
+                | Inherited::Error
+                | Inherited::Standard(_)
+                | Inherited::Held => false,
             })
     }
 
@@ -66,6 +69,8 @@ impl<'ir> SwiftCodegen<'ir> {
                         | Inherited::Iterator
                         | Inherited::Error
                         | Inherited::Standard(_) => true,
+                        // Rust calls no method of a supertrait whose methods take the value.
+                        Inherited::Held => false,
                     })
         })
     }
