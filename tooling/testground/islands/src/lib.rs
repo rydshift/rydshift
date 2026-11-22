@@ -10,6 +10,7 @@ mod aside;
 pub mod crossed_scalars;
 pub mod crossed_sequences;
 pub mod crossed_shapes;
+pub mod crossed_threads;
 pub mod crossed_types;
 pub mod decisions;
 pub mod forced_aside;

@@ -6,6 +6,7 @@
 
 pub mod threads_channels_generic;
 pub mod threads_closure_cleanup;
+pub mod threads_crossings;
 pub mod threads_derived_witnesses;
 pub mod threads_local_drops;
 pub mod threads_output;
