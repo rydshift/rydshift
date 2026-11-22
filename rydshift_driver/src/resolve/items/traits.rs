@@ -3,7 +3,8 @@
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
-    GenericArgs, GenericParamDefKind, IsRigid, Ty, TyCtxt, TypingEnv, Unnormalized,
+    Const, ConstKind, GenericArgKind, GenericArgs, GenericArgsRef, GenericParamDefKind, IsRigid,
+    ParamConst, Ty, TyCtxt, TyKind, TypingEnv, Unnormalized,
 };
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
@@ -215,13 +216,20 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
             if associated_types.iter().any(|value| value.id == id) {
                 continue;
             }
-            let args = GenericArgs::identity_for_item(tcx, associated.def_id).rebase_onto(
-                tcx,
-                implemented.def_id,
-                implemented.args,
-            );
-            let projection = Ty::new_projection(tcx, IsRigid::No, associated.def_id, args);
             let span = tcx.def_span(impl_id);
+            let Some(args) = default_args(tcx, impl_id, associated.def_id, implemented.args) else {
+                resolver.error(
+                    span,
+                    format!(
+                        "rydshift: the parameters of `{}`'s default do not fit past the impl's; this is a bug in rydshift",
+                        tcx.item_name(associated.def_id)
+                    ),
+                );
+                continue;
+            };
+            // The default's own parameters follow the impl's.
+            let _following = resolver.following(associated.def_id);
+            let projection = Ty::new_projection(tcx, IsRigid::No, associated.def_id, args);
             let Ok(concrete) = tcx.try_normalize_erasing_regions(
                 TypingEnv::post_analysis(tcx, impl_id),
                 Unnormalized::new_wip(projection),
@@ -321,6 +329,49 @@ fn place_equality(
         projection: supertrait_projection(trait_ref, supertrait, associated),
         value: resolver.resolve_type(value, span),
     })
+}
+
+/// The arguments an impl, `impl_id`, takes its trait's default of the associated type
+/// `associated` at, where it implements the trait at `implemented`: those, then each of the
+/// type's own parameters moved past the impl's own, so that no place names the parameters of both
+/// (`Resolver::following`). `None` where the places do not fit in rustc's indices.
+fn default_args<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    impl_id: LocalDefId,
+    associated: DefId,
+    implemented: GenericArgsRef<'tcx>,
+) -> Option<GenericArgsRef<'tcx>> {
+    let identity = GenericArgs::identity_for_item(tcx, associated);
+    let parents = tcx.generics_of(associated).parent_count;
+    let past = u32::try_from(tcx.generics_of(impl_id).count()).ok()?;
+    let own = identity
+        .iter()
+        .skip(parents)
+        .zip(0_u32..)
+        .map(|(argument, place)| {
+            let index = past.checked_add(place)?;
+            Some(match argument.kind() {
+                GenericArgKind::Type(ty) => match ty.kind() {
+                    TyKind::Param(param) => Ty::new_param(tcx, index, param.name).into(),
+                    _ => argument,
+                },
+                GenericArgKind::Const(constant) => match constant.kind() {
+                    ConstKind::Param(param) => Const::new_param(
+                        tcx,
+                        ParamConst {
+                            index,
+                            name: param.name,
+                        },
+                    )
+                    .into(),
+                    _ => argument,
+                },
+                // A layout depends on no lifetime, and the default's are erased where it is read.
+                GenericArgKind::Lifetime(_) => tcx.lifetimes.re_erased.into(),
+            })
+        })
+        .collect::<Option<Vec<_>>>()?;
+    Some(tcx.mk_args_from_iter(implemented.iter().chain(own)))
 }
 
 /// Whether the associated type `def_id` is generic over a type or a constant of its own. One

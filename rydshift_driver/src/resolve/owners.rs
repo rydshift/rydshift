@@ -13,12 +13,14 @@ pub struct OwnerGuard<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
     previous: Option<DefId>,
     charged: Option<DefId>,
+    following: Option<DefId>,
 }
 
 impl Drop for OwnerGuard<'_, '_> {
     fn drop(&mut self) {
         self.resolver.owner.set(self.previous);
         self.resolver.charged.set(self.charged);
+        self.resolver.following.set(self.following);
     }
 }
 
@@ -29,6 +31,7 @@ impl<'tcx> Resolver<'tcx> {
             resolver: self,
             previous: self.owner.replace(Some(owner)),
             charged: self.charged.replace(Some(owner)),
+            following: self.following.replace(None),
         }
     }
 
@@ -40,6 +43,21 @@ impl<'tcx> Resolver<'tcx> {
             resolver: self,
             previous: self.owner.replace(Some(declaring)),
             charged: self.charged.get(),
+            following: self.following.replace(None),
+        }
+    }
+
+    /// Resolves, in the item being resolved, types that name the own parameters of `following`
+    /// past every parameter of that item's generics, each at its place among them moved there,
+    /// until the guard is dropped: an impl's arguments of a trait's associated type whose
+    /// default the impl takes, then the type's own parameters (`items/traits.rs`), which no one
+    /// item declares.
+    pub fn following(&self, following: DefId) -> OwnerGuard<'_, 'tcx> {
+        OwnerGuard {
+            resolver: self,
+            previous: self.owner.get(),
+            charged: self.charged.get(),
+            following: self.following.replace(Some(following)),
         }
     }
 
@@ -70,7 +88,7 @@ impl<'tcx> Resolver<'tcx> {
         name: Symbol,
         span: Span,
     ) -> Option<GenericParamId> {
-        let Some((owner, _)) = self.param_def(index, name) else {
+        let Some((owner, definition)) = self.param_def(index, name) else {
             self.error(
                 span,
                 format!(
@@ -80,7 +98,7 @@ impl<'tcx> Resolver<'tcx> {
             return None;
         };
         Some(GenericParamId {
-            index,
+            index: definition.index,
             name: name.to_string(),
             is_self: name == kw::SelfUpper,
             owner: self.param_owner(owner),
@@ -88,7 +106,8 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// The definition of the parameter at `index` named `name` among the generics of the item
-    /// whose types are resolved, and the item whose own parameters hold it.
+    /// whose types are resolved, or of the item whose own parameters follow them, and the item
+    /// whose own parameters hold it.
     pub(in crate::resolve) fn param_def(
         &self,
         index: u32,
@@ -96,6 +115,12 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<(DefId, &'tcx GenericParamDef)> {
         let position = usize::try_from(index).ok()?;
         let mut item = self.owner.get()?;
+        if let Some(following) = self.following.get()
+            && let Some(own) = position.checked_sub(self.tcx.generics_of(item).count())
+        {
+            let definition = self.tcx.generics_of(following).own_params.get(own)?;
+            return (definition.name == name).then_some((following, definition));
+        }
         loop {
             let generics = self.tcx.generics_of(item);
             match position.checked_sub(generics.parent_count) {

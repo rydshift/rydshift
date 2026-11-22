@@ -87,6 +87,9 @@ pub struct Resolver<'tcx> {
     /// The item being resolved, which what cannot be translated is charged to: `owner`, apart
     /// from another item's declaration resolved for it.
     charged: Cell<Option<DefId>>,
+    /// An item whose own parameters the types being resolved name past every parameter of
+    /// `owner`'s generics, each moved there (`owners.rs`: `following`).
+    following: Cell<Option<DefId>>,
     /// Modules with something the IR cannot express; they are left out of the crate.
     failed_modules: RefCell<BTreeSet<ModuleId>>,
     failure: Cell<Option<ErrorGuaranteed>>,
@@ -411,6 +414,7 @@ pub fn declare_crate(
         current: Cell::new(None),
         owner: Cell::new(None),
         charged: Cell::new(None),
+        following: Cell::new(None),
         failed_modules: RefCell::default(),
         failure: Cell::new(None),
         alternatives: Cell::new(0),
