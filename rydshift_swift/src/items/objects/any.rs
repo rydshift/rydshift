@@ -13,7 +13,7 @@ use super::made::{Made, Pointer};
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -45,12 +45,7 @@ impl<'ir> Lowering<'ir, '_> {
                 value,
             },
             Argument::unlabelled(made.glue.clone()),
-            // A payload boxed where no layout is handed keeps none.
-            Argument::unlabelled(
-                made.layout
-                    .clone()
-                    .unwrap_or(SwiftExpression::Literal(Literal::Nil)),
-            ),
+            Argument::unlabelled(self.made_layout(made, span)?),
         ]))
     }
 
@@ -67,11 +62,23 @@ impl<'ir> Lowering<'ir, '_> {
         let boxed = Runtime::Box.ty(vec![self.ty(owned, span)?]);
         let held = self.spill(SwiftExpression::TypeName(boxed).call(vec![value]), out);
         let glue = self.object_glue(Some(owned), held.clone().member("value"), span)?;
+        // The layout of the payload, which the proof carries and the object keeps.
+        let layout = match proof.layouts {
+            Some(site) => SwiftExpression::TypeName(self.module.handed_layout_kind(site, span)?)
+                .member("rust"),
+            None => {
+                self.module.error(
+                    span,
+                    "rydshift: a payload boxed as `dyn Any` without its layout",
+                );
+                return None;
+            }
+        };
         let made = Made {
             concrete: owned,
             pointer: Pointer::Boxed,
             held,
-            layout: None,
+            layout: Some(layout),
             glue,
         };
         self.any_value(proof, &made, span)

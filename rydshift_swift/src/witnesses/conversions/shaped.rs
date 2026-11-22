@@ -132,11 +132,20 @@ impl SwiftCodegen<'_> {
             );
             return Some(None);
         };
+        // The layout of the error, which the proof carries and the object keeps.
+        let Some(site) = proof.layouts else {
+            self.error(
+                span,
+                "rydshift: a `Box<dyn Error>` conversion without the layout of the error it boxes",
+            );
+            return Some(None);
+        };
         Some(Some(runtime_type(
             Runtime::Conversion(Conversion::BoxErrorOfValue),
             vec![
                 self.witness_type(error, span)?,
                 self.drop_glue_type(source, span)?,
+                self.handed_layout_kind(site, span)?,
             ],
         )))
     }

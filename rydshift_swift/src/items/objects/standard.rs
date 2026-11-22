@@ -21,7 +21,7 @@ use crate::body::Lowering;
 use crate::body::operators::assign_method;
 use crate::generics::crossed::made::{HeldBy, ImplCrossing};
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 
 impl SwiftCodegen<'_> {
@@ -358,11 +358,7 @@ impl<'ir> Lowering<'ir, '_> {
             parts.push(self.source_closure(proof, made, span)?);
         }
         parts.push(made.glue.clone());
-        // An error boxed by a conversion is handed no layout of what it boxes.
-        parts.push(match (standard, made.layout.clone()) {
-            (Standard::Error, None) => SwiftExpression::Literal(Literal::Nil),
-            (_, _) => self.made_layout(made, span)?,
-        });
+        parts.push(self.made_layout(made, span)?);
         Some(standard.runtime().value().call(parts))
     }
 

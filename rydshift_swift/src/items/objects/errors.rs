@@ -3,6 +3,7 @@
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
@@ -89,6 +90,21 @@ fn error_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Pro
             Some(proof)
         } else {
             error_proof(&proof.nested, ty)
+        }
+    })
+}
+
+/// The layout site of the error of `ty` the proof among `proofs` of `From` of it for a box of an
+/// error carries, there or inside an `Into` that stands on it.
+fn boxed_error_layout(proofs: &[Proof], ty: &Type) -> Option<LayoutSite> {
+    proofs.iter().find_map(|proof| {
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::From)
+            && proof.trait_ref.arguments.first() == Some(ty)
+            && let Some(site) = proof.layouts
+        {
+            Some(site)
+        } else {
+            boxed_error_layout(&proof.nested, ty)
         }
     })
 }
@@ -265,13 +281,23 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        // The layout of the error, which the conversion's proof carries and the object keeps.
+        let Some(site) = boxed_error_layout(proofs, source) else {
+            self.module.error(
+                span,
+                "rydshift: a `Box<dyn Error>` conversion without the layout of the error it boxes",
+            );
+            return None;
+        };
+        let layout =
+            SwiftExpression::TypeName(self.module.handed_layout_kind(site, span)?).member("rust");
         let boxed = Type::Std(StdType::Box, vec![source.clone()]);
         let making = Making {
             pointer: Pointer::Boxed,
             pointer_type: &boxed,
             concrete: source,
             owned: Some(source),
-            layout: None,
+            layout: Some(layout),
             value: SwiftExpression::TypeName(self.ty(&boxed, span)?).call(vec![value]),
         };
         self.made_trait_object(

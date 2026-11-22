@@ -41,14 +41,13 @@ public struct DynError: DynamicLayout {
     let debug: (Formatter) throws(Panic) -> FmtResult
     let cause: () throws(Panic) -> DynError?
     let glue: () throws(Panic) -> Void
-    /// The layout of the error it was made of, where what boxed it was handed that.
-    let layout: RustLayout?
+    let layout: RustLayout
 
     public init(
         _ display: @escaping (Formatter) throws(Panic) -> FmtResult,
         _ debug: @escaping (Formatter) throws(Panic) -> FmtResult,
         _ cause: @escaping () throws(Panic) -> DynError?,
-        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout?
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) {
         self.display = display
         self.debug = debug
@@ -96,10 +95,7 @@ public struct DynError: DynamicLayout {
     }
 
     public func rustLayout() -> RustLayout {
-        guard let layout else {
-            Swift.fatalError("rydshift: the layout of an error boxed by a conversion handed none")
-        }
-        return layout
+        layout
     }
 }
 

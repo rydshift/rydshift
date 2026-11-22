@@ -135,12 +135,11 @@ public struct DynAny: DynamicLayout {
     /// What writes the value, where the object was made of a place that changes through it.
     let write: ((Any) -> Void)?
     let glue: () throws(Panic) -> Void
-    /// The layout of the value it was made of, where what made it was handed that.
-    let layout: RustLayout?
+    let layout: RustLayout
     let panicLocation: Location?
 
     /// Made of a place, which `downcast_mut` lends.
-    public init<Held>(_ identity: TypeId, place: MutRef<Held>, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout?) {
+    public init<Held>(_ identity: TypeId, place: MutRef<Held>, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.identity = identity
         self.read = { place.value }
         self.write = { (written: Any) in place.value = DynAny.held(written, Held.self) }
@@ -150,7 +149,7 @@ public struct DynAny: DynamicLayout {
     }
 
     /// Made of a shared borrow, or of an object that changes in place, which is its own borrow.
-    public init<Held>(_ identity: TypeId, shared value: Held, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout?) {
+    public init<Held>(_ identity: TypeId, shared value: Held, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.identity = identity
         self.read = { value }
         self.write = nil
@@ -161,7 +160,7 @@ public struct DynAny: DynamicLayout {
 
     private init(
         identity: TypeId, read: @escaping () -> Any, write: ((Any) -> Void)?,
-        glue: @escaping () throws(Panic) -> Void, layout: RustLayout?, panicLocation: Location?
+        glue: @escaping () throws(Panic) -> Void, layout: RustLayout, panicLocation: Location?
     ) {
         self.identity = identity
         self.read = read
@@ -216,10 +215,7 @@ public struct DynAny: DynamicLayout {
     }
 
     public func rustLayout() -> RustLayout {
-        guard let layout else {
-            Swift.fatalError("rydshift: the layout of a value boxed as `dyn Any` where none was handed")
-        }
-        return layout
+        layout
     }
 }
 

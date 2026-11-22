@@ -1227,3 +1227,6 @@ internal: rydshift: a call of a trait object whose trait has no function supertr
 internal: rydshift: a trait object's proof without the proof of a bound of an associated type it names
 internal: rydshift: a trait object of a trait whose supertrait names `Self`, which rustc rejects
 internal: rydshift: a trait object of the standard library's made without its value's layout
+internal: rydshift: a `Box<dyn Error>` conversion without the layout of the error it boxes
+internal: rydshift: a payload boxed as `dyn Any` without its layout
+internal: rydshift: a `Box<dyn Error>` of text without the layout of what it holds
