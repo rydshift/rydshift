@@ -63,7 +63,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     source.peel_references(),
                     Type::Str | Type::Std(StdType::String, _)
                 ) {
-                    self.text_error(self.text_of(value, source.peel_references()))
+                    self.text_error(
+                        self.text_of(value, source.peel_references()),
+                        bound.layouts,
+                        span,
+                    )
                 } else {
                     let Some(proof) = bound
                         .nested

@@ -26,11 +26,11 @@ export interface PayloadObject {
 	readonly vtable: { readonly typeId: string; readonly Any: { readonly typeId: string }; readonly [DROP_GLUE]?: (data: never) => unknown; readonly [COPY_KEY]?: string };
 }
 
-function object(data: unknown, typeId: string, drop?: (data: never) => unknown): PayloadObject {
+function object(data: unknown, typeId: string, layout?: SortLayout, drop?: (data: never) => unknown): PayloadObject {
 	const vtable = drop === undefined
 		? { typeId, Any: { typeId } }
 		: { typeId, Any: { typeId }, [DROP_GLUE]: drop };
-	return { data, vtable };
+	return { data, layout, vtable };
 }
 
 /** The payload of a panic of `message` as Rust's `Box<dyn Any + Send>` holds it. */
@@ -95,8 +95,10 @@ export function resumeUnwind(payload: PayloadObject, identities: PayloadIdentiti
  * `panic_any`: a panic of `value`, of the type `typeId` names, which `drop` drops where it has
  * glue, reported as the hook reports its payload.
  */
-export function panicAny(value: unknown, typeId: string, identities: PayloadIdentities, location: Location, drop?: (data: never) => unknown): never {
-	const payload = object(value, typeId, drop);
+export function panicAny(
+	value: unknown, typeId: string, identities: PayloadIdentities, location: Location, layout: SortLayout, drop?: (data: never) => unknown,
+): never {
+	const payload = object(value, typeId, layout, drop);
 	return panic(messageOf(payload, identities), { kind: "value", object: payload }, "report", location);
 }
 

@@ -6,6 +6,7 @@ import { text } from "../island/wire.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
 import { COPY_KEY, type ErrorVtable } from "./dyn.ts";
 import type { Dyn } from "./index.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 
 /** The key every text error's vtable carries. */
 const KEY = "rydshift:text-error";
@@ -24,7 +25,7 @@ function vtable(): ErrorVtable {
 
 registerObject(KEY, text, vtable, undefined);
 
-/** `Box<dyn Error>` of `value`. */
-export function textError(value: string): Dyn<ErrorVtable> {
-	return { data: value, layout: undefined, vtable: vtable() };
+/** `Box<dyn Error>` of `value`, which keeps `layout`, the `String`'s the error holds. */
+export function textError(value: string, layout: SortLayout): Dyn<ErrorVtable> {
+	return { data: value, layout, vtable: vtable() };
 }

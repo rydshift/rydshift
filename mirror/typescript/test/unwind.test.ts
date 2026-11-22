@@ -16,12 +16,15 @@ import {
 	type PayloadObject,
 } from "../src/lang/unwind.ts";
 import type { Result } from "../src/result/index.ts";
+import type { SortLayout } from "../src/slice/sort/layout.ts";
 import { atMainThreadEnd, endPanickedMainThread } from "../src/process/main-thread-end.ts";
 
 const IDENTITIES = { literal: "a".repeat(32), formatted: "b".repeat(32) };
 /** Where the panics these tests begin are said to begin. */
 const HERE = at("src/lib.rs", 1, 1);
 const NUMBER = "c".repeat(32);
+/** The layout of a `u32` payload, which the payload's object keeps. */
+const NUMBER_LAYOUT: SortLayout = { size: 4, align: 4, copy: true, freeze: true, name: "u32", identity: null };
 
 function caught<R>(result: Result<R, PayloadObject>): PayloadObject {
 	if (result.ok) throw new Error("the call returned where it should have panicked");
@@ -68,20 +71,21 @@ describe("catch_unwind", () => {
 describe("panic_any and resume_unwind", () => {
 	it("carry the value, its identity and its glue, and a resumed payload is the same object", () => {
 		const glue = (value: number) => value;
-		const first = caught(catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, HERE, glue), IDENTITIES));
+		const first = caught(catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, HERE, NUMBER_LAYOUT, glue), IDENTITIES));
 		expect(first.data).toBe(7);
 		expect(first.vtable.typeId).toBe(NUMBER);
 		expect(first.vtable.Any.typeId).toBe(NUMBER);
 		expect(first.vtable[DROP_GLUE]).toBe(glue);
+		expect(first.layout).toBe(NUMBER_LAYOUT);
 		const second = caught(catchUnwind(() => resumeUnwind(first, IDENTITIES), IDENTITIES));
 		expect(second).toBe(first);
 	});
 
 	it("report a value as `Box<dyn Any>` and text as itself", () => {
-		const value = catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, HERE), IDENTITIES);
+		const value = catchUnwind(() => panicAny(7, NUMBER, IDENTITIES, HERE, NUMBER_LAYOUT), IDENTITIES);
 		expect(value.ok).toBe(false);
-		expect(() => panicAny(7, NUMBER, IDENTITIES, HERE)).toThrow("Box<dyn Any>");
-		expect(() => panicAny("said", IDENTITIES.literal, IDENTITIES, HERE)).toThrow("said");
+		expect(() => panicAny(7, NUMBER, IDENTITIES, HERE, NUMBER_LAYOUT)).toThrow("Box<dyn Any>");
+		expect(() => panicAny("said", IDENTITIES.literal, IDENTITIES, HERE, NUMBER_LAYOUT)).toThrow("said");
 	});
 });
 
@@ -103,7 +107,7 @@ describe("a panic that ends the main thread", () => {
 			ended.push("thread local");
 		});
 		try {
-			panicAny(8, NUMBER, IDENTITIES, HERE, (value: number) => ended.push(`payload ${String(value)}`));
+			panicAny(8, NUMBER, IDENTITIES, HERE, NUMBER_LAYOUT, (value: number) => ended.push(`payload ${String(value)}`));
 		} catch (error: unknown) {
 			endPanickedMainThread(error);
 		}

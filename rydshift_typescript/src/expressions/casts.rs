@@ -255,7 +255,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         if object.trait_id == TraitId::Std(StdTrait::Error)
                 )
             {
-                return self.text_error(value);
+                return self.text_error(value, layouts, span);
             }
             // An exit code is the status it holds.
             if *std_type == StdType::ExitCode && matches!(source, Type::Int(IntType::U8)) {

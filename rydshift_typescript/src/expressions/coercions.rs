@@ -368,11 +368,23 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// `Box<dyn Error>` made from text, as the runtime makes it.
-    pub(crate) fn text_error(&self, text: JsExpression<'a>) -> JsExpression<'a> {
+    /// `Box<dyn Error>` made from text, as the runtime makes it, keeping the layout of the
+    /// `String` the standard library's error of text holds, which `layout` hands.
+    pub(crate) fn text_error(
+        &self,
+        text: JsExpression<'a>,
+        layout: Option<LayoutSite>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(layout) = self.site_layouts(layout, span).into_iter().next() else {
+            return self.rejected(
+                span,
+                "rydshift: a `Box<dyn Error>` of text without the layout of what it holds",
+            );
+        };
         self.js.call(
             self.runtime_member(RuntimeValue::Dyn, DynMade::TextError.as_str()),
-            [text],
+            [text, layout],
         )
     }
 

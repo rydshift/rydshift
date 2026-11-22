@@ -146,11 +146,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Caught::ResumeUnwind => vec![value, identities],
             Caught::PanicAny => {
-                let Some(identity) = impls
+                let any = impls
                     .iter()
-                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Any))
-                    .and_then(|proof| self.type_identity(proof, span))
-                else {
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Any));
+                let Some(identity) = any.and_then(|proof| self.type_identity(proof, span)) else {
                     return self.rejected(
                         span,
                         "rydshift: a `panic_any` without the `Any` of its payload",
@@ -161,7 +160,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self
                         .rejected(span, "rydshift: a `panic_any` without its caller location");
                 };
-                let mut arguments = vec![value, identity, identities, location];
+                // The layout of the payload, which the proof carries and the payload keeps.
+                let Some(layout) =
+                    any.and_then(|proof| self.site_layouts(proof.layouts, span).into_iter().next())
+                else {
+                    return self.rejected(
+                        span,
+                        "rydshift: a payload boxed as `dyn Any` without its layout",
+                    );
+                };
+                let mut arguments = vec![value, identity, identities, location, layout];
                 arguments.extend(self.drop_function(&argument.ty));
                 arguments
             }
