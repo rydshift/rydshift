@@ -49,8 +49,23 @@ impl SwiftCodegen<'_> {
         programs: &[ProgramCallable],
         span: SpanId,
     ) -> Option<Vec<Expression>> {
-        let all_bounds: Vec<&TraitRef> = bounds.collect();
-        let proof_bounds: Vec<&TraitRef> = all_bounds
+        self.proof_witnesses_within(bounds, &[], owning, proofs, programs, span)
+    }
+
+    /// The same, of a method whose trait's bounds `context` are: a parameter of the trait one of
+    /// them takes as a function is one, though only the method's own bounds take a proof.
+    pub(crate) fn proof_witnesses_within<'bound>(
+        &self,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+        context: &[&TraitRef],
+        owning: &[GenericParamId],
+        proofs: &[Proof],
+        programs: &[ProgramCallable],
+        span: SpanId,
+    ) -> Option<Vec<Expression>> {
+        let own_bounds: Vec<&TraitRef> = bounds.collect();
+        let all_bounds: Vec<&TraitRef> = own_bounds.iter().chain(context).copied().collect();
+        let proof_bounds: Vec<&TraitRef> = own_bounds
             .iter()
             .copied()
             .filter(|bound| self.proof_bearing(bound))

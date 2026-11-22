@@ -2,6 +2,7 @@
 
 mod bounded;
 pub(crate) mod crossed;
+mod erased;
 mod formatting;
 mod iterator;
 mod members;
@@ -119,28 +120,21 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut params = Vec::new();
         for (position, ty) in method.method.params.iter().enumerate().skip(1) {
             let passed = requirement_place(method.method, position);
-            let fixed = fixing(passed.unwrap_or(ty), shape.symbol, &shape.associated, fixed);
             params.push((
-                if passed.is_some() {
-                    self.swift_inout_type(&fixed, span)?
-                } else {
-                    self.swift_type(&fixed, span)?
-                },
+                self.object_member_type(
+                    shape,
+                    passed.unwrap_or(ty),
+                    fixed,
+                    passed.is_some(),
+                    span,
+                )?,
                 passed.is_some(),
             ));
         }
         if method.method.caller == RequirementCaller::Tracked {
             params.push((Runtime::Location.ty(Vec::new()), false));
         }
-        let output = self.swift_type(
-            &fixing(
-                &method.method.output,
-                shape.symbol,
-                &shape.associated,
-                fixed,
-            ),
-            span,
-        )?;
+        let output = self.object_member_type(shape, &method.method.output, fixed, false, span)?;
         Some(Signature { params, output })
     }
 

@@ -37,6 +37,17 @@ impl<'ir> SwiftCodegen<'ir> {
         })
     }
 
+    /// Whether `proof`'s trait, of a trait object's vtable, takes a parameter as a function, which
+    /// its object's protocol takes as the trait's does: a call through the object is a call of
+    /// the object's witness, handed what a call through a bound hands, where it has one.
+    pub(crate) fn object_trait_erases(&self, proof: &Proof) -> bool {
+        let TraitId::User(called) = proof.trait_ref.trait_id else {
+            return false;
+        };
+        self.object_shape(called)
+            .is_ok_and(|shape| shape.complete && !self.erased_trait_parameters(&shape).is_empty())
+    }
+
     /// Whether `Any` is a supertrait of `shape`'s trait, directly or through one of the crate's.
     pub(crate) fn object_holds_any(&self, shape: &ObjectShape<'_>) -> bool {
         shape

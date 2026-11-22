@@ -4,7 +4,7 @@ use std::borrow::Cow;
 
 use rydshift_ir::call::{Call, CallItem, ConstArgument, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::Generics;
+use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::item::{Lending, Trait};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::boxed_selves::BoxedToward;
 use crate::body::Lowering;
-use crate::generics::callables::owning_params;
+use crate::generics::callables::{ErasedAs, ErasedOf, erased, owning_params};
 use crate::generics::handed::Callee;
 use crate::generics::type_params;
 use crate::items::inout::declared_place;
@@ -78,7 +78,10 @@ impl<'ir> Lowering<'ir, '_> {
         // A trait object's vtable is the closures the object holds; a method bound of its own is
         // called on the object's witness, handed the witnesses of its bounds as through a bound.
         let vtable = matches!(proof.source, ProofSource::Vtable { .. });
-        if vtable && !self.module.object_method_bounded(proof, method) {
+        if vtable
+            && !self.module.object_method_bounded(proof, method)
+            && !self.module.object_trait_erases(proof)
+        {
             let site = ObjectCallSite {
                 caller: call.caller,
                 arguments,
@@ -238,9 +241,24 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         passed_arguments.deferred.extend(handed.deferred);
         let given = handed.given;
-        values.extend(self.module.proof_witnesses(
+        // A parameter of the trait its bounds take as a function is one in the requirement too,
+        // whose bounds of its own are proved of what it is taken as.
+        let context: Vec<&TraitRef> = site
+            .trait_item
+            .into_iter()
+            .flat_map(|trait_item| &trait_item.generics.bounds)
+            .collect();
+        let mut owning = owning_params(site.generics);
+        owning.extend(site.trait_item.into_iter().flat_map(|trait_item| {
+            erased(&trait_item.generics, ErasedOf::Parent)
+                .into_iter()
+                .filter(|erased| erased.held == ErasedAs::Owning)
+                .map(|erased| erased.param)
+        }));
+        values.extend(self.module.proof_witnesses_within(
             site.generics.bounds.iter(),
-            &owning_params(site.generics),
+            &context,
+            &owning,
             site.proofs,
             &handed.programs,
             span,
