@@ -316,6 +316,20 @@ impl<'ir> SwiftCodegen<'ir> {
                 "rydshift: a trait object of a trait with a generic associated type, which rustc rejects",
             ));
         }
+        // rustc rejects an object of a trait with a supertrait that names `Self` beside it, as
+        // `Eq`'s `PartialEq<Self>` does (E0038).
+        if trait_item.generics.bounds.iter().any(|bound| {
+            is_self(&bound.self_ty)
+                && bound.arguments.iter().any(|argument| {
+                    let mut named = Vec::new();
+                    argument.collect_parameters(&mut named);
+                    named.iter().any(|parameter| parameter.is_self)
+                })
+        }) {
+            return Err(Internal(
+                "rydshift: a trait object of a trait whose supertrait names `Self`, which rustc rejects",
+            ));
+        }
         // Each type parameter is fixed by the object as an associated type is; no type keeps a
         // constant, so the object of a trait generic over constants is one type, whichever it is
         // of.
