@@ -227,7 +227,15 @@ impl Fresh {
 pub(super) fn closure(from: &Ty, to: &Ty, fresh: &mut Fresh) -> Result<String, String> {
     let part = fresh.name("part");
     let made = converted(&part, from, to, fresh)?;
-    Ok(format!("{{ ({part}: {}) in {made} }}", from.text()))
+    // A function the closure is handed is called by the one it makes, which outlives the call.
+    let escaping = match from {
+        Ty::Function { .. } => "@escaping ",
+        Ty::Named(..) | Ty::Tuple(_) => "",
+    };
+    Ok(format!(
+        "{{ ({part}: {escaping}{}) in {made} }}",
+        from.text()
+    ))
 }
 
 /// `value`, of `from`, as `to`, the same type written with other leaves, which Swift's cast makes
@@ -338,6 +346,16 @@ fn held(
     };
     let pairs: Vec<(&Ty, &Ty)> = froms.iter().zip(tos).collect();
     Some(match (name, froms, tos) {
+        // Swift's compiler crashes lowering an optional's `map` of a function, so it is unwrapped.
+        ("Swift.Optional", [from @ Ty::Function { .. }], [to]) => {
+            let held = fresh.name("held");
+            converted(&held, from, to, fresh).map(|made| {
+                format!(
+                    "{{ () -> Swift.Optional<{}> in guard let {held} = {value} else {{ return nil }}; return {made} }}()",
+                    to.text()
+                )
+            })
+        }
         ("Swift.Optional" | "Swift.Array", [from], [to]) => {
             closure(from, to, fresh).map(|made| format!("{value}.map {made}"))
         }
@@ -364,6 +382,10 @@ fn held(
             closure(from, to, fresh).map(|made| format!("{value}.mapProceed {made}"))
         }
         ("Owning", _, _) => owning(value, froms, tos, fresh),
+        // A place is the same place read as the other type, and written made back.
+        ("MutRef", [_], [_]) => {
+            closures(&pairs, fresh).map(|made| format!("{value}.crossed({made})"))
+        }
         ("Iter", [_], [_]) => {
             closures(&pairs, fresh).map(|made| format!("{value}.crossedItems({made})"))
         }

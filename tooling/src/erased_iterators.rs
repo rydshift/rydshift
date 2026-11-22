@@ -1,7 +1,7 @@
-//! `erased-iterators <root>`: writes the runtime's erased witness of `Iterator` and its iterator of
-//! another's items read as another type from the runtime's protocols as they are
-//! (`erased_forwards/`), which `pixi run generate:erased-iterators` runs, and which the gate
-//! checks is current.
+//! `erased-iterators <root>`: writes the runtime's erased witness of `Iterator`, its iterator of
+//! another's items read as another type, and its recasting witnesses, `Iterator`'s among them, from
+//! the runtime's protocols as they are (`erased_forwards/`), which
+//! `pixi run generate:erased-iterators` runs, and which the gate checks is current.
 
 use std::path::Path;
 use std::process::ExitCode;

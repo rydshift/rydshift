@@ -3,7 +3,8 @@
 //! `IteratorProvidedWitness`, opens the impl's witness and calls its own (`erased.rs`), and the
 //! runtime's `Iterator` of another's items read as another type (`RecastItems`), whose every
 //! requirement calls that one's (`recast.rs`), and the runtime's recasting witnesses of the
-//! standard library's traits, which convert each value through a recaster (`recasting.rs`). The
+//! standard library's traits, which convert each value through a recaster, `Iterator`'s among
+//! them (`recasting/`). The
 //! requirements are read from the runtime's protocols as they are, so a requirement added there
 //! is forwarded once the generator runs again, and the gate fails until it does.
 
@@ -18,11 +19,12 @@ use std::path::Path;
 use parse::{declarations, parse, protocol_body};
 
 /// Where each file is written, below the repository's root: the erased witness, the iterator of
-/// items read as another type, and the recasting witnesses.
-pub const OUTPUTS: [&str; 3] = [
+/// items read as another type, the recasting witnesses, and the recasting witness of `Iterator`.
+pub const OUTPUTS: [&str; 4] = [
     "mirror/swift/Sources/RydshiftMirror/lang/erased/ErasedIterators.swift",
     "mirror/swift/Sources/RydshiftMirror/lang/erased/RecastItems.swift",
     recasting::OUTPUT,
+    recasting::ITERATOR_OUTPUT,
 ];
 
 /// Each protocol whose requirements the erased witness forwards: its file below the root and the
@@ -42,7 +44,7 @@ const PROTOCOLS: [(&str, &str); 2] = [
 const OPENED: &str = "Opened";
 
 /// Each file of `OUTPUTS`, in their order, from the runtime's protocols below `root`.
-pub fn generate(root: &Path) -> Result<[String; 3], String> {
+pub fn generate(root: &Path) -> Result<[String; 4], String> {
     let mut erased = erased::HEADER.to_owned();
     let mut recast = recast::HEADER.to_owned();
     for (file, opening) in PROTOCOLS {
@@ -58,5 +60,6 @@ pub fn generate(root: &Path) -> Result<[String; 3], String> {
     }
     erased.push_str("}\n");
     recast.push_str("}\n");
-    Ok([erased, recast, recasting::generate(root)?])
+    let (recasting, iterator) = recasting::generate(root)?;
+    Ok([erased, recast, recasting, iterator])
 }

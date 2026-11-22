@@ -9,103 +9,23 @@
 //! hold the place's borrow, a `&mut` or what a view trait lends, is a view of it, whose objects of the runtime's are views
 //! of the place's, and what the requirement gives is made so too (`Placing.swift`).
 
+mod iterator;
+mod protocols;
+
 use std::path::Path;
 
-use super::parse::{Requirement, declarations, parse, protocol_body, split_top};
+use super::parse::Requirement;
 use super::types::{Fresh, Ty, closure, converted};
+use protocols::{Protocol, read_protocols};
+
+pub(super) use iterator::ITERATOR_OUTPUT;
 
 /// Where the recasting witnesses are written, below the repository's root.
 pub(super) const OUTPUT: &str =
     "mirror/swift/Sources/RydshiftMirror/lang/erased/RecastingWitnesses.swift";
 
-/// Where the runtime's sources are, below the repository's root.
-const SOURCES: &str = "mirror/swift/Sources/RydshiftMirror";
-
 /// The generic parameter of a recasting witness that is the witness it is handed.
 const HANDED: &str = "Handed";
-
-/// Each protocol a recasting witness is written of, by the file below `SOURCES` that declares it.
-const PROTOCOLS: [(&str, &str); 53] = [
-    ("lang/Witnesses.swift", "CloneWitness"),
-    ("lang/Witnesses.swift", "CopyWitness"),
-    ("hash/Hasher.swift", "HashWitness"),
-    ("lang/Witnesses.swift", "DefaultWitness"),
-    ("convert/ToString.swift", "ToStringWitness"),
-    ("lang/Witnesses.swift", "DebugWitness"),
-    ("lang/Witnesses.swift", "DisplayWitness"),
-    ("lang/Witnesses.swift", "OctalWitness"),
-    ("lang/Witnesses.swift", "LowerHexWitness"),
-    ("lang/Witnesses.swift", "UpperHexWitness"),
-    ("lang/Witnesses.swift", "BinaryWitness"),
-    ("lang/Witnesses.swift", "LowerExpWitness"),
-    ("lang/Witnesses.swift", "UpperExpWitness"),
-    ("lang/Witnesses.swift", "PointerWitness"),
-    ("lang/Witnesses.swift", "PartialEqWitness"),
-    ("lang/Witnesses.swift", "PartialOrdWitness"),
-    ("lang/Witnesses.swift", "OrdWitness"),
-    ("ops/Operators.swift", "AddWitness"),
-    ("ops/Operators.swift", "SubWitness"),
-    ("ops/Operators.swift", "MulWitness"),
-    ("ops/Operators.swift", "DivWitness"),
-    ("ops/Operators.swift", "RemWitness"),
-    ("ops/Operators.swift", "BitAndWitness"),
-    ("ops/Operators.swift", "BitOrWitness"),
-    ("ops/Operators.swift", "BitXorWitness"),
-    ("ops/Operators.swift", "ShlWitness"),
-    ("ops/Operators.swift", "ShrWitness"),
-    ("ops/Assignments.swift", "AddAssignWitness"),
-    ("ops/Assignments.swift", "SubAssignWitness"),
-    ("ops/Assignments.swift", "MulAssignWitness"),
-    ("ops/Assignments.swift", "DivAssignWitness"),
-    ("ops/Assignments.swift", "RemAssignWitness"),
-    ("ops/Assignments.swift", "BitAndAssignWitness"),
-    ("ops/Assignments.swift", "BitOrAssignWitness"),
-    ("ops/Assignments.swift", "BitXorAssignWitness"),
-    ("ops/Assignments.swift", "ShlAssignWitness"),
-    ("ops/Assignments.swift", "ShrAssignWitness"),
-    ("ops/Operators.swift", "NegWitness"),
-    ("ops/Operators.swift", "NotWitness"),
-    ("convert/Conversions.swift", "FromWitness"),
-    ("convert/Conversions.swift", "IntoWitness"),
-    ("convert/Fallible.swift", "TryFromWitness"),
-    ("convert/Fallible.swift", "TryIntoWitness"),
-    ("convert/Conversions.swift", "FromStrWitness"),
-    ("borrow/Views.swift", "AsRefWitness"),
-    ("borrow/Views.swift", "DerefWitness"),
-    ("borrow/Views.swift", "BorrowWitness"),
-    ("borrow/Views.swift", "AsMutWitness"),
-    ("borrow/Views.swift", "BorrowMutWitness"),
-    ("borrow/DerefMut.swift", "DerefMutWitness"),
-    ("ops/Index.swift", "IndexWitness"),
-    ("ops/Index.swift", "IndexMutWitness"),
-    ("error/Error.swift", "ErrorWitness"),
-];
-
-/// A witness protocol as its declaration reads: its associated types that are values, the
-/// witnesses of supertraits it names, its static properties by name and type, and its
-/// requirements.
-struct Protocol {
-    name: String,
-    values: Vec<String>,
-    members: Vec<Member>,
-    properties: Vec<(String, String)>,
-    requirements: Vec<Requirement>,
-}
-
-/// An associated type of a protocol that is a witness of another: its name, the protocol, and
-/// what the protocol's clauses fix of it, each associated type of it by name with what fixes it.
-struct Member {
-    name: String,
-    conforms: String,
-    fixed: Vec<(String, String)>,
-}
-
-impl Protocol {
-    /// The trait the protocol is the witness of.
-    fn trait_name(&self) -> &str {
-        self.name.strip_suffix("Witness").unwrap_or(&self.name)
-    }
-}
 
 /// The recaster parameter of a recasting witness of the associated type `name`.
 fn recaster(name: &str) -> String {
@@ -151,65 +71,6 @@ fn holds_place(output: &str) -> bool {
             .any(|word| word == "Lent")
 }
 
-/// The line of `text` that opens the declaration of the protocol `name`.
-fn opening<'text>(text: &'text str, name: &str) -> Result<&'text str, String> {
-    let declared = format!("public protocol {name}");
-    text.lines()
-        .find(|line| {
-            line.strip_prefix(&declared)
-                .is_some_and(|rest| rest.starts_with([' ', '<', ':']))
-        })
-        .ok_or_else(|| format!("no declaration of `{name}`"))
-}
-
-/// The protocol `name`, read from `text`.
-fn read_protocol(text: &str, name: &str) -> Result<Protocol, String> {
-    let body = protocol_body(text, opening(text, name)?)?;
-    let mut read = Protocol {
-        name: name.to_owned(),
-        values: Vec::new(),
-        members: Vec::new(),
-        properties: Vec::new(),
-        requirements: Vec::new(),
-    };
-    for line in body.lines().map(str::trim) {
-        if let Some(declared) = line.strip_prefix("associatedtype ") {
-            let Some((member, conforms)) = declared.split_once(':') else {
-                read.values.push(declared.trim().to_owned());
-                continue;
-            };
-            let (conforms, clauses) = conforms.split_once(" where ").unwrap_or((conforms, ""));
-            let mut fixed = Vec::new();
-            for clause in split_top(clauses) {
-                let (left, right) = clause
-                    .split_once(" == ")
-                    .ok_or_else(|| format!("a clause `{clause}` of `{name}`"))?;
-                let of = left
-                    .strip_prefix(member.trim())
-                    .and_then(|rest| rest.strip_prefix('.'))
-                    .ok_or_else(|| format!("a clause `{clause}` of `{name}`"))?;
-                fixed.push((of.to_owned(), right.to_owned()));
-            }
-            read.members.push(Member {
-                name: member.trim().to_owned(),
-                conforms: conforms.trim().to_owned(),
-                fixed,
-            });
-        } else if let Some(declared) = line.strip_prefix("static var ") {
-            let (property, ty) = declared
-                .strip_suffix("{ get }")
-                .and_then(|declared| declared.split_once(':'))
-                .ok_or_else(|| format!("a property `{line}` of `{name}`"))?;
-            read.properties
-                .push((property.trim().to_owned(), ty.trim().to_owned()));
-        }
-    }
-    for declaration in declarations(body) {
-        read.requirements.push(parse(&declaration)?);
-    }
-    Ok(read)
-}
-
 /// The recasting witness of `of`, a protocol of `protocols`, handed `witness` and making each
 /// associated type of it `fixed` names by the recaster it gives, the rest as `witness` does.
 fn recasting_of(
@@ -218,6 +79,17 @@ fn recasting_of(
     fixed: &dyn Fn(&str) -> Option<String>,
     protocols: &[Protocol],
 ) -> Result<String, String> {
+    // `Iterator`'s is written of its own protocols, beside the others (`iterator.rs`).
+    if of == "IteratorWitness" {
+        let made = |value: &str| {
+            fixed(value).unwrap_or_else(|| format!("SameRecaster<{witness}.{value}>"))
+        };
+        return Ok(format!(
+            "RecastingIterator<{witness}, {}, {}>",
+            made("Value"),
+            made("Item")
+        ));
+    }
     let protocol = protocols
         .iter()
         .find(|protocol| protocol.name == of)
@@ -231,6 +103,18 @@ fn recasting_of(
         protocol.trait_name(),
         arguments.join(", ")
     ))
+}
+
+/// How a forward reads a requirement of `protocol`: each associated type of `values` as
+/// `Handed`'s, each witness it is handed `adapted` names, by the type of the parameter that hands
+/// it, as what the forward hands for it, and each type `renamed` names as `Handed`'s requirement
+/// names it, where no parameter names one of `members`.
+struct Reading<'reading> {
+    protocol: &'reading str,
+    values: &'reading [String],
+    members: Vec<&'reading str>,
+    adapted: Vec<(String, String)>,
+    renamed: Vec<(String, String)>,
 }
 
 /// The forward of `requirement`, a requirement of `protocol`.
@@ -280,6 +164,36 @@ fn forward(
         };
         adapted.push((format!("{generic}.Type"), format!("{handed}.self")));
     }
+    forward_reading(
+        requirement,
+        &Reading {
+            protocol: &protocol.name,
+            values: &protocol.values,
+            members: protocol
+                .members
+                .iter()
+                .map(|member| member.name.as_str())
+                .collect(),
+            adapted,
+            renamed: Vec::new(),
+        },
+    )
+}
+
+/// The forward of `requirement`, read as `reading` says.
+fn forward_reading(requirement: &Requirement, reading: &Reading<'_>) -> Result<String, String> {
+    let fail = |what: String| format!("{what} of `{}` of `{}`", requirement.name, reading.protocol);
+    let renamed = |name: &str| {
+        if reading.values.iter().any(|value| value == name) {
+            return Some(format!("{HANDED}.{name}"));
+        }
+        reading
+            .renamed
+            .iter()
+            .find(|(from, _)| from == name)
+            .map(|(_, to)| to.clone())
+    };
+    let adapted = &reading.adapted;
     let mut fresh = Fresh::leaves(recast_leaf);
     let mut prelude = Vec::new();
     // Each place read out as `Handed` takes it, by what it is lent as and the call that lends it.
@@ -288,10 +202,10 @@ fn forward(
     let mut viewed = false;
     let mut arguments = Vec::new();
     for param in &requirement.params {
-        if protocol
+        if reading
             .members
             .iter()
-            .any(|member| param.ty.contains(member.name.as_str()))
+            .any(|member| param.ty.contains(member))
         {
             return Err(fail(format!("a parameter of `{}`", param.ty)));
         }
@@ -351,7 +265,17 @@ fn forward(
             } else if param.ty.starts_with("inout ") {
                 format!("&{}", param.name)
             } else {
-                converted(&param.name, &declared, &theirs, &mut fresh).map_err(fail)?
+                let made = converted(&param.name, &declared, &theirs, &mut fresh).map_err(fail)?;
+                // A value made through a closure is made before the call, which Swift's compiler
+                // lowers where a place's lending closure would hold it; a function handed is not
+                // escaping, so it is made where it is handed.
+                if made.contains('{') && !matches!(declared, Ty::Function { .. }) {
+                    let name = fresh.name("handed");
+                    prelude.push(format!("let {name}: {} = {made}", theirs.text()));
+                    name
+                } else {
+                    made
+                }
             }
         };
         arguments.push(if param.label == "_" {
@@ -461,25 +385,21 @@ fn recasting(protocol: &Protocol, protocols: &[Protocol]) -> Result<String, Stri
 }
 
 /// The recasting witnesses, from the runtime's protocols below `root`.
-pub(super) fn generate(root: &Path) -> Result<String, String> {
-    let mut protocols = Vec::new();
-    for (file, name) in PROTOCOLS {
-        let path = root.join(SOURCES).join(file);
-        let text = std::fs::read_to_string(&path)
-            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-        protocols.push(read_protocol(&text, name)?);
-    }
+/// The recasting witnesses, and the recasting witness of `Iterator` with the iterators it reads
+/// the witnesses of the iterator itself through, from the runtime's protocols below `root`.
+pub(super) fn generate(root: &Path) -> Result<(String, String), String> {
+    let protocols = read_protocols(root)?;
     let mut written = HEADER.to_owned();
     for protocol in &protocols {
         written.push_str(&recasting(protocol, &protocols)?);
     }
-    Ok(written)
+    Ok((written, iterator::generate(root, &protocols)?))
 }
 
 /// What the file opens with.
 const HEADER: &str = "\
 // Generated by `pixi run generate:erased-iterators` from the runtime's witness protocols, by
-// `tooling/src/erased_forwards/recasting.rs`. Do not edit.
+// `tooling/src/erased_forwards/recasting/`. Do not edit.
 
 // The witnesses of values one side of a call holds as other types than the other side does, where
 // Swift's cast does not make the one the other: each forwards to the witness it is handed, what it

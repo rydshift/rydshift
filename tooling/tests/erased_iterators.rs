@@ -1,6 +1,7 @@
-//! The runtime's erased witness of `Iterator`, and its iterator of another's items read as another
-//! type, forward every requirement of the runtime's protocols as they are: a requirement added or
-//! changed there is written again by `pixi run generate:erased-iterators`.
+//! The runtime's erased witness of `Iterator`, its iterator of another's items read as another
+//! type, and its recasting witnesses forward every requirement of the runtime's protocols as they
+//! are: a requirement added or changed there is written again by
+//! `pixi run generate:erased-iterators`.
 
 use std::path::Path;
 
