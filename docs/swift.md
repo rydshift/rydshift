@@ -830,9 +830,14 @@ their own of the others, at the original's form toward either side, is a generic
 the code handing the view writes from the proofs the proof of the bound carries of each object its
 trait's methods name (`Proof::objects`), a forwarder handing the forwarder of each supertrait of
 the crate's the generics that stand for that one's; where the impl holds the type such a bound
-bounds otherwise than the caller, its witness is the caller's reached through the crossing the code
-handing the view registered of the two forms (`iter/ConvertedWitnesses.swift`)
-(`forwarder/viewed/objects.rs`, `handed/iterated/objects.rs`). What views a new iterator of the caller's, and crosses one
+bounds, its own iterator, otherwise than the caller, its witness is written at the impl's form as
+at any iterator for the iterator traits, `IntoIterator`, the conversions and borrows of itself,
+`ToOwned` and `Any`, and is otherwise the caller's reached through the crossing the code handing
+the view registered of the two forms: the runtime's `Converted…` of `Clone`, `Debug` and `Default`
+(`iter/ConvertedWitnesses.swift`) and, of a trait of the crate's, the module's converted
+forwarder, each requirement the caller's impl's, the form it takes and gives crossed
+(`forwarder/converted.rs`, `handed/iterated/converted.rs`) (`forwarder/viewed/objects.rs`,
+`handed/iterated/objects.rs`). What views a new iterator of the caller's, and crosses one
 to such an impl, or a type the bound names otherwise, and back, the code handing the view
 registers by the two types it crosses between (`crossed/views.rs`, `iter/CrossedViews.swift`),
 and its glue, an impl's
