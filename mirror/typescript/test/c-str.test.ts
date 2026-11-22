@@ -24,7 +24,7 @@ import {
 	toStringLossy,
 } from "../src/ffi/c-str.ts";
 import { bytes as cStrBytes, CStrBytes, cloneBytes, DebugCStrBytes, DebugCStrBytesUnsigned } from "../src/ffi/bytes.ts";
-import { FromBytesUntilNulError, type FromBytesWithNulError, FromVecWithNulError, IntoStringError, NulError } from "../src/ffi/errors.ts";
+import { FromBytesUntilNulError, type FromBytesWithNulError, FromVecWithNulError, interiorNul, IntoStringError, NulError } from "../src/ffi/errors.ts";
 import {
 	CloneNulError,
 	DebugCStr,
@@ -290,5 +290,15 @@ describe("The bytes of a C string", () => {
 		const before = shown(stepped, DebugCStrBytes);
 		stepped.next();
 		expect(shown(stepped, DebugCStrBytes)).not.toBe(before);
+	});
+});
+
+describe("A C string's error of an interior nul", () => {
+	it("crosses to a program that holds its position as a bigint", () => {
+		const crossed: FromBytesWithNulError<bigint> = interiorNul({ tag: "InteriorNul", 0: 3 }, BigInt);
+		expect(crossed).toEqual({ tag: "InteriorNul", 0: 3n });
+		const open: FromBytesWithNulError<bigint> = interiorNul<number, bigint>({ tag: "NotNulTerminated" }, BigInt);
+		expect(open).toEqual({ tag: "NotNulTerminated" });
+		expect(shown(crossed, DebugFromBytesWithNulError)).toBe("InteriorNul { position: 3 }");
 	});
 });

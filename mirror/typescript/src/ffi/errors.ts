@@ -27,8 +27,17 @@ export class IntoStringError {
 	) {}
 }
 
-/** `ffi::FromBytesWithNulError`: an interior nul, at its position, or none at the end. */
-export type FromBytesWithNulError = { readonly tag: "InteriorNul"; readonly 0: number } | { readonly tag: "NotNulTerminated" };
+/** `ffi::FromBytesWithNulError`: an interior nul, at its position, or none at the end. The runtime
+ * makes it of a number, and a program that holds a `usize` as a bigint holds it of one. */
+export type FromBytesWithNulError<Position = number> =
+	| { readonly tag: "InteriorNul"; readonly 0: Position }
+	| { readonly tag: "NotNulTerminated" };
+
+/** `error`, its position made by `convert`, as it crosses between the runtime and a program that
+ * holds a `usize` otherwise. */
+export function interiorNul<P, Q>(error: FromBytesWithNulError<P>, convert: (position: P) => Q): FromBytesWithNulError<Q> {
+	return error.tag === "InteriorNul" ? { tag: "InteriorNul", 0: convert(error[0]) } : error;
+}
 
 /** `ffi::FromBytesUntilNulError`: bytes that hold no nul. */
 export class FromBytesUntilNulError {}

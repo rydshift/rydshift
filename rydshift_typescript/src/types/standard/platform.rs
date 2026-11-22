@@ -5,6 +5,7 @@ use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
 use crate::runtime::RuntimeType;
@@ -35,9 +36,11 @@ impl<'a> TsCodegen<'_, 'a> {
             CStrType::NulError => self.runtime_type(RuntimeType::NulError),
             CStrType::FromVecWithNulError => self.runtime_type(RuntimeType::FromVecWithNulError),
             CStrType::IntoStringError => self.runtime_type(RuntimeType::IntoStringError),
-            CStrType::FromBytesWithNulError => {
-                self.runtime_type(RuntimeType::FromBytesWithNulError)
-            }
+            // Its position as the program holds a `usize`.
+            CStrType::FromBytesWithNulError => self.runtime_type_with_arguments(
+                RuntimeType::FromBytesWithNulError,
+                vec![self.compile_type(&Type::Int(IntType::Usize))],
+            ),
             CStrType::FromBytesUntilNulError => {
                 self.runtime_type(RuntimeType::FromBytesUntilNulError)
             }

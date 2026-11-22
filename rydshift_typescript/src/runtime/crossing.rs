@@ -25,6 +25,7 @@ pub enum CrossingMethod {
     Tuple,
     Range,
     Iterator,
+    InteriorNul,
     NarrowRange,
     NarrowRangeHybrid,
 }
@@ -53,6 +54,7 @@ impl CrossingMethod {
             Self::Tuple => "tuple",
             Self::Range => "range",
             Self::Iterator => "iterator",
+            Self::InteriorNul => "interiorNul",
             Self::NarrowRange => "narrowRange",
             Self::NarrowRangeHybrid => "narrowRangeHybrid",
         }

@@ -27,6 +27,8 @@ pub enum CrossingStep {
     Item,
     /// The bounds of a range the runtime reads.
     Range,
+    /// The position of the interior nul a `FromBytesWithNulError` the runtime makes holds.
+    InteriorNul,
 }
 
 /// Where in a type an integer of a signature's own is, and which it is.

@@ -16,6 +16,6 @@ export type FromVecWithNulError = FromVecWithNulErrorObject;
 export * as IntoStringError from "./namespaces/into-string-error.ts";
 export type IntoStringError = IntoStringErrorObject;
 export * as FromBytesWithNulError from "./namespaces/from-bytes-with-nul-error.ts";
-export type FromBytesWithNulError = FromBytesWithNulErrorValue;
+export type FromBytesWithNulError<Position = number> = FromBytesWithNulErrorValue<Position>;
 export * as FromBytesUntilNulError from "./namespaces/from-bytes-until-nul-error.ts";
 export type FromBytesUntilNulError = FromBytesUntilNulErrorObject;

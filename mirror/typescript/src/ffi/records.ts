@@ -149,21 +149,24 @@ export const ErrorIntoStringError = {
 	}),
 };
 
-export const DebugFromBytesWithNulError: Debug<FromBytesWithNulError> = {
+export const DebugFromBytesWithNulError: Debug<FromBytesWithNulError<number | bigint>> = {
 	fmt: (error, formatter) =>
 		error.tag === "NotNulTerminated"
 			? writeStrFormatter(formatter, "NotNulTerminated")
 			: finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "InteriorNul"), "position", error[0], DebugUsize)),
 };
-export const DisplayFromBytesWithNulError: Display<FromBytesWithNulError> = {
+export const DisplayFromBytesWithNulError: Display<FromBytesWithNulError<number | bigint>> = {
 	fmt: (error, formatter) =>
 		writeStrFormatter(
 			formatter,
 			error.tag === "NotNulTerminated" ? "data provided is not nul terminated" : `data provided contains an interior nul byte at byte position ${error[0]}`,
 		),
 };
-export const CloneFromBytesWithNulError: Clone<FromBytesWithNulError> = { clone: (error) => error };
-export const EqFromBytesWithNulError: PartialEq<FromBytesWithNulError> = {
+/** Its own copy, of whichever position the program holds. */
+export const CloneFromBytesWithNulError = {
+	clone: <Position>(error: FromBytesWithNulError<Position>): FromBytesWithNulError<Position> => error,
+};
+export const EqFromBytesWithNulError: PartialEq<FromBytesWithNulError<number | bigint>> = {
 	isEq: true,
 	eq: (left, right) => (left.tag === "NotNulTerminated" ? right.tag === "NotNulTerminated" : right.tag === "InteriorNul" && left[0] === right[0]),
 };

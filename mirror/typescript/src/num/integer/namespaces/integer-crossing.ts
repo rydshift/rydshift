@@ -25,3 +25,4 @@ export {
 	wideSigned,
 	wideSignedHybrid,
 } from "../crossing.ts";
+export { interiorNul } from "../../../ffi/errors.ts";

@@ -364,6 +364,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     [value, converted],
                 )
             }
+            CrossingStep::InteriorNul => {
+                let inner = within(CrossingStep::InteriorNul);
+                let converted = self.crossing_function(|held| {
+                    self.crossed(held, &inner, depth.saturating_add(1), crossing, span)
+                });
+                js.call(
+                    self.pointer_member(CrossingMethod::InteriorNul),
+                    [value, converted],
+                )
+            }
             CrossingStep::Item => {
                 let inner = within(CrossingStep::Item);
                 let converted = self.crossing_function(|held| {

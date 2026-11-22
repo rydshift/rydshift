@@ -11,6 +11,7 @@ use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::crossing::{Crossing, CrossingStep, IntegerSite, IntegerSites, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::Resolver;
@@ -83,6 +84,18 @@ fn sites_in(
         TyKind::Adt(adt, arguments) if tcx.is_diagnostic_item(sym::Result, adt.did()) => {
             within(CrossingStep::Ok, arguments.type_at(0), found);
             within(CrossingStep::Err, arguments.type_at(1), found);
+        }
+        // A `FromBytesWithNulError` holds the position of an interior nul, a `usize`.
+        TyKind::Adt(adt, _)
+            if StdType::parse(&std_path(tcx, adt.did()))
+                == Some(StdType::CStr(CStrType::FromBytesWithNulError)) =>
+        {
+            steps.push(CrossingStep::InteriorNul);
+            found.push(IntegerSite {
+                steps: steps.clone(),
+                int: IntType::Usize,
+            });
+            steps.pop();
         }
         _ => {}
     }
