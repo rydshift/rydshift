@@ -17,9 +17,6 @@ pub(crate) struct Erasure {
     pub(crate) types: &'static [&'static str],
     /// The witnesses of supertraits the protocol names as associated types.
     pub(crate) members: &'static [ErasedMember],
-    /// The associated types, each by its path from the witness, the bound must fix: the items an
-    /// erased witness of an iterator trait gives as the impl's, which are the same type.
-    pub(crate) fixed: &'static [&'static [&'static str]],
     /// The associated types the bound must leave open: what the erased witness holds as `Any`
     /// as it holds the value itself.
     pub(crate) open: &'static [&'static str],
@@ -31,17 +28,10 @@ pub(crate) struct Erasure {
 
 impl Erasure {
     /// Why the runtime's erased witness forwards no bound whose associated types `found` gives,
-    /// each by its path from the witness, where it forwards none: one it must fix is open, or one
-    /// it holds as `Any` fixed.
+    /// each by its path from the witness, where it forwards none: one it holds as `Any` fixed.
+    /// One the bound leaves open, as an iterator's items, is the `Any` that holds the impl's, at
+    /// which the erased witness reads the impl's (`RecastItems.swift`).
     pub(crate) fn unmet<Fixed>(&self, found: impl Fn(&[&str]) -> Option<Fixed>) -> Option<String> {
-        if let Some(name) = self
-            .fixed
-            .iter()
-            .find(|path| found(path).is_none())
-            .and_then(|path| path.last())
-        {
-            return Some(format!("that leaves its `{name}` unfixed"));
-        }
         self.open
             .iter()
             .find(|name| found(&[name]).is_some())
@@ -63,7 +53,6 @@ const fn of(types: &'static [&'static str]) -> Erasure {
     Erasure {
         types,
         members: &[],
-        fixed: &[],
         open: &[],
         iterated: None,
     }
@@ -78,13 +67,12 @@ const UNARY: Erasure = of(&["Output"]);
 const ASSIGNMENT: Erasure = of(&["Rhs"]);
 
 /// An iterator trait other than `Iterator` itself, whose witness names its impl of `Iterator` as
-/// `Bound0`: the runtime's erased witness of that, `member`, of the items the bound fixes, which
-/// `iterated` reaches.
+/// `Bound0`: the runtime's erased witness of that, `member`, of the items the bound fixes or `Any`,
+/// which `iterated` reaches.
 const fn beside_iterator(member: &'static [ErasedMember], iterated: &'static str) -> Erasure {
     Erasure {
         types: &[],
         members: member,
-        fixed: &[&["Bound0", "Item"]],
         open: &[],
         iterated: Some(iterated),
     }
@@ -109,10 +97,7 @@ const EXACT_SIZE: Erasure = beside_iterator(
 );
 
 /// A trait made of, or that takes in, the items of an iterator, `A`, which its bound names.
-const ITEMS: Erasure = Erasure {
-    fixed: &[&["A"]],
-    ..of(&["A"])
-};
+const ITEMS: Erasure = of(&["A"]);
 
 /// The erasure of a bound by `trait_id`, where the runtime has one: none for a trait of the
 /// crate's, whose forwarding enum the module writes, and for one of the standard library's whose
@@ -205,10 +190,7 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
             }],
             ..of(&["Idx", "Lent"])
         },
-        StdTrait::Iterator => Erasure {
-            fixed: &[&["Item"]],
-            ..of(&["Item"])
-        },
+        StdTrait::Iterator => of(&["Item"]),
         StdTrait::DoubleEndedIterator => DOUBLE_ENDED,
         StdTrait::ExactSizeIterator => EXACT_SIZE,
         StdTrait::IntoIterator => Erasure {
@@ -218,7 +200,6 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
                 runtime: "ErasedIntoIteratorIterator",
                 types: &[],
             }],
-            fixed: &[&["Item"]],
             open: &["IntoIter"],
             iterated: None,
         },

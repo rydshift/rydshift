@@ -349,7 +349,6 @@ impl SwiftCodegen<'_> {
         }
         let scope = Scope {
             at_opened: &at_opened,
-            expanded: &expanded,
             traits: &traits,
             place,
         };

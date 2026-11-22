@@ -8,8 +8,8 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::super::enums::ERASED;
+use super::super::erased_result;
 use super::super::erasures::erasure;
-use super::super::{erased_result, erased_value};
 use super::{Beside, FORWARDED};
 use crate::SwiftCodegen;
 use crate::runtime::{MODULE, Runtime};
@@ -21,11 +21,10 @@ use crate::swift::{
 const HANDED: &str = "Handed";
 
 /// Where a forwarding enum's requirement is written: `at_opened` writes a type of the protocol's
-/// as the opened witness's, `expanded` as the enum's, and `traits` names the trait of each
-/// witness protocol the trait's methods are handed.
+/// as the opened witness's, and `traits` names the trait of each witness protocol the trait's
+/// methods are handed.
 pub(super) struct Scope<'scope> {
     pub(super) at_opened: &'scope dyn Fn(&SwiftType) -> SwiftType,
-    pub(super) expanded: &'scope dyn Fn(&SwiftType) -> SwiftType,
     pub(super) traits: &'scope [(SwiftType, TraitId)],
     pub(super) place: SpanId,
 }
@@ -39,12 +38,11 @@ pub(super) struct Adapted {
     pub(super) declared: Vec<Declaration>,
 }
 
-/// What a clause fixes an associated type of a witness to: its name, at the opened witness's
-/// types, and at the enum's.
+/// What a clause fixes an associated type of a witness to: its name, and what it is at the opened
+/// witness's types.
 struct Fixed {
     name: String,
     opened: SwiftType,
-    ours: SwiftType,
 }
 
 /// The generic parameter of an adapter that is what the clauses fix its associated type `name`
@@ -72,25 +70,6 @@ fn names_generic(ty: &SwiftType, generic: &str) -> bool {
         SwiftType::Metatype(inner) | SwiftType::Existential(inner) => names_generic(inner, generic),
         SwiftType::Function { params, output, .. } => {
             params.iter().any(|part| names_generic(part, generic)) || names_generic(output, generic)
-        }
-        SwiftType::Conforming => false,
-    }
-}
-
-/// Whether `ty` holds `Any` anywhere.
-fn contains_erased(ty: &SwiftType) -> bool {
-    if *ty == erased_value() {
-        return true;
-    }
-    match ty {
-        SwiftType::Named { arguments, .. } => arguments.iter().any(contains_erased),
-        SwiftType::Member {
-            base, arguments, ..
-        } => contains_erased(base) || arguments.iter().any(contains_erased),
-        SwiftType::Tuple(parts) | SwiftType::Opaque(parts) => parts.iter().any(contains_erased),
-        SwiftType::Metatype(inner) | SwiftType::Existential(inner) => contains_erased(inner),
-        SwiftType::Function { params, output, .. } => {
-            params.iter().any(contains_erased) || contains_erased(output)
         }
         SwiftType::Conforming => false,
     }
@@ -170,7 +149,6 @@ impl SwiftCodegen<'_> {
             let fixed = Fixed {
                 name: name.to_owned(),
                 opened: opened_right,
-                ours: (scope.expanded)(&clause.right),
             };
             match by_witness.iter_mut().find(|(known, _)| known == generic) {
                 Some((_, types)) => types.push(fixed),
@@ -281,16 +259,6 @@ impl SwiftCodegen<'_> {
                 ),
             );
         };
-        // An erased iterator trait forwards only where its items are the impl's own type, which
-        // an associated type the bound leaves open, held as `Any`, is not.
-        if !shape.fixed.is_empty() && fixed.iter().any(|fixed| contains_erased(&fixed.ours)) {
-            return self.unsupported(
-                Some(place),
-                &format!(
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method whose where-clause fixes the items of a witness of `{trait_id:?}` by an associated type the bound leaves open, reached through a type parameter"
-                ),
-            );
-        }
         if let Some(unknown) = fixed
             .iter()
             .find(|fixed| fixed.name != "Value" && !shape.types.contains(&fixed.name.as_str()))
