@@ -716,6 +716,85 @@ where
     )
 }
 
+trait Holds<G> {
+    fn held(&self, with: &G) -> usize;
+}
+
+impl<F: Fn() -> i32> Holds<F> for std::vec::IntoIter<F> {
+    fn held(&self, with: &F) -> usize {
+        self.len() + usize::try_from(with()).unwrap_or(0)
+    }
+}
+
+trait MeasuredTwice: ExactSizeIterator {
+    fn measured_twice(&self) -> usize {
+        self.len() * 2
+    }
+}
+
+impl<F: Fn() -> i32> MeasuredTwice for std::vec::IntoIter<F> {}
+
+trait Slices<T, E> {
+    fn counted(&self, with: &T) -> usize
+    where
+        T: AsRef<[E]>;
+    fn holding(&self, with: &T, other: &E) -> usize
+    where
+        T: Holds<E>;
+    fn twice(&self, with: &T) -> usize
+    where
+        T: MeasuredTwice;
+}
+
+struct Slicer;
+
+impl<T, E> Slices<T, E> for Slicer {
+    fn counted(&self, with: &T) -> usize
+    where
+        T: AsRef<[E]>,
+    {
+        with.as_ref().len()
+    }
+
+    fn holding(&self, with: &T, other: &E) -> usize
+    where
+        T: Holds<E>,
+    {
+        with.held(other)
+    }
+
+    fn twice(&self, with: &T) -> usize
+    where
+        T: MeasuredTwice,
+    {
+        with.measured_twice()
+    }
+}
+
+trait Sliced<E>: Sized {
+    fn slicer(&self) -> Box<dyn Slices<Self, E>>;
+}
+
+impl<F: Fn() -> i32 + 'static> Sliced<F> for std::vec::IntoIter<F> {
+    fn slicer(&self) -> Box<dyn Slices<Self, F>> {
+        Box::new(Slicer)
+    }
+}
+
+fn sliced_objects_of<I, F>(items: I, extra: F) -> (usize, usize, usize, i32)
+where
+    I: Iterator<Item = F> + Sliced<F> + AsRef<[F]> + Holds<F> + MeasuredTwice + 'static,
+    F: Fn() -> i32 + 'static,
+{
+    let slicer = items.slicer();
+    (
+        slicer.counted(&items),
+        slicer.holding(&items, &extra),
+        slicer.twice(&items),
+        items.map(|function| function()).sum(),
+    )
+}
+
 struct Wrapped<I>(I);
 
 trait Rewrapped {
@@ -853,6 +932,17 @@ fn probed_objects() {
     );
 }
 
+fn sliced_objects() {
+    let base = 150;
+    println!(
+        "{:?}",
+        sliced_objects_of(
+            vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter(),
+            offset(base, 4)
+        )
+    );
+}
+
 fn direct_objects() {
     let base = 130;
     let mut items = vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter();
@@ -892,6 +982,7 @@ pub fn main() {
     crossed_objects();
     direct_objects();
     probed_objects();
+    sliced_objects();
     unhanded_bounds();
     println!("end");
 }
