@@ -2,6 +2,7 @@
 //! name `PhantomData`'s `Debug` writes, the proofs and layout an empty collection is built with,
 //! and how what `into_iter` makes is stepped.
 
+use rustc_attr_ir::LangItem;
 use rustc_middle::ty::{IsRigid, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::{Proof, ProofSource};
@@ -225,9 +226,10 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             return None;
         }
         let source = selected.args.types().nth(1)?;
+        let string = tcx.lang_items().get(LangItem::String);
         let text = |ty: Ty<'tcx>| match ty.kind() {
             TyKind::Str => true,
-            TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::String, adt.did()),
+            TyKind::Adt(adt, _) => string == Some(adt.did()),
             _ => false,
         };
         let textual = match source.kind() {
@@ -238,8 +240,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             _ => text(source),
         };
         let boxed = if textual {
-            let string = tcx.get_diagnostic_item(sym::String)?;
-            tcx.type_of(string)
+            tcx.type_of(string?)
                 .instantiate_identity()
                 .skip_normalization()
         } else {
