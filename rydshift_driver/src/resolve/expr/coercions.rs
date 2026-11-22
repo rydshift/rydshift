@@ -224,6 +224,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     StdTrait::Iterator
                         | StdTrait::DoubleEndedIterator
                         | StdTrait::ExactSizeIterator
+                        | StdTrait::FusedIterator
+                        | StdTrait::TrustedLen
                 )
             )
         };
@@ -259,7 +261,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 || StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id))
                     .is_some_and(standard_object)
             {
-                let selected = principal.with_self_ty(self.resolver.tcx, concrete);
+                // An object of an iterator trait no record stands for is made of the iterator.
+                let marker = matches!(
+                    StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id)),
+                    Some(StdTrait::FusedIterator | StdTrait::TrustedLen)
+                );
+                let selected = match self.resolver.tcx.get_diagnostic_item(sym::Iterator) {
+                    Some(iterator) if marker => {
+                        RustTraitRef::new(self.resolver.tcx, iterator, [concrete])
+                    }
+                    Some(_) | None => principal.with_self_ty(self.resolver.tcx, concrete),
+                };
                 let proof = self.selected_proof(selected, span);
                 return CoercionKind::TraitObject {
                     trait_id: proof.trait_ref.trait_id,
