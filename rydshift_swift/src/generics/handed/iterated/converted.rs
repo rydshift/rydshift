@@ -31,12 +31,14 @@ pub(crate) struct ImplForm {
 impl SwiftCodegen<'_> {
     /// The witness at `form` of `on`, a bound of a crossed object's method on the impl's own type,
     /// of which `caller` is the caller's impl at the caller's form; `element` is the impl's form
-    /// of the elements an `AsRef<[T]>` gives.
+    /// of the elements an `AsRef<[T]>` gives, and `members` the impl's form of each parameter of
+    /// a trait of the crate's, by name, the impl holds otherwise than the caller.
     pub(crate) fn form_witness(
         &self,
         form: &ImplForm,
         (on, caller): (&TraitRef, &SwiftType),
         element: Option<&SwiftType>,
+        members: &[(String, SwiftType)],
         span: SpanId,
     ) -> Option<SwiftType> {
         let held = || form.form.clone();
@@ -49,7 +51,7 @@ impl SwiftCodegen<'_> {
                 self.error(span, UNMET);
                 return None;
             };
-            return self.converted_forwarder(symbol, caller.clone(), (held(), item), span);
+            return self.converted_forwarder(symbol, caller.clone(), (held(), item), members, span);
         };
         if let Some(converted) = converted_runtime(on.trait_id) {
             return Some(Runtime::Viewed(converted).ty(vec![caller.clone(), held()]));

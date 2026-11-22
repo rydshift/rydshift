@@ -5,7 +5,7 @@
 //! glue of what that side holds the item as.
 
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{GenericArgument, TraitRef};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
@@ -44,22 +44,6 @@ pub(super) struct ImplHeld {
     pub(super) within: Instantiation,
     pub(super) self_ty: Type,
     pub(super) form: ImplForm,
-}
-
-/// Whether the side `held` says writes the witness of `on`, which names a type it holds otherwise
-/// beside the type it bounds, itself: a bound of the view, whose forwarder crosses what the bound
-/// hands the trait's parameters, and `AsRef<[T]>` of the impl's own iterator, of the elements
-/// its form views.
-fn argued(on: &TraitRef, held: &Held<'_>) -> bool {
-    match held {
-        Held::Alike => false,
-        Held::Callee(handing) => on.self_ty == handing.forwarded.bound.self_ty,
-        Held::Impl(held) => {
-            on.self_ty == held.self_ty
-                && on.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef))
-                && matches!(on.types().next(), Some(Type::Slice(_)))
-        }
-    }
 }
 
 /// What `self_ty`, an iterator, yields, where `projection` is its item.
@@ -118,7 +102,7 @@ impl SwiftCodegen<'_> {
         if on
             .types()
             .any(|argument| *argument != on.self_ty && self.held_at(argument, held))
-            && !argued(on, held)
+            && !self.argued(on, held)
         {
             return self.unsupported(Some(span), OTHERWISE);
         }
@@ -191,7 +175,14 @@ impl SwiftCodegen<'_> {
                     } else {
                         None
                     };
-                    return self.form_witness(&held.form, (on, &caller), element.as_ref(), span);
+                    let members = self.form_members(on, held, span)?;
+                    return self.form_witness(
+                        &held.form,
+                        (on, &caller),
+                        element.as_ref(),
+                        &members,
+                        span,
+                    );
                 }
                 if erased_param(&held.within).is_some() {
                     let taken = Taken {
@@ -205,6 +196,69 @@ impl SwiftCodegen<'_> {
                 self.unsupported(Some(span), OTHERWISE)
             }
         }
+    }
+
+    /// Whether the side `held` says writes the witness of `on`, which names a type it holds
+    /// otherwise beside the type it bounds, itself: a bound of the view, whose forwarder crosses
+    /// what the bound hands the trait's parameters; `AsRef<[T]>` of the impl's own iterator, of
+    /// the elements its form views; and a bound of the crate's of that iterator handing what it
+    /// yields, which the code handing the view registered the crossing of each way.
+    fn argued(&self, on: &TraitRef, held: &Held<'_>) -> bool {
+        match held {
+            Held::Alike => false,
+            Held::Callee(handing) => on.self_ty == handing.forwarded.bound.self_ty,
+            Held::Impl(held) if on.self_ty != held.self_ty => false,
+            Held::Impl(held) => match on.trait_id {
+                TraitId::Std(trait_id) => {
+                    trait_id == StdTrait::View(ViewTrait::AsRef)
+                        && matches!(on.types().next(), Some(Type::Slice(_)))
+                }
+                TraitId::User(_) => {
+                    let item = yielded(&held.self_ty);
+                    on.types().all(|argument| {
+                        *argument == on.self_ty
+                            || item.as_ref() == Some(argument)
+                            || !self.held_otherwise(argument, &held.within)
+                    })
+                }
+            },
+        }
+    }
+
+    /// The impl's form of each parameter of the trait of `on`, a bound of the crate's of the
+    /// impl's own iterator, by name, that the impl holds otherwise than the caller.
+    fn form_members(
+        &self,
+        on: &TraitRef,
+        held: &ImplHeld,
+        span: SpanId,
+    ) -> Option<Vec<(String, SwiftType)>> {
+        let TraitId::User(symbol) = on.trait_id else {
+            return Some(Vec::new());
+        };
+        let Some(trait_item) = self.context.index.trait_item(symbol) else {
+            self.error(span, "rydshift: a trait the crate does not have");
+            return None;
+        };
+        let params = trait_item
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self);
+        let mut members = Vec::new();
+        for (param, argument) in params.zip(&on.arguments) {
+            let GenericArgument::Type(argument) = argument else {
+                continue;
+            };
+            if *argument == on.self_ty || !self.held_otherwise(argument, &held.within) {
+                continue;
+            }
+            members.push((
+                param.id.name.clone(),
+                self.callee_type(argument, &held.within, span)?,
+            ));
+        }
+        Some(members)
     }
 
     /// The glue at the side `held` says of `projection`, what a bound of a method's own gives of

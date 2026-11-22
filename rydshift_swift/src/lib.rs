@@ -260,7 +260,7 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The forwarder of each trait of the crate's a form of a type the caller holds otherwise
     /// meets by the caller's impl (`items/traits/forwarder/converted.rs`).
     pub(crate) converted_forwarders:
-        RefCell<Vec<(rydshift_ir::symbol::SymbolId, Option<Declaration>)>>,
+        RefCell<Vec<items::traits::forwarder::converted::ConvertedForwarder>>,
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
     /// The conformer each trait object of the crate's the module crosses a generic call as, by its
