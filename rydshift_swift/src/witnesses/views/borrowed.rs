@@ -2,6 +2,7 @@
 //! and `BorrowMut`, which lend a place of it.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -51,6 +52,20 @@ impl SwiftCodegen<'_> {
                     self.lent_view(lends_held, held, held, span)?
                 }
             });
+        }
+        // A vector's `IntoIter` and a slice's `Iter` view the elements they have left.
+        if view == ViewTrait::AsRef
+            && let Type::Slice(element) = target
+            && let Type::Std(
+                StdType::Iterated(StdIterator::Owning(Owner::Vec)) | StdType::SliceIter,
+                parts,
+            ) = held
+            && parts.first() == Some(&**element)
+        {
+            return Some(
+                runtime_type(Runtime::Elements, vec![swift(element)?])
+                    .member("AsSlice", Vec::new()),
+            );
         }
         // A box of a callable views what it holds through the `Owning` Swift holds it as.
         if let Type::Std(StdType::Box, arguments) = held
