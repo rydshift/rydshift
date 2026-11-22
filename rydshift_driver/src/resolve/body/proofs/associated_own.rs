@@ -2,6 +2,8 @@
 //! use of the type hands at the arguments it gives them, and where an impl's value of the type
 //! meets the type's bounds, as rustc checks it.
 
+use std::cell::Cell;
+
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{Clause, GenericArgsRef, ParamEnv, TypingEnv, TypingMode};
 use rustc_span::Span;
@@ -58,6 +60,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             typing_env: TypingEnv::new(environment, TypingMode::PostAnalysis),
             owner: impl_id.to_def_id(),
             following,
+            members: Cell::new(0),
         }
     }
 

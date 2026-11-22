@@ -288,6 +288,7 @@ impl SwiftCodegen<'_> {
             const_arguments: Vec::new(),
             nested: proof.nested.clone(),
             supertraits: Vec::new(),
+            members: Vec::new(),
             overflow: proof.overflow,
             layouts: proof.layouts,
             eq: proof.eq,

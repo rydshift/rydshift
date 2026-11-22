@@ -4,10 +4,12 @@ use super::super::BodyResolver;
 use super::{ProofCx, copy_parts};
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
+use crate::resolve::selection::{obligation_arguments, select_impl, std_trait_def};
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId, TrustedCapability};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::std_item::StdTrait;
 
@@ -156,5 +158,71 @@ impl<'tcx> Resolver<'tcx> {
             &[],
             span,
         )
+    }
+}
+
+impl<'tcx> ProofCx<'_, 'tcx> {
+    pub(super) fn prove(
+        &self,
+        trait_id: StdTrait,
+        self_ty: Ty<'tcx>,
+        arguments: &[Ty<'tcx>],
+        span: Span,
+    ) -> Proof {
+        let Some(def_id) = std_trait_def(self.resolver.tcx, trait_id) else {
+            self.resolver
+                .error(span, "rydshift: this standard trait has no definition");
+            return Proof {
+                trait_ref: TraitRef {
+                    trait_id: TraitId::Std(trait_id),
+                    self_ty: self.ty(self_ty, span),
+                    arguments: arguments
+                        .iter()
+                        .copied()
+                        .map(|argument| self.ty(argument, span))
+                        .collect(),
+                },
+                declared_trait_ref: None,
+                source: ProofSource::Standard,
+                type_arguments: Vec::new(),
+                const_arguments: Vec::new(),
+                nested: Box::new([]),
+                supertraits: Vec::new(),
+                members: Vec::new(),
+                overflow: self
+                    .owner
+                    .as_local()
+                    .map(|owner| self.resolver.decided_for(owner).overflow),
+                layouts: None,
+                eq: EqCapability::No,
+                trusted: TrustedCapability::No,
+                object_copy: None,
+            };
+        };
+        self.selected_proof(
+            RustTraitRef::new(
+                self.resolver.tcx,
+                def_id,
+                obligation_arguments(self.resolver.tcx, def_id, self_ty, arguments),
+            ),
+            span,
+        )
+    }
+
+    pub(super) fn try_prove(
+        &self,
+        trait_id: StdTrait,
+        self_ty: Ty<'tcx>,
+        arguments: &[Ty<'tcx>],
+        span: Span,
+    ) -> Option<Proof> {
+        let def_id = std_trait_def(self.resolver.tcx, trait_id)?;
+        let selected = RustTraitRef::new(
+            self.resolver.tcx,
+            def_id,
+            obligation_arguments(self.resolver.tcx, def_id, self_ty, arguments),
+        );
+        select_impl(self.resolver.tcx, self.typing_env, selected)?;
+        Some(self.selected_proof(selected, span))
     }
 }

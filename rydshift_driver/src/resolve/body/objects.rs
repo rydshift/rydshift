@@ -1,10 +1,14 @@
-//! The trait objects of the crate's traits a body's values hold, with the proofs of the bounds the
-//! methods of their traits declare of their own at each object. A back end that hands an object
-//! to code holding its trait's parameters otherwise calls the original's methods with them, which
-//! nothing at that site proves, as nothing there calls the method.
+//! The trait objects of the crate's traits a body's values hold, or a method of a trait of the
+//! crate's a callee's bound names at what the call instantiates it at, with the proofs of the
+//! bounds the methods of their traits declare of their own at each object. A back end that hands
+//! an object to code holding its trait's parameters otherwise calls the original's methods with
+//! them, which nothing at that site proves, as nothing there calls the method; one that meets a
+//! callee's bound by forwarding each method to the caller's impl crosses the objects they take and
+//! give.
 
 use rustc_data_structures::fx::FxHashSet;
 use rustc_hir::def::DefKind;
+use rustc_middle::thir::ExprKind;
 use rustc_middle::ty::{
     self, GenericArgs, GenericParamDefKind, TraitRef as RustTraitRef, Ty, TyKind, Unnormalized,
 };
@@ -32,6 +36,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .iter()
             .map(|expr| (expr.ty, expr.span))
             .collect();
+        for expr in &self.thir.exprs {
+            if let ExprKind::Call { ty, .. } = &expr.kind
+                && let TyKind::FnDef(callee, arguments) = ty.kind()
+            {
+                let arguments = tcx.instantiate_bound_regions_with_erased(*arguments);
+                for clause in self.resolver.clauses(*callee, arguments) {
+                    if let Some(bound) = clause.as_trait_clause() {
+                        let bound = tcx.instantiate_bound_regions_with_erased(bound).trait_ref;
+                        self.requirement_types(bound, expr.span, &mut pending);
+                    }
+                }
+            }
+        }
         let mut visited: FxHashSet<Ty<'tcx>> = FxHashSet::default();
         let mut walked: FxHashSet<Ty<'tcx>> = FxHashSet::default();
         let mut objects = self.objects.clone();
@@ -94,6 +111,51 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
         }
         objects
+    }
+
+    /// What each method of the trait of `bound`, where it is one of the crate's, and of its
+    /// supertraits of the crate's takes and gives at `bound`'s types, to `pending`.
+    fn requirement_types(
+        &self,
+        bound: RustTraitRef<'tcx>,
+        span: Span,
+        pending: &mut Vec<(Ty<'tcx>, Span)>,
+    ) {
+        let tcx = self.resolver.tcx;
+        if !self.resolver.is_user(bound.def_id) {
+            return;
+        }
+        for trait_ref in supertraits(tcx, ty::Binder::dummy(bound)) {
+            let trait_ref = tcx.instantiate_bound_regions_with_erased(trait_ref);
+            if !self.resolver.is_user(trait_ref.def_id) {
+                continue;
+            }
+            for associated in tcx.associated_items(trait_ref.def_id).in_definition_order() {
+                let method = associated.def_id;
+                // A method generic over types names them in what it takes and gives.
+                if !matches!(tcx.def_kind(method), DefKind::AssocFn)
+                    || tcx
+                        .generics_of(method)
+                        .own_params
+                        .iter()
+                        .any(|param| !matches!(param.kind, GenericParamDefKind::Lifetime))
+                {
+                    continue;
+                }
+                let arguments = GenericArgs::for_item(tcx, method, |param, _| {
+                    usize::try_from(param.index)
+                        .ok()
+                        .and_then(|index| trait_ref.args.get(index).copied())
+                        .unwrap_or_else(|| tcx.lifetimes.re_erased.into())
+                });
+                let signature = tcx.instantiate_bound_regions_with_erased(
+                    tcx.fn_sig(method)
+                        .instantiate(tcx, arguments)
+                        .skip_normalization(),
+                );
+                pending.extend(signature.inputs_and_output.iter().map(|ty| (ty, span)));
+            }
+        }
     }
 
     /// The proofs of the bounds of their own of the methods of `own`, an object's impl of its
