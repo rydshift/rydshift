@@ -53,6 +53,7 @@ export {
 	Add,
 	Sub,
 	Mul,
+	ScalarMul,
 	Div,
 } from "../duration.ts";
 export { sum, sumSome, sumOk, Sum } from "../sum.ts";

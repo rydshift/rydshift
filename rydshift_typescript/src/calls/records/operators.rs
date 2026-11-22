@@ -206,6 +206,19 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.set_operator_record(bound, op, span);
         }
+        // `u32 * Duration` multiplies the duration, the scalar first.
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Binary(BinaryOp::Mul))
+            && matches!(
+                bound.trait_ref.self_ty.peel_references(),
+                Type::Int(IntType::U32)
+            )
+            && matches!(
+                bound.trait_ref.arguments.first().map(Type::peel_references),
+                Some(Type::Std(StdType::Duration, _))
+            )
+        {
+            return Some(self.runtime_member(RuntimeValue::Duration, "ScalarMul"));
+        }
         let (operand, held) = match bound.trait_ref.self_ty.peel_references() {
             Type::Std(StdType::NonZero, parts) => (parts.first()?, Held::Plain),
             Type::Std(StdType::Wrapping, parts) => (parts.first()?, Held::Wrapping),
@@ -376,19 +389,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 combine.as_str(),
             ),
         };
+        // A target lent as the object itself, as a `Cow<str>` is, takes the result in place; any
+        // other is a reference object, whose value is replaced.
+        let in_place = !self.reference_is_boxed(self_ty);
+        let current = if in_place {
+            js.ident(target)
+        } else {
+            js.member(js.ident(target), ReferenceField::Value.as_str())
+        };
         let combined = js.call(
             combine_function,
-            [
-                js.member(js.ident(target), ReferenceField::Value.as_str()),
-                js.ident(operand),
-            ]
-            .into_iter()
-            .chain(site.map(|(_, site)| self.std_location(StdPanicSite::Library(site)))),
+            [current, js.ident(operand)]
+                .into_iter()
+                .chain(site.map(|(_, site)| self.std_location(StdPanicSite::Library(site)))),
         );
-        let store = js.assign(
-            js.target_member(js.ident(target), ReferenceField::Value.as_str()),
-            combined,
-        );
+        let store = if in_place {
+            js.call(
+                self.runtime(RuntimeValue::AssignInPlace),
+                [js.ident(target), combined],
+            )
+        } else {
+            js.assign(
+                js.target_member(js.ident(target), ReferenceField::Value.as_str()),
+                combined,
+            )
+        };
         let function = js.arrow(
             vec![
                 JsParam {

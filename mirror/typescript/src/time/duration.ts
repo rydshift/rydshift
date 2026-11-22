@@ -278,6 +278,9 @@ export const Sub = { sub: sub };
 
 export const Mul = { mul: mul };
 
+/** `Mul<Duration> for u32`, the scalar first. */
+export const ScalarMul = { mul: (scalar: number, value: Duration): Duration => mulDuration(scalar, value) };
+
 export const Div = { div: div };
 
 export function newDuration(secs: bigint, nanos: number): Duration {

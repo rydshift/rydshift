@@ -483,6 +483,18 @@ impl<'a> TsCodegen<'_, 'a> {
         let member = self.runtime_member(RuntimeValue::IterDebug, record.as_str());
         let made = if matches!(nested, Parts::At([])) {
             member
+        } else if record == IterDebugRecord::Flatten
+            && let Type::Std(StdType::Iterated(StdIterator::Flatten), arguments) =
+                bound.trait_ref.self_ty.peel_references()
+            && let [item, source, ..] = arguments.as_slice()
+        {
+            // The records of what it flattens are each of the type it holds, whatever more
+            // they write, as a vector's of a slice's elements too.
+            self.js.call_typed(
+                member,
+                vec![self.compile_type(source), self.compile_type(item)],
+                records,
+            )
         } else {
             self.js.call(member, records)
         };

@@ -18,7 +18,7 @@ use crate::runtime::RuntimeType;
 use crate::runtime::dynamic::AnyMember;
 use crate::runtime::iterator::IteratorRecordMethod;
 use crate::runtime::records::RecordParameter;
-use crate::runtime::trait_records::TraitMethod;
+use crate::runtime::trait_records::{TraitMethod, TraitRecordMember};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn std_record_type(&self, bound: &TraitRef) -> TSType<'a> {
@@ -290,13 +290,23 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.compile_type(&Type::Int(IntType::Usize)),
                 ],
             ),
-            TraitId::Std(StdTrait::BufRead) => self.runtime_type_with_arguments(
-                RuntimeType::BufReadRecord,
-                vec![
-                    self.mutable_target(self_ty),
-                    self.compile_type(&Type::Int(IntType::Usize)),
-                ],
-            ),
+            // `BufRead`'s, beside the record of `Read`, its supertrait, which it holds by name.
+            TraitId::Std(StdTrait::BufRead) => {
+                let held = || {
+                    vec![
+                        self.mutable_target(self_ty),
+                        self.compile_type(&Type::Int(IntType::Usize)),
+                    ]
+                };
+                self.js.ty_intersection(vec![
+                    self.runtime_type_with_arguments(RuntimeType::BufReadRecord, held()),
+                    self.js.ty_object(vec![(
+                        TraitRecordMember::IoRead.as_str().to_string(),
+                        self.runtime_type_with_arguments(RuntimeType::IoReadRecord, held()),
+                        true,
+                    )]),
+                ])
+            }
             TraitId::Std(StdTrait::Seek) => self.runtime_type_with_arguments(
                 RuntimeType::SeekRecord,
                 vec![
