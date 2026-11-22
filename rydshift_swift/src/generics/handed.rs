@@ -222,8 +222,16 @@ impl<'ir> Lowering<'ir, '_> {
             } else {
                 None
             };
-            if function.is_some() {
-                *value = self.object_function(value.clone(), argument, span)?;
+            if let Some(function) = &function {
+                let held = self.object_function(value.clone(), argument, span)?;
+                // A `&mut` of the function is a place of it, which Rust never writes through a
+                // borrow of an unsized object.
+                *value = match function {
+                    Type::Reference { mutable: true, .. } => {
+                        self.unwritten_reference(held, function, span, out)?
+                    }
+                    _ => held,
+                };
             }
             held_functions.push(function);
         }

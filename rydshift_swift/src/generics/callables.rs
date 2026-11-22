@@ -89,6 +89,11 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
         let Type::Parameter(param) = &bound.self_ty else {
             continue;
         };
+        // A trait's `Self` is its protocol's `Value`, which each impl's witness names, even where
+        // a function supertrait bounds it.
+        if param.is_self {
+            continue;
+        }
         let called = match bound.trait_id {
             TraitId::Std(StdTrait::Fn) => Called::Fn,
             TraitId::Std(StdTrait::FnMut) => Called::FnMut,

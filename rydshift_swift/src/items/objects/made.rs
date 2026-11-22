@@ -266,7 +266,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `object`, a trait object, as the `&mut` of it `ty` is.
-    pub(super) fn unwritten_reference(
+    pub(crate) fn unwritten_reference(
         &mut self,
         object: SwiftExpression,
         ty: &Type,

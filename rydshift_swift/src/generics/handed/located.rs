@@ -137,4 +137,21 @@ impl Lowering<'_, '_> {
                 }]),
         )
     }
+
+    /// `value`, a function value of `ty`, as generic code that takes a type parameter as a
+    /// function holds it: its `Owning`, handed the locations a call hands, which one that
+    /// tracks nothing ignores.
+    pub(crate) fn handed_function(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let owned = self.owning_moved_in(value, ty, span, out)?;
+        if self.module.takes_locations(ty) {
+            return Some(owned);
+        }
+        self.located_callable(owned, ty, span, out)
+    }
 }

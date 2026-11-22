@@ -3,7 +3,7 @@
 //! from where the object was made and the object protocol gives. A call of the object, an upcast
 //! of it to the function's object and a borrow of it handed as a callable are that function.
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
@@ -12,13 +12,14 @@ use rydshift_ir::types::{
     AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, TraitObject, Type,
 };
 
-use super::made::{Made, Pointer};
+use super::made::{Made, Pointer, unwritten};
 use super::shape::{Inherited, ObjectShape, fixing, inherited_object};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::generics::callables::callable;
+use crate::runtime::Runtime;
 use crate::runtime::owning::owning_of;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 
 /// A supertrait of the function traits a trait object's trait has.
@@ -316,5 +317,78 @@ impl Lowering<'_, '_> {
         };
         let object = self.object_base(Some(ty), value, span)?;
         Some(object.member(&callable.requirement()).call(Vec::new()))
+    }
+}
+
+impl Lowering<'_, '_> {
+    /// What the conformer of an object made over `made`, a function value, holds of it, where
+    /// the impl `proof` selects is one for every function, whose witness holds the function as
+    /// generic code that takes it does: its `Owning`, handed locations, behind the pointer the
+    /// object holds it by. `None` where the impl is of the value's own type.
+    pub(super) fn object_function_value(
+        &mut self,
+        made: &Made<'_>,
+        proof: &Proof,
+        witness: &SwiftType,
+        span: SpanId,
+    ) -> Option<Option<SwiftExpression>> {
+        let blanket = match &proof.source {
+            ProofSource::Local(implementation) => self
+                .module
+                .context
+                .index
+                .implementation(*implementation)
+                .is_some_and(|implementation| matches!(implementation.self_ty, Type::Parameter(_))),
+            ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::Vtable { .. }
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. }
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::OpaqueZip => false,
+        };
+        if !blanket || self.module.callable_signature(made.concrete).is_none() {
+            return Some(None);
+        }
+        let mut body = Vec::new();
+        let function = match made.pointer {
+            // A box of a function is the function's `Owning`.
+            Pointer::Boxed => made.held.clone(),
+            Pointer::Mutable if !mutable_reference_is_object(made.concrete) => {
+                made.held.clone().member("value")
+            }
+            Pointer::Mutable | Pointer::Shared => made.held.clone(),
+        };
+        let handed = self.handed_function(function, made.concrete, span, &mut body)?;
+        let value_type = witness.clone().member("Value", Vec::new());
+        let (held, held_type) = match made.pointer {
+            Pointer::Boxed => (
+                Runtime::Box.value().call(vec![handed]),
+                Runtime::Box.ty(vec![value_type]),
+            ),
+            Pointer::Shared => (handed, value_type),
+            // Rust never writes through a borrow of an unsized object, so the place is the
+            // function's, read.
+            Pointer::Mutable => (
+                unwritten(handed, value_type.clone()),
+                Runtime::MutRef.ty(vec![value_type]),
+            ),
+        };
+        if body.is_empty() {
+            return Some(Some(held));
+        }
+        body.push(Statement::Return(Some(held)));
+        Some(Some(
+            SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: None,
+                output: held_type,
+                body,
+            }
+            .call(Vec::new()),
+        ))
     }
 }

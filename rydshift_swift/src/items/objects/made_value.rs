@@ -25,6 +25,7 @@ impl Lowering<'_, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let witness = self.module.witness_type(proof, span)?;
+        let function = self.object_function_value(made, proof, &witness, span)?;
         // A box of a function is the function's `Owning`, which crosses as itself.
         let boxed_function = matches!(made.pointer, Pointer::Boxed)
             && self.module.callable_signature(made.concrete).is_some();
@@ -73,6 +74,7 @@ impl Lowering<'_, '_> {
             ),
             (None, Pointer::Mutable) => ("Placed", made.held.clone()),
         };
+        let value = function.unwrap_or(value);
         let Some(layout) = made.layout.clone() else {
             self.module.error(
                 span,
