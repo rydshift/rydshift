@@ -55,7 +55,7 @@ pub(super) fn declarations(body: &str) -> Vec<String> {
     while let Some(at) = rest.find("static func ") {
         let declaration = rest.get(at..).unwrap_or_default();
         let after = declaration.get("static func ".len()..).unwrap_or_default();
-        let end = ["static func ", "associatedtype "]
+        let end = ["static func ", "static var ", "associatedtype "]
             .iter()
             .filter_map(|marker| after.find(marker))
             .min()
@@ -146,10 +146,19 @@ pub(super) fn parse(declaration: &str) -> Result<Requirement, String> {
     let rest = declaration
         .strip_prefix("static func ")
         .ok_or_else(|| fail("no `static func`"))?;
-    let name: String = rest
+    // A name that is a keyword, as `default`, is written between backticks, which it keeps.
+    let quoted = rest
+        .strip_prefix('`')
+        .and_then(|quoted| quoted.find('`'))
+        .map_or(0, |end| end.saturating_add(2));
+    let unquoted: String = rest
         .chars()
         .take_while(|character| character.is_ascii_alphanumeric() || *character == '_')
         .collect();
+    let name = match quoted {
+        0 => unquoted,
+        end => rest.get(..end).unwrap_or_default().to_owned(),
+    };
     let mut rest = rest.get(name.len()..).unwrap_or_default();
     let mut generics = Vec::new();
     let mut generics_text = String::new();
@@ -195,15 +204,19 @@ pub(super) fn parse(declaration: &str) -> Result<Requirement, String> {
     } else if rest.starts_with("throws") {
         return Err(fail("an untyped `throws`"));
     }
-    let (signature, clauses) = match where_at(rest) {
-        Some(at) => (
-            rest.get(..at).unwrap_or_default(),
-            split_top(
-                rest.get(at.saturating_add(" where ".len())..)
-                    .unwrap_or_default(),
+    let (signature, clauses) = match rest.strip_prefix("where ") {
+        // A requirement that gives nothing goes on with its clauses.
+        Some(clauses) => ("", split_top(clauses)),
+        None => match where_at(rest) {
+            Some(at) => (
+                rest.get(..at).unwrap_or_default(),
+                split_top(
+                    rest.get(at.saturating_add(" where ".len())..)
+                        .unwrap_or_default(),
+                ),
             ),
-        ),
-        None => (rest, Vec::new()),
+            None => (rest, Vec::new()),
+        },
     };
     let output = match signature.trim().strip_prefix("->") {
         Some(output) => Some(output.trim().to_owned()),

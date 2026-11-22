@@ -24,6 +24,20 @@ iterator itself the impl's own or read so (`RecastDoubleEndedItems`, `RecastExac
 of what takes in items, `IntoIterator`, `FromIterator`, `Extend`, `Sum` and `Product`, taking in
 the impl's items through a `RecastItems` the other way (`RecastWitnesses.swift`); the erased
 `DoubleEndedIterator`, `Extend`, `FromIterator`, `Sum` and `Product` fall back to the same.
+Where the two sides hold a value as types Swift's cast makes no value of one of the other,
+`Vec<Any>` and `Vec<V>`, a witness handed as a metatype converts it through a `Recaster`
+(`Recasters.swift`), a type whose `made` and `back` make a value of its `Held` one of its
+`Target` and back: `SameRecaster`, `CastRecaster` of two types Swift casts each of the other,
+`InverseRecaster` the other way, and the recaster of an optional, an array, a vector, a deque, a
+box, a result, a `&mut` (through `MutRef.crossed`) and a tuple (a type pack), made around the
+recaster of what each holds. `RecastingWitnesses.swift`, which the same generator writes from
+the witness protocols as they are (`recasting.rs`), declares `Recasting<Trait>` beside each
+`<Trait>Witness` an erased witness forwards but the iterator traits': generic at the witness
+handed and at a recaster of each of its associated types, whose associated types are what those
+make, each requirement calls the handed witness's, each value it is handed made back and each it
+gives made, a place made both ways, a witness of glue or of a trait it is handed whose clauses
+name the associated types handed as the recasting one the other way (`RecastGlueThrough`), and
+each witness of a supertrait the protocol names is the recasting witness of the handed one's.
 Layout
 queries construct checked array layouts and return `Err(())` when their size exceeds Rust's
 `isize::MAX` limit.

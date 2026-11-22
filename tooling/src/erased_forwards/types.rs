@@ -1,6 +1,7 @@
 //! A Swift type as a requirement's declaration writes it, and what makes a value of it one of the
 //! same type written with other leaves: each leaf by Swift's cast, which holds a value of the
-//! other's, and a type that holds one made again around what it holds made so.
+//! other's, or by the leaf a conversion is made with, and a type that holds one made again around
+//! what it holds made so.
 
 /// A Swift type: a name, dotted, and what it is generic at, a tuple, or a function.
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -183,17 +184,33 @@ impl Ty {
     }
 }
 
-/// What names each value a conversion binds.
-pub(super) struct Fresh(usize);
+/// What makes `value`, of the leaf `from`, one of the leaf `to`.
+pub(super) type Leaf = fn(&str, &Ty, &Ty) -> String;
+
+/// A leaf made by Swift's cast, which holds a value of the other's.
+fn cast_leaf(value: &str, _: &Ty, to: &Ty) -> String {
+    format!("({value} as! {})", to.text())
+}
+
+/// What a conversion is made with: what names each value it binds, and what makes each leaf.
+pub(super) struct Fresh {
+    count: usize,
+    leaf: Leaf,
+}
 
 impl Fresh {
     pub(super) fn new() -> Fresh {
-        Fresh(0)
+        Fresh::leaves(cast_leaf)
     }
 
-    fn name(&mut self, stem: &str) -> String {
-        let name = format!("{stem}{}", self.0);
-        self.0 = self.0.saturating_add(1);
+    /// A conversion each leaf of which `leaf` makes.
+    pub(super) fn leaves(leaf: Leaf) -> Fresh {
+        Fresh { count: 0, leaf }
+    }
+
+    pub(super) fn name(&mut self, stem: &str) -> String {
+        let name = format!("{stem}{}", self.count);
+        self.count = self.count.saturating_add(1);
         name
     }
 }
@@ -221,7 +238,7 @@ pub(super) fn converted(
         (Ty::Named(_, from_arguments), Ty::Named(_, to_arguments))
             if from_arguments.is_empty() && to_arguments.is_empty() =>
         {
-            Ok(format!("({value} as! {})", to.text()))
+            Ok((fresh.leaf)(value, from, to))
         }
         (Ty::Named(from_name, froms), Ty::Named(to_name, tos))
             if from_name == to_name && froms.len() == tos.len() =>
@@ -315,6 +332,28 @@ fn held(
     Some(match (name, froms, tos) {
         ("Swift.Optional" | "Swift.Array", [from], [to]) => {
             closure(from, to, fresh).map(|made| format!("{value}.map {made}"))
+        }
+        ("ArraySlice", [from], [to]) => {
+            closure(from, to, fresh).map(|made| format!("ArraySlice({value}.map {made})"))
+        }
+        ("MutRef", [_], [_]) => {
+            closures(&pairs, fresh).map(|made| format!("{value}.crossed({made})"))
+        }
+        ("RustResult", [from_ok, from_err], [to_ok, to_err]) => {
+            let mut made = value.to_owned();
+            if from_ok != to_ok {
+                match closure(from_ok, to_ok, fresh) {
+                    Ok(each) => made = format!("{made}.map {each}"),
+                    Err(error) => return Some(Err(error)),
+                }
+            }
+            if from_err != to_err {
+                match closure(from_err, to_err, fresh) {
+                    Ok(each) => made = format!("{made}.mapErr {each}"),
+                    Err(error) => return Some(Err(error)),
+                }
+            }
+            Ok(made)
         }
         ("Flow", [from, stop], [to, same]) if stop == same => {
             closure(from, to, fresh).map(|made| format!("{value}.mapProceed {made}"))
