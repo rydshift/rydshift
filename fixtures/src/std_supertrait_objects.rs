@@ -28,10 +28,33 @@ trait Scientific: LowerExp + UpperExp {}
 
 impl Scientific for f64 {}
 
-/// What writes the address it points at.
+/// What writes where it points.
 trait Pointed: fmt::Pointer {}
 
-impl Pointed for &u8 {}
+/// A place that writes its own name where `{:p}` asks where it is, as the standard library's
+/// impls would write an address, which changes from run to run.
+struct Spot(u8);
+
+impl fmt::Pointer for Spot {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "spot {}", self.0)
+    }
+}
+
+impl Pointed for Spot {}
+
+/// What `value` writes by its `Pointer`, which no `{:p}` reaches unsized.
+struct Shown<'a, T: ?Sized>(&'a T);
+
+impl<T: fmt::Pointer + ?Sized> Display for Shown<'_, T> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Pointer::fmt(self.0, formatter)
+    }
+}
+
+fn pointed_at<T: fmt::Pointer + ?Sized>(value: &T) -> String {
+    Shown(value).to_string()
+}
 
 fn hex<T: LowerHex + ?Sized>(value: &T) -> String {
     format!("{value:#06x}")
@@ -50,9 +73,11 @@ fn formatting() {
     println!("{wide:x} {wide:b} {}", hex(wide));
     let scientific: &dyn Scientific = &1500.0_f64;
     println!("{scientific:e} {scientific:E}");
-    let byte = 3_u8;
-    let pointed: &dyn Pointed = &&byte;
-    println!("{}", format!("{pointed:p}").starts_with("0x"));
+    let pointed: &dyn Pointed = &Spot(3);
+    println!("{:p} {}", Spot(2), pointed_at(pointed));
+    let pointer: Box<dyn fmt::Pointer> = Box::new(Spot(4));
+    let upcast: &dyn fmt::Pointer = pointed;
+    println!("{} {}", pointed_at(&*pointer), pointed_at(upcast));
 }
 
 /// What compares with a byte and gives its own.
