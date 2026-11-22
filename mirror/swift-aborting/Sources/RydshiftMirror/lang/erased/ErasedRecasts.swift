@@ -111,3 +111,103 @@ public enum RecastClone<Erased: CloneWitness, Target>: CloneWitness {
         Erased.cloneFrom(value.recast(Erased.Value.self), source as! Erased.Value, at: location)
     }
 }
+
+/// `Handed`'s `DoubleEndedIterator`, of items it holds as another type, at the iterator whose impl
+/// of `Iterator` is `Impl`, of `Impl`'s items: each item `Handed` gives read as `Impl`'s, and each
+/// closure handed one of `Handed`'s items.
+public enum RecastDoubleEndedItems<Handed: DoubleEndedIteratorWitness, Impl: IteratorWitness>: DoubleEndedIteratorWitness
+where Impl.Value == Handed.Value {
+    public typealias Value = Impl.Value
+    public typealias Bound0 = Impl
+
+    public static func owns(_ method: OwnedProvided) -> Swift.Bool { Handed.owns(method) }
+
+    public static func advanceBackBy(
+        _ param0: MutRef<Value>, _ param1: Swift.UInt, _ caller: Location
+    ) -> RustResult<(), Swift.UInt> {
+        Handed.advanceBackBy(param0, param1, caller)
+    }
+
+    public static func rfind(
+        _ param0: MutRef<Value>, _ param1: Owning<Impl.Item, Location, Location, Swift.Bool>, _ caller: Location
+    ) -> Impl.Item? {
+        Handed.rfind(param0, recastPredicate(param1, Handed.Bound0.Item.self), caller).map(recastItem)
+    }
+
+    public static func nextBack(_ iterator: MutRef<Value>) -> Impl.Item? {
+        Handed.nextBack(iterator).map(recastItem)
+    }
+
+    public static func nextBack(_ iterator: MutRef<Value>, at location: Location) -> Impl.Item? {
+        Handed.nextBack(iterator, at: location).map(recastItem)
+    }
+
+    public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) -> Impl.Item? {
+        Handed.nthBack(iterator, index).map(recastItem)
+    }
+
+    public static func nthBack(
+        _ iterator: MutRef<Value>, _ index: Swift.UInt, at location: Location
+    ) -> Impl.Item? {
+        Handed.nthBack(iterator, index, at: location).map(recastItem)
+    }
+
+    public static func rfold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Impl.Item, Accumulated>
+    ) -> Accumulated {
+        Handed.rfold(iterator, initial, recastFolder(folder, Handed.Bound0.Item.self))
+    }
+
+    public static func rfold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Impl.Item, Accumulated>,
+        at location: Location
+    ) -> Accumulated {
+        Handed.rfold(iterator, initial, recastFolder(folder, Handed.Bound0.Item.self), at: location)
+    }
+
+    public static func tryRfold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Impl.Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        Handed.tryRfold(iterator, initial) { (accumulated: Accumulated, item: Handed.Bound0.Item) in
+            folder(accumulated, item as! Impl.Item)
+        }
+    }
+
+    public static func tryRfold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, Impl.Item) -> Flow<Accumulated, Stop>, at location: Location
+    ) -> Flow<Accumulated, Stop> {
+        Handed.tryRfold(
+            iterator, initial,
+            { (accumulated: Accumulated, item: Handed.Bound0.Item) in
+                folder(accumulated, item as! Impl.Item)
+            }, at: location)
+    }
+
+    static func recastItem(_ item: Handed.Bound0.Item) -> Impl.Item {
+        item as! Impl.Item
+    }
+}
+
+/// `predicate`, of items held as another type, as one of `Held`, made again as it is.
+func recastPredicate<Item, Held>(
+    _ predicate: Owning<Item, Location, Location, Swift.Bool>, _ held: Held.Type
+) -> Owning<Held, Location, Location, Swift.Bool> {
+    predicate.adapted { (owning: Owning<Item, Location, Location, Swift.Bool>) in
+        { (item: Held, first: Location, second: Location) -> Swift.Bool in
+            owning.call(item as! Item, first, second)
+        }
+    }
+}
+
+/// `folder`, of items held as another type, as one of `Held`, made again as it is.
+func recastFolder<Accumulated, Item, Held>(
+    _ folder: Owning<Accumulated, Item, Accumulated>, _ held: Held.Type
+) -> Owning<Accumulated, Held, Accumulated> {
+    folder.adapted { (owning: Owning<Accumulated, Item, Accumulated>) in
+        { (accumulated: Accumulated, item: Held) -> Accumulated in
+            owning.call(accumulated, item as! Item)
+        }
+    }
+}

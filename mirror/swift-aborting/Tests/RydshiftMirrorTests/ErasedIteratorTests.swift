@@ -5,7 +5,8 @@ import Testing
 
 // The erased witnesses of the iterator traits of a value of an associated type generic over
 // parameters of its own, held as `Any`: each forwards to the impl's witness its `erased` gives,
-// the iterator read back as the impl's type, and an impl's own method is the one called.
+// the iterator read back as the impl's type, and an impl's own method is the one called. Where
+// the bound leaves the items open, the impl's are read as the `Any` that holds them.
 
 private enum ErasedRecord {
     nonisolated(unsafe) static var entries: [Swift.String] = []
@@ -148,6 +149,28 @@ private enum ErasedGatheredSum: ErasedSum {
     typealias A = UInt8
     static var erased: any SumWitness.Type { GatheredSum.self }
 }
+
+/// The erased witnesses of bounds that leave the items open, which the enum holds as `Any`.
+private enum OpenCountdown: ErasedIterator {
+    typealias Value = Any
+    typealias Item = Any
+    static var erased: any IteratorWitness.Type { CountdownIterator.self }
+}
+
+private enum OpenCountdownBack: ErasedDoubleEndedIterator {
+    typealias Value = Any
+    typealias Bound0 = ErasedDoubleEndedIteratorIterator<Self, Any>
+    static var erased: any DoubleEndedIteratorWitness.Type { CountdownBack.self }
+}
+
+private enum OpenGatheredSum: ErasedSum {
+    typealias Value = Any
+    typealias A = Any
+    static var erased: any SumWitness.Type { GatheredSum.self }
+}
+
+/// The items of the countdown's iterable, read as `Any`.
+private typealias OpenIterable = RecastIntoIteratorItems<CountdownIterable, Any>
 
 @Suite(.serialized) struct ErasedIterators {
     init() {
