@@ -3,7 +3,7 @@
 //! object unsized: a `Display`, a `Debug` and a `LowerHex` object, a comparison, a view, a
 //! dereference and an index, a `fmt::Write`, an `io::Write` and a `Hasher`, an error of its own
 //! and the standard library's error of text, an `Any` and a compound assignment, errors boxed by
-//! `?`, `into` and `From`, and a payload of `panic_any`, caught.
+//! `?`, `into` and `From`, and the payloads of `panic_any` and of a panic's message, caught.
 
 use std::any::Any;
 use std::collections::hash_map::DefaultHasher;
@@ -108,6 +108,24 @@ fn conversions() {
     drop(std::panic::take_hook());
     let Err(payload) = caught;
     println!("{:?} {}", measured(&*payload), payload.is::<Failure>());
+    // A panic's message is its payload: a `&'static str` of a literal, a `String` of a template.
+    std::panic::set_hook(Box::new(|_| {}));
+    let literal = std::panic::catch_unwind(|| panic!("plain"));
+    let formatted = std::panic::catch_unwind(|| panic!("formatted {}", 3));
+    drop(std::panic::take_hook());
+    let Err(literal) = literal;
+    println!(
+        "{} {} {:?}",
+        size_of_val(&*literal),
+        align_of_val(&*literal),
+        literal.downcast_ref::<&str>()
+    );
+    let Err(formatted) = formatted;
+    println!(
+        "{:?} {:?}",
+        measured(&*formatted),
+        formatted.downcast_ref::<String>()
+    );
 }
 
 pub fn main() {
