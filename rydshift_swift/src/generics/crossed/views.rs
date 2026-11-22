@@ -7,7 +7,7 @@
 //! two types it crosses between, which decide how it crosses.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -27,13 +27,14 @@ pub(crate) enum Remade {
 
 impl Lowering<'_, '_> {
     /// The registrations, to `out`, of what views a new iterator of the caller's for each
-    /// parameter `instantiation` hands a view for whose bounds make one, and of what crosses the
-    /// caller's iterator to and from each impl among `proofs` of a bound among `bounds` of the
-    /// crate's of such a parameter, where the impl holds it otherwise.
+    /// parameter `instantiation` hands a view for whose bounds make one, and, for each bound of
+    /// the crate's among those of `generics` of such a parameter, of what crosses each type the
+    /// bound names otherwise than the caller holds it, and of what crosses the caller's iterator
+    /// to and from the impl among `proofs` that meets it, where the impl holds it otherwise.
     pub(crate) fn registered_views(
         &mut self,
         instantiation: &Instantiation,
-        (bounds, proofs): (&[TraitRef], &[Proof]),
+        (generics, proofs): (&[&Generics], &[Proof]),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
@@ -49,53 +50,81 @@ impl Lowering<'_, '_> {
                 } => {
                     let declared = Type::Parameter(stand_in.param.clone());
                     out.push(self.registration(&declared, instantiation, Toward::Callee, span)?);
-                    let handed = instantiation.instantiated(&declared);
-                    for bound in bounds.iter().filter(|bound| {
-                        bound.self_ty == declared && matches!(bound.trait_id, TraitId::User(_))
-                    }) {
-                        let Some(proof) = proofs.iter().find(|proof| {
-                            proof.trait_ref.trait_id == bound.trait_id
-                                && proof.trait_ref.self_ty == handed
-                        }) else {
-                            self.module.error(
-                                span,
-                                "rydshift: a view of an iterator handed without the proof of a bound of the crate's on it",
-                            );
-                            return None;
-                        };
-                        let ProofSource::Local(symbol) = proof.source else {
-                            continue;
-                        };
-                        let Some(implementation) = self.module.context.index.implementation(symbol)
-                        else {
-                            self.module
-                                .error(span, "rydshift: a trait impl the crate does not have");
-                            return None;
-                        };
-                        let Some((within, _)) = self.module.impl_instantiation(
-                            implementation,
-                            &proof.type_arguments,
-                            span,
-                        )?
-                        else {
-                            continue;
-                        };
-                        if !self.module.held_otherwise(&implementation.self_ty, &within) {
-                            continue;
-                        }
-                        for toward in [Toward::Callee, Toward::Caller] {
-                            out.push(self.registration(
-                                &implementation.self_ty,
-                                &within,
-                                toward,
-                                span,
-                            )?);
-                        }
+                    for bound in generics
+                        .iter()
+                        .flat_map(|held| &held.bounds)
+                        .filter(|bound| {
+                            bound.self_ty == declared && matches!(bound.trait_id, TraitId::User(_))
+                        })
+                    {
+                        self.registered_bound(bound, (generics, proofs), instantiation, span, out)?;
                     }
                 }
                 Held::Impl { within, .. } => {
                     self.registered_views(within, (&[], &[]), span, out)?
                 }
+            }
+        }
+        Some(())
+    }
+
+    /// The registrations, to `out`, for `bound`, a bound of the crate's of a parameter handed a
+    /// view: of what crosses each type it hands its trait, or fixes an associated type of at,
+    /// among the projections of `generics`, that the callee holds otherwise, each way; and of
+    /// what crosses the caller's iterator to and from the impl among `proofs` that meets it,
+    /// where that impl holds it otherwise.
+    fn registered_bound(
+        &mut self,
+        bound: &TraitRef,
+        (generics, proofs): (&[&Generics], &[Proof]),
+        instantiation: &Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let fixed = generics
+            .iter()
+            .flat_map(|held| &held.projections)
+            .filter(|equality| {
+                matches!(&equality.projection, Type::Projection { trait_ref, .. } if **trait_ref == *bound)
+            })
+            .map(|equality| &equality.value);
+        let named: Vec<&Type> = bound.arguments.iter().chain(fixed).collect();
+        for ty in named {
+            if !self.module.held_otherwise(ty, instantiation) {
+                continue;
+            }
+            for toward in [Toward::Callee, Toward::Caller] {
+                out.push(self.registration(ty, instantiation, toward, span)?);
+            }
+        }
+        let handed = instantiation.instantiated(&bound.self_ty);
+        let Some(proof) = proofs.iter().find(|proof| {
+            proof.trait_ref.trait_id == bound.trait_id && proof.trait_ref.self_ty == handed
+        }) else {
+            self.module.error(
+                span,
+                "rydshift: a view of an iterator handed without the proof of a bound of the crate's on it",
+            );
+            return None;
+        };
+        // A bound the caller is handed holds the iterator as the caller does.
+        let ProofSource::Local(symbol) = proof.source else {
+            return Some(());
+        };
+        let Some(implementation) = self.module.context.index.implementation(symbol) else {
+            self.module
+                .error(span, "rydshift: a trait impl the crate does not have");
+            return None;
+        };
+        let Some((within, _)) =
+            self.module
+                .impl_instantiation(implementation, &proof.type_arguments, span)?
+        else {
+            return Some(());
+        };
+        if self.module.held_otherwise(&implementation.self_ty, &within) {
+            for toward in [Toward::Callee, Toward::Caller] {
+                out.push(self.registration(&implementation.self_ty, &within, toward, span)?);
             }
         }
         Some(())

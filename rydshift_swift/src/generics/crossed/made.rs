@@ -7,7 +7,7 @@
 //! back does (`objects.rs`).
 
 use rydshift_ir::call::{Proof, ProofSource};
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::Generics;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
@@ -27,9 +27,9 @@ pub(crate) struct ImplCrossing {
     self_ty: Type,
     /// Whether the impl holds the value otherwise, and not only the object's members.
     value_crosses: bool,
-    /// The impl's bounds and the proofs of them, which select the impls a view of an iterator
-    /// the impl's witness is instantiated at meets traits of the crate's by.
-    bounds: Vec<TraitRef>,
+    /// The impl's generics and the proofs of its bounds, which select the impls a view of an
+    /// iterator the impl's witness is instantiated at meets traits of the crate's by.
+    generics: Generics,
     proofs: Vec<Proof>,
 }
 
@@ -105,7 +105,7 @@ impl SwiftCodegen<'_> {
             declared,
             self_ty: implementation.self_ty.clone(),
             value_crosses,
-            bounds: implementation.generics.bounds.clone(),
+            generics: implementation.generics.clone(),
             proofs: proof.nested.to_vec(),
         }))
     }
@@ -124,7 +124,7 @@ impl Lowering<'_, '_> {
     ) -> Option<SwiftExpression> {
         self.registered_views(
             &crossing.instantiation,
-            (&crossing.bounds, &crossing.proofs),
+            (&[&crossing.generics], &crossing.proofs),
             span,
             out,
         )?;

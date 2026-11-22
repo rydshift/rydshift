@@ -37,6 +37,7 @@ pub(crate) enum Viewed {
     CrossedClone,
     CrossedDebug,
     CrossedDefault,
+    CrossedAsRef,
     CrossedViews,
 }
 
@@ -73,6 +74,7 @@ impl Viewed {
             Self::CrossedClone => "CrossedClone",
             Self::CrossedDebug => "CrossedDebug",
             Self::CrossedDefault => "CrossedDefault",
+            Self::CrossedAsRef => "CrossedAsRef",
             Self::CrossedViews => "CrossedViews",
         }
     }

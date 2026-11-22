@@ -20,9 +20,12 @@ use super::selves::held_glues;
 use super::{Callee, Handed};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::items::traits::forwarder::viewed::Crossable;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::yielded;
+
+mod standard;
 
 /// A parameter a call hands a crossed iterator for.
 pub(crate) struct Iterated {
@@ -34,6 +37,9 @@ pub(crate) struct Iterated {
     glue: SwiftType,
     /// Whether the code that hands the view registers what views a new iterator of the caller's.
     remade: Remade,
+    /// Each bound of the parameter a view's forwarder meets, with what generic code holds each
+    /// member of its trait the forwarder crosses as, where it holds it otherwise than the caller.
+    forwarded: Vec<(TraitRef, Vec<Option<SwiftType>>)>,
 }
 
 /// The Swift types of the runtime's view of a caller's iterator: the caller's iterator, what it
@@ -166,16 +172,21 @@ impl SwiftCodegen<'_> {
             // the crate's meets by the caller's impl, views what the code handing the view
             // registers.
             let mut remade = Remade::Never;
+            let mut forwarded = Vec::new();
             for viewed in generics
                 .iter()
                 .flat_map(|held| &held.bounds)
                 .filter(|viewed| viewed.self_ty == Type::Parameter(param.clone()))
             {
-                if crosses_through(viewed.trait_id) || !self.witnessed(viewed) {
+                if crosses_through(viewed.trait_id)
+                    || standard::standard_view(viewed.trait_id)
+                    || !self.witnessed(viewed)
+                {
                     continue;
                 }
                 remade = Remade::Registered;
-                self.forwarded_bound(viewed, generics, instantiation, span)?;
+                let seen = self.seen_members(viewed, generics, (instantiation, &view), span)?;
+                forwarded.push((viewed.clone(), seen));
             }
             iterated.push(Iterated {
                 param,
@@ -183,6 +194,7 @@ impl SwiftCodegen<'_> {
                 glue: Runtime::IteratedGlue.ty(vec![view.witness.clone()]),
                 view,
                 remade,
+                forwarded,
             });
         }
         Some(iterated)
@@ -235,43 +247,102 @@ impl SwiftCodegen<'_> {
         Some(Some((instantiation, iterated)))
     }
 
-    /// Whether `bound`, a bound of a parameter handed a view that a trait of the crate's meets by
-    /// the caller's impl, names nothing the two sides hold otherwise beside the parameter: the
-    /// forwarder of the view takes each type the trait names but `Self` as the caller's impl
-    /// does, and an associated type the bound fixes is that impl's.
-    fn forwarded_bound(
+    /// What generic code holds each member of `bound`'s trait a view's forwarder crosses as,
+    /// where `bound`, a bound of a parameter handed `view`, names it otherwise than the caller
+    /// holds it: the view itself, or the callee's type of what the bound hands it or fixes it at.
+    /// None for a bound of the standard library's.
+    fn seen_members(
         &self,
         bound: &TraitRef,
         generics: &[&Generics],
-        instantiation: &Instantiation,
+        (instantiation, view): (&Instantiation, &View),
         span: SpanId,
-    ) -> Option<()> {
-        let TraitId::User(_) = bound.trait_id else {
-            return Some(());
+    ) -> Option<Vec<Option<SwiftType>>> {
+        let TraitId::User(symbol) = bound.trait_id else {
+            return Some(Vec::new());
         };
-        let crosses = |ty: &Type| {
+        let Some(trait_item) = self.context.index.trait_item(symbol) else {
+            self.error(span, "rydshift: a trait the crate does not have");
+            return None;
+        };
+        let names_view = |ty: &Type| {
             let mut named = Vec::new();
             ty.collect_parameters(&mut named);
             named
                 .iter()
                 .any(|parameter| Type::Parameter((*parameter).clone()) == bound.self_ty)
-                || self.held_otherwise(ty, instantiation)
         };
-        let fixed = generics
+        let crosses = |ty: &Type| names_view(ty) || self.held_otherwise(ty, instantiation);
+        let seen_of = |ty: &Type| -> Option<Option<SwiftType>> {
+            if !crosses(ty) {
+                return Some(None);
+            }
+            if *ty == bound.self_ty {
+                return Some(Some(view.held.clone()));
+            }
+            if names_view(ty) {
+                return self.unsupported(
+                    Some(span),
+                    "a bound of a trait of the crate's that names a type parameter generic code takes an iterator of a closure for inside another type",
+                );
+            }
+            Some(Some(self.callee_type(ty, instantiation, span)?))
+        };
+        let fixed: Vec<(&AssociatedTypeId, &Type)> = generics
             .iter()
             .flat_map(|held| &held.projections)
-            .filter(|equality| {
-                matches!(&equality.projection, Type::Projection { trait_ref, .. }
-                    if trait_ref.trait_id == bound.trait_id && trait_ref.self_ty == bound.self_ty)
+            .filter_map(|equality| {
+                if let Type::Projection {
+                    trait_ref,
+                    associated,
+                } = &equality.projection
+                    && **trait_ref == *bound
+                {
+                    Some((associated, &equality.value))
+                } else {
+                    None
+                }
             })
-            .map(|equality| &equality.value);
-        if bound.arguments.iter().chain(fixed).any(crosses) {
+            .collect();
+        let crossable = self.view_crossed_members(trait_item);
+        let crossed_parameter = |position: usize| {
+            crossable
+                .iter()
+                .any(|(_, member)| matches!(member, Crossable::Parameter(at, _) if *at == position))
+        };
+        let crossed_associated = |id: &AssociatedTypeId| {
+            crossable
+                .iter()
+                .any(|(_, member)| matches!(member, Crossable::Associated(known) if known == id))
+        };
+        let bounded = bound
+            .arguments
+            .iter()
+            .enumerate()
+            .any(|(position, argument)| crosses(argument) && !crossed_parameter(position))
+            || fixed
+                .iter()
+                .any(|(id, value)| crosses(value) && !crossed_associated(id));
+        if bounded {
             return self.unsupported(
                 Some(span),
-                "a bound of a trait of the crate's, of a type parameter generic code takes an iterator of a closure for, that names that iterator or the closure beside its `Self`",
+                "a bound of a trait of the crate's that hands what generic code holds otherwise than the caller to a type parameter or an associated type the trait bounds, of a type parameter generic code takes an iterator of a closure for",
             );
         }
-        Some(())
+        let mut seen = Vec::new();
+        for (_, member) in &crossable {
+            seen.push(match member {
+                Crossable::Parameter(position, _) => match bound.arguments.get(*position) {
+                    Some(argument) => seen_of(argument)?,
+                    None => None,
+                },
+                Crossable::Associated(id) => match fixed.iter().find(|(known, _)| *known == id) {
+                    Some((_, value)) => seen_of(value)?,
+                    None => None,
+                },
+            });
+        }
+        Some(seen)
     }
 
     /// The witness at the view of `bound`, a bound of a parameter handed a view among
@@ -290,25 +361,31 @@ impl SwiftCodegen<'_> {
         let Some(crossed) = iterated_param(iterated, param) else {
             return Some(None);
         };
-        self.crossed_view_witness(&crossed.view, bound.trait_id, caller, span)
+        let seen = crossed
+            .forwarded
+            .iter()
+            .find(|(forwarded, _)| forwarded == bound)
+            .map_or(&[][..], |(_, seen)| seen.as_slice());
+        self.crossed_view_witness(&crossed.view, bound, caller, seen, span)
             .map(Some)
     }
 
-    /// The witness at `view` of `trait_id`, of which `caller` is the caller's iterator's own: the
+    /// The witness at `view` of `bound`, of which `caller` is the caller's iterator's own: the
     /// view steps, steps from the back and asks its length through the iterator it crosses,
     /// clones and writes itself by that iterator's impl, is made as a view of a new one the
-    /// caller's impl makes, and meets a trait of the crate's by the caller's impl through the
-    /// module's forwarder.
+    /// caller's impl makes, meets the standard library's other traits as `standard.rs` says, and
+    /// a trait of the crate's by the caller's impl through the module's forwarder.
     pub(crate) fn crossed_view_witness(
         &self,
         view: &View,
-        trait_id: TraitId,
+        bound: &TraitRef,
         caller: &SwiftType,
+        seen: &[Option<SwiftType>],
         span: SpanId,
     ) -> Option<SwiftType> {
         let sides = || vec![view.source_item.clone(), view.item.clone(), caller.clone()];
         let viewing = || vec![view.item.clone(), view.held.clone()];
-        Some(match trait_id {
+        Some(match bound.trait_id {
             TraitId::Std(StdTrait::Iterator) => view.witness.clone(),
             TraitId::Std(StdTrait::DoubleEndedIterator) => Runtime::BackIteratingAs.ty(viewing()),
             TraitId::Std(StdTrait::ExactSizeIterator) => Runtime::ExactIteratingAs.ty(viewing()),
@@ -321,12 +398,11 @@ impl SwiftCodegen<'_> {
                 view.source.clone(),
                 view.item.clone(),
             ]),
-            TraitId::User(symbol) => self.view_forwarder(symbol, caller.clone(), view, span)?,
-            TraitId::Std(_) => {
-                return self.unsupported(
-                    Some(span),
-                    "a bound of the standard library's beside `Iterator`, `DoubleEndedIterator`, `ExactSizeIterator`, `Clone`, `Debug` and `Default` of a type parameter generic code takes an iterator of a closure for",
-                );
+            TraitId::User(symbol) => {
+                self.view_forwarder(symbol, caller.clone(), view, seen, span)?
+            }
+            TraitId::Std(standard) => {
+                self.standard_view_witness(view, (standard, bound), caller, span)?
             }
         })
     }
@@ -401,13 +477,8 @@ impl Lowering<'_, '_> {
             Some(named_at) => Some(self.module.callee_type(named_at, &instantiation, span)?),
             None => None,
         };
-        let bounds: Vec<TraitRef> = callee
-            .parent
-            .into_iter()
-            .chain([callee.own])
-            .flat_map(|generics| generics.bounds.iter().cloned())
-            .collect();
-        self.registered_views(&instantiation, (&bounds, callee.proofs), span, out)?;
+        let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
+        self.registered_views(&instantiation, (&generics, callee.proofs), span, out)?;
         let held = held_glues(&instantiation);
         let mut handed =
             self.crossed_arguments(values, argument_types, callee, instantiation, span, out)?;
