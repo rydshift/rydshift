@@ -154,7 +154,21 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let counting = Counting::of(bound.trait_ref.trait_id)?;
         let record = self.runtime_io_read_record(bound, span)?;
-        Some(self.held_record(counting, record))
+        let held = self.held_record(counting, record);
+        // A bound by `BufRead` reaches `Read`, its supertrait, through the record it holds.
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::BufRead)
+            && let Some(read) = bound
+                .supertraits
+                .iter()
+                .find(|supertrait| supertrait.trait_ref.trait_id == TraitId::Std(StdTrait::IoRead))
+        {
+            let read = self.trait_record(read, span)?;
+            return Some(self.js.object_with_spread(
+                held,
+                [(TraitRecordMember::IoRead.as_str().to_owned(), read)],
+            ));
+        }
+        Some(held)
     }
 
     /// The runtime's own record of `io::Read`, `io::BufRead` or `io::Seek` that `bound`, a proof
