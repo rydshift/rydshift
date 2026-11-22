@@ -15,19 +15,19 @@ use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
-use super::super::super::crossed::Instantiation;
 use super::converted::ImplForm;
 use super::forwarded::at_callee;
 use super::witnessed::Handing;
 use crate::SwiftCodegen;
-use crate::generics::proofs::Taken;
 use crate::items::objects::{Bounded, Slot, SlotKind};
 use crate::items::traits::forwarder::viewed::{
     ForwardedInstances, ObjectInstance, supertrait_terms,
 };
 use crate::swift::Type as SwiftType;
 use crate::types::yielded;
-use crate::witnesses::Witnessed;
+use sides::{Held, ImplHeld, SlotSide};
+
+mod sides;
 
 /// What the code handing a view meets where the driver proved nothing of an object a requirement
 /// of a callee's bound names at the caller's types.
@@ -109,31 +109,6 @@ fn at_impl(ty: &Type, trait_item: &Trait, implementation: &Impl) -> Type {
             .and_then(|position| handed.get(position))
             .cloned()
     })
-}
-
-/// A side a slot's witness is written at: the original's object, of the terms of the side's
-/// code, and how that code holds its types.
-struct SlotSide<'side> {
-    object: TraitObject,
-    held: Held<'side>,
-}
-
-/// How the code a slot's witness is written for holds its types.
-enum Held<'side> {
-    /// As the caller does.
-    Alike,
-    /// As the callee of the code handing the view does.
-    Callee(Handing<'side>),
-    /// As an impl that takes some of its parameters as functions holds them.
-    Impl(Box<ImplHeld>),
-}
-
-/// How an impl that takes some of its parameters as functions holds its types: as `within`
-/// does, its own type, `self_ty`, as `form`.
-struct ImplHeld {
-    within: Instantiation,
-    self_ty: Type,
-    form: ImplForm,
 }
 
 impl SwiftCodegen<'_> {
@@ -339,8 +314,9 @@ impl SwiftCodegen<'_> {
                 self.side_witness(&on, proof, &side.held, span)
             }
             SlotKind::Glue { index, projection } => {
-                if self.held_at(&named(projection), &side.held) {
-                    return self.unsupported(Some(span), OTHERWISE);
+                let projected = named(projection);
+                if self.held_at(&projected, &side.held) {
+                    return self.side_glue(&projected, &side.held, span);
                 }
                 let glues = self.projected_glue_types(
                     own.iter(),
@@ -353,125 +329,6 @@ impl SwiftCodegen<'_> {
                     return None;
                 };
                 Some(glue.clone())
-            }
-        }
-    }
-
-    /// Whether the code `held` says holds `ty` otherwise than the caller.
-    fn held_at(&self, ty: &Type, held: &Held<'_>) -> bool {
-        match held {
-            Held::Alike => false,
-            Held::Callee(Handing { forwarded, .. }) => {
-                let mut named = Vec::new();
-                ty.collect_parameters(&mut named);
-                named
-                    .iter()
-                    .any(|parameter| Type::Parameter(parameter.clone()) == forwarded.bound.self_ty)
-                    || self.held_otherwise(ty, &forwarded.callee.instantiation)
-            }
-            Held::Impl(held) => self.held_otherwise(ty, &held.within),
-        }
-    }
-
-    /// The witness of `on`, a bound at the types of the code `held` says holds them, by `proof`,
-    /// its proof at the caller's: as it is where that code holds them as the caller does, the
-    /// view's of a bound of the view, the impl's form's of a bound of the impl's own type, and a
-    /// function's `Clone` or `Copy` as a call hands it.
-    fn side_witness(
-        &self,
-        on: &TraitRef,
-        proof: &Proof,
-        held: &Held<'_>,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        // A bound may name the type it bounds again, as a conversion of a type into itself does.
-        if on
-            .types()
-            .any(|argument| *argument != on.self_ty && self.held_at(argument, held))
-        {
-            return self.unsupported(Some(span), OTHERWISE);
-        }
-        if !self.held_at(&on.self_ty, held) {
-            return self.witness_type(proof, span);
-        }
-        let functional = matches!(
-            Witnessed::of(on.trait_id),
-            Some(Witnessed::Clone | Witnessed::Copy)
-        );
-        let erased_param = |instantiation: &Instantiation| match &on.self_ty {
-            Type::Parameter(param)
-                if functional
-                    && instantiation
-                        .erased
-                        .iter()
-                        .any(|erased| erased.param == *param) =>
-            {
-                Some(param.clone())
-            }
-            Type::Parameter(_)
-            | Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::Projection { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Host(_) => None,
-        };
-        match held {
-            Held::Alike => self.witness_type(proof, span),
-            Held::Callee(handing) => {
-                let callee = &handing.forwarded.callee;
-                if on.self_ty == handing.forwarded.bound.self_ty {
-                    return self.view_bound_witness(*handing, on, proof, span);
-                }
-                if let Some(param) = erased_param(&callee.instantiation) {
-                    let owning = if callee.instantiation.owning.contains(&param) {
-                        vec![param.clone()]
-                    } else {
-                        Vec::new()
-                    };
-                    let taken = Taken {
-                        located: callee.located.contains(&param),
-                        callables: callee.callables,
-                        owning: &owning,
-                        programs: &[],
-                    };
-                    return self.proof_witness(on, proof, &taken, span);
-                }
-                self.unsupported(Some(span), OTHERWISE)
-            }
-            Held::Impl(held) => {
-                // The impl's own type, which the code handing the view registered the crossing
-                // of each way, at the impl's form.
-                if on.self_ty == held.self_ty {
-                    let caller = self.witness_type(proof, span)?;
-                    let element = if let Some(Type::Slice(element)) = on.types().next() {
-                        Some(self.callee_type(element, &held.within, span)?)
-                    } else {
-                        None
-                    };
-                    return self.form_witness(&held.form, (on, &caller), element.as_ref(), span);
-                }
-                if erased_param(&held.within).is_some() {
-                    let taken = Taken {
-                        located: true,
-                        callables: true,
-                        owning: &held.within.owning,
-                        programs: &[],
-                    };
-                    return self.proof_witness(on, proof, &taken, span);
-                }
-                self.unsupported(Some(span), OTHERWISE)
             }
         }
     }

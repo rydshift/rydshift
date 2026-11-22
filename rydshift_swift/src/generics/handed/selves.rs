@@ -176,7 +176,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// What the callee holds a value of `param`, of `within`'s terms, as, and its glue.
-    fn parameter_held(
+    pub(super) fn parameter_held(
         &self,
         param: &GenericParamId,
         within: &Instantiation,
