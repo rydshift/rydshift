@@ -12,10 +12,9 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
-use std::borrow::Cow;
-
 use super::super::callables::{ErasedAs, ErasedOf, erased};
-use super::super::crossed::Instantiation;
+use super::super::crossed::{Held, Instantiation, StandIn};
+use super::selves::held_glues;
 use super::{Callee, Handed};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -26,16 +25,27 @@ use crate::types::yielded;
 /// A parameter a call hands a crossed iterator for.
 pub(crate) struct Iterated {
     pub(crate) param: GenericParamId,
-    /// The iterator as the callee names it: the caller's, of the item its bound names.
-    pub(crate) declared: Type,
-    /// The crossed iterator's Swift type, the witness of the bound of it, and the glue that drops
-    /// it.
+    /// What the bound names the iterator's item, of the callee's terms.
+    item: Type,
+    /// The Swift type of the runtime's view of the caller's iterator, the witness of the bound of
+    /// it, and the glue that drops it.
     held: SwiftType,
     witness: SwiftType,
     glue: SwiftType,
 }
 
 impl Iterated {
+    /// How the callee holds a value of the parameter.
+    fn stand_in(&self) -> StandIn {
+        StandIn {
+            param: self.param.clone(),
+            held: Held::Iterator {
+                item: self.item.clone(),
+            },
+            glue: self.glue.clone(),
+        }
+    }
+
     pub(crate) fn held(&self) -> &SwiftType {
         &self.held
     }
@@ -117,20 +127,13 @@ impl SwiftCodegen<'_> {
             {
                 continue;
             }
-            // The caller's iterator of the item the bound names, which crosses item by item.
-            let caller_item = instantiation.instantiated(item);
-            let declared = handed.replaced(&|part| (*part == caller_item).then(|| item.clone()));
-            if declared == handed {
-                continue;
-            }
-            let held = self.callee_type(&declared, instantiation, span)?;
-            let witness = Runtime::IteratingAs.ty(vec![
-                self.callee_type(item, instantiation, span)?,
-                held.clone(),
-            ]);
+            // The runtime's view of the caller's iterator, of each item crossed as it is given.
+            let item_held = self.callee_type(item, instantiation, span)?;
+            let held = Runtime::Iter.ty(vec![item_held.clone()]);
+            let witness = Runtime::IteratingAs.ty(vec![item_held, held.clone()]);
             iterated.push(Iterated {
                 param,
-                declared,
+                item: item.clone(),
                 held,
                 glue: Runtime::IteratedGlue.ty(vec![witness.clone()]),
                 witness,
@@ -147,11 +150,27 @@ impl SwiftCodegen<'_> {
         types: &[Type],
         span: SpanId,
     ) -> Option<Vec<Iterated>> {
+        Some(
+            self.impl_instantiation(implementation, types, span)?
+                .map(|(_, iterated)| iterated)
+                .unwrap_or_default(),
+        )
+    }
+
+    /// What `implementation`, at `types`, is instantiated at where it takes a parameter as a
+    /// function, each parameter its witness is instantiated at a crossed iterator for held as
+    /// that iterator, and those parameters: none where it takes none as a function.
+    pub(crate) fn impl_instantiation(
+        &self,
+        implementation: &Impl,
+        types: &[Type],
+        span: SpanId,
+    ) -> Option<Option<(Instantiation, Vec<Iterated>)>> {
         let functions = erased(&implementation.generics, ErasedOf::Parent);
         if functions.is_empty() {
-            return Some(Vec::new());
+            return Some(None);
         }
-        let instantiation = Instantiation {
+        let mut instantiation = Instantiation {
             owning: functions
                 .iter()
                 .filter(|function| function.held == ErasedAs::Owning)
@@ -162,8 +181,11 @@ impl SwiftCodegen<'_> {
             params: implementation.generics.params.clone(),
             arguments: types.to_vec(),
             programs: Vec::new(),
+            stand_ins: Vec::new(),
         };
-        self.iterated_params(&[&implementation.generics], &instantiation, span)
+        let iterated = self.iterated_params(&[&implementation.generics], &instantiation, span)?;
+        instantiation.stand_ins = iterated.iter().map(Iterated::stand_in).collect();
+        Some(Some((instantiation, iterated)))
     }
 
     /// `witnesses`, those a call hands for `bounds`, each a crossed iterator's where it is of a
@@ -187,25 +209,26 @@ impl SwiftCodegen<'_> {
         }
     }
 
-    /// `glues`, those a call hands for `params` held to `bounds`, each a crossed iterator's where
-    /// it is of a parameter among `iterated`, which `param_of` names a parameter of `params` of.
+    /// `glues`, those a call hands for `params` held to `bounds`, each of `held`, a parameter the
+    /// callee holds as another type and its glue, where it is of one, which `param_of` names a
+    /// parameter of `params` of.
     pub(crate) fn crossed_iterator_glues<'param, 'bound>(
         &self,
-        iterated: &[Iterated],
+        held: &[(GenericParamId, SwiftType)],
         params: impl Iterator<Item = &'param GenericParam>,
         bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
         param_of: impl Fn(&GenericParamId) -> Option<GenericParamId>,
         glues: &mut [SwiftExpression],
     ) {
         for (position, param) in self.dropped_params(params, bounds).into_iter().enumerate() {
-            let Some(crossed) = iterated
+            let Some((_, crossed)) = held
                 .iter()
-                .find(|crossed| param_of(&crossed.param).as_ref() == Some(&param.id))
+                .find(|(held_param, _)| param_of(held_param).as_ref() == Some(&param.id))
             else {
                 continue;
             };
             if let Some(glue) = glues.get_mut(position) {
-                *glue = SwiftExpression::Metatype(crossed.glue.clone());
+                *glue = SwiftExpression::Metatype(crossed.clone());
             }
         }
     }
@@ -213,8 +236,7 @@ impl SwiftCodegen<'_> {
 
 impl Lowering<'_, '_> {
     /// `values`, of `argument_types`, crossed to `callee` as `instantiation` makes them, where
-    /// it hands a crossed iterator for each parameter of `iterated`: what names the parameter
-    /// names that iterator, as the callee holds it.
+    /// it hands the runtime's view of an iterator for each parameter of `iterated`.
     pub(super) fn iterated_arguments(
         &mut self,
         values: &mut [SwiftExpression],
@@ -224,41 +246,19 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Handed> {
-        let (instantiation, iterated) = handed;
-        // Each parameter handed a crossed iterator is that iterator where a value names it.
-        let named = |declared: &Type| {
-            declared.replaced(&|part| {
-                iterated.iter().find_map(|crossed| {
-                    (*part == Type::Parameter(crossed.param.clone()))
-                        .then(|| crossed.declared.clone())
-                })
-            })
-        };
-        let output = named(callee.output);
-        let named_at = match callee.named_at {
-            Some(named_at) => Some(self.module.callee_type(
-                &named(named_at),
-                &instantiation,
-                span,
-            )?),
+        let (mut instantiation, iterated) = handed;
+        instantiation
+            .stand_ins
+            .extend(iterated.iter().map(Iterated::stand_in));
+        let named_at = match callee.named_at.filter(|_| !iterated.is_empty()) {
+            Some(named_at) => Some(self.module.callee_type(named_at, &instantiation, span)?),
             None => None,
         };
-        let crossing = Callee {
-            parent: callee.parent,
-            own: callee.own,
-            params: callee
-                .params
-                .iter()
-                .map(|declared| Cow::Owned(named(declared)))
-                .collect(),
-            output: &output,
-            folds: callee.folds,
-            proofs: callee.proofs,
-            named_at: None,
-        };
+        let held = held_glues(&instantiation);
         let mut handed =
-            self.crossed_arguments(values, argument_types, &crossing, instantiation, span, out)?;
+            self.crossed_arguments(values, argument_types, callee, instantiation, span, out)?;
         handed.iterated = iterated;
+        handed.held = held;
         handed.named_at = named_at;
         Some(handed)
     }

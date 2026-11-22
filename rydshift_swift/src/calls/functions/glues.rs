@@ -2,7 +2,7 @@
 //! callee may drop, and the witnesses and glues of a parameter handed a crossed iterator.
 
 use rydshift_ir::call::Call;
-use rydshift_ir::generics::{Generics, TraitRef};
+use rydshift_ir::generics::{GenericParamId, Generics, TraitRef};
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
 
@@ -12,7 +12,7 @@ use crate::generics::callables::owning_params;
 use crate::generics::handed::iterated::Iterated;
 use crate::generics::type_params;
 use crate::index::Owner;
-use crate::swift::Expression as SwiftExpression;
+use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
 
 impl Lowering<'_, '_> {
     /// The glue types a call of `function`, of `owner`, whose parent's generics are `parent`,
@@ -126,17 +126,17 @@ impl Lowering<'_, '_> {
     }
 
     /// `witnesses` and `glues`, what a call of `function`, of `owner`, whose parent's generics are
-    /// `parent`, hands for its bounds and its type parameters, each of a crossed iterator where
-    /// the call hands one for a parameter among `iterated`.
+    /// `parent`, hands for its bounds and its type parameters: of a crossed iterator where the
+    /// call hands one for a parameter among `iterated`, and the glue of what the callee holds of
+    /// each of `held`.
     pub(super) fn iterated_handed(
         &self,
         owner: Owner<'_>,
-        function: &Function,
-        parent: Option<&Generics>,
-        iterated: &[Iterated],
+        (function, parent): (&Function, Option<&Generics>),
+        (iterated, held): (&[Iterated], &[(GenericParamId, SwiftType)]),
         handed: (&mut [SwiftExpression], &mut [SwiftExpression]),
     ) {
-        if iterated.is_empty() {
+        if iterated.is_empty() && held.is_empty() {
             return;
         }
         let (witnesses, glues) = handed;
@@ -158,7 +158,7 @@ impl Lowering<'_, '_> {
                     .flat_map(|generics| &generics.params)
                     .chain(&own.params);
                 self.module.crossed_iterator_glues(
-                    iterated,
+                    held,
                     params,
                     bounds.iter().copied(),
                     |param| Some(param.clone()),
@@ -174,7 +174,7 @@ impl Lowering<'_, '_> {
                     return;
                 };
                 self.module.crossed_iterator_glues(
-                    iterated,
+                    held,
                     type_params(&method.generics),
                     trait_item
                         .generics
@@ -192,7 +192,7 @@ impl Lowering<'_, '_> {
                 );
             }
             Owner::Trait(trait_item) => self.module.crossed_iterator_glues(
-                iterated,
+                held,
                 type_params(own),
                 trait_item.generics.bounds.iter().chain(&own.bounds),
                 |param| Some(param.clone()),

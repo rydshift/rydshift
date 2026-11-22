@@ -296,7 +296,7 @@ impl<'ir> Lowering<'ir, '_> {
             .into_iter()
             .flat_map(|trait_item| &trait_item.generics.bounds);
         self.module.crossed_iterator_glues(
-            &handed.iterated,
+            &handed.held,
             type_params(site.generics),
             trait_bounds.chain(&site.generics.bounds),
             |param| Some(param.clone()),

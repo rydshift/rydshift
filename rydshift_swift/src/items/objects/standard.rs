@@ -176,12 +176,14 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match principal {
             Principal::User(symbol) => self.object_value(symbol, proof, made, object, span, out),
-            Principal::Standard(standard) => match self.module.impl_crossing(proof, object) {
-                Some(crossing) => {
-                    self.standard_value_crossed(standard, proof, made, &crossing, span, out)
+            Principal::Standard(standard) => {
+                match self.module.impl_crossing(proof, object, span)? {
+                    Some(crossing) => {
+                        self.standard_value_crossed(standard, proof, made, &crossing, span, out)
+                    }
+                    None => self.standard_value(standard, proof, made, span),
                 }
-                None => self.standard_value(standard, proof, made, span),
-            },
+            }
         }
     }
 

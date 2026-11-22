@@ -251,9 +251,8 @@ impl<'ir> Lowering<'ir, '_> {
         let (mut witnesses, mut drops) = (witnesses, drops);
         self.iterated_handed(
             owner,
-            function,
-            parent,
-            &handed.iterated,
+            (function, parent),
+            (&handed.iterated, &handed.held),
             (&mut witnesses, &mut drops),
         );
         values.extend(witnesses);

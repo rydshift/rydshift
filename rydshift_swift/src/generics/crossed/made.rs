@@ -13,7 +13,6 @@ use rydshift_ir::types::{TraitObject, Type};
 use super::{Instantiation, Toward};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::generics::callables::{ErasedAs, ErasedOf, erased};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// How a trait object made of a value whose impl takes a parameter as a function reaches the
@@ -52,21 +51,29 @@ pub(crate) enum HeldBy {
 impl SwiftCodegen<'_> {
     /// How a trait object of `object` made by `proof`'s impl reaches it, where the impl takes a
     /// parameter as a function that the value or the object's members name: none where the impl
-    /// holds them as the maker does.
+    /// holds them as the maker does. A parameter of the impl bound as an iterator of such a
+    /// parameter, at an iterator of the standard library's, the impl holds crossed
+    /// (`handed/iterated.rs`), so the value crosses.
     pub(crate) fn impl_crossing(
         &self,
         proof: &Proof,
         object: &TraitObject,
-    ) -> Option<ImplCrossing> {
+        span: SpanId,
+    ) -> Option<Option<ImplCrossing>> {
         let ProofSource::Local(symbol) = proof.source else {
-            return None;
+            return Some(None);
         };
-        let implementation = self.context.index.implementation(symbol)?;
-        let functions = erased(&implementation.generics, ErasedOf::Parent);
-        if functions.is_empty() {
-            return None;
-        }
-        let trait_ref = implementation.trait_ref.as_ref()?;
+        let Some(implementation) = self.context.index.implementation(symbol) else {
+            return Some(None);
+        };
+        let Some(trait_ref) = implementation.trait_ref.as_ref() else {
+            return Some(None);
+        };
+        let Some((instantiation, _)) =
+            self.impl_instantiation(implementation, &proof.type_arguments, span)?
+        else {
+            return Some(None);
+        };
         let declared = TraitObject {
             trait_id: object.trait_id,
             arguments: trait_ref.arguments.clone(),
@@ -82,29 +89,17 @@ impl SwiftCodegen<'_> {
                 })
                 .collect(),
         };
-        let instantiation = Instantiation {
-            owning: functions
-                .iter()
-                .filter(|function| function.held == ErasedAs::Owning)
-                .map(|function| function.param.clone())
-                .collect(),
-            erased: functions,
-            asserted: Vec::new(),
-            params: implementation.generics.params.clone(),
-            arguments: proof.type_arguments.clone(),
-            programs: Vec::new(),
-        };
         let value_crosses = self.held_otherwise(&implementation.self_ty, &instantiation);
         let members_cross = self.held_otherwise(
             &Type::TraitObject(Box::new(declared.clone())),
             &instantiation,
         );
-        (value_crosses || members_cross).then(|| ImplCrossing {
+        Some((value_crosses || members_cross).then(|| ImplCrossing {
             instantiation,
             declared,
             self_ty: implementation.self_ty.clone(),
             value_crosses,
-        })
+        }))
     }
 }
 

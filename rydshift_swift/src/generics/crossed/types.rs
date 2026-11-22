@@ -7,7 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
 use super::adapters::stepped_range;
-use super::{CROSSING, ERASED_UNBOUND, Instantiation, owns_owning};
+use super::{CROSSING, ERASED_UNBOUND, Held, Instantiation, owns_owning};
 use crate::SwiftCodegen;
 use crate::generics::callables::ErasedAs;
 use crate::runtime::Runtime;
@@ -24,6 +24,14 @@ impl SwiftCodegen<'_> {
         instantiation: &Instantiation,
         span: SpanId,
     ) -> Option<SwiftType> {
+        if let Some(stand_in) = instantiation.stand_in(declared) {
+            return match &stand_in.held {
+                Held::Iterator { item } => {
+                    Some(Runtime::Iter.ty(vec![self.callee_type(item, instantiation, span)?]))
+                }
+                Held::Impl { declared, within } => self.callee_type(declared, within, span),
+            };
+        }
         if !self.held_otherwise(declared, instantiation) {
             return self.swift_type(&instantiation.instantiated(declared), Some(span));
         }

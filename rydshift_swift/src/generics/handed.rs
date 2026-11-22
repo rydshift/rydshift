@@ -17,11 +17,12 @@ pub(crate) mod iterated;
 mod located;
 mod owning;
 mod positions;
+mod selves;
 mod signatures;
 
 use super::callables::{ErasedAs, ErasedOf, erased, erased_by};
 use super::crossed::adapters::stepped_range;
-use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
+use super::crossed::{GivenBack, Held, Instantiation, Toward, owns_owning, tracks};
 use super::program_witnesses::makers::names_parameters;
 use super::programs::ProgramCallable;
 use super::type_params;
@@ -32,6 +33,7 @@ use crate::items::folds::{Fold, fit_folders};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use iterated::Iterated;
 use positions::{function_position, generic_position};
+use selves::held_glues;
 
 /// What crossing a call's arguments leaves the call: how what it gives back crosses to the caller,
 /// and the temporaries it is handed `inout` in place of the caller's places.
@@ -48,6 +50,8 @@ pub(crate) struct Handed {
     /// The type the call names the function at, as the callee holds it, where it hands a crossed
     /// iterator for a parameter that type names.
     pub(crate) named_at: Option<SwiftType>,
+    /// Each type parameter the callee holds as another type, with the glue the call hands of it.
+    pub(crate) held: Vec<(GenericParamId, SwiftType)>,
 }
 
 /// A function of the crate's a call hands values to.
@@ -84,6 +88,12 @@ impl SwiftCodegen<'_> {
     /// holds the type `instantiation` makes of it: a parameter it takes as a function the caller
     /// holds otherwise, or a closure that owns one where the caller's owns nothing.
     pub(super) fn held_otherwise(&self, declared: &Type, instantiation: &Instantiation) -> bool {
+        if let Some(stand_in) = instantiation.stand_in(declared) {
+            return match &stand_in.held {
+                Held::Iterator { .. } => true,
+                Held::Impl { declared, within } => self.held_otherwise(declared, within),
+            };
+        }
         let otherwise = |part: &Type| self.held_otherwise(part, instantiation);
         let instantiated = |part: &Type| instantiation.instantiated(part);
         match declared {
@@ -263,14 +273,16 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         // A callee that takes no function crosses only the ranges of what the runtime steps.
         if functions.is_empty() {
-            let ranges = Instantiation {
+            let mut ranges = Instantiation {
                 owning: Vec::new(),
                 erased: Vec::new(),
                 asserted: Vec::new(),
                 params,
                 arguments: type_arguments.to_vec(),
                 programs: Vec::new(),
+                stand_ins: Vec::new(),
             };
+            ranges.stand_ins = self.module.impl_selves(callee, &ranges, span)?;
             let crosses = callee
                 .params
                 .iter()
@@ -280,7 +292,11 @@ impl<'ir> Lowering<'ir, '_> {
             if !crosses {
                 return Some(Handed::default());
             }
-            return self.crossed_arguments(values, argument_types, callee, ranges, span, out);
+            let held = held_glues(&ranges);
+            let mut handed =
+                self.crossed_arguments(values, argument_types, callee, ranges, span, out)?;
+            handed.held = held;
+            return Some(handed);
         }
         let asserted = callee
             .parent
@@ -328,19 +344,21 @@ impl<'ir> Lowering<'ir, '_> {
                 out.push(self.module.program_maker_registration(program, span)?);
             }
         }
-        let instantiation = Instantiation {
+        let mut instantiation = Instantiation {
             owning,
             erased: functions,
             asserted,
             params,
             arguments: type_arguments.to_vec(),
             programs,
+            stand_ins: Vec::new(),
         };
+        instantiation.stand_ins = self.module.impl_selves(callee, &instantiation, span)?;
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
         let iterated = self
             .module
             .iterated_params(&generics, &instantiation, span)?;
-        if iterated.is_empty() {
+        if iterated.is_empty() && instantiation.stand_ins.is_empty() {
             return self.crossed_arguments(
                 values,
                 argument_types,
@@ -469,6 +487,7 @@ impl<'ir> Lowering<'ir, '_> {
             programs,
             iterated: Vec::new(),
             named_at: None,
+            held: Vec::new(),
         })
     }
 }

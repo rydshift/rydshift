@@ -31,7 +31,7 @@ impl Lowering<'_, '_> {
         let crossing = if boxed_function {
             None
         } else {
-            self.module.impl_crossing(proof, object)
+            self.module.impl_crossing(proof, object, span)?
         };
         // The value itself crosses only where the impl holds it otherwise.
         let value_crossing = crossing

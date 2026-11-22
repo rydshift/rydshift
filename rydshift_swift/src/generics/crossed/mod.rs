@@ -18,6 +18,7 @@ pub(crate) mod made;
 mod objects;
 mod shared;
 mod sides;
+mod stand_ins;
 mod standard;
 mod types;
 
@@ -47,9 +48,44 @@ pub(crate) struct Instantiation {
     pub(super) arguments: Vec<Type>,
     /// The parameters taken as functions the call instantiates at types of the program's.
     pub(super) programs: Vec<ProgramCallable>,
+    /// The type parameters the callee holds a value of as another type of its own.
+    pub(crate) stand_ins: Vec<StandIn>,
+}
+
+/// A type parameter whose values the callee holds as another type of its own, and the glue that
+/// drops one.
+pub(crate) struct StandIn {
+    pub(crate) param: GenericParamId,
+    pub(crate) held: Held,
+    pub(crate) glue: SwiftType,
+}
+
+/// What a callee holds a value of a type parameter it holds as another type as.
+pub(crate) enum Held {
+    /// The runtime's view of the iterator handed for a parameter bound as an iterator of `item`,
+    /// which the callee holds otherwise: each item crossed as it is given, every step the
+    /// caller's iterator's own, and the caller's iterator again where it is given back.
+    Iterator { item: Type },
+    /// `declared`, of `within`'s terms: the `Self` of an impl of one of the parameter's bounds
+    /// whose witness is instantiated at such a view.
+    Impl {
+        declared: Type,
+        within: Box<Instantiation>,
+    },
 }
 
 impl Instantiation {
+    /// How the callee holds a value of `declared`, where it is a parameter it holds as another
+    /// type.
+    pub(crate) fn stand_in(&self, declared: &Type) -> Option<&StandIn> {
+        let Type::Parameter(param) = declared else {
+            return None;
+        };
+        self.stand_ins
+            .iter()
+            .find(|stand_in| stand_in.param == *param)
+    }
+
     /// The value of the program's the call hands as `param`, where it hands one.
     pub(super) fn program(&self, param: &GenericParamId) -> Option<&ProgramCallable> {
         self.programs.iter().find(|program| program.param == *param)
@@ -205,6 +241,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if instantiation.stand_in(declared).is_some() {
+            return self.crossed_stand_in(value, declared, instantiation, toward, span, out)?;
+        }
         if !self.module.held_otherwise(declared, instantiation) {
             return Some(value);
         }
@@ -320,6 +359,20 @@ impl<'ir> Lowering<'ir, '_> {
                 mutable: true,
                 pointee,
             } if is_placed_object(pointee) => {
+                self.crossed(value, pointee, instantiation, toward, span, out)
+            }
+            // A `&mut` of an iterator the callee holds as the runtime's view of it is the view.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(
+                instantiation.stand_in(pointee),
+                Some(StandIn {
+                    held: Held::Iterator { .. },
+                    ..
+                })
+            ) =>
+            {
                 self.crossed(value, pointee, instantiation, toward, span, out)
             }
             // A `&mut` of an object of the runtime's, an iterator's or a future's, is the object,
