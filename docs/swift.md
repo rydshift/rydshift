@@ -839,8 +839,10 @@ and is otherwise the caller's reached through the crossing the code handing the 
 of the two forms, and of the iterator's elements: the runtime's `Converted…` of `Clone`, `Debug`,
 `Default`, `ToOwned`, `Any` and `AsRef<[T]>` (`iter/ConvertedWitnesses.swift`) and, of a trait of
 the crate's, the module's converted forwarder, each requirement the caller's impl's, the form it
-takes and gives crossed, a parameter of the trait the impl holds otherwise, as what the iterator
-yields, at its form and crossed as the form is, and each supertrait's witness the one at the form; toward the impl, a
+takes and gives crossed, a parameter of the trait the impl holds otherwise, what the iterator
+yields or a type holding it, at its form and crossed as the form is, by what the code handing the
+view registers of each type a bound of an object's method names so (`object_bound_members`), and
+each supertrait's witness the one at the form; toward the impl, a
 bound of the view the call hands no witness of is written as any such bound is, from what its
 proof carries of its members and objects, the view's forwarder crossing what the bound names
 beside the view, and the glue of what a method's own bound gives of the view or of the impl's own

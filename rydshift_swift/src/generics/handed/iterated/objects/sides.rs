@@ -46,6 +46,27 @@ pub(super) struct ImplHeld {
     pub(super) form: ImplForm,
 }
 
+/// Whether the side `held` says writes the witness of `on`, which names a type it holds otherwise
+/// beside the type it bounds, itself: a bound of the view, whose forwarder crosses what the bound
+/// hands the trait's parameters; `AsRef<[T]>` of the impl's own iterator, of the elements its
+/// form views; and a bound of the crate's of that iterator, each type it hands the trait held
+/// otherwise a form the code handing the view registered the crossing of each way
+/// (`object_bound_members`).
+fn argued(on: &TraitRef, held: &Held<'_>) -> bool {
+    match held {
+        Held::Alike => false,
+        Held::Callee(handing) => on.self_ty == handing.forwarded.bound.self_ty,
+        Held::Impl(held) if on.self_ty != held.self_ty => false,
+        Held::Impl(_) => match on.trait_id {
+            TraitId::Std(trait_id) => {
+                trait_id == StdTrait::View(ViewTrait::AsRef)
+                    && matches!(on.types().next(), Some(Type::Slice(_)))
+            }
+            TraitId::User(_) => true,
+        },
+    }
+}
+
 /// What `self_ty`, an iterator, yields, where `projection` is its item.
 fn item_of(projection: &Type, self_ty: &Type) -> Option<Type> {
     let Type::Projection {
@@ -102,7 +123,7 @@ impl SwiftCodegen<'_> {
         if on
             .types()
             .any(|argument| *argument != on.self_ty && self.held_at(argument, held))
-            && !self.argued(on, held)
+            && !argued(on, held)
         {
             return self.unsupported(Some(span), OTHERWISE);
         }
@@ -195,33 +216,6 @@ impl SwiftCodegen<'_> {
                 }
                 self.unsupported(Some(span), OTHERWISE)
             }
-        }
-    }
-
-    /// Whether the side `held` says writes the witness of `on`, which names a type it holds
-    /// otherwise beside the type it bounds, itself: a bound of the view, whose forwarder crosses
-    /// what the bound hands the trait's parameters; `AsRef<[T]>` of the impl's own iterator, of
-    /// the elements its form views; and a bound of the crate's of that iterator handing what it
-    /// yields, which the code handing the view registered the crossing of each way.
-    fn argued(&self, on: &TraitRef, held: &Held<'_>) -> bool {
-        match held {
-            Held::Alike => false,
-            Held::Callee(handing) => on.self_ty == handing.forwarded.bound.self_ty,
-            Held::Impl(held) if on.self_ty != held.self_ty => false,
-            Held::Impl(held) => match on.trait_id {
-                TraitId::Std(trait_id) => {
-                    trait_id == StdTrait::View(ViewTrait::AsRef)
-                        && matches!(on.types().next(), Some(Type::Slice(_)))
-                }
-                TraitId::User(_) => {
-                    let item = yielded(&held.self_ty);
-                    on.types().all(|argument| {
-                        *argument == on.self_ty
-                            || item.as_ref() == Some(argument)
-                            || !self.held_otherwise(argument, &held.within)
-                    })
-                }
-            },
         }
     }
 

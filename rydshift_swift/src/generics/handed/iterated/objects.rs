@@ -15,6 +15,7 @@ use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
+use super::super::super::crossed::Instantiation;
 use super::converted::ImplForm;
 use super::forwarded::at_callee;
 use super::witnessed::Handing;
@@ -204,6 +205,63 @@ impl SwiftCodegen<'_> {
             supertraits.push(self.instances_at(supertrait, handing, inherited, &at_callee, span)?);
         }
         Some(ForwardedInstances { own, supertraits })
+    }
+
+    /// Each type, of `implementation`'s terms, that the bound by a trait of the crate's of a
+    /// method of an object `trait_item`'s methods give, as the impl gives it, hands that trait
+    /// beside the type it bounds and that `within`, how the impl holds its types, holds
+    /// otherwise: the forms of the trait's parameters a converted forwarder crosses
+    /// (`forwarder/converted.rs`), whose crossing the code handing the view registers.
+    pub(crate) fn object_bound_members(
+        &self,
+        trait_item: &Trait,
+        implementation: &Impl,
+        within: &Instantiation,
+    ) -> Vec<Type> {
+        let mut found: Vec<Type> = Vec::new();
+        for object in self.forwarded_objects(trait_item) {
+            let object = object_at(&object, &|ty| at_impl(ty, trait_item, implementation));
+            let TraitId::User(symbol) = object.trait_id else {
+                continue;
+            };
+            let Some(object_trait) = self.context.index.trait_item(symbol) else {
+                continue;
+            };
+            let params: Vec<&GenericParamId> = object_trait
+                .generics
+                .params
+                .iter()
+                .filter(|param| !param.id.is_self)
+                .map(|param| &param.id)
+                .collect();
+            let at_object = |ty: &Type| {
+                ty.with_arguments(&|parameter| {
+                    params
+                        .iter()
+                        .position(|param| *param == parameter)
+                        .and_then(|position| object.arguments.get(position))
+                        .cloned()
+                })
+            };
+            let bounds = object_trait
+                .methods
+                .iter()
+                .flat_map(|method| &method.generics.bounds)
+                .filter(|bound| matches!(bound.trait_id, TraitId::User(_)));
+            for bound in bounds {
+                let bounded = at_object(&bound.self_ty);
+                for argument in bound.types() {
+                    let argument = at_object(argument);
+                    if argument != bounded
+                        && self.held_otherwise(&argument, within)
+                        && !found.contains(&argument)
+                    {
+                        found.push(argument);
+                    }
+                }
+            }
+        }
+        found
     }
 
     /// The side the original of an object the impl that `proof` selects gives is of: at the

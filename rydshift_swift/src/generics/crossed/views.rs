@@ -182,6 +182,23 @@ impl Lowering<'_, '_> {
                 self.registered_elements(&item, &within, span, out)?;
             }
         }
+        // What the bound of a method of an object the trait's methods give names beside the type
+        // it bounds, which a converted forwarder crosses between the impl's form and the caller's.
+        if let TraitId::User(symbol) = bound.trait_id {
+            let Some(trait_item) = self.module.context.index.trait_item(symbol) else {
+                self.module
+                    .error(span, "rydshift: a trait the crate does not have");
+                return None;
+            };
+            for member in self
+                .module
+                .object_bound_members(trait_item, implementation, &within)
+            {
+                for toward in [Toward::Callee, Toward::Caller] {
+                    out.push(self.registration(&member, &within, toward, span)?);
+                }
+            }
+        }
         // Each type the bound names that the callee holds otherwise crosses to and from what the
         // impl holds it as, which the impl's witness names it as, through the caller's.
         let Some(trait_ref) = implementation.trait_ref.as_ref() else {
