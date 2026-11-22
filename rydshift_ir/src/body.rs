@@ -111,6 +111,11 @@ pub struct Body {
     pub value: Expression,
     /// The trait objects of the crate's traits its values hold, each once.
     pub objects: Vec<ObjectProofs>,
+    /// The proof of each bound of an associated type generic over parameters of its own whose
+    /// own associated type its values are of, as `<C::Span<V> as Described>::Part`, each once:
+    /// the witness of the bound, which a back end that holds such a value as that witness gives
+    /// it drops it through.
+    pub erased: Vec<Proof>,
 }
 
 /// A trait object of a trait of the crate's that a value of a body holds, or that a part of one
@@ -142,6 +147,7 @@ impl Body {
             unsupported_moves: Vec::new(),
             partial_moves: Vec::new(),
             objects: Vec::new(),
+            erased: Vec::new(),
             value: Expression {
                 kind: ExpressionKind::Literal(Literal::Unit),
                 ty: Type::Unit,

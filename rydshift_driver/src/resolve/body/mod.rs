@@ -2,6 +2,7 @@
 
 mod bindings;
 mod deref_patterns;
+mod erased;
 mod moves;
 mod patterns;
 pub(in crate::resolve) mod proofs;
@@ -18,6 +19,7 @@ use rustc_span::{DesugaringKind, Span};
 use rydshift_ir::body::{
     Block, Body, Local, LocalInitialization, LocalUsage, ObjectProofs, Statement,
 };
+use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdTrait;
@@ -52,6 +54,9 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(in crate::resolve) assigned: FxHashSet<ExprId>,
     /// The trait objects the values of the closures in this body hold (`objects.rs`).
     pub(in crate::resolve) objects: Vec<ObjectProofs>,
+    /// The proofs of the bounds of associated types generic over parameters of their own whose
+    /// associated types the values of the closures in this body are of (`erased.rs`).
+    pub(in crate::resolve) erased: Vec<Proof>,
 }
 
 /// The trait of the `Fn` family a function value is called through.
@@ -102,6 +107,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             std_called: FxHashMap::default(),
             assigned: FxHashSet::default(),
             objects: Vec::new(),
+            erased: Vec::new(),
         }
     }
 
@@ -116,12 +122,14 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
     pub fn finish(mut self, params: &[Param], value: Expression) -> Body {
         let moves = moves::record_local_usage(params, &value, &mut self.locals);
         let objects = self.object_proofs();
+        let erased = self.erased_proofs();
         Body {
             locals: self.locals,
             unsupported_moves: moves.unsupported,
             partial_moves: moves.partial,
             value,
             objects,
+            erased,
         }
     }
 
