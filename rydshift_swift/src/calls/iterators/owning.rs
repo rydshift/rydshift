@@ -54,10 +54,10 @@ impl<'ir> Lowering<'ir, '_> {
             &[]
         };
         for (position, argument) in arguments.iter().enumerate() {
-            // A receiver is what is stepped or gathered into, no closure the library calls,
+            // An iterator's method is handed what it steps first, no closure the library calls,
             // though a value of the program's may be both; only what makes an iterator of a
-            // closure takes no receiver.
-            let receiver = position == 0 && !function.is_some_and(made_of_closure);
+            // closure takes none. Any other function is handed its closures where they are.
+            let receiver = position == 0 && function.is_some_and(|called| !made_of_closure(called));
             if receiver || stored.contains(&argument.ty) {
                 continue;
             }
