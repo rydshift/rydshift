@@ -128,7 +128,9 @@ impl<'ir> SwiftCodegen<'ir> {
     fn computed_body(&self, computed: &'ir ComputedConst) -> Option<Vec<Statement>> {
         let mut lowering = Lowering::new(self, &computed.body, computed.item);
         let mut body = Vec::new();
-        lowering.lower_into(&computed.body.value, &Dest::Return, &mut body)?;
+        // What follows a returned value never runs, which lowering says by giving nothing, as a
+        // function's body does; what it cannot lower it reports.
+        let _ = lowering.lower_into(&computed.body.value, &Dest::Return, &mut body);
         if !may_throw(&body) {
             return Some(body);
         }
