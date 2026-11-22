@@ -15,13 +15,14 @@ use super::super::TsCodegen;
 use super::super::host::functions::plain_function;
 use super::super::host::worker::spawned;
 use super::super::js::Param as JsParam;
-use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
+use super::super::runtime::dynamic::{DynDrop, DynField};
 use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::super::runtime::{RuntimeType, RuntimeValue};
 
 pub(crate) mod copies;
+mod text_errors;
 
 /// What a value is made a trait object of: the trait, the impl's proof, the value's layout, the
 /// value where the object owns it, and what a worker's message copies it by, where it can.
@@ -366,26 +367,6 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             None => record,
         }
-    }
-
-    /// `Box<dyn Error>` made from text, as the runtime makes it, keeping the layout of the
-    /// `String` the standard library's error of text holds, which `layout` hands.
-    pub(crate) fn text_error(
-        &self,
-        text: JsExpression<'a>,
-        layout: Option<LayoutSite>,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let Some(layout) = self.site_layouts(layout, span).into_iter().next() else {
-            return self.rejected(
-                span,
-                "rydshift: a `Box<dyn Error>` of text without the layout of what it holds",
-            );
-        };
-        self.js.call(
-            self.runtime_member(RuntimeValue::Dyn, DynMade::TextError.as_str()),
-            [text, layout],
-        )
     }
 
     pub(super) fn trait_object_upcast(

@@ -247,12 +247,15 @@ impl LockErrorMethod {
 pub enum DynMade {
     /// `Box<dyn Error>` of text, whose copy a worker's message carries as its text.
     TextError,
+    /// What registers the layout a text error a worker's message copies keeps.
+    TextErrorLayout,
 }
 
 impl DynMade {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::TextError => "textError",
+            Self::TextErrorLayout => "textErrorLayout",
         }
     }
 }

@@ -204,7 +204,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// rustc's identities of the types of a panic's message, which the runtime tells a payload
     /// that is text by.
     fn payload_identities(&self, span: SpanId) -> Option<JsExpression<'a>> {
-        let Some(identities) = self.krate.payload_identities else {
+        let Some(identities) = &self.krate.payload_identities else {
             self.error(
                 span,
                 "rydshift: a caught panic in a crate that reaches no `String`",
@@ -219,6 +219,15 @@ impl<'a> TsCodegen<'_, 'a> {
             (
                 "formatted".to_string(),
                 self.js.string(&identities.string.to_string()),
+            ),
+            // Their layouts on the target, which a payload of text keeps.
+            (
+                "literalLayout".to_string(),
+                self.known_layout(&identities.static_str_layout, span)?,
+            ),
+            (
+                "formattedLayout".to_string(),
+                self.known_layout(&identities.string_layout, span)?,
             ),
         ]))
     }

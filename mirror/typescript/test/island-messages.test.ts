@@ -38,6 +38,10 @@ import { capacity } from "../src/vec/capacity.ts";
 import { discriminant } from "../src/island/values.ts";
 import { make as makeDiscriminant } from "../src/mem/discriminant/discriminant.ts";
 import { I8, U128, Usize } from "../src/num/integer/index.ts";
+import { dynObject } from "../src/island/registered.ts";
+import type { ErrorVtable } from "../src/lang/dyn.ts";
+import type { Dyn } from "../src/lang/index.ts";
+import { textError, textErrorLayout } from "../src/lang/text-error.ts";
 
 const NumberHash: Hash<number> = {
   primitiveKey: true,
@@ -171,5 +175,19 @@ describe("the codecs of a worker's messages", () => {
       expect(read.debug).toBe(integer.Debug);
       expect(read.hash).toBe(integer.Hash);
     }
+  });
+});
+
+describe("a text error a worker's message copies", () => {
+  const STRING_LAYOUT = { size: 24, align: 8, copy: false, freeze: true, name: "alloc::string::String", identity: null };
+
+  // The module that makes one registers its layout as it loads, on each side of the message.
+  it("keeps the layout of the `String` it holds, as the registry restores it", () => {
+    textErrorLayout(STRING_LAYOUT);
+    const error = textError("broken", STRING_LAYOUT);
+    const wire = dynObject<Dyn<ErrorVtable>>();
+    const copy = copied(wire, wire, error);
+    expect(copy.data).toBe("broken");
+    expect(copy.layout).toStrictEqual(STRING_LAYOUT);
   });
 });

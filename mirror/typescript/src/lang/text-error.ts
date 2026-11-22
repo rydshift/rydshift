@@ -25,6 +25,14 @@ function vtable(): ErrorVtable {
 
 registerObject(KEY, text, vtable, undefined);
 
+/**
+ * Registers `layout`, the target's `String`'s, as what a text error a worker's message copies
+ * keeps: each module that makes one registers it as it loads, on each side of a message.
+ */
+export function textErrorLayout(layout: SortLayout): undefined {
+	registerObject(KEY, text, vtable, layout);
+}
+
 /** `Box<dyn Error>` of `value`, which keeps `layout`, the `String`'s the error holds. */
 export function textError(value: string, layout: SortLayout): Dyn<ErrorVtable> {
 	return { data: value, layout, vtable: vtable() };

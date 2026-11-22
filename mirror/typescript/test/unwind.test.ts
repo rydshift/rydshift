@@ -19,7 +19,9 @@ import type { Result } from "../src/result/index.ts";
 import type { SortLayout } from "../src/slice/sort/layout.ts";
 import { atMainThreadEnd, endPanickedMainThread } from "../src/process/main-thread-end.ts";
 
-const IDENTITIES = { literal: "a".repeat(32), formatted: "b".repeat(32) };
+const LITERAL_LAYOUT: SortLayout = { size: 16, align: 8, copy: true, freeze: true, name: "&str", identity: null };
+const FORMATTED_LAYOUT: SortLayout = { size: 24, align: 8, copy: false, freeze: true, name: "alloc::string::String", identity: null };
+const IDENTITIES = { literal: "a".repeat(32), formatted: "b".repeat(32), literalLayout: LITERAL_LAYOUT, formattedLayout: FORMATTED_LAYOUT };
 /** Where the panics these tests begin are said to begin. */
 const HERE = at("src/lib.rs", 1, 1);
 const NUMBER = "c".repeat(32);
@@ -42,6 +44,14 @@ describe("catch_unwind", () => {
 		expect(literal.vtable.typeId).toBe(IDENTITIES.literal);
 		const formatted = caught(catchUnwind(() => panic("formatted 3"), IDENTITIES));
 		expect(formatted.vtable.typeId).toBe(IDENTITIES.formatted);
+	});
+
+	// `size_of_val` of the payload reads the layout of the text it holds, on the target.
+	it("keeps the layout of a message's `&'static str` or `String` on the payload", () => {
+		const literal = caught(catchUnwind(() => panic("plain", LITERAL), IDENTITIES));
+		expect(literal.layout).toBe(LITERAL_LAYOUT);
+		const formatted = caught(catchUnwind(() => panic("formatted 3"), IDENTITIES));
+		expect(formatted.layout).toBe(FORMATTED_LAYOUT);
 	});
 
 	it("tells a template that formats nothing from one that does, as `Arguments::as_str` does", () => {

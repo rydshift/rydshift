@@ -5,7 +5,12 @@ import { catchUnwind, hookLocation, hookPayloadAsStr } from "../src/lang/unwind.
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import type { Debug } from "../src/lang/traits.ts";
 
-const IDENTITIES = { literal: "str", formatted: "String" };
+const IDENTITIES = {
+	literal: "str",
+	formatted: "String",
+	literalLayout: { size: 16, align: 8, copy: true, freeze: true, name: "&str", identity: null },
+	formattedLayout: { size: 24, align: 8, copy: false, freeze: true, name: "alloc::string::String", identity: null },
+};
 
 function rendered<T>(value: T, record: Debug<T>): string {
 	const formatter = new Formatter();

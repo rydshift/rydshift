@@ -13,10 +13,13 @@ import type { SortLayout } from "../slice/sort/layout.ts";
 import { some } from "../option/option.ts";
 import type { Debug, Default } from "./traits.ts";
 
-/** rustc's identities of `&'static str` and `String`, a panic's message payloads. */
+/** rustc's identities of `&'static str` and `String`, a panic's message payloads, and their
+ * layouts on the target, which a payload of text keeps. */
 export interface PayloadIdentities {
 	readonly literal: string;
 	readonly formatted: string;
+	readonly literalLayout: SortLayout;
+	readonly formattedLayout: SortLayout;
 }
 
 /** A `Box<dyn Any + Send>`: the value, and the identity of its type with the glue that drops it. */
@@ -37,9 +40,9 @@ function object(data: unknown, typeId: string, layout?: SortLayout, drop?: (data
 function payloadOf(message: string, payload: PanicPayload, identities: PayloadIdentities): PayloadObject {
 	switch (payload.kind) {
 		case "literal":
-			return object(message, identities.literal);
+			return object(message, identities.literal, identities.literalLayout);
 		case "formatted":
-			return object(message, identities.formatted);
+			return object(message, identities.formatted, identities.formattedLayout);
 		case "value":
 			return payload.object;
 	}

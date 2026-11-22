@@ -113,7 +113,11 @@ impl<'a> TsCodegen<'_, 'a> {
         })
     }
 
-    fn known_layout(&self, layout: &TypeLayout, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(crate) fn known_layout(
+        &self,
+        layout: &TypeLayout,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
         let js = &self.js;
         let mut fields = self.memory_fields(&layout.memory, span)?;
         fields.extend([
