@@ -1,8 +1,8 @@
-//! Covers: fixtures::associated_default_records.
-//! The bounds of an associated type generic over a parameter of its own, met through the
-//! where-clauses it declares of it, used in generic code: the record of each is made of the
-//! records of what the use gives the parameter, of an impl that takes the trait's default and of
-//! one that writes its own.
+//! Covers: fixtures::associated_default_records, fixtures::associated_through_parameters.
+//! Values of associated types generic over a parameter of their own, reached through type
+//! parameters: handed to generic code and given back, their layouts read there, and their bounds,
+//! met through the where-clauses the type declares of its parameter, used there, of an impl that
+//! takes the trait's default and of one that writes its own.
 
 use std::fmt::Debug;
 
@@ -46,7 +46,42 @@ fn shown_at<Paired: Labelled<Tag>, Tag: Clone + Debug, Value: Clone + Debug>(
     format!("{:?}", pair.clone())
 }
 
+trait Combined {
+    type Output<U>;
+
+    fn combined<U>(&self) -> usize;
+}
+
+struct Holder<T>(T);
+
+impl<T> Combined for Holder<T> {
+    type Output<U> = (T, U);
+
+    fn combined<U>(&self) -> usize {
+        std::mem::size_of::<Self::Output<U>>()
+    }
+}
+
+fn layout_through_a_parameter<C: Combined>() -> usize {
+    std::mem::size_of::<C::Output<u8>>()
+}
+
+fn value_through_a_parameter<C: Combined>(value: C::Output<u8>) -> C::Output<u8> {
+    value
+}
+
+fn through_parameters() {
+    let given = value_through_a_parameter::<Holder<String>>((String::from("held"), 3));
+    println!(
+        "{given:?} {} {} {}",
+        layout_through_a_parameter::<Holder<u32>>(),
+        Holder(1_u16).combined::<u64>(),
+        Holder(1_u8).0
+    );
+}
+
 pub fn main() {
+    through_parameters();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);
     let listed: <Listed as Labelled<u8>>::Pair<u16> = vec![1, 2, Listed.tag().into()];

@@ -14,7 +14,6 @@ fail::chunks_mut_debug
 fail::config_unknown_key
 fail::dependency_reached
 fail::function_pointer_keys
-fail::generic_associated_type
 fail::held_trait_objects
 fail::host_unreached
 fail::island_config_crate
@@ -50,8 +49,10 @@ fixtures::array_windows
 fixtures::assignment_operations
 fixtures::assignment_order
 fixtures::associated_default_bounds
+fixtures::associated_default_records
 fixtures::associated_generic_defaults
 fixtures::associated_name_collision
+fixtures::associated_through_parameters
 fixtures::associated_type_defaults
 fixtures::async_borrows
 fixtures::async_captures
@@ -581,6 +582,7 @@ testground::account_formats
 testground::adapters
 testground::any_objects
 testground::assignments
+testground::associated_records
 testground::basics
 testground::bin::cleanup_abort
 testground::bin::drop_panic

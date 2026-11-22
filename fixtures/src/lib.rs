@@ -375,6 +375,7 @@ pub mod associated_default_bounds;
 pub mod associated_default_records;
 pub mod associated_generic_defaults;
 pub mod associated_name_collision;
+pub mod associated_through_parameters;
 pub mod associated_type_defaults;
 pub mod borrowed_collection_keys;
 pub mod bound_conversions;
