@@ -1,5 +1,6 @@
 //! Const generic arguments.
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, Ty, TyKind};
 use rustc_span::Span;
@@ -86,8 +87,12 @@ impl<'tcx> Resolver<'tcx> {
             let thir = thir.borrow();
             // The constant is computed in the function it is written in, which is handed what it
             // reads of layouts and bounds: it has no generics of its own. One a type names is
-            // its own body.
-            let enclosing = self.tcx.typeck_root_def_id(def_id);
+            // its own body. rustc checks an anonymous constant apart, as a body of its own, so
+            // the function is the item it is nested in, through any closure or constant.
+            let mut enclosing = self.tcx.typeck_root_def_id(def_id);
+            while matches!(self.tcx.def_kind(enclosing), DefKind::AnonConst) {
+                enclosing = self.tcx.typeck_root_def_id(self.tcx.parent(enclosing));
+            }
             let item = if self.tcx.def_kind(enclosing).is_fn_like() {
                 enclosing
             } else {
