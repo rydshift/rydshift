@@ -7,19 +7,24 @@
 //! crosses what it gives; a place handed `inout` is crossed back as the call ends, however it ends.
 //! The module declares one per trait it crosses an object of.
 
+mod forwarded;
+
 use std::collections::BTreeSet;
 
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
+use self::forwarded::forwarded;
 use super::support::{
-    ObjectIterator, any_requirement, counted_receiver, drop_requirement, format_requirement,
-    iterator_requirement,
+    any_requirement, counted_receiver, drop_requirement, error_source_requirement,
+    format_requirement,
 };
-use super::{format_method_name, iterator, object_method_name, param};
+use super::{format_method_name, object_method_name, param};
 use crate::SwiftCodegen;
 use crate::items::inout::requirement_place;
+use crate::items::objects::ERROR_SOURCE;
+use crate::items::objects::callables::callable_requirement;
 use crate::items::objects::layout::layout_requirement;
 use crate::items::objects::shape::{
     Inherited, ObjectMethod, ObjectShape, fixing, inherited_object, opened_object,
@@ -29,6 +34,11 @@ use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Statement, Type as SwiftType,
 };
+
+/// What no crossed conformer meets: a requirement that names a member of the object which the
+/// conformer has no crossing of, a method with bounds of its own or the runtime's object of a
+/// supertrait of the standard library's, generic at such a member.
+const UNCROSSED: &str = "a trait object handed to or given back by generic code that takes a closure it names as a function, where a method of its trait with bounds of its own, or the object of a supertrait of the standard library's, names that closure";
 
 /// The stored original object of a crossed conformer, which its memberwise initializer takes
 /// first.
@@ -161,11 +171,11 @@ impl<'ir> SwiftCodegen<'ir> {
         self.renamed.replace(renamed);
         self.try_fold.replace(try_fold);
         members?;
-        for (requirement, called) in [(drop_requirement(), true), (layout_requirement(), false)] {
+        for requirement in [drop_requirement(), layout_requirement()] {
             if declared.seen.insert(requirement.name.clone()) {
                 declared
                     .functions
-                    .push(Declaration::Function(forwarded(requirement, called)));
+                    .push(Declaration::Function(forwarded(requirement)));
             }
         }
         let crossings = std::mem::take(&mut declared.crossings);
@@ -201,8 +211,24 @@ impl<'ir> SwiftCodegen<'ir> {
         let trait_name = self.symbol_name(shape.symbol)?;
         for method in &shape.methods {
             let requirement = object_method_name(&trait_name, &method.name);
+            if !declared.seen.insert(requirement.clone()) {
+                continue;
+            }
+            let function = if method.bounded {
+                let trait_item = self.context.index.trait_item(shape.symbol)?;
+                let bounded =
+                    self.bounded_object_requirement(method, trait_item, &trait_name, span)?;
+                self.crossed_as_is(bounded, declared)?
+            } else {
+                self.crossed_method(shape, method, opened, requirement, declared)?
+            };
+            declared.functions.push(Declaration::Function(function));
+        }
+        for callable in &shape.callables {
+            let requirement = callable_requirement(&trait_name, &callable.witness);
             if declared.seen.insert(requirement.clone()) {
-                let function = self.crossed_method(shape, method, opened, requirement, declared)?;
+                let function =
+                    self.crossed_callable(shape, callable, opened, requirement, declared)?;
                 declared.functions.push(Declaration::Function(function));
             }
         }
@@ -211,10 +237,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 .seen
                 .insert(format_method_name(*formatted).to_owned())
             {
-                declared.functions.push(Declaration::Function(forwarded(
-                    format_requirement(*formatted),
-                    true,
-                )));
+                declared
+                    .functions
+                    .push(Declaration::Function(forwarded(format_requirement(
+                        *formatted,
+                    ))));
             }
         }
         for supertrait in &shape.supertraits {
@@ -241,10 +268,29 @@ impl<'ir> SwiftCodegen<'ir> {
                     if declared.seen.insert("dynAny".to_owned()) {
                         declared
                             .functions
-                            .push(Declaration::Function(forwarded(any_requirement(), false)));
+                            .push(Declaration::Function(forwarded(any_requirement())));
                     }
                 }
                 Inherited::Iterator => self.crossed_iterator_members(shape, opened, declared)?,
+                Inherited::Error => {
+                    if declared.seen.insert(ERROR_SOURCE.to_owned()) {
+                        declared
+                            .functions
+                            .push(Declaration::Function(forwarded(error_source_requirement())));
+                    }
+                }
+                Inherited::Standard(standard) => {
+                    let viewed = self.viewed_requirement_declaration(
+                        shape, supertrait, standard, opened, span,
+                    )?;
+                    if declared.seen.insert(viewed.name.clone()) {
+                        let function = self.crossed_as_is(viewed, declared)?;
+                        declared.functions.push(Declaration::Function(function));
+                    }
+                }
+                // A held supertrait's methods take the value by value, which no object is called
+                // by, so its protocol requires nothing of the conformer.
+                Inherited::Held => {}
             }
         }
         Some(())
@@ -347,44 +393,6 @@ impl<'ir> SwiftCodegen<'ir> {
         })
     }
 
-    /// The iterators an object of an `Iterator` subtrait makes, each the original's of its items
-    /// crossed as they are given and crossed back where they are handed back.
-    fn crossed_iterator_members(
-        &self,
-        shape: &ObjectShape<'ir>,
-        opened: &TraitObject,
-        declared: &mut Declared,
-    ) -> Option<()> {
-        if !declared
-            .seen
-            .insert(ObjectIterator::Borrowed.member().to_owned())
-        {
-            return Some(());
-        }
-        let item = iterator::item(shape)?;
-        let fixed = item.fixed(opened)?.clone();
-        let outer = self.swift_type(&fixed, Some(declared.span))?;
-        let held = outer.renamed(&declared.renames);
-        declared.store(
-            "item_toward",
-            fixed.clone(),
-            CrossingWay::PlacedBack,
-            (held.clone(), outer.clone()),
-        );
-        declared.store("item_back", fixed, CrossingWay::PlacedIn, (outer, held));
-        for made_iterator in ObjectIterator::ALL {
-            let mut requirement = iterator_requirement(made_iterator.member(), &item.name);
-            let made = original()
-                .member(made_iterator.member())
-                .call(Vec::new())
-                .member("crossedItems")
-                .call(vec![stored("item_toward"), stored("item_back")]);
-            requirement.body = Some(vec![Statement::Return(Some(made))]);
-            declared.functions.push(Declaration::Function(requirement));
-        }
-        Some(())
-    }
-
     fn crossed_declaration(
         &self,
         shape: &ObjectShape<'ir>,
@@ -436,26 +444,6 @@ impl<'ir> SwiftCodegen<'ir> {
             .into_iter()
             .map(|(_, declaration)| declaration)
             .collect()
-    }
-}
-
-/// `requirement` met by the original's, handed what it takes, tried where `called` says the
-/// original's may panic.
-fn forwarded(requirement: SwiftFunction, called: bool) -> SwiftFunction {
-    let call = original().member(&requirement.name).call(
-        requirement
-            .params
-            .iter()
-            .map(|taken| Expression::name(&taken.name))
-            .collect(),
-    );
-    SwiftFunction {
-        body: Some(vec![Statement::Return(Some(if called {
-            call.tried()
-        } else {
-            call
-        }))]),
-        ..requirement
     }
 }
 
