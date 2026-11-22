@@ -1,7 +1,7 @@
 //! What the witnesses of a trait object are generic at, and the types of the object at those
 //! generics.
 
-use rydshift_ir::generics::{GenericParamId, ProjectionEquality};
+use rydshift_ir::generics::{GenericParamId, ParamOwner, Placeholder, ProjectionEquality};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
@@ -199,7 +199,7 @@ fn owner_generic(index: usize) -> Type {
         index: 0,
         name: associated_generic_usize(index),
         is_self: false,
-        owner: None,
+        owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
     })
 }
 
@@ -234,7 +234,8 @@ pub(super) fn owner_associated(owner: &ObjectShape<'_>, ty: &Type) -> Option<usi
         return None;
     };
     (0..owner.associated.len()).find(|index| {
-        parameter.name == associated_generic_usize(*index)
+        parameter.owner == ParamOwner::Placeholder(Placeholder::ObjectMember)
+            && parameter.name == associated_generic_usize(*index)
             && owner
                 .associated
                 .get(*index)

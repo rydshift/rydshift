@@ -55,18 +55,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let tcx = self.resolver.tcx;
         let identity = GenericArgs::identity_for_item(tcx, owner);
         let types: Vec<Ty<'tcx>> = identity.types().collect();
+        // Its const parameters are its own, or of an item it is nested in.
+        let declaration = self.resolver.declaring(owner);
         let consts = identity
             .consts()
             .filter_map(|constant| match constant.kind() {
-                ty::ConstKind::Param(parameter) => Some(GenericParamId {
-                    index: parameter.index,
-                    name: parameter.name.to_string(),
-                    is_self: false,
-                    owner: None,
-                }),
+                ty::ConstKind::Param(parameter) => {
+                    self.resolver
+                        .param_id(parameter.index, parameter.name, span)
+                }
                 _ => None,
             })
             .collect();
+        drop(declaration);
         let site = self
             .resolver
             .layout_site(self.owner, span, DemandKind::Standard(types));

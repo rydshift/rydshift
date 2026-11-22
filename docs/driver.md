@@ -48,8 +48,13 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     (what is translated) → `Resolved` (the IR) → `Generated` (files).
   - `src/resolve/`: rustc's THIR to the IR. The only code that touches rustc. Every
     decision about what the Rust means is made here: which impl a call selects, what
-    a pattern moves, what a closure or a future owns. Pattern move analysis peels IR scope
-    wrappers before assigning every partial move to its local or synthetic temporary, and it treats
+    a pattern moves, what a closure or a future owns. Each type is resolved in the item whose
+    parameters it names (`owners.rs`): an item's declaration in that item, whichever item asks
+    for it (`declaring`), so a callee's bounds a call keeps are the callee's, while what cannot
+    be translated in it stays charged to the item being resolved. A parameter is the item's
+    whose generics hold its definition, and one the item has no parameter for is reported as a
+    defect of the resolver rather than given an owner it may not have. Pattern move analysis
+    peels IR scope wrappers before assigning every partial move to its local or synthetic temporary, and it treats
     the hidden local that owns a temporary like an ordinary local, so a pattern's partial moves
     identify exactly which parts its scope still drops. A never pattern remains an explicit
     pattern that cannot match. Standard constructors resolve to the same IR constructors used

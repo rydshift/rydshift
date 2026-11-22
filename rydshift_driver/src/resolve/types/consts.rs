@@ -7,7 +7,6 @@ use rustc_span::Span;
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
-use rydshift_ir::generics::GenericParamId;
 
 use crate::resolve::Resolver;
 use crate::resolve::body::BodyResolver;
@@ -39,12 +38,9 @@ impl<'tcx> Resolver<'tcx> {
             .iter()
             .filter_map(|argument| argument.as_const())
             .filter_map(|constant| match constant.kind() {
-                ty::ConstKind::Param(parameter) => Some(ConstArgument::Parameter(GenericParamId {
-                    index: parameter.index,
-                    name: parameter.name.to_string(),
-                    is_self: false,
-                    owner: None,
-                })),
+                ty::ConstKind::Param(parameter) => self
+                    .param_id(parameter.index, parameter.name, span)
+                    .map(ConstArgument::Parameter),
                 _ => constant
                     .try_to_value()
                     .and_then(|value| self.const_value(value, span))
@@ -120,13 +116,12 @@ impl<'tcx> Resolver<'tcx> {
         let ty::ConstKind::Expr(expression) = constant.kind() else {
             return match constant.kind() {
                 ty::ConstKind::Param(parameter) => Some(Expression {
-                    kind: ExpressionKind::Literal(Literal::ConstParameter(GenericParamId {
-                        index: parameter.index,
-                        name: parameter.name.to_string(),
-                        is_self: false,
-                        owner: None,
-                    })),
-                    ty: self.const_parameter_type(parameter.index, span)?,
+                    kind: ExpressionKind::Literal(Literal::ConstParameter(self.param_id(
+                        parameter.index,
+                        parameter.name,
+                        span,
+                    )?)),
+                    ty: self.const_parameter_type(parameter, span)?,
                     span: self.span(span),
                 }),
                 _ => constant
@@ -178,15 +173,15 @@ impl<'tcx> Resolver<'tcx> {
         })
     }
 
-    fn const_parameter_type(&self, index: u32, span: Span) -> Option<rydshift_ir::types::Type> {
-        let owner = self.owner.get()?;
-        let parameter = self
-            .tcx
-            .generics_of(owner)
-            .param_at(usize::try_from(index).ok()?, self.tcx);
+    fn const_parameter_type(
+        &self,
+        parameter: ty::ParamConst,
+        span: Span,
+    ) -> Option<rydshift_ir::types::Type> {
+        let (_, definition) = self.param_def(parameter.index, parameter.name)?;
         let ty = self
             .tcx
-            .type_of(parameter.def_id)
+            .type_of(definition.def_id)
             .instantiate_identity()
             .skip_normalization();
         Some(self.resolve_type(ty, span))

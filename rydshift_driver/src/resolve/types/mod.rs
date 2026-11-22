@@ -2,9 +2,9 @@
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, FloatTy, IntTy, Ty, TyKind, TypeVisitableExt, TypingEnv, UintTy};
-use rustc_span::{Span, kw};
+use rustc_span::Span;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, TraitRef};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::need::Need;
@@ -70,12 +70,9 @@ impl<'tcx> Resolver<'tcx> {
             }),
             TyKind::Float(FloatTy::F32) => Type::Float(FloatType::F32),
             TyKind::Float(FloatTy::F64) => Type::Float(FloatType::F64),
-            TyKind::Param(param) => Type::Parameter(GenericParamId {
-                index: param.index,
-                name: param.name.to_string(),
-                is_self: param.name == kw::SelfUpper,
-                owner: None,
-            }),
+            TyKind::Param(param) => self
+                .param_id(param.index, param.name, span)
+                .map_or(Type::Never, Type::Parameter),
             TyKind::Ref(_, pointee, mutability) => Type::Reference {
                 mutable: mutability.is_mut(),
                 pointee: Box::new(self.resolve_type(*pointee, span)),
@@ -92,14 +89,12 @@ impl<'tcx> Resolver<'tcx> {
                     .collect(),
             ),
             TyKind::Array(element, length) => match length.kind() {
-                ty::ConstKind::Param(param) => Type::Array {
-                    element: Box::new(self.resolve_type(*element, span)),
-                    length: ArrayLength::Parameter(GenericParamId {
-                        index: param.index,
-                        name: param.name.to_string(),
-                        is_self: false,
-                        owner: None,
-                    }),
+                ty::ConstKind::Param(param) => match self.param_id(param.index, param.name, span) {
+                    Some(length) => Type::Array {
+                        element: Box::new(self.resolve_type(*element, span)),
+                        length: ArrayLength::Parameter(length),
+                    },
+                    None => Type::Never,
                 },
                 _ => match length.try_to_target_usize(self.tcx) {
                     Some(length) => Type::Array {

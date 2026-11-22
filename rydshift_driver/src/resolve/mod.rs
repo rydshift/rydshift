@@ -19,6 +19,7 @@ mod layouts;
 mod lending;
 mod literals;
 mod mono;
+mod owners;
 mod paths;
 mod provided;
 mod reporting;
@@ -41,7 +42,7 @@ use layouts::{LayoutDemands, LayoutNeed, Template};
 use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
-use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
+use rustc_middle::ty::{Ty, TyCtxt};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::Representation;
 use rydshift_ir::crossing::{IntegerSites, StdCallee};
@@ -80,8 +81,12 @@ pub struct Resolver<'tcx> {
     module_ids: FxHashMap<LocalDefId, ModuleId>,
     /// The module being resolved, which an error is charged to.
     current: Cell<Option<ModuleId>>,
-    /// The item being resolved, whose bounds hold while its types are resolved.
+    /// The item whose types are being resolved: its bounds hold, and the parameters they name
+    /// are of its generics.
     owner: Cell<Option<DefId>>,
+    /// The item being resolved, which what cannot be translated is charged to: `owner`, apart
+    /// from another item's declaration resolved for it.
+    charged: Cell<Option<DefId>>,
     /// Modules with something the IR cannot express; they are left out of the crate.
     failed_modules: RefCell<BTreeSet<ModuleId>>,
     failure: Cell<Option<ErrorGuaranteed>>,
@@ -162,40 +167,12 @@ pub struct Resolver<'tcx> {
     messages_owner: Cell<Option<LocalDefId>>,
 }
 
-/// Restores the item that was being resolved before the one it was made for.
-pub struct OwnerGuard<'r, 'tcx> {
-    resolver: &'r Resolver<'tcx>,
-    previous: Option<DefId>,
-}
-
-impl Drop for OwnerGuard<'_, '_> {
-    fn drop(&mut self) {
-        self.resolver.owner.set(self.previous);
-    }
-}
-
 impl<'tcx> Resolver<'tcx> {
-    /// Resolves `owner` until the guard is dropped.
-    pub fn enter(&self, owner: DefId) -> OwnerGuard<'_, 'tcx> {
-        OwnerGuard {
-            resolver: self,
-            previous: self.owner.replace(Some(owner)),
-        }
-    }
-
     /// The id of an or-pattern, which no other of the crate has.
     pub fn alternatives_id(&self) -> AlternativesId {
         let id = self.alternatives.get();
         self.alternatives.set(id.saturating_add(1));
         AlternativesId(id)
-    }
-
-    /// The typing environment of the item being resolved.
-    pub fn typing_env(&self) -> TypingEnv<'tcx> {
-        match self.owner.get() {
-            Some(owner) => TypingEnv::post_analysis(self.tcx, owner),
-            None => TypingEnv::fully_monomorphized(),
-        }
     }
 
     /// The resolver with `set_aside` as the items it does not resolve, of which `islands`
@@ -433,6 +410,7 @@ pub fn declare_crate(
         module_ids,
         current: Cell::new(None),
         owner: Cell::new(None),
+        charged: Cell::new(None),
         failed_modules: RefCell::default(),
         failure: Cell::new(None),
         alternatives: Cell::new(0),

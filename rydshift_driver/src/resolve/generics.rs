@@ -20,7 +20,11 @@ use super::selection::type_key;
 mod observed;
 
 impl<'tcx> Resolver<'tcx> {
+    /// The generics `def_id` declares itself, resolved as its own declaration whichever item is
+    /// being resolved: its bounds name its parameters, and its parent's, under its own bounds.
     pub(super) fn generics(&self, def_id: DefId) -> Generics {
+        let _declaration = self.declaring(def_id);
+        let owner = self.param_owner(def_id);
         let short_circuiting_fold = self.short_circuiting_fold(def_id);
         let definitions = self.tcx.generics_of(def_id);
         let params = definitions
@@ -52,7 +56,7 @@ impl<'tcx> Resolver<'tcx> {
                         index: param.index,
                         name: param.name.to_string(),
                         is_self: param.name == kw::SelfUpper,
-                        owner: None,
+                        owner,
                     },
                     kind,
                     may_need_drop,

@@ -17,7 +17,7 @@ mod support;
 mod viewed;
 mod witness;
 
-use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::generics::{GenericParamId, ParamOwner, Placeholder};
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
@@ -81,7 +81,7 @@ fn associated_parameters(shape: &ObjectShape<'_>) -> TraitObject {
             index: 0,
             name: associated.name.clone(),
             is_self: false,
-            owner: None,
+            owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
         })
     })
 }

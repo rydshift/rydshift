@@ -103,8 +103,9 @@ impl Type {
 #[cfg(test)]
 mod tests {
     use crate::call::TraitId;
-    use crate::generics::{GenericParamId, TraitRef};
+    use crate::generics::{GenericParamId, ParamOwner, TraitRef};
     use crate::std_item::StdTrait;
+    use crate::symbol::{CrateKey, SymbolId};
 
     use super::super::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type};
 
@@ -113,7 +114,10 @@ mod tests {
             index: 0,
             name: name.to_owned(),
             is_self: false,
-            owner: None,
+            owner: ParamOwner::Item(SymbolId {
+                krate: CrateKey(0),
+                index: 0,
+            }),
         })
     }
 

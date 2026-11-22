@@ -13,7 +13,6 @@ use rustc_middle::ty::adjustment::PointerCoercion;
 use rustc_middle::ty::{TraitRef as RustTraitRef, TyKind};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
-use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::operator::{BinaryOp, LogicalOp, UnaryOp};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::constant::StdConstant;
@@ -75,12 +74,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             }
             ExprKind::ConstParam { param, .. } => {
-                ExpressionKind::Literal(Literal::ConstParameter(GenericParamId {
-                    index: param.index,
-                    name: param.name.to_string(),
-                    is_self: false,
-                    owner: None,
-                }))
+                match self.resolver.param_id(param.index, param.name, span) {
+                    Some(param) => ExpressionKind::Literal(Literal::ConstParameter(param)),
+                    // Reported as a defect where it was looked up.
+                    None => {
+                        return Expression {
+                            kind: ExpressionKind::Literal(Literal::Unit),
+                            ty: Type::Never,
+                            span: self.resolver.span(span),
+                        };
+                    }
+                }
             }
             // A generic constant is the function of its generics that gives its value.
             ExprKind::NamedConst { def_id, args, .. }

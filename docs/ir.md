@@ -36,9 +36,12 @@ the text of `mirror/island`'s sources.
     and every `ExpressionKind::Adt` the proofs of the bounds its type declares, at the arguments it
     is built at. A `GenericParam` says whether a value of it may need drop glue and whether its
     item may observe one as itself (`value_observed`) rather than only call it. A
-    `GenericParamId` of another item's declaration that the IR holds beside the code that calls
-    it, as a provided method's of an iterator trait (`ProvidedCall`), names the item it is of
-    (`ParamOwner`), so it is never one of that code's own of the same index and name.
+    `GenericParamId` names the item that declares it (`ParamOwner`): an item of the crate or of
+    a crate it links by its symbol, any other item by rustc's hash of its path, and a stand-in a
+    back end makes for what no item declares by what it stands for. A parameter of another
+    item's declaration that the IR holds beside the code that calls it, as a provided method's
+    of an iterator trait (`ProvidedCall`) or a callee's in the declared form of a proof, is
+    never one of that code's own of the same index and name.
     `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own. A host character conversion carries

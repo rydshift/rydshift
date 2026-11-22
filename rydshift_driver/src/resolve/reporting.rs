@@ -17,7 +17,7 @@ impl Resolver<'_> {
             return;
         }
         if self.errors == Errors::Deferred {
-            self.defer(span, self.owner.get(), message.into(), None, None);
+            self.defer(span, self.charged.get(), message.into(), None, None);
             return;
         }
         self.failure
@@ -33,7 +33,7 @@ impl Resolver<'_> {
             return;
         }
         if self.errors == Errors::Deferred {
-            self.defer(span, self.owner.get(), message, Some(help), None);
+            self.defer(span, self.charged.get(), message, Some(help), None);
             return;
         }
         let mut diagnostic = self.tcx.dcx().struct_span_err(span, message);

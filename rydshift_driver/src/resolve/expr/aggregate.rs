@@ -6,7 +6,6 @@ use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue, StdField};
-use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::item::StdItem;
@@ -117,12 +116,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             ExprKind::Repeat { value, count } => {
                 let length = match count.kind() {
-                    ConstKind::Param(param) => Some(ArrayLength::Parameter(GenericParamId {
-                        index: param.index,
-                        name: param.name.to_string(),
-                        is_self: false,
-                        owner: None,
-                    })),
+                    ConstKind::Param(param) => self
+                        .resolver
+                        .param_id(param.index, param.name, span)
+                        .map(ArrayLength::Parameter),
                     _ => count
                         .try_to_target_usize(self.resolver.tcx)
                         .map(ArrayLength::Constant)

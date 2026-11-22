@@ -15,7 +15,7 @@ mod method;
 
 use std::collections::BTreeSet;
 
-use rydshift_ir::generics::{GenericParamId, TraitRef};
+use rydshift_ir::generics::{GenericParamId, ParamOwner, Placeholder, TraitRef};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
@@ -97,7 +97,7 @@ fn placeholders(shape: &ObjectShape<'_>) -> TraitObject {
             index: 0,
             name: associated.name.clone(),
             is_self: false,
-            owner: None,
+            owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
         })
     })
 }

@@ -6,7 +6,7 @@
 use std::cell::RefCell;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::generics::{GenericParam, GenericParamId, ParamOwner, Placeholder};
 use rydshift_ir::item::{Function, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -96,7 +96,7 @@ pub(crate) fn projected_parameter(index: usize) -> GenericParamId {
         index: u32::MAX,
         name: format!("Projected{index}"),
         is_self: false,
-        owner: None,
+        owner: ParamOwner::Placeholder(Placeholder::GlueProjection),
     }
 }
 
