@@ -794,11 +794,16 @@ one's elements crossed, an adapter around a view of what it adapts whose items c
 given, and its closures handed what they were written for crossed back, and one the runtime holds
 as its `Iter` as such a view, an object of an iterator trait among them; one lent mutably is such
 a crossing, whose state the original takes back as the call ends (`crossed/iterators.rs`,
-`iter/Crossed*.swift`). So does one handed for a type parameter that the function, its impl or its
-trait bounds as an iterator of what it holds otherwise (`I: Iterator<Item = F>`), wherever a value
-names the parameter: the call hands the crossed class's witness of the bound and its glue, an
-impl's witness is instantiated at the crossed class, and an inherent impl's function is named at
-its type as the callee holds it (`handed/iterated.rs`). A box of a function, as a `dyn Fn` is held, crosses as the function; a
+`iter/Crossed*.swift`). One handed for a type parameter that the function, its impl or its trait
+bounds as an iterator of what it holds otherwise (`I: Iterator<Item = F>`) is instead the runtime's
+view of it, which steps the caller's iterator itself, by value, in place or through a view of a
+place, and is given back as the caller's iterator (`Iter.uncrossed`), wherever a value names the
+parameter: the call hands the view's witness of the bound and its glue, an impl's witness is
+instantiated at the view, and an inherent impl's function is named at its type as the callee holds
+it (`handed/iterated.rs`, `crossed/stand_ins.rs`). A parameter of generic code instantiated at a
+type whose impl of one of its bounds is instantiated so is held as that impl holds its `Self`,
+handed the glue of that (`handed/selves.rs`), and an object made of such an impl holds its value
+crossed so too. A box of a function, as a `dyn Fn` is held, crosses as the function; a
 lock's poison and a failed send are made again around what they hold crossed; a join handle is a
 handle of the same thread whose join crosses what the thread gives; and a channel's end is a view
 of the caller's, which shares its counts and crosses each message back as it is sent and each it
