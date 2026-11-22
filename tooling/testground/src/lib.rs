@@ -134,6 +134,7 @@ pub mod net;
 pub mod nonzero;
 pub mod nonzero_operators;
 pub mod number_methods;
+pub mod object_steps;
 pub mod objects;
 pub mod operand_places;
 pub mod operator_objects;
