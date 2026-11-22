@@ -2,17 +2,19 @@
 /// the concrete type's witness, whose methods it does not override are the trait's defaults for
 /// that type, and the glue that drops what it owns.
 
-public struct DynPartialEq<Rhs> {
+public struct DynPartialEq<Rhs>: DynamicLayout {
     let equal: (Rhs, Location) throws(Panic) -> Swift.Bool
     let unequal: (Rhs) throws(Panic) -> Swift.Bool
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Comparing: PartialEqWitness>(
-        _ value: Comparing.Value, _ comparing: Comparing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Comparing.Value, _ comparing: Comparing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) where Comparing.Other == Rhs {
         equal = { (other: Rhs, location: Location) throws(Panic) in try Comparing.eq(value, other, at: location) }
         unequal = { (other: Rhs) throws(Panic) in try Comparing.ne(value, other) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() throws(Panic) {
@@ -32,9 +34,13 @@ public struct DynPartialEq<Rhs> {
             try value.unequal(other)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynPartialOrd<Rhs> {
+public struct DynPartialOrd<Rhs>: DynamicLayout {
     let equal: (Rhs, Location) throws(Panic) -> Swift.Bool
     let unequal: (Rhs) throws(Panic) -> Swift.Bool
     let compare: (Rhs, Location) throws(Panic) -> Ordering?
@@ -45,11 +51,12 @@ public struct DynPartialOrd<Rhs> {
     let chainedLess: (Rhs) throws(Panic) -> Swift.Bool?
     let chainedGreater: (Rhs) throws(Panic) -> Swift.Bool?
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     /// Made of the concrete type's `PartialOrd`, and its `PartialEq`, the supertrait it stands on.
     public init<Ordered: PartialOrdWitness, Comparing: PartialEqWitness>(
         _ value: Ordered.Value, _ ordered: Ordered.Type, _ comparing: Comparing.Type,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) where Ordered.Other == Rhs, Comparing.Value == Ordered.Value, Comparing.Other == Rhs {
         equal = { (other: Rhs, location: Location) throws(Panic) in try Comparing.eq(value, other, at: location) }
         unequal = { (other: Rhs) throws(Panic) in try Comparing.ne(value, other) }
@@ -61,6 +68,7 @@ public struct DynPartialOrd<Rhs> {
         chainedLess = { (other: Rhs) throws(Panic) in try Ordered.chainingLess(value, other) }
         chainedGreater = { (other: Rhs) throws(Panic) in try Ordered.chainingGreater(value, other) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() throws(Panic) {
@@ -113,5 +121,9 @@ public struct DynPartialOrd<Rhs> {
         public static func chainingGreater(_ value: Value, _ other: Rhs) throws(Panic) -> Swift.Bool? {
             try value.chainedGreater(other)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

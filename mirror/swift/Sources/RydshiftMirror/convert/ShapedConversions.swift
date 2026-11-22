@@ -210,7 +210,8 @@ where Glue.Value == Sourced.Value {
                     try Sourced.Bound0.fmt(value, formatter)
                 },
                 { () throws(Panic) -> DynError? in try Sourced.source(value) },
-                { () throws(Panic) -> Void in try Glue.drop(value) }
+                { () throws(Panic) -> Void in try Glue.drop(value) },
+                nil
             ))
     }
 }

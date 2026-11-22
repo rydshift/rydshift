@@ -165,7 +165,8 @@ public struct IntoStringError {
                 { (formatter: Formatter) throws(Panic) -> FmtResult in try Utf8Error.Display.fmt(error, formatter) },
                 { (formatter: Formatter) throws(Panic) -> FmtResult in try Utf8Error.Debug.fmt(error, formatter) },
                 { () throws(Panic) -> DynError? in nil },
-                { () throws(Panic) -> Void in }
+                { () throws(Panic) -> Void in },
+                RustLayout.utf8Error
             )
         }
     }

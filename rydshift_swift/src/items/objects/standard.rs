@@ -21,7 +21,7 @@ use crate::body::Lowering;
 use crate::body::operators::assign_method;
 use crate::generics::crossed::made::{HeldBy, ImplCrossing};
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 
 impl SwiftCodegen<'_> {
@@ -256,6 +256,7 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(standard.runtime().value().call(vec![
                 self.format_closure(witness, shared_receiver(made)),
                 made.glue.clone(),
+                self.made_layout(made, span)?,
             ]));
         }
         if standard == Standard::Any {
@@ -271,6 +272,7 @@ impl<'ir> Lowering<'ir, '_> {
                 shared_receiver(made),
                 SwiftExpression::Metatype(witness),
                 made.glue.clone(),
+                self.made_layout(made, span)?,
             ]));
         }
         if standard == Standard::IoWrite {
@@ -311,6 +313,7 @@ impl<'ir> Lowering<'ir, '_> {
                 shared_receiver(made),
                 SwiftExpression::Metatype(witness),
                 made.glue.clone(),
+                self.made_layout(made, span)?,
             ]));
         }
         if let Standard::View(ViewTrait::AsMut | ViewTrait::BorrowMut)
@@ -339,6 +342,7 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::Metatype(witness),
                 SwiftExpression::Metatype(self.module.witness_type(equality, span)?),
                 made.glue.clone(),
+                self.made_layout(made, span)?,
             ]));
         }
         let mut parts = Vec::new();
@@ -354,17 +358,11 @@ impl<'ir> Lowering<'ir, '_> {
             parts.push(self.source_closure(proof, made, span)?);
         }
         parts.push(made.glue.clone());
-        // An object that only holds the value keeps its layout, which `size_of_val` reads.
-        if standard == Standard::Auto {
-            let Some(layout) = made.layout.clone() else {
-                self.module.error(
-                    span,
-                    "rydshift: a trait object that only holds its value made without its value's layout",
-                );
-                return None;
-            };
-            parts.push(layout);
-        }
+        // An error boxed by a conversion is handed no layout of what it boxes.
+        parts.push(match (standard, made.layout.clone()) {
+            (Standard::Error, None) => SwiftExpression::Literal(Literal::Nil),
+            (_, _) => self.made_layout(made, span)?,
+        });
         Some(standard.runtime().value().call(parts))
     }
 
@@ -395,6 +393,7 @@ impl<'ir> Lowering<'ir, '_> {
             held,
             SwiftExpression::Metatype(witness),
             made.glue.clone(),
+            self.made_layout(made, span)?,
         ]))
     }
 
@@ -438,9 +437,24 @@ impl<'ir> Lowering<'ir, '_> {
                 [held, SwiftExpression::Metatype(witness)]
                     .into_iter()
                     .chain(supertraits)
-                    .chain([made.glue.clone()])
+                    .chain([made.glue.clone(), self.made_layout(made, span)?])
                     .collect(),
             ),
         )
+    }
+}
+
+impl Lowering<'_, '_> {
+    /// The layout of the value `made` holds, which the runtime's object of it keeps for
+    /// `size_of_val`.
+    pub(super) fn made_layout(&self, made: &Made<'_>, span: SpanId) -> Option<SwiftExpression> {
+        let Some(layout) = made.layout.clone() else {
+            self.module.error(
+                span,
+                "rydshift: a trait object of the standard library's made without its value's layout",
+            );
+            return None;
+        };
+        Some(layout)
     }
 }

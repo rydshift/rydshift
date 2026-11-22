@@ -3,15 +3,17 @@
 /// witness, and the glue that drops what it owns. A shared one reads the value it was made of; a
 /// mutable one lends through the place it was made from, or what its box holds.
 
-public struct DynDeref<Viewed> {
+public struct DynDeref<Viewed>: DynamicLayout {
     let view: () throws(Panic) -> Viewed
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Viewing: DerefWitness>(
-        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) where Viewing.Target == Viewed {
         view = { () throws(Panic) in try Viewing.deref(value) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() throws(Panic) {
@@ -25,31 +27,37 @@ public struct DynDeref<Viewed> {
 
         public static func deref(_ value: DynDeref<Viewed>) throws(Panic) -> Viewed { try value.view() }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynDerefMut<Viewed, Held> {
+public struct DynDerefMut<Viewed, Held>: DynamicLayout {
     let view: () throws(Panic) -> Viewed
     let lend: () throws(Panic) -> Held
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Viewing: DerefMutWitness>(
-        _ place: MutRef<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ place: MutRef<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) where Viewing.Lent == Held, Viewing.Bound0.Target == Viewed {
         view = { () throws(Panic) in try Viewing.Bound0.deref(place.value) }
         lend = { () throws(Panic) in try Viewing.derefMut(place) }
         self.glue = glue
+        self.layout = layout
     }
 
     public static func shared<Viewing: DerefMutWitness>(
-        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Viewing.Value, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynDerefMut<Viewed, Held> where Viewing.Lent == Held, Viewing.Bound0.Target == Viewed {
-        DynDerefMut(ObjectPlace.shared(value), viewing, glue)
+        DynDerefMut(ObjectPlace.shared(value), viewing, glue, layout)
     }
 
     public static func boxed<Viewing: DerefMutWitness>(
-        _ value: Box<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Box<Viewing.Value>, _ viewing: Viewing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynDerefMut<Viewed, Held> where Viewing.Lent == Held, Viewing.Bound0.Target == Viewed {
-        DynDerefMut(ObjectPlace.boxed(value), viewing, glue)
+        DynDerefMut(ObjectPlace.boxed(value), viewing, glue, layout)
     }
 
     public func drop() throws(Panic) {
@@ -74,17 +82,23 @@ public struct DynDerefMut<Viewed, Held> {
             try value.value.lend()
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynIndex<Key, Read> {
+public struct DynIndex<Key, Read>: DynamicLayout {
     let reading: (Key, Location) throws(Panic) -> Read
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Indexing: IndexWitness>(
-        _ value: Indexing.Value, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Indexing.Value, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) where Indexing.Idx == Key, Indexing.Output == Read {
         reading = { (index: Key, location: Location) throws(Panic) in try Indexing.index(value, index, at: location) }
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() throws(Panic) {
@@ -101,33 +115,39 @@ public struct DynIndex<Key, Read> {
             try value.reading(index, location)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynIndexMut<Key, Read, Held> {
+public struct DynIndexMut<Key, Read, Held>: DynamicLayout {
     let reading: (Key, Location) throws(Panic) -> Read
     let lend: (Key, Location) throws(Panic) -> Held
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Indexing: IndexMutWitness>(
-        _ place: MutRef<Indexing.Value>, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ place: MutRef<Indexing.Value>, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) where Indexing.Idx == Key, Indexing.Lent == Held, Indexing.Bound0.Output == Read {
         reading = { (index: Key, location: Location) throws(Panic) in
             try Indexing.Bound0.index(place.value, index, at: location)
         }
         lend = { (index: Key, location: Location) throws(Panic) in try Indexing.indexMut(place, index, at: location) }
         self.glue = glue
+        self.layout = layout
     }
 
     public static func shared<Indexing: IndexMutWitness>(
-        _ value: Indexing.Value, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Indexing.Value, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynIndexMut<Key, Read, Held> where Indexing.Idx == Key, Indexing.Lent == Held, Indexing.Bound0.Output == Read {
-        DynIndexMut(ObjectPlace.shared(value), indexing, glue)
+        DynIndexMut(ObjectPlace.shared(value), indexing, glue, layout)
     }
 
     public static func boxed<Indexing: IndexMutWitness>(
-        _ value: Box<Indexing.Value>, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Box<Indexing.Value>, _ indexing: Indexing.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynIndexMut<Key, Read, Held> where Indexing.Idx == Key, Indexing.Lent == Held, Indexing.Bound0.Output == Read {
-        DynIndexMut(ObjectPlace.boxed(value), indexing, glue)
+        DynIndexMut(ObjectPlace.boxed(value), indexing, glue, layout)
     }
 
     public func drop() throws(Panic) {
@@ -155,5 +175,9 @@ public struct DynIndexMut<Key, Read, Held> {
         public static func indexMut(_ value: MutRef<Value>, _ index: Key, at location: Location) throws(Panic) -> Held {
             try value.value.lend(index, location)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

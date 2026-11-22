@@ -129,46 +129,51 @@ public enum Identified<Held, Identity: TypeIdentity>: AnyWitness {
 
 /// `dyn Any`: the value it was made of, read as Swift's `Any` and told apart by the identity of
 /// its type, with the glue that drops it where the object owns it.
-public struct DynAny {
+public struct DynAny: DynamicLayout {
     let identity: TypeId
     let read: () -> Any
     /// What writes the value, where the object was made of a place that changes through it.
     let write: ((Any) -> Void)?
     let glue: () throws(Panic) -> Void
+    /// The layout of the value it was made of, where what made it was handed that.
+    let layout: RustLayout?
     let panicLocation: Location?
 
     /// Made of a place, which `downcast_mut` lends.
-    public init<Held>(_ identity: TypeId, place: MutRef<Held>, _ glue: @escaping () throws(Panic) -> Void) {
+    public init<Held>(_ identity: TypeId, place: MutRef<Held>, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout?) {
         self.identity = identity
         self.read = { place.value }
         self.write = { (written: Any) in place.value = DynAny.held(written, Held.self) }
         self.glue = glue
+        self.layout = layout
         self.panicLocation = nil
     }
 
     /// Made of a shared borrow, or of an object that changes in place, which is its own borrow.
-    public init<Held>(_ identity: TypeId, shared value: Held, _ glue: @escaping () throws(Panic) -> Void) {
+    public init<Held>(_ identity: TypeId, shared value: Held, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout?) {
         self.identity = identity
         self.read = { value }
         self.write = nil
         self.glue = glue
+        self.layout = layout
         self.panicLocation = nil
     }
 
     private init(
         identity: TypeId, read: @escaping () -> Any, write: ((Any) -> Void)?,
-        glue: @escaping () throws(Panic) -> Void, panicLocation: Location?
+        glue: @escaping () throws(Panic) -> Void, layout: RustLayout?, panicLocation: Location?
     ) {
         self.identity = identity
         self.read = read
         self.write = write
         self.glue = glue
+        self.layout = layout
         self.panicLocation = panicLocation
     }
 
     /// The same erased payload, remembering where the panic that carried it began.
     func located(at location: Location) -> DynAny {
-        DynAny(identity: identity, read: read, write: write, glue: glue, panicLocation: location)
+        DynAny(identity: identity, read: read, write: write, glue: glue, layout: layout, panicLocation: location)
     }
 
     /// `Any::type_id` of the value.
@@ -208,6 +213,13 @@ public struct DynAny {
             fatalError("rydshift: a `dyn Any` whose value is not of the type its identity names")
         }
         return typed
+    }
+
+    public func rustLayout() -> RustLayout {
+        guard let layout else {
+            Swift.fatalError("rydshift: the layout of a value boxed as `dyn Any` where none was handed")
+        }
+        return layout
     }
 }
 

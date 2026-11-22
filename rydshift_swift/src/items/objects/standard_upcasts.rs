@@ -7,6 +7,7 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 
 use super::ERROR_SOURCE;
+use super::layout::LAYOUT;
 use super::shape::Formatted;
 use super::standard_kinds::Standard;
 use crate::body::Lowering;
@@ -47,7 +48,7 @@ impl Lowering<'_, '_> {
                 arguments: vec![Runtime::DynError.ty(Vec::new())],
             },
             body: vec![Statement::Return(Some(
-                object.member(ERROR_SOURCE).call(Vec::new()).tried(),
+                object.clone().member(ERROR_SOURCE).call(Vec::new()).tried(),
             ))],
         };
         let glue = glue.unwrap_or(SwiftExpression::Closure {
@@ -56,9 +57,11 @@ impl Lowering<'_, '_> {
             output: SwiftType::unit(),
             body: Vec::new(),
         });
+        // The layout of what the object was made of, which the error's object keeps.
+        let layout = object.member(LAYOUT).call(Vec::new());
         Runtime::DynError
             .value()
-            .call(vec![display, debug, source, glue])
+            .call(vec![display, debug, source, glue, layout])
     }
 
     /// The formatting supertrait object of `object`, retaining `glue` where an owning object is
@@ -92,7 +95,8 @@ impl Lowering<'_, '_> {
             output: SwiftType::unit(),
             body: Vec::new(),
         });
-        runtime.value().call(vec![render, glue])
+        let layout = object.member(LAYOUT).call(Vec::new());
+        runtime.value().call(vec![render, glue, layout])
     }
 
     /// `object`, the runtime's object of `standard`, made the object of the supertrait each of

@@ -3,16 +3,18 @@
 // its `drop` runs. A shared borrow of one is the object itself.
 
 /// `dyn Display`.
-public struct DynDisplay {
+public struct DynDisplay: DynamicLayout {
     let format: (Formatter) throws(Panic) -> FmtResult
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init(
         _ format: @escaping (Formatter) throws(Panic) -> FmtResult,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) {
         self.format = format
         self.glue = glue
+        self.layout = layout
     }
 
     /// Drops the value it was made of, where it owns it.
@@ -27,25 +29,32 @@ public struct DynDisplay {
             try value.format(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
 /// `dyn Error`: it writes the error by its `Display` and its `Debug`, and gives its source.
-public struct DynError {
+public struct DynError: DynamicLayout {
     let display: (Formatter) throws(Panic) -> FmtResult
     let debug: (Formatter) throws(Panic) -> FmtResult
     let cause: () throws(Panic) -> DynError?
     let glue: () throws(Panic) -> Void
+    /// The layout of the error it was made of, where what boxed it was handed that.
+    let layout: RustLayout?
 
     public init(
         _ display: @escaping (Formatter) throws(Panic) -> FmtResult,
         _ debug: @escaping (Formatter) throws(Panic) -> FmtResult,
         _ cause: @escaping () throws(Panic) -> DynError?,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout?
     ) {
         self.display = display
         self.debug = debug
         self.cause = cause
         self.glue = glue
+        self.layout = layout
     }
 
     /// The standard library's error of text, which the `From` of a `String` or a `&str` boxes as
@@ -55,7 +64,8 @@ public struct DynError {
             { (formatter: Formatter) throws(Panic) -> FmtResult in try RustString.Display.fmt(text, formatter) },
             { (formatter: Formatter) throws(Panic) -> FmtResult in try RustString.Debug.fmt(text, formatter) },
             { () throws(Panic) -> DynError? in nil },
-            { () throws(Panic) -> Void in }
+            { () throws(Panic) -> Void in },
+            RustLayout.string
         )
     }
 
@@ -83,6 +93,13 @@ public struct DynError {
         public static func fmt(_ value: DynError, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try value.debug(formatter)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        guard let layout else {
+            Swift.fatalError("rydshift: the layout of an error boxed by a conversion handed none")
+        }
+        return layout
     }
 }
 

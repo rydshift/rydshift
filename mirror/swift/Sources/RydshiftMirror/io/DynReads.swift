@@ -36,27 +36,29 @@ struct ReadCalls {
     }
 }
 
-public struct DynIoRead {
+public struct DynIoRead: DynamicLayout {
     let calls: ReadCalls
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Reading: IoReadWitness>(
-        _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) {
         calls = ReadCalls(reader, reading)
         self.glue = glue
+        self.layout = layout
     }
 
     public static func shared<Reading: IoReadWitness>(
-        _ value: Reading.Value, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Reading.Value, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynIoRead {
-        DynIoRead(ObjectPlace.shared(value), reading, glue)
+        DynIoRead(ObjectPlace.shared(value), reading, glue, layout)
     }
 
     public static func boxed<Reading: IoReadWitness>(
-        _ value: Box<Reading.Value>, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Box<Reading.Value>, _ reading: Reading.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynIoRead {
-        DynIoRead(ObjectPlace.boxed(value), reading, glue)
+        DynIoRead(ObjectPlace.boxed(value), reading, glue, layout)
     }
 
     public func drop() throws(Panic) {
@@ -105,9 +107,13 @@ public struct DynIoRead {
             try reader.value.calls.readToString(buf)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynBufRead {
+public struct DynBufRead: DynamicLayout {
     let calls: ReadCalls
     let fillBufCall: () throws(Panic) -> RustResult<ArraySlice<UInt8>, IoError>
     let consumeCall: (Swift.UInt) throws(Panic) -> Void
@@ -115,10 +121,11 @@ public struct DynBufRead {
     let skipUntilCall: (UInt8) throws(Panic) -> RustResult<Swift.UInt, IoError>
     let readLineCall: (RustString) throws(Panic) -> RustResult<Swift.UInt, IoError>
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Buffering: IoBufReadWitness, Reading: IoReadWitness>(
         _ reader: MutRef<Buffering.Value>, _ buffering: Buffering.Type, _ reading: Reading.Type,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) where Reading.Value == Buffering.Value {
         calls = ReadCalls(reader, reading)
         fillBufCall = { () throws(Panic) in try Buffering.fillBuf(reader) }
@@ -127,20 +134,21 @@ public struct DynBufRead {
         skipUntilCall = { (byte: UInt8) throws(Panic) in try Buffering.skipUntil(reader, byte) }
         readLineCall = { (buf: RustString) throws(Panic) in try Buffering.readLine(reader, buf) }
         self.glue = glue
+        self.layout = layout
     }
 
     public static func shared<Buffering: IoBufReadWitness, Reading: IoReadWitness>(
         _ value: Buffering.Value, _ buffering: Buffering.Type, _ reading: Reading.Type,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynBufRead where Reading.Value == Buffering.Value {
-        DynBufRead(ObjectPlace.shared(value), buffering, reading, glue)
+        DynBufRead(ObjectPlace.shared(value), buffering, reading, glue, layout)
     }
 
     public static func boxed<Buffering: IoBufReadWitness, Reading: IoReadWitness>(
         _ value: Box<Buffering.Value>, _ buffering: Buffering.Type, _ reading: Reading.Type,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynBufRead where Reading.Value == Buffering.Value {
-        DynBufRead(ObjectPlace.boxed(value), buffering, reading, glue)
+        DynBufRead(ObjectPlace.boxed(value), buffering, reading, glue, layout)
     }
 
     public func drop() throws(Panic) {
@@ -221,35 +229,41 @@ public struct DynBufRead {
             try reader.value.readLineCall(buf)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynSeek {
+public struct DynSeek: DynamicLayout {
     let seekCall: (SeekFrom) throws(Panic) -> RustResult<Swift.UInt64, IoError>
     let rewindCall: () throws(Panic) -> RustResult<(), IoError>
     let streamPositionCall: () throws(Panic) -> RustResult<Swift.UInt64, IoError>
     let seekRelativeCall: (Swift.Int64) throws(Panic) -> RustResult<(), IoError>
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Seeking: IoSeekWitness>(
-        _ stream: MutRef<Seeking.Value>, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ stream: MutRef<Seeking.Value>, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) {
         seekCall = { (from: SeekFrom) throws(Panic) in try Seeking.seek(stream, from) }
         rewindCall = { () throws(Panic) in try Seeking.rewind(stream) }
         streamPositionCall = { () throws(Panic) in try Seeking.streamPosition(stream) }
         seekRelativeCall = { (offset: Swift.Int64) throws(Panic) in try Seeking.seekRelative(stream, offset) }
         self.glue = glue
+        self.layout = layout
     }
 
     public static func shared<Seeking: IoSeekWitness>(
-        _ value: Seeking.Value, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Seeking.Value, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynSeek {
-        DynSeek(ObjectPlace.shared(value), seeking, glue)
+        DynSeek(ObjectPlace.shared(value), seeking, glue, layout)
     }
 
     public static func boxed<Seeking: IoSeekWitness>(
-        _ value: Box<Seeking.Value>, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void
+        _ value: Box<Seeking.Value>, _ seeking: Seeking.Type, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynSeek {
-        DynSeek(ObjectPlace.boxed(value), seeking, glue)
+        DynSeek(ObjectPlace.boxed(value), seeking, glue, layout)
     }
 
     public func drop() throws(Panic) {
@@ -277,5 +291,9 @@ public struct DynSeek {
         {
             try stream.value.seekRelativeCall(offset)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

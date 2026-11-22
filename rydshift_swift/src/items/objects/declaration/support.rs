@@ -1,5 +1,6 @@
 //! Requirements and implementations shared by the object conformers.
 
+use super::super::layout::LAYOUT_FIELD;
 use super::{COUNTED, GLUE, Holder, VALUE_FIELD, format_method_name, param, witness_value};
 use crate::drops::glues::VALUE;
 use crate::items::objects::ERROR_SOURCE;
@@ -192,6 +193,7 @@ pub(super) fn any_implementation(holder: Holder, witness: SwiftType) -> SwiftFun
             value: held,
         },
         Argument::unlabelled(Expression::SelfValue.member(GLUE)),
+        Argument::unlabelled(Expression::SelfValue.member(LAYOUT_FIELD)),
     ]);
     let mut function = any_requirement();
     function.body = Some(vec![Statement::Return(Some(made))]);

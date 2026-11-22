@@ -17,3 +17,21 @@ extension RustLayout {
         return layout
     }
 }
+
+extension RustLayout {
+    /// A `usize`'s, the target's pointer width, which the layouts of the standard library's own
+    /// types the runtime makes objects of are made of.
+    static let word = RustLayout(size: MemoryLayout<Swift.UInt>.size, align: MemoryLayout<Swift.UInt>.alignment)
+
+    /// A `String`'s, and the standard library's error of text, which holds one: its capacity, its
+    /// pointer and its length.
+    public static let string = RustLayout(size: 3 * word.size, align: word.align)
+}
+
+extension RustLayout {
+    /// A `str::Utf8Error`'s: where the valid text ends, and the length of what is not, if any.
+    public static let utf8Error = RustLayout(size: 2 * word.size, align: word.align)
+
+    /// A `&str`'s: its pointer and its length.
+    public static let text = RustLayout(size: 2 * word.size, align: word.align)
+}

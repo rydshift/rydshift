@@ -1,6 +1,6 @@
 /// `dyn io::Write`: the place it was made from, written through the concrete writer's witness so
 /// that its own methods and Rust's defaults are kept, and the glue that drops what it owns.
-public struct DynIoWrite {
+public struct DynIoWrite: DynamicLayout {
     let writeCall: (ArraySlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
     let flushCall: () throws(Panic) -> RustResult<(), IoError>
     let writeAllCall: (ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
@@ -9,11 +9,12 @@ public struct DynIoWrite {
     let isWriteVectoredCall: () -> Swift.Bool
     let writeAllVectoredCall: (MutSlice<ArraySlice<UInt8>>) throws(Panic) -> RustResult<(), IoError>
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init<Writing: IoWriteWitness>(
         _ writer: MutRef<Writing.Value>,
         _ writing: Writing.Type,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) {
         writeCall = { (bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.write(writer, bytes) }
         flushCall = { () throws(Panic) in try Writing.flush(writer) }
@@ -27,33 +28,34 @@ public struct DynIoWrite {
             try Writing.writeAllVectored(writer, buffers)
         }
         self.glue = glue
+        self.layout = layout
     }
 
     /// A shared `dyn io::Write`, which nothing writes through, over a place of its own.
     public static func shared<Writing: IoWriteWitness>(
         _ value: Writing.Value,
         _ writing: Writing.Type,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynIoWrite {
         var held = value
         let place = MutRef<Writing.Value>(
             get: { held },
             set: { (written: Writing.Value) in held = written }
         )
-        return DynIoWrite(place, writing, glue)
+        return DynIoWrite(place, writing, glue, layout)
     }
 
     /// A boxed object changes the value held by its box and owns its glue.
     public static func boxed<Writing: IoWriteWitness>(
         _ value: Box<Writing.Value>,
         _ writing: Writing.Type,
-        _ glue: @escaping () throws(Panic) -> Void
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) -> DynIoWrite {
         let place = MutRef<Writing.Value>(
             get: { value.value },
             set: { (written: Writing.Value) in value.value = written }
         )
-        return DynIoWrite(place, writing, glue)
+        return DynIoWrite(place, writing, glue, layout)
     }
 
     public func drop() throws(Panic) {
@@ -121,5 +123,9 @@ public struct DynIoWrite {
         {
             try writer.writeFmtCall(arguments)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

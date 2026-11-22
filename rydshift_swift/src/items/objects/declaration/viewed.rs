@@ -6,6 +6,7 @@
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::TraitObject;
 
+use super::super::layout::LAYOUT_FIELD;
 use super::support::{mutable_box_reference, receiver};
 use super::{Conformer, GLUE, Holder, VALUE_FIELD, param, witness_value};
 use crate::SwiftCodegen;
@@ -97,6 +98,8 @@ impl SwiftCodegen<'_> {
         let holder = conformer.holder;
         let value = Expression::SelfValue.member(VALUE_FIELD);
         let glue = Expression::SelfValue.member(GLUE);
+        // The layout of what the object was made of, which the runtime's object of it keeps.
+        let layout = Expression::SelfValue.member(LAYOUT_FIELD);
         let shared = receiver(holder, Receiver::Shared, witness_value(&witness))
             .unwrap_or_else(|| value.clone());
         let metatype = Expression::Metatype(witness.clone());
@@ -116,7 +119,7 @@ impl SwiftCodegen<'_> {
                 [held, metatype.clone()]
                     .into_iter()
                     .chain(extra)
-                    .chain([glue.clone()])
+                    .chain([glue.clone(), layout.clone()])
                     .collect(),
             )
         };
@@ -134,12 +137,14 @@ impl SwiftCodegen<'_> {
                             .tried(),
                     ))],
                 };
-                runtime.call(vec![render, glue])
+                runtime.call(vec![render, glue, layout])
             }
             Standard::PartialEq | Standard::ToString | Standard::Deref => {
-                runtime.call(vec![shared, metatype, glue])
+                runtime.call(vec![shared, metatype, glue, layout])
             }
-            Standard::View(view) if !view.mutable() => runtime.call(vec![shared, metatype, glue]),
+            Standard::View(view) if !view.mutable() => {
+                runtime.call(vec![shared, metatype, glue, layout])
+            }
             Standard::View(_)
             | Standard::Hasher
             | Standard::IoWrite
@@ -164,7 +169,13 @@ impl SwiftCodegen<'_> {
                     return None;
                 };
                 let equality = SwiftType::named(&reached.implied_equality(), &[]);
-                runtime.call(vec![shared, metatype, Expression::Metatype(equality), glue])
+                runtime.call(vec![
+                    shared,
+                    metatype,
+                    Expression::Metatype(equality),
+                    glue,
+                    layout,
+                ])
             }
             Standard::Error
             | Standard::BuildHasher

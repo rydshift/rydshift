@@ -13,7 +13,7 @@ use super::made::{Made, Pointer};
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -45,6 +45,12 @@ impl<'ir> Lowering<'ir, '_> {
                 value,
             },
             Argument::unlabelled(made.glue.clone()),
+            // A payload boxed where no layout is handed keeps none.
+            Argument::unlabelled(
+                made.layout
+                    .clone()
+                    .unwrap_or(SwiftExpression::Literal(Literal::Nil)),
+            ),
         ]))
     }
 

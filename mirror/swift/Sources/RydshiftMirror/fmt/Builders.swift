@@ -1,14 +1,22 @@
 /// `dyn Debug`: a value with how its `Debug` writes it and how its owner drops it.
-public struct DynDebug {
+public struct DynDebug: DynamicLayout {
     let render: (Formatter) throws(Panic) -> FmtResult
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
     public init(
         _ render: @escaping (Formatter) throws(Panic) -> FmtResult,
-        _ glue: @escaping () throws(Panic) -> Void = {}
+        _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout
     ) {
         self.render = render
         self.glue = glue
+        self.layout = layout
+    }
+
+    /// A field a `Debug` writes through, a derived impl's or the runtime's own, which the field
+    /// borrows and only the builder reads: it owns nothing, and nothing measures it.
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult) {
+        self.init(render, {}, RustLayout(size: 0, align: 1))
     }
 
     /// Drops the value it was made of, where it owns it.
@@ -22,6 +30,10 @@ public struct DynDebug {
         public static func fmt(_ value: DynDebug, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try value.render(formatter)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }
 

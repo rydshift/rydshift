@@ -8,12 +8,14 @@ extension DynFormat {
     public func drop() throws(Panic) { try glue() }
 }
 
-public struct DynOctal: DynFormat {
+public struct DynOctal: DynFormat, DynamicLayout {
     public let render: (Formatter) throws(Panic) -> FmtResult
     public let glue: () throws(Panic) -> Void
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+    let layout: RustLayout
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.render = render
         self.glue = glue
+        self.layout = layout
     }
     public enum Octal: OctalWitness {
         public typealias Value = DynOctal
@@ -21,14 +23,20 @@ public struct DynOctal: DynFormat {
             try value.render(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynLowerHex: DynFormat {
+public struct DynLowerHex: DynFormat, DynamicLayout {
     public let render: (Formatter) throws(Panic) -> FmtResult
     public let glue: () throws(Panic) -> Void
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+    let layout: RustLayout
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.render = render
         self.glue = glue
+        self.layout = layout
     }
     public enum LowerHex: LowerHexWitness {
         public typealias Value = DynLowerHex
@@ -36,14 +44,20 @@ public struct DynLowerHex: DynFormat {
             try value.render(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynUpperHex: DynFormat {
+public struct DynUpperHex: DynFormat, DynamicLayout {
     public let render: (Formatter) throws(Panic) -> FmtResult
     public let glue: () throws(Panic) -> Void
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+    let layout: RustLayout
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.render = render
         self.glue = glue
+        self.layout = layout
     }
     public enum UpperHex: UpperHexWitness {
         public typealias Value = DynUpperHex
@@ -51,14 +65,20 @@ public struct DynUpperHex: DynFormat {
             try value.render(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynBinary: DynFormat {
+public struct DynBinary: DynFormat, DynamicLayout {
     public let render: (Formatter) throws(Panic) -> FmtResult
     public let glue: () throws(Panic) -> Void
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+    let layout: RustLayout
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.render = render
         self.glue = glue
+        self.layout = layout
     }
     public enum Binary: BinaryWitness {
         public typealias Value = DynBinary
@@ -66,14 +86,20 @@ public struct DynBinary: DynFormat {
             try value.render(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynLowerExp: DynFormat {
+public struct DynLowerExp: DynFormat, DynamicLayout {
     public let render: (Formatter) throws(Panic) -> FmtResult
     public let glue: () throws(Panic) -> Void
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+    let layout: RustLayout
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.render = render
         self.glue = glue
+        self.layout = layout
     }
     public enum LowerExp: LowerExpWitness {
         public typealias Value = DynLowerExp
@@ -81,14 +107,20 @@ public struct DynLowerExp: DynFormat {
             try value.render(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynUpperExp: DynFormat {
+public struct DynUpperExp: DynFormat, DynamicLayout {
     public let render: (Formatter) throws(Panic) -> FmtResult
     public let glue: () throws(Panic) -> Void
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+    let layout: RustLayout
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.render = render
         self.glue = glue
+        self.layout = layout
     }
     public enum UpperExp: UpperExpWitness {
         public typealias Value = DynUpperExp
@@ -96,19 +128,29 @@ public struct DynUpperExp: DynFormat {
             try value.render(formatter)
         }
     }
+
+    public func rustLayout() -> RustLayout {
+        layout
+    }
 }
 
-public struct DynPointer: DynFormat {
+public struct DynPointer: DynFormat, DynamicLayout {
     public let render: (Formatter) throws(Panic) -> FmtResult
     public let glue: () throws(Panic) -> Void
-    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void) {
+    let layout: RustLayout
+    public init(_ render: @escaping (Formatter) throws(Panic) -> FmtResult, _ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.render = render
         self.glue = glue
+        self.layout = layout
     }
     public enum Pointer: PointerWitness {
         public typealias Value = DynPointer
         public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try value.render(formatter)
         }
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

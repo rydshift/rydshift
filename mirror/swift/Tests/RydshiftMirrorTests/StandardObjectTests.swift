@@ -15,7 +15,8 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
         { (formatter: Formatter) throws(Panic) -> FmtResult in try formatter.writeStr(Str(bytes: Array(name.utf8)[...])) },
         { (formatter: Formatter) throws(Panic) -> FmtResult in try formatter.writeStr(Str(bytes: Array("Failure".utf8)[...])) },
         { () throws(Panic) -> DynError? in cause },
-        { () throws(Panic) -> Void in dropped.value.append(name) }
+        { () throws(Panic) -> Void in dropped.value.append(name) },
+        RustLayout(size: 24, align: 8)
     )
 }
 
@@ -23,7 +24,8 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
     let dropped = Box<[Swift.String]>([])
     let object = DynDisplay(
         { (formatter: Formatter) throws(Panic) -> FmtResult in try Integer<Int32>.Display.fmt(-7, formatter) },
-        { () throws(Panic) -> Void in dropped.value.append("seven") }
+        { () throws(Panic) -> Void in dropped.value.append("seven") },
+        RustLayout(size: 4, align: 4)
     )
     #expect(try displayed(object, DynDisplay.Display.self) == "-7")
     #expect(dropped.value.isEmpty)
@@ -61,12 +63,15 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
 }
 
 /// `size_of_val` of an object reads the layout of the value it was made of, where generic code
-/// takes the object unsized, and of a sized type the type's.
+/// takes the object unsized, and of a sized type the type's; the standard library's error of text
+/// is as large as the `String` it holds.
 @Test func aValueOfAnUnsizedObjectTypeIsAsLargeAsWhatItWasMadeOf() {
     let object = DynAuto({ () throws(Panic) -> Void in }, RustLayout(size: 24, align: 8))
     #expect(RustLayout.ofValue(object, RustLayout(size: 0, align: 1)) == RustLayout(size: 24, align: 8))
     #expect(RustLayout.ofValue(object, RustLayout(size: 16, align: 8)) == RustLayout(size: 16, align: 8))
     #expect(RustLayout.ofValue(Swift.UInt8(3), RustLayout(size: 0, align: 1)) == RustLayout(size: 0, align: 1))
+    let text = DynError.text(RustString(Str("text")))
+    #expect(RustLayout.ofValue(text, RustLayout(size: 0, align: 1)) == RustLayout(size: 24, align: 8))
 }
 
 /// The object generic code bound by `SliceIndex<[u32]>` is handed, as the generated code names it:

@@ -11,7 +11,7 @@ private func payloadTestObject(_ value: UInt32, _ dropped: Box<[UInt32]>) -> Dyn
     return DynAny(
         payloadTestIdentity,
         place: MutRef(get: { held.value }, set: { (written: UInt32) in held.value = written }),
-        { () throws(Panic) -> Void in dropped.value.append(held.value) })
+        { () throws(Panic) -> Void in dropped.value.append(held.value) }, RustLayout(size: 4, align: 4))
 }
 
 @Test(.stdLocations) func aCaughtPayloadDropsItsValueOnlyWhereTheProgramDropsIt() throws {
