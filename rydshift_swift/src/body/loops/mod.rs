@@ -345,13 +345,9 @@ impl<'ir> Lowering<'ir, '_> {
             let place = SwiftExpression::Name(self.local(item.local, item.span)?);
             let mut matched = Matched::default();
             self.pattern(pattern, place, &item.ty, item.span, &mut matched)?;
-            if matched.refutable() {
-                self.module.error(
-                    item.span,
-                    "rydshift: the pattern of a `for` loop's item may not match",
-                );
-                return None;
-            }
+            // The pattern of a parameter, or of a `for` loop's item, is one Rust has proved
+            // irrefutable.
+            matched.irrefutable();
             tested(&mut matched, &[], &mut statements);
             owned = self.bind(matched, item.span, &mut statements)?;
         }

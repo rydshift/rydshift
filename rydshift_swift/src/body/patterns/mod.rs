@@ -47,6 +47,15 @@ impl Matched {
         !self.conditions.is_empty() || self.stages.iter().any(|stage| !stage.conditions.is_empty())
     }
 
+    /// Drops what the pattern tests, where Rust has proved it matches whatever value reaches it:
+    /// a variant it tests holds where every other variant is uninhabited.
+    pub(crate) fn irrefutable(&mut self) {
+        self.conditions.clear();
+        for stage in &mut self.stages {
+            stage.conditions.clear();
+        }
+    }
+
     /// Asks that `condition` holds.
     pub(crate) fn condition(&mut self, condition: SwiftExpression) {
         self.conditions.push(condition);

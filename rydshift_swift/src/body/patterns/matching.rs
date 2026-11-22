@@ -77,6 +77,10 @@ impl<'ir> Lowering<'ir, '_> {
         let place = self.matched(initializer, std::iter::once(pattern), span, out)?;
         let mut matched = Matched::default();
         self.pattern(pattern, place, &initializer.ty, span, &mut matched)?;
+        // A `let` with no `else` is of a pattern Rust has proved irrefutable.
+        if otherwise.is_none() {
+            matched.irrefutable();
+        }
         // An irrefutable pattern of no fields still evaluates its initializer, but needs no name
         // for the value it immediately discards.
         if !matched.reads() {
@@ -100,14 +104,7 @@ impl<'ir> Lowering<'ir, '_> {
             };
         }
         let mut diverging = Vec::new();
-        if matched.refutable() {
-            let Some(otherwise) = otherwise else {
-                self.module.error(
-                    span,
-                    "rydshift: a `let` of a pattern that may not match, with no `else`",
-                );
-                return None;
-            };
+        if let Some(otherwise) = otherwise.filter(|_| matched.refutable()) {
             // The `else` runs once the temporaries of the `let` are dropped, those it extends too.
             let mut leaving = match scope {
                 Some(scope) => self.drops_of(scope)?,
