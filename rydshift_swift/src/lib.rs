@@ -227,15 +227,19 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The witnesses that view the function each `Owning` a box of a callable is held as calls,
     /// which the module declares (`witnesses/owning_boxes.rs`).
     pub(crate) called_views: RefCell<Vec<(swift::Type, Vec<Declaration>)>>,
+    /// The maker of the function of a new value of each type of the program's the module's
+    /// witnesses make one of (`generics/program_witnesses.rs`).
+    pub(crate) program_makers:
+        RefCell<Vec<(generics::program_witnesses::makers::MakerKey, Declaration)>>,
+    /// The crossing of each shape of type that holds a value of the program's held as a function,
+    /// with how many parts it is generic at (`generics/program_witnesses/sides.rs`).
+    pub(crate) program_sides: RefCell<Vec<(swift::Type, usize, Declaration)>>,
     /// The witness of each trait of the crate's the module reads a value of the program's held as
     /// a function by, with its index and whether it makes new values, or none where its protocol
     /// has none (`items/traits/forwarder.rs`).
-    /// The maker of the function of a new value of each type of the program's the module's
-    /// witnesses make one of (`generics/program_witnesses.rs`).
-    pub(crate) program_makers: RefCell<Vec<(generics::program_witnesses::MakerKey, Declaration)>>,
     pub(crate) program_forwarders: RefCell<
         Vec<(
-            rydshift_ir::symbol::SymbolId,
+            items::traits::forwarder::ForwarderKey,
             Option<items::traits::forwarder::Forwarder>,
         )>,
     >,
@@ -277,6 +281,7 @@ impl<'ir> SwiftCodegen<'ir> {
             imports: RefCell::new(BTreeSet::new()),
             called_views: RefCell::new(Vec::new()),
             program_makers: RefCell::new(Vec::new()),
+            program_sides: RefCell::new(Vec::new()),
             program_forwarders: RefCell::new(Vec::new()),
             machines: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),
@@ -307,6 +312,7 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.called_view_declarations());
         members.extend(self.program_forwarder_declarations());
         members.extend(self.program_maker_declarations());
+        members.extend(self.program_side_declarations());
         members.extend(self.type_name_declarations());
         members.extend(self.type_identity_declarations());
         let namespace = paths::namespace(self.module);

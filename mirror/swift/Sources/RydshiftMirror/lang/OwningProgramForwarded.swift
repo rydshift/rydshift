@@ -92,36 +92,49 @@ public struct ProgramToString<Own: ToStringWitness, Held: ProgramHolder>: ToStri
     }
 }
 
-/// The `Into` of the program's value a function generic code holds was made of.
-public struct ProgramInto<Own: IntoWitness, Held: ProgramHolder>: IntoWitness {
+/// The `Into` of the program's value a function generic code holds was made of, what it converts
+/// into crossing as `TargetSide` says.
+public struct ProgramInto<Own: IntoWitness, Held: ProgramHolder, TargetSide: ProgramSide>: IntoWitness
+    where TargetSide.Own == Own.Target, TargetSide.Holder == Held
+{
     public typealias Value = Held
-    public typealias Target = Own.Target
+    public typealias Target = TargetSide.Seen
 
     public static func into(_ value: Held) throws(Panic) -> Target {
-        try Own.into(value.programValue(Own.Value.self))
+        TargetSide.seen(try Own.into(value.programValue(Own.Value.self)), from: value)
     }
 
     public static func into(_ value: Held, at location: Location) throws(Panic) -> Target {
-        try Own.into(value.programValue(Own.Value.self), at: location)
+        TargetSide.seen(try Own.into(value.programValue(Own.Value.self), at: location), from: value)
     }
 }
 
-/// The `TryInto` of the program's value a function generic code holds was made of.
-public struct ProgramTryInto<Own: TryIntoWitness, Held: ProgramHolder>: TryIntoWitness {
+/// The `TryInto` of the program's value a function generic code holds was made of, what it
+/// converts into and the error crossing as `TargetSide` and `ErrorSide` say.
+public struct ProgramTryInto<Own: TryIntoWitness, Held: ProgramHolder, TargetSide: ProgramSide, ErrorSide: ProgramSide>: TryIntoWitness
+    where TargetSide.Own == Own.Target, TargetSide.Holder == Held, ErrorSide.Own == Own.Error, ErrorSide.Holder == Held
+{
     public typealias Value = Held
-    public typealias Target = Own.Target
-    public typealias Error = Own.Error
+    public typealias Target = TargetSide.Seen
+    public typealias Error = ErrorSide.Seen
+
+    static func seen(_ converted: RustResult<Own.Target, Own.Error>, _ value: Held) -> RustResult<Target, Error> {
+        switch converted {
+        case .ok(let target): .ok(TargetSide.seen(target, from: value))
+        case .err(let error): .err(ErrorSide.seen(error, from: value))
+        }
+    }
 
     public static func tryInto(_ value: Held) throws(Panic) -> RustResult<Target, Error> {
-        try Own.tryInto(value.programValue(Own.Value.self))
+        seen(try Own.tryInto(value.programValue(Own.Value.self)), value)
     }
 
     public static func tryInto(_ value: Held, at location: Location) throws(Panic) -> RustResult<Target, Error> {
-        try Own.tryInto(value.programValue(Own.Value.self), at: location)
+        seen(try Own.tryInto(value.programValue(Own.Value.self), at: location), value)
     }
 
     public static func _dropError(_ error: Error) throws(Panic) {
-        try Own._dropError(error)
+        try Own._dropError(ErrorSide.own(error))
     }
 }
 
@@ -316,5 +329,113 @@ public struct ProgramBuildHasher<Own: BuildHasherWitness, Held: ProgramHolder>: 
 
     public static func buildHasher(_ state: Held) throws(Panic) -> Hashing.Value {
         try Own.buildHasher(state.programValue(Own.Value.self))
+    }
+}
+
+/// `Borrow<Self>` of the program's value a function generic code holds was made of, which every
+/// type has: what holds the value, itself.
+public enum ProgramBorrowSelf<Held: ProgramHolder>: BorrowWitness {
+    public typealias Value = Held
+    public typealias Borrowed = Held
+
+    public static func borrow(_ value: Held) throws(Panic) -> Held { value }
+}
+
+/// `BorrowMut<Self>` of the program's value a function generic code holds was made of: the place
+/// of what holds it, itself.
+public enum ProgramBorrowMutSelf<Held: ProgramHolder>: BorrowMutWitness {
+    public typealias Value = Held
+    public typealias Lent = MutRef<Held>
+    public typealias Bound0 = ProgramBorrowSelf<Held>
+
+    public static func borrowMut(_ value: MutRef<Held>) throws(Panic) -> MutRef<Held> { value }
+}
+
+/// `From<Self>` of the program's value a function generic code holds was made of, which every type
+/// has: what holds the value, itself.
+public enum ProgramFromSelf<Held: ProgramHolder>: FromWitness {
+    public typealias Value = Held
+    public typealias Source = Held
+
+    public static func from(_ value: Held) throws(Panic) -> Held { value }
+
+    public static func from(_ value: Held, at location: Location) throws(Panic) -> Held { value }
+}
+
+/// `Into<Self>` of the program's value a function generic code holds was made of, which every type
+/// has: what holds the value, itself.
+public enum ProgramIntoSelf<Held: ProgramHolder>: IntoWitness {
+    public typealias Value = Held
+    public typealias Target = Held
+
+    public static func into(_ value: Held) throws(Panic) -> Held { value }
+
+    public static func into(_ value: Held, at location: Location) throws(Panic) -> Held { value }
+}
+
+/// `AsRef<Self>` of an impl of the program's value a function generic code holds was made of: the
+/// function made of what it lends, which Swift holds as a copy as it holds any shared borrow.
+public enum ProgramAsRefSelf<Own: AsRefWitness, Held: ProgramHolder>: AsRefWitness
+    where Own.Target == Own.Value
+{
+    public typealias Value = Held
+    public typealias Target = Held
+
+    public static func asRef(_ value: Held) throws(Panic) -> Held {
+        value.remade(try Own.asRef(value.programValue(Own.Value.self)))
+    }
+}
+
+/// `AsMut<Self>` of an impl of the program's value a function generic code holds was made of: the
+/// place it lends, read as the function made of what it holds, and written the value a function
+/// written there was made of.
+public enum ProgramAsMutSelf<Own: AsMutWitness, Held: ProgramHolder>: AsMutWitness
+    where Own.Lent == MutRef<Own.Value>
+{
+    public typealias Value = Held
+    public typealias Lent = MutRef<Held>
+
+    public static func asMut(_ value: MutRef<Held>) throws(Panic) -> MutRef<Held> {
+        programHeldPlace(value.value, try Own.asMut(value.value.programPlace(Own.Value.self)))
+    }
+}
+
+/// `place`, a place of a value of the type `holder` was made of, as the place of the function made
+/// of what it holds.
+func programHeldPlace<Held: ProgramHolder, Program>(_ holder: Held, _ place: MutRef<Program>) -> MutRef<Held> {
+    MutRef(
+        get: { holder.remade(place.value) },
+        set: { (written: Held) in place.value = written.programValue(Program.self) })
+}
+
+/// `Index` of an impl of the program's value a function generic code holds was made of whose
+/// output is its own type: the function made of what it gives.
+public enum ProgramIndexOfSelf<Own: IndexWitness, Held: ProgramHolder>: IndexWitness
+    where Own.Output == Own.Value
+{
+    public typealias Value = Held
+    public typealias Idx = Own.Idx
+    public typealias Output = Held
+
+    public static func index(_ value: Held, _ index: Own.Idx, at location: Location) throws(Panic) -> Held {
+        value.remade(try Own.index(value.programValue(Own.Value.self), index, at: location))
+    }
+}
+
+/// `IndexMut` of an impl of the program's value a function generic code holds was made of whose
+/// output is its own type: the place it lends, as `AsMut<Self>`'s is.
+public enum ProgramIndexMutOfSelf<Own: IndexMutWitness, Held: ProgramHolder>: IndexMutWitness
+    where Own.Lent == MutRef<Own.Value>, Own.Bound0.Output == Own.Value
+{
+    public typealias Value = Held
+    public typealias Idx = Own.Idx
+    public typealias Lent = MutRef<Held>
+    public typealias Bound0 = ProgramIndexOfSelf<Own.Bound0, Held>
+
+    public static func indexMut(_ value: MutRef<Held>, _ index: Own.Idx, at location: Location) throws(Panic)
+        -> MutRef<Held>
+    {
+        programHeldPlace(
+            value.value, try Own.indexMut(value.value.programPlace(Own.Value.self), index, at: location))
     }
 }

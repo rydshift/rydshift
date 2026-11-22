@@ -54,7 +54,11 @@ impl<'ir> Lowering<'ir, '_> {
             &[]
         };
         for (position, argument) in arguments.iter().enumerate() {
-            if position > 0 && stored.contains(&argument.ty) {
+            // A receiver is what is stepped or gathered into, no closure the library calls,
+            // though a value of the program's may be both; only what makes an iterator of a
+            // closure takes no receiver.
+            let receiver = position == 0 && !function.is_some_and(made_of_closure);
+            if receiver || stored.contains(&argument.ty) {
                 continue;
             }
             // An adapter keeps a remade closure as its `Owning`, so its `Clone` can rebuild it.
@@ -316,5 +320,13 @@ fn keeps_remade(function: IterFunction) -> bool {
             | IterFunction::FromFn
             | IterFunction::OnceWith
             | IterFunction::RepeatWith
+    )
+}
+
+/// Whether `function` makes an iterator of the closure it takes first, which is no receiver.
+pub(super) fn made_of_closure(function: IterFunction) -> bool {
+    matches!(
+        function,
+        IterFunction::FromFn | IterFunction::OnceWith | IterFunction::RepeatWith
     )
 }

@@ -11,7 +11,7 @@ pub(crate) mod thrown;
 mod tries;
 
 pub(crate) use conversion::Conversion;
-pub(crate) use programs::{Arithmetic, Form, ProgramName};
+pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
 
@@ -360,6 +360,7 @@ pub(crate) enum Runtime {
     FromWitness,
     IntegerFrom,
     IntegerFromBool,
+    FloatFromBool,
     IntegerFromChar,
     IntegerTryFromChar,
     IntegerSum,

@@ -10,6 +10,7 @@ use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
+use super::boxed_selves::BoxedToward;
 use crate::body::Lowering;
 use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
@@ -45,6 +46,9 @@ pub(crate) struct WitnessCall<'a> {
     /// What it is handed after the drops, before the caller's location.
     pub(crate) extra: Vec<SwiftExpression>,
     pub(crate) caller: Option<CallerLocation>,
+    /// The type `Self` is at the call, where the trait is the crate's: a box of it the protocol
+    /// takes or gives crosses where it is a callable (`boxed_selves.rs`).
+    pub(crate) self_ty: Option<&'a Type>,
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -121,6 +125,7 @@ impl<'ir> Lowering<'ir, '_> {
             const_arguments: &call.const_arguments,
             extra: Vec::new(),
             caller: call.caller,
+            self_ty: Some(&proof.trait_ref.self_ty),
         };
         self.witness_method_call(&site, arguments, output, span, out)
     }
@@ -193,6 +198,20 @@ impl<'ir> Lowering<'ir, '_> {
             };
             *value = self.lent_object_reference(object, argument_pointee, span)?;
         }
+        // A box of `Self` the protocol takes is its `Box`, of the callable the body holds as one.
+        if let Some(self_ty) = site.self_ty {
+            for (position, param) in site.params.iter().enumerate() {
+                if let Some(value) = values.get_mut(position) {
+                    *value = self.boxed_selves(
+                        value.clone(),
+                        param,
+                        self_ty,
+                        BoxedToward::Protocol,
+                        span,
+                    )?;
+                }
+            }
+        }
         let parent = site.trait_item.map(|trait_item| &trait_item.generics);
         let signature = Callee {
             parent,
@@ -252,6 +271,12 @@ impl<'ir> Lowering<'ir, '_> {
             .call(std::mem::take(values))
             .tried();
         let called = self.given_back(called, given, span, out)?;
+        let called = match site.self_ty {
+            Some(self_ty) => {
+                self.boxed_selves(called, site.output, self_ty, BoxedToward::Body, span)?
+            }
+            None => called,
+        };
         let projected_slice = matches!(
             (site.output, output),
             (

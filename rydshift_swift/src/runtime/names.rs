@@ -260,6 +260,7 @@ impl Runtime {
             Runtime::IntegerFromChar => "IntegerFromChar",
             Runtime::IntegerTryFromChar => "IntegerTryFromChar",
             Runtime::IntegerFromBool => "IntegerFromBool",
+            Runtime::FloatFromBool => "FloatFromBool",
             Runtime::IntegerFrom => "IntegerFrom",
             Runtime::FromWitness => "FromWitness",
             Runtime::FromStrWitness => "FromStrWitness",

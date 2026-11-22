@@ -2,25 +2,34 @@
 //! through the reference as Rust's `FnMut` of `&mut F` calls `F`.
 
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::owning::made_of_closure;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `values`, each a closure that calls through the reference where its argument is a `&mut`
-    /// of a closure: the runtime calls what it is handed, as Rust's `FnMut` of `&mut F` calls `F`.
+    /// `values`, the arguments of `function`, each a closure that calls through the reference
+    /// where its argument is a `&mut` of a closure: the runtime calls what it is handed, as Rust's
+    /// `FnMut` of `&mut F` calls `F`. A receiver is what is stepped, no closure the library calls,
+    /// though a value of the program's may be both; only what makes an iterator of a closure
+    /// takes no receiver.
     pub(crate) fn called_through(
         &mut self,
+        function: IterFunction,
         values: &mut [SwiftExpression],
         arguments: &'ir [Expression],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        for (value, argument) in values.iter_mut().zip(arguments) {
+        for (position, (value, argument)) in values.iter_mut().zip(arguments).enumerate() {
+            if position == 0 && !made_of_closure(function) {
+                continue;
+            }
             let Type::Reference {
                 mutable: true,
                 pointee,

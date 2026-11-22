@@ -168,60 +168,63 @@ public struct ProgramDebug<Shown: DebugWitness, Held: ProgramHolder>: DebugWitne
     }
 }
 
-/// The `PartialEq` of the program's values two functions generic code holds were made of.
-public struct ProgramPartialEq<Compared: PartialEqWitness, Held: ProgramHolder>: PartialEqWitness
-    where Compared.Other == Compared.Value
+/// The `PartialEq` of the program's value a function generic code holds was made of, with what
+/// generic code compares it with crossing as `OtherSide` says.
+public struct ProgramPartialEq<Compared: PartialEqWitness, Held: ProgramHolder, OtherSide: ProgramSide>: PartialEqWitness
+    where OtherSide.Own == Compared.Other, OtherSide.Holder == Held
 {
     public typealias Value = Held
-    public typealias Other = Held
+    public typealias Other = OtherSide.Seen
 
     public static var isEq: Swift.Bool { Compared.isEq }
 
     public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
-        try Compared.eq(
-            value.programValue(Compared.Value.self), other.programValue(Compared.Value.self), at: location)
+        try Compared.eq(value.programValue(Compared.Value.self), OtherSide.own(other), at: location)
     }
 
     public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
-        try Compared.ne(value.programValue(Compared.Value.self), other.programValue(Compared.Value.self))
+        try Compared.ne(value.programValue(Compared.Value.self), OtherSide.own(other))
     }
 }
 
-/// The `PartialOrd` of the program's values two functions generic code holds were made of.
-public struct ProgramPartialOrd<Compared: PartialOrdWitness, Held: ProgramHolder>: PartialOrdWitness
-    where Compared.Other == Compared.Value
+/// The `PartialOrd` of the program's value a function generic code holds was made of, with what
+/// generic code compares it with crossing as `OtherSide` says.
+public struct ProgramPartialOrd<Compared: PartialOrdWitness, Held: ProgramHolder, OtherSide: ProgramSide>: PartialOrdWitness
+    where OtherSide.Own == Compared.Other, OtherSide.Holder == Held
 {
     public typealias Value = Held
-    public typealias Other = Held
+    public typealias Other = OtherSide.Seen
 
     static func held(_ value: Value) -> Compared.Value { value.programValue(Compared.Value.self) }
 
+    static func heldOther(_ other: Other) -> Compared.Other { OtherSide.own(other) }
+
     public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
-        try Compared.partialCmp(held(value), held(other), at: location)
+        try Compared.partialCmp(held(value), heldOther(other), at: location)
     }
 
     public static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
-        try Compared.lt(held(value), held(other), at: location)
+        try Compared.lt(held(value), heldOther(other), at: location)
     }
 
     public static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
-        try Compared.le(held(value), held(other), at: location)
+        try Compared.le(held(value), heldOther(other), at: location)
     }
 
     public static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
-        try Compared.gt(held(value), held(other), at: location)
+        try Compared.gt(held(value), heldOther(other), at: location)
     }
 
     public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
-        try Compared.ge(held(value), held(other), at: location)
+        try Compared.ge(held(value), heldOther(other), at: location)
     }
 
     public static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
-        try Compared.chainingLess(held(value), held(other))
+        try Compared.chainingLess(held(value), heldOther(other))
     }
 
     public static func chainingGreater(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
-        try Compared.chainingGreater(held(value), held(other))
+        try Compared.chainingGreater(held(value), heldOther(other))
     }
 }
 
@@ -230,7 +233,7 @@ public struct ProgramPartialOrd<Compared: PartialOrdWitness, Held: ProgramHolder
 /// by `cmp`, and drop the other where generic code asks it to.
 public struct ProgramOrd<Ordered: OrdWitness, Held: ProgramHolder>: OrdWitness {
     public typealias Value = Held
-    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, Held>
+    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, Held, ProgramHeld<Held, Ordered.Value>>
 
     static func held(_ value: Value) -> Ordered.Value { value.programValue(Ordered.Value.self) }
 
@@ -301,7 +304,7 @@ public struct ProgramHash<Hashed: HashWitness, Held: ProgramHolder>: HashWitness
 /// function of that value. The impl's own drops what it does not give back.
 public struct ProgramOrdOwn<Ordered: OrdWitness, Held: ProgramHolder>: OrdWitness {
     public typealias Value = Held
-    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, Held>
+    public typealias Comparing = ProgramPartialOrd<Ordered.Comparing, Held, ProgramHeld<Held, Ordered.Value>>
 
     static func held(_ value: Value) -> Ordered.Value { value.programValue(Ordered.Value.self) }
 

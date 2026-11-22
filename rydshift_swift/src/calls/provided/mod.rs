@@ -212,6 +212,7 @@ impl<'ir> Lowering<'ir, '_> {
             const_arguments: &handed.const_arguments,
             extra,
             caller,
+            self_ty: None,
         };
         self.witness_method_call(&call, site.arguments, output, site.span, out)
     }

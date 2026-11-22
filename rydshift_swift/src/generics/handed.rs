@@ -18,6 +18,7 @@ mod owning;
 
 use super::callables::{ErasedAs, ErasedOf, erased};
 use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
+use super::program_witnesses::makers::names_parameters;
 use super::programs::ProgramCallable;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -289,6 +290,13 @@ impl<'ir> Lowering<'ir, '_> {
             callee.proofs,
             span,
         )?;
+        // Generic code that makes a new value of a type of the program's that names a parameter of
+        // this code makes the function of it by the maker this code registers.
+        for program in &programs {
+            if program.called.is_some() && names_parameters(program) {
+                out.push(self.module.program_maker_registration(program, span)?);
+            }
+        }
         let instantiation = Instantiation {
             owning,
             erased: functions,

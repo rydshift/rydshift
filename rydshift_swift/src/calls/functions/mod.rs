@@ -6,6 +6,7 @@
 //! the runtime's `Owning` is handed as one (`generics/handed.rs`). A call of a trait's method on
 //! the witness its proof selects is `trait_methods.rs`.
 
+mod boxed_selves;
 pub(super) mod trait_methods;
 
 use rydshift_ir::call::{Call, ConstArgument, TraitId};

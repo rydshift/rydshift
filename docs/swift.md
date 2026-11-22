@@ -724,16 +724,23 @@ the holder holds it in, and a `Self` given back is the function made of it as th
 runtime has such a witness of each trait of the standard library's a bound names beside a function
 trait: the formatting traits, the comparisons, `Ord` as its impl writes `max`, `min` and `clamp` or
 not, `Hash` and `Hasher`, the io traits, the iterator traits, the conversions, the views, the
-operators, `Error`, `ToString`, `Any` and the rest (`ProgramName`). An operator takes its right-hand
-side and gives its output by a side (`ProgramSide`), the type as its impl has it or the value's
-own type held as the function. A trait that makes a new value, `Default`, `From`, `TryFrom`,
-`FromStr`, `FromIterator`, `Sum` and `Product`, makes the function of it by a maker the module
-declares for the type (`ProgramMade…`), which can name only a type that names no parameter of the
-code that hands it. A trait of the crate's is read by a forwarder the module declares the first
-time it needs one, generic at the impl's witness and the holder, its requirements those of the
-trait's protocol (`items/traits/forwarder.rs`), and a clone is the function of a clone of the
-value, cloned at the location generic code clones at. A trait whose arguments or associated types
-name the value's type other than as the comparisons and the operators take it is refused.
+operators, `Future`, `ToOwned`, the `?` traits, `Error`, `ToString`, `Any` and the rest
+(`ProgramName`). A trait that takes or gives the value's own type reads it through what holds it
+too: an operator's right-hand side and output by a side (`ProgramSide`), an owned form, a view, a
+deref or an index of itself, an index by it, an iterator of values of its type, a sum, a product,
+a gathering or an extend by them, and the standard library's `Borrow`, `BorrowMut`, `From` and
+`Into` of every type at itself, which give what holds it; a requirement of a trait of the crate's
+takes and gives it as itself or in an `Option`. A trait that makes a new value, `Default`, `From`, `TryFrom`,
+`FromStr`, `FromIterator`, `Sum`, `Product` and the `?` traits, makes the function of it by a maker:
+one the module declares for the type (`ProgramMade…`), or, where the type names a parameter of the
+code that hands it, which no declaration of the module can name, one that code registers as it
+hands it (`ProgramMakers`, `ProgramRegistered`). A trait of the crate's is read by a forwarder the
+module declares the first time it needs one for the members of its protocol that are the value's
+type, generic at the impl's witness, the holder and a maker where it makes values
+(`items/traits/forwarder.rs`), and a clone is the function of a clone of the value, cloned at the
+location generic code clones at. Refused are a trait that names the value's type inside another
+type than an `Option`, as `Vec<Self>`, an `IntoIterator` of values of its own type, and an iterator
+of values of its own type whose impl writes a member of `Iterator` beside `next` and `size_hint`.
 Where both are `Owning`, the new one is the old one's `adapted`, which drops it and whose clone
 or copy is made of the old one's. A value that takes the locations a call hands, handed to the
 standard library, is handed the line of the method of the function trait the library calls it

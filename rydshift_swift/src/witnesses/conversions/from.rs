@@ -173,6 +173,7 @@ impl SwiftCodegen<'_> {
             (Type::Bool, Type::Int(to)) => {
                 runtime_type(Runtime::IntegerFromBool, vec![integer(*to)])
             }
+            (Type::Bool, Type::Float(to)) => runtime_type(Runtime::FloatFromBool, vec![float(*to)]),
             (Type::Char, Type::Int(to)) => {
                 runtime_type(Runtime::IntegerFromChar, vec![integer(*to)])
             }

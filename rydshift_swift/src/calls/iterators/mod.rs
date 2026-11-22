@@ -48,7 +48,7 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         let output = &expression.ty;
         let mut values = self.operands(arguments.iter(), out)?;
-        self.called_through(&mut values, arguments, span, out)?;
+        self.called_through(function, &mut values, arguments, span, out)?;
         let mut owned = self.owned_closures(
             &mut values,
             arguments,

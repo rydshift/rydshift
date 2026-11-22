@@ -85,6 +85,15 @@ public enum IntegerFromBool<Target: FixedWidthInteger>: FromWitness {
     public static func from(_ value: Swift.Bool) throws(Panic) -> Target { value ? 1 : 0 }
 }
 
+/// `From<bool>` of a float: one for `true`, zero for `false`.
+public enum FloatFromBool<Target: BinaryFloatingPoint>: FromWitness {
+    public typealias Value = Target
+    public typealias Source = Swift.Bool
+
+    @inlinable
+    public static func from(_ value: Swift.Bool) throws(Panic) -> Target { value ? 1 : 0 }
+}
+
 /// `From<char>` of an integer: the character's scalar value.
 public enum IntegerFromChar<Target: FixedWidthInteger>: FromWitness {
     public typealias Value = Target
