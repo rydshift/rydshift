@@ -841,7 +841,9 @@ an upcast, a call of the supertrait's methods and generic code bound by it at th
 and as the trait's protocol writes it (`Erased<Bound>`), which the object's witness of the trait
 gives; a conformer gives both of the value, and a crossed one gives the original's second form as
 itself (`ViewForm`, `objects/viewed.rs`). An object made of a value whose impl
-takes a parameter as a function is made at the impl's types, of the value crossed to the impl (a
+takes a parameter as a function is made at the impl's types, each type it fixes what the impl
+declares or, of a supertrait, what the impl of the supertrait the proof carries gives where its
+`Self` and arguments are the impl's (`made/members.rs`), of the value crossed to the impl (a
 copy where it is lent shared, a view of its place where the object owns it or lends it
 mutably), and crosses back to its maker's as an object given back does (`crossed/made.rs`), an
 object of the standard library's as one generic code gives back crosses. A method that takes
