@@ -19,20 +19,23 @@ public struct ValueRange<T> {
     }
 }
 
-/// `start..=end` of values the runtime does not step, which only an iterator exhausts: never this.
+/// `start..=end` of values the runtime does not step, and whether an iterator exhausted it: one of
+/// what the runtime steps, handed to generic code, keeps what stepping it left.
 public struct ValueRangeInclusive<T> {
     public var start: T
     public var end: T
+    public var exhausted = false
 
     public init(_ start: T, _ end: T) {
         self.start = start
         self.end = end
     }
 
-    /// `is_empty`: `!(start <= end)`.
+    /// `is_empty`: `exhausted || !(start <= end)`.
     public func isEmpty<Compared: PartialOrdWitness>(_ compared: Compared.Type) -> Swift.Bool
     where Compared.Value == T, Compared.Other == T {
-        !(Compared.le(
+        if exhausted { return true }
+        return !(Compared.le(
             start, end, at: StdLocations.current.library.rangeInclusiveIsEmptyCompare))
     }
 }
@@ -123,7 +126,11 @@ extension ValueRangeInclusive {
         public typealias Value = ValueRangeInclusive<T>
 
         public static func fmt(_ value: ValueRangeInclusive<T>, _ formatter: Formatter) -> FmtResult {
-            debugEnds(value.start, "..=", value.end, formatter, Held.self)
+            if case .err(let error) = debugEnds(value.start, "..=", value.end, formatter, Held.self) {
+                return .err(error)
+            }
+            guard value.exhausted else { return .ok(()) }
+            return formatter.written(Array(" (exhausted)".utf8))
         }
     }
 
@@ -133,14 +140,16 @@ extension ValueRangeInclusive {
         public static func clone(_ value: ValueRangeInclusive<T>, at location: Location) -> ValueRangeInclusive<T> {
             let start = Held.clone(
                 value.start, at: StdLocations.current.library.rangeInclusiveCloneStart)
-            return ValueRangeInclusive(
+            var cloned = ValueRangeInclusive(
                 start,
                 Held.clone(
                     value.end, at: StdLocations.current.library.rangeInclusiveCloneEnd))
+            cloned.exhausted = value.exhausted
+            return cloned
         }
     }
 
-    /// The ends; neither is exhausted.
+    /// The ends, then whether each is exhausted.
     public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
         public typealias Value = ValueRangeInclusive<T>
         public typealias Other = ValueRangeInclusive<T>
@@ -152,10 +161,11 @@ extension ValueRangeInclusive {
                 value.start, value.end, other.start, other.end, Held.self,
                 startAt: StdLocations.current.library.rangeInclusiveEqStart,
                 endAt: StdLocations.current.library.rangeInclusiveEqEnd)
+                && value.exhausted == other.exhausted
         }
     }
 
-    /// The ends, then `false`, whether it is exhausted, as a `bool` hashes.
+    /// The ends, then whether it is exhausted, as a `bool` hashes.
     public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
         public typealias Value = ValueRangeInclusive<T>
 
@@ -164,7 +174,7 @@ extension ValueRangeInclusive {
         ) where Hashing.Value == State {
             Held.hash(value.start, state, hashing)
             Held.hash(value.end, state, hashing)
-            Hashing.writeU8(state, 0)
+            Hashing.writeU8(state, value.exhausted ? 1 : 0)
         }
     }
 }
@@ -224,7 +234,9 @@ extension ValueRangeInclusive {
     public func crossed<Crossed, Failure: Swift.Error>(
         _ each: (T) throws(Failure) -> Crossed
     ) throws(Failure) -> ValueRangeInclusive<Crossed> {
-        ValueRangeInclusive<Crossed>(try each(start), try each(end))
+        var crossed = ValueRangeInclusive<Crossed>(try each(start), try each(end))
+        crossed.exhausted = exhausted
+        return crossed
     }
 }
 

@@ -60,3 +60,41 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
     object.drop()
     #expect(dropped.value == ["kept"])
 }
+
+/// The object generic code bound by `SliceIndex<[u32]>` is handed, as the generated code names it:
+/// by what it indexes, borrowed and lent.
+func indexedBy<Indexing: SliceIndexWitness>(_ index: Indexing.Value, _ witness: Indexing.Type) -> Indexing.Value
+where Indexing.Container == ArraySlice<Swift.UInt32>, Indexing.Lending == MutSlice<Swift.UInt32> {
+    index
+}
+
+/// The object generic code bound by `Neg<Output = i32>` is handed.
+func negatedBy<Negating: NegWitness>(_ value: Negating.Value, _ witness: Negating.Type) -> Negating.Value
+where Negating.Output == Swift.Int32 {
+    value
+}
+
+@Test(.stdLocations) func anObjectOfSliceIndexIsHandedAsItsOwnImplAndDropsWhatItWasMadeOf() throws {
+    let dropped = Box<[Swift.String]>([])
+    let object = DynAuto { () -> Void in dropped.value.append("range") }
+    let ranges = HoldingObject.SliceIndex<
+        DynAuto, ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>, ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>
+    >.self
+    let position = HoldingObject.SliceIndex<
+        DynAuto, ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>, Swift.UInt32, MutRef<Swift.UInt32>
+    >.self
+    let handed = indexedBy(indexedBy(object, ranges), position)
+    #expect(dropped.value.isEmpty)
+    handed.drop()
+    #expect(dropped.value == ["range"])
+}
+
+/// An object of a trait of the crate's whose supertrait is an operator, as the object it holds.
+struct Negatable {
+    let base: Swift.Int32
+}
+
+@Test(.stdLocations) func anObjectWhoseTraitHasAnOperatorSupertraitIsHandedAsItself() throws {
+    let object = Negatable(base: 5)
+    #expect(negatedBy(object, HoldingObject.Neg<Negatable, Swift.Int32>.self).base == 5)
+}

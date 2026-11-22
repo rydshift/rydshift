@@ -3,17 +3,17 @@
 /// messages the channel still holds.
 public final class Receiver<T>: @unchecked Sendable {
     // Its one field is a constant; Rust's `Send` bound on `T` is what lets it cross threads.
-    let core: ChannelCore<T>
+    let end: ChannelEnd<T>
 
-    init(_ core: ChannelCore<T>) {
-        self.core = core
+    init(_ end: ChannelEnd<T>) {
+        self.end = end
     }
 
     /// `mpsc::channel`: a channel with no bound, of messages `dropMessage` drops where they have a
     /// destructor.
     public static func channel(_ dropMessage: ((T) -> Void)? = nil) -> (Sender<T>, Receiver<T>) {
         let core = ChannelCore<T>(.list, dropMessage)
-        return (Sender(core), Receiver(core))
+        return (Sender(ChannelEnd(core)), Receiver(ChannelEnd(core)))
     }
 
     /// `mpsc::sync_channel`: a channel of `bound` messages, or, of none, one whose every send
@@ -22,12 +22,12 @@ public final class Receiver<T>: @unchecked Sendable {
         -> (SyncSender<T>, Receiver<T>)
     {
         let core = ChannelCore<T>(bound == 0 ? .zero : .array(bound), dropMessage)
-        return (SyncSender(core), Receiver(core))
+        return (SyncSender(ChannelEnd(core)), Receiver(ChannelEnd(core)))
     }
 
     /// `Receiver::recv`: waits for a message while a sender is left.
     public func recv() -> RustResult<T, RecvError> {
-        switch core.receive(core.waitForever) {
+        switch end.receive(.forever) {
         case .received(let message): return .ok(message)
         // A receive that waits as long as it must ends only with a message or without senders.
         case .disconnected, .unready: return .err(RecvError())
@@ -36,7 +36,7 @@ public final class Receiver<T>: @unchecked Sendable {
 
     /// `Receiver::try_recv`.
     public func tryRecv() -> RustResult<T, TryRecvError> {
-        switch core.receive(core.waitNever) {
+        switch end.receive(.never) {
         case .received(let message): return .ok(message)
         case .disconnected: return .err(.Disconnected)
         case .unready: return .err(.Empty)
@@ -51,7 +51,7 @@ public final class Receiver<T>: @unchecked Sendable {
             case .err: return .err(.Disconnected)
             }
         }
-        switch core.receive({ () -> Swift.Bool in core.waitUntil(deadline) }) {
+        switch end.receiveUntil(deadline) {
         case .received(let message): return .ok(message)
         case .disconnected: return .err(.Disconnected)
         case .unready: return .err(.Timeout)
@@ -75,7 +75,7 @@ public final class Receiver<T>: @unchecked Sendable {
 
     /// The drop: every send that waits ends, and what the channel holds is dropped.
     public func drop() {
-        core.releaseReceiver()
+        end.releaseReceiver()
     }
 
     public enum Debug: DebugWitness {

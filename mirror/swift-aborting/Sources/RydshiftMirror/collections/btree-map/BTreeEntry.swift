@@ -7,7 +7,7 @@ public final class BTreeEntry<K, V> {
     /// The pair of an occupied entry, which a vacant one's `insert_entry` makes.
     var kv: TreeHandle<K, V>?
     /// Where a vacant entry inserts; nil where the map has no tree yet.
-    let edge: TreeHandle<K, V>?
+    var edge: TreeHandle<K, V>?
 
     init(_ map: BTreeMap<K, V>, _ given: K, _ kv: TreeHandle<K, V>?, _ edge: TreeHandle<K, V>?) {
         self.map = map

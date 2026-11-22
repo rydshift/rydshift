@@ -230,3 +230,20 @@ public enum RecvTimeoutError: Equatable, Sendable {
     public typealias Copy = Copied<RecvTimeoutError>
     public typealias PartialEq = Primitive<RecvTimeoutError>
 }
+
+extension SendError {
+    /// `SendError<T>` as generic code that holds the message otherwise holds it.
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> SendError<Other> {
+        SendError<Other>(try crossing(_0))
+    }
+}
+
+extension TrySendError {
+    /// `TrySendError<T>` as generic code that holds the message otherwise holds it.
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> TrySendError<Other> {
+        switch self {
+        case .Full(let message): .Full(try crossing(message))
+        case .Disconnected(let message): .Disconnected(try crossing(message))
+        }
+    }
+}

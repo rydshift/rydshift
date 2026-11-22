@@ -109,7 +109,7 @@ extension BTreeMap {
 }
 
 /// What drops a value as generic code holds it: `dropping` of it crossed back, if anything drops.
-private func crossedDrop<V, Crossed>(
+func crossedDrop<V, Crossed>(
     _ dropping: ((V) -> Void)?, _ back: @escaping (Crossed) -> V
 ) -> ((Crossed) -> Void)? {
     guard let dropping else { return nil }
@@ -240,5 +240,25 @@ extension BinaryHeap {
             { (value: Other, other: Other, location: Location) in le(back(value), back(other), location) },
             { (value: Other, other: Other, location: Location) in ge(back(value), back(other), location) },
             { (value: Other, other: Other, location: Location) in lt(back(value), back(other), location) })
+    }
+}
+
+extension LazyCell {
+    /// `LazyCell<T, F>` or `LazyLock<T, F>` as generic code holds it: its value crossed, and one not
+    /// yet made made by forcing this cell, which then holds it too, and dropping what this cell's
+    /// closure owns where it is dropped unforced.
+    public func crossed<Other>(_ crossing: @escaping (T) -> Other) -> LazyCell<Other> {
+        switch state {
+        case .initialized(let value):
+            return LazyCell<Other>(state: .initialized(crossing(value)), kind: kind)
+        case .poisoned:
+            return LazyCell<Other>(state: .poisoned, kind: kind)
+        case .uninit(let maker):
+            let forced = { () -> Other in crossing(self.force()) }
+            let made = maker.owning.map { (owning: Owning<T>) in
+                CellMaker<Other>(owning.adapted { (_: Owning<T>) in forced })
+            }
+            return LazyCell<Other>(made ?? CellMaker<Other>(forced), kind: kind)
+        }
     }
 }

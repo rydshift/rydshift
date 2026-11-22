@@ -9,6 +9,8 @@ public final class BinaryHeap<T> {
     var le: (T, T, Location) -> Swift.Bool
     var ge: (T, T, Location) -> Swift.Bool
     var lt: (T, T, Location) -> Swift.Bool
+    /// The heap a copy lent to generic code was made of, whose guard one the copy gave back is.
+    var origin: AnyObject?
 
     /// The vector's elements, changed in place.
     public var values: [T] {

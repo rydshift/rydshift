@@ -116,7 +116,7 @@ extension ValueRange {
 }
 
 extension ValueRangeInclusive {
-    /// Only an iterator exhausts a range, so its end is always held.
+    /// One an iterator exhausted holds its end no longer.
     public enum RangeBounds: RangeBoundsWitness {
         public typealias Value = ValueRangeInclusive<T>
         public typealias Bounded = T
@@ -126,7 +126,7 @@ extension ValueRangeInclusive {
         }
 
         public static func endBound(_ range: ValueRangeInclusive<T>) -> Bound<T> {
-            .Included(range.end)
+            range.exhausted ? .Excluded(range.end) : .Included(range.end)
         }
     }
 }

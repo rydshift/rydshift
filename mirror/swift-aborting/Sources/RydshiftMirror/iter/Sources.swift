@@ -291,11 +291,21 @@ public final class RepeatN<Item>: Iter<Item> {
         self.clone = clone
     }
 
-    /// A clone's: `value`, as many times as `original` has left.
-    init(holding value: Item?, as original: RepeatN<Item>) {
+    /// `Default`'s, which holds nothing and so never clones.
+    convenience init(empty: ()) {
+        self.init(holding: nil, remaining: 0, clone: { (held: Item) -> Item in held })
+    }
+
+    /// `value`, held or not, as many times as `remaining` says, each a clone made by `clone`.
+    init(holding value: Item?, remaining: Swift.UInt, clone: @escaping (Item) -> Item) {
         self.value = value
-        remaining = original.remaining
-        clone = original.clone
+        self.remaining = remaining
+        self.clone = clone
+    }
+
+    /// A clone's: `value`, as many times as `original` has left.
+    convenience init(holding value: Item?, as original: RepeatN<Item>) {
+        self.init(holding: value, remaining: original.remaining, clone: original.clone)
     }
 
     /// The value, which it no longer holds.
