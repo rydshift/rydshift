@@ -2,10 +2,12 @@
 //! The size and alignment of what trait objects of the standard library's traits were made of,
 //! read through the object, behind a reference and a box, and in generic code that takes the
 //! object unsized: formatting, comparison, view, dereference, index, writer, hasher, error,
-//! `Any` and compound assignment objects, and errors boxed by conversions and the payloads of
+//! `Any` and compound assignment objects, errors boxed by conversions, errors of text boxed of a
+//! `str` and a `Cow` by `?`, `into`, `From`, a bound and `io::Error`, and the payloads of
 //! `panic_any` and of a panic's message.
 
 use std::any::Any;
+use std::borrow::Cow;
 use std::collections::hash_map::DefaultHasher;
 use std::error::Error;
 use std::fmt::{self, Debug, Display, LowerHex};
@@ -128,10 +130,46 @@ fn conversions() {
     );
 }
 
+fn boxed<E: Into<Box<dyn Error>>>(error: E) -> Box<dyn Error> {
+    error.into()
+}
+
+fn questioned(text: Cow<'static, str>) -> Result<u8, Box<dyn Error>> {
+    let value: u8 = Err(text)?;
+    Ok(value)
+}
+
+/// The standard library's error of text is as large as the `String` it holds, whatever text it
+/// was made of.
+#[expect(
+    clippy::io_other_error,
+    reason = "the fixture makes an error of text by `io::Error::new`"
+)]
+fn text_errors() {
+    let lent: Box<dyn Error> = "lent".into();
+    println!("{:?} {}", measured(&*lent), lent);
+    let shared: Box<dyn Error + Send + Sync> = Box::from("shared");
+    println!("{:?} {}", measured(&*shared), shared);
+    let borrowed = boxed(Cow::Borrowed("borrowed"));
+    println!("{:?} {}", measured(&*borrowed), borrowed);
+    let owned: Box<dyn Error> = Box::from(Cow::<str>::Owned(String::from("owned")));
+    println!("{:?} {}", measured(&*owned), owned);
+    if let Err(questioned) = questioned(Cow::Borrowed("questioned")) {
+        println!("{:?} {}", measured(&*questioned), questioned);
+    }
+    let generic = boxed("generic");
+    println!("{:?} {:?}", measured(&*generic), generic);
+    let io = std::io::Error::new(std::io::ErrorKind::Other, "io");
+    println!("{io} {:?}", io.kind());
+    let other = std::io::Error::other(Cow::Borrowed("other"));
+    println!("{other} {:?}", other.kind());
+}
+
 pub fn main() {
     formatting();
     comparisons_and_views();
     writers_and_hashers();
     errors_and_any();
     conversions();
+    text_errors();
 }
