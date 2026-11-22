@@ -28,10 +28,11 @@ use self::support::{
 use super::callables::callable_requirement;
 use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirement};
 use super::shape::{
-    Formatted, Inherited, ObjectMethod, ObjectShape, fixing, inherited_object, opened_object,
+    Formatted, Inherited, ObjectMember, ObjectMethod, ObjectShape, fixing, inherited_object,
+    opened_object,
 };
 use super::standard_kinds::Standard;
-use super::viewed::ReachedStandard;
+use super::viewed::{ReachedStandard, ViewForm};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::inout::requirement_place;
@@ -306,9 +307,14 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for supertrait in &shape.supertraits {
             if let Inherited::Standard(standard) = supertrait.inherited {
-                members.push(Declaration::Function(self.viewed_requirement_declaration(
-                    shape, supertrait, standard, opened, place,
-                )?));
+                for form in [ViewForm::Fixed, ViewForm::Erased] {
+                    members.extend(
+                        self.viewed_requirement_declaration(
+                            shape, supertrait, standard, opened, form, place,
+                        )?
+                        .map(Declaration::Function),
+                    );
+                }
             }
         }
         if let Some(item) = iterator::item(shape) {
@@ -408,11 +414,21 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
+        // A parameter the trait takes as a function is what its protocol writes, which the impl's
+        // bounds give of it whatever the impl fixes it at.
+        let erased_parameters = self.erased_trait_parameters(shape);
         for associated in &shape.associated {
-            let ty = associated
-                .witness_path
-                .iter()
-                .fold(witness.clone(), |ty, member| ty.member(member, Vec::new()));
+            let ty = match &associated.id {
+                ObjectMember::Parameter(_, parameter) if erased_parameters.contains(parameter) => {
+                    self.in_trait_scope(shape, || {
+                        self.swift_type(&Type::Parameter(parameter.clone()), Some(place))
+                    })?
+                }
+                ObjectMember::Parameter(..) | ObjectMember::Associated(_) => associated
+                    .witness_path
+                    .iter()
+                    .fold(witness.clone(), |ty, member| ty.member(member, Vec::new())),
+            };
             members.push(Declaration::TypeAlias {
                 name: associated.name.clone(),
                 ty,

@@ -21,6 +21,7 @@ use crate::items::inout::requirement_place;
 use crate::items::objects::holding::held_iterator_generic;
 use crate::items::objects::shape::{Inherited, ObjectShape, Receiver, fixing, formatted_bound};
 use crate::items::objects::supertrait_witness_name;
+use crate::items::objects::viewed::ViewForm;
 use crate::items::objects::vtable_witness::iterating_object;
 use crate::items::objects::{ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
 use crate::items::shims::requirement_shim;
@@ -180,7 +181,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 && let TraitId::Std(asked) = bound.trait_id
             {
                 // The runtime's impl of the supertrait, through the namespace's view of the
-                // object as the runtime's object of it.
+                // object as the runtime's object of it, as the trait's protocol writes it.
                 let reached = self.reached_standards(owner, &opened, place)?;
                 let Some(entry) = reached.iter().find(|entry| {
                     entry.declaring == shape.symbol && entry.witness == supertrait.witness
@@ -189,12 +190,12 @@ impl<'ir> SwiftCodegen<'ir> {
                     return None;
                 };
                 let view = SwiftType::Named {
-                    path: vec![entry.view()],
+                    path: vec![entry.view(ViewForm::Erased)],
                     arguments: associated_arguments.clone(),
                 };
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),
-                    ty: self.viewed_witness(entry, asked, view, place)?,
+                    ty: self.viewed_witness(entry, asked, view, ViewForm::Erased, place)?,
                 });
             } else if let Some(supertrait) = shape
                 .supertraits

@@ -68,6 +68,17 @@ pub(super) fn view_name(trait_name: &str, witness: &str) -> String {
     format!("View_{trait_name}_{witness}")
 }
 
+/// How a trait object writes the runtime's object of a supertrait of the standard library's
+/// whose types name a parameter the trait takes as a function (`declaration/erased.rs`).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum ViewForm {
+    /// At the types the object fixes, as generic code bound by the supertrait at those types, a
+    /// call of its methods and an upcast to its object take it.
+    Fixed,
+    /// As the trait's protocol writes it, which the object's witness of the trait gives.
+    Erased,
+}
+
 /// A supertrait of the standard library's a trait object views the value it was made of as,
 /// which its trait has directly or through supertraits of the crate's.
 pub(super) struct ReachedStandard {
@@ -83,15 +94,27 @@ pub(super) struct ReachedStandard {
     pub(super) trait_id: TraitId,
     /// The runtime's object of it, at the types of the object it was reached from.
     pub(super) object: TraitObject,
+    /// The same as the declaring trait's protocol writes it, where it names a parameter that
+    /// trait takes as a function.
+    pub(super) erased: Option<TraitObject>,
 }
 
 impl ReachedStandard {
-    pub(super) fn requirement(&self) -> String {
-        viewed_requirement(&self.trait_name, &self.witness)
+    pub(super) fn requirement(&self, form: ViewForm) -> String {
+        viewed_requirement(&self.trait_name, &self.form_witness(form))
     }
 
-    pub(super) fn view(&self) -> String {
-        view_name(&self.trait_name, &self.witness)
+    pub(super) fn view(&self, form: ViewForm) -> String {
+        view_name(&self.trait_name, &self.form_witness(form))
+    }
+
+    /// The bound the requirement and the view of `form` are named for: the erased form's apart
+    /// where it differs.
+    fn form_witness(&self, form: ViewForm) -> String {
+        match (form, &self.erased) {
+            (ViewForm::Erased, Some(_)) => erased_witness(&self.witness),
+            (ViewForm::Erased | ViewForm::Fixed, _) => self.witness.clone(),
+        }
     }
 
     /// The generic of each conformer that is the value's impl of the `PartialEq` a `PartialOrd`
@@ -101,7 +124,74 @@ impl ReachedStandard {
     }
 }
 
+/// The bound a requirement or a view of the erased form is named for, of the bound `witness`.
+pub(super) fn erased_witness(witness: &str) -> String {
+    format!("Erased{witness}")
+}
+
 impl SwiftCodegen<'_> {
+    /// The runtime's object of `supertrait`, one `shape`'s trait has, as the trait's protocol
+    /// writes it at `object`: each type fixed but a parameter the trait takes as a function, which
+    /// `in_trait_scope` writes. None where it names no such parameter, as it is then the object
+    /// at the types the object fixes.
+    pub(super) fn erased_supertrait_object(
+        &self,
+        shape: &ObjectShape<'_>,
+        supertrait: &ObjectSupertrait,
+        object: &TraitObject,
+    ) -> Option<TraitObject> {
+        let fixed = self.standard_supertrait_object(shape, supertrait, object);
+        // A dereference's target the trait binds is what it binds it to, as its protocol writes.
+        let associated = fixed
+            .associated
+            .iter()
+            .map(|(id, ty)| {
+                let bound = shape.associated.iter().find_map(|member| {
+                    (member.id == ObjectMember::Associated(id.clone()))
+                        .then_some(member.bound.as_ref())
+                        .flatten()
+                });
+                let erased = bound.map_or_else(
+                    || ty.clone(),
+                    |bound| self.object_fixed(shape, bound, object),
+                );
+                (id.clone(), erased)
+            })
+            .collect();
+        let erased = TraitObject {
+            trait_id: fixed.trait_id,
+            arguments: supertrait
+                .trait_ref
+                .arguments
+                .iter()
+                .map(|argument| self.object_fixed(shape, argument, object))
+                .collect(),
+            associated,
+        };
+        (erased != fixed).then_some(erased)
+    }
+
+    /// The Swift type of the runtime's object `reached` is in `form`: the erased one written as
+    /// the declaring trait's protocol writes it.
+    pub(super) fn reached_object_type(
+        &self,
+        reached: &ReachedStandard,
+        form: ViewForm,
+        place: SpanId,
+    ) -> Option<SwiftType> {
+        match (form, &reached.erased) {
+            (ViewForm::Erased, Some(erased)) => {
+                let declaring = self.object_shape_at(reached.declaring, Some(place))?;
+                self.in_trait_scope(&declaring, || {
+                    self.standard_object_type(reached.standard, erased, Some(place))
+                })
+            }
+            (ViewForm::Erased | ViewForm::Fixed, _) => {
+                self.standard_object_type(reached.standard, &reached.object, Some(place))
+            }
+        }
+    }
+
     /// The runtime's object of `supertrait`, one `shape`'s trait has, at the types `object`, an
     /// object of the trait, fixes.
     pub(super) fn standard_supertrait_object(
@@ -175,6 +265,7 @@ impl SwiftCodegen<'_> {
                         standard,
                         trait_id: supertrait.trait_ref.trait_id,
                         object: self.standard_supertrait_object(shape, supertrait, object),
+                        erased: self.erased_supertrait_object(shape, supertrait, object),
                     });
                 }
                 Inherited::User(symbol) => {
@@ -198,13 +289,13 @@ impl SwiftCodegen<'_> {
         Some(())
     }
 
-    /// The impl the runtime's object of `standard`, `object`, has of `asked`: its trait, or a
-    /// supertrait it stands on.
+    /// The impl the runtime's object of `standard`, of the Swift type `object`, has of `asked`:
+    /// its trait, or a supertrait it stands on.
     pub(super) fn standard_inner_witness(
         &self,
         standard: Standard,
         asked: StdTrait,
-        object: &TraitObject,
+        object: SwiftType,
         span: SpanId,
     ) -> Option<SwiftType> {
         let member = match standard {
@@ -252,19 +343,17 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        Some(
-            self.standard_object_type(standard, object, Some(span))?
-                .member(member, Vec::new()),
-        )
+        Some(object.member(member, Vec::new()))
     }
 
     /// The runtime's witness of `asked` of an object of `owner`'s trait, `object`, which views
-    /// the value it was made of as `reached`.
+    /// the value it was made of as `reached`, in `form`, through `view`.
     pub(super) fn viewed_witness(
         &self,
         reached: &ReachedStandard,
         asked: StdTrait,
         view: SwiftType,
+        form: ViewForm,
         span: SpanId,
     ) -> Option<SwiftType> {
         let Some(viewed) = viewed_of(asked) else {
@@ -274,7 +363,8 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        let inner = self.standard_inner_witness(reached.standard, asked, &reached.object, span)?;
+        let object = self.reached_object_type(reached, form, span)?;
+        let inner = self.standard_inner_witness(reached.standard, asked, object, span)?;
         Some(Runtime::Viewed(viewed).ty(vec![view, inner]))
     }
 
@@ -308,10 +398,16 @@ impl SwiftCodegen<'_> {
             return Some(None);
         };
         let view = self.object_namespace_type(owner, Some(span))?.member(
-            &entry.view(),
+            &entry.view(ViewForm::Fixed),
             self.object_arguments(&shape, object, Some(span))?,
         );
-        Some(Some(self.viewed_witness(entry, asked, view, span)?))
+        Some(Some(self.viewed_witness(
+            entry,
+            asked,
+            view,
+            ViewForm::Fixed,
+            span,
+        )?))
     }
 }
 

@@ -12,7 +12,7 @@ use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::objects::shape::{ObjectShape, ObjectSupertrait, Receiver};
 use crate::items::objects::standard_kinds::Standard;
-use crate::items::objects::viewed::viewed_requirement;
+use crate::items::objects::viewed::{ViewForm, erased_witness, viewed_requirement};
 use crate::runtime::thrown::panics;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{
@@ -25,33 +25,55 @@ const VIEWED_OBJECT: &str = "ViewedObject";
 
 impl SwiftCodegen<'_> {
     /// The object protocol's requirement that gives the runtime's object of `supertrait`, of
-    /// `standard`, one `shape`'s trait has, of an object `opened`.
+    /// `standard`, one `shape`'s trait has, of an object `opened`, in `form`: none in the erased
+    /// form where it is the fixed one.
     pub(super) fn viewed_requirement_declaration(
         &self,
         shape: &ObjectShape<'_>,
         supertrait: &ObjectSupertrait,
         standard: Standard,
         opened: &TraitObject,
+        form: ViewForm,
         place: SpanId,
-    ) -> Option<SwiftFunction> {
+    ) -> Option<Option<SwiftFunction>> {
         let trait_name = self.symbol_name(shape.symbol)?;
-        let object = self.standard_supertrait_object(shape, supertrait, opened);
-        Some(SwiftFunction {
-            name: viewed_requirement(&trait_name, &supertrait.witness),
+        let (witness, output) = match form {
+            ViewForm::Fixed => {
+                let object = self.standard_supertrait_object(shape, supertrait, opened);
+                (
+                    supertrait.witness.clone(),
+                    self.standard_object_type(standard, &object, Some(place))?,
+                )
+            }
+            ViewForm::Erased => {
+                let Some(erased) = self.erased_supertrait_object(shape, supertrait, opened) else {
+                    return Some(None);
+                };
+                (
+                    erased_witness(&supertrait.witness),
+                    self.in_trait_scope(shape, || {
+                        self.standard_object_type(standard, &erased, Some(place))
+                    })?,
+                )
+            }
+        };
+        Some(Some(SwiftFunction {
+            name: viewed_requirement(&trait_name, &witness),
             is_static: false,
             generics: Vec::new(),
             params: Vec::new(),
             throws: None,
-            output: self.standard_object_type(standard, &object, Some(place))?,
+            output,
             requirements: Vec::new(),
             body: None,
-        })
+        }))
     }
 
     /// The implementation `conformer` declares of that requirement: the runtime's object over the
     /// value it holds, where that value is, by `witness`, the impl of the supertrait the value's
     /// impl stands on. It drops the value as the object does, where it is upcast from an owning
-    /// one.
+    /// one. Both forms are the same object, as a conformer holds a parameter the trait takes as a
+    /// function as the trait's protocol writes it.
     pub(super) fn viewed_implementation(
         &self,
         shape: &ObjectShape<'_>,
@@ -59,14 +81,19 @@ impl SwiftCodegen<'_> {
         standard: Standard,
         conformer: &Conformer<'_>,
         witness: SwiftType,
-    ) -> Option<SwiftFunction> {
-        let mut function = self.viewed_requirement_declaration(
+        form: ViewForm,
+    ) -> Option<Option<SwiftFunction>> {
+        let Some(mut function) = self.viewed_requirement_declaration(
             shape,
             supertrait,
             standard,
             conformer.opened,
+            form,
             conformer.place,
-        )?;
+        )?
+        else {
+            return Some(None);
+        };
         let holder = conformer.holder;
         let value = Expression::SelfValue.member(VALUE_FIELD);
         let glue = Expression::SelfValue.member(GLUE);
@@ -154,12 +181,12 @@ impl SwiftCodegen<'_> {
             }
         };
         function.body = Some(vec![Statement::Return(Some(made))]);
-        Some(function)
+        Some(Some(function))
     }
 
     /// The namespace's view of an object of `shape`, `object` of `opened`, as each supertrait of
-    /// the standard library's it views the value as: generic at the types the object fixes, as its
-    /// formatting witnesses are.
+    /// the standard library's it views the value as, in each form: generic at the types the object
+    /// fixes, as its formatting witnesses are.
     pub(super) fn object_views(
         &self,
         shape: &ObjectShape<'_>,
@@ -177,38 +204,42 @@ impl SwiftCodegen<'_> {
             .collect();
         let mut views = Vec::new();
         for reached in self.reached_standards(shape, opened, place)? {
-            let viewed =
-                self.standard_object_type(reached.standard, &reached.object, Some(place))?;
-            views.push(Declaration::Witness {
-                name: reached.view(),
-                generics: generics.clone(),
-                conforms: vec![Runtime::Viewed(Viewed::ObjectView).ty(Vec::new())],
-                requirements: Vec::new(),
-                members: vec![
-                    Declaration::TypeAlias {
-                        name: VALUE.to_owned(),
-                        ty: object.clone(),
-                    },
-                    Declaration::TypeAlias {
-                        name: VIEWED_OBJECT.to_owned(),
-                        ty: viewed.clone(),
-                    },
-                    Declaration::Function(SwiftFunction {
-                        name: "view".to_owned(),
-                        is_static: true,
-                        generics: Vec::new(),
-                        params: vec![param("object", object.clone())],
-                        throws: None,
-                        output: viewed,
-                        requirements: Vec::new(),
-                        body: Some(vec![Statement::Return(Some(
-                            Expression::name("object")
-                                .member(&reached.requirement())
-                                .call(Vec::new()),
-                        ))]),
-                    }),
-                ],
-            });
+            for form in [ViewForm::Fixed, ViewForm::Erased] {
+                if form == ViewForm::Erased && reached.erased.is_none() {
+                    continue;
+                }
+                let viewed = self.reached_object_type(&reached, form, place)?;
+                views.push(Declaration::Witness {
+                    name: reached.view(form),
+                    generics: generics.clone(),
+                    conforms: vec![Runtime::Viewed(Viewed::ObjectView).ty(Vec::new())],
+                    requirements: Vec::new(),
+                    members: vec![
+                        Declaration::TypeAlias {
+                            name: VALUE.to_owned(),
+                            ty: object.clone(),
+                        },
+                        Declaration::TypeAlias {
+                            name: VIEWED_OBJECT.to_owned(),
+                            ty: viewed.clone(),
+                        },
+                        Declaration::Function(SwiftFunction {
+                            name: "view".to_owned(),
+                            is_static: true,
+                            generics: Vec::new(),
+                            params: vec![param("object", object.clone())],
+                            throws: None,
+                            output: viewed,
+                            requirements: Vec::new(),
+                            body: Some(vec![Statement::Return(Some(
+                                Expression::name("object")
+                                    .member(&reached.requirement(form))
+                                    .call(Vec::new()),
+                            ))]),
+                        }),
+                    ],
+                });
+            }
         }
         Some(views)
     }

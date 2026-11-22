@@ -30,6 +30,7 @@ use crate::items::objects::ERROR_SOURCE;
 use crate::items::objects::callables::callable_requirement;
 use crate::items::objects::layout::layout_requirement;
 use crate::items::objects::shape::{Inherited, ObjectShape, inherited_object, opened_object};
+use crate::items::objects::viewed::ViewForm;
 use crate::paths;
 use crate::runtime::thrown::panic_type;
 use crate::swift::{Declaration, Expression, Generic, Requirement, Type as SwiftType};
@@ -318,14 +319,37 @@ impl<'ir> SwiftCodegen<'ir> {
                             .push(Declaration::Function(forwarded(error_source_requirement())));
                     }
                 }
+                // The view at the types the object fixes crosses the original's, and the one the
+                // trait's protocol writes is the original's, as both sides write it alike.
                 Inherited::Standard(standard) => {
-                    let viewed = self.viewed_requirement_declaration(
-                        shape, supertrait, standard, opened, span,
-                    )?;
-                    if declared.seen.insert(viewed.name.clone()) {
-                        let object = self.standard_supertrait_object(shape, supertrait, opened);
-                        let function = self.crossed_viewed(viewed, object, declared);
-                        declared.functions.push(Declaration::Function(function));
+                    let Some(viewed) = self.viewed_requirement_declaration(
+                        shape,
+                        supertrait,
+                        standard,
+                        opened,
+                        ViewForm::Fixed,
+                        span,
+                    )?
+                    else {
+                        continue;
+                    };
+                    if !declared.seen.insert(viewed.name.clone()) {
+                        continue;
+                    }
+                    let object = self.standard_supertrait_object(shape, supertrait, opened);
+                    let function = self.crossed_viewed(viewed, object, declared);
+                    declared.functions.push(Declaration::Function(function));
+                    if let Some(erased) = self.viewed_requirement_declaration(
+                        shape,
+                        supertrait,
+                        standard,
+                        opened,
+                        ViewForm::Erased,
+                        span,
+                    )? {
+                        declared
+                            .functions
+                            .push(Declaration::Function(forwarded(erased)));
                     }
                 }
                 // A held supertrait's methods take the value by value, which no object is called
