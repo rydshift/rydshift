@@ -215,7 +215,7 @@ impl Crates<'_> {
         }
         let name = own.name.clone();
         let source_files = own.source_files.clone();
-        let payload_identities = own.payload_identities;
+        let payload_identities = own.payload_identities.clone();
         let origin = own.origin.clone();
         let decisions = own.decisions.clone();
         let program = own.program.clone();

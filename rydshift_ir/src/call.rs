@@ -333,11 +333,13 @@ impl TypeIdentity {
 }
 
 /// The identities of the types the runtime makes a panic's payload of, which the program's
-/// build hands the runtime.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+/// build hands the runtime, and their layouts on the target, which the payload's object keeps.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct PayloadIdentities {
     pub static_str: TypeIdentity,
     pub string: TypeIdentity,
+    pub static_str_layout: super::layout::TypeLayout,
+    pub string_layout: super::layout::TypeLayout,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

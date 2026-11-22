@@ -11,7 +11,7 @@ use crate::resolve::Resolver;
 
 impl<'tcx> Resolver<'tcx> {
     /// The layout of `ty`, a type `owner` knows, laid out in `typing_env`.
-    pub(super) fn type_layout(
+    pub(in crate::resolve) fn type_layout(
         &self,
         owner: DefId,
         typing_env: TypingEnv<'tcx>,

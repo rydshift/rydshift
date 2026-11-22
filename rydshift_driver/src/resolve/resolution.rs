@@ -146,7 +146,7 @@ pub fn resolve_crate<'tcx>(
     let program = resolver.program();
     let integer_sites = resolver.integer_sites.take().into_iter().collect();
     let std_source = super::std_locations::resolve(&resolver);
-    let payload_identities = super::std_locations::payload_identities(tcx);
+    let payload_identities = super::std_locations::payload_identities(&resolver);
     let crossing_closures = resolver.crossing_closure_spans();
     let spans = resolver.spans.into_inner();
     let source_files = spans.source_files().to_vec();

@@ -8,8 +8,8 @@
 
 use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::CRATE_DEF_ID;
-use rustc_middle::ty::{Ty, TyCtxt};
-use rustc_span::RemapPathScopeComponents;
+use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
+use rustc_span::{DUMMY_SP, RemapPathScopeComponents};
 use rydshift_ir::call::{PayloadIdentities, TypeIdentity};
 use rydshift_ir::std_sites::COMMIT;
 
@@ -44,16 +44,28 @@ pub(super) fn resolve(resolver: &Resolver<'_>) -> Option<String> {
 }
 
 /// rustc's identities of `&'static str` and `String`, the types the runtime makes a panic's
-/// payload of, where the crate reaches `String`.
-pub(super) fn payload_identities(tcx: TyCtxt<'_>) -> Option<PayloadIdentities> {
+/// payload of, where the crate reaches `String`, and their layouts on the target.
+pub(super) fn payload_identities(resolver: &Resolver<'_>) -> Option<PayloadIdentities> {
+    let tcx = resolver.tcx;
     let string = tcx.lang_items().get(LangItem::String)?;
     let string = tcx
         .type_of(string)
         .instantiate_identity()
         .skip_normalization();
+    let static_str = Ty::new_static_str(tcx);
+    let laid_out = |ty| {
+        resolver.type_layout(
+            CRATE_DEF_ID.to_def_id(),
+            TypingEnv::fully_monomorphized(),
+            ty,
+            DUMMY_SP,
+        )
+    };
     Some(PayloadIdentities {
-        static_str: TypeIdentity(tcx.type_id_hash(Ty::new_static_str(tcx)).as_u128()),
+        static_str: TypeIdentity(tcx.type_id_hash(static_str).as_u128()),
         string: TypeIdentity(tcx.type_id_hash(string).as_u128()),
+        static_str_layout: laid_out(static_str)?,
+        string_layout: laid_out(string)?,
     })
 }
 

@@ -139,7 +139,7 @@ impl SwiftCodegen<'_> {
             },
         ];
         // The payloads' identities, which the crate has where it reaches `String`.
-        if let Some(identities) = self.context.krate.payload_identities {
+        if let Some(identities) = &self.context.krate.payload_identities {
             let payloads = Expression::TypeName(Runtime::PayloadIdentities.ty(Vec::new()))
                 .call_with(vec![
                     Argument {

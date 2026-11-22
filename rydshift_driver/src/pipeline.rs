@@ -259,7 +259,7 @@ impl Resolved<'_> {
             key: self.krate.key,
             name: &self.krate.name,
             source_files: &self.krate.source_files,
-            payload_identities: self.krate.payload_identities,
+            payload_identities: self.krate.payload_identities.clone(),
             origin: &self.krate.origin,
             decisions: &self.krate.decisions,
             program: &self.krate.program,
