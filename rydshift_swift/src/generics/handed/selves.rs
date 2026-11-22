@@ -18,6 +18,7 @@ use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use crate::types::parameter;
+use crate::types::substituted::substituted;
 
 /// The proof of `target` among `proof` and the proofs of its supertraits, as an impl proves a
 /// trait a bound of it reaches.
@@ -29,6 +30,19 @@ fn proved<'proof>(proof: &'proof Proof, target: &TraitRef) -> Option<&'proof Pro
         .supertraits
         .iter()
         .find_map(|supertrait| proved(supertrait, target))
+}
+
+/// The proof of `target` itself among `proof` and the proofs it stands on, of its supertraits and
+/// of its impl's bounds: each selects the one impl of `target` there is.
+fn proved_as<'proof>(proof: &'proof Proof, target: &TraitRef) -> Option<&'proof Proof> {
+    if proof.trait_ref == *target {
+        return Some(proof);
+    }
+    proof
+        .supertraits
+        .iter()
+        .chain(proof.nested.iter())
+        .find_map(|inner| proved_as(inner, target))
 }
 
 /// Each type parameter `instantiation` holds as another type, with the glue of what it holds.
@@ -255,6 +269,59 @@ impl SwiftCodegen<'_> {
             }
         };
         Some((held, glue))
+    }
+
+    /// Each projection of an associated type of the crate's that `declared`, the callee's types,
+    /// names, as `instantiation` instantiates it, with the type the impl of the crate's one of
+    /// `proofs` selects gives: what a call of an impl's method knows of what the impl's `Self`
+    /// names of its bounds, which the caller has no bound of. A projection the caller's own
+    /// bound proves stays the caller's projection, and one of the standard library's is known
+    /// where it is met.
+    pub(in crate::generics) fn selected_normalized<'declared>(
+        &self,
+        declared: impl Iterator<Item = &'declared Type>,
+        instantiation: &Instantiation,
+        proofs: impl Iterator<Item = &'declared Proof> + Clone,
+        span: SpanId,
+    ) -> Option<Vec<(Type, Type)>> {
+        let mut projections: Vec<Type> = Vec::new();
+        for ty in declared {
+            let (_, named, _) = glue_shape(ty);
+            for projection in named {
+                if !projections.contains(&projection) {
+                    projections.push(projection);
+                }
+            }
+        }
+        let mut normalized = Vec::new();
+        for projection in &projections {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = projection
+            else {
+                continue;
+            };
+            // One generic over parameters of its own is held erased (`crossed/erased.rs`).
+            if self.erased_projection(trait_ref, associated).is_some() {
+                continue;
+            }
+            let instantiated =
+                substituted(projection, &instantiation.params, &instantiation.arguments);
+            let Type::Projection { trait_ref: at, .. } = &instantiated else {
+                continue;
+            };
+            let selected = proofs
+                .clone()
+                .find_map(|proof| proved_as(proof, at.as_ref()));
+            if let Some(selected) = selected
+                && let ProofSource::Local(_) = selected.source
+            {
+                let known = self.given_associated(selected, associated, span)?;
+                normalized.push((instantiated, known));
+            }
+        }
+        Some(normalized)
     }
 
     /// Each projection `implementation`'s `Self` names, as `within` instantiates it, with the
