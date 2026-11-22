@@ -324,7 +324,11 @@ impl SwiftCodegen<'_> {
             // A list's iterators write what they have left as a list, the borrowing ones then how
             // much.
             StdIterator::Borrowing(Lender::LinkedList) => elements("ListIterDebug"),
-            StdIterator::Owning(Owner::LinkedList) => elements("ListIntoIterDebug"),
+            // A list's `IntoIter` is held as the runtime's elements themselves, read as they are.
+            StdIterator::Owning(Owner::LinkedList) => Some(
+                runtime_type(Runtime::Elements, vec![item.clone()])
+                    .member("ListIntoIterDebug", vec![self.debug_part(proof, 0, span)?]),
+            ),
             StdIterator::Borrowing(Lender::BinaryHeap) => elements("SliceIterDebug"),
             StdIterator::Owning(Owner::VecDeque | Owner::BinaryHeap) => {
                 elements("VecIntoIterDebug")
