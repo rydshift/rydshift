@@ -185,11 +185,12 @@ impl<'ir> SwiftCodegen<'ir> {
         let parent = match member {
             Member::Module => None,
             Member::Inherent(parent) => {
-                // The impl's type parameters its type does not hold in their places.
+                // The impl's type parameters its type does not hold in their places, but those it
+                // takes as functions.
                 let mut declared: Vec<Generic> = {
                     let unplaced = self.unplaced.borrow();
                     type_params(parent)
-                        .filter(|param| unplaced.contains(&param.id))
+                        .filter(|param| unplaced.contains(&param.id) && !self.is_erased(&param.id))
                         .map(|param| Generic {
                             name: self.parameter_name(&param.id),
                             conforms: None,
