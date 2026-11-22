@@ -1,5 +1,6 @@
 //! Resolved calls.
 
+mod references;
 mod type_arguments;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -7,7 +8,7 @@ use oxc_span::SPAN;
 use rydshift_ir::call::{Call, CallItem, ProofSource, StdTraitMethodName, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -16,7 +17,6 @@ use super::super::format::StdCall;
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
 use super::super::names::value_case;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::trait_records::TraitMethod;
 use super::program_callables::Called;
 use super::trait_calls::OwnArguments;
@@ -89,62 +89,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js
                         .call_typed(self.symbol(*symbol, span), type_arguments, values)
                 };
-                // Generic code hands back whatever reference it holds. This caller keeps a
-                // value of the type it chose as a `Ref` or as the object itself, and takes the
-                // one it keeps.
-                let adapted = self
-                    .index
-                    .function(*symbol)
-                    .filter(|callee| self.generic_reference(&callee.function.output))
-                    .and_then(|_| match output {
-                        Type::Reference {
-                            mutable: true,
-                            pointee,
-                        } if !matches!(
-                            pointee.as_ref(),
-                            Type::Parameter(_) | Type::Projection { .. }
-                        ) =>
-                        {
-                            if self.reference_is_boxed(pointee) {
-                                Some(RuntimeValue::AsRef)
-                            } else if matches!(
-                                pointee.peel_references(),
-                                Type::Std(
-                                    StdType::Ref
-                                        | StdType::RefMut
-                                        | StdType::MutexGuard
-                                        | StdType::RwLockReadGuard
-                                        | StdType::RwLockWriteGuard
-                                        | StdType::PeekMut,
-                                    _
-                                )
-                            ) {
-                                None
-                            } else {
-                                Some(RuntimeValue::Deref)
-                            }
-                        }
-                        Type::Reference { .. }
-                        | Type::Unit
-                        | Type::Never
-                        | Type::Bool
-                        | Type::Char
-                        | Type::Str
-                        | Type::Int(_)
-                        | Type::Float(_)
-                        | Type::Tuple(_)
-                        | Type::Array { .. }
-                        | Type::Slice(_)
-                        | Type::Function { .. }
-                        | Type::TraitObject(_)
-                        | Type::Host(_)
-                        | Type::Adt(..)
-                        | Type::Std(_, _)
-                        | Type::Parameter(_)
-                        | Type::Projection { .. } => None,
-                    });
-                let called = match adapted {
-                    Some(adapter) => self.js.call(self.runtime(adapter), [called]),
+                // Generic code hands back whatever reference it holds, alone or in a tuple.
+                let called = match self.index.function(*symbol) {
+                    Some(callee) => self.adapted_references(called, &callee.function.output, output),
                     None => called,
                 };
                 // What generic code gives back of a value of the program's it took as a function
