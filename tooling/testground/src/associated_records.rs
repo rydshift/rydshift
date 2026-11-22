@@ -1,15 +1,18 @@
 //! Covers: fixtures::associated_default_records, fixtures::associated_through_parameters,
-//! fixtures::associated_standard_bounds, fixtures::associated_held_projections.
+//! fixtures::associated_standard_bounds, fixtures::associated_held_projections,
+//! fixtures::associated_iterated_bounds.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
 //! takes the trait's default and of one that writes its own, by the standard library's traits
-//! beyond cloning and formatting too (`standard.rs`), and one held by a type generic code holds as
-//! the impl of a bound of a parameter holds its `Self` (`held.rs`).
+//! beyond cloning and formatting too (`standard.rs`) and by the iterator traits (`iterated.rs`), and
+//! one held by a type generic code holds as the impl of a bound of a parameter holds its `Self`
+//! (`held.rs`).
 
 use std::fmt::Debug;
 
 mod held;
+mod iterated;
 mod standard;
 
 trait Labelled<Tag: Clone + Debug> {
@@ -90,6 +93,7 @@ pub fn main() {
     through_parameters();
     standard::standard_bounds();
     held::held_projections();
+    iterated::iterated_bounds();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);
     let listed: <Listed as Labelled<u8>>::Pair<u16> = vec![1, 2, Listed.tag().into()];
