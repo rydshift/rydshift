@@ -5,7 +5,7 @@ use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Drainer, Owner, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
@@ -184,17 +184,16 @@ impl<'a> TsCodegen<'_, 'a> {
         if from == to {
             return Some(value);
         }
-        // A vector's `IntoIter` and `Drain`, the only iterator of the standard library's held as
-        // any other that views a slice, and a slice's `Iter` and `IterMut`, view the elements
-        // they have left; those of an `IterMut` are places.
+        // A vector's `IntoIter` and `Drain` and a slice's `Iter` and `IterMut` view the elements
+        // they have left, each an array's iterator here; those of an `IterMut` are places.
         if !mutable && let (Type::Std(iterator, held), Type::Slice(element)) = (from, to) {
             let places = *iterator == StdType::SliceIterMut;
             let holds_elements = matches!(
                 iterator,
-                StdType::Iterated(StdIterator::Owning(Owner::Vec))
-                    | StdType::SliceIter
+                StdType::Iterated(
+                    StdIterator::Owning(Owner::Vec) | StdIterator::Draining(Drainer::Vec)
+                ) | StdType::SliceIter
                     | StdType::SliceIterMut
-                    | StdType::Iterator
             ) && held.first() == Some(element.as_ref());
             let boxed_places = places
                 && self.reference_is_boxed(&Type::Reference {
