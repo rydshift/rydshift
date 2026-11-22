@@ -11,6 +11,7 @@ use rydshift_ir::need::Need;
 
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
+use crate::resolve::selection::revealed;
 
 /// The needs of having a value of type `ty`: what the type is made of, through its type
 /// arguments, but not through the fields of the structs, enums and unions it names. Those are
@@ -145,7 +146,7 @@ impl<'tcx> BodyScan<'_, 'tcx> {
             self.tcx,
             self.typing_env,
             *function,
-            arguments.skip_binder(),
+            revealed(self.tcx, arguments.skip_binder()),
         )
         .ok()??;
         match instance.def {

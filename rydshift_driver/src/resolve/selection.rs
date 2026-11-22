@@ -91,7 +91,16 @@ pub(super) fn revealed_obligation<'tcx>(
     tcx: TyCtxt<'tcx>,
     trait_ref: TraitRef<'tcx>,
 ) -> TraitRef<'tcx> {
-    trait_ref.fold_with(&mut Revealed(tcx))
+    revealed(tcx, trait_ref)
+}
+
+/// `value` with each `impl Trait` it names as the type it hides: what a call is resolved to an
+/// instance at, which rustc finds of the hidden types alone.
+pub(super) fn revealed<'tcx, Value: TypeFoldable<TyCtxt<'tcx>>>(
+    tcx: TyCtxt<'tcx>,
+    value: Value,
+) -> Value {
+    value.fold_with(&mut Revealed(tcx))
 }
 
 /// Each `impl Trait` in `ty` as the type it hides, wherever it is: a future pinned in a box is

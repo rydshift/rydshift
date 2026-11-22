@@ -10,6 +10,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::CallerTracking;
 
 use super::Resolver;
+use super::selection::revealed;
 
 impl<'tcx> Resolver<'tcx> {
     /// Whether `def_id` is `#[track_caller]`, by its own attribute or its trait method's.
@@ -42,7 +43,7 @@ impl<'tcx> Resolver<'tcx> {
         typing_env: TypingEnv<'tcx>,
     ) -> bool {
         let tcx = self.tcx;
-        let generic_args = tcx.erase_and_anonymize_regions(generic_args);
+        let generic_args = revealed(tcx, tcx.erase_and_anonymize_regions(generic_args));
         match Instance::try_resolve(tcx, typing_env, def_id, generic_args)
             .ok()
             .flatten()

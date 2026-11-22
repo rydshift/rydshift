@@ -8,6 +8,7 @@ use rydshift_ir::symbol::SymbolId;
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
+use super::super::selection::revealed;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// Whether a call of a method of the function traits, `def_id` at `generic_args`, runs an impl
@@ -32,9 +33,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
     ) -> Option<(SymbolId, DefId, GenericArgsRef<'tcx>)> {
         self.resolver.tcx.trait_of_assoc(def_id)?;
-        let instance =
-            Instance::try_resolve(self.resolver.tcx, self.typing_env, def_id, generic_args)
-                .ok()??;
+        let instance = Instance::try_resolve(
+            self.resolver.tcx,
+            self.typing_env,
+            def_id,
+            revealed(self.resolver.tcx, generic_args),
+        )
+        .ok()??;
         let InstanceKind::Item(target) = instance.def else {
             return None;
         };
