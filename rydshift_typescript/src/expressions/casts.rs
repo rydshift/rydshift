@@ -246,7 +246,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 .call(self.runtime_member(RuntimeValue::Io, "fromKind"), [value]);
         }
         if let Type::Std(std_type, parts) = target {
-            let text = matches!(source, Type::Str | Type::Std(StdType::String, _));
+            let text = matches!(source, Type::Str | Type::Std(StdType::String, _))
+                || matches!(source, Type::Std(StdType::Cow, held) if held.first() == Some(&Type::Str));
             if *std_type == StdType::Box
                 && text
                 && matches!(
@@ -255,7 +256,18 @@ impl<'a> TsCodegen<'_, 'a> {
                         if object.trait_id == TraitId::Std(StdTrait::Error)
                 )
             {
-                return self.text_error(value, layouts, span);
+                // The `From` that boxes the text carries the layout of the `String` it holds.
+                let made = impls
+                    .iter()
+                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From))
+                    .and_then(|proof| proof.layouts);
+                let text = if matches!(source, Type::Std(StdType::Cow, _)) {
+                    self.js
+                        .call(self.runtime_member(RuntimeValue::Cow, "intoText"), [value])
+                } else {
+                    value
+                };
+                return self.text_error(text, made, span);
             }
             // An exit code is the status it holds.
             if *std_type == StdType::ExitCode && matches!(source, Type::Int(IntType::U8)) {

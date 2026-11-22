@@ -59,39 +59,33 @@ impl<'a> TsCodegen<'_, 'a> {
             if let Type::Std(StdType::Box, arguments) = target
                 && let Some(Type::TraitObject(object)) = arguments.first()
             {
-                if matches!(
-                    source.peel_references(),
-                    Type::Str | Type::Std(StdType::String, _)
-                ) {
-                    self.text_error(
-                        self.text_of(value, source.peel_references()),
-                        bound.layouts,
-                        span,
-                    )
-                } else {
-                    let Some(proof) = bound
-                        .nested
-                        .iter()
-                        .find(|proof| proof.trait_ref.trait_id == object.trait_id)
-                    else {
-                        self.error(
+                match self.error_text(value, source.peel_references()) {
+                    Ok(text) => self.text_error(text, bound.layouts, span),
+                    Err(value) => {
+                        let Some(proof) = bound
+                            .nested
+                            .iter()
+                            .find(|proof| proof.trait_ref.trait_id == object.trait_id)
+                        else {
+                            self.error(
                         span,
                         "rydshift: `?` conversion to a trait object lacks its implementation proof",
                     );
-                        return None;
-                    };
-                    // The box owns the value it is made from.
-                    self.trait_object(
-                        value,
-                        MadeObject {
-                            trait_id: object.trait_id,
-                            proof,
-                            layout: bound.layouts,
-                            owned: Some(source),
-                            copy: bound.object_copy.as_deref(),
-                        },
-                        span,
-                    )
+                            return None;
+                        };
+                        // The box owns the value it is made from.
+                        self.trait_object(
+                            value,
+                            MadeObject {
+                                trait_id: object.trait_id,
+                                proof,
+                                layout: bound.layouts,
+                                owned: Some(source),
+                                copy: bound.object_copy.as_deref(),
+                            },
+                            span,
+                        )
+                    }
                 }
             } else if let Type::Std(StdType::Cow, _) = target {
                 self.cow_made(source, value)
