@@ -5,7 +5,8 @@
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::TraitObject;
 
-use super::witness::{Conformed, owner_opened};
+use super::witness::Conformed;
+use super::witness::generics::owner_opened;
 use crate::SwiftCodegen;
 use crate::items::objects::shape::{Inherited, ObjectShape, inherited_object};
 use crate::items::objects::supertrait_witness_name;

@@ -46,6 +46,10 @@ const ERROR_WITNESS: &str = "Error";
 /// namespace, generic at the witness of the identity of the object's type.
 const ANY_WITNESS: &str = "AnyVtable";
 
+/// The view of a trait object as the iterator it steps, in the object's namespace, where its
+/// trait has `Iterator` as a supertrait: the runtime's `IteratingObject` of it is its `Iterator`.
+const ITERATOR_VIEW: &str = "IteratorView";
+
 /// The requirement of an object protocol that gives the source of the error the object was made
 /// of, where `Error` is a supertrait of its trait.
 const ERROR_SOURCE: &str = "Error_source";
@@ -121,8 +125,8 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// What the witness of `object`, whose vtable `proof` proves an impl by, is generic at: the
-    /// types the object fixes, the glue of each it drops, and the impl of each bound of its
-    /// associated types, which `proof` carries.
+    /// types the object fixes but its trait does not, the glue of each it drops, and the impl of
+    /// each bound of its associated types, which `proof` carries.
     fn object_witness_arguments(
         &self,
         shape: &shape::ObjectShape<'_>,
@@ -130,8 +134,24 @@ impl<'ir> SwiftCodegen<'ir> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<Vec<SwiftType>> {
-        let mut arguments = self.object_arguments(shape, object, Some(span))?;
-        for associated in &shape.associated {
+        let open = || {
+            shape
+                .associated
+                .iter()
+                .filter(|associated| associated.bound.is_none())
+        };
+        let mut arguments = Vec::new();
+        for associated in open() {
+            let Some(ty) = associated.fixed(object) else {
+                self.error(
+                    span,
+                    "rydshift: a trait object leaves a vtable-associated type open",
+                );
+                return None;
+            };
+            arguments.push(self.swift_type(ty, Some(span))?);
+        }
+        for associated in open() {
             if !associated.needs_drop {
                 continue;
             }

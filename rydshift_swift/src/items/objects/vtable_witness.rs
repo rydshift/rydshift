@@ -1,6 +1,6 @@
 //! The witness of an impl a trait object's vtable proves, which generic code is handed: the
-//! object's own of its trait, a supertrait's, `Error`'s and its formatting's, and the runtime's
-//! of an object of a trait of the standard library's.
+//! object's own of its trait, a supertrait's, `Error`'s, `Iterator`'s and its formatting's, and
+//! the runtime's of an object of a trait of the standard library's.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::StdTrait;
@@ -10,7 +10,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::shape::Formatted;
 use super::standard_kinds::Standard;
-use super::{ANY_WITNESS, ERROR_WITNESS, WITNESS, supertrait_witness_name};
+use super::{ANY_WITNESS, ERROR_WITNESS, ITERATOR_VIEW, WITNESS, supertrait_witness_name};
 use crate::SwiftCodegen;
 use crate::runtime::{Reading, Runtime};
 use crate::swift::Type as SwiftType;
@@ -294,6 +294,19 @@ impl SwiftCodegen<'_> {
                     ERROR_WITNESS,
                     self.object_arguments(&shape, object, Some(span))?,
                 ))
+            }
+            // An `Iterator` supertrait's is the runtime's, which steps the object through the view
+            // of it its namespace declares.
+            (TraitId::Std(StdTrait::Iterator), TraitId::User(owner))
+                if supertraits.last() == Some(&TraitId::Std(StdTrait::Iterator)) =>
+            {
+                let shape = self.object_shape_at(owner, Some(span))?;
+                Some(Runtime::IteratingObject.ty(vec![
+                    self.object_namespace_type(owner, Some(span))?.member(
+                        ITERATOR_VIEW,
+                        self.object_arguments(&shape, object, Some(span))?,
+                    ),
+                ]))
             }
             (TraitId::Std(_), TraitId::User(owner))
                 if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id) =>

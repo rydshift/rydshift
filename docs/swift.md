@@ -282,7 +282,13 @@ through the same allocation and counts, retaining the source object's drop entry
 supertrait is a formatting object.
 An `Iterator` supertrait adds its fixed `Item` and borrowed and owning iterator views to the
 object protocol. Direct iterator calls and upcasts use those views and the impl's inherited
-iterator witness.
+iterator witness. The namespace of an object whose trait has `Iterator` as a supertrait, directly
+or through supertraits of the crate's, declares an `IteratorView` of it, and the runtime's
+`IteratingObject` of that view is the object's `Iterator`: generic code bound by `Iterator`, or
+by the trait, steps the value the object was made of in place through the view's held iterator,
+and takes it by value through the owning one (`declaration/iterator.rs`,
+`iter/IteratingObject.swift`). An `Item` the trait itself binds (`trait Stream: Iterator<Item =
+u32>`) is no generic of the object's witness, which names the bound type in its place.
 The object's witness is generic at the impl of each bound its trait declares on an associated
 type (`ObjectAssociatedBound<index>_<position>`, `shape/bounds.rs`), which the vtable proof carries
 in the order the trait declares them, at the types the object fixes; the witness of a supertrait

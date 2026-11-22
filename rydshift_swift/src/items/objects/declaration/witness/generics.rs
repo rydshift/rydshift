@@ -1,0 +1,167 @@
+//! What the witnesses of a trait object are generic at, and the types of the object at those
+//! generics.
+
+use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{TraitObject, Type};
+
+use super::super::param;
+use crate::SwiftCodegen;
+use crate::drops::glues::VALUE;
+use crate::items::objects::shape::{ObjectShape, fixing, opened_object};
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
+use crate::swift::{
+    Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement, Statement,
+    Type as SwiftType,
+};
+
+impl SwiftCodegen<'_> {
+    /// What the witnesses of `shape`'s object are generic at: the types its vtable leaves open,
+    /// the glue of each it drops, and the impl of each bound of its associated types, the type
+    /// itself conforming to a protocol of Swift's.
+    pub(in crate::items::objects::declaration) fn object_witness_generics(
+        &self,
+        shape: &ObjectShape<'_>,
+        place: SpanId,
+    ) -> Option<(Vec<Generic>, Vec<Requirement>)> {
+        let (mut generics, mut requirements) = witness_generics(shape);
+        let opened = owner_opened(shape);
+        for bound in self.object_associated_bounds(shape)? {
+            let (fixed, projections) = self.fixed_object_bound(shape, &opened, &bound);
+            if let Some(protocol) = self.direct_protocol(fixed.trait_id) {
+                requirements.push(Requirement {
+                    left: self.swift_type(&fixed.self_ty, Some(place))?,
+                    relation: Relation::Conforms,
+                    right: self.framework_type(protocol, Some(place))?,
+                });
+                continue;
+            }
+            let name = associated_bound_generic(bound.associated, bound.position);
+            generics.push(Generic {
+                name: name.clone(),
+                conforms: Some(self.witness_protocol(fixed.trait_id, place)?),
+            });
+            requirements.extend(self.bound_requirements(
+                &SwiftType::named(&name, &[]),
+                &fixed,
+                &projections,
+                place,
+            )?);
+        }
+        Some((generics, requirements))
+    }
+}
+
+/// What the witnesses of `shape`'s object are generic at of its types: those its trait does not
+/// bind itself, and the glue of each of those it drops.
+fn witness_generics(shape: &ObjectShape<'_>) -> (Vec<Generic>, Vec<Requirement>) {
+    let open = || {
+        shape
+            .associated
+            .iter()
+            .enumerate()
+            .filter(|(_, associated)| associated.bound.is_none())
+    };
+    let mut generics = open()
+        .map(|(index, _)| Generic {
+            name: associated_generic_usize(index),
+            conforms: None,
+        })
+        .collect::<Vec<_>>();
+    let mut requirements = Vec::new();
+    for (index, associated) in open() {
+        if associated.needs_drop {
+            let glue = associated_drop_generic(index);
+            generics.push(Generic {
+                name: glue.clone(),
+                conforms: Some(Runtime::DropGlue.ty(Vec::new())),
+            });
+            requirements.push(Requirement {
+                left: SwiftType::named(&glue, &[]).member(VALUE, Vec::new()),
+                relation: Relation::Same,
+                right: SwiftType::named(&associated_generic_usize(index), &[]),
+            });
+        }
+    }
+    (generics, requirements)
+}
+
+pub(super) fn associated_generic_usize(index: usize) -> String {
+    format!("ObjectAssociated{index}")
+}
+
+/// The generic of an object's witness that is the impl of the bound at `position` of its
+/// associated type at `index`.
+pub(super) fn associated_bound_generic(index: usize, position: usize) -> String {
+    format!("ObjectAssociatedBound{index}_{position}")
+}
+
+pub(super) fn associated_drop_generic(index: usize) -> String {
+    format!("ObjectAssociatedDrop{index}")
+}
+
+pub(super) fn associated_drop_implementation(name: &str, glue: SwiftType) -> Declaration {
+    Declaration::Function(SwiftFunction {
+        name: crate::witnesses::associated::associated_drop(name),
+        is_static: true,
+        generics: Vec::new(),
+        params: vec![param("param0", SwiftType::named(name, &[]))],
+        throws: Some(panics()),
+        output: SwiftType::unit(),
+        requirements: Vec::new(),
+        body: Some(vec![Statement::Expression(
+            Expression::TypeName(glue)
+                .member("drop")
+                .call(vec![Expression::name("param0")])
+                .tried(),
+        )]),
+    })
+}
+
+fn owner_generic(index: usize) -> Type {
+    Type::Parameter(GenericParamId {
+        index: 0,
+        name: associated_generic_usize(index),
+        is_self: false,
+    })
+}
+
+/// The type of `owner`'s object at `index` among its open types: the generic of its witness, or
+/// what the trait binds it to, of those generics.
+pub(super) fn owner_member(owner: &ObjectShape<'_>, index: usize) -> Type {
+    match owner
+        .associated
+        .get(index)
+        .and_then(|associated| associated.bound.as_ref())
+    {
+        Some(bound) => {
+            let open = opened_object(owner.symbol, &owner.associated, |open, _| {
+                owner_generic(open)
+            });
+            fixing(bound, owner.symbol, &owner.associated, &open)
+        }
+        None => owner_generic(index),
+    }
+}
+
+/// The object of `owner`'s trait, its open types the generics of its witness.
+pub(in crate::items::objects::declaration) fn owner_opened(owner: &ObjectShape<'_>) -> TraitObject {
+    opened_object(owner.symbol, &owner.associated, |index, _| {
+        owner_member(owner, index)
+    })
+}
+
+/// The position among `owner`'s open types of `ty`, where it is one of the generics of its witness.
+pub(super) fn owner_associated(owner: &ObjectShape<'_>, ty: &Type) -> Option<usize> {
+    let Type::Parameter(parameter) = ty else {
+        return None;
+    };
+    (0..owner.associated.len()).find(|index| {
+        parameter.name == associated_generic_usize(*index)
+            && owner
+                .associated
+                .get(*index)
+                .is_some_and(|associated| associated.needs_drop)
+    })
+}

@@ -5,7 +5,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::{Formatted, Inherited, ObjectAssociated, ObjectMember, ObjectSupertrait, ShapeRefusal};
 use crate::SwiftCodegen;
@@ -74,11 +74,23 @@ impl SwiftCodegen<'_> {
                         while associated.iter().any(|member| member.name == name) {
                             name.insert_str(0, "Iterator");
                         }
+                        // What the trait binds the item to, where it does.
+                        let projection = Type::Projection {
+                            trait_ref: Box::new(supertrait.clone()),
+                            associated: id.clone(),
+                        };
+                        let bound = trait_item
+                            .generics
+                            .projections
+                            .iter()
+                            .find(|equality| equality.projection == projection)
+                            .map(|equality| equality.value.clone());
                         associated.push(ObjectAssociated {
                             id: ObjectMember::Associated(id),
                             name,
                             needs_drop: true,
                             witness_path: vec![bound_member(index), "Item".to_owned()],
+                            bound,
                         });
                     }
                     Inherited::Iterator

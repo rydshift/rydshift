@@ -160,6 +160,7 @@ impl<'ir> SwiftCodegen<'ir> {
         for formatted in &shape.formats {
             namespace_members.push(format_witness(*formatted, &object, shape));
         }
+        namespace_members.extend(self.iterator_view(shape, &object, &opened, place)?);
         if shape.errors {
             namespace_members.push(error_witness(&object, shape));
         }

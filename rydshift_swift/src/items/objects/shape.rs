@@ -137,6 +137,9 @@ pub(crate) struct ObjectAssociated {
     pub(crate) needs_drop: bool,
     /// Members reached from the impl witness to name this type.
     pub(crate) witness_path: Vec<String>,
+    /// What the trait itself binds it to, of its other types: the item of an `Iterator`
+    /// supertrait the trait binds, which an object's witness is not generic at.
+    pub(crate) bound: Option<Type>,
 }
 
 impl ObjectAssociated {
@@ -328,6 +331,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 witness_path: vec![name.clone()],
                 name,
                 needs_drop: drops_trait_parameter(trait_item, &param.id),
+                bound: None,
             });
         }
         for declared in trait_item
@@ -351,6 +355,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 witness_path: vec![name.clone()],
                 name,
                 needs_drop: !copied(declared),
+                bound: None,
             });
         }
         // What a method names of the associated types is the object's: no `Self` is left in it.
@@ -387,6 +392,10 @@ impl<'ir> SwiftCodegen<'ir> {
                         || (errors
                             && bound.trait_id == TraitId::Std(StdTrait::Error)
                             && is_self(&bound.self_ty))
+                        || supertraits.iter().any(|supertrait| {
+                            matches!(supertrait.inherited, Inherited::Iterator)
+                                && supertrait.trait_ref == *bound
+                        })
                         || (!self.witnessed(bound)
                             && self.direct_protocol(bound.trait_id).is_none())
                 });
