@@ -6,7 +6,7 @@
 //! values; operators of spans, wrapped and saturating integers, addresses and sets, and ones with
 //! an operand of another type; `Borrow` and `BorrowMut` of a mutable borrow of an array, a
 //! vector, a string and a `str`; and `PartialEq` of `Eq`, `PartialOrd` of `Ord` and `Iterator` of
-//! its extensions.
+//! its extensions, one of them generic code's own bound handed on.
 
 use std::borrow::{Borrow, BorrowMut, Cow};
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
@@ -251,6 +251,10 @@ fn hinted<I: ExactSizeIterator>(items: I) -> (usize, (usize, Option<usize>)) {
     (items.len(), items.size_hint())
 }
 
+fn rehinted<I: ExactSizeIterator<Item = String>>(items: I) -> (usize, (usize, Option<usize>)) {
+    hinted(items)
+}
+
 fn taken_back<I: DoubleEndedIterator<Item = u8>>(items: I) -> Vec<u8> {
     items.rev().take(2).collect()
 }
@@ -269,6 +273,10 @@ fn supertraits() {
     println!("{:?} {:?}", largest(&[3_i64, 9, -2]), largest::<char>(&[]));
     println!("{}", distinct(&[1, 2, 1, 3]));
     println!("{:?}", hinted(vec![1_u8, 2, 3].into_iter()));
+    println!(
+        "{:?}",
+        rehinted(vec![String::from("a"), String::from("b")].into_iter())
+    );
     println!("{:?}", taken_back(vec![1_u8, 2, 3].into_iter()));
     println!("{:?}", fused_twice(vec![4_u8].into_iter()));
 }
