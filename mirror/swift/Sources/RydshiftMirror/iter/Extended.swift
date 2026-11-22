@@ -1,7 +1,7 @@
 // `Extend` as a witness, and the standard library's impl of it generic code is handed.
 
 /// `Extend<A>` of `Value`, which takes in the items of an iterable of `A`s.
-public protocol ExtendWitness {
+public protocol ExtendWitness<A> {
     associatedtype Value
     associatedtype A
     static func extend<I, Witness0: IntoIteratorWitness>(
