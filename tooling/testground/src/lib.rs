@@ -171,6 +171,7 @@ pub mod reservations;
 pub mod runs;
 pub mod slices;
 pub mod sorting;
+pub mod standard_object_reaches;
 pub mod std_bounds_extra;
 pub mod std_bounds_tour;
 pub mod std_choices;
