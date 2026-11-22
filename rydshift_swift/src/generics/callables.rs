@@ -147,47 +147,74 @@ pub(crate) fn owning_params(generics: &Generics) -> Vec<GenericParamId> {
         .collect()
 }
 
+/// What a callable takes and gives, and whether a call of it hands it the two locations a
+/// function-trait call reports, after what it takes.
+pub(crate) struct Signature {
+    pub(crate) params: Vec<Type>,
+    pub(crate) output: Type,
+    pub(crate) located: bool,
+}
+
+impl Signature {
+    /// The signature as generic code calls it through a function-trait bound, which hands the
+    /// locations whether or not the callable itself tracks its caller.
+    pub(crate) fn located(self) -> Self {
+        Signature {
+            located: true,
+            ..self
+        }
+    }
+}
+
+/// The function or closure an `AssertUnwindSafe` of `ty` holds, where it holds one, by its
+/// signature.
+pub(crate) fn asserted_function(ty: &Type) -> Option<Signature> {
+    let Type::Std(StdType::AssertUnwindSafe, held) = ty else {
+        return None;
+    };
+    let Some(Type::Function {
+        params,
+        output,
+        caller,
+        ..
+    }) = held.first()
+    else {
+        return None;
+    };
+    Some(Signature {
+        params: params.clone(),
+        output: (**output).clone(),
+        located: caller.tracks(),
+    })
+}
+
 impl SwiftCodegen<'_> {
-    /// The runtime `wrapper` of callable `ty`, generic at its arguments and result.
+    /// The signature of `ty`, where it is a callable.
+    pub(crate) fn signature(&self, ty: &Type) -> Option<Signature> {
+        let (params, output) = self.callable_signature(ty)?;
+        Some(Signature {
+            params,
+            output,
+            located: self.takes_locations(ty),
+        })
+    }
+
+    /// The runtime `wrapper` of a callable of `signature`, generic at its arguments and result.
     pub(crate) fn callable_wrapper_type(
         &self,
         wrapper: Runtime,
-        ty: &Type,
+        signature: &Signature,
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
-        self.callable_wrapper_type_with_locations(wrapper, ty, self.takes_locations(ty), span)
-    }
-
-    /// The runtime `wrapper` of callable `ty`, with the locations a generic function-trait
-    /// bound requires even where the concrete callable itself does not track them.
-    pub(crate) fn located_callable_wrapper_type(
-        &self,
-        wrapper: Runtime,
-        ty: &Type,
-        span: Option<SpanId>,
-    ) -> Option<SwiftType> {
-        self.callable_wrapper_type_with_locations(wrapper, ty, true, span)
-    }
-
-    fn callable_wrapper_type_with_locations(
-        &self,
-        wrapper: Runtime,
-        ty: &Type,
-        located: bool,
-        span: Option<SpanId>,
-    ) -> Option<SwiftType> {
-        let Some((params, output)) = self.callable_signature(ty) else {
-            return self.unsupported(span, "a callable wrapper without a callable signature");
-        };
         let mut parts = Vec::new();
-        for param in &params {
+        for param in &signature.params {
             parts.push(self.swift_type(param, span)?);
         }
-        if located {
+        if signature.located {
             parts.push(Runtime::Location.ty(Vec::new()));
             parts.push(Runtime::Location.ty(Vec::new()));
         }
-        parts.push(self.swift_type(&output, span)?);
+        parts.push(self.swift_type(&signature.output, span)?);
         Some(wrapper.ty(parts))
     }
 

@@ -80,8 +80,7 @@ pub(crate) fn substituted(ty: &Type, params: &[GenericParam], arguments: &[Type]
 /// an `Owning` generic at the callable's arguments and result because Swift 6.4 cannot compile
 /// the typed-throwing function type itself as a generic argument of the ordinary wrapper.
 pub(crate) fn erased_assertion(ty: &Type) -> bool {
-    matches!(ty, Type::Std(StdType::AssertUnwindSafe, held)
-        if held.first().is_some_and(|held| matches!(held, Type::Function { .. })))
+    crate::generics::callables::asserted_function(ty).is_some()
 }
 
 /// The integer a `Wrapping` or a `Saturating` holds, as which Swift holds it.

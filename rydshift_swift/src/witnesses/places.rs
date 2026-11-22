@@ -354,13 +354,12 @@ impl SwiftCodegen<'_> {
                     vec![self.swift_type(inner, Some(span))?],
                 ))
             }
-            Type::Std(StdType::AssertUnwindSafe, arguments)
-                if crate::types::erased_assertion(held)
-                    && let Some(function) = arguments.first() =>
+            Type::Std(StdType::AssertUnwindSafe, _)
+                if let Some(signature) = crate::generics::callables::asserted_function(held) =>
             {
                 self.callable_wrapper_type(
                     Runtime::AssertUnwindSafeFunctionDerefMut,
-                    function,
+                    &signature,
                     Some(span),
                 )
             }

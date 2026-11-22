@@ -375,13 +375,10 @@ impl SwiftCodegen<'_> {
             | Type::Projection { .. }
             | Type::Host(_) => {}
         }
-        if let Type::Std(StdType::AssertUnwindSafe, arguments) = held
-            && crate::types::erased_assertion(held)
-            && let Some(function) = arguments.first()
-        {
+        if let Some(signature) = crate::generics::callables::asserted_function(held) {
             return self.callable_wrapper_type(
                 Runtime::AssertUnwindSafeFunctionDeref,
-                function,
+                &signature,
                 Some(span),
             );
         }

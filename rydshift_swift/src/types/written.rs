@@ -159,11 +159,9 @@ impl SwiftCodegen<'_> {
             // A box of a function is the runtime's `Owning`, an object as a box is: Swift does not
             // compile a closure that throws `Panic` held in a value of a generic class.
             Type::Std(StdType::Box, arguments)
-                if let Some(held) = arguments
-                    .first()
-                    .filter(|held| self.callable_signature(held).is_some()) =>
+                if let Some(signature) = arguments.first().and_then(|held| self.signature(held)) =>
             {
-                self.callable_wrapper_type(Runtime::Owning, held, span)?
+                self.callable_wrapper_type(Runtime::Owning, &signature, span)?
             }
             // A box's second parameter is its allocator, which only an unstable feature names.
             Type::Std(StdType::Box, arguments) => Runtime::Box.ty(arguments
@@ -237,11 +235,10 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Reverse, arguments) => {
                 Runtime::Reverse.ty(self.swift_types(arguments, span)?)
             }
-            Type::Std(StdType::AssertUnwindSafe, arguments)
-                if crate::types::erased_assertion(ty)
-                    && let Some(held) = arguments.first() =>
+            Type::Std(StdType::AssertUnwindSafe, _)
+                if let Some(signature) = crate::generics::callables::asserted_function(ty) =>
             {
-                self.callable_wrapper_type(Runtime::Owning, held, span)?
+                self.callable_wrapper_type(Runtime::Owning, &signature, span)?
             }
             Type::Std(StdType::AssertUnwindSafe, arguments) => {
                 Runtime::AssertUnwindSafe.ty(self.swift_types(arguments, span)?)

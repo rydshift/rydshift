@@ -2,11 +2,11 @@
 
 use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::generics::{GenericParamId, TraitRef};
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::callables::callable;
+use super::callables::{asserted_function, callable};
 use super::programs::ProgramCallable;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -66,16 +66,11 @@ impl SwiftCodegen<'_> {
                 matches!(kind, Witnessed::Clone | Witnessed::Copy)
                     && matches!(proof.trait_ref.self_ty, Type::Function { .. })
             });
-            let asserted_callable = if all_bounds
+            let asserted_callable = all_bounds
                 .iter()
                 .any(|candidate| callable(candidate.trait_id))
-                && let Type::Std(StdType::AssertUnwindSafe, arguments) = &proof.trait_ref.self_ty
-                && let Some(function @ Type::Function { .. }) = arguments.first()
-            {
-                Some(function)
-            } else {
-                None
-            };
+                .then(|| asserted_function(&proof.trait_ref.self_ty))
+                .flatten();
             let asserted_wrapper = match proof.trait_ref.trait_id {
                 rydshift_ir::call::TraitId::Std(StdTrait::Deref) => {
                     Some(Runtime::AssertUnwindSafeFunctionDeref)
@@ -94,8 +89,8 @@ impl SwiftCodegen<'_> {
             };
             let witness = if let Some(program) = program {
                 self.program_witness(program, proof, span)?
-            } else if let (Some(function), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
-                self.located_callable_wrapper_type(wrapper, function, Some(span))?
+            } else if let (Some(signature), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
+                self.callable_wrapper_type(wrapper, &signature.located(), Some(span))?
             } else if located_callable && let Some(kind) = callable_clone {
                 let held = match &bound.self_ty {
                     Type::Parameter(param) if owning.contains(param) => Held::Owning,
