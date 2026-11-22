@@ -31,8 +31,10 @@ public enum CrossedViews {
         converted(source, as: view)
     }
 
-    /// `value` as `Other`, by what the code that handed the view registered of the two.
-    static func converted<Value, Other>(_ value: Value, as other: Other.Type) -> Other {
+    /// `value` as `Other`: itself where the two sides hold it alike, and otherwise by what the
+    /// code that handed the view registered of the two.
+    public static func converted<Value, Other>(_ value: Value, as other: Other.Type) -> Other {
+        if let same = value as? Other { return same }
         let found = lock.locked { () -> Any? in makers[key(Value.self, other)] }
         guard let make = found as? (Value) -> Other else {
             fatalError("rydshift: a view of an iterator crossed in a way no code that handed one registered")

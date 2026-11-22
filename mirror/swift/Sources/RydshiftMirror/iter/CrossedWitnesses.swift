@@ -1,6 +1,7 @@
 // What generic code that holds an iterator as the view `crossedItems` makes of the caller's is
-// handed for the iterator's bounds beside `Iterator`: the view clones, and formats, as the
-// iterator it crosses does, by that iterator's own impls, which the caller's code selects.
+// handed for the iterator's bounds beside `Iterator`: the view clones, formats, and views the
+// elements it has left, as the iterator it crosses does, by that iterator's own impls, which the
+// caller's code selects.
 
 /// `Clone` of the view: the view, crossing as this one does, of a clone of the iterator it
 /// crosses by `SourceClone`, that iterator's impl.
@@ -32,5 +33,22 @@ where SourceDebug.Value: Iter<Source> {
             fatalError("rydshift: an iterator written as a crossing it is not")
         }
         return try SourceDebug.fmt(source, formatter)
+    }
+}
+
+/// `AsRef<[T]>` of the view: the elements the iterator it crosses views, by `SourceAsRef`, that
+/// iterator's impl, each crossed as the view crosses what it gives.
+public enum CrossedAsRef<SourceAsRef: AsRefWitness, Source, SourceItem, Item>: AsRefWitness
+where SourceAsRef.Target == ArraySlice<SourceItem> {
+    public typealias Value = Iter<Item>
+    public typealias Target = ArraySlice<Item>
+
+    public static func asRef(_ value: Iter<Item>) throws(Panic) -> ArraySlice<Item> {
+        guard let crossing = value as? CrossedIter<SourceItem, Item> else {
+            fatalError("rydshift: an iterator viewed as a slice as a crossing it is not")
+        }
+        let viewed = try SourceAsRef.asRef(
+            CrossedViews.taken(value, Source.self, as: SourceAsRef.Value.self))
+        return ArraySlice(viewed.map(crossing.toward))
     }
 }
