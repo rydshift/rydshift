@@ -130,7 +130,8 @@ function gathered<T>(self: Iter<T>, values: T[], dropValue?: (value: T) => void)
 function collectedBack<T>(self: ArrayIter<T>, buffer: Buffer, layout: RustLayout | undefined): T[] {
   const advanced = self.advanced;
   const kept = self.takeRest();
-  if (!advanced || kept.length >= buffer.cap / 2) return made(kept, layout ?? buffer.layout, buffer.cap);
+  // Rust halves the capacity as an integer: two left of five are kept in place.
+  if (!advanced || kept.length >= Math.floor(buffer.cap / 2)) return made(kept, layout ?? buffer.layout, buffer.cap);
   const values = made<T, RustLayout>([], layout ?? buffer.layout, 0);
   reserved(values, kept.length);
   values.push(...kept);

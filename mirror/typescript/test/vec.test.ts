@@ -14,6 +14,31 @@ const NumberOrd: Ord<number> = {
     left < right ? "Less" : left > right ? "Greater" : "Equal",
 };
 
+describe("Vec collected from its own iterator", () => {
+  const layout = { size: 8, align: 4, copy: false, freeze: true, name: "(i32, i32)", identity: UNREAD_IDENTITY };
+
+  it("keeps the buffer where what is left is at least half its capacity, halved as an integer", () => {
+    const values: number[] = Vec.withCapacity(5, layout);
+    Vec.extend(values, [1, 2, 3]);
+    const iterator = Vec.intoIter(values);
+    iterator.next();
+    const gathered = collectVec(iterator, undefined, layout);
+    expect(gathered).toEqual([2, 3]);
+    expect(Vec.capacity(gathered)).toBe(5);
+  });
+
+  it("makes a new buffer where less than half is left", () => {
+    const values: number[] = Vec.withCapacity(5, layout);
+    Vec.extend(values, [1, 2, 3]);
+    const iterator = Vec.intoIter(values);
+    iterator.next();
+    iterator.next();
+    const gathered = collectVec(iterator, undefined, layout);
+    expect(gathered).toEqual([3]);
+    expect(Vec.capacity(gathered)).toBe(4);
+  });
+});
+
 describe("Vec mutations", () => {
   it("joins and concatenates parts through Borrow", () => {
     const borrowing = { borrow: (value: { values: number[] }) => value.values };
