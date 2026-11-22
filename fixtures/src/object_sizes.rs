@@ -2,7 +2,8 @@
 //! read through the object behind a reference and a box, and in generic code that takes the
 //! object unsized: a `Display`, a `Debug` and a `LowerHex` object, a comparison, a view, a
 //! dereference and an index, a `fmt::Write`, an `io::Write` and a `Hasher`, an error of its own
-//! and the standard library's error of text, an `Any` and a compound assignment.
+//! and the standard library's error of text, an `Any` and a compound assignment, errors boxed by
+//! `?`, `into` and `From`, and a payload of `panic_any`, caught.
 
 use std::any::Any;
 use std::collections::hash_map::DefaultHasher;
@@ -80,9 +81,39 @@ fn errors_and_any() {
     println!("{total}");
 }
 
+fn failing(code: u32) -> Result<u8, Failure> {
+    if code > 2 {
+        Err(Failure(code, 9))
+    } else {
+        Ok(1)
+    }
+}
+
+fn converted(code: u32) -> Result<u8, Box<dyn Error>> {
+    let value = failing(code)?;
+    Ok(value)
+}
+
+fn conversions() {
+    if let Err(converted) = converted(5) {
+        println!("{:?} {}", measured(&*converted), converted);
+    }
+    let into: Box<dyn Error + Send + Sync> = Failure(6, 7).into();
+    println!("{} {} {}", size_of_val(&*into), align_of_val(&*into), into);
+    let from: Box<dyn Error> = Box::from(Failure(1, 2));
+    println!("{:?} {}", measured(&*from), from);
+    // A payload of a value of its own, caught and measured, with no hook to report it.
+    std::panic::set_hook(Box::new(|_| {}));
+    let caught = std::panic::catch_unwind(|| std::panic::panic_any(Failure(8, 1)));
+    drop(std::panic::take_hook());
+    let Err(payload) = caught;
+    println!("{:?} {}", measured(&*payload), payload.is::<Failure>());
+}
+
 pub fn main() {
     formatting();
     comparisons_and_views();
     writers_and_hashers();
     errors_and_any();
+    conversions();
 }
