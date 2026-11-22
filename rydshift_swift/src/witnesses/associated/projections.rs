@@ -54,6 +54,16 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         }
+        // One of a type no bound in scope proves, which a call instantiates, is what the type
+        // gives, where that is known.
+        if self.bound_projected_witness(trait_ref).is_none()
+            && let Some(known) = self.known_projection(&Type::Projection {
+                trait_ref: Box::new(trait_ref.clone()),
+                associated: associated.clone(),
+            })
+        {
+            return self.swift_type(&known, span);
+        }
         Some(
             self.projected_witness(trait_ref, span)?
                 .member(&name, Vec::new()),

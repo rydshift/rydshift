@@ -53,7 +53,9 @@ impl SwiftCodegen<'_> {
             StdAssociatedType::Output if trait_ref.trait_id == TraitId::Std(StdTrait::Future) => {
                 runtime_future_output(&trait_ref.self_ty).cloned()
             }
-            StdAssociatedType::Item => yielded(&trait_ref.self_ty),
+            StdAssociatedType::Item => {
+                yielded(&trait_ref.self_ty).or_else(|| object_item(&trait_ref.self_ty))
+            }
             StdAssociatedType::IntoIter => yielded(&trait_ref.self_ty)
                 .is_some()
                 .then(|| trait_ref.self_ty.clone()),
@@ -135,5 +137,42 @@ impl SwiftCodegen<'_> {
             .iter()
             .find(|equality| substituted(&equality.projection, params, &arguments) == *projected)
             .map(|equality| substituted(&equality.value, params, &arguments))
+    }
+}
+
+/// What a trait object of the crate's whose trait has an iterator supertrait yields, which its
+/// type fixes, behind a box or a `&mut`, which step it as Rust's impls for them do.
+fn object_item(ty: &Type) -> Option<Type> {
+    match ty {
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } => yielded(pointee).or_else(|| object_item(pointee)),
+        Type::Std(StdType::Box, held) => {
+            let inner = held.first()?;
+            yielded(inner).or_else(|| object_item(inner))
+        }
+        Type::TraitObject(object) => object
+            .associated
+            .iter()
+            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
+            .map(|(_, item)| item.clone()),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => None,
     }
 }

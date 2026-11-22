@@ -16,6 +16,7 @@ use rydshift_ir::types::{Captures, Type};
 mod located;
 mod owning;
 mod positions;
+mod signatures;
 
 use super::callables::{ErasedAs, ErasedOf, erased, erased_by};
 use super::crossed::adapters::stepped_range;
@@ -27,8 +28,7 @@ use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
 use crate::items::folds::{Fold, fit_folders};
-use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement};
 use positions::{function_position, generic_position};
 
 /// What crossing a call's arguments leaves the call: how what it gives back crosses to the caller,
@@ -159,73 +159,6 @@ impl SwiftCodegen<'_> {
             | Type::Host(_) => false,
         }
     }
-
-    /// What a value of `ty` takes and gives, where it is a function value or a box of or a
-    /// reference to one, as Rust's impls of the function traits for each reach the function.
-    pub(super) fn called_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
-        match ty {
-            Type::Std(StdType::Box, held) => {
-                held.first().and_then(|inner| self.called_signature(inner))
-            }
-            Type::Reference { pointee, .. } => self.called_signature(pointee),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Function { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_) => self.callable_signature(ty),
-        }
-    }
-
-    /// The runtime's `Owning` of a function that takes `params` and gives `output`.
-    fn owning_type(&self, params: &[Type], output: &Type, span: SpanId) -> Option<SwiftType> {
-        let mut parts = Vec::new();
-        for param in params {
-            parts.push(self.swift_type(param, Some(span))?);
-        }
-        parts.push(self.swift_type(output, Some(span))?);
-        Some(Runtime::Owning.ty(parts))
-    }
-
-    /// The runtime's `Owning` of a function that takes `params` and the two locations a call
-    /// reports, and gives `output`: generic code's of a callable it takes as a function.
-    pub(super) fn located_owning_type(
-        &self,
-        params: &[Type],
-        output: &Type,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        Some(Runtime::Owning.ty(self.located_parts(params, output, span)?))
-    }
-
-    /// What the runtime's `Owning` of such a function, and its glue, are generic at: `params`,
-    /// the two locations, then `output`.
-    pub(super) fn located_parts(
-        &self,
-        params: &[Type],
-        output: &Type,
-        span: SpanId,
-    ) -> Option<Vec<SwiftType>> {
-        let mut parts = Vec::new();
-        for param in params {
-            parts.push(self.swift_type(param, Some(span))?);
-        }
-        parts.push(Runtime::Location.ty(Vec::new()));
-        parts.push(Runtime::Location.ty(Vec::new()));
-        parts.push(self.swift_type(output, Some(span))?);
-        Some(parts)
-    }
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -279,6 +212,25 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|(argument, function)| function.as_ref().unwrap_or(argument))
             .collect();
         let argument_types = &argument_types[..];
+        // The callee takes such an object's function where it takes a function.
+        let taken: Vec<_> = callee
+            .parent
+            .into_iter()
+            .flat_map(type_params)
+            .chain(type_params(callee.own))
+            .collect();
+        let type_arguments: Vec<Type> = type_arguments
+            .iter()
+            .enumerate()
+            .map(|(position, argument)| {
+                taken
+                    .get(position)
+                    .filter(|param| functions.iter().any(|function| function.param == param.id))
+                    .and_then(|_| self.module.function_behind_object(argument, span))
+                    .unwrap_or_else(|| argument.clone())
+            })
+            .collect();
+        let type_arguments = &type_arguments[..];
         for ((value, argument), declared) in
             values.iter_mut().zip(argument_types).zip(&callee.params)
         {

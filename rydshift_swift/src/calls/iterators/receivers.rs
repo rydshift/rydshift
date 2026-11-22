@@ -131,6 +131,25 @@ impl<'ir> Lowering<'ir, '_> {
                 Runtime::Boxed.value().call(vec![stepped])
             });
         }
+        // An object of the crate's whose trait has an iterator supertrait, as a box holds it, is
+        // stepped by its own view, of what its type fixes it to yield.
+        if let Type::TraitObject(object) = iterator
+            && matches!(object.trait_id, TraitId::User(_))
+            && iterator_proof(proofs, iterator).is_none()
+            && let Some((_, item)) = object
+                .associated
+                .iter()
+                .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
+        {
+            let base = self.object_base(Some(ty), value, span)?;
+            let member = if matches!(ty, Type::Reference { mutable: true, .. }) {
+                "borrowedIterator"
+            } else {
+                "heldIterator"
+            };
+            let made = base.member(member).call(Vec::new());
+            return self.module.items_dropped(made, item, span);
+        }
         // What is no iterator of the runtime's is one of the crate's or a bound's, whose proof the
         // driver hands.
         let Some(proof) = iterator_proof(proofs, iterator) else {
