@@ -904,8 +904,13 @@ enum is the runtime's erased witness of it (`Erased<Trait>` of `<Trait>Witness`,
 `lang/erased/`), declaring each associated type of the protocol as the bound fixes it and `Any`
 otherwise, and each supertrait's witness the runtime names as the runtime's enum generic at it
 (`erasures.rs`); for one of the crate's it conforms to the trait's protocol itself, each
-requirement opening the impl's witness and calling its own, values read back part by part
-(`forwarded.rs`). An impl's member that meets a requirement reads such a value back as the impl's
+requirement opening the impl's witness and calling its own, values read back part by part, a
+function through a closure, and each witness the protocol names, of a supertrait or of a bound of
+an associated type, is an enum beside it, generic as it is, that opens the impl's witness and
+reaches the one that names (`forwarded.rs`). A method whose where-clause names the trait's
+associated types, and a value of the type inside an object or a type of the crate's, are not
+translated there; nor is a bound by an iterator trait, `Extend`, `FromIterator`, `Sum` or
+`Product`, whose impls the runtime erases no witness of yet. An impl's member that meets a requirement reads such a value back as the impl's
 type, inside an option, an array, a tuple, a vector, a deque, a box, a result or a `&mut` too,
 and a place the requirement takes `inout` as a variable of the impl's type written back however
 the call ends (`items/recast.rs`); a place an impl's method takes is its requirement's at the
