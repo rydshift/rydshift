@@ -69,7 +69,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.slice_index_call(member, indexing, operands, span)
             }
-            // A `CStr` indexed from a position is the C string from there.
+            // A `CStr` indexed from a position is the C string from there, which panics where it
+            // is indexed, as `Index::index` tracks its caller.
             OpsFunction::Index
                 if arguments.first().is_some_and(|base| {
                     matches!(
@@ -78,9 +79,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                 }) =>
             {
+                let mut operands: Vec<JsExpression<'a>> = values.collect();
+                operands.extend(self.handed_caller(caller.or(site), span));
                 self.js.call(
                     self.runtime_member(RuntimeValue::CStr, "indexFrom"),
-                    values.collect::<Vec<_>>(),
+                    operands,
                 )
             }
             OpsFunction::Index => {

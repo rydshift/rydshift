@@ -443,6 +443,14 @@ pub fn panic_case_index_past_nul() {
     println!("{:?}", &text[start..]);
 }
 
+/// A `CStr` indexed from past the end of its nul through an `Index` bound, which panics where the
+/// generic function indexes it.
+pub fn panic_case_index_past_nul_through_bound() {
+    let text = c"ab";
+    let start = text.count_bytes() + 1;
+    println!("{:?}", tail(text, start));
+}
+
 /// A nul in the text given to `CString::new`, unwrapped.
 pub fn panic_case_interior_nul() {
     let made = CString::new("in\0side");

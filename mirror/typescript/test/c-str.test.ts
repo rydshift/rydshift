@@ -43,11 +43,13 @@ import {
 	ErrorIntoStringError,
 	FromStrCStr,
 	HashCStr,
+	IndexFromCStr,
 	OrdCStr,
 } from "../src/ffi/records.ts";
 import { cBytes, fromBytesWithNulError, fromVecWithNulError, intoStringError, nulError } from "../src/island/c-strs.ts";
 import { finish, Reader, type Wire, Writer, written } from "../src/island/wire.ts";
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
+import { at } from "../src/lang/location.ts";
 import { newDefaultHasher } from "../src/hash/sip.ts";
 import type { Debug, Display } from "../src/lang/traits.ts";
 import { capacity, made } from "../src/vec/capacity.ts";
@@ -257,6 +259,9 @@ describe("A C string indexed from a position", () => {
 
 	it("panics past the end of its nul", () => {
 		expect(() => indexFrom(literal([0x61, 0x62, 0]), { start: 3 })).toThrow("index out of bounds: the len is 3 but the index is 3");
+		// `Index::index` tracks its caller: the panic is where the C string is indexed.
+		const indexed = at("indexed.rs", 2, 22);
+		expect(() => IndexFromCStr.index(literal([0x61, 0]), { start: 4 }, indexed)).toThrow("the len is 2 but the index is 4");
 	});
 });
 

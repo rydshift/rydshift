@@ -8,6 +8,7 @@ import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebug
 import { type FmtResult, type Formatter, pad, writeStrFormatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Dyn } from "../lang/index.ts";
+import type { Location } from "../lang/location.ts";
 import type { ErrorVtable } from "../lang/dyn.ts";
 import type { Clone, Debug, Default, Display, FromStr, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { DebugUnit } from "../lang/unit.ts";
@@ -69,7 +70,9 @@ export const FromStrCStr: FromStr<CBytes, NulError> = { fromStr: (text) => newOf
 export const IndexCStr = { index: (text: CBytes): CBytes => text };
 
 /** `Index<RangeFrom<usize>> for CStr`: the C string from a position before its end. */
-export const IndexFromCStr = { index: (text: CBytes, range: { readonly start: number | bigint }): CBytes => indexFrom(text, range) };
+export const IndexFromCStr = {
+	index: (text: CBytes, range: { readonly start: number | bigint }, at?: Location): CBytes => indexFrom(text, range, at),
+};
 
 /** A copy of `bytes` of exactly their room. */
 function copied(bytes: readonly number[]): number[] {

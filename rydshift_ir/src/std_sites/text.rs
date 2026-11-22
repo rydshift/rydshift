@@ -48,7 +48,5 @@ sites! {
         OsStrSliceRange,
         OsStrSliceStart,
         OsStrSliceEnd,
-        /// A `CStr` indexed from a position past its nul.
-        CStrIndexFrom,
     }
 }

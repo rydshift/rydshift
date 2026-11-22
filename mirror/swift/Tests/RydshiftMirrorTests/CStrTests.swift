@@ -163,14 +163,22 @@ private func cString(_ bytes: [UInt8]) -> Vec<UInt8> { CStrs.literal(bytes + [0]
             == "C string contained non-utf8 bytes   ")
 }
 
-@Test(.stdLocations) func aCStrIsIndexedFromAPositionBeforeTheEndOfItsNul() throws {
+@Test func aCStrIsIndexedFromAPositionBeforeTheEndOfItsNul() throws {
     let text = cString([0x61, 0x62])
-    #expect(try CStrs.index(text, RustRangeFrom(Swift.UInt(1), .checked)).elements == [0x62, 0])
-    #expect(try CStrs.index(text, RustRangeFrom(Swift.UInt(2), .checked)).elements == [0])
+    #expect(try CStrs.index(text, RustRangeFrom(Swift.UInt(1), .checked), at: testPanicLocation).elements == [0x62, 0])
+    #expect(try CStrs.index(text, RustRangeFrom(Swift.UInt(2), .checked), at: testPanicLocation).elements == [0])
     #expect(try CStrs.IndexFrom.index(text, RustRangeFrom(Swift.UInt(0), .checked), at: testPanicLocation).elements == text.elements)
     #expect(
-        panicked { () throws(Panic) in try CStrs.index(text, RustRangeFrom(Swift.UInt(3), .checked)) }
+        panicked { () throws(Panic) in try CStrs.index(text, RustRangeFrom(Swift.UInt(3), .checked), at: testPanicLocation) }
             == "index out of bounds: the len is 3 but the index is 3")
+    // `Index::index` tracks its caller: the panic is where the C string is indexed.
+    let indexed = Location(file: "indexed.rs", line: 2, column: 22)
+    do {
+        _ = try CStrs.IndexFrom.index(text, RustRangeFrom(Swift.UInt(4), .checked), at: indexed)
+        Issue.record("an index past the nul gave a C string")
+    } catch {
+        #expect(error.location == indexed)
+    }
 }
 
 @Test func theBytesOfACStringStopAtItsNul() throws {

@@ -83,12 +83,15 @@ extension CStrs {
     }
 
     /// `Index<RangeFrom<usize>> for CStr`: the C string from the range's start, which must fall
-    /// before the end of its nul.
-    public static func index(_ text: Vec<UInt8>, _ range: RustRangeFrom<Swift.UInt>) throws(Panic) -> Vec<UInt8> {
+    /// before the end of its nul. `Index::index` tracks its caller, so a start past the nul panics
+    /// where the C string is indexed, `location`.
+    public static func index(_ text: Vec<UInt8>, _ range: RustRangeFrom<Swift.UInt>, at location: Location) throws(Panic)
+        -> Vec<UInt8>
+    {
         let length = Swift.UInt(text.elements.count)
         guard range.start < length else {
             let message = "index out of bounds: the len is \(length) but the index is \(range.start)"
-            try Panics.raise(displayed: Str(bytes: Array(message.utf8)[...]), at: StdLocations.current.text.cStrIndexFrom)
+            try Panics.raise(displayed: Str(bytes: Array(message.utf8)[...]), at: location)
         }
         return made(Array(text.elements[Swift.Int(range.start)...]))
     }
@@ -98,7 +101,7 @@ extension CStrs {
         public static func index(_ value: Vec<UInt8>, _ index: RustRangeFrom<Swift.UInt>, at location: Location)
             throws(Panic) -> Vec<UInt8>
         {
-            try CStrs.index(value, index)
+            try CStrs.index(value, index, at: location)
         }
     }
 }

@@ -167,17 +167,32 @@ impl<'ir> Lowering<'ir, '_> {
             return self.collection_index(kind, site, location, proof, span, out);
         }
         // A `CString` indexed by `..` is the bytes of the `CStr` it owns, and a `CStr` indexed
-        // from a position the C string from there.
+        // from a position the C string from there, which panics where it is indexed, as
+        // `Index::index` tracks its caller.
         match c_str_type(&base.ty) {
             Some(CStrType::CString) => return self.value(base, out),
             Some(CStrType::CStr) => {
+                let Some(location) = location else {
+                    self.module.error(
+                        span,
+                        "rydshift: a checked index without its caller location",
+                    );
+                    return None;
+                };
                 let text = self.value(base, out)?;
                 let range = self.value(index, out)?;
                 return Some(
                     CText::CStrs
                         .value()
                         .member("index")
-                        .call(vec![text, range])
+                        .call_with(vec![
+                            Argument::unlabelled(text),
+                            Argument::unlabelled(range),
+                            Argument {
+                                label: Some("at".to_owned()),
+                                value: location,
+                            },
+                        ])
                         .tried(),
                 );
             }
