@@ -8,8 +8,8 @@ use rydshift_ir::{CrateKind, Termination};
 use crate::SwiftCodegen;
 use crate::body::locations::path_literal;
 use crate::paths;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{
     Argument, Declaration, Expression, Function, Literal, Statement, Type as SwiftType,
 };
@@ -179,8 +179,10 @@ impl SwiftCodegen<'_> {
                 .collect();
             fields.push(Argument {
                 label: Some("identities".to_owned()),
-                value: Expression::TypeName(Runtime::ComposedIdentities.ty(Vec::new()))
-                    .call(vec![Expression::Array(words)]),
+                value: Expression::TypeName(
+                    Runtime::Layout(LayoutName::ComposedIdentities).ty(Vec::new()),
+                )
+                .call(vec![Expression::Array(words)]),
             });
         }
         // The layout of each instance generic code is handed from the table, of the module's enum
@@ -200,20 +202,21 @@ impl SwiftCodegen<'_> {
                 Some(Expression::Tuple(vec![
                     type_id_value(entry.template),
                     Expression::Array(atoms),
-                    Expression::TypeName(Runtime::TabledLayout.ty(Vec::new())).call_with(vec![
-                        Argument {
+                    Expression::TypeName(Runtime::Layout(LayoutName::TabledLayout).ty(Vec::new()))
+                        .call_with(vec![Argument {
                             label: Some("of".to_owned()),
                             value: Expression::Metatype(self.known_layout_kind(layout)),
-                        },
-                    ]),
+                        }]),
                 ]))
             })
             .collect();
         if !tabled.is_empty() {
             fields.push(Argument {
                 label: Some("layouts".to_owned()),
-                value: Expression::TypeName(Runtime::TabledLayouts.ty(Vec::new()))
-                    .call(vec![Expression::Array(tabled)]),
+                value: Expression::TypeName(
+                    Runtime::Layout(LayoutName::TabledLayouts).ty(Vec::new()),
+                )
+                .call(vec![Expression::Array(tabled)]),
             });
         }
         let ty = Runtime::StdLocations.ty(Vec::new());

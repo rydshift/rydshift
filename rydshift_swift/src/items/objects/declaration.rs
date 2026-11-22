@@ -36,8 +36,8 @@ use super::viewed::{ReachedStandard, ViewForm};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::inout::requirement_place;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
     Statement, Type as SwiftType,
@@ -328,7 +328,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         members.push(Declaration::Function(drop_requirement()));
         members.push(Declaration::Function(layout_requirement()));
-        conforms.push(Runtime::DynamicLayout.ty(Vec::new()));
+        conforms.push(Runtime::Layout(LayoutName::DynamicLayout).ty(Vec::new()));
         Some(Declaration::Protocol {
             name,
             primary_associated: shape
@@ -375,12 +375,15 @@ impl<'ir> SwiftCodegen<'ir> {
             },
             Declaration::Stored {
                 name: LAYOUT_FIELD.to_owned(),
-                ty: Runtime::RustLayout.ty(Vec::new()),
+                ty: Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
             },
             Declaration::Initializer {
                 params: vec![
                     param(VALUE_FIELD, stored),
-                    param(LAYOUT, Runtime::RustLayout.ty(Vec::new())),
+                    param(
+                        LAYOUT,
+                        Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
+                    ),
                     param(GLUE, glue_type()),
                 ],
                 body: vec![

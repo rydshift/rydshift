@@ -20,7 +20,7 @@ use super::composer::{
 };
 use crate::SwiftCodegen;
 use crate::paths;
-use crate::runtime::Runtime;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{Declaration, Expression, Function, Generic, Literal, Statement, Type};
 use crate::witnesses::names::type_id_value;
 
@@ -218,13 +218,13 @@ impl SwiftCodegen<'_> {
         Some(Declaration::Witness {
             name,
             generics: part_generics(parts, Wanted::Possibly),
-            conforms: vec![Runtime::TableItemsKind.ty(Vec::new())],
+            conforms: vec![Runtime::Layout(LayoutName::TableItemsKind).ty(Vec::new())],
             requirements: Vec::new(),
             members: vec![Declaration::StaticComputed {
                 name: "rust".to_owned(),
                 ty: Type::Named {
                     path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                    arguments: vec![Runtime::RustLayout.ty(Vec::new())],
+                    arguments: vec![Runtime::Layout(LayoutName::RustLayout).ty(Vec::new())],
                 },
                 get: body,
             }],
@@ -365,12 +365,12 @@ pub(super) fn layout_enum(
     Declaration::Witness {
         name,
         generics,
-        conforms: vec![Runtime::TypeLayoutKind.ty(Vec::new())],
+        conforms: vec![Runtime::Layout(LayoutName::TypeLayoutKind).ty(Vec::new())],
         requirements: Vec::new(),
         members: vec![
             Declaration::StaticComputed {
                 name: "rust".to_owned(),
-                ty: Runtime::RustLayout.ty(Vec::new()),
+                ty: Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
                 get: returning(members.rust),
             },
             Declaration::StaticComputed {

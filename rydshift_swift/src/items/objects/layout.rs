@@ -1,6 +1,6 @@
 //! The concrete layout retained by a trait object.
 
-use crate::runtime::Runtime;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{Expression, Function, Statement};
 
 pub(super) const LAYOUT: &str = "rustLayout";
@@ -13,7 +13,7 @@ pub(super) fn layout_requirement() -> Function {
         generics: Vec::new(),
         params: Vec::new(),
         throws: None,
-        output: Runtime::RustLayout.ty(Vec::new()),
+        output: Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
         requirements: Vec::new(),
         body: None,
     }

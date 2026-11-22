@@ -8,7 +8,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::items::objects::keeps_layout;
-use crate::runtime::Runtime;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 fn usize(value: SwiftExpression) -> SwiftExpression {
@@ -86,9 +86,11 @@ impl<'ir> Lowering<'ir, '_> {
                     } else {
                         "align"
                     };
-                    let layout = SwiftExpression::TypeName(Runtime::RustLayout.ty(Vec::new()))
-                        .member("ofValue")
-                        .call(vec![value, layout]);
+                    let layout = SwiftExpression::TypeName(
+                        Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
+                    )
+                    .member("ofValue")
+                    .call(vec![value, layout]);
                     return Some(usize(layout.member(member)));
                 }
                 // A slice's or text's size is its length times its element's.
@@ -111,9 +113,11 @@ impl<'ir> Lowering<'ir, '_> {
                     LayoutFunction::New => layout,
                     LayoutFunction::Array => {
                         let count = self.one(arguments, span, out)?;
-                        SwiftExpression::TypeName(Runtime::RustLayout.ty(Vec::new()))
-                            .member("queriedArray")
-                            .call(vec![layout, count])
+                        SwiftExpression::TypeName(
+                            Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
+                        )
+                        .member("queriedArray")
+                        .call(vec![layout, count])
                     }
                     LayoutFunction::OffsetOf => {
                         let values = self.operands(arguments.iter(), out)?;

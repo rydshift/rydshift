@@ -13,7 +13,7 @@ use rydshift_ir::layout::recipe::{
 use rydshift_ir::symbol::SpanId;
 
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{Argument, Expression, Literal, Type};
 
 /// The type parameter of the layout of the atom at `index` a composed layout reads.
@@ -71,12 +71,14 @@ fn all(flags: Vec<Expression>) -> Expression {
 
 /// The runtime's `LayoutNiche` of `niche`.
 fn niche(niche: &LayoutNiche) -> Expression {
-    Runtime::LayoutNiche.value().call_with(vec![
-        labelled("offset", integer(niche.offset)),
-        labelled("bytes", integer(u64::from(niche.bytes))),
-        labelled("start", number(niche.start, "UInt128")),
-        labelled("end", number(niche.end, "UInt128")),
-    ])
+    Runtime::Layout(LayoutName::LayoutNiche)
+        .value()
+        .call_with(vec![
+            labelled("offset", integer(niche.offset)),
+            labelled("bytes", integer(u64::from(niche.bytes))),
+            labelled("start", number(niche.start, "UInt128")),
+            labelled("end", number(niche.end, "UInt128")),
+        ])
 }
 
 /// The runtime's `RustLayout` of `memory`.
@@ -91,7 +93,9 @@ pub(super) fn rust_layout(memory: &MemoryLayout) -> Expression {
     if memory.uninhabited {
         arguments.push(labelled("uninhabited", flag(true)));
     }
-    Runtime::RustLayout.value().call_with(arguments)
+    Runtime::Layout(LayoutName::RustLayout)
+        .value()
+        .call_with(arguments)
 }
 
 /// The runtime's `LayoutRepr` of `repr`: `.rust` for `repr(Rust)`.
@@ -111,7 +115,9 @@ fn repr(repr: &AggregateRepr) -> Expression {
         arguments.push(labelled(
             "int",
             Expression::Tuple(vec![
-                Runtime::LayoutInteger.value().member(width),
+                Runtime::Layout(LayoutName::LayoutInteger)
+                    .value()
+                    .member(width),
                 flag(int.signed),
             ]),
         ));
@@ -123,9 +129,13 @@ fn repr(repr: &AggregateRepr) -> Expression {
         arguments.push(labelled("align", integer(align)));
     }
     if arguments.is_empty() {
-        return Runtime::LayoutRepr.value().member("rust");
+        return Runtime::Layout(LayoutName::LayoutRepr)
+            .value()
+            .member("rust");
     }
-    Runtime::LayoutRepr.value().call_with(arguments)
+    Runtime::Layout(LayoutName::LayoutRepr)
+        .value()
+        .call_with(arguments)
 }
 
 /// `recipe` with each layout it holds whole replaced by its position among `atoms`, met in
@@ -288,12 +298,16 @@ impl Composer<'_, '_> {
                 Read::Name => self.named(name)?,
             },
             LayoutRecipe::Tuple(parts) => match read {
-                Read::Rust => Runtime::RustLayout
+                Read::Rust => Runtime::Layout(LayoutName::RustLayout)
                     .value()
                     .member("univariant")
                     .call_with(vec![
                         Argument::unlabelled(Expression::Array(self.each(parts, read)?)),
-                        Argument::unlabelled(Runtime::LayoutRepr.value().member("rust")),
+                        Argument::unlabelled(
+                            Runtime::Layout(LayoutName::LayoutRepr)
+                                .value()
+                                .member("rust"),
+                        ),
                         labelled("maybeUnsized", flag(!parts.is_empty())),
                     ]),
                 Read::Copy | Read::Freeze => all(self.each(parts, read)?),
@@ -311,7 +325,7 @@ impl Composer<'_, '_> {
                 }
             },
             LayoutRecipe::Array { element, count } => match read {
-                Read::Rust => Runtime::RustLayout
+                Read::Rust => Runtime::Layout(LayoutName::RustLayout)
                     .value()
                     .member("array")
                     .call(vec![self.read(element, read)?, integer(*count)]),
@@ -358,7 +372,7 @@ impl Composer<'_, '_> {
         let laid = match aggregate.kind {
             AggregateKind::Struct { maybe_unsized } => {
                 let fields = aggregate.variants.first().map_or(&[][..], Vec::as_slice);
-                Runtime::RustLayout
+                Runtime::Layout(LayoutName::RustLayout)
                     .value()
                     .member("univariant")
                     .call_with(vec![
@@ -378,7 +392,7 @@ impl Composer<'_, '_> {
                     .iter()
                     .map(|value| number(*value, "UInt128"))
                     .collect();
-                Runtime::RustLayout
+                Runtime::Layout(LayoutName::RustLayout)
                     .value()
                     .member("enumeration")
                     .call_with(vec![

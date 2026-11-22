@@ -3,7 +3,7 @@
 
 use rydshift_ir::std_item::StdType;
 
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{LayoutName, Reading, Runtime};
 
 /// What the runtime's type is generic at.
 #[derive(Clone, Copy)]
@@ -19,7 +19,11 @@ pub(crate) enum Holds {
 pub(crate) fn plain(std_type: StdType) -> Option<(Runtime, Holds)> {
     [
         (StdType::FmtError, Runtime::FmtError, Holds::Nothing),
-        (StdType::Layout, Runtime::RustLayout, Holds::Nothing),
+        (
+            StdType::Layout,
+            Runtime::Layout(LayoutName::RustLayout),
+            Holds::Nothing,
+        ),
         (StdType::IpAddr, Runtime::IpAddr, Holds::Nothing),
         (StdType::Ipv4Addr, Runtime::Ipv4Addr, Holds::Nothing),
         (StdType::Ipv6Addr, Runtime::Ipv6Addr, Holds::Nothing),

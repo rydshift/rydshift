@@ -4,6 +4,7 @@ mod c_text;
 pub(crate) mod cancellation;
 mod conversion;
 pub(crate) mod island;
+mod layouts;
 mod names;
 pub(crate) mod owning;
 mod programs;
@@ -14,6 +15,7 @@ mod viewed;
 
 pub(crate) use c_text::CText;
 pub(crate) use conversion::Conversion;
+pub(crate) use layouts::LayoutName;
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
@@ -351,6 +353,7 @@ pub(crate) enum Runtime {
     Conversion(Conversion),
     Reading(Reading),
     Viewed(Viewed),
+    Layout(LayoutName),
     Program(ProgramName),
     Tries(Tries),
     VecFromDeque,
@@ -439,9 +442,6 @@ pub(crate) enum Runtime {
     Unspecialized,
     TypeIdentity,
     PayloadIdentities,
-    ComposedIdentities,
-    TabledLayouts,
-    TabledLayout,
     ExitCode,
     Alignment,
     ManuallyDrop,
@@ -450,13 +450,6 @@ pub(crate) enum Runtime {
     RangeView,
     ScanIter,
     SteppedClone,
-    TypeLayoutKind,
-    RustLayout,
-    DynamicLayout,
-    LayoutNiche,
-    LayoutRepr,
-    LayoutInteger,
-    TableItemsKind,
     DropGlue,
     NoGlue,
     StrSplit,

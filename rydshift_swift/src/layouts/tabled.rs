@@ -10,7 +10,7 @@ use super::composer::part_name;
 use super::kinds::{IdentityMember, LayoutMembers, layout_enum, part_generics};
 use crate::SwiftCodegen;
 use crate::paths;
-use crate::runtime::Runtime;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{Declaration, Expression, Type};
 use crate::witnesses::names::type_id_value;
 
@@ -81,7 +81,7 @@ fn tabled_entry(template: TypeIdentity, parts: usize) -> Expression {
             .call(Vec::new())
         })
         .collect();
-    Expression::TypeName(Runtime::TabledLayouts.ty(Vec::new()))
+    Expression::TypeName(Runtime::Layout(LayoutName::TabledLayouts).ty(Vec::new()))
         .member("entry")
         .call(vec![type_id_value(template), Expression::Array(atoms)])
 }

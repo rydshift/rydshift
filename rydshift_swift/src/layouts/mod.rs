@@ -11,7 +11,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::{Expression, Generic, Param, Type};
 use known::known_layout;
 
@@ -85,8 +85,8 @@ impl Wanted {
     /// what a hash map's growth reads where it may be missing.
     fn kind(self) -> Type {
         match self {
-            Wanted::Always => Runtime::TypeLayoutKind.ty(Vec::new()),
-            Wanted::Possibly => Runtime::TableItemsKind.ty(Vec::new()),
+            Wanted::Always => Runtime::Layout(LayoutName::TypeLayoutKind).ty(Vec::new()),
+            Wanted::Possibly => Runtime::Layout(LayoutName::TableItemsKind).ty(Vec::new()),
         }
     }
 }
