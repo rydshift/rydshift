@@ -29,6 +29,10 @@ mod standard;
 mod supertraits;
 mod witnesses;
 
+/// What code meets where a proof of a bound does not reach a supertrait the bound declares.
+const UNPROVED_SUPERTRAIT: &str =
+    "rydshift: a proof without the proof of a supertrait its bound declares";
+
 /// What a bound of the code being generated gives, and how that code reaches its glue.
 #[derive(Clone)]
 pub(crate) struct Projected {
@@ -334,28 +338,65 @@ impl SwiftCodegen<'_> {
                 return None;
             };
             let mut proof = *proof;
+            // What a supertrait of this code's own bound gives, the code was handed the glue of
+            // for the bound, of the supertrait at the bound's types.
+            let mut enclosing: Option<TraitRef> = None;
             for supertrait in &projected.supertraits {
                 // A trait object's impl of a supertrait is its vtable's too, which gives what
                 // the object's type fixes.
                 if let ProofSource::Vtable { .. } = proof.source {
                     break;
                 }
+                if let ProofSource::EnclosingBound { .. } = proof.source {
+                    let bound = enclosing.as_ref().unwrap_or(&proof.trait_ref);
+                    let Some(inherited) = self
+                        .instantiated_supertraits(bound)
+                        .into_iter()
+                        .find(|inherited| inherited.trait_id == *supertrait)
+                    else {
+                        self.error(span, UNPROVED_SUPERTRAIT);
+                        return None;
+                    };
+                    enclosing = Some(inherited);
+                    continue;
+                }
                 let Some(inherited) = proof
                     .supertraits
                     .iter()
                     .find(|inherited| inherited.trait_ref.trait_id == *supertrait)
                 else {
-                    self.error(
-                        span,
-                        "rydshift: a proof without the proof of a supertrait its bound declares",
-                    );
+                    self.error(span, UNPROVED_SUPERTRAIT);
                     return None;
                 };
                 proof = inherited;
             }
-            glues.push(self.given_glue(proof, projected.associated, span)?);
+            glues.push(match &enclosing {
+                Some(bound) => self.enclosing_glue(bound, projected.associated, span)?,
+                None => self.given_glue(proof, projected.associated, span)?,
+            });
         }
         Some(glues)
+    }
+
+    /// The glue type this code was handed for what its own bound `bound` gives.
+    fn enclosing_glue(
+        &self,
+        bound: &TraitRef,
+        associated: StdAssociatedType,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let projected = projection(bound, associated);
+        if let Some(glue) = self.projected_drop_glue(&projected) {
+            return Some(glue);
+        }
+        if let Some(known) = self.known_projection(&projected) {
+            return self.drop_glue_type(&known, span);
+        }
+        self.error(
+            span,
+            "rydshift: an enclosing bound's projection has neither declared nor known drop glue",
+        );
+        None
     }
 
     /// The glue type of what the impl `proof` selects gives.
@@ -375,18 +416,7 @@ impl SwiftCodegen<'_> {
         }
         // This code's own bound: the glue type it was handed for it.
         if let ProofSource::EnclosingBound { .. } = &proof.source {
-            let projected = projection(&proof.trait_ref, associated);
-            if let Some(glue) = self.projected_drop_glue(&projected) {
-                return Some(glue);
-            }
-            if let Some(known) = self.known_projection(&projected) {
-                return self.drop_glue_type(&known, span);
-            }
-            self.error(
-                span,
-                "rydshift: an enclosing bound's projection has neither declared nor known drop glue",
-            );
-            return None;
+            return self.enclosing_glue(&proof.trait_ref, associated, span);
         }
         if let ProofSource::AssociatedTypeBound {
             source,
