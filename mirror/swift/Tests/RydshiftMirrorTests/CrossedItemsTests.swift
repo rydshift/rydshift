@@ -29,3 +29,42 @@ import Testing
     #expect(back === inner)
     #expect(try original.next() == 5)
 }
+
+/// A new iterator of the caller's is viewed as the code that handed the view registered, so the
+/// `Default` of a view is the view of the caller's own default.
+@Test(.stdLocations) func aViewsDefaultIsTheRegisteredViewOfTheCallersDefault() throws {
+    CrossedViews.register(Elements<Int32>.self, Iter<Int64>.self) { (source: Elements<Int32>) -> Iter<Int64> in
+        source.crossedItems({ (item: Int32) -> Int64 in Int64(item) }, { (item: Int64) -> Int32 in Int32(item) })
+    }
+    let made = try CrossedDefault<Elements<Int32>.Default, Elements<Int32>, Int64>.default()
+    #expect(try made.next() == nil)
+    #expect(try made.uncrossed(Elements<Int32>.self).next() == nil)
+}
+
+/// What the caller's impl takes of a view is the iterator it crosses, and what it gives back is
+/// viewed as the view it was handed, stepping that iterator.
+@Test(.stdLocations) func anImplTakesTheCrossedIteratorAndGivesItBackViewed() throws {
+    let original = Elements<Int32>([7, 8, 9], .sequential)
+    let view = original.crossedItems(
+        { (item: Int32) -> Int64 in Int64(item) }, { (item: Int64) -> Int32 in Int32(item) })
+    let taken = CrossedViews.taken(view, Elements<Int32>.self, as: Elements<Int32>.self)
+    #expect(taken === original)
+    #expect(try taken.next() == 7)
+    let given = CrossedViews.given(taken, Elements<Int32>.self, from: view)
+    #expect(try given.next() == 8)
+    #expect(given.uncrossed(Elements<Int32>.self) === original)
+}
+
+/// A place of a view lent to the caller's impl is a place of the iterator it crosses, and a
+/// view of what the impl writes there is what the place holds after.
+@Test(.stdLocations) func aLentViewTakesBackWhatTheImplWrites() throws {
+    var view: Iter<Int64> = Elements<Int32>([1], .sequential).crossedItems(
+        { (item: Int32) -> Int64 in Int64(item) }, { (item: Int64) -> Int32 in Int32(item) })
+    let place = MutRef<Iter<Int64>>(get: { view }, set: { view = $0 })
+    let (lent, restore) = CrossedViews.lent(place, Elements<Int32>.self, as: Elements<Int32>.self)
+    let replacement = Elements<Int32>([5, 6], .sequential)
+    lent.value = replacement
+    restore()
+    #expect(try view.next() == 5)
+    #expect(view.uncrossed(Elements<Int32>.self) === replacement)
+}
