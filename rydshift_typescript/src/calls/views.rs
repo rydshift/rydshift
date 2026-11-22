@@ -14,7 +14,7 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::iterator::ArrayIterMethod;
+use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::javascript::{RcField, ReferenceField};
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::records::RecordParameter;
@@ -184,21 +184,34 @@ impl<'a> TsCodegen<'_, 'a> {
         if from == to {
             return Some(value);
         }
-        // A vector's `IntoIter` and a slice's `Iter` view the elements they have left.
-        if !mutable
-            && let (
-                Type::Std(
-                    StdType::Iterated(StdIterator::Owning(Owner::Vec)) | StdType::SliceIter,
-                    held,
-                ),
-                Type::Slice(element),
-            ) = (from, to)
-            && held.first() == Some(element.as_ref())
-        {
-            return Some(
-                self.js
-                    .call(self.js.member(value, ArrayIterMethod::AsSlice.as_str()), []),
-            );
+        // A vector's `IntoIter` and `Drain`, the only iterator of the standard library's held as
+        // any other that views a slice, and a slice's `Iter` and `IterMut`, view the elements
+        // they have left; those of an `IterMut` are places.
+        if !mutable && let (Type::Std(iterator, held), Type::Slice(element)) = (from, to) {
+            let places = *iterator == StdType::SliceIterMut;
+            let holds_elements = matches!(
+                iterator,
+                StdType::Iterated(StdIterator::Owning(Owner::Vec))
+                    | StdType::SliceIter
+                    | StdType::SliceIterMut
+                    | StdType::Iterator
+            ) && held.first() == Some(element.as_ref());
+            let boxed_places = places
+                && self.reference_is_boxed(&Type::Reference {
+                    mutable: true,
+                    pointee: element.clone(),
+                });
+            let method = holds_elements.then_some(if boxed_places {
+                IteratorMethod::AsPlacesSlice
+            } else {
+                IteratorMethod::AsSlice
+            });
+            if let Some(method) = method {
+                return Some(self.js.call(
+                    self.runtime_member(RuntimeValue::Iter, method.as_str()),
+                    [value],
+                ));
+            }
         }
         let same = match (from, to) {
             // A shared borrow is the value it borrows, and a mutable one of a value-like type a

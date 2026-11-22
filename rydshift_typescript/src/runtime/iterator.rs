@@ -25,6 +25,11 @@ pub enum IteratorMethod {
     Boxed,
     /// A collection as the iterator that owns it, which drops what it does not give.
     Owned,
+    /// The elements a vector's `IntoIter` or `Drain`, or a slice's `Iter`, has not given yet:
+    /// their `AsRef<[T]>`.
+    AsSlice,
+    /// The elements a slice's `IterMut` has not given places of yet: its `AsRef<[T]>`.
+    AsPlacesSlice,
 }
 
 impl IteratorMethod {
@@ -42,6 +47,8 @@ impl IteratorMethod {
             Self::BorrowedExactSizeRecord => "borrowedExactSizeRecord",
             Self::Boxed => "boxed",
             Self::Owned => "from",
+            Self::AsSlice => "asSlice",
+            Self::AsPlacesSlice => "asPlacesSlice",
         }
     }
 
@@ -51,22 +58,6 @@ impl IteratorMethod {
             crate::decisions::IntegerHolding::Exact => Self::FromRecordHybrid,
             crate::decisions::IntegerHolding::Number => Self::FromRecord,
             crate::decisions::IntegerHolding::Bigint => Self::FromRecordWide,
-        }
-    }
-}
-
-/// A method of the runtime's `ArrayIter`, which holds the elements it gives.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum ArrayIterMethod {
-    /// The elements it has not given yet: `AsRef<[T]>` of a vector's `IntoIter` and a slice's
-    /// `Iter`.
-    AsSlice,
-}
-
-impl ArrayIterMethod {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::AsSlice => "asSlice",
         }
     }
 }

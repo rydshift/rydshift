@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { of } from "../src/iter/sources.ts";
+import { asPlacesSlice, asSlice } from "../src/iter/viewed.ts";
 
 describe("ArrayIter as a slice", () => {
   it("views the elements it has not given yet, from either end", () => {
@@ -11,5 +12,12 @@ describe("ArrayIter as a slice", () => {
     iterator.next();
     iterator.next();
     expect(iterator.asSlice()).toEqual([]);
+  });
+
+  it("views a slice's places as the values they hold", () => {
+    const places = of([{ value: 5 }, { value: 6 }]);
+    places.next();
+    expect(asPlacesSlice(places)).toEqual([6]);
+    expect(asSlice(of([7, 8]))).toEqual([7, 8]);
   });
 });

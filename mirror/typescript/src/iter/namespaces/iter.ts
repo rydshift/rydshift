@@ -197,6 +197,7 @@ export {
 	objectMembers,
 } from "../sources.ts";
 export { shuntedSome, shuntedOk } from "../shunt.ts";
+export { asSlice, asPlacesSlice } from "../viewed.ts";
 export { tryFindOption, tryFindResult, tryReduceOption, tryReduceResult } from "../try-consumers.ts";
 export { cloneOnceWith, cloneRepeatWith, onceWith, repeatWith } from "../with.ts";
 export {
