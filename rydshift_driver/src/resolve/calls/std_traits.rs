@@ -233,11 +233,13 @@ fn formatting_trait(tcx: TyCtxt<'_>, trait_ref: RustTraitRef<'_>) -> bool {
 
 /// A trait object, or a reference to one. Other type constructors are not a
 /// formatting bound's self type.
+/// Whether `ty` is a trait object behind references and boxes: a box of one is no concrete
+/// operand, as the value it holds is reached through it.
 fn type_contains_trait_object(ty: Ty<'_>) -> bool {
     match ty.kind() {
         TyKind::Dynamic(..) => true,
         TyKind::Ref(_, pointee, _) => type_contains_trait_object(*pointee),
-        _ => false,
+        _ => ty.boxed_ty().is_some_and(type_contains_trait_object),
     }
 }
 
