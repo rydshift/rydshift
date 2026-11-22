@@ -288,6 +288,7 @@ impl Runtime {
             Runtime::AsRefWitness => "AsRefWitness",
             Runtime::AsMutWitness => "AsMutWitness",
             Runtime::AsMutThrough => "AsMutThrough",
+            Runtime::AsRefThrough => "AsRefThrough",
             Runtime::IterDefault => "IterDefault",
             Runtime::DebugMap => "DebugMap",
             Runtime::DebugList => "DebugList",

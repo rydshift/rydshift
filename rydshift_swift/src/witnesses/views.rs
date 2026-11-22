@@ -198,6 +198,9 @@ impl SwiftCodegen<'_> {
             };
             return match view {
                 ViewTrait::AsRef if as_value => forwarded(),
+                ViewTrait::AsRef if *mutable => {
+                    Some(runtime_type(Runtime::AsRefThrough, vec![forwarded()?]))
+                }
                 ViewTrait::Borrow if as_value && **pointee == *target => {
                     Some(runtime_type(Runtime::Itself, vec![swift(target)?]))
                 }

@@ -114,6 +114,18 @@ public enum LentThrough<Held>: BorrowMutWitness {
     }
 }
 
+/// `impl<T: AsRef<U>> AsRef<U> for &mut T` of a `T` Swift holds in its place: `T`'s, of what the
+/// place holds.
+public enum AsRefThrough<Inner: AsRefWitness>: AsRefWitness {
+    public typealias Value = MutRef<Inner.Value>
+    public typealias Target = Inner.Target
+
+    @inlinable
+    public static func asRef(_ value: MutRef<Inner.Value>) throws(Panic) -> Inner.Target {
+        try Inner.asRef(value.value)
+    }
+}
+
 /// `impl<T: AsMut<U>> AsMut<U> for &mut T` of a `T` Swift holds in its place: `T`'s, of the place
 /// the reference reaches.
 public enum AsMutThrough<Inner: AsMutWitness>: AsMutWitness {
