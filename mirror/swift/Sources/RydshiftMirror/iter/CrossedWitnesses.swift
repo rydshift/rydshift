@@ -37,18 +37,17 @@ where SourceDebug.Value: Iter<Source> {
 }
 
 /// `AsRef<[T]>` of the view: the elements the iterator it crosses views, by `SourceAsRef`, that
-/// iterator's impl, each crossed as the view crosses what it gives.
-public enum CrossedAsRef<SourceAsRef: AsRefWitness, Source, SourceItem, Item>: AsRefWitness
-where SourceAsRef.Target == ArraySlice<SourceItem> {
+/// iterator's impl, each crossed to an `Element` as the code that handed the view registered.
+public enum CrossedAsRef<SourceAsRef: AsRefWitness, Source, Item, Element>: AsRefWitness
+where SourceAsRef.Target: Collection {
     public typealias Value = Iter<Item>
-    public typealias Target = ArraySlice<Item>
+    public typealias Target = ArraySlice<Element>
 
-    public static func asRef(_ value: Iter<Item>) throws(Panic) -> ArraySlice<Item> {
-        guard let crossing = value as? CrossedIter<SourceItem, Item> else {
-            fatalError("rydshift: an iterator viewed as a slice as a crossing it is not")
-        }
+    public static func asRef(_ value: Iter<Item>) throws(Panic) -> ArraySlice<Element> {
         let viewed = try SourceAsRef.asRef(
             CrossedViews.taken(value, Source.self, as: SourceAsRef.Value.self))
-        return ArraySlice(viewed.map(crossing.toward))
+        return ArraySlice(viewed.map { (element: SourceAsRef.Target.Element) in
+            CrossedViews.converted(element, as: Element.self)
+        })
     }
 }
