@@ -102,6 +102,6 @@ impl Lowering<'_, '_> {
             ty: self.impl_object_type(&crossing, span)?,
             cast: Cast::Up,
         };
-        self.object_given_by_impl(made, &crossing, span)
+        self.object_given_by_impl(made, &crossing, span, out)
     }
 }

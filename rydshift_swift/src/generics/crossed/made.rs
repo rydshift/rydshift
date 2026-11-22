@@ -33,6 +33,11 @@ impl ImplCrossing {
     pub(crate) fn value_crosses(&self) -> bool {
         self.value_crosses
     }
+
+    /// The value's type as the impl names it.
+    pub(crate) fn self_ty(&self) -> &Type {
+        &self.self_ty
+    }
 }
 
 /// How a trait object holds the value it is made of.
@@ -145,20 +150,24 @@ impl Lowering<'_, '_> {
         Some(held)
     }
 
-    /// `object`, made at the impl's types, as the maker holds the object.
+    /// `object`, made at the impl's types, as the maker holds the object: an object of the
+    /// crate's through its crossed conformer, and one of the runtime's crossed as such an object
+    /// generic code gives back is.
     pub(crate) fn object_given_by_impl(
         &mut self,
         object: SwiftExpression,
         crossing: &ImplCrossing,
         span: SpanId,
+        out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let declared = Type::TraitObject(Box::new(crossing.declared.clone()));
-        self.crossed_object(
+        self.crossed(
             object,
             &declared,
             &crossing.instantiation,
             Toward::Caller,
             span,
+            out,
         )
     }
 }

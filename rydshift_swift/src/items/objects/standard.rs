@@ -19,8 +19,10 @@ use super::standard_kinds::Standard;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::operators::assign_method;
+use crate::generics::crossed::made::{HeldBy, ImplCrossing};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::mutable_reference_is_object;
 
 impl SwiftCodegen<'_> {
     /// The runtime's type of an object of `standard`, `object`, generic at what it is made of.
@@ -174,8 +176,67 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match principal {
             Principal::User(symbol) => self.object_value(symbol, proof, made, object, span, out),
-            Principal::Standard(standard) => self.standard_value(standard, proof, made, span),
+            Principal::Standard(standard) => match self.module.impl_crossing(proof, object) {
+                Some(crossing) => {
+                    self.standard_value_crossed(standard, proof, made, &crossing, span, out)
+                }
+                None => self.standard_value(standard, proof, made, span),
+            },
         }
+    }
+
+    /// The runtime's object of `standard` made over `made`, whose impl, `proof`'s, holds the value
+    /// or what the object is generic at otherwise: made at the impl's types, over a copy of the
+    /// value crossed where it is lent shared and a view of its place where the object owns it or
+    /// lends it mutably, and crossed to the maker's types. Its glue drops the original.
+    fn standard_value_crossed(
+        &mut self,
+        standard: Standard,
+        proof: &Proof,
+        made: &Made<'_>,
+        crossing: &ImplCrossing,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let (pointer, held) = if !crossing.value_crosses() {
+            (made.pointer, made.held.clone())
+        } else {
+            match made.pointer {
+                Pointer::Shared => (
+                    Pointer::Shared,
+                    self.toward_impl(made.held.clone(), HeldBy::Copy, crossing, span, out)?,
+                ),
+                Pointer::Boxed => (
+                    Pointer::Mutable,
+                    self.toward_impl(made.held.clone(), HeldBy::Place, crossing, span, out)?,
+                ),
+                Pointer::Mutable => {
+                    let place = if mutable_reference_is_object(made.concrete) {
+                        unwritten(made.held.clone(), self.ty(made.concrete, span)?)
+                    } else {
+                        made.held.clone()
+                    };
+                    (
+                        Pointer::Mutable,
+                        self.toward_impl(place, HeldBy::Place, crossing, span, out)?,
+                    )
+                }
+            }
+        };
+        let concrete = if crossing.value_crosses() {
+            crossing.self_ty()
+        } else {
+            made.concrete
+        };
+        let at_impl = Made {
+            concrete,
+            pointer,
+            held,
+            layout: made.layout.clone(),
+            glue: made.glue.clone(),
+        };
+        let value = self.standard_value(standard, proof, &at_impl, span)?;
+        self.object_given_by_impl(value, crossing, span, out)
     }
 
     /// The runtime's object of `standard` made over `made`: the `fmt` of each trait of
