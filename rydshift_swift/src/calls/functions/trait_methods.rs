@@ -265,8 +265,12 @@ impl<'ir> Lowering<'ir, '_> {
             span,
         )?;
         let own_bounds: Vec<&TraitRef> = site.generics.bounds.iter().collect();
-        self.module
-            .crossed_iterator_witnesses(&handed.iterated, &own_bounds, &mut witnesses);
+        self.module.crossed_iterator_witnesses(
+            &handed.iterated,
+            &own_bounds,
+            &mut witnesses,
+            span,
+        )?;
         values.extend(witnesses);
         // What the method's own type parameters build that the impl meeting it sorts by, then
         // the values of its own const parameters.

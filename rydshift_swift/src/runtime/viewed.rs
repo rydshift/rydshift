@@ -1,6 +1,8 @@
 //! The runtime's impls of the standard library's traits for a trait object of the program's,
 //! through the runtime's object of each supertrait it has of them (`lang/ObjectViews.swift`,
-//! `io/ObjectViewedWriters.swift`, `iter/IteratingObject.swift`).
+//! `io/ObjectViewedWriters.swift`, `iter/IteratingObject.swift`), and for the view of an
+//! iterator generic code is handed crossed, through the iterator it crosses
+//! (`iter/CrossedWitnesses.swift`).
 
 /// A declaration of the runtime's object views.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -32,6 +34,8 @@ pub(crate) enum Viewed {
     IoBufRead,
     IoSeek,
     FmtWrite,
+    CrossedClone,
+    CrossedDebug,
 }
 
 impl Viewed {
@@ -64,6 +68,8 @@ impl Viewed {
             Self::IoBufRead => "ViewedIoBufRead",
             Self::IoSeek => "ViewedIoSeek",
             Self::FmtWrite => "ViewedFmtWrite",
+            Self::CrossedClone => "CrossedClone",
+            Self::CrossedDebug => "CrossedDebug",
         }
     }
 }

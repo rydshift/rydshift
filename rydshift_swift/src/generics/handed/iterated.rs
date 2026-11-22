@@ -9,6 +9,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
@@ -18,7 +19,7 @@ use super::selves::held_glues;
 use super::{Callee, Handed};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::yielded;
 
@@ -27,8 +28,10 @@ pub(crate) struct Iterated {
     pub(crate) param: GenericParamId,
     /// What the bound names the iterator's item, of the callee's terms.
     item: Type,
-    /// The Swift type of the runtime's view of the caller's iterator, the witness of the bound of
-    /// it, and the glue that drops it.
+    /// The Swift type of the item on each side, of the runtime's view of the caller's iterator,
+    /// the witness of the bound of it, and the glue that drops it.
+    caller_item: SwiftType,
+    item_held: SwiftType,
     held: SwiftType,
     witness: SwiftType,
     glue: SwiftType,
@@ -61,20 +64,6 @@ pub(crate) fn iterated_param<'iterated>(
     param: &GenericParamId,
 ) -> Option<&'iterated Iterated> {
     iterated.iter().find(|crossed| crossed.param == *param)
-}
-
-/// The witness of the crossed iterator of `iterated` that proves `bound`, where `bound` is the
-/// `Iterator` bound of a parameter one is handed for.
-pub(crate) fn iterated_witness<'iterated>(
-    iterated: &'iterated [Iterated],
-    bound: &TraitRef,
-) -> Option<&'iterated SwiftType> {
-    let (TraitId::Std(StdTrait::Iterator), Type::Parameter(param)) =
-        (bound.trait_id, &bound.self_ty)
-    else {
-        return None;
-    };
-    iterated_param(iterated, param).map(|crossed| &crossed.witness)
 }
 
 /// What `bound`, among the bounds of `generics`, binds the item of, where it bounds a type
@@ -130,10 +119,12 @@ impl SwiftCodegen<'_> {
             // The runtime's view of the caller's iterator, of each item crossed as it is given.
             let item_held = self.callee_type(item, instantiation, span)?;
             let held = Runtime::Iter.ty(vec![item_held.clone()]);
-            let witness = Runtime::IteratingAs.ty(vec![item_held, held.clone()]);
+            let witness = Runtime::IteratingAs.ty(vec![item_held.clone(), held.clone()]);
             iterated.push(Iterated {
                 param,
                 item: item.clone(),
+                caller_item: self.swift_type(&instantiation.instantiated(item), Some(span))?,
+                item_held: item_held.clone(),
                 held,
                 glue: Runtime::IteratedGlue.ty(vec![witness.clone()]),
                 witness,
@@ -188,25 +179,71 @@ impl SwiftCodegen<'_> {
         Some(Some((instantiation, iterated)))
     }
 
-    /// `witnesses`, those a call hands for `bounds`, each a crossed iterator's where it is of a
-    /// parameter's `Iterator` bound among `iterated`.
+    /// The witness at the view of `bound`, a bound of a parameter handed a view among
+    /// `iterated`, of which `caller` is the caller's iterator's own: the view steps, steps from
+    /// the back and asks its length through the iterator it crosses, and clones and writes itself
+    /// by that iterator's impl. None where `bound` is of no such parameter.
+    pub(crate) fn crossing_view_witness(
+        &self,
+        iterated: &[Iterated],
+        bound: &TraitRef,
+        caller: &SwiftType,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let Type::Parameter(param) = &bound.self_ty else {
+            return Some(None);
+        };
+        let Some(crossed) = iterated_param(iterated, param) else {
+            return Some(None);
+        };
+        let sides = || {
+            vec![
+                crossed.caller_item.clone(),
+                crossed.item_held.clone(),
+                caller.clone(),
+            ]
+        };
+        let viewing = || vec![crossed.item_held.clone(), crossed.held.clone()];
+        Some(Some(match bound.trait_id {
+            TraitId::Std(StdTrait::Iterator) => crossed.witness.clone(),
+            TraitId::Std(StdTrait::DoubleEndedIterator) => Runtime::BackIteratingAs.ty(viewing()),
+            TraitId::Std(StdTrait::ExactSizeIterator) => Runtime::ExactIteratingAs.ty(viewing()),
+            TraitId::Std(StdTrait::Clone) => Runtime::Viewed(Viewed::CrossedClone).ty(sides()),
+            TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) => {
+                Runtime::Viewed(Viewed::CrossedDebug).ty(sides())
+            }
+            TraitId::Std(_) | TraitId::User(_) => {
+                return self.unsupported(
+                    Some(span),
+                    "a bound beside `Iterator`, `DoubleEndedIterator`, `ExactSizeIterator`, `Clone` and `Debug` of a type parameter generic code takes an iterator of a closure for",
+                );
+            }
+        }))
+    }
+
+    /// `witnesses`, those a call hands for `bounds`, each at the view where it is of a parameter
+    /// handed one among `iterated`.
     pub(crate) fn crossed_iterator_witnesses(
         &self,
         iterated: &[Iterated],
         bounds: &[&TraitRef],
         witnesses: &mut [SwiftExpression],
-    ) {
+        span: SpanId,
+    ) -> Option<()> {
         let handed = bounds
             .iter()
             .filter(|bound| self.proof_bearing(bound) && self.witnessed(bound));
         for (position, bound) in handed.enumerate() {
-            if let (Some(crossed), Some(witness)) = (
-                iterated_witness(iterated, bound),
-                witnesses.get_mut(position),
-            ) {
-                *witness = SwiftExpression::Metatype(crossed.clone());
+            let Some(SwiftExpression::Metatype(caller)) = witnesses.get(position) else {
+                continue;
+            };
+            if let Some(viewed) = self.crossing_view_witness(iterated, bound, caller, span)?
+                && let Some(witness) = witnesses.get_mut(position)
+            {
+                *witness = SwiftExpression::Metatype(viewed);
             }
         }
+        Some(())
     }
 
     /// `glues`, those a call hands for `params` held to `bounds`, each of `held`, a parameter the

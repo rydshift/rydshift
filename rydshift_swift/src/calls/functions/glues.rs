@@ -135,9 +135,10 @@ impl Lowering<'_, '_> {
         (function, parent): (&Function, Option<&Generics>),
         (iterated, held): (&[Iterated], &[(GenericParamId, SwiftType)]),
         handed: (&mut [SwiftExpression], &mut [SwiftExpression]),
-    ) {
+        span: SpanId,
+    ) -> Option<()> {
         if iterated.is_empty() && held.is_empty() {
-            return;
+            return Some(());
         }
         let (witnesses, glues) = handed;
         let own = &function.generics;
@@ -150,7 +151,7 @@ impl Lowering<'_, '_> {
             Owner::TraitImpl(_) | Owner::Trait(_) => own.bounds.iter().collect(),
         };
         self.module
-            .crossed_iterator_witnesses(iterated, &bounds, witnesses);
+            .crossed_iterator_witnesses(iterated, &bounds, witnesses, span)?;
         match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let params = parent
@@ -171,7 +172,7 @@ impl Lowering<'_, '_> {
                 let Some((trait_item, method)) =
                     self.module.declared_method(implementation, function)
                 else {
-                    return;
+                    return Some(());
                 };
                 self.module.crossed_iterator_glues(
                     held,
@@ -199,5 +200,6 @@ impl Lowering<'_, '_> {
                 glues,
             ),
         }
+        Some(())
     }
 }

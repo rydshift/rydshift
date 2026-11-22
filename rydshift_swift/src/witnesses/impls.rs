@@ -3,7 +3,7 @@
 use super::Instantiated;
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedAs, ErasedOf, erased};
-use crate::generics::handed::iterated::{iterated_param, iterated_witness};
+use crate::generics::handed::iterated::iterated_param;
 use crate::generics::proofs::Taken;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
@@ -112,10 +112,11 @@ impl SwiftCodegen<'_> {
                 owning: &owning,
                 programs: &[],
             };
-            arguments.push(match iterated_witness(&iterated, bound) {
-                Some(crossed) => crossed.clone(),
-                None => self.proof_witness(bound, witness, &taken, span)?,
-            });
+            let caller = self.proof_witness(bound, witness, &taken, span)?;
+            arguments.push(
+                self.crossing_view_witness(&iterated, bound, &caller, span)?
+                    .unwrap_or(caller),
+            );
         }
         arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
         arguments.extend(layouts);

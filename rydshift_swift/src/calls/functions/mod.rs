@@ -254,7 +254,8 @@ impl<'ir> Lowering<'ir, '_> {
             (function, parent),
             (&handed.iterated, &handed.held),
             (&mut witnesses, &mut drops),
-        );
+            span,
+        )?;
         values.extend(witnesses);
         // A function of a module or of a type's own impl is handed its const arguments and the
         // layouts it needs; a member of a witness, what any call of the trait's method it meets
