@@ -140,13 +140,18 @@ impl<'ir> SwiftCodegen<'ir> {
             catch: Some(Catch {
                 name: "panic".to_owned(),
                 thrown: panic_type(),
-                body: vec![Statement::Expression(
-                    SwiftExpression::path("Swift", &["fatalError"]).call(vec![
-                        SwiftExpression::Literal(crate::swift::Literal::String(
+                // rustc evaluated the constant, so this never runs: the panic is only set aside.
+                body: vec![
+                    Statement::Assign {
+                        target: SwiftExpression::name("_"),
+                        value: SwiftExpression::name("panic"),
+                    },
+                    Statement::Expression(SwiftExpression::path("Swift", &["fatalError"]).call(
+                        vec![SwiftExpression::Literal(crate::swift::Literal::String(
                             "a constant rustc evaluated panicked".to_owned(),
-                        )),
-                    ]),
-                )],
+                        ))],
+                    )),
+                ],
             }),
         }])
     }
