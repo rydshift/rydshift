@@ -804,7 +804,9 @@ parameter: the call hands the view's witness of each of its bounds, `Iterator`,
 witness is instantiated at the view, and an inherent impl's function is named at its type as the callee holds
 it (`handed/iterated.rs`, `crossed/stand_ins.rs`). A parameter of generic code instantiated at a
 type whose impl of one of its bounds is instantiated so is held as that impl holds its `Self`,
-handed the glue of that (`handed/selves.rs`), and an object made of such an impl holds its value
+handed the glue of that (`handed/selves.rs`), where a projection that type names, of what one of
+the impl's bounds gives, is the type the impl the call selects for that bound gives, and its glue
+the associated type's of the witness the impl's witness is instantiated at for it, and an object made of such an impl holds its value
 crossed so too. A box of a function, as a `dyn Fn` is held, crosses as the function; a
 lock's poison and a failed send are made again around what they hold crossed; a join handle is a
 handle of the same thread whose join crosses what the thread gives; and a channel's end is a view
