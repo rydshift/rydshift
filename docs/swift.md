@@ -1015,8 +1015,12 @@ where it recurs (`crossed/adts.rs`). A range of values, a cursor, a `Take`, a `C
 `BufReader`, a writer, `Read`'s iterators, a cell's or a lock's guard, a set of either kind and a
 heap are made again around what they hold crossed, and one that reaches what it holds through
 closures reaches it through the crossing each way (`crossed/adapters.rs`, `io/IoCrossed.swift`);
-a writer lent mutably is a view of the caller's that shares its buffer, and a mutable slice handed
-`inout` a view of the caller's elements. A collection lent mutably, or a map's or a tree's entry
+a writer lent mutably is a view of the caller's that shares its buffer, a mutable slice handed
+`inout` a view of the caller's elements, and a `&mut` of a vector, a deque or a box of anything
+but a callable, which is the object, a view of the other side's whose every change is made that
+one's too, each element that is one of those a view of its own (`crossed/placed.rs`, the runtime's
+`Placing.swift`); an element that holds another object of the runtime's crosses in no shape
+written yet. A collection lent mutably, or a map's or a tree's entry
 handed, is a copy the original takes back as the call ends (a tree's entry at the same pair or edge
 of its copy), and an entry or a heap's guard given back of a copy is the entry of the same bucket,
 pair or edge, or the guard, of the caller's (`crossed/lent.rs`, `HashMapLent.swift`,

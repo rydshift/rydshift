@@ -17,6 +17,7 @@ mod iterators;
 mod lent;
 pub(crate) mod made;
 mod objects;
+mod placed;
 mod shared;
 mod sides;
 mod stand_ins;
@@ -383,6 +384,17 @@ impl<'ir> Lowering<'ir, '_> {
                 pointee,
             } if let Type::Slice(element) = &**pointee => {
                 self.crossed_placed(value, element, instantiation, toward, span)
+            }
+            // A `&mut` of a vector, a deque or a box of anything but a callable is the object,
+            // which crosses as a view.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if let Some(element) = placed::placed_element(pointee)
+                && (!matches!(**pointee, Type::Std(StdType::Box, _))
+                    || self.module.callable_signature(element).is_none()) =>
+            {
+                self.crossed_placed_object(value, element, instantiation, toward, span)
             }
             Type::Reference {
                 mutable: false,
