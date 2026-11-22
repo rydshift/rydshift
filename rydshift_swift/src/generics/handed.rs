@@ -54,6 +54,9 @@ pub(crate) struct Handed {
     pub(crate) named_at: Option<SwiftType>,
     /// Each type parameter the callee holds as another type, with the glue the call hands of it.
     pub(crate) held: Vec<(GenericParamId, SwiftType)>,
+    /// What the code handing a view registered the crossing of, by the two types each crosses
+    /// between, which the witnesses the call hands at the view may reach (`crossed/views.rs`).
+    pub(crate) registered: Vec<(SwiftType, SwiftType)>,
 }
 
 /// A function of the crate's a call hands values to.
@@ -444,6 +447,7 @@ impl<'ir> Lowering<'ir, '_> {
             iterated: Vec::new(),
             named_at: None,
             held: Vec::new(),
+            registered: Vec::new(),
         })
     }
 }

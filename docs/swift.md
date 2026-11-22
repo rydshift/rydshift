@@ -842,7 +842,18 @@ the crate's, the module's converted forwarder, each requirement the caller's imp
 takes and gives crossed, a parameter of the trait the impl holds otherwise, what the iterator
 yields or a type holding it, at its form and crossed as the form is, by what the code handing the
 view registers of each type a bound of an object's method names so (`object_bound_members`), and
-each supertrait's witness the one at the form; toward the impl, a
+each supertrait's witness the one at the form. The impl proving such a bound may hold the
+iterator, or a type the bound names, as a form of its own, neither the caller's nor the giving
+impl's: an impl over every iterator holds it as its view, of the item its bound names, and one
+over the standard library's iterator as that iterator; the code handing the view then registers
+what crosses between the giving impl's form and the proving impl's through the caller's, for each
+bound the proof of the object's methods carries and for the objects of each supertrait of the
+crate's, whose impl's own type crosses to and from the caller's as the bound's impl's does
+(`crossed/views/objects.rs`, `objects/conversions.rs`). Each pair of forms a converted forwarder
+crosses is proved as its witness is written to be one type, or two the code handing the view
+registered the crossing of each way, and a witness written before the code registers, as a trait
+object's impl's is, once it has; any other is a defect of the compiler reported as one
+(`crossed/views/recorded.rs`). Toward the impl, a
 bound of the view the call hands no witness of is written as any such bound is, from what its
 proof carries of its members and objects, the view's forwarder crossing what the bound names
 beside the view, and the glue of what a method's own bound gives of the view or of the impl's own

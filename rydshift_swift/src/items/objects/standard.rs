@@ -200,7 +200,42 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let (pointer, held) = if !crossing.value_crosses() {
+        let saved = self.module.recording_crossings();
+        let held = self.standard_held(made, crossing, span, out);
+        let recorded = self.module.recorded_crossings(saved);
+        let (pointer, held) = held?;
+        let concrete = if crossing.value_crosses() {
+            crossing.self_ty()
+        } else {
+            made.concrete
+        };
+        let at_impl = Made {
+            concrete,
+            pointer,
+            held,
+            layout: made.layout.clone(),
+            glue: made.glue.clone(),
+        };
+        // The impl's witness may reach what crossing the value to the impl registered.
+        let module = self.module;
+        let value = module.with_registered(&recorded, || {
+            self.standard_value(standard, proof, &at_impl, span)
+        })?;
+        self.object_given_by_impl(value, crossing, span, out)
+    }
+
+    /// How the object of an impl that holds the value of `made`, or what the object is generic
+    /// at, otherwise, as `crossing` says, holds the value, and what holds it: a copy crossed to
+    /// the impl where it is lent shared, and a view of its place where the object owns it or
+    /// lends it mutably.
+    fn standard_held(
+        &mut self,
+        made: &Made<'_>,
+        crossing: &ImplCrossing,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<(Pointer, SwiftExpression)> {
+        Some(if !crossing.value_crosses() {
             (made.pointer, made.held.clone())
         } else {
             match made.pointer {
@@ -224,21 +259,7 @@ impl<'ir> Lowering<'ir, '_> {
                     )
                 }
             }
-        };
-        let concrete = if crossing.value_crosses() {
-            crossing.self_ty()
-        } else {
-            made.concrete
-        };
-        let at_impl = Made {
-            concrete,
-            pointer,
-            held,
-            layout: made.layout.clone(),
-            glue: made.glue.clone(),
-        };
-        let value = self.standard_value(standard, proof, &at_impl, span)?;
-        self.object_given_by_impl(value, crossing, span, out)
+        })
     }
 
     /// The runtime's object of `standard` made over `made`: the `fmt` of each trait of

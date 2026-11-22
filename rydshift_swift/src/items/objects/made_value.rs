@@ -7,7 +7,7 @@ use rydshift_ir::types::TraitObject;
 
 use super::made::{Made, Pointer, unwritten};
 use crate::body::Lowering;
-use crate::generics::crossed::made::HeldBy;
+use crate::generics::crossed::made::{HeldBy, ImplCrossing};
 use crate::runtime::Runtime;
 use crate::swift::{Cast, Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
@@ -24,7 +24,12 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let witness = self.module.witness_type(proof, span)?;
+        // The impl's witness may reach what crossing the value to the impl registers, which is
+        // registered after it is written.
+        let deferred = self.module.deferring_crossings();
+        let witness = self.module.witness_type(proof, span);
+        let needed = self.module.deferred_crossings(deferred);
+        let witness = witness?;
         let function = self.object_function_value(made, proof, &witness, span)?;
         // A box of a function is the function's `Owning`, which crosses as itself.
         let boxed_function = matches!(made.pointer, Pointer::Boxed)
@@ -38,7 +43,56 @@ impl Lowering<'_, '_> {
         let value_crossing = crossing
             .as_ref()
             .filter(|crossing| crossing.value_crosses());
-        let (holder, value) = match (value_crossing, made.pointer) {
+        let saved = self.module.recording_crossings();
+        let held = self.held_by_impl(value_crossing, made, boxed_function, span, out);
+        let recorded = self.module.recorded_crossings(saved);
+        let (holder, value) = held?;
+        self.module.proved_deferred(&needed, &recorded)?;
+        let value = function.unwrap_or(value);
+        let Some(layout) = made.layout.clone() else {
+            self.module.error(
+                span,
+                "rydshift: a trait object of the crate's made without its value's layout",
+            );
+            return None;
+        };
+        let mut arguments = vec![witness];
+        arguments.extend(self.implied_equalities(symbol, proof, object, span)?);
+        let conformer = self
+            .module
+            .object_namespace_type(symbol, Some(span))?
+            .member(holder, arguments);
+        let mut arguments = vec![value, layout, made.glue.clone()];
+        arguments.extend(self.object_callables(symbol, made, object, span)?);
+        let made = SwiftExpression::TypeName(conformer).call(arguments);
+        let Some(crossing) = crossing else {
+            return Some(SwiftExpression::Cast {
+                value: Box::new(made),
+                ty: self.module.object_type_of(object, Some(span))?,
+                cast: Cast::Up,
+            });
+        };
+        // Made at the impl's types, the object crosses to the maker's.
+        let made = SwiftExpression::Cast {
+            value: Box::new(made),
+            ty: self.impl_object_type(&crossing, span)?,
+            cast: Cast::Up,
+        };
+        self.object_given_by_impl(made, &crossing, span, out)
+    }
+
+    /// What holds the value of `made` in the object, and the name of the conformer's holder of
+    /// it: the impl of `value_crossing`, which holds the value otherwise, holds it crossed, a copy
+    /// of what is lent and a view of the place of what is owned or lent mutably.
+    fn held_by_impl(
+        &mut self,
+        value_crossing: Option<&ImplCrossing>,
+        made: &Made<'_>,
+        boxed_function: bool,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<(&'static str, SwiftExpression)> {
+        Some(match (value_crossing, made.pointer) {
             // An impl that holds the value otherwise holds it crossed: a copy of what is lent, and
             // a view of the place of what is owned or lent mutably, which reaches the original.
             (Some(crossing), Pointer::Shared) => (
@@ -73,37 +127,6 @@ impl Lowering<'_, '_> {
                 unwritten(made.held.clone(), self.ty(made.concrete, span)?),
             ),
             (None, Pointer::Mutable) => ("Placed", made.held.clone()),
-        };
-        let value = function.unwrap_or(value);
-        let Some(layout) = made.layout.clone() else {
-            self.module.error(
-                span,
-                "rydshift: a trait object of the crate's made without its value's layout",
-            );
-            return None;
-        };
-        let mut arguments = vec![witness];
-        arguments.extend(self.implied_equalities(symbol, proof, object, span)?);
-        let conformer = self
-            .module
-            .object_namespace_type(symbol, Some(span))?
-            .member(holder, arguments);
-        let mut arguments = vec![value, layout, made.glue.clone()];
-        arguments.extend(self.object_callables(symbol, made, object, span)?);
-        let made = SwiftExpression::TypeName(conformer).call(arguments);
-        let Some(crossing) = crossing else {
-            return Some(SwiftExpression::Cast {
-                value: Box::new(made),
-                ty: self.module.object_type_of(object, Some(span))?,
-                cast: Cast::Up,
-            });
-        };
-        // Made at the impl's types, the object crosses to the maker's.
-        let made = SwiftExpression::Cast {
-            value: Box::new(made),
-            ty: self.impl_object_type(&crossing, span)?,
-            cast: Cast::Up,
-        };
-        self.object_given_by_impl(made, &crossing, span, out)
+        })
     }
 }

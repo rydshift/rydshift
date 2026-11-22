@@ -261,6 +261,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// meets by the caller's impl (`items/traits/forwarder/converted.rs`).
     pub(crate) converted_forwarders:
         RefCell<Vec<items::traits::forwarder::converted::ConvertedForwarder>>,
+    /// What the code handing a view registers the crossing of, which the witnesses it hands are
+    /// proved to reach (`generics/crossed/views/recorded.rs`).
+    pub(crate) crossings: RefCell<generics::crossed::views::recorded::Crossings>,
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
     /// The conformer each trait object of the crate's the module crosses a generic call as, by its
@@ -307,6 +310,7 @@ impl<'ir> SwiftCodegen<'ir> {
             program_forwarders: RefCell::new(Vec::new()),
             view_forwarders: RefCell::new(Vec::new()),
             converted_forwarders: RefCell::new(Vec::new()),
+            crossings: RefCell::new(generics::crossed::views::recorded::Crossings::default()),
             machines: RefCell::new(Vec::new()),
             crossed_objects: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),

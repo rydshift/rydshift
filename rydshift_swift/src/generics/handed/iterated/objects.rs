@@ -25,9 +25,9 @@ use crate::items::traits::forwarder::viewed::{
     ForwardedInstances, ObjectInstance, supertrait_terms,
 };
 use crate::swift::Type as SwiftType;
-use crate::types::yielded;
-use sides::{Held, ImplHeld, SlotSide};
+use sides::{Held, ImplHeld, SlotSide, impl_item};
 
+pub(crate) mod conversions;
 mod sides;
 
 /// What the code handing a view meets where the driver proved nothing of an object a requirement
@@ -293,7 +293,7 @@ impl SwiftCodegen<'_> {
                     held: Held::Impl(Box::new(ImplHeld {
                         form: ImplForm {
                             form: self.callee_type(&implementation.self_ty, &within, span)?,
-                            item: match yielded(&implementation.self_ty) {
+                            item: match impl_item(&implementation.self_ty, &within) {
                                 Some(item) => Some(self.callee_type(&item, &within, span)?),
                                 None => None,
                             },

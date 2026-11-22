@@ -17,6 +17,9 @@ use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::yielded;
 
+mod objects;
+pub(crate) mod recorded;
+
 /// Whether the code that hands a view of an iterator of the caller's registers what views a new
 /// one, which the witness of a bound of the parameter that makes one, or that meets a trait of the
 /// crate's by the caller's impl, reads.
@@ -24,6 +27,31 @@ use crate::types::yielded;
 pub(crate) enum Remade {
     Never,
     Registered,
+}
+
+/// The type an iterator's `item` is of, or the element a reference to one is of, which the
+/// elements an `AsRef<[T]>` of the iterator gives are.
+fn element_of(item: &Type) -> &Type {
+    match item {
+        Type::Reference { pointee, .. } => pointee.as_ref(),
+        Type::Parameter(_)
+        | Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Host(_) => item,
+    }
 }
 
 impl Lowering<'_, '_> {
@@ -80,26 +108,7 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let element = match item {
-            Type::Reference { pointee, .. } => pointee.as_ref(),
-            Type::Parameter(_)
-            | Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Projection { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Host(_) => item,
-        };
+        let element = element_of(item);
         if self.module.held_otherwise(element, instantiation) {
             for toward in [Toward::Callee, Toward::Caller] {
                 out.push(self.registration(element, instantiation, toward, span)?);
@@ -159,6 +168,23 @@ impl Lowering<'_, '_> {
             );
             return None;
         };
+        self.registered_impl(bound, &fixed, proof, instantiation, span, out)?;
+        self.registered_supertraits(bound.trait_id, proof, span, out)
+    }
+
+    /// The registrations, to `out`, for `bound`, a bound of the crate's of a parameter handed a
+    /// view, proved by `proof` at the caller's types, where its impl holds the caller's iterator
+    /// otherwise: of what crosses it, each type a bound of an object's method names so, and each
+    /// type the bound names or `fixed` fixes an associated type of at, to and from the impl.
+    fn registered_impl(
+        &mut self,
+        bound: &TraitRef,
+        fixed: &[(&AssociatedTypeId, &Type)],
+        proof: &Proof,
+        instantiation: &Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
         // A bound the caller is handed holds the iterator as the caller does.
         let ProofSource::Local(symbol) = proof.source else {
             return Some(());
@@ -198,6 +224,7 @@ impl Lowering<'_, '_> {
                     out.push(self.registration(&member, &within, toward, span)?);
                 }
             }
+            self.registered_objects(trait_item, (implementation, &within), proof, span, out)?;
         }
         // Each type the bound names that the callee holds otherwise crosses to and from what the
         // impl holds it as, which the impl's witness names it as, through the caller's.
@@ -207,7 +234,7 @@ impl Lowering<'_, '_> {
             return None;
         };
         let mut matched: Vec<(&Type, &Type)> = bound.types().zip(trait_ref.types()).collect();
-        for (id, value) in &fixed {
+        for (id, value) in fixed {
             let Some(declared) = implementation
                 .associated_types
                 .iter()
@@ -264,6 +291,7 @@ impl Lowering<'_, '_> {
                 held,
             ),
         };
+        self.module.record_crossing(&from, &to);
         let name = self.fresh("crossing");
         let composed = SwiftExpression::Closure {
             params: vec![(name.clone(), from.clone())],
@@ -295,6 +323,7 @@ impl Lowering<'_, '_> {
     ) -> Option<Statement> {
         let (from, to) = self.sides(declared, instantiation, toward, span)?;
         let crossing = self.placed_crossing(declared, instantiation, toward, span)?;
+        self.module.record_crossing(&from, &to);
         Some(Statement::Expression(
             SwiftExpression::TypeName(Runtime::Viewed(Viewed::CrossedViews).ty(Vec::new()))
                 .member("register")

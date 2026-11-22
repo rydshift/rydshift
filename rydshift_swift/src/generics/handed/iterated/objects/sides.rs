@@ -11,7 +11,7 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
-use super::super::super::super::crossed::Instantiation;
+use super::super::super::super::crossed::{Held as StandHeld, Instantiation};
 use super::super::converted::ImplForm;
 use super::super::witnessed::Handing;
 use super::OTHERWISE;
@@ -67,8 +67,21 @@ fn argued(on: &TraitRef, held: &Held<'_>) -> bool {
     }
 }
 
-/// What `self_ty`, an iterator, yields, where `projection` is its item.
-fn item_of(projection: &Type, self_ty: &Type) -> Option<Type> {
+/// What `self_ty`, an impl's own type, yields, as `within` holds the impl's types: a standard
+/// iterator's item, or the item of the iterator a parameter the impl's witness is instantiated at
+/// a view for is bound as.
+pub(super) fn impl_item(self_ty: &Type, within: &Instantiation) -> Option<Type> {
+    if let Some(item) = yielded(self_ty) {
+        return Some(item);
+    }
+    match within.stand_in(self_ty).map(|stand_in| &stand_in.held) {
+        Some(StandHeld::Iterator { item, .. }) => Some(item.clone()),
+        Some(StandHeld::Impl { .. }) | None => None,
+    }
+}
+
+/// What `self_ty`, an iterator, yields, as `within` holds it, where `projection` is its item.
+fn item_of(projection: &Type, self_ty: &Type, within: &Instantiation) -> Option<Type> {
     let Type::Projection {
         trait_ref,
         associated: AssociatedTypeId::Std(StdAssociatedType::Item),
@@ -88,7 +101,7 @@ fn item_of(projection: &Type, self_ty: &Type) -> Option<Type> {
     if !iterated || trait_ref.self_ty != *self_ty {
         return None;
     }
-    yielded(self_ty)
+    impl_item(self_ty, within)
 }
 
 impl SwiftCodegen<'_> {
@@ -197,6 +210,7 @@ impl SwiftCodegen<'_> {
                         None
                     };
                     let members = self.form_members(on, held, span)?;
+                    self.converted_proved(on, proof, held, span)?;
                     return self.form_witness(
                         &held.form,
                         (on, &caller),
@@ -275,7 +289,10 @@ impl SwiftCodegen<'_> {
                     .map(|equality| equality.value.clone());
                 (fixed, &callee.instantiation)
             }
-            Held::Impl(held) => (item_of(projection, &held.self_ty), &held.within),
+            Held::Impl(held) => (
+                item_of(projection, &held.self_ty, &held.within),
+                &held.within,
+            ),
         };
         let Some(Type::Parameter(param)) = item else {
             return self.unsupported(Some(span), OTHERWISE);

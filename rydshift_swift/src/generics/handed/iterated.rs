@@ -27,7 +27,7 @@ use crate::types::yielded;
 
 pub(crate) mod converted;
 mod forwarded;
-mod objects;
+pub(crate) mod objects;
 mod standard;
 mod witnessed;
 
@@ -442,13 +442,18 @@ impl Lowering<'_, '_> {
             None => None,
         };
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
-        self.registered_views(&instantiation, (&generics, callee.proofs), span, out)?;
+        let saved = self.module.recording_crossings();
+        let registered =
+            self.registered_views(&instantiation, (&generics, callee.proofs), span, out);
+        let recorded = self.module.recorded_crossings(saved);
+        registered?;
         let held = held_glues(&instantiation);
         let mut handed =
             self.crossed_arguments(values, argument_types, callee, instantiation, span, out)?;
         handed.iterated = iterated;
         handed.held = held;
         handed.named_at = named_at;
+        handed.registered = recorded;
         Some(handed)
     }
 }

@@ -23,7 +23,7 @@ mod stand_ins;
 mod standard;
 mod tried;
 mod types;
-pub(super) mod views;
+pub(crate) mod views;
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
