@@ -2,7 +2,7 @@
 //! and `BorrowMut`, which lend a place of it.
 
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Drainer, Owner, StdIterator};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -53,10 +53,9 @@ impl SwiftCodegen<'_> {
                 }
             });
         }
-        // A vector's `IntoIter` and `Drain`, the only iterator of the standard library's Swift
-        // holds as any other that views a slice, and a slice's `Iter` and `IterMut`, view the
-        // elements they have left; an `IterMut` of values the runtime lends by place holds
-        // their places.
+        // A vector's `IntoIter` and `Drain` and a slice's `Iter` and `IterMut` view the elements
+        // they have left: a `Drain` is held as any iterator of them, and an `IterMut` of values
+        // the runtime lends by place holds their places.
         if view == ViewTrait::AsRef
             && let Type::Slice(element) = target
             && let Type::Std(iterator, parts) = held
@@ -85,7 +84,7 @@ impl SwiftCodegen<'_> {
                 } else {
                     places.ty(vec![swift(element)?])
                 })
-            } else if *iterator == StdType::Iterator {
+            } else if *iterator == StdType::Iterated(StdIterator::Draining(Drainer::Vec)) {
                 Some(any_held.ty(vec![swift(element)?]))
             } else {
                 None
