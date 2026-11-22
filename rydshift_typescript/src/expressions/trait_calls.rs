@@ -83,7 +83,7 @@ impl<'a> TsCodegen<'_, 'a> {
         method: SymbolId,
         supertraits: &[TraitId],
         arguments: &[&Expression],
-        caller: Option<CallerLocation>,
+        own: OwnArguments<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let mut values = self.operands(arguments).into_iter();
@@ -123,12 +123,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(symbol) = self.krate.symbols.get(method) else {
             return self.rejected(span, "rydshift: trait method without its name");
         };
-        // A method its trait declares `#[track_caller]` is handed the caller through a trait
-        // object too; one only an impl tracks is handed none, and reports the impl's definition.
-        let tracked = match self.index.item_of(method) {
-            Some(Item::Trait(declaration)) => declaration.methods.iter().any(|declared| {
-                declared.symbol == method && declared.caller == RequirementCaller::Tracked
-            }),
+        // What the method is handed for the generics it declares itself, as through a bound:
+        // the record of each bound of its own, which the impl's record entry takes. A method
+        // its trait declares `#[track_caller]` is handed the caller through a trait object too;
+        // one only an impl tracks is handed none, and reports the impl's definition.
+        let declaring = match self.index.item_of(method) {
+            Some(Item::Trait(declaration)) => Some(declaration),
             Some(
                 Item::Adt(_)
                 | Item::TypeAlias(_)
@@ -136,19 +136,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Item::Function(_)
                 | Item::Impl(_),
             )
-            | None => false,
+            | None => None,
         };
-        if tracked {
-            match self.handed_caller(caller, span) {
-                Some(location) => call_arguments.push(location),
-                None => {
-                    return self.rejected(
-                        span,
-                        "rydshift: a call of a trait's method whose calls hand their caller's location, without it",
-                    );
-                }
-            }
+        let Some(declaring) = declaring else {
+            return self.rejected(span, "rydshift: a trait object's method of no trait");
+        };
+        let tracked = declaring.methods.iter().any(|declared| {
+            declared.symbol == method && declared.caller == RequirementCaller::Tracked
+        });
+        if tracked && self.handed_caller(own.caller, span).is_none() {
+            return self.rejected(
+                span,
+                "rydshift: a call of a trait's method whose calls hand their caller's location, without it",
+            );
         }
+        call_arguments.extend(self.method_generic_arguments(
+            TraitId::User(declaring.symbol),
+            method,
+            own,
+            span,
+        ));
         self.js.call(
             self.js.member(holder, &value_case(&symbol.name)),
             call_arguments,

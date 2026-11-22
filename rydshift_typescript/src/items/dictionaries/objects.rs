@@ -175,7 +175,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .filter_map(|method| {
                 let symbol = self.krate.symbols.get(method.symbol)?;
-                let params = method
+                let mut params: Vec<JsParam<'a>> = method
                     .params
                     .iter()
                     .enumerate()
@@ -185,6 +185,26 @@ impl<'a> TsCodegen<'_, 'a> {
                         optional: false,
                     })
                     .collect();
+                // What a method with bounds of its own is handed for them, as the record of the
+                // impl the object was made of takes it, at the types the object fixes.
+                let own = self
+                    .member_generics(
+                        &method.generics,
+                        &|own_bound| TraitRef {
+                            trait_id: own_bound.trait_id,
+                            self_ty: known(&own_bound.self_ty),
+                            arguments: own_bound.arguments.iter().map(known).collect(),
+                        },
+                        trait_item.generics.bounds.len(),
+                        Self::glue_parameter_count(&trait_item.generics),
+                        &self.required_layouts(method.symbol),
+                        method.caller,
+                    )
+                    .with_codecs(
+                        self.required_codecs(method.symbol, &|ty| known(ty)),
+                        &self.js,
+                    );
+                params.extend(own.into_params());
                 Some(self.js.method_signature(
                     &value_case(&symbol.name),
                     Vec::new(),

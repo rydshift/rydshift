@@ -217,7 +217,13 @@ impl<'a> TsCodegen<'_, 'a> {
                         *method,
                         supertraits,
                         &arguments,
-                        call.caller,
+                        OwnArguments {
+                            const_arguments: &call.const_arguments,
+                            proofs: call.proofs.get(1..).unwrap_or_default(),
+                            layouts: call.layouts,
+                            caller: call.caller,
+                            type_arguments: &call.type_arguments,
+                        },
                         span,
                     );
                 }
