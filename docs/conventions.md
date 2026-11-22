@@ -57,7 +57,10 @@ each hand (`resolve/layouts/records.rs`, `identities.rs`). A type's identity is 
 its parts': one generic code names is handed whole, and those are errors where nothing hands
 them, as are any layouts a destructor needs. A hash map reads the size of its entries only to grow
 as std's does, so where nothing can hand it that need is `Unknown`, as is one composed of atoms
-where any atom's is, and the map grows as for entries of four bytes or more.
+where any atom's is, and the map grows as for entries of four bytes or more. The proofs of the
+bounds of an associated type generic over parameters of its own, which its impl's record holds,
+are handed nothing of what those parameters build: what only growth reads is `Unknown` there, and
+a layout or codec that must be handed is an error (`layouts/needs.rs`, `layouts/codecs.rs`).
 
 ## Cleanup aborts as Rust's does
 

@@ -151,6 +151,10 @@ impl<'tcx> Resolver<'tcx> {
                 for need in callee_needs {
                     let handed = self.codec_at(need, arguments, demand.owner);
                     for atom in codec_atoms(handed) {
+                        // Reported where the codecs settle.
+                        if self.past_owner(demand.owner, atom) {
+                            continue;
+                        }
                         changed |= add_need(&mut needs, demand.owner, atom);
                     }
                 }
@@ -293,6 +297,9 @@ impl<'tcx> Resolver<'tcx> {
             };
             for need in callee_needs {
                 let ty = self.codec_at(need, arguments, demand.owner);
+                if self.past_owner(demand.owner, ty) {
+                    continue;
+                }
                 let mut walk = Messages::new();
                 // Only the closures the walk records are kept: the codecs settle every type again.
                 let _uncopied = messages.uncopied(ty, &mut walk, demand.span);
@@ -393,6 +400,16 @@ impl<'tcx> Resolver<'tcx> {
             let mut handed = Vec::new();
             for need in callee_needs {
                 let ty = self.codec_at(need, arguments, demand.owner);
+                if self.past_owner(demand.owner, ty) {
+                    self.error_in(
+                        demand.owner,
+                        demand.span,
+                        format!(
+                            "rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the codec of `{ty}`, built of them, which nothing hands the bound's record"
+                        ),
+                    );
+                    continue;
+                }
                 let mut walk = Messages::new();
                 if let Some(uncopied) = messages.uncopied(ty, &mut walk, demand.span) {
                     self.error_in(demand.owner, demand.span, uncopied_message(uncopied, ty));

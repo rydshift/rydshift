@@ -193,3 +193,40 @@ pub fn keyed(scope: &Global) -> u64 {
     std::hash::Hash::hash(&Keyed { scope, key: 1 }, &mut hasher);
     std::hash::Hasher::finish(&hasher)
 }
+
+// The impl that proves a bound of an associated type generic over a parameter of its own spawns
+// a worker whose messages that parameter chooses: generic code that reads the bound's record
+// knows it, and the record is handed neither its layout nor its codec.
+pub trait Started {
+    fn start(&self, scope: &Global);
+}
+
+pub struct Starter<Message>(std::marker::PhantomData<Message>);
+
+impl<Message> Started for Starter<Message> {
+    fn start(&self, scope: &Global) {
+        let _ = Worker::spawn(scope, held::<Message>);
+    }
+}
+
+pub trait Starting {
+    type Start<Message>: Started;
+    //~^ ERROR rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the layout of `Message`, built of them, which nothing hands the bound's record
+    //~^^ ERROR rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the codec of `Message`, built of them, which nothing hands the bound's record
+
+    fn starter<Message>(&self) -> Self::Start<Message>;
+}
+
+pub struct Starters;
+
+impl Starting for Starters {
+    type Start<Message> = Starter<Message>;
+
+    fn starter<Message>(&self) -> Starter<Message> {
+        Starter(std::marker::PhantomData)
+    }
+}
+
+pub fn started<Starts: Starting>(starting: &Starts, scope: &Global) {
+    starting.starter::<u8>().start(scope);
+}

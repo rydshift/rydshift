@@ -107,6 +107,30 @@ impl<'tcx> Resolver<'tcx> {
             .collect()
     }
 
+    /// What a site of the proof of an associated type's bound in an impl hands for `need`, built
+    /// of the type's own parameters, which nothing hands the impl's record (`past_owner`): what
+    /// only growth reads is missing, and a need that must be handed is an error.
+    pub(super) fn handed_past(
+        &self,
+        demand: &Demand<'tcx>,
+        need: LayoutNeed<'tcx>,
+    ) -> Option<ArgumentLayout> {
+        match need.kind {
+            NeedKind::Soft => Some(ArgumentLayout::Unknown),
+            NeedKind::Hard | NeedKind::Whole => {
+                self.error_in(
+                    demand.owner,
+                    demand.span,
+                    format!(
+                        "rydshift: the impl that proves this bound of an associated type generic over parameters of its own needs the layout of `{}`, built of them, which nothing hands the bound's record",
+                        need.ty
+                    ),
+                );
+                None
+            }
+        }
+    }
+
     /// `ty` normalized in the generics of `owner`, its lifetimes erased, so that two sites that
     /// demand one type demand one need.
     pub(super) fn settled_type(&self, owner: DefId, ty: Ty<'tcx>) -> Ty<'tcx> {

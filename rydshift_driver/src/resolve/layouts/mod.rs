@@ -152,6 +152,9 @@ impl<'tcx> Resolver<'tcx> {
                     continue;
                 };
                 for need in demanded {
+                    if self.past_owner(demand.owner, need.ty) {
+                        continue;
+                    }
                     for need in self.needed(demand.owner, need) {
                         changed |= add_need(&mut needs, &mut overgrown, demand.owner, need);
                     }
@@ -188,7 +191,13 @@ impl<'tcx> Resolver<'tcx> {
             let handed = match self.demanded(demand, &needs, &requirements) {
                 Ok(demanded) => demanded
                     .into_iter()
-                    .filter_map(|need| self.handed(demand.owner, need, &needs, demand.span))
+                    .filter_map(|need| {
+                        if self.past_owner(demand.owner, need.ty) {
+                            self.handed_past(demand, need)
+                        } else {
+                            self.handed(demand.owner, need, &needs, demand.span)
+                        }
+                    })
                     .collect(),
                 Err(written) => {
                     self.error_in(
@@ -272,6 +281,13 @@ impl Resolver<'_> {
         }
         self.error(span, message);
         self.current.set(previous);
+    }
+
+    /// Whether `ty`, demanded by a site of `owner`, is built of a parameter past `owner`'s: one of
+    /// an associated type's own, which the proofs of its bounds in an impl name past the impl's
+    /// (`items/traits.rs`), and which nothing hands the impl's record.
+    fn past_owner(&self, owner: DefId, ty: Ty<'_>) -> bool {
+        !below(ty, self.tcx.generics_of(owner).count())
     }
 }
 
