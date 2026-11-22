@@ -98,6 +98,7 @@ pub mod ultra_complex;
 pub mod array_windows;
 pub mod bound_std_impls;
 pub mod bound_std_values;
+pub mod bounded_crossings;
 pub mod bounded_range_loops;
 pub mod buffered_io;
 pub mod c_strings;
