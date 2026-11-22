@@ -226,6 +226,14 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 "rydshift: the standard library's `fmt::Pointer` writes the address of a value, which no value of the translated program has",
             );
         }
+        // A function pointer is hashed and ordered by its address, which no function has here.
+        if matches!(
+            trait_ref.trait_id,
+            TraitId::Std(StdTrait::Hash | StdTrait::PartialOrd | StdTrait::Ord)
+        ) && matches!(trait_ref.self_ty, Type::Function { .. })
+        {
+            self.resolver.error(span, "rydshift: a function pointer hashed or ordered, which Rust does by its address, which no function of the translated program has");
+        }
         // `Debug` of `chunks_mut` and its kin writes the address of the slice it windows.
         if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
             && matches!(source, ProofSource::Standard)
