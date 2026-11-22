@@ -396,7 +396,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(value.member("crossed").call(vec![there]))
             }
             Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => {
-                self.crossed_object(value, declared, instantiation, toward, span, out)
+                self.crossed_object(value, declared, instantiation, toward, span)
             }
             Type::Unit
             | Type::Never
