@@ -483,10 +483,13 @@ upcast to its runtime iterator. The record of `Any` of a trait object holds the 
 object's type, which the vtable proof carries last, as `typeId`, and `typeIdOf`, which gives the
 identity of the value an object was made of from its vtable: generic code asks `typeIdOf` of the
 value where the record has it. The record of an operator of an operator's object is a method that
-is never called, as Rust applies no operator to an unsized value, and so is `report` of a
-`Termination` object's. The record of `Hasher` of an object calls the object's own methods through
-its vtable, and Rust's default over its `write` where the value's impl leaves one out
-(`hash/forwarding.ts`); `BuildHasher`'s is the object's own (`hash/build.ts`). Every other trait of
+is never called, as Rust applies no operator to an unsized value, and so are `report` of a
+`Termination` object's, `into_iter` of an `IntoIterator` object's, and `get`, `getMut`, `index`
+and `indexMut` of a `SliceIndex` object's, each of which takes its receiver by value; the last
+carries the glue of what the object reaches where that is an element, as a position's record
+does (`calls/records/vtables/never_called.rs`). The record of `Hasher` of an object calls the
+object's own methods through its vtable, and Rust's default over its `write` where the value's
+impl leaves one out (`hash/forwarding.ts`); `BuildHasher`'s is the object's own (`hash/build.ts`). Every other trait of
 the standard library's has no record of an object, as it is a marker, a callable, or not dyn
 compatible. An object whose trait has a function supertrait holds the function it was made of as
 its data, which a call of it calls, an upcast to the function's object is, and generic code that

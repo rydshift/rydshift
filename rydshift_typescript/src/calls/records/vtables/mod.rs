@@ -108,16 +108,17 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::BuildHasher) => {
                 self.forwarding_object(bound, DynRecord::ObjectBuildHasher, false, steps, span)
             }
-            // `report` and `into_iter` take the value by value, which Rust never does of an
-            // unsized one.
+            // `report`, `into_iter` and an index's methods take the value by value, which Rust
+            // never does of an unsized one.
             TraitId::Std(StdTrait::Termination) => Some(self.never_called_record(
-                TraitMethod::Report,
+                &[TraitMethod::Report],
                 "rydshift: a trait object's `report`, which Rust cannot call on an unsized value",
             )),
             TraitId::Std(StdTrait::IntoIterator) => Some(self.never_called_record(
-                TraitMethod::IntoIter,
+                &[TraitMethod::IntoIter],
                 "rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value",
             )),
+            TraitId::Std(StdTrait::SliceIndex) => self.slice_index_object_record(bound, span),
             // A callable's object is a function, and of every other trait no object reaches
             // generic code through a vtable: it is a marker, which hands nothing on, or rustc
             // rejects its object (E0038), as it needs `Self: Sized`, names `Self` or has generic
@@ -163,8 +164,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Product
                 | StdTrait::Extend
                 | StdTrait::RangeBounds
-                | StdTrait::AtomicPrimitive
-                | StdTrait::SliceIndex,
+                | StdTrait::AtomicPrimitive,
             ) => {
                 self.error(
                     span,
