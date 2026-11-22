@@ -1,0 +1,269 @@
+//! Closures generic code takes as functions, named by what crosses to it and back: trait objects
+//! of the crate's traits, boxed, lent and lent mutably, whose methods take and give the closure;
+//! a boxed `dyn Future` that gives one; a map's entries and a heap's guard handed to it, whose
+//! writes reach the caller's map and heap; and projections that resolve to closures.
+
+use std::cmp::Ordering;
+use std::collections::binary_heap::PeekMut;
+use std::collections::{BTreeMap, BinaryHeap, HashMap, btree_map, hash_map};
+use std::future::Future;
+use std::pin::Pin;
+use std::task::{Context, Poll, Waker};
+
+fn step(by: u8) -> impl Fn(u8) -> u8 + Clone + 'static {
+    move |value| value.wrapping_add(by)
+}
+
+fn offset(base: i32, by: i32) -> impl Fn() -> i32 + Clone + 'static {
+    move || base + by
+}
+
+trait Handler<F: Fn(u8) -> u8> {
+    fn handle(&self, function: &F, value: u8) -> u8;
+    fn bump(&mut self);
+}
+
+struct Doubler(u8);
+
+impl<F: Fn(u8) -> u8> Handler<F> for Doubler {
+    fn handle(&self, function: &F, value: u8) -> u8 {
+        function(value).wrapping_mul(2).wrapping_add(self.0)
+    }
+
+    fn bump(&mut self) {
+        self.0 += 1;
+    }
+}
+
+impl Drop for Doubler {
+    fn drop(&mut self) {
+        println!("drop doubler {}", self.0);
+    }
+}
+
+trait Maker<F> {
+    fn make(&self) -> F;
+    fn take(&self, function: F) -> u8;
+}
+
+struct Kept<F>(F);
+
+impl<F: Fn(u8) -> u8 + Clone> Maker<F> for Kept<F> {
+    fn make(&self) -> F {
+        self.0.clone()
+    }
+
+    fn take(&self, function: F) -> u8 {
+        function(1) + (self.0)(1)
+    }
+}
+
+fn boxed_handle<F: Fn(u8) -> u8>(handler: Box<dyn Handler<F>>, function: F) -> u8 {
+    handler.handle(&function, 3)
+}
+
+fn lent_handle<F: Fn(u8) -> u8>(handler: &dyn Handler<F>, function: &F) -> u8 {
+    handler.handle(function, 4)
+}
+
+fn bumped_handle<F: Fn(u8) -> u8>(handler: &mut dyn Handler<F>, function: F) -> u8 {
+    handler.bump();
+    handler.handle(&function, 5)
+}
+
+fn made_handler<F: Fn(u8) -> u8>(start: u8) -> Box<dyn Handler<F>> {
+    Box::new(Doubler(start))
+}
+
+fn made_from<F: Fn(u8) -> u8>(maker: &dyn Maker<F>, function: F) -> u8 {
+    (maker.make())(4) + maker.take(function)
+}
+
+fn objects() {
+    println!("{}", boxed_handle(Box::new(Doubler(1)), step(2)));
+    let mut doubler = Doubler(10);
+    println!("{}", lent_handle(&doubler, &step(3)));
+    println!("{}", bumped_handle(&mut doubler, step(4)));
+    println!("kept {}", doubler.0);
+    let made = made_handler(20);
+    println!("{}", made.handle(&step(5), 6));
+    drop(made);
+    println!("{}", made_from(&Kept(step(6)), step(7)));
+}
+
+fn polled<F: Fn() -> i32>(mut future: Pin<Box<dyn Future<Output = F>>>) -> i32 {
+    let mut context = Context::from_waker(Waker::noop());
+    match future.as_mut().poll(&mut context) {
+        Poll::Ready(function) => function(),
+        Poll::Pending => -1,
+    }
+}
+
+fn future_of<F: Fn() -> i32 + 'static>(function: F) -> Pin<Box<dyn Future<Output = F>>> {
+    Box::pin(async move { function })
+}
+
+fn futures() {
+    let base = 30;
+    println!("{}", polled(Box::pin(async move { offset(base, 1) })));
+    let mut given = future_of(offset(base, 2));
+    let mut context = Context::from_waker(Waker::noop());
+    if let Poll::Ready(function) = given.as_mut().poll(&mut context) {
+        println!("given {}", function());
+    }
+}
+
+fn hash_inserted<F: Fn() -> i32>(entry: hash_map::Entry<'_, u8, F>, function: F) -> i32 {
+    entry.or_insert(function)()
+}
+
+fn hash_replaced<F: Fn() -> i32>(
+    mut entry: hash_map::OccupiedEntry<'_, u8, F>,
+    function: F,
+) -> i32 {
+    entry.insert(function)()
+}
+
+fn tree_inserted<F: Fn() -> i32>(entry: btree_map::Entry<'_, u8, F>, function: F) -> i32 {
+    entry.or_insert(function)()
+}
+
+fn tree_vacant<F: Fn() -> i32>(entry: btree_map::VacantEntry<'_, u8, F>, function: F) -> i32 {
+    entry.insert(function)()
+}
+
+fn entries() {
+    let base = 40;
+    let mut hashed = HashMap::new();
+    println!("{}", hash_inserted(hashed.entry(1), offset(base, 1)));
+    println!("{}", hash_inserted(hashed.entry(1), offset(base, 2)));
+    if let hash_map::Entry::Occupied(occupied) = hashed.entry(1) {
+        println!("{}", hash_replaced(occupied, offset(base, 3)));
+    }
+    println!("{:?}", hashed.get(&1).map(|function| function()));
+    let mut ordered = BTreeMap::new();
+    ordered.insert(5, offset(base, 5));
+    println!("{}", tree_inserted(ordered.entry(2), offset(base, 4)));
+    println!("{}", tree_inserted(ordered.entry(5), offset(base, 6)));
+    if let btree_map::Entry::Vacant(vacant) = ordered.entry(9) {
+        println!("{}", tree_vacant(vacant, offset(base, 7)));
+    }
+    println!(
+        "{:?}",
+        ordered
+            .iter()
+            .map(|(key, function)| (*key, function()))
+            .collect::<Vec<_>>()
+    );
+}
+
+struct Job<F> {
+    priority: u8,
+    run: F,
+}
+
+impl<F> PartialEq for Job<F> {
+    fn eq(&self, other: &Self) -> bool {
+        self.priority == other.priority
+    }
+}
+
+impl<F> Eq for Job<F> {}
+
+impl<F> PartialOrd for Job<F> {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl<F> Ord for Job<F> {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.priority.cmp(&other.priority)
+    }
+}
+
+fn lowered<F: Fn() -> i32>(mut top: PeekMut<'_, Job<F>>) -> i32 {
+    top.priority = 0;
+    (top.run)()
+}
+
+fn passed_on<F: Fn() -> i32>(top: PeekMut<'_, Job<F>>) -> PeekMut<'_, Job<F>> {
+    top
+}
+
+fn heaps() {
+    let base = 50;
+    let mut heap = BinaryHeap::new();
+    for (priority, by) in [(3, 1), (7, 2), (5, 3)] {
+        heap.push(Job {
+            priority,
+            run: offset(base, by),
+        });
+    }
+    if let Some(top) = heap.peek_mut() {
+        println!("{}", lowered(top));
+    }
+    if let Some(top) = heap.peek_mut() {
+        let mut back = passed_on(top);
+        back.priority = 1;
+        println!("back {}", (back.run)());
+    }
+    let order: Vec<(u8, i32)> = heap
+        .into_sorted_vec()
+        .iter()
+        .map(|job| (job.priority, (job.run)()))
+        .collect();
+    println!("{order:?}");
+}
+
+trait Container<F> {
+    type Items;
+    fn made(function: F) -> Self::Items;
+    fn total(items: &Self::Items) -> i32;
+}
+
+struct Bag;
+
+impl<F: Fn() -> i32 + Clone> Container<F> for Bag {
+    type Items = Vec<F>;
+
+    fn made(function: F) -> Vec<F> {
+        vec![function.clone(), function]
+    }
+
+    fn total(items: &Vec<F>) -> i32 {
+        items.iter().map(|function| function()).sum()
+    }
+}
+
+fn run_items<F: Fn() -> i32, I: Iterator<Item = F>>(items: I) -> i32 {
+    items.map(|function| function()).sum()
+}
+
+fn contained<F: Fn() -> i32, C: Container<F>>(function: F) -> (C::Items, i32) {
+    let items = C::made(function);
+    let total = C::total(&items);
+    (items, total)
+}
+
+fn projections() {
+    let base = 60;
+    println!(
+        "{}",
+        run_items(vec![offset(base, 1), offset(base, 2)].into_iter())
+    );
+    let (items, total) = contained::<_, Bag>(offset(base, 3));
+    println!(
+        "{total} {}",
+        items.iter().map(|function| function()).sum::<i32>()
+    );
+}
+
+pub fn main() {
+    objects();
+    futures();
+    entries();
+    heaps();
+    projections();
+    println!("end");
+}

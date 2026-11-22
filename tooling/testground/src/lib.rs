@@ -82,6 +82,7 @@ pub mod collections_tour;
 pub mod comparisons;
 pub mod consumed;
 pub mod copies;
+pub mod crossed_objects;
 pub mod default_consumers;
 pub mod defaulted_iterators;
 pub mod discards;

@@ -1,6 +1,7 @@
 //! The Swift type the callee holds a value of a type of its own as, where the caller holds it
 //! otherwise.
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
@@ -13,6 +14,7 @@ use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use crate::types::plain::{Holds, plain};
 use crate::types::threads::threaded;
+use crate::types::{mutable_reference_is_object, runtime_future_output};
 
 impl SwiftCodegen<'_> {
     /// The Swift type the callee holds a value of `declared`, a type of its own, as.
@@ -212,6 +214,13 @@ impl SwiftCodegen<'_> {
                 mutable: false,
                 pointee,
             } => self.callee_type(pointee, instantiation, span),
+            // A `&mut` of what Swift changes in place is the object itself.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if mutable_reference_is_object(pointee) => {
+                self.callee_type(pointee, instantiation, span)
+            }
             Type::Reference {
                 mutable: true,
                 pointee,
@@ -251,6 +260,15 @@ impl SwiftCodegen<'_> {
             {
                 self.swift_type(&instantiation.instantiated(declared), Some(span))
             }
+            // A `dyn Future` is the runtime's future of what it gives, and an object of a trait
+            // of the crate's the existential of its protocol at the callee's form of each member.
+            Type::TraitObject(_) if let Some(output) = runtime_future_output(declared) => {
+                Some(Runtime::Future.ty(vec![self.callee_type(output, instantiation, span)?]))
+            }
+            Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => self
+                .object_type_with(object, span, |member| {
+                    self.callee_type(member, instantiation, span)
+                }),
             Type::Unit
             | Type::Never
             | Type::Bool

@@ -3,8 +3,9 @@
 //! holds it: an argument is made the callee's and what the call gives the caller's, part by part.
 //! What the callee holds a type as is `types.rs`, how a function value crosses `functions.rs`, a
 //! struct `adts.rs`, a type of the standard library's `standard.rs`, an iterator `iterators.rs`, a
-//! range, an io adapter or a guard `adapters.rs`, a pointer, cell or lock `shared.rs`, a place
-//! handed `inout` `inout.rs`, and what Swift writes alike on both sides `alike.rs`.
+//! range, an io adapter or a guard `adapters.rs`, an object of a trait of the crate's
+//! `objects.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, and what
+//! Swift writes alike on both sides `alike.rs`.
 
 pub(super) mod adapters;
 pub(crate) mod adts;
@@ -13,11 +14,13 @@ mod functions;
 mod inout;
 mod iterators;
 mod lent;
+mod objects;
 mod shared;
 mod sides;
 mod standard;
 mod types;
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -29,7 +32,7 @@ use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{mutable_reference_is_object, substituted};
+use crate::types::{mutable_reference_is_object, runtime_future_output, substituted};
 
 /// The type parameters a callee takes as `Owning`, and what a call instantiates its generics at.
 pub(crate) struct Instantiation {
@@ -318,6 +321,16 @@ impl<'ir> Lowering<'ir, '_> {
             } if is_placed_object(pointee) => {
                 self.crossed(value, pointee, instantiation, toward, span, out)
             }
+            // A `&mut` of an object of the runtime's, an iterator's or a future's, is the object,
+            // which crosses as a view.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(**pointee, Type::TraitObject(_))
+                && mutable_reference_is_object(pointee) =>
+            {
+                self.crossed(value, pointee, instantiation, toward, span, out)
+            }
             // A mutable slice is a view of the caller's, each element crossed as it is read and
             // crossed back as it is written.
             Type::Reference {
@@ -376,6 +389,14 @@ impl<'ir> Lowering<'ir, '_> {
                 if self.module.written_alike(declared, instantiation, span) =>
             {
                 Some(value)
+            }
+            // A `dyn Future` is the runtime's future, which crosses as a view that polls it.
+            Type::TraitObject(_) if let Some(output) = runtime_future_output(declared) => {
+                let there = self.placed_crossing(output, instantiation, toward, span)?;
+                Some(value.member("crossed").call(vec![there]))
+            }
+            Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => {
+                self.crossed_object(value, declared, instantiation, toward, span, out)
             }
             Type::Unit
             | Type::Never

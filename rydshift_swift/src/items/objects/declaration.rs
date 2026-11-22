@@ -1,6 +1,7 @@
 //! The existential protocol of a trait object and its witness-generic conformers.
 
 mod bounded;
+pub(crate) mod crossed;
 mod formatting;
 mod iterator;
 mod members;

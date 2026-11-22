@@ -2,7 +2,8 @@
 //! values otherwise: a copy of it, each value crossed, which the original takes back, each value
 //! crossed back, as the call ends and with it the borrow; and an entry generic code gives back of
 //! a map's copy, which is the entry of the same bucket of the caller's table
-//! (`HashMapLent.swift`). An iterator lent mutably is a crossing of it (`iterators.rs`).
+//! (`HashMapLent.swift`, `BTreeEntryLent.swift`). An iterator lent mutably is a crossing of it
+//! (`iterators.rs`).
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -47,7 +48,7 @@ impl Lowering<'_, '_> {
             && let Type::Std(StdType::Vec, parts) = &**pointee
         {
             parts.first()
-        } else if let Type::Std(StdType::HashEntry(_), parts) = declared {
+        } else if let Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts) = declared {
             parts.get(1)
         } else {
             None
@@ -56,7 +57,13 @@ impl Lowering<'_, '_> {
         if !self.module.held_otherwise(held, instantiation) {
             return None;
         }
-        Some(self.lent_copy(value, held, instantiation, span, deferred))
+        // A tree's copy drops what it drops crossed back, as the tree would.
+        let lent_by = if matches!(declared, Type::Std(StdType::BTreeEntry(_), _)) {
+            LentBy::BothWays
+        } else {
+            LentBy::Toward
+        };
+        Some(self.lent_copy(value, held, instantiation, lent_by, span, deferred))
     }
 
     fn lent_copy(
@@ -64,11 +71,16 @@ impl Lowering<'_, '_> {
         value: &SwiftExpression,
         held: &Type,
         instantiation: &Instantiation,
+        lent_by: LentBy,
         span: SpanId,
         deferred: &mut Vec<Deferred>,
     ) -> Option<SwiftExpression> {
         let there = self.placed_crossing(held, instantiation, Toward::Callee, span)?;
         let back = self.placed_crossing(held, instantiation, Toward::Caller, span)?;
+        let lent_with = match lent_by {
+            LentBy::Toward => vec![there],
+            LentBy::BothWays => vec![there, back.clone()],
+        };
         let original = self.fresh("original");
         let lent = self.fresh("lent");
         let made = vec![
@@ -83,7 +95,7 @@ impl Lowering<'_, '_> {
                 value: Some(
                     SwiftExpression::name(&original)
                         .member("lent")
-                        .call(vec![there]),
+                        .call(lent_with),
                 ),
             },
         ];
@@ -113,4 +125,12 @@ impl Lowering<'_, '_> {
                 .call(vec![SwiftExpression::Metatype(taken)]),
         )
     }
+}
+
+/// What the copy lent of a map or an entry is made with: the crossing toward the callee, or that
+/// and the crossing back, where the copy drops values as the original would.
+#[derive(Clone, Copy)]
+enum LentBy {
+    Toward,
+    BothWays,
 }

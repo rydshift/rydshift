@@ -25,7 +25,9 @@ mod upcast;
 mod viewed;
 mod vtable_witness;
 
+pub(crate) use declaration::crossed::{CrossedMember, CrossedObject};
 pub(crate) use made::ObjectMetadata;
+pub(crate) use shape::fixing;
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::item::Trait;
@@ -101,6 +103,37 @@ impl<'ir> SwiftCodegen<'ir> {
         let shape = self.object_shape_at(symbol, span)?;
         let arguments = self.object_arguments(&shape, object, span)?;
         let (mut path, name) = self.object_protocol_name(symbol, span)?;
+        path.push(name);
+        Some(SwiftType::Existential(Box::new(SwiftType::Named {
+            path,
+            arguments,
+        })))
+    }
+
+    /// The Swift type of an object of the trait `symbol` whose members, in the order its protocol
+    /// names them, are each written by `member`: what a side of a generic call holds it as.
+    pub(crate) fn object_type_with(
+        &self,
+        object: &TraitObject,
+        span: SpanId,
+        member: impl Fn(&Type) -> Option<SwiftType>,
+    ) -> Option<SwiftType> {
+        let TraitId::User(symbol) = object.trait_id else {
+            return self.object_type_of(object, Some(span));
+        };
+        let shape = self.object_shape_at(symbol, Some(span))?;
+        let mut arguments = Vec::new();
+        for associated in &shape.associated {
+            let Some(fixed) = associated.fixed(object) else {
+                self.error(
+                    span,
+                    "rydshift: a trait object crossing generic code that leaves a member of its trait open",
+                );
+                return None;
+            };
+            arguments.push(member(fixed)?);
+        }
+        let (mut path, name) = self.object_protocol_name(symbol, Some(span))?;
         path.push(name);
         Some(SwiftType::Existential(Box::new(SwiftType::Named {
             path,

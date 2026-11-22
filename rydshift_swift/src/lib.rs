@@ -245,6 +245,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     >,
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
+    /// The conformer each trait object of the crate's the module crosses a generic call as, by its
+    /// trait (`items/objects/declaration/crossed.rs`).
+    pub(crate) crossed_objects: RefCell<Vec<(rydshift_ir::symbol::SymbolId, Declaration)>>,
     /// How many state machines the module has named, each numbered in the module's order.
     pub(crate) machines_named: Cell<usize>,
 }
@@ -284,6 +287,7 @@ impl<'ir> SwiftCodegen<'ir> {
             program_sides: RefCell::new(Vec::new()),
             program_forwarders: RefCell::new(Vec::new()),
             machines: RefCell::new(Vec::new()),
+            crossed_objects: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),
         }
     }
@@ -313,6 +317,7 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.program_forwarder_declarations());
         members.extend(self.program_maker_declarations());
         members.extend(self.program_side_declarations());
+        members.extend(self.crossed_object_declarations());
         members.extend(self.type_name_declarations());
         members.extend(self.type_identity_declarations());
         let namespace = paths::namespace(self.module);

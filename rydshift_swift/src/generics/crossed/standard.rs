@@ -187,10 +187,12 @@ impl Lowering<'_, '_> {
                 Some(value.member("crossed").call(vec![there]))
             }
             // A channel's end is a view of the caller's, which sends each message crossed back
-            // and receives each crossed.
-            Type::Std(StdType::Sender | StdType::SyncSender | StdType::Receiver, parts)
-                if let Some(held) = parts.first() =>
-            {
+            // and receives each crossed, and a heap's guard a view of the caller's guard, which
+            // reads its greatest crossed and writes it crossed back.
+            Type::Std(
+                StdType::Sender | StdType::SyncSender | StdType::Receiver | StdType::PeekMut,
+                parts,
+            ) if let Some(held) = parts.first() => {
                 self.crossed_placed(value, held, instantiation, toward, span)
             }
             // A lazy cell is made again of what it holds, and one not yet made of a closure that

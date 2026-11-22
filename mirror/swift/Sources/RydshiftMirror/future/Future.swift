@@ -52,7 +52,7 @@ open class Future<Output> {
     }
 
     /// What a poll of a future that has ended panics with: its message and Rust's payload of it.
-    private struct Ended {
+    struct Ended {
         let message: [UInt8]
         let payload: PanicPayload
     }
@@ -65,7 +65,7 @@ open class Future<Output> {
     private let afterPanic: Ended?
     private var stage = Stage.unstarted
 
-    private init(
+    init(
         _ body: @escaping (Resumption) throws(Panic) -> Poll<Output>,
         dropUnstarted: (() throws(Panic) -> Void)?,
         afterCompletion: Ended?,

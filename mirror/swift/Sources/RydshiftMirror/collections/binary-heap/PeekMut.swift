@@ -7,6 +7,9 @@ public final class PeekMut<T> {
     /// The heap's whole array, set aside while the greatest is lent mutably: the heap holds a
     /// copy of the greatest alone, and nothing is copied either way.
     var setAside: [T]?
+    /// The guard of another heap's greatest it is a view of, where generic code that holds the
+    /// elements otherwise was handed or gave back one: what it reads and writes is that guard's.
+    var viewed: PeekMutView<T>?
 
     init(_ heap: BinaryHeap<T>) {
         self.heap = heap
@@ -21,10 +24,12 @@ public final class PeekMut<T> {
         if self === other { return }
         Swift.swap(&heap, &other.heap)
         Swift.swap(&setAside, &other.setAside)
+        Swift.swap(&viewed, &other.viewed)
     }
 
     /// `Deref`: the greatest element.
     public var value: T {
+        if let viewed { return viewed.value() }
         guard let greatest = heap.values.first else {
             fatalError("rydshift: a `PeekMut` of an empty heap")
         }
@@ -34,6 +39,7 @@ public final class PeekMut<T> {
     /// `DerefMut`: the place of the greatest element, the rest of the heap set aside the first
     /// time while there is a rest.
     public func place() -> MutRef<T> {
+        if let viewed { return viewed.place() }
         if heap.values.count > 1 {
             setAside = heap.values
             heap.values = [value]
@@ -52,6 +58,7 @@ public final class PeekMut<T> {
 
     /// The drop of the guard: the greatest sifted down where it was lent mutably.
     public func drop() throws(Panic) {
+        if let viewed { return try viewed.drop() }
         if restore() {
             try heap.siftDownRange(0, heap.values.count)
         }
@@ -60,6 +67,7 @@ public final class PeekMut<T> {
     /// `PeekMut::refresh`: the greatest sifted down where it was lent mutably, and whether
     /// another took its place.
     public func refresh() throws(Panic) -> Swift.Bool {
+        if let viewed { return try viewed.refresh() }
         guard restore() else { return false }
         return try heap.siftDownRange(0, heap.values.count) != 0
     }
@@ -67,6 +75,7 @@ public final class PeekMut<T> {
     /// `PeekMut::pop`: the greatest, taken out, the rest put back unsifted as Rust's puts it. A
     /// comparison that panics drops it, by `dropElement` where it has glue, as `pop` does.
     public func pop(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) -> T {
+        if let viewed { return try viewed.pop(dropElement) }
         _ = restore()
         guard let greatest = try heap.pop(dropElement) else {
             fatalError("rydshift: a `PeekMut` of an empty heap")
@@ -85,5 +94,39 @@ extension PeekMut {
                 formatter, Str("PeekMut"),
                 [DynDebug { (inner: Formatter) throws(Panic) in try Held.fmt(value.value, inner) }])
         }
+    }
+}
+
+/// What a guard that views another reads and writes through: the other guard's operations, each
+/// element crossed toward the side that holds this one and crossed back as it is written.
+struct PeekMutView<T> {
+    let value: () -> T
+    let place: () -> MutRef<T>
+    let drop: () throws(Panic) -> Void
+    let refresh: () throws(Panic) -> Swift.Bool
+    let pop: (((T) throws(Panic) -> Void)?) throws(Panic) -> T
+}
+
+extension PeekMut {
+    /// `PeekMut<T>` as generic code that holds the heap's elements otherwise holds it: a view of
+    /// this guard, whose greatest is this one's crossed by `toward`, and whose writes reach this
+    /// one's place crossed back by `back`. Its drop and `pop` are this one's.
+    public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> PeekMut<Other> {
+        let original = self
+        let made = PeekMut<Other>(heap.crossed(toward, back))
+        made.viewed = PeekMutView<Other>(
+            value: { toward(original.value) },
+            place: { () -> MutRef<Other> in
+                let place = original.place()
+                return MutRef(get: { toward(place.value) }, set: { (written: Other) in place.value = back(written) })
+            },
+            drop: original.drop,
+            refresh: original.refresh,
+            pop: { (dropElement: ((Other) throws(Panic) -> Void)?) throws(Panic) -> Other in
+                guard let dropElement else { return toward(try original.pop(nil)) }
+                let dropping = { (element: T) throws(Panic) in try dropElement(toward(element)) }
+                return toward(try original.pop(dropping))
+            })
+        return made
     }
 }

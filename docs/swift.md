@@ -797,8 +797,16 @@ a crossing, whose state the original takes back as the call ends (`crossed/itera
 lock's poison and a failed send are made again around what they hold crossed; a join handle is a
 handle of the same thread whose join crosses what the thread gives; and a channel's end is a view
 of the caller's, which shares its counts and crosses each message back as it is sent and each it
-receives (`crossed/standard.rs`, `sync/mpsc/ChannelEnd.swift`). An object of any other trait
-that names such a parameter is refused. A place the callee takes `inout` is handed a temporary of
+receives (`crossed/standard.rs`, `sync/mpsc/ChannelEnd.swift`), as is a heap's guard, which
+reads the caller's greatest crossed and writes it crossed back. A `dyn Future` crosses as a
+future that polls the original and crosses what it gives (`future/FutureCrossed.swift`). An
+object of a trait of the crate's crosses as the module's conformer of the trait's object
+protocol (`_CrossedObject<index>`, `items/objects/declaration/crossed.rs`), generic at the types
+the object fixes, made of a closure per requirement that calls the original with what the method
+takes crossed back and crosses what it gives, its drop the original's (`crossed/objects.rs`); a
+trait with a supertrait of the crate's or `Iterator`, or a method taking `self: Rc<Self>` or a
+place `inout`, is refused. A projection is the associated type of the witness the caller hands,
+of the caller's types, so a value of one is the same on both sides and crosses as itself. A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
 crate's met again inside itself crosses through a local function of its own that calls itself
@@ -807,8 +815,9 @@ where it recurs (`crossed/adts.rs`). A range of values, a cursor, a `Take`, a `C
 heap are made again around what they hold crossed, and one that reaches what it holds through
 closures reaches it through the crossing each way (`crossed/adapters.rs`, `io/IoCrossed.swift`);
 a writer lent mutably is a view of the caller's that shares its buffer, and a mutable slice handed
-`inout` a view of the caller's elements. A map or a vector lent mutably, or a map's entry handed,
-is a copy the original takes back as the call ends, and an entry given back of a map's copy is the
+`inout` a view of the caller's elements. A map or a vector lent mutably, or a map's or a tree's
+entry handed, is a copy the original takes back as the call ends (a tree's at the same pair or
+edge of its copy, `BTreeEntryLent.swift`), and an entry given back of a map's copy is the
 entry of the same bucket of the caller's table (`crossed/lent.rs`, `HashMapLent.swift`).
 A value of a type of the program's that implements the function trait a parameter is erased by
 crosses as the `Owning` that calls the impl's `call`, `call_mut` or `call_once` on the place

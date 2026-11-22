@@ -108,7 +108,7 @@ extension BTreeMap {
 }
 
 /// What drops a value as generic code holds it: `dropping` of it crossed back, if anything drops.
-private func crossedDrop<V, Crossed>(
+func crossedDrop<V, Crossed>(
     _ dropping: ((V) throws(Panic) -> Void)?, _ back: @escaping (Crossed) -> V
 ) -> ((Crossed) throws(Panic) -> Void)? {
     guard let dropping else { return nil }
