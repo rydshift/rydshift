@@ -2,6 +2,7 @@
 //! give. The witness selection supports the same shapes.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -39,6 +40,25 @@ impl SwiftCodegen<'_> {
         {
             return hasher_type(&proof.trait_ref.self_ty);
         }
+        // A `CString` parsed from text, and a `String` made of one, fail with an error of the
+        // C string's.
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::FromStr)
+            && associated == StdAssociatedType::Err
+            && is_c_str(&proof.trait_ref.self_ty, CStrType::CString)
+        {
+            return Some(c_str(CStrType::NulError));
+        }
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::TryFrom)
+            && associated == StdAssociatedType::Error
+            && matches!(proof.trait_ref.self_ty, Type::Std(StdType::String, _))
+            && proof
+                .trait_ref
+                .arguments
+                .first()
+                .is_some_and(|source| is_c_str(source, CStrType::CString))
+        {
+            return Some(c_str(CStrType::IntoStringError));
+        }
         // `Option`, `Result`, `ControlFlow` and the polls of a `Result` go on with and stop at
         // what their family says.
         if matches!(
@@ -51,9 +71,21 @@ impl SwiftCodegen<'_> {
     }
 }
 
+/// The C string type `kind`.
+fn c_str(kind: CStrType) -> Type {
+    Type::Std(StdType::CStr(kind), Vec::new())
+}
+
+/// Whether `ty` is the C string type `kind`.
+fn is_c_str(ty: &Type, kind: CStrType) -> bool {
+    matches!(ty, Type::Std(StdType::CStr(held), _) if *held == kind)
+}
+
 /// The target of a standard `Deref` impl.
 fn deref_target(ty: &Type) -> Option<Type> {
     match ty {
+        // A `CString` dereferences to the `CStr` it owns.
+        Type::Std(StdType::CStr(CStrType::CString), _) => Some(c_str(CStrType::CStr)),
         Type::Reference { pointee, .. } => Some((**pointee).clone()),
         Type::Std(StdType::Vec, arguments) => arguments
             .first()
@@ -104,6 +136,7 @@ fn owned_type(proof: &Proof) -> Option<Type> {
     match &proof.trait_ref.self_ty {
         Type::Str => Some(Type::Std(StdType::String, Vec::new())),
         Type::Slice(element) => Some(Type::Std(StdType::Vec, vec![(**element).clone()])),
+        Type::Std(StdType::CStr(CStrType::CStr), _) => Some(c_str(CStrType::CString)),
         self_ty
             if proof.nested.iter().any(|nested| {
                 nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
@@ -152,6 +185,10 @@ fn indexed_type(ty: &Type, index: Option<&Type>) -> Option<Type> {
         Type::Std(StdType::VecDeque, arguments) => arguments.first().cloned(),
         Type::Std(StdType::HashMap | StdType::BTreeMap, arguments) => arguments.get(1).cloned(),
         Type::Str | Type::Std(StdType::String, _) if ranged => Some(Type::Str),
+        // A `CString` by `..` and a `CStr` from a position give a `CStr`.
+        Type::Std(StdType::CStr(CStrType::CString | CStrType::CStr), _) if ranged => {
+            Some(c_str(CStrType::CStr))
+        }
         Type::Unit
         | Type::Never
         | Type::Bool
