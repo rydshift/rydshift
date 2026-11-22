@@ -354,6 +354,12 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Parameter(_)
             | Type::Projection { .. } => called,
         };
+        // An object whose trait has a function supertrait is called as the function it holds.
+        let called = if self.callable_object(&callee.ty) {
+            self.object_function(called)
+        } else {
+            called
+        };
         let arguments: Vec<&Expression> = arguments.iter().collect();
         // What may be a `#[track_caller]` closure is handed the locations the driver gives.
         let located = |mut values: Vec<JsExpression<'a>>| {

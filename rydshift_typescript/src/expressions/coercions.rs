@@ -161,6 +161,13 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.range_of_bounds(held, proof, expression.span);
         }
         if let CoercionKind::TraitObjectUpcast { proof } = kind {
+            // An object whose trait has a function supertrait is the function it holds.
+            if matches!(expression.ty.peel_references(), Type::Function { .. })
+                || matches!(&expression.ty, Type::Std(StdType::Box, held)
+                    if matches!(held.first(), Some(Type::Function { .. })))
+            {
+                return self.object_function(value);
+            }
             return self.trait_object_upcast(value, proof, expression.span);
         }
         // A function a worker can run is registered with the module written for its worker.

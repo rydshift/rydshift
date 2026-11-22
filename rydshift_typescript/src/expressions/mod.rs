@@ -4,6 +4,7 @@ mod access;
 mod arguments;
 mod array_casts;
 mod c_str_conversions;
+mod callable_objects;
 pub(crate) mod calls;
 mod casts;
 pub(crate) mod closures;

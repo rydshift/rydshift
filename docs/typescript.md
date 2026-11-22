@@ -488,7 +488,9 @@ is never called, as Rust applies no operator to an unsized value, and so is `rep
 its vtable, and Rust's default over its `write` where the value's impl leaves one out
 (`hash/forwarding.ts`); `BuildHasher`'s is the object's own (`hash/build.ts`). Every other trait of
 the standard library's has no record of an object, as it is a marker, a callable, or not dyn
-compatible. Local impl records are declared
+compatible. An object whose trait has a function supertrait holds the function it was made of as
+its data, which a call of it calls, an upcast to the function's object is, and generic code that
+takes a function is handed (`expressions/callable_objects.rs`). Local impl records are declared
 after item bodies, in dependency
 order, so an associated-type bound record is initialized before a record that embeds it. A
 standard `From` that clones what a slice or an array borrows makes a vector, a boxed slice or
