@@ -1,11 +1,12 @@
-//! Explicit type arguments of calls to functions of the crate.
+//! Explicit type arguments of calls to functions of the crate, and the const arguments a call
+//! hands.
 
 use std::collections::HashMap;
 
-use oxc_ast::ast::TSType;
-use rydshift_ir::call::Call;
+use oxc_ast::ast::{Expression as JsExpression, TSType};
+use rydshift_ir::call::{Call, ConstArgument};
 use rydshift_ir::generics::{GenericParam, GenericParamKind};
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
@@ -76,9 +77,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(associated) = associated else {
             return Vec::new();
         };
+        // An object with a function supertrait is handed as the function it holds.
+        let handed =
+            self.callable_object_arguments(&call.type_arguments, parent, &function.generics);
         parameters
             .iter()
-            .zip(call.type_arguments.iter())
+            .zip(handed.iter())
             .map(|(param, argument)| {
                 let parameter = Type::Parameter(param.id.clone());
                 let callable = self
@@ -170,5 +174,19 @@ fn names_parameters(ty: &Type) -> bool {
 fn bind_all(patterns: &[Type], given: &[Type], shown: &mut HashMap<Type, Type>) {
     for (pattern, held) in patterns.iter().zip(given) {
         bind_projections(pattern, held, shown);
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    pub(crate) fn const_argument(
+        &self,
+        argument: &ConstArgument,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        match argument {
+            ConstArgument::Parameter(parameter) => self.js.ident(&self.const_parameter(parameter)),
+            ConstArgument::Value { value, ty } => self.literal(value, ty, span),
+            ConstArgument::Built { expression, .. } => self.compile_expr(expression),
+        }
     }
 }

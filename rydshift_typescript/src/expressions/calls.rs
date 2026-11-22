@@ -4,9 +4,7 @@ mod type_arguments;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::call::{
-    Call, CallItem, ConstArgument, ProofSource, StdTraitMethodName, TraitId, TraitMethodId,
-};
+use rydshift_ir::call::{Call, CallItem, ProofSource, StdTraitMethodName, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -423,10 +421,15 @@ impl<'a> TsCodegen<'_, 'a> {
             // What generic code drops of a value of the program's it takes as a function is
             // the value that function holds.
             let generics = (callee.parent_generics, &callee.function.generics);
+            let handed = self.callable_object_arguments(
+                &call.type_arguments,
+                callee.parent_generics,
+                &callee.function.generics,
+            );
             values.extend(self.glue_arguments_with(
                 callee.parent_generics,
                 &callee.function.generics,
-                &call.type_arguments,
+                &handed,
                 &|parameter, argument, glue| {
                     self.callable_glue(parameter, argument, glue, Called { call, generics })
                 },
@@ -488,17 +491,5 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(self.compile_type(output)),
             vec![self.js.ret(Some(called))],
         )
-    }
-
-    pub(crate) fn const_argument(
-        &self,
-        argument: &ConstArgument,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        match argument {
-            ConstArgument::Parameter(parameter) => self.js.ident(&self.const_parameter(parameter)),
-            ConstArgument::Value { value, ty } => self.literal(value, ty, span),
-            ConstArgument::Built { expression, .. } => self.compile_expr(expression),
-        }
     }
 }

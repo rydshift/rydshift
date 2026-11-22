@@ -11,6 +11,7 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::types::operated::primitive_operator_output;
 use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
 
 use super::TsCodegen;
@@ -284,6 +285,15 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Projection { .. } => match self.projections.borrow().get(ty).cloned() {
                 Some(value) => self.compile_type(&value),
                 None if held_as_runtime_hasher(ty) => self.runtime_type(RuntimeType::Hasher),
+                // What the standard library's operator of a primitive gives is the primitive.
+                None if let Type::Projection {
+                    trait_ref,
+                    associated,
+                } = ty
+                    && let Some(operand) = primitive_operator_output(trait_ref, associated) =>
+                {
+                    self.compile_type(&operand)
+                }
                 None => self
                     .projection_names
                     .borrow()
@@ -349,7 +359,14 @@ impl<'a> TsCodegen<'_, 'a> {
             // Inside the wrappers of a fat pointer the value is the concrete one.
             Type::TraitObject(_) if self.erase_dyn.get() => js.ty_unknown(),
             Type::TraitObject(object) => match self.dyn_vtable_type(object) {
-                Some(vtable) => self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable]),
+                // An object whose trait has a function supertrait holds the function it is.
+                Some(vtable) => match self.callable_object_function(ty) {
+                    Some(function) => self.runtime_type_with_arguments(
+                        RuntimeType::Dyn,
+                        vec![vtable, self.compile_type(&function)],
+                    ),
+                    None => self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable]),
+                },
                 None => js.ty_unknown(),
             },
             Type::Adt(symbol, arguments, _) => {
