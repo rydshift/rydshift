@@ -1,22 +1,15 @@
 //! Covers: fixtures::associated_default_records, fixtures::associated_through_parameters,
 //! fixtures::associated_standard_bounds, fixtures::associated_held_projections,
 //! fixtures::associated_iterated_bounds, fixtures::associated_crate_bounds,
-//! fixtures::associated_laid_bounds.
-//! fixtures::associated_open_items, fixtures::associated_object_requirements,
-//! fixtures::associated_kept_destructors, fixtures::associated_constant_records,
-//! fixtures::associated_bounded_objects, fixtures::associated_open_projections,
-//! fixtures::associated_glued_objects, fixtures::associated_contained_objects,
-//! fixtures::associated_mutated_places.
+//! fixtures::associated_laid_bounds, fixtures::associated_open_items,
+//! fixtures::associated_object_requirements, fixtures::associated_kept_destructors,
+//! fixtures::associated_constant_records, fixtures::associated_bounded_objects,
+//! fixtures::associated_open_projections, fixtures::associated_glued_objects,
+//! fixtures::associated_contained_objects, fixtures::associated_mutated_places.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
 //! takes the trait's default and of one that writes its own, by the standard library's traits
-//! beyond cloning and formatting too (`standard.rs`), by the iterator traits (`iterated.rs`) and by a
-//! trait of the crate's whose methods fix their bounds by its associated type and take it inside
-//! types of the crate's (`crated.rs`), one held by a type generic code holds as the impl of a
-//! bound of a parameter holds its `Self` (`held.rs`), and those whose impls' proofs of their
-//! bounds read the layouts of what the type's own parameters build, which each use of a bound
-//! hands (`laid.rs`).
 //! beyond cloning and formatting too (`standard.rs`), by the iterator traits (`iterated.rs`), and
 //! leaving their items open (`opened.rs`), and by a trait of the crate's whose methods fix their
 //! bounds by its associated type and take it inside types of the crate's (`crated.rs`), inside
@@ -26,8 +19,10 @@
 //! (`contained.rs`), whose places are changed in place as the other side holds them
 //! (`mutated.rs`), inside types that keep their destructors (`kept.rs`), inside types generic at a
 //! constant or holding a projection (`shaped.rs`), and holding the item of an associated type its
-//! bound by `IntoIterator` leaves open (`bagged.rs`), and one held by a type generic code holds as
-//! the impl of a bound of a parameter holds its `Self` (`held.rs`).
+//! bound by `IntoIterator` leaves open (`bagged.rs`); one held by a type generic code holds as the
+//! impl of a bound of a parameter holds its `Self` (`held.rs`); and those whose impls' proofs of
+//! their bounds read the layouts of what the type's own parameters build, which each use of a
+//! bound hands (`laid.rs`).
 
 use std::fmt::Debug;
 
@@ -38,8 +33,8 @@ mod crated;
 mod glued;
 mod held;
 mod iterated;
-mod laid;
 mod kept;
+mod laid;
 mod mutated;
 mod objected;
 mod opened;
