@@ -24,6 +24,11 @@ pub(crate) struct Erasure {
     /// function that reaches that impl's witness from the trait's: every such bound of one type
     /// names the same erased iterator, as generic code bound by two of them asks.
     pub(crate) iterated: Option<&'static str>,
+    /// What the bound may fix of a witness of a supertrait the protocol names, by its path from
+    /// the witness: the items of the impl of `Iterator` an iterator trait names, `Bound0.Item`,
+    /// which an adapter gives as the member's and its recasting witness makes by a recaster of
+    /// its own.
+    pub(crate) held: &'static [&'static str],
 }
 
 impl Erasure {
@@ -55,6 +60,7 @@ const fn of(types: &'static [&'static str]) -> Erasure {
         members: &[],
         open: &[],
         iterated: None,
+        held: &[],
     }
 }
 
@@ -75,6 +81,7 @@ const fn beside_iterator(member: &'static [ErasedMember], iterated: &'static str
         members: member,
         open: &[],
         iterated: Some(iterated),
+        held: &["Bound0.Item"],
     }
 }
 
@@ -202,6 +209,7 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
             }],
             open: &["IntoIter"],
             iterated: None,
+            held: &[],
         },
         StdTrait::Extend | StdTrait::FromIterator | StdTrait::Sum | StdTrait::Product => ITEMS,
         StdTrait::Error => Erasure {

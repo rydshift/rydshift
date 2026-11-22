@@ -1,10 +1,11 @@
 //! The adapter of a witness of a trait of the standard library's, the runtime's erased witness of
 //! it or, where the adapter reads each value through a recaster, its recasting witness
 //! (`lang/erased/RecastingWitnesses.swift`, `RecastingIterators.swift`), and of one of the
-//! crate's, an enum that forwards to it.
+//! crate's, an enum that forwards to it. What a clause fixes of the witness of a supertrait the
+//! protocol names, the items of an iterator trait's impl of `Iterator`, is given as that member's
+//! (`Erasure::held`).
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::super::enums::ERASED;
@@ -16,16 +17,6 @@ use crate::items::recasters::{Recasting, RuntimeRecaster, recast_sides};
 use crate::runtime::MODULE;
 use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftType};
 
-/// Whether the runtime writes a recasting witness of the trait of the standard library's
-/// `standard`: of each an erased witness forwards but `DoubleEndedIterator` and
-/// `ExactSizeIterator`, whose requirements give the items of the impl of `Iterator` beside them.
-fn recasting_witness(standard: StdTrait) -> bool {
-    !matches!(
-        standard,
-        StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator
-    )
-}
-
 /// The recasting witness of `conforms`, a witness protocol of the runtime's.
 fn recasting_path(conforms: &SwiftType) -> Option<Vec<String>> {
     let SwiftType::Named { path, .. } = conforms else {
@@ -36,6 +27,12 @@ fn recasting_path(conforms: &SwiftType) -> Option<Vec<String>> {
     };
     let name = protocol.strip_suffix("Witness")?;
     (module == MODULE).then(|| vec![MODULE.to_owned(), format!("Recasting{name}")])
+}
+
+/// `witness`'s member at `path`, dotted from it: `Bound0.Item`.
+fn member_path(witness: &SwiftType, path: &str) -> SwiftType {
+    path.split('.')
+        .fold(witness.clone(), |base, name| base.member(name, Vec::new()))
 }
 
 /// The generic parameter of a recasting adapter of a crate's trait that makes its associated type
@@ -84,10 +81,18 @@ impl SwiftCodegen<'_> {
                 ),
             );
         };
-        if let Some(unknown) = fixed
+        // A clause fixes what a witness of a supertrait gives only where the bound holds it.
+        if fixed
             .iter()
-            .find(|fixed| fixed.name != "Value" && !shape.types.contains(&fixed.name.as_str()))
+            .any(|fixed| fixed.name.contains('.') && !shape.held.contains(&fixed.name.as_str()))
         {
+            return self.unnamed_member(place);
+        }
+        if let Some(unknown) = fixed.iter().find(|fixed| {
+            fixed.name != "Value"
+                && !shape.types.contains(&fixed.name.as_str())
+                && !shape.held.contains(&fixed.name.as_str())
+        }) {
             self.error(
                 place,
                 format!(
@@ -98,30 +103,24 @@ impl SwiftCodegen<'_> {
             return None;
         }
         if let Some(recasting) = scope.recasting {
-            let (TraitId::Std(standard), Some(path)) = (trait_id, recasting_path(conforms)) else {
+            let (TraitId::Std(_), Some(path)) = (trait_id, recasting_path(conforms)) else {
                 self.error(
                     place,
                     "rydshift: a recasting witness of a protocol that is none of the runtime's",
                 );
                 return None;
             };
-            if !recasting_witness(standard) {
-                return self.unsupported(
-                    Some(place),
-                    &format!(
-                        "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a trait object whose trait's methods are bound by `{trait_id:?}`, whose where-clauses fix what its witness gives at a type Swift's cast makes no value of one of the other side's, reached through a type parameter"
-                    ),
-                );
-            }
             let mut arguments = vec![witness.clone()];
-            for associated in std::iter::once("Value").chain(shape.types.iter().copied()) {
+            for associated in std::iter::once("Value")
+                .chain(shape.types.iter().copied())
+                .chain(shape.held.iter().copied())
+            {
                 arguments.push(match fixed.iter().find(|fixed| fixed.name == associated) {
                     Some(fixed) => match fixed.recaster(recasting, scope.leaf) {
                         Some(made) => made,
                         None => return self.unrecast(place),
                     },
-                    None => RuntimeRecaster::Same
-                        .ty(vec![witness.clone().member(associated, Vec::new())]),
+                    None => RuntimeRecaster::Same.ty(vec![member_path(witness, associated)]),
                 });
             }
             return Some((Vec::new(), SwiftType::Named { path, arguments }));
@@ -132,6 +131,20 @@ impl SwiftCodegen<'_> {
         }];
         let mut members = Vec::new();
         let mut arguments = vec![witness.clone()];
+        // What the clauses fix of a member's is a parameter of the adapter, which the member's
+        // erased witness is generic at in place of the handed witness's.
+        let mut held = Vec::new();
+        for path in shape.held {
+            if let Some(fixed) = fixed.iter().find(|fixed| fixed.name == *path) {
+                let parameter = fixed_parameter(path);
+                generics.push(Generic {
+                    name: parameter.clone(),
+                    conforms: None,
+                });
+                arguments.push(fixed.opened.clone());
+                held.push((*path, SwiftType::named(&parameter, &[])));
+            }
+        }
         for associated in std::iter::once("Value").chain(shape.types.iter().copied()) {
             let ty = match fixed.iter().find(|fixed| fixed.name == associated) {
                 Some(fixed) => {
@@ -152,12 +165,13 @@ impl SwiftCodegen<'_> {
         }
         for member in shape.members {
             let mut member_arguments = vec![SwiftType::Conforming];
-            member_arguments.extend(
-                member
-                    .types
-                    .iter()
-                    .map(|name| SwiftType::named(HANDED, &[member.name, name])),
-            );
+            member_arguments.extend(member.types.iter().map(|name| {
+                let path = format!("{}.{name}", member.name);
+                held.iter().find(|(held, _)| *held == path).map_or_else(
+                    || SwiftType::named(HANDED, &[member.name, name]),
+                    |(_, parameter)| parameter.clone(),
+                )
+            }));
             members.push(Declaration::TypeAlias {
                 name: member.name.to_owned(),
                 ty: SwiftType::Named {
@@ -202,6 +216,9 @@ impl SwiftCodegen<'_> {
             fixed,
         } = adapter;
         let place = scope.place;
+        if fixed.iter().any(|fixed| fixed.name.contains('.')) {
+            return self.unnamed_member(place);
+        }
         if visiting.contains(&symbol) {
             return self.unsupported(
                 Some(place),

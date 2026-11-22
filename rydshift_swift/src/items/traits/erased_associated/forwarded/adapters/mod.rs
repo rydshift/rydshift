@@ -75,9 +75,9 @@ struct Adapter<'fixed> {
 }
 
 /// The generic parameter of an adapter that is what the clauses fix its associated type `name`
-/// to.
+/// to, or one of a witness of a supertrait by its path, `Bound0.Item`.
 fn fixed_parameter(name: &str) -> String {
-    format!("Fixed_{name}")
+    format!("Fixed_{}", name.replace('.', "_"))
 }
 
 /// Whether `ty` names `generic`, a generic parameter, anywhere.
@@ -105,11 +105,12 @@ fn names_generic(ty: &SwiftType, generic: &str) -> bool {
 }
 
 /// The witness generic parameter and associated type `left` names, where it is a member of one of
-/// `function`'s generic parameters that conforms to a protocol.
+/// `function`'s generic parameters that conforms to a protocol: the associated type by its path
+/// from the witness, `Item`, or `Bound0.Item` of one of a witness of a supertrait it names.
 fn witness_member<'clause>(
     left: &'clause SwiftType,
     function: &Function,
-) -> Option<(&'clause str, &'clause str)> {
+) -> Option<(&'clause str, String)> {
     let SwiftType::Member {
         base,
         name,
@@ -118,22 +119,34 @@ fn witness_member<'clause>(
     else {
         return None;
     };
-    let SwiftType::Named {
-        path,
-        arguments: base_arguments,
-    } = base.as_ref()
-    else {
+    if !arguments.is_empty() {
         return None;
-    };
-    let [generic] = path.as_slice() else {
-        return None;
-    };
-    let conforming = function
-        .generics
-        .iter()
-        .any(|declared| declared.name == *generic && declared.conforms.is_some());
-    (arguments.is_empty() && base_arguments.is_empty() && conforming)
-        .then_some((generic.as_str(), name.as_str()))
+    }
+    match base.as_ref() {
+        SwiftType::Named {
+            path,
+            arguments: base_arguments,
+        } => {
+            let [generic] = path.as_slice() else {
+                return None;
+            };
+            let conforming = function
+                .generics
+                .iter()
+                .any(|declared| declared.name == *generic && declared.conforms.is_some());
+            (base_arguments.is_empty() && conforming).then(|| (generic.as_str(), name.clone()))
+        }
+        SwiftType::Member { .. } => {
+            let (generic, member) = witness_member(base, function)?;
+            Some((generic, format!("{member}.{name}")))
+        }
+        SwiftType::Tuple(_)
+        | SwiftType::Metatype(_)
+        | SwiftType::Function { .. }
+        | SwiftType::Conforming
+        | SwiftType::Existential(_)
+        | SwiftType::Opaque(_) => None,
+    }
 }
 
 /// The glue generic, the witness generic and the member of it `clause` ties, where it says the
@@ -141,7 +154,7 @@ fn witness_member<'clause>(
 fn adapted_glue<'clause>(
     clause: &'clause Requirement,
     function: &Function,
-) -> Option<(&'clause str, &'clause str, &'clause str)> {
+) -> Option<(&'clause str, &'clause str, String)> {
     let (glue, value) = witness_member(&clause.left, function)?;
     let (witness, member) = witness_member(&clause.right, function)?;
     let is_glue = function.generics.iter().any(|declared| {
@@ -209,13 +222,10 @@ impl SwiftCodegen<'_> {
             let Some((generic, name)) = witness_member(&clause.left, function).filter(|_| {
                 matches!(clause.relation, Relation::Same) && opened_left == clause.left
             }) else {
-                return self.unsupported(
-                    Some(place),
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method whose where-clause names the trait's associated types other than as what a witness it is handed gives, reached through a type parameter",
-                );
+                return self.unnamed_member(place);
             };
             let fixed = Fixed {
-                name: name.to_owned(),
+                name,
                 side: (scope.at_side)(&clause.right),
                 opened: opened_right,
             };
@@ -239,7 +249,7 @@ impl SwiftCodegen<'_> {
             }
             let sides = fixed
                 .iter()
-                .find(|fixed| fixed.name == member)
+                .find(|fixed| fixed.name == *member)
                 .map(|fixed| (fixed.side.clone(), fixed.opened.clone()));
             glued.push((clause, glue.to_owned(), sides));
         }
@@ -365,6 +375,14 @@ impl SwiftCodegen<'_> {
                 .push((param.name.clone(), Expression::Metatype(handed)));
         }
         Some(adapted)
+    }
+
+    /// Where a clause names the trait's associated types other than as what a witness gives.
+    fn unnamed_member<T>(&self, place: SpanId) -> Option<T> {
+        self.unsupported(
+            Some(place),
+            "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method whose where-clause names the trait's associated types other than as what a witness it is handed gives, reached through a type parameter",
+        )
     }
 
     /// Where no recaster makes what a clause fixes of a witness one of the other side's.
