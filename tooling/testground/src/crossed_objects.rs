@@ -1,13 +1,14 @@
 //! Covers: fixtures::object_crossings.
 //! Trait objects of the crate's traits, a boxed `dyn Future`, a map's entries, a heap's guard,
-//! projections, iterators handed to impls' methods, a trait's default method and generic code,
-//! values and objects of those impls handed to generic code, and boxed objects consumed by a
+//! projections, iterators handed to impls' methods, a trait's default method and generic code
+//! that clones, writes and steps them from the back, values and objects of those impls handed to generic code, and boxed objects consumed by a
 //! method that takes the box, each naming a closure generic code takes as a function, crossing to
 //! it and back.
 
 use std::cmp::Ordering;
 use std::collections::binary_heap::PeekMut;
 use std::collections::{BTreeMap, BinaryHeap, HashMap, btree_map, hash_map};
+use std::fmt;
 use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll, Waker};
@@ -372,6 +373,58 @@ fn iterated_impls() {
     );
 }
 
+struct Named<F>(&'static str, F);
+
+impl<F> fmt::Debug for Named<F> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{}", self.0)
+    }
+}
+
+fn cloned_steps<I: Iterator<Item = F> + Clone, F: Fn() -> i32>(mut items: I) -> (i32, i32) {
+    let first = items.next().map_or(0, |function| function());
+    let copy = items.clone();
+    let rest: i32 = items.map(|function| function()).sum();
+    (first + rest, copy.map(|function| function()).sum())
+}
+
+fn back_steps<I: DoubleEndedIterator<Item = F> + ExactSizeIterator, F: Fn() -> i32>(
+    mut items: I,
+) -> (usize, Option<i32>, Option<i32>, usize) {
+    let length = items.len();
+    let last = items.next_back().map(|function| function());
+    let first = items.next().map(|function| function());
+    (length, last, first, items.len())
+}
+
+fn shown<I: Iterator<Item = Named<F>> + fmt::Debug, F: Fn() -> i32>(items: I) -> String {
+    let text = format!("{items:?}");
+    let total: i32 = items.map(|named| (named.1)()).sum();
+    format!("{text} {total}")
+}
+
+fn bounded_views() {
+    let base = 90;
+    println!(
+        "{:?}",
+        cloned_steps(vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter())
+    );
+    println!(
+        "{:?}",
+        back_steps(vec![offset(base, 4), offset(base, 5), offset(base, 6)].into_iter())
+    );
+    println!(
+        "{}",
+        shown(
+            vec![
+                Named("seven", offset(base, 7)),
+                Named("eight", offset(base, 8))
+            ]
+            .into_iter()
+        )
+    );
+}
+
 trait Run<F: Fn() -> i32> {
     fn run(self: Box<Self>) -> i32;
     fn peek(&self) -> i32;
@@ -430,6 +483,7 @@ pub fn main() {
     heaps();
     projections();
     iterated_impls();
+    bounded_views();
     boxes();
     println!("end");
 }
