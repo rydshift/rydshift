@@ -634,6 +634,88 @@ where
     )
 }
 
+trait Sizes {
+    fn size(&self) -> usize;
+}
+
+impl<F: Fn() -> i32> Sizes for std::vec::IntoIter<F> {
+    fn size(&self) -> usize {
+        self.len() * 7
+    }
+}
+
+trait Probes<T> {
+    fn sized(&self, with: &T) -> usize
+    where
+        T: Sizes;
+    fn stepped(&self, with: &T) -> usize
+    where
+        T: ExactSizeIterator;
+    fn typed(&self, with: &T) -> bool
+    where
+        T: Any;
+    fn converted(&self, with: T) -> usize
+    where
+        T: Into<T> + ExactSizeIterator;
+}
+
+struct Probe;
+
+impl<T> Probes<T> for Probe {
+    fn sized(&self, with: &T) -> usize
+    where
+        T: Sizes,
+    {
+        with.size()
+    }
+
+    fn stepped(&self, with: &T) -> usize
+    where
+        T: ExactSizeIterator,
+    {
+        with.len()
+    }
+
+    fn typed(&self, with: &T) -> bool
+    where
+        T: Any,
+    {
+        (with as &dyn Any).is::<T>()
+    }
+
+    fn converted(&self, with: T) -> usize
+    where
+        T: Into<T> + ExactSizeIterator,
+    {
+        Into::<T>::into(with).len()
+    }
+}
+
+trait Probed: Sized {
+    fn probe(&self) -> Box<dyn Probes<Self>>;
+}
+
+impl<F: Fn() -> i32 + 'static> Probed for std::vec::IntoIter<F> {
+    fn probe(&self) -> Box<dyn Probes<Self>> {
+        Box::new(Probe)
+    }
+}
+
+fn probed<I, F>(items: I, more: I) -> (usize, usize, bool, usize, i32)
+where
+    I: Iterator<Item = F> + Probed + Sizes + ExactSizeIterator + Any,
+    F: Fn() -> i32,
+{
+    let probe = items.probe();
+    (
+        probe.sized(&items),
+        probe.stepped(&items),
+        probe.typed(&items),
+        probe.converted(more),
+        items.map(|function| function()).sum(),
+    )
+}
+
 struct Wrapped<I>(I);
 
 trait Rewrapped {
@@ -760,6 +842,17 @@ fn crossed_objects() {
     );
 }
 
+fn probed_objects() {
+    let base = 140;
+    println!(
+        "{:?}",
+        probed(
+            vec![offset(base, 1), offset(base, 2)].into_iter(),
+            vec![offset(base, 3)].into_iter()
+        )
+    );
+}
+
 fn direct_objects() {
     let base = 130;
     let mut items = vec![offset(base, 1), offset(base, 2), offset(base, 3)].into_iter();
@@ -798,6 +891,7 @@ pub fn main() {
     sliced_iterators();
     crossed_objects();
     direct_objects();
+    probed_objects();
     unhanded_bounds();
     println!("end");
 }

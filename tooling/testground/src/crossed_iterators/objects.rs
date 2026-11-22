@@ -1,9 +1,11 @@
 //! Traits of the crate's whose methods take and give a trait object naming an iterator of
 //! closures, whose methods have bounds of their own, on what the object fixes and on the iterator,
-//! holding there or not, met in generic code, through a supertrait, through an impl's bound, and
-//! called directly; and bounds a trait declares on what it names that generic code holding the
+//! holding there or not, by the standard library's traits and the crate's, met in generic code,
+//! through a supertrait, through an impl's bound, and called directly; and bounds a trait declares on what it names that generic code holding the
 //! closure as a function does not hand: on the closure, on the iterator itself, and through a
 //! supertrait.
+
+use std::any::Any;
 
 use super::offset;
 
@@ -134,6 +136,88 @@ where
     )
 }
 
+trait Sizes {
+    fn size(&self) -> usize;
+}
+
+impl<F: Fn() -> i32> Sizes for std::vec::IntoIter<F> {
+    fn size(&self) -> usize {
+        self.len() * 7
+    }
+}
+
+trait Probes<T> {
+    fn sized(&self, with: &T) -> usize
+    where
+        T: Sizes;
+    fn stepped(&self, with: &T) -> usize
+    where
+        T: ExactSizeIterator;
+    fn typed(&self, with: &T) -> bool
+    where
+        T: Any;
+    fn converted(&self, with: T) -> usize
+    where
+        T: Into<T> + ExactSizeIterator;
+}
+
+struct Probe;
+
+impl<T> Probes<T> for Probe {
+    fn sized(&self, with: &T) -> usize
+    where
+        T: Sizes,
+    {
+        with.size()
+    }
+
+    fn stepped(&self, with: &T) -> usize
+    where
+        T: ExactSizeIterator,
+    {
+        with.len()
+    }
+
+    fn typed(&self, with: &T) -> bool
+    where
+        T: Any,
+    {
+        (with as &dyn Any).is::<T>()
+    }
+
+    fn converted(&self, with: T) -> usize
+    where
+        T: Into<T> + ExactSizeIterator,
+    {
+        Into::<T>::into(with).len()
+    }
+}
+
+trait Probed: Sized {
+    fn probe(&self) -> Box<dyn Probes<Self>>;
+}
+
+impl<F: Fn() -> i32 + 'static> Probed for std::vec::IntoIter<F> {
+    fn probe(&self) -> Box<dyn Probes<Self>> {
+        Box::new(Probe)
+    }
+}
+
+fn probed<I, F>(items: I, more: I) -> (usize, usize, bool, usize, i32)
+where
+    I: Iterator<Item = F> + Probed + Sizes + ExactSizeIterator + Any,
+    F: Fn() -> i32,
+{
+    let probe = items.probe();
+    (
+        probe.sized(&items),
+        probe.stepped(&items),
+        probe.typed(&items),
+        probe.converted(more),
+        items.map(|function| function()).sum(),
+    )
+}
+
 struct Wrapped<I>(I);
 
 trait Rewrapped {
@@ -257,6 +341,17 @@ pub(super) fn crossed_objects() {
     println!(
         "{:?}",
         rewrapped_of(&Wrapped(vec![offset(base, 13)].into_iter()))
+    );
+}
+
+pub(super) fn probed_objects() {
+    let base = 140;
+    println!(
+        "{:?}",
+        probed(
+            vec![offset(base, 1), offset(base, 2)].into_iter(),
+            vec![offset(base, 3)].into_iter()
+        )
     );
 }
 
