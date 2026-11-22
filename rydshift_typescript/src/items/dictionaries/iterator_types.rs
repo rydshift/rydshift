@@ -245,20 +245,27 @@ impl<'a> TsCodegen<'_, 'a> {
         iterator: &Type,
         output: &Type,
     ) -> TSType<'a> {
-        let stepping = self.js.ty_function(
-            vec![JsParam {
-                name: RecordParameter::Iterator.as_str().to_string(),
-                ty: Some(self.compile_type(iterator)),
-                optional: false,
-            }],
-            self.compile_type(output),
-        );
+        // A method, which a record of a concrete iterator meets as the record of an object's
+        // iterator, as a record's method of `Iterator` does.
+        let params = vec![JsParam {
+            name: RecordParameter::Iterator.as_str().to_string(),
+            ty: Some(self.compile_type(iterator)),
+            optional: false,
+        }];
         let member = method.as_str();
         self.js.ty_literal(vec![match method {
-            IteratorRecordMethod::Len => self.js.optional_property_signature(member, stepping),
+            IteratorRecordMethod::Len => self.js.optional_method_signature(
+                member,
+                Vec::new(),
+                params,
+                self.compile_type(output),
+            ),
             IteratorRecordMethod::Next
             | IteratorRecordMethod::SizeHint
-            | IteratorRecordMethod::NextBack => self.js.property_signature(member, stepping, true),
+            | IteratorRecordMethod::NextBack => {
+                self.js
+                    .method_signature(member, Vec::new(), params, self.compile_type(output))
+            }
         }])
     }
 }

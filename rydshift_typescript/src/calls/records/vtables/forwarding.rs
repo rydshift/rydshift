@@ -211,6 +211,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn forwarding_record(
         &self,
         trait_ref: &TraitRef,
+        vtable: &Proof,
         steps: &[TraitId],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
@@ -276,7 +277,7 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 members.push((
                     self.trait_record_member(supertrait.trait_id, span)?,
-                    self.holding_record(held, &trait_ref.self_ty, span)?,
+                    self.holding_record(held, vtable, span)?,
                 ));
                 continue;
             }
@@ -288,7 +289,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let path: Vec<TraitId> = steps.iter().copied().chain([supertrait.trait_id]).collect();
             members.push((
                 self.trait_record_member(supertrait.trait_id, span)?,
-                self.forwarding_record(&selected, &path, span)?,
+                self.forwarding_record(&selected, vtable, &path, span)?,
             ));
         }
         Some(js.object(members))

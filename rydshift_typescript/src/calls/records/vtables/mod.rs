@@ -30,7 +30,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         match bound.trait_ref.trait_id {
-            TraitId::User(_) => self.forwarding_record(&bound.trait_ref, steps, span),
+            TraitId::User(_) => self.forwarding_record(&bound.trait_ref, bound, steps, span),
             TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(bound, span),
             TraitId::Std(StdTrait::Error) => Some(self.error_vtable_record(bound)),
             TraitId::Std(StdTrait::Future) => self.forwarding_poll(bound, steps, span),
@@ -98,7 +98,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Termination
                 | StdTrait::IntoIterator
                 | StdTrait::SliceIndex),
-            ) => self.holding_record(held, &bound.trait_ref.self_ty, span),
+            ) => self.holding_record(held, bound, span),
             TraitId::Std(StdTrait::Hasher) => {
                 self.forwarding_object(bound, DynRecord::ObjectHasher, true, steps, span)
             }
