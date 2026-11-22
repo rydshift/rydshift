@@ -10,13 +10,20 @@ use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::symbol::SpanId;
 
-use super::{erased_value, placed};
+use rydshift_ir::symbol::SymbolId;
+
+use super::enums::ERASED;
+use super::erasures::erasure;
+use super::{erased_result, erased_value, placed};
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::items::recast::recast;
+use crate::runtime::MODULE;
 use crate::swift::{
-    Argument, Declaration, Expression, Function, Generic, Param, Statement, Type as SwiftType,
+    Argument, Declaration, Expression, Function, Generic, Param, Requirement, Statement,
+    Type as SwiftType,
 };
+use crate::witnesses::associated::{associated_bound_member, bound_member};
 
 /// The member of a forwarding enum that names the impl's witness.
 pub(super) const FORWARDED: &str = "_erasedImpl";
@@ -92,17 +99,101 @@ fn opened_leaf(from: &SwiftType, to: &SwiftType) -> bool {
     opened(from) || opened(to)
 }
 
+/// The enum a forwarding witness is: its name and what it is generic at, which an enum beside it
+/// that is the witness of a supertrait or of a bound of an associated type its protocol names is
+/// generic at too.
+pub(super) struct Beside {
+    pub(super) name: String,
+    pub(super) generics: Vec<Generic>,
+    pub(super) requirements: Vec<Requirement>,
+}
+
+impl Beside {
+    /// The enum at its own generic parameters.
+    fn ty(&self) -> SwiftType {
+        SwiftType::Named {
+            path: vec![self.name.clone()],
+            arguments: self
+                .generics
+                .iter()
+                .map(|generic| SwiftType::named(&generic.name, &[]))
+                .collect(),
+        }
+    }
+
+    /// The enum of the same parameters named `name`.
+    fn sibling(&self, name: String) -> Beside {
+        Beside {
+            name,
+            generics: self.generics.clone(),
+            requirements: self.requirements.clone(),
+        }
+    }
+}
+
+/// What a forwarding witness declares, and the enums beside it that are the witnesses its
+/// protocol names.
+pub(super) struct Forwarding {
+    pub(super) members: Vec<Declaration>,
+    pub(super) beside: Vec<Declaration>,
+}
+
+/// The member of `beside`'s enum, a witness of `parent`, that gives `member`, the witness of
+/// `protocol` the impl's witness names, as `name`: the impl's witness opened, and its own.
+fn opening(
+    name: &str,
+    parent: &SwiftType,
+    beside: &Beside,
+    member: &str,
+    protocol: &SwiftType,
+) -> Declaration {
+    let result = erased_result(protocol.clone());
+    let open = Function {
+        name: "opened".to_owned(),
+        is_static: false,
+        generics: vec![Generic {
+            name: OPENED.to_owned(),
+            conforms: Some(parent.clone()),
+        }],
+        params: vec![Param {
+            label: None,
+            name: "witness".to_owned(),
+            ty: SwiftType::Metatype(Box::new(SwiftType::named(OPENED, &[]))),
+            inout: false,
+            escaping: true,
+        }],
+        throws: None,
+        output: result.clone(),
+        requirements: Vec::new(),
+        body: Some(vec![Statement::Return(Some(Expression::Metatype(
+            SwiftType::named(OPENED, &[member]),
+        )))]),
+    };
+    Declaration::StaticComputed {
+        name: name.to_owned(),
+        ty: result,
+        get: vec![
+            Statement::Local(open),
+            Statement::Return(Some(
+                Expression::name("opened")
+                    .call(vec![Expression::TypeName(beside.ty()).member(FORWARDED)]),
+            )),
+        ],
+    }
+}
+
 impl SwiftCodegen<'_> {
-    /// The members of the forwarding enum of `bound`, a bound by a trait of the crate's of
-    /// `declaration`, whose protocol is `protocol`: its associated types and each requirement,
-    /// forwarded.
+    /// What the forwarding enum `beside` of `bound`, a bound by a trait of the crate's of
+    /// `declaration`, whose protocol is `protocol`, declares: its associated types and each
+    /// requirement, forwarded, beside the enums of the witnesses its protocol names.
     pub(super) fn forwarded_members(
         &self,
         declaration: &AssociatedTypeDeclaration,
         bound: &TraitRef,
         protocol: &SwiftType,
+        beside: &Beside,
         place: SpanId,
-    ) -> Option<Vec<Declaration>> {
+    ) -> Option<Forwarding> {
         let TraitId::User(symbol) = bound.trait_id else {
             self.error(
                 place,
@@ -110,6 +201,42 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
+        let own_params = &declaration.own_params;
+        let bound = bound.map_types(|ty| placed(ty, own_params));
+        let projections: Vec<ProjectionEquality> = declaration
+            .projections
+            .iter()
+            .map(|equality| ProjectionEquality {
+                projection: placed(&equality.projection, own_params),
+                value: placed(&equality.value, own_params),
+            })
+            .collect();
+        let required =
+            self.bound_requirements(&SwiftType::Conforming, &bound, &projections, place)?;
+        // A value of the type itself is one generic code holds as `Any`.
+        let mut fixed = vec![("Value".to_owned(), erased_value())];
+        for requirement in required {
+            if let SwiftType::Member { base, name, .. } = &requirement.left
+                && **base == SwiftType::Conforming
+                && name != "Value"
+            {
+                fixed.push((name.clone(), requirement.right));
+            }
+        }
+        self.forwarding(symbol, protocol, &fixed, beside, place, &mut vec![symbol])
+    }
+
+    /// What the forwarding enum `beside` of the crate's trait `symbol`, whose protocol is
+    /// `protocol`, declares where `fixed` gives some of its associated types, the rest `Any`.
+    fn forwarding(
+        &self,
+        symbol: SymbolId,
+        protocol: &SwiftType,
+        fixed: &[(String, SwiftType)],
+        beside: &Beside,
+        place: SpanId,
+        visiting: &mut Vec<SymbolId>,
+    ) -> Option<Forwarding> {
         let Some((trait_item, own)) = self
             .context
             .index
@@ -125,38 +252,46 @@ impl SwiftCodegen<'_> {
         let requirements = self.trait_scoped(trait_item, own, || {
             self.protocol_requirements(trait_item, own, place)
         })?;
-        let own_params = &declaration.own_params;
-        let bound = bound.map_types(|ty| placed(ty, own_params));
-        let projections: Vec<ProjectionEquality> = declaration
-            .projections
+        // The trait each witness the protocol names is of: a supertrait's, and a bound of an
+        // associated type's.
+        let mut witnessed: Vec<(String, TraitId)> = trait_item
+            .generics
+            .bounds
             .iter()
-            .map(|equality| ProjectionEquality {
-                projection: placed(&equality.projection, own_params),
-                value: placed(&equality.value, own_params),
-            })
+            .enumerate()
+            .filter(|(position, _)| *position != own)
+            .map(|(position, bound)| (bound_member(position), bound.trait_id))
             .collect();
-        let fixed = self.bound_requirements(&SwiftType::Conforming, &bound, &projections, place)?;
+        for declaration in &trait_item.associated_types {
+            let Some(name) = self.associated_name(&declaration.id) else {
+                continue;
+            };
+            witnessed.extend(
+                declaration
+                    .bounds
+                    .iter()
+                    .enumerate()
+                    .map(|(position, bound)| {
+                        (associated_bound_member(&name, position), bound.trait_id)
+                    }),
+            );
+        }
         let mut names = Vec::new();
         let mut aliases = Vec::new();
         for requirement in &requirements {
-            let Declaration::AssociatedType { name, conforms, .. } = requirement else {
-                continue;
-            };
-            if conforms.is_some() {
-                return self.unsupported(
-                    Some(place),
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's whose protocol names the witness of a supertrait or of a bound of its own associated type, reached through a type parameter",
-                );
+            if let Declaration::AssociatedType {
+                name,
+                conforms: None,
+                ..
+            } = requirement
+            {
+                let ty = fixed
+                    .iter()
+                    .find(|(known, _)| known == name)
+                    .map_or_else(erased_value, |(_, ty)| ty.clone());
+                names.push(name.clone());
+                aliases.push((name.clone(), ty));
             }
-            let wanted = SwiftType::Conforming.member(name, Vec::new());
-            let ty = fixed
-                .iter()
-                .find(|requirement| requirement.left == wanted)
-                .map(|requirement| requirement.right.clone())
-                .filter(|_| name != "Value")
-                .unwrap_or_else(erased_value);
-            names.push(name.clone());
-            aliases.push((name.clone(), ty));
         }
         let expanded = |ty: &SwiftType| {
             renamed_leaves(ty, &names, &|name: &str| {
@@ -166,9 +301,6 @@ impl SwiftCodegen<'_> {
                     .map_or_else(erased_value, |(_, ty)| ty.clone())
             })
         };
-        let at_opened = |ty: &SwiftType| {
-            renamed_leaves(ty, &names, &|name: &str| SwiftType::named(OPENED, &[name]))
-        };
         let mut members: Vec<Declaration> = aliases
             .iter()
             .map(|(name, ty)| Declaration::TypeAlias {
@@ -176,6 +308,113 @@ impl SwiftCodegen<'_> {
                 ty: ty.clone(),
             })
             .collect();
+        let mut enums = Vec::new();
+        for requirement in &requirements {
+            let Declaration::AssociatedType {
+                name,
+                conforms: Some(member_protocol),
+                requirements: clauses,
+                ..
+            } = requirement
+            else {
+                continue;
+            };
+            // What the protocol asks of the witness's associated types, in the enum's terms.
+            let base = SwiftType::named(name, &[]);
+            let member_fixed: Vec<(String, SwiftType)> = clauses
+                .iter()
+                .filter_map(|clause| match &clause.left {
+                    SwiftType::Member { base: of, name, .. } if **of == base => {
+                        Some((name.clone(), expanded(&clause.right)))
+                    }
+                    SwiftType::Named { .. }
+                    | SwiftType::Member { .. }
+                    | SwiftType::Tuple(_)
+                    | SwiftType::Metatype(_)
+                    | SwiftType::Function { .. }
+                    | SwiftType::Conforming
+                    | SwiftType::Existential(_)
+                    | SwiftType::Opaque(_) => None,
+                })
+                .collect();
+            let member_beside = beside.sibling(format!("{}_{name}", beside.name));
+            let trait_id = witnessed
+                .iter()
+                .find(|(known, _)| known == name)
+                .map(|(_, trait_id)| *trait_id);
+            let (conforms, mut declared, opened_as) = match (trait_id, trait_id.and_then(erasure)) {
+                (Some(_), Some(shape)) => {
+                    let found = |wanted: &str| {
+                        member_fixed
+                            .iter()
+                            .find(|(known, _)| known == wanted)
+                            .map_or_else(erased_value, |(_, ty)| ty.clone())
+                    };
+                    let mut declared = vec![Declaration::TypeAlias {
+                        name: "Value".to_owned(),
+                        ty: found("Value"),
+                    }];
+                    for name in shape.types {
+                        declared.push(Declaration::TypeAlias {
+                            name: (*name).to_owned(),
+                            ty: found(name),
+                        });
+                    }
+                    for member in shape.members {
+                        let mut arguments = vec![SwiftType::Conforming];
+                        arguments.extend(member.types.iter().map(|_| erased_value()));
+                        declared.push(Declaration::TypeAlias {
+                            name: member.name.to_owned(),
+                            ty: SwiftType::Named {
+                                path: vec![MODULE.to_owned(), member.runtime.to_owned()],
+                                arguments,
+                            },
+                        });
+                    }
+                    (
+                        self.erased_protocol(member_protocol, place)?,
+                        declared,
+                        ERASED,
+                    )
+                }
+                (Some(TraitId::User(inner)), None) if !visiting.contains(&inner) => {
+                    visiting.push(inner);
+                    let nested = self.forwarding(
+                        inner,
+                        member_protocol,
+                        &member_fixed,
+                        &member_beside,
+                        place,
+                        visiting,
+                    );
+                    visiting.pop();
+                    let nested = nested?;
+                    enums.extend(nested.beside);
+                    (member_protocol.clone(), nested.members, FORWARDED)
+                }
+                (Some(_) | None, _) => {
+                    return self.unsupported(
+                        Some(place),
+                        "a bound of an associated type generic over parameters of its own by a trait of the crate's whose protocol names the witness of a trait no erased witness forwards to, or of the trait itself again, reached through a type parameter",
+                    );
+                }
+            };
+            declared.push(opening(opened_as, protocol, beside, name, member_protocol));
+            members.push(Declaration::TypeAlias {
+                name: name.clone(),
+                ty: member_beside.ty(),
+            });
+            enums.push(Declaration::Witness {
+                name: member_beside.name.clone(),
+                generics: member_beside.generics.clone(),
+                conforms: vec![conforms],
+                requirements: member_beside.requirements.clone(),
+                members: declared,
+            });
+        }
+        let at_opened = |ty: &SwiftType| {
+            renamed_leaves(ty, &names, &|name: &str| SwiftType::named(OPENED, &[name]))
+        };
         for requirement in &requirements {
             let Declaration::Function(function) = requirement else {
                 continue;
@@ -196,12 +435,15 @@ impl SwiftCodegen<'_> {
             else {
                 return self.unsupported(
                     Some(place),
-                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in a closure, an object or a type of the crate's, reached through a type parameter",
+                    "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method that takes or gives a value of the trait's associated types in an object or a type of the crate's, reached through a type parameter",
                 );
             };
             members.push(Declaration::Function(forwarded));
         }
-        Some(members)
+        Some(Forwarding {
+            members,
+            beside: enums,
+        })
     }
 }
 

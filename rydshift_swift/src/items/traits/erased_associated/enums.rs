@@ -10,7 +10,7 @@ use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
 use rydshift_ir::symbol::SpanId;
 
 use super::erasures::{Erasure, erasure};
-use super::forwarded::FORWARDED;
+use super::forwarded::{Beside, FORWARDED};
 use super::{
     erased_bound_enum, erased_bound_requirement, erased_glue_requirement, erased_result,
     erased_value, placed,
@@ -22,7 +22,7 @@ use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Declaration, Expression, Generic, Requirement, Statement, Type as SwiftType};
 
 /// The member of an erased witness or glue that names the impl's.
-const ERASED: &str = "erased";
+pub(super) const ERASED: &str = "erased";
 
 /// What an erased enum is: its name, the protocol it conforms to, the protocol of what the impl's
 /// witness gives, the requirement that gives it, and its member that names what that gives.
@@ -80,13 +80,14 @@ impl SwiftCodegen<'_> {
                     continue;
                 };
                 let shape = erasure(bound.trait_id);
-                enums.push(self.erased_scoped(trait_item, &generics, place, |witness| {
+                enums.extend(self.erased_scoped(trait_item, &generics, place, |witness| {
                     let witnesses = self.erased_witnesses(&generics, 0, true, place)?;
                     let requirement = erased_bound_requirement(&name, position);
                     let name = erased_bound_enum(protocol, &name, position);
                     // A trait of the standard library's has the runtime's erased witness, and one
-                    // of the crate's an enum of its own protocol.
-                    let (forwarded, members) = match &shape {
+                    // of the crate's an enum of its own protocol, beside the enums of the
+                    // witnesses that protocol names.
+                    let (forwarded, members, beside) = match &shape {
                         Some(shape) => (
                             Forwarded {
                                 name,
@@ -96,12 +97,24 @@ impl SwiftCodegen<'_> {
                                 member: ERASED,
                             },
                             self.erased_aliases(declaration, bound, shape, place)?,
+                            Vec::new(),
                         ),
                         None => {
-                            let members = self.forwarded_members(
+                            let mut generics = vec![Generic {
+                                name: witness.to_owned(),
+                                conforms: Some(SwiftType::named(protocol, &[])),
+                            }];
+                            generics.extend(witnesses.generics.iter().cloned());
+                            let beside = Beside {
+                                name: name.clone(),
+                                generics,
+                                requirements: witnesses.requirements.clone(),
+                            };
+                            let forwarding = self.forwarded_members(
                                 declaration,
                                 bound,
                                 &witness_protocol,
+                                &beside,
                                 place,
                             )?;
                             (
@@ -112,13 +125,16 @@ impl SwiftCodegen<'_> {
                                     requirement,
                                     member: FORWARDED,
                                 },
-                                members,
+                                forwarding.members,
+                                forwarding.beside,
                             )
                         }
                     };
-                    Some(erased_enum(
+                    let mut declared = vec![erased_enum(
                         protocol, witness, witnesses, forwarded, members,
-                    ))
+                    )];
+                    declared.extend(beside);
+                    Some(declared)
                 })?);
             }
         }
@@ -162,7 +178,11 @@ impl SwiftCodegen<'_> {
     }
 
     /// The runtime's erased protocol of `witness_protocol`: `Erased<Trait>` of `<Trait>Witness`.
-    fn erased_protocol(&self, witness_protocol: &SwiftType, place: SpanId) -> Option<SwiftType> {
+    pub(super) fn erased_protocol(
+        &self,
+        witness_protocol: &SwiftType,
+        place: SpanId,
+    ) -> Option<SwiftType> {
         if let SwiftType::Named { path, arguments } = witness_protocol
             && let [module, protocol] = path.as_slice()
             && module == MODULE

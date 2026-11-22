@@ -6,7 +6,7 @@
 
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
-use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
+use crate::swift::{Argument, Expression, Statement, Thrown, Throws, Type as SwiftType};
 
 /// The runtime's types that hold values of their one argument, each made again of them crossed:
 /// a vector and a deque, by `crossed`.
@@ -107,6 +107,51 @@ pub(crate) fn recast(
             )?);
         }
         return Some(Expression::Tuple(parts));
+    }
+    // A function is called through one of the other's parameters and result, each made the
+    // function's from what the other's caller hands and back.
+    if let (
+        SwiftType::Function {
+            params: froms,
+            throws: from_throws,
+            output: from_output,
+        },
+        SwiftType::Function {
+            params: tos,
+            throws: to_throws,
+            output: to_output,
+        },
+    ) = (from, to)
+        && froms.len() == tos.len()
+        && from_throws == to_throws
+    {
+        let mut params = Vec::new();
+        let mut arguments = Vec::new();
+        for (position, (from, to)) in froms.iter().zip(tos).enumerate() {
+            let name = format!("handed{position}");
+            arguments.push(recast(Expression::name(&name), to, from, leaf)?);
+            params.push((name, to.clone()));
+        }
+        let called = value.call(arguments);
+        let called = if from_throws.is_some() {
+            called.tried()
+        } else {
+            called
+        };
+        return Some(Expression::Closure {
+            params,
+            throws: to_throws.as_ref().map(|thrown| Throws {
+                ty: (**thrown).clone(),
+                thrown: Thrown::Panic,
+            }),
+            output: (**to_output).clone(),
+            body: vec![Statement::Return(Some(recast(
+                called,
+                from_output,
+                to_output,
+                leaf,
+            )?))],
+        });
     }
     // An optional and an array of Swift's map what they hold.
     for name in ["Optional", "Array"] {
