@@ -304,11 +304,9 @@ impl SwiftCodegen<'_> {
                     arguments.push(self.swift_type(projection, Some(span))?);
                     arguments.push(self.drop_glue_type(projection, span)?);
                 }
+                // A parameter as this code writes it: one it takes as a function is its `Owning`.
                 None => {
-                    arguments.push(SwiftType::Named {
-                        path: vec![parameter(param)],
-                        arguments: Vec::new(),
-                    });
+                    arguments.push(self.swift_type(&Type::Parameter(param.clone()), Some(span))?);
                     arguments.push(self.parameter_drop_glue_type(param, span)?);
                 }
             }
