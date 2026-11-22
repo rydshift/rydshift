@@ -100,12 +100,7 @@ impl SwiftCodegen<'_> {
         arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
         arguments.extend(layouts);
         arguments.extend(glues);
-        arguments.extend(self.projected_glue_types(
-            implementation.generics.bounds.iter(),
-            &implementation.generics.projections,
-            witnesses,
-            span,
-        )?);
+        arguments.extend(self.witness_glue_types(implementation, witnesses, span)?);
         arguments.extend(self.witness_projection_arguments(implementation, self_type, span)?);
         Some(SwiftType::Named { path, arguments })
     }

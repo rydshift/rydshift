@@ -1,9 +1,11 @@
 //! What a witness holds of the glue of what the bounds of its impl give: a type parameter of its
 //! own each, which whoever names the witness hands it, as a function is handed its own.
 
+use rydshift_ir::call::Proof;
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
 
+use super::supertraits::BoundProjection;
 use super::{Projected, ProjectedGlue, projected_bounds, projected_glue_name, projection};
 use crate::SwiftCodegen;
 use crate::items::projected::projected_drop_parameter;
@@ -36,6 +38,35 @@ impl SwiftCodegen<'_> {
                 glue: ProjectedGlue::Held(SwiftType::named(&projected_drop_parameter(index), &[])),
             });
         bounded.chain(held).collect()
+    }
+
+    /// The glue types whoever names the witness of `implementation` hands it of what its bounds
+    /// give, by `proofs`, those of its witnessed bounds: one for each type parameter the witness
+    /// declares of them, of what each bound gives itself.
+    pub(crate) fn witness_glue_types(
+        &self,
+        implementation: &Impl,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<Vec<SwiftType>> {
+        let projected = projected_bounds(
+            implementation.generics.bounds.iter(),
+            &implementation.generics.projections,
+        )
+        .into_iter()
+        .map(|(index, bound, associated)| BoundProjection {
+            index,
+            trait_ref: bound.clone(),
+            associated,
+            supertraits: Vec::new(),
+        })
+        .collect();
+        self.glue_types_of(
+            implementation.generics.bounds.iter(),
+            projected,
+            proofs,
+            span,
+        )
     }
 
     /// The type parameters the witness of `implementation` holds that glue as, and what each is

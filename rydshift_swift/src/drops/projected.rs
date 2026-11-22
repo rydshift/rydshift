@@ -297,9 +297,21 @@ impl SwiftCodegen<'_> {
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Vec<SwiftType>> {
+        let projected = self.expanded_projected_bounds(bounds.clone(), projections);
+        self.glue_types_of(bounds, projected, proofs, span)
+    }
+
+    /// The glue types of each of `projected`, what `bounds` give, by `proofs`, those of the
+    /// witnessed bounds in order.
+    fn glue_types_of<'bound>(
+        &self,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+        projected: Vec<supertraits::BoundProjection>,
+        proofs: &[Proof],
+        span: SpanId,
+    ) -> Option<Vec<SwiftType>> {
         // The proofs are of the witnessed bounds, in order.
         let witnessed: Vec<usize> = bounds
-            .clone()
             .enumerate()
             .filter(|(_, bound)| self.witnessed(bound))
             .map(|(index, _)| index)
@@ -309,7 +321,7 @@ impl SwiftCodegen<'_> {
             .filter(|proof| !callable(proof.trait_ref.trait_id))
             .collect();
         let mut glues = Vec::new();
-        for projected in self.expanded_projected_bounds(bounds, projections) {
+        for projected in projected {
             let Some(proof) = witnessed
                 .iter()
                 .position(|witness| *witness == projected.index)
