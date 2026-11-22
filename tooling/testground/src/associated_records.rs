@@ -3,7 +3,8 @@
 //! fixtures::associated_iterated_bounds, fixtures::associated_crate_bounds,
 //! fixtures::associated_laid_bounds.
 //! fixtures::associated_open_items, fixtures::associated_object_requirements,
-//! fixtures::associated_kept_destructors, fixtures::associated_constant_records.
+//! fixtures::associated_kept_destructors, fixtures::associated_constant_records,
+//! fixtures::associated_bounded_objects, fixtures::associated_open_projections.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
@@ -17,12 +18,16 @@
 //! beyond cloning and formatting too (`standard.rs`), by the iterator traits (`iterated.rs`), and
 //! leaving their items open (`opened.rs`), and by a trait of the crate's whose methods fix their
 //! bounds by its associated type and take it inside types of the crate's (`crated.rs`), inside
-//! trait objects of the crate's (`objected.rs`), inside types that keep their destructors
-//! (`kept.rs`) and inside types generic at a constant or holding a projection (`shaped.rs`), and one held by a type generic code holds as the impl of a bound of a parameter
-//! holds its `Self` (`held.rs`).
+//! trait objects of the crate's (`objected.rs`), of a trait whose methods have bounds of their own
+//! (`bounded.rs`), inside types that keep their destructors (`kept.rs`), inside types generic at a
+//! constant or holding a projection (`shaped.rs`), and holding the item of an associated type its
+//! bound by `IntoIterator` leaves open (`bagged.rs`), and one held by a type generic code holds as
+//! the impl of a bound of a parameter holds its `Self` (`held.rs`).
 
 use std::fmt::Debug;
 
+mod bagged;
+mod bounded;
 mod crated;
 mod held;
 mod iterated;
@@ -118,6 +123,8 @@ pub fn main() {
     objected::object_requirements();
     kept::kept_destructors();
     shaped::constant_records();
+    bounded::bounded_objects();
+    bagged::open_projections();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);
     let listed: <Listed as Labelled<u8>>::Pair<u16> = vec![1, 2, Listed.tag().into()];
