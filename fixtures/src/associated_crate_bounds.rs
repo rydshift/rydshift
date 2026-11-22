@@ -32,6 +32,13 @@ enum Either<P> {
     Neither,
 }
 
+/// A type of the crate's that holds itself.
+#[derive(Debug)]
+enum Chain<P> {
+    Link(P, Box<Chain<P>>),
+    End,
+}
+
 trait Piece: Debug {
     type Part: Debug + PartialEq + Clone;
 
@@ -48,6 +55,10 @@ trait Piece: Debug {
     fn wrapped(&self, count: u8) -> Wrapped<Self::Part>;
 
     fn chosen(&self, either: Either<Self::Part>) -> String;
+
+    fn chained(&self, links: u8) -> Chain<Self::Part>;
+
+    fn length(&self, chain: Chain<Self::Part>) -> usize;
 }
 
 trait Maker {
@@ -98,6 +109,19 @@ impl<V: Debug + Clone + PartialEq> Piece for Tile<V> {
             Either::Neither => "neither".to_owned(),
         }
     }
+
+    fn chained(&self, links: u8) -> Chain<(V, u8)> {
+        (0..links).fold(Chain::End, |chain, link| {
+            Chain::Link((self.0.clone(), link), Box::new(chain))
+        })
+    }
+
+    fn length(&self, chain: Chain<(V, u8)>) -> usize {
+        match chain {
+            Chain::Link(_, rest) => self.length(*rest).wrapping_add(1),
+            Chain::End => 0,
+        }
+    }
 }
 
 struct Workshop(u8);
@@ -128,8 +152,11 @@ fn pieces<M: Maker>(maker: &M) -> String {
         piece.chosen(Either::Right(4)),
         piece.chosen(Either::Neither),
     ];
+    let chain = piece.chained(3);
+    let shown_chain = format!("{chain:?}");
+    let length = piece.length(chain);
     format!(
-        "{shown} {same} {equal} {copied:?} {labelled} {wrapped:?} {unwrapped:?} {chosen:?} {piece:?}"
+        "{shown} {same} {equal} {copied:?} {labelled} {wrapped:?} {unwrapped:?} {chosen:?} {piece:?} {shown_chain} {length}"
     )
 }
 
