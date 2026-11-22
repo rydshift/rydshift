@@ -86,16 +86,23 @@ public struct DynError {
     }
 }
 
-/// An object of auto traits alone, such as `dyn Send + Sync`: nothing of the value it was made of
-/// is called through it, which it only drops, where it owns it.
-public struct DynAuto {
+/// An object of auto traits alone, such as `dyn Send + Sync`, or of a trait whose methods take
+/// the value by value: nothing of the value it was made of is called through it, which it only
+/// drops, where it owns it, and whose layout it keeps.
+public struct DynAuto: DynamicLayout {
     let glue: () throws(Panic) -> Void
+    let layout: RustLayout
 
-    public init(_ glue: @escaping () throws(Panic) -> Void) {
+    public init(_ glue: @escaping () throws(Panic) -> Void, _ layout: RustLayout) {
         self.glue = glue
+        self.layout = layout
     }
 
     public func drop() throws(Panic) {
         try glue()
+    }
+
+    public func rustLayout() -> RustLayout {
+        layout
     }
 }

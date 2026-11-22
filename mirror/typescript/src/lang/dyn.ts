@@ -27,6 +27,24 @@ export function layout(value: Dyn<unknown>): SortLayout {
   return value.layout;
 }
 
+/**
+ * The layout of `value`, of a type generic code is handed `layout` of: the value's own where the
+ * type is a trait object's, which is unsized and so has no size of its own, and the value is the
+ * object, which carries the layout of what it was made of.
+ */
+export function layoutOfValue(layout: SortLayout, value: unknown): SortLayout {
+  const unsized = layout.size === 0 || layout.size === 0n;
+  if (!unsized || typeof value !== "object" || value === null) return layout;
+  if (!("vtable" in value) || !("data" in value) || !("layout" in value)) return layout;
+  return isLayout(value.layout) ? value.layout : layout;
+}
+
+function isLayout(value: unknown): value is SortLayout {
+  return typeof value === "object" && value !== null && "size" in value && "align" in value &&
+    (typeof value.size === "number" || typeof value.size === "bigint") &&
+    typeof value.align === "number";
+}
+
 function formatRecord(vtable: unknown, trait: FormatTrait): FormatRecord {
   if (typeof vtable === "object" && vtable !== null && hasKey(vtable, trait)) {
     const record = vtable[trait];

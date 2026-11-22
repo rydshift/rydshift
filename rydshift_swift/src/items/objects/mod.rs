@@ -310,3 +310,12 @@ pub(crate) fn object_behind(ty: &Type) -> Option<&TraitObject> {
         | Type::Host(_) => None,
     }
 }
+
+/// Whether an object of `object` keeps the layout of the value it was made of, which
+/// `size_of_val` reads: one of a trait of the crate's, and one that only holds its value.
+pub(crate) fn keeps_layout(object: &TraitObject) -> bool {
+    match object.trait_id {
+        TraitId::User(_) => true,
+        TraitId::Std(std_trait) => Standard::of(std_trait) == Some(Standard::Auto),
+    }
+}

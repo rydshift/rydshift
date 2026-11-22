@@ -12,6 +12,7 @@ export {
   holds,
   isWrappedRc,
   layout,
+  layoutOfValue,
   LowerExp,
   LowerHex,
   Octal,

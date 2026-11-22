@@ -452,6 +452,7 @@ pub(crate) enum Runtime {
     SteppedClone,
     TypeLayoutKind,
     RustLayout,
+    DynamicLayout,
     LayoutNiche,
     LayoutRepr,
     LayoutInteger,

@@ -328,6 +328,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         members.push(Declaration::Function(drop_requirement()));
         members.push(Declaration::Function(layout_requirement()));
+        conforms.push(Runtime::DynamicLayout.ty(Vec::new()));
         Some(Declaration::Protocol {
             name,
             primary_associated: shape

@@ -354,6 +354,17 @@ impl<'ir> Lowering<'ir, '_> {
             parts.push(self.source_closure(proof, made, span)?);
         }
         parts.push(made.glue.clone());
+        // An object that only holds the value keeps its layout, which `size_of_val` reads.
+        if standard == Standard::Auto {
+            let Some(layout) = made.layout.clone() else {
+                self.module.error(
+                    span,
+                    "rydshift: a trait object that only holds its value made without its value's layout",
+                );
+                return None;
+            };
+            parts.push(layout);
+        }
         Some(standard.runtime().value().call(parts))
     }
 

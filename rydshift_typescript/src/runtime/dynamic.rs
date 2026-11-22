@@ -191,6 +191,9 @@ pub enum DynRecord {
     UnwrapRc,
     /// The concrete layout of a sized trait object.
     Layout,
+    /// The layout of a value of a type generic code is handed the layout of, the object's own
+    /// where the type is a trait object's.
+    LayoutOfValue,
     /// The record of a comparison, dereference or indexing trait of a trait object of it.
     ObjectPartialEq,
     ObjectPartialOrd,
@@ -219,6 +222,7 @@ impl DynRecord {
             Self::ObjectHasher => "objectHasher",
             Self::ObjectBuildHasher => "objectBuildHasher",
             Self::Layout => "layout",
+            Self::LayoutOfValue => "layoutOfValue",
         }
     }
 }

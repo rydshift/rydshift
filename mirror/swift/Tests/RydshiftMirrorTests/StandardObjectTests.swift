@@ -54,10 +54,19 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
 
 @Test(.stdLocations) func anObjectOfAutoTraitsOnlyDropsWhatItWasMadeOf() throws {
     let dropped = Box<[Swift.String]>([])
-    let object = DynAuto { () throws(Panic) -> Void in dropped.value.append("kept") }
+    let object = DynAuto({ () throws(Panic) -> Void in dropped.value.append("kept") }, RustLayout(size: 24, align: 8))
     #expect(dropped.value.isEmpty)
     try object.drop()
     #expect(dropped.value == ["kept"])
+}
+
+/// `size_of_val` of an object reads the layout of the value it was made of, where generic code
+/// takes the object unsized, and of a sized type the type's.
+@Test func aValueOfAnUnsizedObjectTypeIsAsLargeAsWhatItWasMadeOf() {
+    let object = DynAuto({ () throws(Panic) -> Void in }, RustLayout(size: 24, align: 8))
+    #expect(RustLayout.ofValue(object, RustLayout(size: 0, align: 1)) == RustLayout(size: 24, align: 8))
+    #expect(RustLayout.ofValue(object, RustLayout(size: 16, align: 8)) == RustLayout(size: 16, align: 8))
+    #expect(RustLayout.ofValue(Swift.UInt8(3), RustLayout(size: 0, align: 1)) == RustLayout(size: 0, align: 1))
 }
 
 /// The object generic code bound by `SliceIndex<[u32]>` is handed, as the generated code names it:
@@ -75,7 +84,7 @@ where Negating.Output == Swift.Int32 {
 
 @Test(.stdLocations) func anObjectOfSliceIndexIsHandedAsItsOwnImplAndDropsWhatItWasMadeOf() throws {
     let dropped = Box<[Swift.String]>([])
-    let object = DynAuto { () throws(Panic) -> Void in dropped.value.append("range") }
+    let object = DynAuto({ () throws(Panic) -> Void in dropped.value.append("range") }, RustLayout(size: 24, align: 8))
     let ranges = HoldingObject.SliceIndex<
         DynAuto, ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>, ArraySlice<Swift.UInt32>, MutSlice<Swift.UInt32>
     >.self

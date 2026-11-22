@@ -9,6 +9,7 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::declaration::object_method_name;
+use super::layout::LAYOUT;
 use super::shape::{Formatted, Inherited, Receiver};
 use super::standard_kinds::Standard;
 use super::viewed::viewed_requirement;
@@ -369,7 +370,9 @@ impl<'ir> Lowering<'ir, '_> {
                         output: SwiftType::unit(),
                         body: Vec::new(),
                     });
-                    Runtime::DynAuto.value().call(vec![glue])
+                    // The layout of what the object was made of, which the object keeps.
+                    let layout = reached.clone().member(LAYOUT).call(Vec::new());
+                    Runtime::DynAuto.value().call(vec![glue, layout])
                 }
                 // The runtime's object of the supertrait, which drops the value as the object
                 // does where it is upcast from an owning one.

@@ -1,13 +1,13 @@
 //! Rust memory-layout queries.
 
 use rydshift_ir::call::Call;
-use rydshift_ir::call::TraitId;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::layout::LayoutFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::items::objects::keeps_layout;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -47,12 +47,14 @@ impl<'ir> Lowering<'ir, '_> {
             | LayoutFunction::OffsetOf
             | LayoutFunction::New
             | LayoutFunction::Array => {
+                // An object of the crate's, or one that only holds its value, keeps the layout of
+                // what it was made of.
                 if matches!(
                     function,
                     LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
                 ) && matches!(
                     arguments.first().map(|argument| argument.ty.peel_references()),
-                    Some(Type::TraitObject(object)) if matches!(object.trait_id, TraitId::User(_))
+                    Some(Type::TraitObject(object)) if keeps_layout(object)
                 ) {
                     let value = self.one(arguments, span, out)?;
                     let member = if function == LayoutFunction::SizeOfVal {
@@ -67,6 +69,28 @@ impl<'ir> Lowering<'ir, '_> {
                 let site = call.layouts?;
                 let kind = self.module.handed_layout_kind(site, span)?;
                 let layout = SwiftExpression::TypeName(kind).member("rust");
+                // A value of a type generic code takes may be a trait object, unsized, whose
+                // layout is that of what it was made of.
+                if matches!(
+                    function,
+                    LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
+                ) && matches!(
+                    arguments
+                        .first()
+                        .map(|argument| argument.ty.peel_references()),
+                    Some(Type::Parameter(_) | Type::Projection { .. })
+                ) {
+                    let value = self.one(arguments, span, out)?;
+                    let member = if function == LayoutFunction::SizeOfVal {
+                        "size"
+                    } else {
+                        "align"
+                    };
+                    let layout = SwiftExpression::TypeName(Runtime::RustLayout.ty(Vec::new()))
+                        .member("ofValue")
+                        .call(vec![value, layout]);
+                    return Some(usize(layout.member(member)));
+                }
                 // A slice's or text's size is its length times its element's.
                 if function == LayoutFunction::SizeOfVal
                     && let Some(length) = self.unsized_length(arguments, span, out)?

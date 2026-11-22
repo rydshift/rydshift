@@ -83,6 +83,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(layout) = self.site_layouts(layouts, span).into_iter().next() else {
                     return self.rejected(span, "rydshift: a layout query without its type layout");
                 };
+                // A value of a type generic code takes may be a trait object, unsized, whose
+                // layout is that of what it was made of.
+                if matches!(
+                    function,
+                    LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
+                ) && matches!(
+                    arguments
+                        .first()
+                        .map(|argument| argument.ty.peel_references()),
+                    Some(Type::Parameter(_) | Type::Projection { .. })
+                ) {
+                    let Some(value) = values.next() else {
+                        return self.rejected(span, "rydshift: a layout query without its value");
+                    };
+                    let member = if function == LayoutFunction::SizeOfVal {
+                        "size"
+                    } else {
+                        "align"
+                    };
+                    let layout = self.js.call(
+                        self.runtime_member(RuntimeValue::Dyn, DynRecord::LayoutOfValue.as_str()),
+                        [layout, value],
+                    );
+                    return self.held_layout_size(self.js.member(layout, member));
+                }
                 // A slice's or text's size is its length times its element's.
                 if function == LayoutFunction::SizeOfVal
                     && let Some(namespace) = arguments

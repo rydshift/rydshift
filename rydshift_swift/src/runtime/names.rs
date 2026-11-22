@@ -428,6 +428,7 @@ impl Runtime {
             Runtime::SteppedClone => "SteppedClone",
             Runtime::TypeLayoutKind => "TypeLayoutKind",
             Runtime::RustLayout => "RustLayout",
+            Runtime::DynamicLayout => "DynamicLayout",
             Runtime::LayoutNiche => "LayoutNiche",
             Runtime::LayoutRepr => "LayoutRepr",
             Runtime::LayoutInteger => "LayoutInteger",
