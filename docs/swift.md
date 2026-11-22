@@ -968,7 +968,11 @@ enum, generic at the recaster of each of its parameters, that calls the type's f
 (`adts/recasting.rs`). Each adapter then reads every value through the recaster of what its
 clauses fix, the runtime's `Recasting<Trait>` of a trait of the standard library's but the
 iterator traits, an enum of a crate's trait's protocol generic at a recaster of each associated
-type fixed, which makes the opened witness's its own, and `RecastGlueThrough` of glue. A type of
+type fixed, which makes the opened witness's its own, and `RecastGlueThrough` of glue; what a
+clause fixes at a type of the crate's holding a member is made by that type's recaster, declared
+beside the conformer with the type's function, and the adapters such an enum's own requirements
+hand read each value through its recaster composed with the cast of the opened witness's
+(`ComposedRecaster`), where Swift's cast does not make every fixed type the other side's. A type of
 the crate's that holds such an object is made by a function handed, beside its closures, a
 recaster of each parameter, which makes the parameter either way and gives the conformer of the
 object its members' recasters, and its callers hand it the recaster of what each parameter is on

@@ -15,6 +15,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::super::erased_result;
 use crate::SwiftCodegen;
+use crate::items::recast::{Leaf, cast};
 use crate::items::recasters::{Recasting, RuntimeRecaster, recaster};
 use crate::runtime::Runtime;
 use crate::swift::{
@@ -30,6 +31,10 @@ const HANDED: &str = "Handed";
 /// Where the adapters read each value through a recaster, `recasting` names those of the leaves.
 pub(super) struct Scope<'scope> {
     pub(super) at_opened: &'scope dyn Fn(&SwiftType) -> SwiftType,
+    /// A type of the requirement as the side it is called at holds it.
+    pub(super) at_side: &'scope dyn Fn(&SwiftType) -> SwiftType,
+    /// The leaves of a type one side holds that Swift casts the other's.
+    pub(super) leaf: Leaf<'scope>,
     pub(super) traits: &'scope [(SwiftType, TraitId)],
     pub(super) recasting: Option<&'scope dyn Recasting>,
     pub(super) place: SpanId,
@@ -54,9 +59,9 @@ struct Fixed {
 
 impl Fixed {
     /// The recaster of what the clause fixes, from the side's type to the opened witness's, of
-    /// which `recasting` names the recasters of the leaves.
-    fn recaster(&self, recasting: &dyn Recasting) -> Option<SwiftType> {
-        recaster(&self.side, &self.opened, &|_, _| false, recasting)
+    /// which `recasting` names the recasters of the leaves and Swift casts each of `leaf`.
+    fn recaster(&self, recasting: &dyn Recasting, leaf: Leaf<'_>) -> Option<SwiftType> {
+        recaster(&self.side, &self.opened, leaf, recasting)
     }
 }
 
@@ -174,6 +179,8 @@ impl SwiftCodegen<'_> {
     ) -> Option<Adapted> {
         let scope = Scope {
             at_opened: &|ty: &SwiftType| ty.renamed(renames),
+            at_side: &SwiftType::clone,
+            leaf: &|_, _| false,
             traits,
             recasting,
             place,
@@ -209,7 +216,7 @@ impl SwiftCodegen<'_> {
             };
             let fixed = Fixed {
                 name: name.to_owned(),
-                side: clause.right.clone(),
+                side: (scope.at_side)(&clause.right),
                 opened: opened_right,
             };
             match by_witness.iter_mut().find(|(known, _)| known == generic) {
@@ -292,6 +299,21 @@ impl SwiftCodegen<'_> {
                 return None;
             };
             let name = format!("{prefix}_{generic}");
+            // A witness each of whose fixed types Swift casts either way is adapted by the cast,
+            // which every trait's erased witness forwards by.
+            let castable = fixed.iter().all(|fixed| {
+                cast(&fixed.side, &fixed.opened, scope.leaf)
+                    && cast(&fixed.opened, &fixed.side, scope.leaf)
+            });
+            let cast_scope = Scope {
+                at_opened: scope.at_opened,
+                at_side: scope.at_side,
+                leaf: scope.leaf,
+                traits: scope.traits,
+                recasting: None,
+                place,
+            };
+            let scope = if castable { &cast_scope } else { scope };
             let handed = if conforms == Runtime::DropGlue.ty(Vec::new()) {
                 // Glue is the runtime's of the value it reads back.
                 let Some(value) = fixed.iter().find(|fixed| fixed.name == "Value") else {
@@ -303,7 +325,7 @@ impl SwiftCodegen<'_> {
                 };
                 match scope.recasting {
                     Some(recasting) => {
-                        let Some(through) = value.recaster(recasting) else {
+                        let Some(through) = value.recaster(recasting, scope.leaf) else {
                             return self.unrecast(place);
                         };
                         RuntimeRecaster::Glue.ty(vec![witness, through])

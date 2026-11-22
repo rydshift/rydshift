@@ -46,6 +46,19 @@ public enum InverseRecaster<Inverted: Recaster>: Recaster {
     public static func back(_ target: Inverted.Held) -> Inverted.Target { Inverted.made(target) }
 }
 
+/// `First`, then `Second` of what it makes.
+public enum ComposedRecaster<First: Recaster, Second: Recaster>: Recaster
+where First.Target == Second.Held {
+    public typealias Held = First.Held
+    public typealias Target = Second.Target
+
+    @inlinable
+    public static func made(_ held: First.Held) -> Second.Target { Second.made(First.made(held)) }
+
+    @inlinable
+    public static func back(_ target: Second.Target) -> First.Held { First.back(Second.back(target)) }
+}
+
 /// A Swift optional, what it holds made by `Part`.
 public enum OptionalRecaster<Part: Recaster>: Recaster {
     public typealias Held = Part.Held?

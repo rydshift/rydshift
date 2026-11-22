@@ -214,16 +214,28 @@ impl<'ir> SwiftCodegen<'ir> {
                 traits.push((self.witness_protocol(bound.trait_id, span)?, bound.trait_id));
             }
         }
-        let pairs = declared.recaster_pairs();
-        let members = Members { pairs: &pairs };
-        let adapted = self.adapted_requirement(
-            requirement,
-            &format!("{}_{}", declared.adapter_prefix, met.requirement),
-            &declared.renames,
-            &traits,
-            matches!(declared.bounded, Bounded::Recast).then_some(&members),
-            span,
-        )?;
+        let prefix = format!("{}_{}", declared.adapter_prefix, met.requirement);
+        let adapted = if matches!(declared.bounded, Bounded::Recast) {
+            // A type of the crate's that holds a member is made by its own recaster, declared
+            // beside the conformer.
+            let pairs = declared.recaster_pairs();
+            let members = Members { pairs: &pairs };
+            let (adapted, types) =
+                self.with_crate_recasters(&prefix, span, &members, |recasting| {
+                    self.adapted_requirement(
+                        requirement,
+                        &prefix,
+                        &declared.renames,
+                        &traits,
+                        Some(recasting),
+                        span,
+                    )
+                })?;
+            declared.adapters.extend(types);
+            adapted
+        } else {
+            self.adapted_requirement(requirement, &prefix, &declared.renames, &traits, None, span)?
+        };
         declared.adapters.extend(adapted.declared);
         Some(adapted.handed)
     }

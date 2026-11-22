@@ -51,11 +51,16 @@ fn through_name(name: &str) -> String {
     format!("Through_{name}")
 }
 
-/// The recaster of each of `fixed`, of which `recasting` names those of the leaves.
-fn recasters(fixed: &[Fixed], recasting: &dyn Recasting) -> Option<Vec<SwiftType>> {
+/// The recaster of each of `fixed`, of which `recasting` names those of the leaves and Swift
+/// casts each `scope` says.
+fn recasters(
+    fixed: &[Fixed],
+    scope: &Scope<'_>,
+    recasting: &dyn Recasting,
+) -> Option<Vec<SwiftType>> {
     fixed
         .iter()
-        .map(|fixed| fixed.recaster(recasting))
+        .map(|fixed| fixed.recaster(recasting, scope.leaf))
         .collect()
 }
 
@@ -118,7 +123,7 @@ impl SwiftCodegen<'_> {
             let mut arguments = vec![witness.clone()];
             for associated in std::iter::once("Value").chain(shape.types.iter().copied()) {
                 arguments.push(match fixed.iter().find(|fixed| fixed.name == associated) {
-                    Some(fixed) => match fixed.recaster(recasting) {
+                    Some(fixed) => match fixed.recaster(recasting, scope.leaf) {
                         Some(made) => made,
                         None => return self.unrecast(place),
                     },
@@ -220,7 +225,7 @@ impl SwiftCodegen<'_> {
         let mut through = Vec::new();
         match scope.recasting {
             Some(recasting) => {
-                let Some(made) = recasters(fixed, recasting) else {
+                let Some(made) = recasters(fixed, scope, recasting) else {
                     return self.unrecast(place);
                 };
                 arguments.extend(made);

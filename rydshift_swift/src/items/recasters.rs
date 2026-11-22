@@ -23,6 +23,7 @@ pub(crate) enum RuntimeRecaster {
     Result,
     MutRef,
     Tuple,
+    Composed,
     /// Glue of a value a recaster makes back one of the glue's.
     Glue,
 }
@@ -42,6 +43,7 @@ impl RuntimeRecaster {
             RuntimeRecaster::Result => "ResultRecaster",
             RuntimeRecaster::MutRef => "MutRefRecaster",
             RuntimeRecaster::Tuple => "TupleRecaster",
+            RuntimeRecaster::Composed => "ComposedRecaster",
             RuntimeRecaster::Glue => "RecastGlueThrough",
         }
     }

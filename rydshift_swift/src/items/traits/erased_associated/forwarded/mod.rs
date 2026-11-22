@@ -19,7 +19,7 @@ use std::cell::RefCell;
 
 use adapters::Scope;
 use adts::Adts;
-use adts::recasting::through_recaster;
+use adts::recasting::{Through, through_recaster};
 use functions::{forwarded_function, opening};
 use leaves::{opened_leaf, opened_members, renamed_leaves};
 
@@ -28,6 +28,7 @@ use super::erasures::erasure;
 use super::{erased_value, placed, placed_bound};
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
+use crate::items::recasters::Recasting;
 use crate::runtime::MODULE;
 use crate::swift::{Declaration, Generic, Requirement, Type as SwiftType};
 use crate::witnesses::associated::{associated_bound_member, bound_member};
@@ -354,17 +355,28 @@ impl SwiftCodegen<'_> {
                 }
             }
         }
-        let scope = Scope {
-            at_opened: &at_opened,
-            traits: &traits,
-            recasting: None,
-            place,
-        };
         // An associated type a recaster of the enum's makes is no leaf Swift casts.
         let leaf = |from: &SwiftType, to: &SwiftType| {
             opened_leaf(from, to)
                 && through_recaster(from, &beside.through).is_none()
                 && through_recaster(to, &beside.through).is_none()
+        };
+        // A recasting adapter's own adapters read each value through its recasters too.
+        let through = Through {
+            through: &beside.through,
+        };
+        let recasting: Option<&dyn Recasting> = if beside.through.is_empty() {
+            None
+        } else {
+            Some(&through)
+        };
+        let scope = Scope {
+            at_opened: &at_opened,
+            at_side: &expanded,
+            leaf: &leaf,
+            traits: &traits,
+            recasting,
+            place,
         };
         // A struct or an enum of the crate's a requirement takes or gives is made again of its
         // fields recast.

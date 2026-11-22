@@ -28,7 +28,7 @@ Where the two sides hold a value as types Swift's cast makes no value of one of 
 `Vec<Any>` and `Vec<V>`, a witness handed as a metatype converts it through a `Recaster`
 (`Recasters.swift`), a type whose `made` and `back` make a value of its `Held` one of its
 `Target` and back: `SameRecaster`, `CastRecaster` of two types Swift casts each of the other,
-`InverseRecaster` the other way, and the recaster of an optional, an array, a vector, a deque, a
+`InverseRecaster` the other way, `ComposedRecaster` of one after another, and the recaster of an optional, an array, a vector, a deque, a
 box, a result, a `&mut` (through `MutRef.crossed`) and a tuple (a type pack), made around the
 recaster of what each holds. `RecastingWitnesses.swift`, which the same generator writes from
 the witness protocols as they are (`recasting.rs`), declares `Recasting<Trait>` beside each

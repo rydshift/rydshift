@@ -8,14 +8,18 @@
 //! type's function each way.
 
 use rydshift_ir::adt::Adt;
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use std::cell::RefCell;
 
+use super::super::leaves::opened;
 use super::{Adts, Recast, Within, same_named};
+use crate::SwiftCodegen;
 use crate::items::recast::Leaf;
-use crate::items::recasters::{Recasting, RuntimeRecaster, recast_sides, recaster, recaster_call};
+use crate::items::recasters::{
+    Members, Recasting, RuntimeRecaster, recast_sides, recaster, recaster_call,
+};
 use crate::swift::{
     Cast, Declaration, Expression, Function, Generic, Param, Relation, Requirement, Statement,
     Type as SwiftType,
@@ -109,6 +113,77 @@ pub(super) fn recaster_params(
             inout: false,
             escaping: false,
         });
+    }
+}
+
+/// The recasters of a recasting adapter, of which an associated type of the adapter is what the
+/// recaster makes, and the opened witness's what the recaster's `Held` is, as a witness its own
+/// requirements are handed reads them.
+pub(crate) struct Through<'through> {
+    pub(crate) through: &'through [String],
+}
+
+impl Recasting for Through<'_> {
+    fn known(&self, held: &SwiftType, target: &SwiftType, _: Leaf<'_>) -> Option<SwiftType> {
+        let toward = |recaster: &str| SwiftType::named(recaster, &[]);
+        if let Some(recaster) = through_recaster(held, self.through)
+            && opened(target)
+        {
+            let (own, _) = recast_sides(recaster);
+            return Some(RuntimeRecaster::Composed.ty(vec![
+                RuntimeRecaster::Inverse.ty(vec![toward(recaster)]),
+                RuntimeRecaster::Cast.ty(vec![own, target.clone()]),
+            ]));
+        }
+        let recaster = through_recaster(target, self.through).filter(|_| opened(held))?;
+        let (own, _) = recast_sides(recaster);
+        Some(RuntimeRecaster::Composed.ty(vec![
+            RuntimeRecaster::Cast.ty(vec![held.clone(), own]),
+            toward(recaster),
+        ]))
+    }
+}
+
+/// A crossed conformer's recasters: of its members, and of a type of the crate's that holds one,
+/// declared beside the conformer.
+struct Conformed<'recasting, 'codegen, 'ir> {
+    members: &'recasting Members<'recasting>,
+    adts: &'recasting Adts<'codegen, 'ir>,
+}
+
+impl Recasting for Conformed<'_, '_, '_> {
+    fn known(&self, held: &SwiftType, target: &SwiftType, leaf: Leaf<'_>) -> Option<SwiftType> {
+        self.members
+            .known(held, target, leaf)
+            .or_else(|| self.adts.adt_recaster(held, target, leaf, self))
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// What `body` makes of the recasters of a crossed conformer's members, `members`, and of the
+    /// types of the crate's that hold them, and the functions and recasters of those types,
+    /// named after `prefix`, which the conformer declares beside itself.
+    pub(crate) fn with_crate_recasters<T>(
+        &self,
+        prefix: &str,
+        place: SpanId,
+        members: &Members<'_>,
+        body: impl FnOnce(&dyn Recasting) -> Option<T>,
+    ) -> Option<(T, Vec<Declaration>)> {
+        let adts = Adts {
+            codegen: self,
+            prefix: prefix.to_owned(),
+            place,
+            through: Vec::new(),
+            declared: RefCell::new(Vec::new()),
+            recasters: RefCell::new(Vec::new()),
+            functions: RefCell::new(Vec::new()),
+        };
+        let made = body(&Conformed {
+            members,
+            adts: &adts,
+        })?;
+        Some((made, adts.functions.take()))
     }
 }
 
