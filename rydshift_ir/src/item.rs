@@ -230,6 +230,8 @@ pub struct AssociatedTypeDeclaration {
     /// Whether this associated type is generic over a type or a constant of its own, whose value
     /// cannot be a record-level member.
     pub has_own_generics: bool,
+    /// Its own type and const parameters, in order.
+    pub own_params: Vec<super::generics::GenericParam>,
     /// Whether this declaration is unavailable through a trait object because it requires
     /// `Self: Sized`.
     pub requires_sized_self: bool,
@@ -287,6 +289,9 @@ pub struct AssociatedTypeValue {
     pub id: AssociatedTypeId,
     /// Whether the declaration is generic over a type or a constant of its own.
     pub has_own_generics: bool,
+    /// The parameters of its own that `ty` names, in order: the impl's item's where it writes the
+    /// type, the trait's where it takes the default.
+    pub own_params: Vec<super::generics::GenericParam>,
     pub ty: Type,
     pub proofs: Vec<Proof>,
 }

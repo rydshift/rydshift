@@ -7,7 +7,7 @@ use rustc_middle::ty::{
     ParamConst, Ty, TyCtxt, TyKind, TypingEnv, Unnormalized,
 };
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{ProjectionEquality, TraitRef};
+use rydshift_ir::generics::{GenericParam, ProjectionEquality, TraitRef};
 use rydshift_ir::item::{
     AssociatedConstantDeclaration, AssociatedTypeDeclaration, AssociatedTypeValue, Impl, Trait,
     TraitMethod,
@@ -76,22 +76,26 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                         .flatten(),
                 });
             }
-            DefKind::AssocTy => associated_types.push(AssociatedTypeDeclaration {
-                id: associated_type_id(resolver, associated.def_id)?,
-                has_own_generics: generic_over_values(tcx, associated.def_id),
-                requires_sized_self: tcx.generics_require_sized_self(associated.def_id),
-                bounds: associated_item_bounds(resolver, associated.def_id),
-                own_bounds: resolver.generics(associated.def_id).bounds,
-                projections: associated_item_projections(resolver, associated.def_id),
-                default: associated.defaultness(tcx).has_value().then(|| {
-                    resolver.resolve_type(
-                        tcx.type_of(local)
-                            .instantiate_identity()
-                            .skip_normalization(),
-                        tcx.def_span(local),
-                    )
-                }),
-            }),
+            DefKind::AssocTy => {
+                let own = resolver.generics(associated.def_id);
+                associated_types.push(AssociatedTypeDeclaration {
+                    id: associated_type_id(resolver, associated.def_id)?,
+                    has_own_generics: generic_over_values(tcx, associated.def_id),
+                    own_params: own.params,
+                    requires_sized_self: tcx.generics_require_sized_self(associated.def_id),
+                    bounds: associated_item_bounds(resolver, associated.def_id),
+                    own_bounds: own.bounds,
+                    projections: associated_item_projections(resolver, associated.def_id),
+                    default: associated.defaultness(tcx).has_value().then(|| {
+                        resolver.resolve_type(
+                            tcx.type_of(local)
+                                .instantiate_identity()
+                                .skip_normalization(),
+                            tcx.def_span(local),
+                        )
+                    }),
+                });
+            }
             DefKind::AssocConst => {
                 let ty = resolver.resolve_type(
                     tcx.type_of(local)
@@ -176,6 +180,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
                     associated_types.push(AssociatedTypeValue {
                         id,
                         has_own_generics: generic_over_values(tcx, declaration),
+                        own_params: own_params(resolver, local.to_def_id()),
                         ty: resolver.resolve_type(
                             tcx.type_of(local)
                                 .instantiate_identity()
@@ -244,6 +249,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
             associated_types.push(AssociatedTypeValue {
                 id,
                 has_own_generics: generic_over_values(tcx, associated.def_id),
+                own_params: own_params(resolver, associated.def_id),
                 ty: resolver.resolve_type(concrete, span),
                 proofs: associated_default_proofs(
                     resolver,
@@ -373,6 +379,11 @@ fn default_args<'tcx>(
         })
         .collect::<Option<Vec<_>>>()?;
     Some(tcx.mk_args_from_iter(implemented.iter().chain(own)))
+}
+
+/// The type and const parameters the associated type `def_id` declares itself.
+fn own_params(resolver: &Resolver<'_>, def_id: DefId) -> Vec<GenericParam> {
+    resolver.generics(def_id).params
 }
 
 /// Whether the associated type `def_id` is generic over a type or a constant of its own. One

@@ -35,6 +35,9 @@ pub enum Placeholder {
     /// An associated type a trait object leaves open, which code written for any object of the
     /// trait is generic at.
     ObjectMember,
+    /// A parameter of an associated type's own, at its place among them, which code written for
+    /// any arguments of the type is generic at.
+    AssociatedOwn,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

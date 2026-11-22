@@ -216,6 +216,58 @@ pub enum TrustedCapability {
 }
 
 impl Proof {
+    /// The proof with each type it names, and each its nested proofs name, as `replace` makes it.
+    pub fn map_types(&self, replace: &impl Fn(&Type) -> Type) -> Self {
+        let source = match &self.source {
+            ProofSource::AssociatedTypeBound {
+                source,
+                associated,
+                bound_index,
+                supertraits,
+                own,
+            } => ProofSource::AssociatedTypeBound {
+                source: Box::new(source.map_types(replace)),
+                associated: associated.clone(),
+                bound_index: *bound_index,
+                supertraits: supertraits.clone(),
+                own: own
+                    .iter()
+                    .map(|proof| proof.as_ref().map(|proof| proof.map_types(replace)))
+                    .collect(),
+            },
+            other @ (ProofSource::Local(_)
+            | ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::Vtable { .. }
+            | ProofSource::TypeName(_)
+            | ProofSource::HandedTypeName(_)
+            | ProofSource::TypeIdentity(_)
+            | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::OpaqueZip) => other.clone(),
+        };
+        Self {
+            trait_ref: self.trait_ref.map_types(replace),
+            declared_trait_ref: self
+                .declared_trait_ref
+                .as_ref()
+                .map(|declared| Box::new(declared.map_types(replace))),
+            source,
+            type_arguments: self.type_arguments.iter().map(replace).collect(),
+            nested: self
+                .nested
+                .iter()
+                .map(|proof| proof.map_types(replace))
+                .collect(),
+            supertraits: self
+                .supertraits
+                .iter()
+                .map(|proof| proof.map_types(replace))
+                .collect(),
+            ..self.clone()
+        }
+    }
+
     /// A proof by the standard library's own impl of `trait_ref`, standing on `nested`.
     pub fn standard(trait_ref: TraitRef, nested: Vec<Proof>) -> Self {
         Self {
