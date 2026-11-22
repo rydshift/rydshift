@@ -1,4 +1,4 @@
-//! Covers: fixtures::irrefutable_patterns.
+//! Covers: fixtures::proven_patterns.
 //! Patterns Rust proves match every value they are handed: a `let` of `Ok` of a `Result` whose
 //! error is `Infallible`, of `Err` of one whose value is `!` and of a variant of an enum whose
 //! other holds an empty enum, a `match` that leaves those variants out, nested in an `Option`,
