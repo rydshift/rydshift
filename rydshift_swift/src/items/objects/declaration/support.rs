@@ -65,7 +65,13 @@ pub(super) fn receiver(holder: Holder, kind: Receiver, value: SwiftType) -> Opti
             Some(Expression::InOut(Box::new(held.member(VALUE_FIELD))))
         }
         (Holder::Boxed, Receiver::Boxed) => Some(held),
-        (Holder::Placed | Holder::Lent, Receiver::Boxed) => None,
+        // An object that owns a box through a view of its place, as one made at its impl's types
+        // holds it (`made_value.rs`), hands a box of what the view reads, which the call consumes
+        // as it consumes the object, whose glue then never runs.
+        (Holder::Placed, Receiver::Boxed) => {
+            Some(Runtime::Box.value().call(vec![held.member(VALUE_FIELD)]))
+        }
+        (Holder::Lent, Receiver::Boxed) => None,
     }
 }
 
