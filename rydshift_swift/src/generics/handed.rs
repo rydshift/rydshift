@@ -73,6 +73,23 @@ pub(crate) struct Callee<'callee> {
     /// The type the call names the function at, of the callee's: an inherent impl's of a
     /// parameter it takes as a function.
     pub(crate) named_at: Option<&'callee Type>,
+    /// The proof of the trait a method of a trait is called through, which selects the impl.
+    pub(crate) selected: Option<&'callee Proof>,
+}
+
+/// The types `callee` declares its parameters and what it gives as.
+fn declared<'callee>(callee: &'callee Callee<'_>) -> impl Iterator<Item = &'callee Type> {
+    callee
+        .params
+        .iter()
+        .map(|declared| &**declared)
+        .chain(std::iter::once(callee.output))
+}
+
+/// The proofs of `callee`'s call that select impls: those of its bounds, and the proof of the
+/// trait a method of a trait is called through.
+fn selecting<'callee>(callee: &'callee Callee<'_>) -> impl Iterator<Item = &'callee Proof> + Clone {
+    callee.proofs.iter().chain(callee.selected)
 }
 
 /// The parameter of `owning` that `ty` is, where it is one.
@@ -195,6 +212,10 @@ impl<'ir> Lowering<'ir, '_> {
                 normalized: Vec::new(),
             };
             ranges.stand_ins = self.module.impl_selves(callee, &ranges, span)?;
+            let erased =
+                self.module
+                    .erased_normalized(declared(callee), &ranges, selecting(callee));
+            ranges.normalized.extend(erased);
             let crosses = callee
                 .params
                 .iter()
@@ -267,6 +288,10 @@ impl<'ir> Lowering<'ir, '_> {
             normalized: Vec::new(),
         };
         instantiation.stand_ins = self.module.impl_selves(callee, &instantiation, span)?;
+        let erased =
+            self.module
+                .erased_normalized(declared(callee), &instantiation, selecting(callee));
+        instantiation.normalized.extend(erased);
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
         let iterated = self
             .module

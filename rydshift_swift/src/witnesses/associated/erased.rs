@@ -1,0 +1,216 @@
+//! A value of an associated type generic over parameters of its own, reached through a type
+//! parameter: `Any`, its glue the enum beside its trait's protocol that forwards to the impl's at
+//! the arguments the projection gives, and so the witness of each of its bounds
+//! (`items/traits/erased_associated.rs`).
+
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use rydshift_ir::item::AssociatedTypeDeclaration;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{AssociatedTypeId, Type};
+
+use crate::SwiftCodegen;
+use crate::drops::glues::defaults::member_glue_name;
+use crate::items::traits::erased_associated::erased_bound_enum;
+use crate::swift::Type as SwiftType;
+
+impl SwiftCodegen<'_> {
+    /// The witness `proof`, a proof by a bound declared on an associated type, names: the
+    /// erased one of a type generic over parameters of its own, the protocol's otherwise.
+    pub(crate) fn associated_type_bound_witness(
+        &self,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let ProofSource::AssociatedTypeBound {
+            source,
+            associated,
+            bound_index,
+            supertraits,
+            own,
+        } = &proof.source
+        else {
+            self.error(
+                span,
+                "rydshift: a proof by an associated type's bound of another source",
+            );
+            return None;
+        };
+        match self.erased_bound_witness(
+            source,
+            (associated, *bound_index),
+            &proof.trait_ref.self_ty,
+            own,
+            span,
+        )? {
+            // The erased witnesses of the runtime's are of traits of no supertraits.
+            Some(witness) if supertraits.is_empty() => Some(witness),
+            Some(_) => self.unsupported(
+                Some(span),
+                "a supertrait of a bound of an associated type generic over parameters of its own",
+            ),
+            None => {
+                self.associated_bound_witness(source, associated, *bound_index, supertraits, span)
+            }
+        }
+    }
+
+    /// The declaration of `associated` of `trait_ref`'s trait, where it is generic over
+    /// parameters of its own: `trait_ref` of a projection of it, its own arguments after the
+    /// trait's, and those arguments.
+    pub(crate) fn erased_projection(
+        &self,
+        trait_ref: &TraitRef,
+        associated: &AssociatedTypeId,
+    ) -> Option<(&AssociatedTypeDeclaration, TraitRef, Vec<Type>)> {
+        let declaration = self.associated_declaration(trait_ref.trait_id, associated)?;
+        if !declaration.has_own_generics {
+            return None;
+        }
+        let TraitId::User(symbol) = trait_ref.trait_id else {
+            return None;
+        };
+        let trait_arguments = self
+            .context
+            .index
+            .trait_item(symbol)?
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+            .count();
+        let mut trait_only = trait_ref.clone();
+        let own = trait_only
+            .arguments
+            .split_off(trait_arguments.min(trait_ref.arguments.len()));
+        Some((declaration, trait_only, own))
+    }
+
+    /// Whether a value of `ty` is one generic code holds as `Any`: of an associated type generic
+    /// over parameters of its own, of a type no impl the code knows of proves its trait.
+    pub(crate) fn holds_erased(&self, ty: &Type) -> bool {
+        let Type::Projection {
+            trait_ref,
+            associated,
+        } = ty
+        else {
+            return false;
+        };
+        self.erased_projection(trait_ref, associated)
+            .is_some_and(|(_, trait_only, _)| self.bound_projected_witness(&trait_only).is_some())
+    }
+
+    /// The path of the enum `name` beside the protocol of `trait_id`, and the protocol's name.
+    fn beside_protocol(
+        &self,
+        trait_id: TraitId,
+        name: impl FnOnce(&str) -> String,
+        span: SpanId,
+    ) -> Option<Vec<String>> {
+        let TraitId::User(symbol) = trait_id else {
+            self.error(span, "rydshift: a trait the Swift back end cannot name");
+            return None;
+        };
+        let Some(mut path) = self.context.index.path(self.context.krate, symbol) else {
+            self.error(span, "rydshift: a trait the Swift back end cannot name");
+            return None;
+        };
+        let Some(protocol) = path.pop() else {
+            self.error(span, "rydshift: a trait the Swift back end cannot name");
+            return None;
+        };
+        path.push(name(&protocol));
+        Some(path)
+    }
+
+    /// The own arguments of a projection, as the enums beside its protocol are generic at them:
+    /// each type, then the glue of each.
+    fn erased_arguments(&self, own: &[Type], span: SpanId) -> Option<Vec<SwiftType>> {
+        let mut arguments = Vec::new();
+        for argument in own {
+            arguments.push(self.swift_type(argument, Some(span))?);
+        }
+        for argument in own {
+            arguments.push(self.drop_glue_type(argument, span)?);
+        }
+        Some(arguments)
+    }
+
+    /// The glue of a value of `associated` of `trait_ref`, of the impl the witness in scope that
+    /// proves its trait is, at the projection's own arguments.
+    pub(crate) fn erased_glue(
+        &self,
+        trait_ref: &TraitRef,
+        associated: &AssociatedTypeId,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let Some((_, trait_only, own)) = self.erased_projection(trait_ref, associated) else {
+            return Some(None);
+        };
+        let Some(name) = self.associated_name(associated) else {
+            self.error(
+                span,
+                "rydshift: an associated type the symbol table does not name",
+            );
+            return None;
+        };
+        let path = self.beside_protocol(
+            trait_ref.trait_id,
+            |protocol| member_glue_name(protocol, &name),
+            span,
+        )?;
+        let mut arguments = vec![self.projection_witness_type(&trait_only, span)?];
+        arguments.extend(self.erased_arguments(&own, span)?);
+        Some(Some(SwiftType::Named { path, arguments }))
+    }
+
+    /// The witness of the bound at `position` of `associated`, of the trait `source` proves, at
+    /// the own arguments `projected` gives it, of which `own` proves the bounds the type declares:
+    /// none where the type is not generic over parameters of its own.
+    pub(crate) fn erased_bound_witness(
+        &self,
+        source: &Proof,
+        (associated, position): (&AssociatedTypeId, usize),
+        projected: &Type,
+        own: &[Option<Proof>],
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let Type::Projection { trait_ref, .. } = projected else {
+            return Some(None);
+        };
+        let Some((declaration, _, own_arguments)) = self.erased_projection(trait_ref, associated)
+        else {
+            return Some(None);
+        };
+        let Some(name) = self.associated_name(associated) else {
+            self.error(
+                span,
+                "rydshift: an associated type the symbol table does not name",
+            );
+            return None;
+        };
+        let path = self.beside_protocol(
+            source.trait_ref.trait_id,
+            |protocol| erased_bound_enum(protocol, &name, position),
+            span,
+        )?;
+        let generics =
+            self.erased_generics(&declaration.own_params, &declaration.own_bounds, span)?;
+        let mut arguments = vec![self.witness_type(source, span)?];
+        arguments.extend(self.erased_arguments(&own_arguments, span)?);
+        for (place, bound) in generics.bounds.iter().enumerate() {
+            if self.direct_protocol(bound.trait_id).is_some() || !self.witnessed(bound) {
+                continue;
+            }
+            let Some(Some(proof)) = own.get(place) else {
+                self.error(
+                    span,
+                    "rydshift: a use of an associated type without the proof of a bound it declares of its own parameters",
+                );
+                return None;
+            };
+            arguments.push(self.witness_type(proof, span)?);
+        }
+        Some(Some(SwiftType::Named { path, arguments }))
+    }
+}

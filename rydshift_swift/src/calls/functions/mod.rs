@@ -243,6 +243,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => None,
             },
+            selected: None,
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(

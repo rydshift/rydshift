@@ -141,6 +141,7 @@ impl<'ir> Lowering<'ir, '_> {
                 folds: None,
                 proofs,
                 named_at: None,
+                selected: None,
             };
             self.handed_callables(
                 &mut values,
@@ -262,6 +263,7 @@ impl<'ir> Lowering<'ir, '_> {
             folds: None,
             proofs: &[],
             named_at: None,
+            selected: None,
         };
         let handed = self.handed_callables(&mut [], &[], &callee, type_arguments, span, out)?;
         self.given_back(read, handed.given, span, out)

@@ -1,0 +1,113 @@
+//! What the witness of an impl gives of a value of an associated type generic over parameters of
+//! its own, which generic code holds as `Any` (`traits/erased_associated.rs`): its glue and the
+//! witness of each of the type's bounds, generic at the type's arguments, of the type the impl
+//! writes or takes by default, read at them.
+
+use rydshift_ir::item::{AssociatedTypeDeclaration, Impl};
+use rydshift_ir::symbol::SpanId;
+
+use super::super::traits::erased_associated::{
+    erased_bound_requirement, erased_glue_requirement, placed,
+};
+use crate::SwiftCodegen;
+use crate::drops::glues::{HeldGlue, drop_glue_parameter};
+use crate::runtime::Runtime;
+use crate::swift::{Declaration, Expression, Statement};
+
+impl SwiftCodegen<'_> {
+    /// The requirements the witness of `implementation` meets for `declaration`, its trait's
+    /// associated type generic over parameters of its own, named `name`.
+    pub(super) fn erased_associated_members(
+        &self,
+        implementation: &Impl,
+        declaration: &AssociatedTypeDeclaration,
+        name: &str,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let Some(value) = implementation
+            .associated_types
+            .iter()
+            .find(|value| value.id == declaration.id)
+        else {
+            self.error(
+                place,
+                "rydshift: a trait impl without an associated type its trait declares",
+            );
+            return None;
+        };
+        let generics =
+            self.erased_generics(&declaration.own_params, &declaration.own_bounds, place)?;
+        // The bounds of the type's own parameters are handed past the impl's, as the proofs of
+        // its bounds name them.
+        let offset = implementation.generics.bounds.len();
+        let ty = placed(&value.ty, &value.own_params);
+        let outer_glues = self.held_glues.replace({
+            let mut glues = self.held_glues.borrow().clone();
+            glues.extend(generics.params.iter().map(|param| {
+                (
+                    param.id.clone(),
+                    HeldGlue::Kind(drop_glue_parameter(&param.id)),
+                )
+            }));
+            glues
+        });
+        let outer_bounds = self.bounds.replace({
+            let mut bounds = self.bounds.borrow().clone();
+            bounds.extend(
+                generics
+                    .bounds
+                    .iter()
+                    .cloned()
+                    .enumerate()
+                    .map(|(position, bound)| (offset.saturating_add(position), bound)),
+            );
+            bounds
+        });
+        let members = self.erased_values(declaration, &generics, (name, &ty, value), offset, place);
+        self.held_glues.replace(outer_glues);
+        self.bounds.replace(outer_bounds);
+        members
+    }
+
+    fn erased_values(
+        &self,
+        declaration: &AssociatedTypeDeclaration,
+        generics: &rydshift_ir::generics::Generics,
+        (name, ty, value): (
+            &str,
+            &rydshift_ir::types::Type,
+            &rydshift_ir::item::AssociatedTypeValue,
+        ),
+        offset: usize,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let glue = self.drop_glue_type(ty, place)?;
+        let mut members = vec![Self::erased_requirement(
+            erased_glue_requirement(name),
+            self.erased_witnesses(generics, offset, false, place)?,
+            Runtime::DropGlue.ty(Vec::new()),
+            Some(vec![Statement::Return(Some(Expression::Metatype(glue)))]),
+        )];
+        for (position, bound) in declaration.bounds.iter().enumerate() {
+            let Some(protocol) = self.erased_bound_protocol(bound, place)? else {
+                continue;
+            };
+            let Some(proof) = value.proofs.get(position) else {
+                self.error(
+                    place,
+                    "rydshift: a trait impl without the proof of a bound its associated type declares",
+                );
+                return None;
+            };
+            let proof = proof.map_types(&|part| placed(part, &value.own_params));
+            let witness = self.witness_type(&proof, place)?;
+            members.push(Self::erased_requirement(
+                erased_bound_requirement(name, position),
+                self.erased_witnesses(generics, offset, true, place)?,
+                protocol,
+                Some(vec![Statement::Return(Some(Expression::Metatype(witness)))]),
+            ));
+        }
+        Some(members)
+    }
+}

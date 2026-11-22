@@ -10,7 +10,8 @@ use crate::SwiftCodegen;
 use crate::body::locations::{CALLER, location_literal};
 use crate::drops::projected::projected_drop_parameter;
 use crate::generics::witness_parameter;
-use crate::swift::{Argument, Declaration, Expression, Param, Statement, Type as SwiftType};
+use crate::items::traits::erased_associated::erased_value;
+use crate::swift::{Argument, Cast, Declaration, Expression, Param, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
     /// The members that meet `met` for `function` of `implementation`, declared as `declared`:
@@ -105,7 +106,19 @@ impl SwiftCodegen<'_> {
                 .zip(&required_witnesses)
                 .all(|((_, required_name), name)| required_name == name)
             && (met.located || caller_label(&required.params) == caller_label(&implemented.params));
-        if same && bridges.is_empty() && glues.iter().all(|(own, required)| own == required) {
+        // A value of an associated type generic over parameters of its own is `Any` where the
+        // requirement takes or gives it, and of the impl's type where the method does.
+        let erasing = erases(&required.output, &implemented.output)
+            || required
+                .params
+                .iter()
+                .zip(&implemented.params)
+                .any(|(required, own)| erases(&required.ty, &own.ty));
+        if same
+            && !erasing
+            && bridges.is_empty()
+            && glues.iter().all(|(own, required)| own == required)
+        {
             return Some(Vec::new());
         }
         handed.extend(glues);
@@ -196,6 +209,19 @@ impl SwiftCodegen<'_> {
                 (Some(_), _) if let Some((_, bridge)) = bridge => {
                     Expression::Metatype(bridge.clone())
                 }
+                (Some(given), _) if erases(&given.ty, &param.ty) => {
+                    if given.inout {
+                        return self.unsupported(
+                            None,
+                            "a place of a value of an associated type generic over parameters of its own, handed `inout` to an impl's method",
+                        );
+                    }
+                    Expression::Forced(Box::new(Expression::Cast {
+                        value: Box::new(passed(given)),
+                        ty: param.ty.clone(),
+                        cast: Cast::Down,
+                    }))
+                }
                 (Some(given), _) => passed(given),
                 (None, CallerKind::Tracked { definition }) if param.name == CALLER => {
                     let literal = location_literal(&self.context.krate.source_files, definition);
@@ -232,6 +258,19 @@ impl SwiftCodegen<'_> {
         } else {
             call
         };
+        // What the method gives at the impl's type is held as that first, so the call is the
+        // method's and not the member's own, which gives it as `Any`.
+        if erases(&adapter.output, &implemented.output) {
+            adapter.body = Some(vec![
+                Statement::Let {
+                    name: "given".to_owned(),
+                    ty: Some(implemented.output.clone()),
+                    value: Some(call),
+                },
+                Statement::Return(Some(Expression::name("given"))),
+            ]);
+            return Some(Declaration::Function(adapter));
+        }
         adapter.body = Some(vec![Statement::Return(Some(call))]);
         Some(Declaration::Function(adapter))
     }
@@ -288,6 +327,13 @@ fn caller_label(params: &[Param]) -> Option<Option<&str>> {
         .iter()
         .find(|param| param.name == CALLER)
         .map(|param| param.label.as_deref())
+}
+
+/// Whether `required`, a type a requirement takes or gives, is the `Any` a value of an associated
+/// type generic over parameters of its own is held as, where `own`, the method's, is not.
+fn erases(required: &SwiftType, own: &SwiftType) -> bool {
+    let any = erased_value();
+    *required == any && *own != any
 }
 
 /// What a call hands for `param`: the parameter itself, or its place where it is `inout`.

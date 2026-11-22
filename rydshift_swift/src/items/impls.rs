@@ -28,6 +28,7 @@ use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftTyp
 
 mod adapted;
 mod associated;
+mod erased_associated;
 mod owned;
 
 use owned::{declared_name, owns};

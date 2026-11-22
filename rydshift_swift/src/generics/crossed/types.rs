@@ -10,6 +10,7 @@ use super::adapters::stepped_range;
 use super::{CROSSING, ERASED_UNBOUND, Held, Instantiation, owns_owning};
 use crate::SwiftCodegen;
 use crate::generics::callables::ErasedAs;
+use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use crate::types::plain::{Holds, plain};
@@ -31,6 +32,16 @@ impl SwiftCodegen<'_> {
                 }
                 Held::Impl { declared, within } => self.callee_type(declared, within, span),
             };
+        }
+        // The callee holds a value of an associated type generic over parameters of its own as
+        // `Any`.
+        if let Type::Projection {
+            trait_ref,
+            associated,
+        } = declared
+            && self.erased_projection(trait_ref, associated).is_some()
+        {
+            return Some(erased_value());
         }
         if !self.held_otherwise(declared, instantiation) {
             return self.swift_type(&instantiation.instantiated(declared), Some(span));

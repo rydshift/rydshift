@@ -99,6 +99,15 @@ impl SwiftCodegen<'_> {
                 .iter()
                 .chain(object.associated.iter().map(|(_, bound)| bound))
                 .any(otherwise),
+            // A value of an associated type generic over parameters of its own, which the callee
+            // holds as `Any`, the caller holds as the type the impl gives where the call knows it.
+            Type::Projection {
+                trait_ref,
+                associated,
+            } => {
+                self.erased_projection(trait_ref, associated).is_some()
+                    && !self.holds_erased(&instantiated(declared))
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -106,7 +115,6 @@ impl SwiftCodegen<'_> {
             | Type::Str
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Projection { .. }
             | Type::Host(_) => false,
         }
     }

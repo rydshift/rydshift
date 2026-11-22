@@ -45,6 +45,15 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
+        // A value generic code holds as `Any` is dropped by the glue the impl's witness gives.
+        if let Some(glue) = self.erased_glue(trait_ref, associated, span)? {
+            return Some(vec![Statement::Expression(
+                Expression::TypeName(glue)
+                    .member("drop")
+                    .call(vec![value])
+                    .tried(),
+            )]);
+        }
         let witness = self.projected_witness(trait_ref, Some(span))?;
         Some(vec![Statement::Expression(
             Expression::TypeName(witness)

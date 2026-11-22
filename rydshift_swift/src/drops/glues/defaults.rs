@@ -47,7 +47,7 @@ fn default_glue_name(protocol: &str) -> String {
 }
 
 /// The enum beside `protocol` that drops values of its associated type or parameter `member`.
-pub(super) fn member_glue_name(protocol: &str, member: &str) -> String {
+pub(crate) fn member_glue_name(protocol: &str, member: &str) -> String {
     format!("{protocol}_{member}_Glue")
 }
 

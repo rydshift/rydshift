@@ -1,6 +1,9 @@
 # The Swift runtime
 
-An `Owning` callable exposes drop glue for generic containers that hold its erased type. Layout
+An `Owning` callable exposes drop glue for generic containers that hold its erased type. A value
+of an associated type generic over parameters of its own, which generic code holds as `Any`, is
+dropped, cloned and written by the glue and witnesses of `lang/ErasedAssociated.swift`, which open
+the impl's of the value's own type and read the value back as it. Layout
 queries construct checked array layouts and return `Err(())` when their size exceeds Rust's
 `isize::MAX` limit.
 `Location` debug output names its source-coordinate field `column`, matching the pinned standard

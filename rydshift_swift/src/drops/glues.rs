@@ -26,7 +26,7 @@ use crate::swift::{
 use crate::types::parameter;
 
 mod associated;
-mod defaults;
+pub(crate) mod defaults;
 
 pub(crate) use defaults::{drops_self, drops_trait_parameter};
 

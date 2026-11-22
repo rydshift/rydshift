@@ -576,6 +576,8 @@ internal: rydshift: the parameters of `{}`'s default do not fit past the impl's;
 internal: rydshift: an impl of a trait the crate does not have
 internal: rydshift: an impl's associated type its trait does not declare
 internal: rydshift: a use of an associated type without the proof of a bound it declares of its own parameters
+internal: rydshift: an associated type generic over parameters of its own, of a type neither a bound in scope nor a call proves
+internal: rydshift: a proof by an associated type's bound of another source
 internal: rydshift: a binding that throws gives no `Result`
 internal: rydshift: a callback argument the resolver never hands on
 internal: rydshift: a callback that is not a function

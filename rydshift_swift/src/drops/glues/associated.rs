@@ -22,6 +22,9 @@ impl SwiftCodegen<'_> {
         let TraitId::User(symbol) = trait_ref.trait_id else {
             return Some(None);
         };
+        if let Some(glue) = self.erased_glue(trait_ref, associated, span)? {
+            return Some(Some(glue));
+        }
         let Some(name) = self.associated_name(associated) else {
             return Some(None);
         };
@@ -65,7 +68,15 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        if copied(declaration) || declaration.has_own_generics {
+        // A value of a type generic over parameters of its own is dropped at the arguments a
+        // projection of it gives, which a witness alone does not.
+        if declaration.has_own_generics {
+            return self.unsupported(
+                Some(span),
+                "the glue of an associated type generic over parameters of its own, named by a type an impl of a bound of a parameter holds",
+            );
+        }
+        if copied(declaration) {
             return Some(Runtime::NoGlue.ty(vec![witness.member(&name, Vec::new())]));
         }
         let Some(mut path) = self.context.index.path(self.context.krate, symbol) else {

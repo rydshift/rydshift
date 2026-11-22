@@ -10,6 +10,7 @@
 pub(super) mod adapters;
 pub(crate) mod adts;
 mod alike;
+mod erased;
 mod functions;
 mod inout;
 mod iterators;
@@ -264,6 +265,9 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if !self.module.held_otherwise(declared, instantiation) {
             return Some(value);
+        }
+        if let Some(crossed) = self.crossed_erased(&value, declared, instantiation, toward, span) {
+            return crossed;
         }
         let instantiated = instantiation.instantiated(declared);
         if let Some(crossed) =

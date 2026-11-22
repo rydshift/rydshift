@@ -213,6 +213,7 @@ impl<'ir> Lowering<'ir, '_> {
             extra,
             caller,
             self_ty: None,
+            receiver: None,
         };
         self.witness_method_call(&call, site.arguments, output, site.span, out)
     }

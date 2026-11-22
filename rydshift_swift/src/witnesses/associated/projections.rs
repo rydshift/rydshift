@@ -3,6 +3,7 @@
 use super::super::places::LENT;
 use super::{associated_bound_member, bound_member, supertrait_position};
 use crate::SwiftCodegen;
+use crate::items::traits::erased_associated::erased_value;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
@@ -43,14 +44,16 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         };
-        // A Swift protocol declares no associated type generic over parameters of its own.
-        if self
-            .associated_declaration(trait_ref.trait_id, associated)
-            .is_some_and(|declaration| declaration.has_own_generics)
-        {
+        // A Swift protocol declares no associated type generic over parameters of its own:
+        // generic code holds a value of one as `Any`, which the impl's witness gives the glue and
+        // the witnesses of.
+        if let Some((_, trait_only, _)) = self.erased_projection(trait_ref, associated) {
+            if self.bound_projected_witness(&trait_only).is_some() {
+                return Some(erased_value());
+            }
             self.error_at(
                 span,
-                "rydshift: an associated type generic over parameters of its own, reached through a type parameter, which a Swift protocol cannot declare",
+                "rydshift: an associated type generic over parameters of its own, of a type neither a bound in scope nor a call proves",
             );
             return None;
         }

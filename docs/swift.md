@@ -869,7 +869,16 @@ mutably), and crosses back to its maker's as an object given back does (`crossed
 object of the standard library's as one generic code gives back crosses. A method that takes
 the box is handed a box of what the view reads, which the call consumes with the object. A
 projection is the associated type of the witness the caller hands,
-of the caller's types, so a value of one is the same on both sides and crosses as itself. A place the callee takes `inout` is handed a temporary of
+of the caller's types, so a value of one is the same on both sides and crosses as itself. A value
+of an associated type generic over parameters of its own, which no protocol declares, is `Any`
+where generic code holds it, in a protocol's requirement and where a bound in scope proves its
+trait: the impl's witness gives its glue and the witness of each of its bounds by `Clone`,
+`Debug` or `Display` at the type's arguments, generic at them, their glue and the witnesses of
+the bounds the type declares of them, and an enum beside the protocol is the runtime's erased
+glue or witness that forwards to it (`traits/erased_associated.rs`, `lang/ErasedAssociated.swift`).
+An impl's member that meets a requirement reads such a value back as the impl's type, and a call
+that knows the impl, by the proof of the callee's bound, hands it as itself and reads back what
+the callee gives (`crossed/erased.rs`). A place the callee takes `inout` is handed a temporary of
 its form, crossed back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
 crate's met again inside itself crosses through a local function of its own that calls itself

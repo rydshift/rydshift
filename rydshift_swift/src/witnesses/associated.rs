@@ -4,6 +4,7 @@
 //! marker, which each impl's witness names: a bound's supertrait is reached through the witness
 //! of the bound, as `Witness0.Bound2`.
 
+mod erased;
 mod projections;
 
 use rydshift_ir::call::{Proof, TraitId};

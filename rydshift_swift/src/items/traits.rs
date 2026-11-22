@@ -30,6 +30,7 @@ use crate::witnesses::associated::{
 };
 
 mod declarations;
+pub(crate) mod erased_associated;
 pub(crate) mod forwarder;
 mod names;
 mod requirements;
@@ -169,6 +170,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let given_glues = SwiftCodegen::self_projection_glues(&name, trait_item);
         let associated_projection_glues =
             self.associated_projection_glues(&name, trait_item, place);
+        let erased_enums = self.erased_associated_enums(&name, trait_item, place)?;
         let mut placed = vec![Placed::Member(Declaration::Protocol {
             name,
             primary_associated: Vec::new(),
@@ -182,6 +184,7 @@ impl<'ir> SwiftCodegen<'ir> {
         placed.extend(associated_glues.into_iter().map(Placed::Member));
         placed.extend(given_glues.into_iter().map(Placed::Member));
         placed.extend(associated_projection_glues.into_iter().map(Placed::Member));
+        placed.extend(erased_enums.into_iter().map(Placed::Member));
         placed.extend(self.trait_object(trait_item));
         if !defaults.is_empty() {
             let Some(path) = self
@@ -267,8 +270,17 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for declaration in &trait_item.associated_types {
             // A type generic over parameters of its own has no form among a protocol's
-            // associated types: each use of it is the impl's own, at the arguments it names.
+            // associated types: generic code holds a value of it as `Any`, and the impl's witness
+            // gives its glue and the witness of each of its bounds at its arguments.
             if declaration.has_own_generics {
+                let Some(name) = self.associated_name(&declaration.id) else {
+                    self.error(
+                        place,
+                        "rydshift: an associated type the symbol table does not name",
+                    );
+                    return None;
+                };
+                drops.extend(self.erased_associated_requirements(declaration, &name, place)?);
                 continue;
             }
             let Some(name) = self.associated_name(&declaration.id) else {
