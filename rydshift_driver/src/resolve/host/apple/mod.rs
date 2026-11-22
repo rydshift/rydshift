@@ -2,6 +2,7 @@
 
 mod adapting;
 mod call;
+mod conformer;
 mod conversion;
 mod given;
 mod lookup;
