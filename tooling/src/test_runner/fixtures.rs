@@ -307,7 +307,9 @@ pub(super) fn compile_fixtures(
         .map(|source| source.to_string_lossy().into_owned())
         .collect();
     let elsewhere = errors_where(&build.stderr, |block| {
-        !block.starts_with(SUMMARY) && !sources.iter().any(|source| block.contains(source))
+        !block.starts_with(SUMMARY)
+            && !primary_location(block)
+                .is_some_and(|location| sources.iter().any(|source| location.contains(source)))
     });
     let explained = module_failures
         .values()
@@ -333,7 +335,19 @@ pub(super) fn compile_fixtures(
 
 /// The errors in `stderr` that point into `file`, each with its message line.
 fn errors_in(stderr: &[u8], file: &str) -> Vec<u8> {
-    errors_where(stderr, |block| block.contains(file))
+    errors_where(stderr, |block| {
+        primary_location(block).is_some_and(|location| location.contains(file))
+    })
+}
+
+/// Where the error `block` points: its first location. A note the compiler gives apart, as the
+/// translation decisions an item sets, follows the error before it in the block and points
+/// elsewhere, which is not where the error is.
+fn primary_location(block: &str) -> Option<&str> {
+    block
+        .lines()
+        .map(str::trim_start)
+        .find_map(|line| line.strip_prefix("--> "))
 }
 
 /// The errors in `stderr`, each its message line and what follows it, that `kept` keeps.
@@ -361,7 +375,7 @@ fn errors_where(stderr: &[u8], kept: impl Fn(&str) -> bool) -> Vec<u8> {
 
 #[cfg(test)]
 mod tests {
-    use super::{SUMMARY, errors_in, errors_where};
+    use super::{SUMMARY, errors_in, errors_where, primary_location};
 
     #[test]
     fn only_errors_that_point_into_the_file_are_selected() {
@@ -382,6 +396,23 @@ error: could not compile `fixtures` (lib) due to 2 previous errors
     }
 
     #[test]
+    fn an_error_is_where_it_points_first_and_not_where_a_note_after_it_points() {
+        let stderr = "\
+error: rydshift: threads
+ --> testground/src/held_standards.rs:7:5
+note: translated with integers = \"wrapping\"
+ --> testground/src/keys.rs:2:1
+error: could not compile `testground` (lib) due to 1 previous error
+";
+        assert!(errors_in(stderr.as_bytes(), "testground/src/keys.rs").is_empty());
+        assert!(!errors_in(stderr.as_bytes(), "testground/src/held_standards.rs").is_empty());
+        assert_eq!(
+            primary_location("error: rydshift: threads\n --> a.rs:1:1\n --> b.rs:2:2\n"),
+            Some("a.rs:1:1")
+        );
+    }
+
+    #[test]
     fn errors_that_point_into_no_covered_source_are_found_without_the_summary() {
         let stderr = "\
 error: rydshift: covered
@@ -391,7 +422,9 @@ error: rydshift: a module not named
 error: could not compile `fixtures` (lib) due to 2 previous errors
 ";
         let elsewhere = errors_where(stderr.as_bytes(), |block| {
-            !block.starts_with(SUMMARY) && !block.contains("fixtures/src/strings.rs")
+            !block.starts_with(SUMMARY)
+                && !primary_location(block)
+                    .is_some_and(|location| location.contains("fixtures/src/strings.rs"))
         });
         assert_eq!(
             String::from_utf8_lossy(&elsewhere),
