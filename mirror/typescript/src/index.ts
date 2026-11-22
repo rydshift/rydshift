@@ -292,6 +292,9 @@ export {
 	Env, EnvArgs, EnvArgsOs, EnvVars, EnvVarsOs, JoinPathsError, SplitPaths, VarError,
 } from "./env/index.ts";
 export {
+	CStr, FromBytesUntilNulError, FromBytesWithNulError, FromVecWithNulError, IntoStringError, NulError,
+} from "./ffi/index.ts";
+export {
 	Fs, FsDirBuilder, FsDirEntry, FsFile, FsFileTimes, FsFileType, FsMetadata, FsOpenOptions, FsPermissions, FsReadDir,
 	FsTryLockError,
 } from "./fs/index.ts";
