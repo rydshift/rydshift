@@ -2,13 +2,21 @@
 //! Iterators of closures handed to generic code that holds the closure as a function, which
 //! clones, writes and steps them from the back, makes new ones by `Default`, calls the methods of
 //! the crate's traits the caller's iterator implements, by an impl over the standard library's
-//! iterator and by one over every iterator, traits that name the closure and take or give the
-//! iterator inside another type, and bounds it by every other trait of the standard library's a
-//! standard iterator meets.
+//! iterator and by one over every iterator, traits that name the closure or the iterator inside
+//! another type, bound what they name, and take or give the iterator inside another type, a
+//! function or an object, and bounds it by every other trait of the standard library's a standard
+//! iterator meets, `AsRef<[T]>` of each iterator that has one among them.
+//!
+//! The traits naming the iterator inside another type or bounding what they name, the iterator
+//! inside a function or an object, and the slices iterators view are in `nested`.
 
 use std::any::{Any, TypeId};
 use std::borrow::{Borrow, BorrowMut};
 use std::fmt;
+
+mod nested;
+
+use nested::{nested_bounds, sliced_iterators};
 
 fn offset(base: i32, by: i32) -> impl Fn() -> i32 + Clone + 'static {
     move || base + by
@@ -342,5 +350,7 @@ pub fn main() {
     made_views();
     bounded_members();
     standard_bounds();
+    nested_bounds();
+    sliced_iterators();
     println!("end");
 }
