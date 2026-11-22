@@ -6,7 +6,7 @@ use super::support::{
     any_implementation, counted_receiver, error_source_implementation, format_implementation,
     receiver,
 };
-use super::{Conformer, format_method_name, iterator, object_method_name, param, witness_value};
+use super::{Conformer, format_method_name, object_method_name, param, witness_value};
 use crate::SwiftCodegen;
 use crate::items::names::shim_name;
 use crate::items::objects::ERROR_SOURCE;
@@ -126,9 +126,8 @@ impl<'ir> SwiftCodegen<'ir> {
                     )));
                 }
                 Inherited::Any => {}
-                Inherited::Iterator => {
-                    iterator::conformer_members(shape, holder, witness, seen, members)?
-                }
+                // The conformer's iterator is the iterator source's (`iterator_members`).
+                Inherited::Iterator => {}
                 Inherited::Error if seen.insert(ERROR_SOURCE.to_owned()) => {
                     members.push(Declaration::Function(error_source_implementation(
                         holder,

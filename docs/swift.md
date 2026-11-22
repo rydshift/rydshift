@@ -307,11 +307,12 @@ object is made with the impl the object's proof carries. A `DoubleEndedIterator`
 `ExactSizeIterator` supertrait is an iterator supertrait whose item its `Iterator` names: the
 conformer's iterator steps the value from the back, or asks its length, by those impls
 (`BorrowedBack`, `BorrowedExact`, `BorrowedBackExact`, which needs the conformer to say both
-stand on one `Iterator`), and generic code bound by them takes the runtime's
+stand on one `Iterator`), of the first trait with iterator supertraits the object's trait reaches
+(`iterator_source`, which both the conformer's iterator and that requirement follow), and generic code bound by them takes the runtime's
 `BackIteratingObject` and `ExactIteratingObject` of the iterator view. An object of the standard
 library's, or one a trait of the crate's views the value as, is the object of a supertrait of its
 trait by its runtime type's own upcast (`upcastRead`, `upcastDeref`, `upcastBorrow`,
-`upcastPartialEq`, `lang/StandardUpcasts.swift`). A `dyn BuildHasher` is the runtime's
+`upcastPartialEq`, `upcastIndex`, `lang/StandardUpcasts.swift`). A `dyn BuildHasher` is the runtime's
 `DynBuildHasher` of the hasher it makes, whose impl is generic at that hasher's impl, which the
 vtable proof carries. A supertrait of the function traits is the function the value is, the
 `Owning` a `dyn Fn…` is, which each conformer keeps from where the object is made (handed the

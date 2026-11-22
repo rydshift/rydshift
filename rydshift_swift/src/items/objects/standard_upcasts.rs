@@ -115,6 +115,8 @@ impl Lowering<'_, '_> {
             } else if current == Standard::PartialOrd && *step == TraitId::Std(StdTrait::PartialEq)
             {
                 Some(("upcastPartialEq", Standard::PartialEq))
+            } else if current == Standard::IndexMut && *step == TraitId::Std(StdTrait::Index) {
+                Some(("upcastIndex", Standard::Index))
             } else if current == Standard::View(ViewTrait::BorrowMut)
                 && *step == TraitId::Std(StdTrait::View(ViewTrait::Borrow))
             {

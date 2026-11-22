@@ -455,6 +455,7 @@ impl<'ir> SwiftCodegen<'ir> {
             implied: &implied,
         };
         self.conformer_members(shape, &conformer, &mut BTreeSet::new(), &mut members)?;
+        self.iterator_members(shape, holder, &witness, &mut members)?;
         members.push(Declaration::Function(drop_implementation()));
         members.push(Declaration::Function(layout_implementation()));
         let (_, protocol_name) = self.object_protocol_name(shape.symbol, Some(place))?;

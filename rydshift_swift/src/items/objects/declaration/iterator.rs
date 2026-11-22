@@ -2,11 +2,9 @@
 //! object's namespace declares, by which the runtime's `IteratingObject` is the object's impl of
 //! `Iterator` that generic code is handed.
 
-use std::collections::BTreeSet;
-
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
 use super::support::{IteratorClass, ObjectIterator, iterator_implementation};
@@ -69,16 +67,12 @@ pub(super) fn iterator_class(
     })
 }
 
-pub(super) fn conformer_members(
+fn conformer_members(
     shape: &ObjectShape<'_>,
     holder: Holder,
     witness: &SwiftType,
-    seen: &mut BTreeSet<String>,
     members: &mut Vec<Declaration>,
 ) -> Option<()> {
-    if !seen.insert("borrowedIterator".to_owned()) {
-        return Some(());
-    }
     let item = item(shape)?;
     let class = iterator_class(shape, witness)?;
     for made_iterator in ObjectIterator::ALL {
@@ -93,43 +87,65 @@ pub(super) fn conformer_members(
 }
 
 impl SwiftCodegen<'_> {
-    /// Where the value of an object of `shape`'s trait, of the impl `witness`, is stepped both
-    /// from the back and by its length, that the impls of `Iterator` those two impls stand on
-    /// are one, as the conformer says of its generic: the first iterator supertrait its
-    /// conformer meets, directly or through supertraits of the crate's, decides.
-    pub(super) fn exact_iterator_requirement(
+    /// The trait whose iterator supertraits step the value of an object of `shape`'s trait, and
+    /// the impl of it `witness`, the impl of `shape`'s trait, stands on: the first with any, its
+    /// supertraits in order and those of the crate's before the ones after them. Both the
+    /// conformer's iterator and what the conformer requires of its impl are of it.
+    pub(super) fn iterator_source(
         &self,
         shape: &ObjectShape<'_>,
         witness: &SwiftType,
-    ) -> Option<Requirement> {
+    ) -> Option<(SymbolId, SwiftType)> {
         for supertrait in &shape.supertraits {
             match supertrait.inherited {
-                Inherited::Iterator => {
-                    let IteratorClass::BackExact(back, exact) = iterator_class(shape, witness)?
-                    else {
-                        return None;
-                    };
-                    return Some(Requirement {
-                        left: back.member("Bound0", Vec::new()),
-                        relation: Relation::Same,
-                        right: exact.member("Bound0", Vec::new()),
-                    });
-                }
+                Inherited::Iterator => return Some((shape.symbol, witness.clone())),
                 Inherited::User(symbol) => {
                     let inherited = self.object_shape(symbol).ok()?;
                     let inherited_witness = witness.clone().member(&supertrait.witness, Vec::new());
-                    if inherited.supertraits.iter().any(|held| {
-                        matches!(held.inherited, Inherited::Iterator | Inherited::User(_))
-                    }) && let Some(requirement) =
-                        self.exact_iterator_requirement(&inherited, &inherited_witness)
-                    {
-                        return Some(requirement);
+                    if let Some(found) = self.iterator_source(&inherited, &inherited_witness) {
+                        return Some(found);
                     }
                 }
                 Inherited::Any | Inherited::Error | Inherited::Standard(_) => {}
             }
         }
         None
+    }
+
+    /// Where the iterator source steps the value both from the back and by its length, that the
+    /// impls of `Iterator` those two impls stand on are one, as the conformer says of its generic.
+    pub(super) fn exact_iterator_requirement(
+        &self,
+        shape: &ObjectShape<'_>,
+        witness: &SwiftType,
+    ) -> Option<Requirement> {
+        let (symbol, source_witness) = self.iterator_source(shape, witness)?;
+        let source = self.object_shape(symbol).ok()?;
+        let IteratorClass::BackExact(back, exact) = iterator_class(&source, &source_witness)?
+        else {
+            return None;
+        };
+        Some(Requirement {
+            left: back.member("Bound0", Vec::new()),
+            relation: Relation::Same,
+            right: exact.member("Bound0", Vec::new()),
+        })
+    }
+
+    /// The iterator members of a conformer of `holder` of an object of `shape`'s trait, of the
+    /// impl `witness`, by the iterator source.
+    pub(super) fn iterator_members(
+        &self,
+        shape: &ObjectShape<'_>,
+        holder: Holder,
+        witness: &SwiftType,
+        members: &mut Vec<Declaration>,
+    ) -> Option<()> {
+        let Some((symbol, source_witness)) = self.iterator_source(shape, witness) else {
+            return Some(());
+        };
+        let source = self.object_shape(symbol).ok()?;
+        conformer_members(&source, holder, &source_witness, members)
     }
 
     /// What the `Iterator` that `shape`'s trait has as a supertrait, directly or through

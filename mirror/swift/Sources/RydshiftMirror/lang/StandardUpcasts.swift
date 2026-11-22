@@ -63,3 +63,17 @@ extension DynPartialOrd {
         DynPartialEq(equal: equal, unequal: unequal, glue: glue)
     }
 }
+
+extension DynIndex {
+    init(reading: @escaping (Key, Location) throws(Panic) -> Read, glue: @escaping () throws(Panic) -> Void) {
+        self.reading = reading
+        self.glue = glue
+    }
+}
+
+extension DynIndexMut {
+    /// The `dyn Index` of the value, by the impl of `Index` its impl of `IndexMut` stands on.
+    public func upcastIndex() -> DynIndex<Key, Read> {
+        DynIndex(reading: reading, glue: glue)
+    }
+}
