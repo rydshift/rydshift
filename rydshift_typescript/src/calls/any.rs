@@ -1,7 +1,7 @@
 //! `Any` and `TypeId`: a type's identity is the hash rustc's `TypeId` holds of it, which names
 //! each type of the program apart.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::any::AnyFunction;
@@ -41,6 +41,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 holder = self.js.member(holder, &member);
             }
             return self.js.member(holder, AnyMember::TypeId.as_str());
+        }
+        // A record generic code is handed is asked of the value, as a trait object's gives the
+        // identity of the value it was made of.
+        if let ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. } =
+            proof.source
+        {
+            let js = &self.js;
+            let Some(value) = self.operands(arguments).into_iter().next() else {
+                return self.rejected(span, "rydshift: `type_id` without its receiver");
+            };
+            let Some(record) = self.trait_record(proof, span) else {
+                return js.undefined();
+            };
+            let record_name = self.temp("record");
+            self.push(js.let_decl(&record_name, None, Some(record), true));
+            let member = |name: AnyMember| js.member(js.ident(&record_name), name.as_str());
+            return js.conditional(
+                js.binary(
+                    member(AnyMember::TypeIdOf),
+                    BinaryOperator::StrictEquality,
+                    js.undefined(),
+                ),
+                member(AnyMember::TypeId),
+                js.call(member(AnyMember::TypeIdOf), [value]),
+            );
         }
         // What is borrowed is still evaluated, whatever it is.
         for operand in self.operands(arguments) {
@@ -116,7 +141,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The identity of the type `proof` proves `Any` of: what the record of a bound holds, or the
     /// identity of a type the program names.
-    pub(super) fn type_identity(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(crate) fn type_identity(&self, proof: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         match proof.source {
             ProofSource::TypeIdentity(identity) => Some(self.js.string(&identity.to_string())),
             // Generic code is handed the layout of the whole type, which holds its identity.

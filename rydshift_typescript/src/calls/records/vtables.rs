@@ -11,7 +11,7 @@ use super::super::super::TsCodegen;
 use super::super::super::items::substitutions::substitute_trait_type;
 use super::super::super::js::Param as JsParam;
 use super::super::super::names::value_case;
-use super::super::super::runtime::dynamic::{DynField, DynRecord};
+use super::super::super::runtime::dynamic::{AnyMember, DynField, DynRecord};
 use super::super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::TraitMethod;
@@ -88,6 +88,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     None
                 }
             },
+            TraitId::Std(StdTrait::Any) => self.any_vtable_record(bound, steps, span),
+            TraitId::Std(StdTrait::Binary(op)) => match TraitMethod::of_binary(op) {
+                Some(method) => Some(self.unmoved_record(method)),
+                None => {
+                    self.error(
+                        span,
+                        "rydshift: an operator's object of an operator no trait overloads",
+                    );
+                    None
+                }
+            },
+            TraitId::Std(StdTrait::Unary(op)) => {
+                Some(self.unmoved_record(TraitMethod::of_unary(op)))
+            }
             TraitId::Std(_) => {
                 self.error(
                     span,
@@ -96,6 +110,60 @@ impl<'a> TsCodegen<'_, 'a> {
                 None
             }
         }
+    }
+
+    /// `{ method }` of an operator of a trait object of it, which Rust never calls: an operator
+    /// takes its operand by value, and an unsized object is none.
+    fn unmoved_record(&self, method: TraitMethod) -> JsExpression<'a> {
+        let js = &self.js;
+        let thrown =
+            js.throw_stmt(js.construct(
+                js.ident("TypeError"),
+                [js.string(
+                    "rydshift: an operator applied to a trait object, which Rust cannot move",
+                )],
+            ));
+        js.object([(
+            method.as_str().to_string(),
+            js.arrow(Vec::new(), Some(js.ty_never()), vec![thrown]),
+        )])
+    }
+
+    /// `{ typeId, typeIdOf }` of `Any` of a trait object: the identity of the object's type,
+    /// which the proof carries last, and of an object that of the value it was made of, which the
+    /// vtable it carries holds, of the trait at `steps` from its own.
+    fn any_vtable_record(
+        &self,
+        bound: &Proof,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let js = &self.js;
+        let Some(identity) = bound.nested.last() else {
+            self.error(
+                span,
+                "rydshift: a trait object's `Any` without the identity of the object's type",
+            );
+            return None;
+        };
+        let identity = self.type_identity(identity, span)?;
+        let object = RecordParameter::Value.as_str();
+        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
+        if let Some(step) = steps.last() {
+            holder = js.member(holder, &self.vtable_member(*step, span)?);
+        }
+        let of = js.arrow_expr(
+            vec![JsParam {
+                name: object.to_string(),
+                ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
+                optional: false,
+            }],
+            js.member(holder, AnyMember::TypeId.as_str()),
+        );
+        Some(js.object([
+            (AnyMember::TypeId.as_str().to_string(), identity),
+            (AnyMember::TypeIdOf.as_str().to_string(), of),
+        ]))
     }
 
     /// `{ method }` of a view or of `ToString` of a trait object, borrowed mutably where `lent`:

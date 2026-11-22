@@ -340,12 +340,22 @@ impl<'a> TsCodegen<'_, 'a> {
                     &Type::Std(StdType::Option, vec![item]),
                 )
             }
-            // The identity of the type.
-            TraitId::Std(StdTrait::Any) => self.js.ty_object(vec![(
-                AnyMember::TypeId.as_str().to_string(),
-                self.js.ty_string(),
-                true,
-            )]),
+            // The identity of the type, and of a trait object that of the value it was made of.
+            TraitId::Std(StdTrait::Any) => self.js.ty_literal(vec![
+                self.js
+                    .property_signature(AnyMember::TypeId.as_str(), self.js.ty_string(), true),
+                self.js.optional_property_signature(
+                    AnyMember::TypeIdOf.as_str(),
+                    self.js.ty_function(
+                        vec![JsParam {
+                            name: RecordParameter::Value.as_str().to_string(),
+                            ty: Some(self.compile_type(self_ty)),
+                            optional: false,
+                        }],
+                        self.js.ty_string(),
+                    ),
+                ),
+            ]),
             TraitId::Std(
                 StdTrait::Sum | StdTrait::Product | StdTrait::Extend | StdTrait::FromIterator,
             ) => self.accumulation_record_type(bound),

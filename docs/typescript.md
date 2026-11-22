@@ -479,7 +479,12 @@ make it unavailable as a trait object, takes the full record directly, so its ge
 remain callable. Trait-object vtables carry the records of
 every runtime supertrait transitively, so a standard trait such as `Debug` remains directly
 reachable through multiple user-trait steps, and an `Iterator` supertrait can be called or
-upcast to its runtime iterator. Local impl records are declared after item bodies, in dependency
+upcast to its runtime iterator. The record of `Any` of a trait object holds the identity of the
+object's type, which the vtable proof carries last, as `typeId`, and `typeIdOf`, which gives the
+identity of the value an object was made of from its vtable: generic code asks `typeIdOf` of the
+value where the record has it. The record of an operator of an operator's object is a method that
+is never called, as Rust applies no operator to an unsized value. Local impl records are declared
+after item bodies, in dependency
 order, so an associated-type bound record is initialized before a record that embeds it. A
 standard `From` that clones what a slice or an array borrows makes a vector, a boxed slice or
 a shared slice of each element's clone by the `Clone` record its impl's proof nests, as `to_vec`,

@@ -164,6 +164,9 @@ impl ClosureMethod {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum AnyMember {
     TypeId,
+    /// `type_id` of a value, which a trait object's record gives as the identity of the value it
+    /// was made of; every other record's identity is its type's.
+    TypeIdOf,
     Holds,
     DowncastMut,
 }
@@ -172,6 +175,7 @@ impl AnyMember {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::TypeId => "typeId",
+            Self::TypeIdOf => "typeIdOf",
             Self::Holds => "holds",
             Self::DowncastMut => "downcastMut",
         }
