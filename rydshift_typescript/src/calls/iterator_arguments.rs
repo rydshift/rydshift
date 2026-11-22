@@ -107,18 +107,33 @@ impl<'a> TsCodegen<'_, 'a> {
                 [data, record],
             );
         }
-        if matches!(
-            ty.peel_references(),
-            Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_))
-        ) {
+        // An object of the crate's, behind references or in a box, which a box steps as the
+        // object, is stepped by the records of its iterator supertraits its vtable holds.
+        let mut held = ty.peel_references();
+        while let Type::Std(StdType::Box, inner) = held
+            && let Some(inner) = inner.first()
+        {
+            held = inner.peel_references();
+        }
+        if let Type::TraitObject(object) = held
+            && let TraitId::User(_) = object.trait_id
+        {
+            let reached = self.iterator_supertraits(object.trait_id, &mut Vec::new());
             let object = self.spill("dyn", receiver, ty);
-            let vtable = self
-                .js
-                .member(self.js.ident(&object), DynField::Vtable.as_str());
-            let record = self.object_members(vec![
+            let vtable = || {
                 self.js
-                    .member(vtable, IteratorSupertrait::Iterator.as_str()),
-            ]);
+                    .member(self.js.ident(&object), DynField::Vtable.as_str())
+            };
+            let mut records = vec![
+                self.js
+                    .member(vtable(), IteratorSupertrait::Iterator.as_str()),
+            ];
+            records.extend(
+                reached
+                    .into_iter()
+                    .map(|supertrait| self.js.member(vtable(), supertrait.as_str())),
+            );
+            let record = self.object_members(records);
             let data = self
                 .js
                 .member(self.js.ident(&object), DynField::Data.as_str());
@@ -246,4 +261,40 @@ fn unboxed(mut ty: &Type) -> &Type {
         ty = inner;
     }
     ty
+}
+
+impl TsCodegen<'_, '_> {
+    /// The iterator supertraits beside `Iterator` the trait `trait_id` of the crate's has,
+    /// directly or through supertraits of the crate's, whose records an object's vtable holds.
+    fn iterator_supertraits(
+        &self,
+        trait_id: TraitId,
+        seen: &mut Vec<TraitId>,
+    ) -> Vec<IteratorSupertrait> {
+        let mut reached = Vec::new();
+        if seen.contains(&trait_id) {
+            return reached;
+        }
+        seen.push(trait_id);
+        let Some(declaration) = self.index.user_trait(trait_id) else {
+            return reached;
+        };
+        for supertrait in &declaration.supertraits {
+            let found = if supertrait.trait_id == TraitId::Std(StdTrait::DoubleEndedIterator) {
+                vec![IteratorSupertrait::DoubleEnded]
+            } else if supertrait.trait_id == TraitId::Std(StdTrait::ExactSizeIterator) {
+                vec![IteratorSupertrait::ExactSize]
+            } else if let TraitId::User(_) = supertrait.trait_id {
+                self.iterator_supertraits(supertrait.trait_id, seen)
+            } else {
+                Vec::new()
+            };
+            for each in found {
+                if !reached.contains(&each) {
+                    reached.push(each);
+                }
+            }
+        }
+        reached
+    }
 }
