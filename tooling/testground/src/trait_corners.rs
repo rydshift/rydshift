@@ -3,10 +3,12 @@
 //! fixtures::std_error_witnesses, fixtures::trait_combined_layouts,
 //! fixtures::associated_name_collision, fixtures::owned_dyn_debug, fixtures::track_caller_boxed,
 //! fixtures::trait_object_sized_associated, fixtures::from_owned_witnesses,
-//! fixtures::trait_impl_sibling_layouts, fixtures::associated_generic_defaults.
+//! fixtures::trait_impl_sibling_layouts, fixtures::associated_generic_defaults,
+//! fixtures::associated_default_bounds.
 //! Corners of traits and witnesses: standard `From`, `AsMut` and `Error` impls handed to generic
 //! code; a default associated type, and one generic over a parameter of its own that an impl of
-//! more parameters takes, its layout read through generic code and an impl's method; an impl
+//! more parameters takes, its layout read through generic code and an impl's method, and one
+//! bounded through a where-clause of its own parameter, cloned and written; an impl
 //! parameter named like an associated type; a concrete bound that needs no witness; a vtable
 //! without a `Self: Sized` associated type; a projection of a type its trait never holds; layouts
 //! of a GAT built from two parameters and of a sibling method; an owning `dyn Debug`; and a
@@ -146,6 +148,34 @@ impl<Left, Middle, Other> Pairing<Left> for Triple<Left, Middle, Other> {
     }
 }
 
+trait Labelled<Tag: Clone + Debug> {
+    type Pair<Value>: Clone + Debug
+        = (Tag, Value)
+    where
+        Value: Clone + Debug;
+
+    fn tag(&self) -> Tag;
+}
+
+struct Tagged<Name, Count>(Name, Count);
+
+impl<Name: Clone + Debug, Count> Labelled<Name> for Tagged<Name, Count> {
+    fn tag(&self) -> Name {
+        self.0.clone()
+    }
+}
+
+fn labelled_pair(
+    tagged: &Tagged<String, u8>,
+    value: char,
+) -> <Tagged<String, u8> as Labelled<String>>::Pair<char> {
+    (tagged.tag(), value)
+}
+
+fn labelled_size<Paired: Labelled<Tag>, Tag: Clone + Debug>() -> usize {
+    std::mem::size_of::<Paired::Pair<u32>>()
+}
+
 fn pair_size<Paired: Pairing<Tag>, Tag>() -> usize {
     std::mem::size_of::<Paired::Pair<u64>>()
 }
@@ -226,6 +256,14 @@ fn traits() {
         pair_size::<Triple<u8, u16, u32>, u8>(),
         layout_through(&triple),
         triple.pair_layout::<u32>()
+    );
+    let tagged = Tagged(String::from("name"), 4_u8);
+    let labelled = labelled_pair(&tagged, 'x');
+    let copy = labelled.clone();
+    println!(
+        "{labelled:?} {copy:?} {} {}",
+        tagged.1,
+        labelled_size::<Tagged<u16, u8>, u16>()
     );
     println!(
         "{} {:?}",

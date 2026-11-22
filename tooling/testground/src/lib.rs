@@ -59,6 +59,7 @@ pub mod account_formats;
 pub mod adapters;
 pub mod any_objects;
 pub mod assignments;
+pub mod associated_records;
 pub mod basics;
 pub mod bound_impls;
 pub mod bound_overrides;
