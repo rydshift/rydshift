@@ -1,6 +1,7 @@
 //! A value of a type that holds a type a forwarder crosses, taken or given by a requirement it
 //! meets: each value of that type crossed as the forwarder's leaves say (`Leaves`), inside an
-//! optional, a result, a vector, a box, an array or a tuple. A program value's forwarder reads
+//! optional, a result, a vector, a box, an array or a tuple, and an object of a trait of the
+//! crate's as the leaves cross it. A program value's forwarder reads
 //! the value through what holds it toward the impl and makes the function of it toward generic
 //! code (`ProgramLeaves`); a view's crosses the view and the members its bound names otherwise
 //! (`viewed.rs`).
@@ -98,6 +99,14 @@ pub(crate) trait Leaves {
     fn holds(&self, ty: &SwiftType) -> bool;
     /// `value`, of the member `member`, crossed `toward` a side.
     fn crossed_leaf(&self, value: Expression, member: &str, toward: Toward) -> Expression;
+    /// `value`, an object of `ty`, the existential of an object protocol of the crate's, crossed
+    /// `toward` a side, where the forwarder crosses such an object.
+    fn crossed_object(
+        &self,
+        value: Expression,
+        ty: &SwiftType,
+        toward: Toward,
+    ) -> Option<Expression>;
 }
 
 /// The leaves of a forwarder of a value of the program's held as a function: the value and the
@@ -129,6 +138,16 @@ impl Leaves for ProgramLeaves<'_> {
             Toward::Generic => remade(value, self.holder),
         }
     }
+
+    // A program value's forwarder crosses no object that names the value.
+    fn crossed_object(
+        &self,
+        _value: Expression,
+        _ty: &SwiftType,
+        _toward: Toward,
+    ) -> Option<Expression> {
+        None
+    }
 }
 
 /// Which side a value crosses to.
@@ -142,7 +161,7 @@ pub(crate) enum Toward {
 
 impl Toward {
     /// The other side: what a function takes crosses the other way to what it gives.
-    fn back(self) -> Toward {
+    pub(crate) fn back(self) -> Toward {
         match self {
             Toward::Impl => Toward::Generic,
             Toward::Generic => Toward::Impl,
@@ -389,9 +408,10 @@ pub(crate) fn crossed(
                 .call(vec![value]),
             ))
         }
+        // An object of a trait of the crate's crosses as the module's crossed conformer of it.
+        SwiftType::Existential(_) => leaves.crossed_object(value, ty, toward).map(Some),
         SwiftType::Opaque(_)
         | SwiftType::Metatype(_)
-        | SwiftType::Existential(_)
         | SwiftType::Member { .. }
         | SwiftType::Conforming => None,
     }

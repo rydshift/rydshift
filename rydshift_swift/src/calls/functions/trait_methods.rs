@@ -270,8 +270,8 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         let own_bounds: Vec<&TraitRef> = site.generics.bounds.iter().collect();
         self.module.crossed_iterator_witnesses(
-            &handed.iterated,
-            &own_bounds,
+            (&handed.iterated, &self.body.objects),
+            (&own_bounds, site.proofs),
             &mut witnesses,
             span,
         )?;

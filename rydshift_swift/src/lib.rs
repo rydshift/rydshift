@@ -244,10 +244,15 @@ pub(crate) struct SwiftCodegen<'ir> {
             Option<items::traits::forwarder::Forwarder>,
         )>,
     >,
-    /// The forwarder of each trait of the crate's a view of an iterator generic code holds
-    /// crossed meets by the caller's impl, or none where it has none
-    /// (`items/traits/forwarder/viewed.rs`).
-    pub(crate) view_forwarders: RefCell<Vec<(rydshift_ir::symbol::SymbolId, Option<Declaration>)>>,
+    /// The forwarder of each trait of the crate's, and set of methods vacant in the vtables of the
+    /// objects it crosses, a view of an iterator generic code holds crossed meets by the caller's
+    /// impl, or none where it has none (`items/traits/forwarder/viewed.rs`).
+    pub(crate) view_forwarders: RefCell<
+        Vec<(
+            items::traits::forwarder::viewed::ViewForwarderKey,
+            Option<Declaration>,
+        )>,
+    >,
     /// Async state-machine declarations made while lowering functions of this module.
     pub(crate) machines: RefCell<Vec<Declaration>>,
     /// The conformer each trait object of the crate's the module crosses a generic call as, by its

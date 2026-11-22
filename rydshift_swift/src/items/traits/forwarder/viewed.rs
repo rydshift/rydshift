@@ -5,7 +5,8 @@
 //! the impl takes of it, a place of one lent as a place of that, written back to the view as the
 //! call ends, and what it gives of `Self` viewed as the view it was handed was, or, handed none,
 //! as the code that handed the view registered (`iter/CrossedViews.swift`), inside the types
-//! `nested.rs` crosses. Each type parameter and associated type of the trait with no bound of its
+//! `nested.rs` crosses, an object of a trait of the crate's as the module's crossed conformer of
+//! it (`objects.rs`). Each type parameter and associated type of the trait with no bound of its
 //! own is what generic code holds it as, a value of it crossed as the code that handed the view
 //! registered, each other associated type the impl's, and the witness of a bound on `Self` the
 //! view's.
@@ -19,7 +20,7 @@ use super::IMPL;
 use super::members::impl_member;
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
-use crate::generics::handed::iterated::View;
+use crate::generics::handed::iterated::{Seen, View};
 use crate::generics::own_bound;
 use crate::paths;
 use crate::swift::{Declaration, Generic, Requirement, Type as SwiftType};
@@ -27,15 +28,21 @@ use crate::witnesses::associated::bound_member;
 
 mod crossable;
 mod members;
+mod objects;
 
 pub(crate) use crossable::Crossable;
 use crossable::in_forwarder;
-use members::{SOURCE, viewed_member};
+use members::{SOURCE, ViewLeaves, viewed_member};
+pub(crate) use objects::ObjectInstance;
 
 /// The generic parameters of a view's forwarder beside the caller's witness and its iterator:
 /// what that iterator yields, and what the callee holds as its items.
 const SOURCE_ITEM: &str = "SourceItem";
 const HELD_ITEM: &str = "HeldItem";
+
+/// What a forwarder of views is declared for: the trait, and the methods vacant in the vtable of
+/// each object it crosses, in the order `forwarded_objects` names them.
+pub(crate) type ViewForwarderKey = (SymbolId, Vec<Vec<SymbolId>>);
 
 /// The name of the module's forwarder of views it declared `index`th.
 fn forwarder_name(index: usize) -> String {
@@ -51,21 +58,46 @@ fn seen_name(name: &str) -> String {
 impl<'ir> SwiftCodegen<'ir> {
     /// The witness at `view` of the trait of the crate's `symbol`, met by `caller`, the caller's
     /// impl: the module's forwarder of its views.
-    /// `seen` is what generic code holds each member `view_crossed_members` names as, where it holds
-    /// it otherwise than the caller's impl, which holds each other one.
+    /// `seen` says what generic code holds each member `view_crossed_members` names as, where it
+    /// holds it otherwise than the caller's impl, which holds each other one, the witness of each
+    /// bound `view_crossed_bounds` names, and what the objects `forwarded_objects` names are
+    /// crossed by, where the call knows it.
     pub(crate) fn view_forwarder(
         &self,
         symbol: SymbolId,
         caller: SwiftType,
         view: &View,
-        (seen, seen_bounds): (&[Option<SwiftType>], &[Option<SwiftType>]),
+        seen: Seen<'_>,
         place: SpanId,
     ) -> Option<SwiftType> {
         let Some(trait_item) = self.context.index.trait_item(symbol) else {
             self.error(place, "rydshift: a trait the crate does not have");
             return None;
         };
-        let index = self.view_forwarder_index(symbol, place)?;
+        let objects = self.forwarded_objects(trait_item);
+        let instances: Vec<ObjectInstance> = match seen.objects {
+            Some(instances) => instances.to_vec(),
+            None => {
+                // An object with methods bounded of their own is crossed by what the vtable of
+                // the object the caller's impl makes holds, which only the code handing the view
+                // knows.
+                if objects
+                    .iter()
+                    .any(|object| self.object_bounded(object.trait_id))
+                {
+                    return self.unsupported(
+                        Some(place),
+                        "a requirement of a supertrait of a trait of the crate's, or of a bound of an impl's parameter, that takes or gives a trait object whose methods have bounds of their own, as the bound of a type parameter generic code takes an iterator of a closure for",
+                    );
+                }
+                objects.iter().map(|_| ObjectInstance::default()).collect()
+            }
+        };
+        let vacancies: Vec<Vec<SymbolId>> = instances
+            .iter()
+            .map(|instance| instance.vacant.clone())
+            .collect();
+        let index = self.view_forwarder_index((symbol, vacancies), place)?;
         let mut path = paths::namespace(self.module);
         path.push(forwarder_name(index));
         let mut arguments = vec![
@@ -76,7 +108,8 @@ impl<'ir> SwiftCodegen<'ir> {
         ];
         for (position, (name, _)) in self.view_crossed_members(trait_item).iter().enumerate() {
             arguments.push(
-                seen.get(position)
+                seen.members
+                    .get(position)
                     .cloned()
                     .flatten()
                     .unwrap_or_else(|| caller.clone().member(name, Vec::new())),
@@ -84,27 +117,34 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for (position, (name, _)) in self.view_crossed_bounds(trait_item).iter().enumerate() {
             arguments.push(
-                seen_bounds
+                seen.bounds
                     .get(position)
                     .cloned()
                     .flatten()
                     .unwrap_or_else(|| caller.clone().member(name, Vec::new())),
             );
         }
+        for instance in &instances {
+            for slots in &instance.slots {
+                arguments.extend(slots.iter().cloned());
+            }
+        }
         Some(SwiftType::Named { path, arguments })
     }
 
-    /// The index of the module's forwarder of views of the trait `symbol`, declared the first time
-    /// it is asked for.
-    fn view_forwarder_index(&self, symbol: SymbolId, place: SpanId) -> Option<usize> {
+    /// The index of the module's forwarder of views of the trait of `key`, crossing each object
+    /// it crosses by the conformer of the methods `key` says are vacant in its vtable, declared
+    /// the first time it is asked for.
+    fn view_forwarder_index(&self, key: ViewForwarderKey, place: SpanId) -> Option<usize> {
         if let Some(known) = self
             .view_forwarders
             .borrow()
             .iter()
-            .position(|(forwarded, _)| *forwarded == symbol)
+            .position(|(forwarded, _)| *forwarded == key)
         {
             return Some(known);
         }
+        let symbol = key.0;
         let Some(trait_item) = self.context.index.trait_item(symbol) else {
             self.error(place, "rydshift: a trait the crate does not have");
             return None;
@@ -118,11 +158,16 @@ impl<'ir> SwiftCodegen<'ir> {
         // another number, and one of the trait itself names it.
         let index = {
             let mut forwarders = self.view_forwarders.borrow_mut();
-            forwarders.push((symbol, None));
+            forwarders.push((key.clone(), None));
             forwarders.len().saturating_sub(1)
         };
         let made = self.trait_scoped(trait_item, own, || {
-            self.view_forwarder_declaration(trait_item, protocol, forwarder_name(index), own, place)
+            self.view_forwarder_declaration(
+                trait_item,
+                (protocol, forwarder_name(index)),
+                (own, &key.1),
+                place,
+            )
         })?;
         let mut forwarders = self.view_forwarders.borrow_mut();
         let Some(entry) = forwarders.get_mut(index) else {
@@ -137,13 +182,13 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The forwarder of views of `trait_item`, whose protocol is `protocol` and whose own bound
-    /// is at `own`, named `name`.
+    /// is at `own`, named `name`, crossing each object it crosses by the conformer of the methods
+    /// `vacant` says are vacant in its vtable.
     fn view_forwarder_declaration(
         &self,
         trait_item: &'ir Trait,
-        protocol: SwiftType,
-        name: String,
-        own: usize,
+        (protocol, name): (SwiftType, String),
+        (own, vacant): (usize, &[Vec<SymbolId>]),
         place: SpanId,
     ) -> Option<Declaration> {
         let members = self.protocol_requirements(trait_item, own, place)?;
@@ -163,6 +208,42 @@ impl<'ir> SwiftCodegen<'ir> {
             .into_iter()
             .map(|(name, _)| name)
             .collect();
+        // What the protocol's members are of the forwarder's types.
+        let declared: Vec<&String> = members
+            .iter()
+            .filter_map(|member| {
+                if let Declaration::AssociatedType { name, .. } = member {
+                    Some(name)
+                } else {
+                    None
+                }
+            })
+            .collect();
+        let of_forwarder = |ty: &SwiftType| {
+            in_forwarder(ty, &|member: &str| {
+                if member == VALUE {
+                    Some(view.held.clone())
+                } else if crossed
+                    .iter()
+                    .chain(&crossed_bounds)
+                    .any(|known| known == member)
+                {
+                    Some(SwiftType::named(&seen_name(member), &[]))
+                } else if declared.iter().any(|known| *known == member) {
+                    Some(impl_member(member))
+                } else {
+                    None
+                }
+            })
+        };
+        // The objects a requirement takes or gives, each crossed by its conformer.
+        let leaves = ViewLeaves {
+            crossed: &crossed,
+            holder: None,
+            objects: &[],
+        };
+        let (objects, slot_generics, slot_requirements) =
+            self.forwarder_objects(trait_item, vacant, &leaves, &of_forwarder, place)?;
         let mut forwarded = Vec::new();
         for member in &members {
             match member {
@@ -203,13 +284,23 @@ impl<'ir> SwiftCodegen<'ir> {
                         })
                         .map(|(_, bound)| bound);
                     let ty = match on_self {
-                        Some(bound) => self.crossed_view_witness(
-                            &view,
-                            bound,
-                            &impl_member(name),
-                            (&self.supertrait_seen(trait_item, bound), &[]),
-                            place,
-                        )?,
+                        Some(bound) => {
+                            let seen_bounds = match self.supertrait_seen_bounds(trait_item, bound) {
+                                Ok(seen_bounds) => seen_bounds,
+                                Err(what) => return self.unsupported(Some(place), what),
+                            };
+                            self.crossed_view_witness(
+                                &view,
+                                bound,
+                                &impl_member(name),
+                                Seen {
+                                    members: &self.supertrait_seen(trait_item, bound),
+                                    bounds: &seen_bounds,
+                                    objects: None,
+                                },
+                                place,
+                            )?
+                        }
                         None => impl_member(name),
                     };
                     forwarded.push(Declaration::TypeAlias {
@@ -217,10 +308,12 @@ impl<'ir> SwiftCodegen<'ir> {
                         ty,
                     });
                 }
-                Declaration::Function(requirement) => match viewed_member(requirement, &crossed) {
-                    Ok(function) => forwarded.push(Declaration::Function(function)),
-                    Err(what) => return self.unsupported(Some(place), what),
-                },
+                Declaration::Function(requirement) => {
+                    match viewed_member(requirement, (&crossed, &objects)) {
+                        Ok(function) => forwarded.push(Declaration::Function(function)),
+                        Err(what) => return self.unsupported(Some(place), what),
+                    }
+                }
                 Declaration::MainActor(_)
                 | Declaration::Entry(_)
                 | Declaration::Namespace { .. }
@@ -268,35 +361,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 conforms: None,
             },
         ];
-        // Each crossed member is a generic parameter asked what the protocol asks of the member,
-        // of the forwarder's types.
-        let declared: Vec<&String> = members
-            .iter()
-            .filter_map(|member| {
-                if let Declaration::AssociatedType { name, .. } = member {
-                    Some(name)
-                } else {
-                    None
-                }
-            })
-            .collect();
-        let of_forwarder = |ty: &SwiftType| {
-            in_forwarder(ty, &|member: &str| {
-                if member == VALUE {
-                    Some(view.held.clone())
-                } else if crossed
-                    .iter()
-                    .chain(&crossed_bounds)
-                    .any(|known| known == member)
-                {
-                    Some(SwiftType::named(&seen_name(member), &[]))
-                } else if declared.iter().any(|known| *known == member) {
-                    Some(impl_member(member))
-                } else {
-                    None
-                }
-            })
-        };
         let mut requirements = Vec::new();
         for member_name in crossed.iter().chain(&crossed_bounds) {
             let asked = members.iter().find_map(|member| {
@@ -327,6 +391,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 right: of_forwarder(&requirement.right),
             }));
         }
+        generics.extend(slot_generics);
+        requirements.extend(slot_requirements);
         Some(Declaration::Witness {
             name,
             generics,

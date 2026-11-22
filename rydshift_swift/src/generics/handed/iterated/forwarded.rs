@@ -1,22 +1,28 @@
 //! What a view's forwarder of a bound of the crate's is instantiated at, beside the caller's
 //! impl: what the callee holds each member of the trait as, where it holds what the bound hands
 //! the member or fixes it at otherwise than the caller, and, for each bound the trait declares on
-//! such a member, the bound of the callee's whose witness the call hands for it, which is that
-//! bound's at the callee's types. A view's `AsRef<[T]>` is instantiated at what the callee holds
-//! the elements as.
+//! such a member, that bound at the callee's types with how the callee holds what it bounds: its
+//! witness is the one the call hands for it, or, where the call hands none, the one written at the
+//! callee's form from the proof at the caller's types the bound's proof carries of it. A view's
+//! `AsRef<[T]>` is instantiated at what the callee holds the elements as.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamKind, Generics, TraitRef};
+use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
+use super::super::super::callables::callable;
 use super::super::super::crossed::Instantiation;
 use crate::SwiftCodegen;
 use crate::items::traits::forwarder::viewed::Crossable;
 use crate::swift::Type as SwiftType;
+
+/// How deep the bounds of members a view's forwarder is instantiated at nest at most: a member
+/// that is the view itself is bounded by a trait whose own members are bounded in turn.
+const NESTED: usize = 4;
 
 /// A bound of the crate's of a parameter handed a view, with what its forwarder is instantiated
 /// at.
@@ -25,15 +31,55 @@ pub(crate) struct Forwarded {
     /// What the callee holds each member `view_crossed_members` names as, where it holds it
     /// otherwise than the caller.
     pub(super) seen: Vec<Option<SwiftType>>,
-    /// The callee's bound whose witness the forwarder takes for each bound `view_crossed_bounds`
-    /// names, where it holds the member the bound is of otherwise.
-    pub(super) bounds: Vec<Option<TraitRef>>,
+    /// Each bound `view_crossed_bounds` names, where the callee holds the member it is of
+    /// otherwise.
+    pub(super) bounds: Vec<Option<MemberBound>>,
+    /// How the callee holds the types it names, which the objects the forwarder crosses name.
+    pub(super) callee: Callee,
+}
+
+/// How the callee of the code handing a view holds the types it names: as `instantiation` holds
+/// them, each associated type of the bound's trait it fixes as `fixed` says, each parameter it
+/// takes as a function by a bound of it by a function trait where it is among `located`, and as
+/// any where `callables`.
+#[derive(Clone)]
+pub(crate) struct Callee {
+    pub(super) instantiation: Instantiation,
+    pub(super) fixed: Vec<(AssociatedTypeId, Type)>,
+    pub(super) located: Vec<GenericParamId>,
+    pub(super) callables: bool,
+}
+
+/// A bound a trait of the crate's declares on a member the callee holds otherwise than the caller.
+pub(crate) struct MemberBound {
+    /// The bound at the callee's types.
+    pub(super) bound: TraitRef,
+    /// The bound at the caller's types: what the proof the bound's proof carries of it proves.
+    pub(super) at_caller: TraitRef,
+    pub(super) held: MemberHeld,
+}
+
+/// How the callee holds the type a bound of a member bounds.
+pub(crate) enum MemberHeld {
+    /// A parameter it takes as a function, by a bound of it by a function trait where `located`,
+    /// while one of its bounds is one where `callables`, as the runtime's `Owning` where `owning`.
+    Function {
+        param: GenericParamId,
+        located: bool,
+        callables: bool,
+        owning: bool,
+    },
+    /// The parameter handed the view, whose own forwarder of the bound is instantiated so.
+    Viewed(Box<Forwarded>),
+    /// A type that holds the view or a function inside another, or a bound naming one beside
+    /// the type it bounds.
+    Nested,
 }
 
 /// `ty`, of `trait_item`'s terms, at the callee's: its `Self` the bound's, each type parameter
 /// what the bound hands it, and each associated type it names of `Self` what the bound fixes it
 /// at, where it does.
-fn at_callee(
+pub(super) fn at_callee(
     ty: &Type,
     trait_item: &Trait,
     bound: &TraitRef,
@@ -91,10 +137,53 @@ impl SwiftCodegen<'_> {
         (instantiation, viewing): (&Instantiation, &Instantiation),
         span: SpanId,
     ) -> Option<Forwarded> {
+        self.forwarded_at(bound, generics, (instantiation, viewing), 0, span)
+    }
+
+    fn forwarded_at(
+        &self,
+        bound: &TraitRef,
+        generics: &[&Generics],
+        (instantiation, viewing): (&Instantiation, &Instantiation),
+        depth: usize,
+        span: SpanId,
+    ) -> Option<Forwarded> {
+        let all = || generics.iter().flat_map(|held| &held.bounds);
+        let callee = Callee {
+            instantiation: instantiation.clone(),
+            fixed: generics
+                .iter()
+                .flat_map(|held| &held.projections)
+                .filter_map(|equality| {
+                    if let Type::Projection {
+                        trait_ref,
+                        associated,
+                    } = &equality.projection
+                        && **trait_ref == *bound
+                    {
+                        Some((associated.clone(), equality.value.clone()))
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
+            located: all()
+                .filter(|candidate| callable(candidate.trait_id))
+                .filter_map(|candidate| {
+                    if let Type::Parameter(param) = &candidate.self_ty {
+                        Some(param.clone())
+                    } else {
+                        None
+                    }
+                })
+                .collect(),
+            callables: all().any(|candidate| callable(candidate.trait_id)),
+        };
         let empty = || Forwarded {
             bound: bound.clone(),
             seen: Vec::new(),
             bounds: Vec::new(),
+            callee: callee.clone(),
         };
         // The elements a view's `AsRef<[T]>` gives, as the callee holds them.
         if bound.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef))
@@ -104,6 +193,7 @@ impl SwiftCodegen<'_> {
                 bound: bound.clone(),
                 seen: vec![Some(self.callee_type(element, viewing, span)?)],
                 bounds: Vec::new(),
+                callee,
             });
         }
         let TraitId::User(symbol) = bound.trait_id else {
@@ -153,27 +243,68 @@ impl SwiftCodegen<'_> {
                 Some(_) | None => None,
             });
         }
-        // The bound the callee takes a witness of for each bound of a member it holds otherwise:
-        // the trait's, at the callee's types.
+        // Each bound of a member the callee holds otherwise, at the callee's types, with how it
+        // holds what the bound bounds.
         let mut bounds = Vec::new();
         for (_, declared) in self.view_crossed_bounds(trait_item) {
-            let on = at_callee(&declared.self_ty, trait_item, bound, &fixed);
-            bounds.push(crosses(&on).then(|| {
-                TraitRef {
-                    trait_id: declared.trait_id,
-                    self_ty: on,
-                    arguments: declared
-                        .arguments
-                        .iter()
-                        .map(|argument| at_callee(argument, trait_item, bound, &fixed))
-                        .collect(),
+            let on = TraitRef {
+                trait_id: declared.trait_id,
+                self_ty: at_callee(&declared.self_ty, trait_item, bound, &fixed),
+                arguments: declared
+                    .arguments
+                    .iter()
+                    .map(|argument| at_callee(argument, trait_item, bound, &fixed))
+                    .collect(),
+            };
+            if !crosses(&on.self_ty) {
+                bounds.push(None);
+                continue;
+            }
+            let held = if on.arguments.iter().any(crosses) {
+                MemberHeld::Nested
+            } else if on.self_ty == bound.self_ty && depth < NESTED {
+                MemberHeld::Viewed(Box::new(self.forwarded_at(
+                    &on,
+                    generics,
+                    (instantiation, viewing),
+                    depth.saturating_add(1),
+                    span,
+                )?))
+            } else if let Type::Parameter(param) = &on.self_ty
+                && instantiation
+                    .erased
+                    .iter()
+                    .any(|erased| erased.param == *param)
+            {
+                MemberHeld::Function {
+                    param: param.clone(),
+                    located: callee.located.contains(param),
+                    callables: callee.callables,
+                    owning: instantiation.owning.contains(param),
                 }
+            } else {
+                MemberHeld::Nested
+            };
+            let at_caller = TraitRef {
+                trait_id: on.trait_id,
+                self_ty: instantiation.instantiated(&on.self_ty),
+                arguments: on
+                    .arguments
+                    .iter()
+                    .map(|argument| instantiation.instantiated(argument))
+                    .collect(),
+            };
+            bounds.push(Some(MemberBound {
+                bound: on,
+                at_caller,
+                held,
             }));
         }
         Some(Forwarded {
             bound: bound.clone(),
             seen,
             bounds,
+            callee,
         })
     }
 }

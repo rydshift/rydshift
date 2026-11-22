@@ -26,8 +26,11 @@ mod upcast;
 mod viewed;
 mod vtable_witness;
 
-pub(crate) use declaration::crossed::{CrossedKey, CrossingWay, ORIGINAL, Slot, SlotKind};
+pub(crate) use declaration::crossed::{
+    CrossedKey, CrossedObject, CrossingWay, ORIGINAL, Slot, SlotKind, original_name,
+};
 pub(crate) use made::ObjectMetadata;
+pub(crate) use shape::{Inherited, fixing};
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::item::Trait;

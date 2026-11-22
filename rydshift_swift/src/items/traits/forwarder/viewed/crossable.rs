@@ -181,4 +181,108 @@ impl SwiftCodegen<'_> {
             })
             .collect()
     }
+
+    /// The witness inside the forwarder of views of `trait_item` of each bound
+    /// `view_crossed_bounds` names of the trait of `bound`, a bound on `Self` of `trait_item`,
+    /// where the forwarder of `bound` takes a member it bounds as the forwarder's own: the
+    /// forwarder's own witness of the same bound of `trait_item`, which a trait whose supertrait
+    /// bounds a parameter it hands declares too, and the impl's otherwise. Err where the bound
+    /// names such a member otherwise than as what it bounds, or `trait_item` declares no such
+    /// bound.
+    pub(super) fn supertrait_seen_bounds(
+        &self,
+        trait_item: &Trait,
+        bound: &TraitRef,
+    ) -> Result<Vec<Option<SwiftType>>, &'static str> {
+        const UNMATCHED: &str = "a bound a supertrait of a trait of the crate's declares on a parameter the trait hands it that the trait does not declare alike, or that names the parameter beside the type it bounds, as the bound of a type parameter generic code takes an iterator of a closure for";
+        let TraitId::User(symbol) = bound.trait_id else {
+            return Ok(Vec::new());
+        };
+        let Some(supertrait) = self.context.index.trait_item(symbol) else {
+            return Ok(Vec::new());
+        };
+        let own = self.view_crossed_members(trait_item);
+        let own_bounds = self.view_crossed_bounds(trait_item);
+        let params: Vec<&GenericParamId> = supertrait
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+            .map(|param| &param.id)
+            .collect();
+        // A type of the supertrait's terms in `trait_item`'s: each parameter what `bound` hands
+        // it, and each associated type of `Self` what `trait_item` fixes it at.
+        let ours = |ty: &Type| {
+            ty.replaced(&|part| match part {
+                Type::Parameter(parameter) if !parameter.is_self => params
+                    .iter()
+                    .position(|param| *param == parameter)
+                    .and_then(|position| bound.arguments.get(position))
+                    .cloned(),
+                Type::Projection {
+                    trait_ref,
+                    associated,
+                } if matches!(&trait_ref.self_ty, Type::Parameter(parameter) if parameter.is_self) => {
+                    trait_item
+                        .generics
+                        .projections
+                        .iter()
+                        .find(|equality| {
+                            matches!(&equality.projection, Type::Projection { trait_ref, associated: fixed }
+                                if **trait_ref == *bound && fixed == associated)
+                        })
+                        .map(|equality| equality.value.clone())
+                }
+                Type::Parameter(_)
+                | Type::Projection { .. }
+                | Type::Unit
+                | Type::Never
+                | Type::Bool
+                | Type::Char
+                | Type::Str
+                | Type::Int(_)
+                | Type::Float(_)
+                | Type::Reference { .. }
+                | Type::Tuple(_)
+                | Type::Array { .. }
+                | Type::Slice(_)
+                | Type::Function { .. }
+                | Type::TraitObject(_)
+                | Type::Adt(..)
+                | Type::Std(..)
+                | Type::Host(_) => None,
+            })
+        };
+        // Whether `ty` names a parameter of `trait_item` its forwarder takes as its own.
+        let names_seen = |ty: &Type| {
+            let mut named = Vec::new();
+            ty.collect_parameters(&mut named);
+            named.iter().any(|parameter| {
+                own.iter().any(|(_, member)| {
+                    matches!(member, Crossable::Parameter(_, param) if param == parameter)
+                })
+            })
+        };
+        let mut seen = Vec::new();
+        for (_, declared) in self.view_crossed_bounds(supertrait) {
+            let mapped = TraitRef {
+                trait_id: declared.trait_id,
+                self_ty: ours(&declared.self_ty),
+                arguments: declared.arguments.iter().map(ours).collect(),
+            };
+            if !names_seen(&mapped.self_ty) && !mapped.arguments.iter().any(names_seen) {
+                seen.push(None);
+                continue;
+            }
+            let Some((name, _)) = own_bounds
+                .iter()
+                .find(|(_, held)| *held == mapped)
+                .filter(|_| !mapped.arguments.iter().any(names_seen))
+            else {
+                return Err(UNMATCHED);
+            };
+            seen.push(Some(SwiftType::named(&seen_name(name), &[])));
+        }
+        Ok(seen)
+    }
 }

@@ -51,6 +51,12 @@ pub(crate) struct CrossedObject {
     pub(crate) path: Vec<String>,
     pub(crate) crossings: Vec<Crossing>,
     pub(crate) slots: Vec<Slot>,
+    /// The generic each of `slots` is, and what ties them to the members, of the conformer's
+    /// generics: each member by its name, and its original's by `original_name`.
+    pub(crate) slot_generics: Vec<Generic>,
+    pub(crate) slot_requirements: Vec<Requirement>,
+    /// The name of each member of the object, in the order the conformer is generic at them.
+    pub(crate) member_names: Vec<String>,
 }
 
 /// A type a crossed conformer is generic at for a method with bounds of its own, at the original's
@@ -69,11 +75,13 @@ pub(crate) enum SlotKind {
 }
 
 /// A closure a crossed conformer is made with, under `label`: what crosses a value of `declared`,
-/// written of each member of the object as a parameter of the member's name.
+/// written of each member of the object as a parameter of the member's name, whose Swift type as
+/// the side the conformer is of holds it is `side`, of each member by its name.
 pub(crate) struct Crossing {
     pub(crate) label: String,
     pub(crate) declared: Type,
     pub(crate) way: CrossingWay,
+    pub(crate) side: SwiftType,
 }
 
 /// Which way a crossed conformer's closure crosses a value, and whether it may call what it
@@ -104,7 +112,7 @@ fn placeholders(shape: &ObjectShape<'_>) -> TraitObject {
 
 /// The generic parameter of a crossed conformer that stands for the original's type of the
 /// member `name`.
-fn original_name(name: &str) -> String {
+pub(crate) fn original_name(name: &str) -> String {
     format!("Original_{name}")
 }
 
@@ -139,6 +147,12 @@ impl Declared {
             CrossingWay::Taken | CrossingWay::Given => Some(Box::new(panic_type())),
             CrossingWay::PlacedIn | CrossingWay::PlacedBack => None,
         };
+        // What crosses toward the original's side takes the side's type, and what crosses back
+        // gives it.
+        let side = match way {
+            CrossingWay::Taken | CrossingWay::PlacedIn => taken.clone(),
+            CrossingWay::Given | CrossingWay::PlacedBack => given.clone(),
+        };
         self.stored.push(Declaration::Stored {
             name: label.to_owned(),
             ty: SwiftType::Function {
@@ -151,6 +165,7 @@ impl Declared {
             label: label.to_owned(),
             declared,
             way,
+            side,
         });
     }
 }
@@ -211,6 +226,8 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         let crossings = std::mem::take(&mut declared.crossings);
         let slots = std::mem::take(&mut declared.slots);
+        let slot_generics = declared.slot_generics.clone();
+        let slot_requirements = declared.slot_requirements.clone();
         let key = (symbol, declared.vacant.clone());
         let known = self
             .crossed_objects
@@ -232,6 +249,13 @@ impl<'ir> SwiftCodegen<'ir> {
             path,
             crossings,
             slots,
+            slot_generics,
+            slot_requirements,
+            member_names: shape
+                .associated
+                .iter()
+                .map(|associated| associated.name.clone())
+                .collect(),
         })
     }
 

@@ -133,6 +133,7 @@ impl SwiftCodegen<'_> {
             .iter()
             .filter(|bound| self.witnessed(bound));
         let mut callers = Vec::new();
+        let mut handed = Vec::new();
         for (bound, proof) in witnessed.zip(proofs) {
             let taken = Taken {
                 located: matches!(&bound.self_ty, Type::Parameter(param)
@@ -141,22 +142,18 @@ impl SwiftCodegen<'_> {
                 owning: &owning,
                 programs: &[],
             };
-            callers.push((bound, self.proof_witness(bound, proof, &taken, span)?));
+            callers.push(Some(self.proof_witness(bound, proof, &taken, span)?));
+            handed.push((bound, Some(proof)));
         }
         // A bound at a view whose forwarder takes the witness of another bound of the impl's
-        // takes it as the impl's witness is instantiated at for that bound.
-        let handed = |wanted: &TraitRef| {
-            callers
-                .iter()
-                .find(|(bound, _)| *bound == wanted)
-                .map(|(_, caller)| caller.clone())
-        };
+        // takes it as the impl's witness is instantiated at for that bound, at the view where
+        // that bound is of a parameter handed one.
+        let viewed = self.viewed_witnesses((iterated, None), &handed, &callers, span)?;
         let mut witnesses = Vec::new();
-        for (bound, caller) in &callers {
-            let witness = self
-                .crossing_view_witness(iterated, (bound, caller), &handed, span)?
-                .unwrap_or_else(|| caller.clone());
-            witnesses.push((*bound, witness));
+        for (((bound, _), caller), viewed) in handed.into_iter().zip(callers).zip(viewed) {
+            if let Some(witness) = viewed.or(caller) {
+                witnesses.push((bound, witness));
+            }
         }
         Some(witnesses)
     }

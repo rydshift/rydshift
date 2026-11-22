@@ -1,7 +1,7 @@
 //! The glue a call of a function of the crate's hands for each type parameter whose values the
 //! callee may drop, and the witnesses and glues of a parameter handed a crossed iterator.
 
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::generics::{GenericParamId, Generics, TraitRef};
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
@@ -126,13 +126,13 @@ impl Lowering<'_, '_> {
     }
 
     /// `witnesses` and `glues`, what a call of `function`, of `owner`, whose parent's generics are
-    /// `parent`, hands for its bounds and its type parameters: of a crossed iterator where the
-    /// call hands one for a parameter among `iterated`, and the glue of what the callee holds of
-    /// each of `held`.
+    /// `parent`, by `proofs`, hands for its bounds and its type parameters: of a crossed iterator
+    /// where the call hands one for a parameter among `iterated`, and the glue of what the callee
+    /// holds of each of `held`.
     pub(super) fn iterated_handed(
         &self,
         owner: Owner<'_>,
-        (function, parent): (&Function, Option<&Generics>),
+        (function, parent, proofs): (&Function, Option<&Generics>, &[Proof]),
         (iterated, held): (&[Iterated], &[(GenericParamId, SwiftType)]),
         handed: (&mut [SwiftExpression], &mut [SwiftExpression]),
         span: SpanId,
@@ -150,8 +150,29 @@ impl Lowering<'_, '_> {
                 .collect(),
             Owner::TraitImpl(_) | Owner::Trait(_) => own.bounds.iter().collect(),
         };
-        self.module
-            .crossed_iterator_witnesses(iterated, &bounds, witnesses, span)?;
+        // A method of an impl or a default of a trait is proved its parent's bounds first.
+        let parent_proofs = match owner {
+            Owner::Module | Owner::Inherent(_) => 0,
+            Owner::TraitImpl(implementation) => implementation
+                .generics
+                .bounds
+                .iter()
+                .filter(|bound| self.module.proof_bearing(bound))
+                .count(),
+            Owner::Trait(trait_item) => trait_item
+                .generics
+                .bounds
+                .iter()
+                .filter(|bound| self.module.proof_bearing(bound))
+                .count(),
+        };
+        let proofs = proofs.get(parent_proofs..).unwrap_or_default();
+        self.module.crossed_iterator_witnesses(
+            (iterated, &self.body.objects),
+            (&bounds, proofs),
+            witnesses,
+            span,
+        )?;
         match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let params = parent

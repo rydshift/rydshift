@@ -5,7 +5,8 @@
 //! bound and the glue of the parameter the call hands, or an impl's witness is instantiated at,
 //! are that class's.
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::body::ObjectProofs;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
@@ -20,12 +21,15 @@ use super::selves::held_glues;
 use super::{Callee, Handed};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::items::traits::forwarder::viewed::ObjectInstance;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::yielded;
 
 mod forwarded;
+mod objects;
 mod standard;
+mod witnessed;
 
 use forwarded::Forwarded;
 
@@ -43,6 +47,17 @@ pub(crate) struct Iterated {
     /// member of its trait the forwarder crosses as, and the bound it takes a witness of each
     /// bound of those members by, where it holds the member otherwise than the caller.
     forwarded: Vec<Forwarded>,
+}
+
+/// What a view's forwarder of a bound of the crate's is instantiated at beside the caller's impl:
+/// what generic code holds each member of the trait the forwarder crosses as, where it holds it
+/// otherwise than the impl, the witness of each bound of those members, and what crosses each
+/// object the forwarder crosses, where the code handing the view knows it.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct Seen<'seen> {
+    pub(crate) members: &'seen [Option<SwiftType>],
+    pub(crate) bounds: &'seen [Option<SwiftType>],
+    pub(crate) objects: Option<&'seen [ObjectInstance]>,
 }
 
 /// The Swift types of the runtime's view of a caller's iterator: the caller's iterator, what it
@@ -267,13 +282,14 @@ impl SwiftCodegen<'_> {
     }
 
     /// The witness at the view of `bound`, a bound of a parameter handed a view among
-    /// `iterated`, of which `caller` is the caller's iterator's own. None where `bound` is of no
-    /// such parameter.
-    /// `handed` gives the witness the call hands for a bound of the callee's, where it hands one.
+    /// `iterated`, of which `caller` is the caller's iterator's own and `proof` the proof at the
+    /// caller's types. None where `bound` is of no such parameter.
+    /// `handed` gives the witness the call hands for a bound of the callee's, at the callee's
+    /// form, where it hands one.
     pub(crate) fn crossing_view_witness(
         &self,
-        iterated: &[Iterated],
-        (bound, caller): (&TraitRef, &SwiftType),
+        (iterated, objects): (&[Iterated], Option<&[ObjectProofs]>),
+        (bound, caller, proof): (&TraitRef, &SwiftType, Option<&Proof>),
         handed: &dyn Fn(&TraitRef) -> Option<SwiftType>,
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
@@ -283,23 +299,24 @@ impl SwiftCodegen<'_> {
         let Some(crossed) = iterated_param(iterated, param) else {
             return Some(None);
         };
-        let (seen, seen_bounds) = match crossed
+        match crossed
             .forwarded
             .iter()
             .find(|forwarded| forwarded.bound == *bound)
         {
-            Some(forwarded) => (
-                forwarded.seen.clone(),
-                forwarded
-                    .bounds
-                    .iter()
-                    .map(|taken| taken.as_ref().and_then(handed))
-                    .collect(),
-            ),
-            None => (Vec::new(), Vec::new()),
-        };
-        self.crossed_view_witness(&crossed.view, bound, caller, (&seen, &seen_bounds), span)
-            .map(Some)
+            Some(forwarded) => self
+                .forwarded_view_witness(
+                    (iterated, objects),
+                    (&crossed.view, forwarded),
+                    (caller, proof),
+                    handed,
+                    span,
+                )
+                .map(Some),
+            None => self
+                .crossed_view_witness(&crossed.view, bound, caller, Seen::default(), span)
+                .map(Some),
+        }
     }
 
     /// The witness at `view` of `bound`, of which `caller` is the caller's iterator's own: the
@@ -312,7 +329,7 @@ impl SwiftCodegen<'_> {
         view: &View,
         bound: &TraitRef,
         caller: &SwiftType,
-        seen: (&[Option<SwiftType>], &[Option<SwiftType>]),
+        seen: Seen<'_>,
         span: SpanId,
     ) -> Option<SwiftType> {
         let sides = || vec![view.source_item.clone(), view.item.clone(), caller.clone()];
@@ -334,25 +351,32 @@ impl SwiftCodegen<'_> {
                 self.view_forwarder(symbol, caller.clone(), view, seen, span)?
             }
             TraitId::Std(standard) => {
-                self.standard_view_witness(view, (standard, bound), (caller, seen.0), span)?
+                self.standard_view_witness(view, (standard, bound), (caller, seen.members), span)?
             }
         })
     }
 
-    /// `witnesses`, those a call hands for `bounds`, each at the view where it is of a parameter
-    /// handed one among `iterated`.
+    /// `witnesses`, those a call hands for `bounds` by `proofs`, one of each bound that bears a
+    /// proof, each at the view where it is of a parameter handed one among `iterated`, crossing
+    /// the objects `objects`, those of the calling body, prove the methods of.
     pub(crate) fn crossed_iterator_witnesses(
         &self,
-        iterated: &[Iterated],
-        bounds: &[&TraitRef],
+        (iterated, objects): (&[Iterated], &[ObjectProofs]),
+        (bounds, proofs): (&[&TraitRef], &[Proof]),
         witnesses: &mut [SwiftExpression],
         span: SpanId,
     ) -> Option<()> {
-        let handed: Vec<&TraitRef> = bounds
-            .iter()
-            .copied()
-            .filter(|bound| self.proof_bearing(bound) && self.witnessed(bound))
-            .collect();
+        let mut proved = proofs.iter();
+        let mut handed = Vec::new();
+        for bound in bounds.iter().copied() {
+            if !self.proof_bearing(bound) {
+                continue;
+            }
+            let proof = proved.next();
+            if self.witnessed(bound) {
+                handed.push((bound, proof));
+            }
+        }
         // What the call hands for each bound, before any is viewed.
         let originals: Vec<Option<SwiftType>> = witnesses
             .iter()
@@ -364,20 +388,9 @@ impl SwiftCodegen<'_> {
                 }
             })
             .collect();
-        let handed_for = |wanted: &TraitRef| {
-            handed
-                .iter()
-                .position(|bound| *bound == wanted)
-                .and_then(|position| originals.get(position).cloned().flatten())
-        };
-        for (position, bound) in handed.iter().enumerate() {
-            let Some(Some(caller)) = originals.get(position) else {
-                continue;
-            };
-            if let Some(viewed) =
-                self.crossing_view_witness(iterated, (bound, caller), &handed_for, span)?
-                && let Some(witness) = witnesses.get_mut(position)
-            {
+        let viewed = self.viewed_witnesses((iterated, Some(objects)), &handed, &originals, span)?;
+        for (witness, viewed) in witnesses.iter_mut().zip(viewed) {
+            if let Some(viewed) = viewed {
                 *witness = SwiftExpression::Metatype(viewed);
             }
         }

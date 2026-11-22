@@ -6,6 +6,7 @@
 use super::super::IMPL;
 use super::super::members::{impl_member, member_name};
 use super::super::nested::{Leaves, Toward, crossed, crossing, impl_type};
+use super::objects::{ForwardedObject, crossed_object};
 use crate::drops::glues::VALUE;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{
@@ -45,10 +46,12 @@ fn converted(value: Expression, other: SwiftType) -> Expression {
 
 /// The leaves of a view's forwarder: the view, which the impl takes as what it takes of it and
 /// gives back viewed as `holder` is, and the members of `crossed`, which the two sides hold
-/// otherwise, crossed as the code that handed the view registered.
+/// otherwise, crossed as the code that handed the view registered; and the objects it crosses,
+/// `objects`.
 pub(super) struct ViewLeaves<'leaves> {
     pub(super) crossed: &'leaves [String],
     pub(super) holder: Option<&'leaves Expression>,
+    pub(super) objects: &'leaves [ForwardedObject],
 }
 
 impl Leaves for ViewLeaves<'_> {
@@ -107,6 +110,15 @@ impl Leaves for ViewLeaves<'_> {
             (false, Toward::Generic) => converted(value, SwiftType::named(member, &[])),
         }
     }
+
+    fn crossed_object(
+        &self,
+        value: Expression,
+        ty: &SwiftType,
+        toward: Toward,
+    ) -> Option<Expression> {
+        crossed_object(value, ty, (self.objects, self), toward)
+    }
 }
 
 /// Whether `ty` is `MutRef<Value>`, a place of a view lent to the requirement.
@@ -130,11 +142,11 @@ fn is_runtime(ty: &SwiftType, name: &str) -> bool {
 }
 
 /// The member of the forwarder that meets `requirement` by the impl's, the members of `crossed`
-/// crossed as the view is, or why it cannot: a type that holds what crosses in a type nothing
-/// crosses.
+/// crossed as the view is and the objects of `objects` as their conformers, or why it cannot: a
+/// type that holds what crosses in a type nothing crosses.
 pub(super) fn viewed_member(
     requirement: &SwiftFunction,
-    crossed_members: &[String],
+    (crossed_members, objects): (&[String], &[ForwardedObject]),
 ) -> Result<SwiftFunction, &'static str> {
     const NESTED: &str = "a requirement that takes or gives the view of an iterator, or a type it names otherwise than the caller, inside a type nothing crosses";
     let value = SwiftType::named(VALUE, &[]);
@@ -152,10 +164,12 @@ pub(super) fn viewed_member(
     let to_impl = ViewLeaves {
         crossed: crossed_members,
         holder: None,
+        objects,
     };
     let to_generic = ViewLeaves {
         crossed: crossed_members,
         holder: holder.as_ref(),
+        objects,
     };
     let mut statements = Vec::new();
     let mut deferred = Vec::new();
