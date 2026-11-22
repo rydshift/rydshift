@@ -81,6 +81,7 @@ pub mod collect_sources;
 pub mod collected;
 pub mod collections_tour;
 pub mod comparisons;
+pub mod const_projections;
 pub mod consumed;
 pub mod copies;
 pub mod crossed_bounds;

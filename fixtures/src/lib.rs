@@ -543,6 +543,7 @@ pub mod tracked_consumers;
 pub mod tracked_folds;
 pub mod trait_callable_parameter;
 pub mod trait_combined_layouts;
+pub mod trait_const_arguments;
 pub mod trait_default_parameter_drop;
 pub mod trait_impl_sibling_layouts;
 pub mod trait_object_sized_associated;
