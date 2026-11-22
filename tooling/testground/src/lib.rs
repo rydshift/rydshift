@@ -85,6 +85,7 @@ pub mod copies;
 pub mod crossed_keys;
 pub mod crossed_lendings;
 pub mod crossed_objects;
+pub mod crossed_views;
 pub mod default_consumers;
 pub mod defaulted_iterators;
 pub mod discards;

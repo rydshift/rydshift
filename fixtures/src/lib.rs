@@ -354,6 +354,7 @@ pub mod standard_holders;
 pub mod trait_bounds;
 pub mod trait_concrete_bounds;
 pub mod vec_slices;
+pub mod viewed_crossings;
 pub mod waker_debug;
 pub mod wide_derives;
 

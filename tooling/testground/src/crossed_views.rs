@@ -1,0 +1,68 @@
+//! Covers: fixtures::viewed_crossings.
+//! Objects whose supertraits of the standard library's name a closure generic code takes as a
+//! function, reached through those supertraits' objects, and those objects handed on their own.
+
+use std::fmt::{self, Display};
+
+fn offset(base: i32, by: i32) -> impl Fn() -> i32 + Clone + 'static {
+    move || base + by
+}
+
+trait Viewing<F: Fn() -> i32>: AsRef<F> + PartialEq<F> + Display {
+    fn label(&self) -> i32;
+}
+
+struct Holder<F>(F, i32);
+
+impl<F> AsRef<F> for Holder<F> {
+    fn as_ref(&self) -> &F {
+        &self.0
+    }
+}
+
+impl<F: Fn() -> i32> PartialEq<F> for Holder<F> {
+    fn eq(&self, other: &F) -> bool {
+        other() == (self.0)()
+    }
+}
+
+impl<F> Display for Holder<F> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "holder {}", self.1)
+    }
+}
+
+impl<F: Fn() -> i32> Viewing<F> for Holder<F> {
+    fn label(&self) -> i32 {
+        self.1
+    }
+}
+
+fn viewed<F: Fn() -> i32>(object: &dyn Viewing<F>, other: &F) -> String {
+    let held = object.as_ref();
+    format!("{object} {} {} {}", held(), object == other, object.label())
+}
+
+fn boxed_viewed<F: Fn() -> i32>(object: Box<dyn Viewing<F>>, other: F) -> bool {
+    *object == other
+}
+
+fn standard<F: Fn() -> i32>(
+    view: &dyn AsRef<F>,
+    compared: &dyn PartialEq<F>,
+    other: &F,
+) -> (i32, bool) {
+    ((view.as_ref())(), compared == other)
+}
+
+pub fn main() {
+    let base = 7;
+    let holder = Holder(offset(base, 1), 3);
+    println!("{}", viewed(&holder, &offset(base, 1)));
+    println!("{}", viewed(&holder, &offset(base, 2)));
+    println!(
+        "{}",
+        boxed_viewed(Box::new(Holder(offset(base, 4), 5)), offset(base, 4))
+    );
+    println!("{:?}", standard(&holder, &holder, &offset(base, 2)));
+}
