@@ -62,6 +62,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     index: parameter.index,
                     name: parameter.name.to_string(),
                     is_self: false,
+                    owner: None,
                 }),
                 _ => None,
             })

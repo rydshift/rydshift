@@ -35,7 +35,10 @@ the text of `mirror/island`'s sources.
     the proofs of its `Drop` impl's bounds and the layout site captured where the value is built,
     and every `ExpressionKind::Adt` the proofs of the bounds its type declares, at the arguments it
     is built at. A `GenericParam` says whether a value of it may need drop glue and whether its
-    item may observe one as itself (`value_observed`) rather than only call it.
+    item may observe one as itself (`value_observed`) rather than only call it. A
+    `GenericParamId` of another item's declaration that the IR holds beside the code that calls
+    it, as a provided method's of an iterator trait (`ProvidedCall`), names the item it is of
+    (`ParamOwner`), so it is never one of that code's own of the same index and name.
     `host/` is what the
     platforms provide, a module per platform (`web.rs`, `swift.rs`): `HostCall` and `HostType`
     are an enum of them, and each back end matches its own. A host character conversion carries

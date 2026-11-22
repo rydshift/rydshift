@@ -79,6 +79,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     index: param.index,
                     name: param.name.to_string(),
                     is_self: false,
+                    owner: None,
                 }))
             }
             // A generic constant is the function of its generics that gives its value.

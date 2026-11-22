@@ -43,6 +43,7 @@ impl<'tcx> Resolver<'tcx> {
                     index: parameter.index,
                     name: parameter.name.to_string(),
                     is_self: false,
+                    owner: None,
                 })),
                 _ => constant
                     .try_to_value()
@@ -123,6 +124,7 @@ impl<'tcx> Resolver<'tcx> {
                         index: parameter.index,
                         name: parameter.name.to_string(),
                         is_self: false,
+                        owner: None,
                     })),
                     ty: self.const_parameter_type(parameter.index, span)?,
                     span: self.span(span),

@@ -74,6 +74,7 @@ impl<'tcx> Resolver<'tcx> {
                 index: param.index,
                 name: param.name.to_string(),
                 is_self: param.name == kw::SelfUpper,
+                owner: None,
             }),
             TyKind::Ref(_, pointee, mutability) => Type::Reference {
                 mutable: mutability.is_mut(),
@@ -97,6 +98,7 @@ impl<'tcx> Resolver<'tcx> {
                         index: param.index,
                         name: param.name.to_string(),
                         is_self: false,
+                        owner: None,
                     }),
                 },
                 _ => match length.try_to_target_usize(self.tcx) {

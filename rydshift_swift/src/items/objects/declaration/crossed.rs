@@ -97,6 +97,7 @@ fn placeholders(shape: &ObjectShape<'_>) -> TraitObject {
             index: 0,
             name: associated.name.clone(),
             is_self: false,
+            owner: None,
         })
     })
 }

@@ -121,6 +121,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         index: param.index,
                         name: param.name.to_string(),
                         is_self: false,
+                        owner: None,
                     })),
                     _ => count
                         .try_to_target_usize(self.resolver.tcx)

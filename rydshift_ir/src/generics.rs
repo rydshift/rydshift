@@ -8,6 +8,19 @@ pub struct GenericParamId {
     pub index: u32,
     pub name: String,
     pub is_self: bool,
+    /// The item that declares it, where that is not the item whose types name it: a parameter
+    /// of another item's declaration, resolved beside the code that calls it, is never one of
+    /// that code's own, whatever its index and name.
+    #[serde(default)]
+    pub owner: Option<ParamOwner>,
+}
+
+/// The item that declares a generic parameter named in the types of another.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ParamOwner {
+    /// A provided method of an iterator trait, whose declaration a call through a bound hands
+    /// an impl's own of it as (`ProvidedCall`).
+    Provided(crate::provided::ProvidedMethod),
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

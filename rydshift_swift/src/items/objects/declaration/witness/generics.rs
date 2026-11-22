@@ -156,6 +156,7 @@ fn owner_generic(index: usize) -> Type {
         index: 0,
         name: associated_generic_usize(index),
         is_self: false,
+        owner: None,
     })
 }
 

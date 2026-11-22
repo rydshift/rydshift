@@ -52,6 +52,7 @@ impl<'tcx> Resolver<'tcx> {
                         index: param.index,
                         name: param.name.to_string(),
                         is_self: param.name == kw::SelfUpper,
+                        owner: None,
                     },
                     kind,
                     may_need_drop,

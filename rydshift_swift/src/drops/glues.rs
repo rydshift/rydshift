@@ -66,6 +66,7 @@ fn projected_parameter(index: usize) -> GenericParamId {
         index: u32::MAX,
         name: format!("Projected{index}"),
         is_self: false,
+        owner: None,
     }
 }
 

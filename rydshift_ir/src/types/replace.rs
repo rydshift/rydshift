@@ -113,6 +113,7 @@ mod tests {
             index: 0,
             name: name.to_owned(),
             is_self: false,
+            owner: None,
         })
     }
 
