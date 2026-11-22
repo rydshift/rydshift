@@ -498,6 +498,7 @@ pub mod std_format_objects;
 pub mod std_forwarded_locations;
 pub mod std_iterable_witnesses;
 pub mod std_objects;
+pub mod std_supertrait_objects;
 pub mod std_try_from_char;
 pub mod sum_drops;
 pub mod sum_wrapped;
