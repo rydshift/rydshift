@@ -8,6 +8,7 @@ mod defaults;
 mod entry;
 mod specialized;
 mod standard;
+mod vtables;
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
@@ -155,9 +156,13 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 supertraits = self.supertrait_proofs(selected, span);
                 ProofSource::Builtin
             }
-            Some(SelectedImpl::Vtable) => ProofSource::Vtable {
-                supertraits: self.vtable_supertrait_steps(selected, span),
-            },
+            Some(SelectedImpl::Vtable) => {
+                nested = self.vtable_associated_proofs(selected, span);
+                nested.extend(self.vtable_identity(selected, span));
+                ProofSource::Vtable {
+                    supertraits: self.vtable_supertrait_steps(selected, span),
+                }
+            }
             Some(SelectedImpl::Enclosing) => {
                 if let Some(source) = self.associated_type_bound_source(selected, span) {
                     source

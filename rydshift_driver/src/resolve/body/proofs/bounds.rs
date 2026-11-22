@@ -51,7 +51,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         None
     }
 
-    fn associated_runtime_clauses(
+    pub(super) fn associated_runtime_clauses(
         &self,
         associated_def: DefId,
         args: GenericArgsRef<'tcx>,
