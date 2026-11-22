@@ -1,8 +1,10 @@
 //! Closures generic code takes as functions, named by what crosses to it and back: trait objects
-//! of traits with supertraits of the crate's, `Display` and `Iterator`, whose methods take their
-//! receiver as `Rc<Self>`, `Box<Self>` and `Pin<&mut Self>` and a place of the closure lent
-//! mutably; every collection lent mutably; and a tree's entry, a map's entry and a heap's guard
-//! generic code gives back of a collection it was lent, whose writes reach the caller's.
+//! of traits with supertraits of the crate's, `Display` and `Iterator`, its item bound by the
+//! trait or by the object of an impl over the crate's iterator or the standard library's, whose
+//! methods take their receiver as `Rc<Self>`, `Box<Self>` and `Pin<&mut Self>` and a place of the
+//! closure lent mutably; every collection lent mutably; and a tree's entry, a map's entry and a
+//! heap's guard generic code gives back of a collection it was lent, whose writes reach the
+//! caller's.
 
 use std::cmp::Ordering;
 use std::collections::binary_heap::PeekMut;
@@ -94,6 +96,26 @@ fn stepped<F: Fn() -> i32>(steps: &mut dyn Stepper<F>) -> i32 {
     steps.next().map_or(-1, |function| function()) + steps.label()
 }
 
+trait Loose<F: Fn() -> i32>: Iterator {
+    fn weight(&self) -> i32;
+}
+
+impl<F: Fn() -> i32> Loose<F> for Steps<F> {
+    fn weight(&self) -> i32 {
+        self.1 * 2
+    }
+}
+
+impl<F: Fn() -> i32> Loose<F> for std::vec::IntoIter<F> {
+    fn weight(&self) -> i32 {
+        i32::try_from(self.len()).unwrap_or(i32::MAX)
+    }
+}
+
+fn loosely<F: Fn() -> i32>(steps: &mut dyn Loose<F, Item = F>) -> i32 {
+    steps.next().map_or(-1, |function| function()) + steps.weight()
+}
+
 trait Receivers<F: Fn() -> i32> {
     fn shared(self: Rc<Self>, function: &F) -> i32;
     fn boxed(self: Box<Self>, function: F) -> i32;
@@ -145,6 +167,10 @@ fn objects() {
     println!("{}", run_named(Box::new(Machine(3, step(1))), step(2)));
     let mut steps = Steps(vec![offset(10, 1), offset(10, 2)].into_iter(), 100);
     println!("{} {}", stepped(&mut steps), stepped(&mut steps));
+    let mut steps = Steps(vec![offset(10, 3), offset(10, 4)].into_iter(), 50);
+    println!("{} {}", loosely(&mut steps), loosely(&mut steps));
+    let mut iterated = vec![offset(10, 5), offset(10, 6), offset(10, 7)].into_iter();
+    println!("{} {}", loosely(&mut iterated), iterated.len());
     println!("{}", counted(Rc::new(Holder(4)), offset(20, 1)));
     println!("{}", boxed(Box::new(Holder(5)), offset(20, 2)));
     let mut holder = Holder(6);
