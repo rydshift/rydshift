@@ -163,3 +163,37 @@ where Inner.Value == View.ViewedObject {
         try Inner.toString(View.view(value))
     }
 }
+
+public enum ViewedPartialOrd<View: ObjectView, Inner: PartialOrdWitness>: PartialOrdWitness
+where Inner.Value == View.ViewedObject {
+    public typealias Value = View.Value
+    public typealias Other = Inner.Other
+
+    public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
+        try Inner.partialCmp(View.view(value), other, at: location)
+    }
+
+    public static func lt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+        try Inner.lt(View.view(value), other, at: location)
+    }
+
+    public static func le(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+        try Inner.le(View.view(value), other, at: location)
+    }
+
+    public static func gt(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+        try Inner.gt(View.view(value), other, at: location)
+    }
+
+    public static func ge(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+        try Inner.ge(View.view(value), other, at: location)
+    }
+
+    public static func chainingLess(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+        try Inner.chainingLess(View.view(value), other)
+    }
+
+    public static func chainingGreater(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool? {
+        try Inner.chainingGreater(View.view(value), other)
+    }
+}

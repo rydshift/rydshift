@@ -124,8 +124,23 @@ impl SwiftCodegen<'_> {
             Standard::BufRead => lending(vec![Expression::Metatype(
                 witness.clone().member(&bound_member(0), Vec::new()),
             )]),
+            // An order compares for equality by the value's impl of the `PartialEq` it stands on,
+            // which the conformer is generic at.
+            Standard::PartialOrd => {
+                let Some(reached) = conformer.implied.iter().find(|reached| {
+                    reached.declaring == shape.symbol && reached.witness == supertrait.witness
+                }) else {
+                    self.error(
+                        conformer.place,
+                        "rydshift: a trait object views its value as a supertrait it has no view of",
+                    );
+                    return None;
+                };
+                let equality = SwiftType::named(&reached.implied_equality(), &[]);
+                runtime.call(vec![shared, metatype, Expression::Metatype(equality), glue])
+            }
             Standard::Error
-            | Standard::PartialOrd
+            | Standard::BuildHasher
             | Standard::Index
             | Standard::IndexMut
             | Standard::Assign(_)

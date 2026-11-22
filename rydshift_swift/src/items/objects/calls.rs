@@ -3,11 +3,11 @@
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::RequirementCaller;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
-use super::ERROR_SOURCE;
 use super::declaration::object_method_name;
 use super::shape::{Formatted, Inherited, Receiver};
 use super::standard_kinds::Standard;
@@ -267,6 +267,13 @@ impl<'ir> Lowering<'ir, '_> {
             };
             return Some(runtime.value().call(vec![render, glue]));
         }
+        // An object of the standard library's is the object of a supertrait of its trait by its
+        // runtime type's own upcast.
+        if let TraitId::Std(owner) = object.trait_id
+            && let Some(standard) = Standard::of(owner)
+        {
+            return self.standard_upcasts(base, standard, steps, span);
+        }
         let TraitId::User(own) = object.trait_id else {
             self.module.error(
                 span,
@@ -277,6 +284,30 @@ impl<'ir> Lowering<'ir, '_> {
         let mut current = Some(own);
         let mut reached = base;
         for (position, step) in steps.iter().enumerate() {
+            // Past an iterator, a supertrait of it is the same iterator.
+            if current.is_none()
+                && iterating(*step)
+                && position
+                    .checked_sub(1)
+                    .and_then(|before| steps.get(before))
+                    .is_some_and(|before| iterating(*before))
+            {
+                continue;
+            }
+            // Past a supertrait of the standard library's the object views the value as, a
+            // supertrait of that is the runtime object's own upcast.
+            if current.is_none()
+                && let Some(TraitId::Std(viewed)) =
+                    position.checked_sub(1).and_then(|before| steps.get(before))
+                && let Some(standard) = Standard::of(*viewed).filter(|standard| standard.viewed())
+            {
+                return self.standard_upcasts(
+                    reached,
+                    standard,
+                    steps.get(position..).unwrap_or_default(),
+                    span,
+                );
+            }
             if let Some(formatted) = Formatted::of(*step) {
                 let Some(symbol) = current else {
                     self.module
@@ -353,84 +384,14 @@ impl<'ir> Lowering<'ir, '_> {
         }
         Some(reached)
     }
+}
 
-    /// The `dyn Error` of `object`, written and sourced as the object is, retaining `glue` where
-    /// an owning object is upcast and otherwise dropping nothing.
-    fn error_supertrait(
-        &mut self,
-        object: SwiftExpression,
-        glue: Option<SwiftExpression>,
-    ) -> SwiftExpression {
-        let render = |lowering: &mut Self, method: &str| {
-            let formatter = lowering.fresh("formatter");
-            SwiftExpression::Closure {
-                params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
-                throws: Some(panics()),
-                output: Runtime::FmtResult.ty(Vec::new()),
-                body: vec![Statement::Return(Some(
-                    object
-                        .clone()
-                        .member(method)
-                        .call(vec![SwiftExpression::Name(formatter)])
-                        .tried(),
-                ))],
-            }
-        };
-        let display = render(self, "Display_fmt");
-        let debug = render(self, "Debug_fmt");
-        let source = SwiftExpression::Closure {
-            params: Vec::new(),
-            throws: Some(panics()),
-            output: SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![Runtime::DynError.ty(Vec::new())],
-            },
-            body: vec![Statement::Return(Some(
-                object.member(ERROR_SOURCE).call(Vec::new()).tried(),
-            ))],
-        };
-        let glue = glue.unwrap_or(SwiftExpression::Closure {
-            params: Vec::new(),
-            throws: Some(panics()),
-            output: SwiftType::unit(),
-            body: Vec::new(),
-        });
-        Runtime::DynError
-            .value()
-            .call(vec![display, debug, source, glue])
-    }
-
-    /// The formatting supertrait object of `object`, retaining `glue` where an owning object is
-    /// upcast and otherwise dropping nothing.
-    fn formatted_supertrait(
-        &mut self,
-        object: SwiftExpression,
-        formatted: Formatted,
-        glue: Option<SwiftExpression>,
-    ) -> SwiftExpression {
-        let formatter = self.fresh("formatter");
-        let (runtime, method) = match formatted {
-            Formatted::Display => (Runtime::DynDisplay, "Display_fmt"),
-            Formatted::Debug => (Runtime::DynDebug, "Debug_fmt"),
-        };
-        let render = SwiftExpression::Closure {
-            params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
-            throws: Some(panics()),
-            output: Runtime::FmtResult.ty(Vec::new()),
-            body: vec![Statement::Return(Some(
-                object
-                    .clone()
-                    .member(method)
-                    .call(vec![SwiftExpression::Name(formatter)])
-                    .tried(),
-            ))],
-        };
-        let glue = glue.unwrap_or(SwiftExpression::Closure {
-            params: Vec::new(),
-            throws: Some(panics()),
-            output: SwiftType::unit(),
-            body: Vec::new(),
-        });
-        runtime.value().call(vec![render, glue])
-    }
+/// Whether `trait_id` is one of the iterator traits, whose objects are the runtime's iterator.
+fn iterating(trait_id: TraitId) -> bool {
+    matches!(
+        trait_id,
+        TraitId::Std(
+            StdTrait::Iterator | StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator
+        )
+    )
 }

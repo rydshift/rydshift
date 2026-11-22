@@ -4,10 +4,12 @@
 
 use std::collections::BTreeSet;
 
+use rydshift_ir::call::TraitId;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
-use super::support::{ObjectIterator, iterator_implementation};
+use super::support::{IteratorClass, ObjectIterator, iterator_implementation};
 use super::{Holder, param};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
@@ -17,7 +19,8 @@ use crate::items::objects::shape::{
 };
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Statement, Type as SwiftType,
+    Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement, Statement,
+    Type as SwiftType,
 };
 
 /// What the runtime's view protocol names the type the iterator yields.
@@ -32,10 +35,44 @@ pub(super) fn item<'shape>(shape: &'shape ObjectShape<'_>) -> Option<&'shape Obj
     })
 }
 
+/// The impl of each iterator supertrait of `shape`'s trait, of the impl `witness` is of it: the
+/// bound it is among the trait's bounds.
+fn iterator_bound(
+    shape: &ObjectShape<'_>,
+    witness: &SwiftType,
+    trait_id: StdTrait,
+) -> Option<SwiftType> {
+    shape
+        .supertraits
+        .iter()
+        .find(|supertrait| {
+            matches!(supertrait.inherited, Inherited::Iterator)
+                && supertrait.trait_id() == TraitId::Std(trait_id)
+        })
+        .map(|supertrait| witness.clone().member(&supertrait.witness, Vec::new()))
+}
+
+/// How the value of an object of `shape`'s trait is stepped, by the impl `witness`: from the back
+/// and by its length where its trait has those supertraits too. Both at once need the conformer
+/// to say their impls of `Iterator` are one (`exact_iterator_requirement`).
+pub(super) fn iterator_class(
+    shape: &ObjectShape<'_>,
+    witness: &SwiftType,
+) -> Option<IteratorClass> {
+    let back = iterator_bound(shape, witness, StdTrait::DoubleEndedIterator);
+    let exact = iterator_bound(shape, witness, StdTrait::ExactSizeIterator);
+    Some(match (back, exact) {
+        (Some(back), Some(exact)) => IteratorClass::BackExact(back, exact),
+        (Some(back), None) => IteratorClass::Back(back),
+        (None, Some(exact)) => IteratorClass::Exact(exact),
+        (None, None) => IteratorClass::Plain(iterator_bound(shape, witness, StdTrait::Iterator)?),
+    })
+}
+
 pub(super) fn conformer_members(
     shape: &ObjectShape<'_>,
     holder: Holder,
-    witness: SwiftType,
+    witness: &SwiftType,
     seen: &mut BTreeSet<String>,
     members: &mut Vec<Declaration>,
 ) -> Option<()> {
@@ -43,11 +80,12 @@ pub(super) fn conformer_members(
         return Some(());
     }
     let item = item(shape)?;
+    let class = iterator_class(shape, witness)?;
     for made_iterator in ObjectIterator::ALL {
         members.push(Declaration::Function(iterator_implementation(
             made_iterator,
             holder,
-            witness.clone(),
+            &class,
             &item.name,
         )));
     }
@@ -55,6 +93,45 @@ pub(super) fn conformer_members(
 }
 
 impl SwiftCodegen<'_> {
+    /// Where the value of an object of `shape`'s trait, of the impl `witness`, is stepped both
+    /// from the back and by its length, that the impls of `Iterator` those two impls stand on
+    /// are one, as the conformer says of its generic: the first iterator supertrait its
+    /// conformer meets, directly or through supertraits of the crate's, decides.
+    pub(super) fn exact_iterator_requirement(
+        &self,
+        shape: &ObjectShape<'_>,
+        witness: &SwiftType,
+    ) -> Option<Requirement> {
+        for supertrait in &shape.supertraits {
+            match supertrait.inherited {
+                Inherited::Iterator => {
+                    let IteratorClass::BackExact(back, exact) = iterator_class(shape, witness)?
+                    else {
+                        return None;
+                    };
+                    return Some(Requirement {
+                        left: back.member("Bound0", Vec::new()),
+                        relation: Relation::Same,
+                        right: exact.member("Bound0", Vec::new()),
+                    });
+                }
+                Inherited::User(symbol) => {
+                    let inherited = self.object_shape(symbol).ok()?;
+                    let inherited_witness = witness.clone().member(&supertrait.witness, Vec::new());
+                    if inherited.supertraits.iter().any(|held| {
+                        matches!(held.inherited, Inherited::Iterator | Inherited::User(_))
+                    }) && let Some(requirement) =
+                        self.exact_iterator_requirement(&inherited, &inherited_witness)
+                    {
+                        return Some(requirement);
+                    }
+                }
+                Inherited::Any | Inherited::Error | Inherited::Standard(_) => {}
+            }
+        }
+        None
+    }
+
     /// What the `Iterator` that `shape`'s trait has as a supertrait, directly or through
     /// supertraits of the crate's, yields, for `object`, an object of the trait: none where it has
     /// no such supertrait.

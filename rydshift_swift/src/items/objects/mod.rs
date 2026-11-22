@@ -18,6 +18,7 @@ mod made;
 mod shape;
 mod standard;
 mod standard_kinds;
+mod standard_upcasts;
 mod upcast;
 mod viewed;
 mod vtable_witness;

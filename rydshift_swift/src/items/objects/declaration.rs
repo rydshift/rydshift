@@ -27,14 +27,16 @@ use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirem
 use super::shape::{
     Formatted, Inherited, ObjectMethod, ObjectShape, fixing, inherited_object, opened_object,
 };
+use super::standard_kinds::Standard;
+use super::viewed::ReachedStandard;
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::inout::requirement_place;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Param, Statement,
-    Type as SwiftType,
+    Declaration, Expression, Function as SwiftFunction, Generic, Param, Relation, Requirement,
+    Statement, Type as SwiftType,
 };
 
 const GLUE: &str = "glue";
@@ -99,6 +101,9 @@ struct Conformer<'a> {
     witness: &'a SwiftType,
     opened: &'a TraitObject,
     place: SpanId,
+    /// The `PartialOrd` supertraits the object views the value as, whose `PartialEq` impl the
+    /// conformer is generic at.
+    implied: &'a [ReachedStandard],
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -374,11 +379,49 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty,
             });
         }
+        let implied: Vec<ReachedStandard> = self
+            .reached_standards(shape, opened, place)?
+            .into_iter()
+            .filter(|reached| reached.standard == Standard::PartialOrd)
+            .collect();
+        let mut generics = vec![Generic {
+            name: witness_name.clone(),
+            conforms: Some(self.witness_protocol(TraitId::User(shape.symbol), place)?),
+        }];
+        let mut requirements: Vec<Requirement> = self
+            .exact_iterator_requirement(shape, &witness)
+            .into_iter()
+            .collect();
+        for reached in &implied {
+            let equality = SwiftType::named(&reached.implied_equality(), &[]);
+            generics.push(Generic {
+                name: reached.implied_equality(),
+                conforms: Some(Runtime::PartialEqWitness.ty(Vec::new())),
+            });
+            requirements.push(Requirement {
+                left: equality.clone().member(VALUE, Vec::new()),
+                relation: Relation::Same,
+                right: witness_value(&witness),
+            });
+            let Some(other) = reached.object.arguments.first() else {
+                self.error(
+                    place,
+                    "rydshift: a view's trait object without what it views as",
+                );
+                return None;
+            };
+            requirements.push(Requirement {
+                left: equality.member("Other", Vec::new()),
+                relation: Relation::Same,
+                right: self.swift_type(other, Some(place))?,
+            });
+        }
         let conformer = Conformer {
             holder,
             witness: &witness,
             opened,
             place,
+            implied: &implied,
         };
         self.conformer_members(shape, &conformer, &mut BTreeSet::new(), &mut members)?;
         members.push(Declaration::Function(drop_implementation()));
@@ -391,12 +434,9 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         Some(Declaration::GenericStruct {
             name: name.to_owned(),
-            generics: vec![Generic {
-                name: witness_name,
-                conforms: Some(self.witness_protocol(TraitId::User(shape.symbol), place)?),
-            }],
+            generics,
             conforms: vec![SwiftType::named(&protocol_name, &[])],
-            requirements: Vec::new(),
+            requirements,
             members,
         })
     }

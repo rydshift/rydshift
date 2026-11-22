@@ -396,6 +396,7 @@ pub(crate) enum Runtime {
     SumWitness,
     Fresh,
     DynAuto,
+    DynBuildHasher,
     DynAsRef,
     DynBorrow,
     DynAsMut,

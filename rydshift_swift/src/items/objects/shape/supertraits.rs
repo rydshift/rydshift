@@ -32,6 +32,8 @@ struct StdMember {
     /// What the name is prefixed with until it is apart from the trait's own types.
     prefix: &'static str,
     needs_drop: bool,
+    /// The members of the supertrait's impl that reach it.
+    through: &'static [&'static str],
 }
 
 impl StdMember {
@@ -69,7 +71,9 @@ impl StdMember {
             id: ObjectMember::Associated(id),
             name,
             needs_drop: self.needs_drop,
-            witness_path: vec![bound_member(index), self.name.to_owned()],
+            witness_path: std::iter::once(bound_member(index))
+                .chain(self.through.iter().map(|member| (*member).to_owned()))
+                .collect(),
             bound,
         });
     }
@@ -117,14 +121,31 @@ impl SwiftCodegen<'_> {
             };
             let inherited = match supertrait.trait_id {
                 TraitId::Std(StdTrait::Any) => Inherited::Any,
-                TraitId::Std(StdTrait::Iterator) => {
+                // A double-ended or exact-size iterator is an iterator, whose item its impl of
+                // `Iterator` names.
+                TraitId::Std(
+                    iterating @ (StdTrait::Iterator
+                    | StdTrait::DoubleEndedIterator
+                    | StdTrait::ExactSizeIterator),
+                ) => {
+                    let through: &[&str] = if iterating == StdTrait::Iterator {
+                        &["Item"]
+                    } else {
+                        &["Bound0", "Item"]
+                    };
                     let item = StdMember {
                         kind: StdAssociatedType::Item,
                         name: "Item",
                         prefix: "Iterator",
                         needs_drop: true,
+                        through,
                     };
-                    item.add(associated, trait_item, supertrait, index);
+                    let iterator = TraitRef {
+                        trait_id: TraitId::Std(StdTrait::Iterator),
+                        self_ty: supertrait.self_ty.clone(),
+                        arguments: Vec::new(),
+                    };
+                    item.add(associated, trait_item, &iterator, index);
                     Inherited::Iterator
                 }
                 // An error is written both ways, which the object holds as its own formatting.
@@ -166,6 +187,7 @@ impl SwiftCodegen<'_> {
                             name: "Target",
                             prefix: "Deref",
                             needs_drop: false,
+                            through: &["Target"],
                         };
                         target.add(associated, trait_item, supertrait, index);
                     }

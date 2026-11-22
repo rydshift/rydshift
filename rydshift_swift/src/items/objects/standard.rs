@@ -76,6 +76,10 @@ impl SwiftCodegen<'_> {
             // What the comparison's right side is, the trait's argument.
             Standard::PartialEq | Standard::PartialOrd => vec![self.swift_type(viewed()?, span)?],
             Standard::Deref => vec![self.swift_type(bound(StdAssociatedType::Target)?, span)?],
+            // The hasher it makes.
+            Standard::BuildHasher => {
+                vec![self.swift_type(bound(StdAssociatedType::Hasher)?, span)?]
+            }
             Standard::DerefMut => {
                 let target = bound(StdAssociatedType::Target)?;
                 vec![
@@ -177,6 +181,15 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if standard == Standard::Hasher {
             return self.writer_value(Runtime::DynHasher, proof, made, span);
+        }
+        // What makes a hasher makes it of the value it was made of.
+        if standard == Standard::BuildHasher {
+            let witness = self.module.witness_type(proof, span)?;
+            return Some(Runtime::DynBuildHasher.value().call(vec![
+                shared_receiver(made),
+                SwiftExpression::Metatype(witness),
+                made.glue.clone(),
+            ]));
         }
         if standard == Standard::IoWrite {
             return self.writer_value(Runtime::DynIoWrite, proof, made, span);

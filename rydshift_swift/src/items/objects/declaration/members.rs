@@ -89,6 +89,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         witness: &inherited_witness,
                         opened: &inherited_opened,
                         place,
+                        implied: conformer.implied,
                     };
                     self.conformer_members(&inherited, &inherited_conformer, seen, members)?;
                 }
@@ -100,7 +101,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
                 Inherited::Any => {}
                 Inherited::Iterator => {
-                    iterator::conformer_members(shape, holder, inherited_witness, seen, members)?
+                    iterator::conformer_members(shape, holder, witness, seen, members)?
                 }
                 Inherited::Error if seen.insert(ERROR_SOURCE.to_owned()) => {
                     members.push(Declaration::Function(error_source_implementation(
@@ -139,6 +140,7 @@ impl<'ir> SwiftCodegen<'ir> {
             witness,
             opened,
             place,
+            ..
         } = *conformer;
         let signature = self.vtable_signature(method, shape, opened, Some(place))?;
         let (generics, mut params) = counted_receiver(method.receiver);

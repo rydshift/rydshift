@@ -263,16 +263,77 @@ impl ObjectIterator {
     }
 }
 
+/// Which iterator traits the value of an object of a trait with an iterator supertrait is stepped
+/// by: the impls of them its impl stands on.
+pub(super) enum IteratorClass {
+    Plain(SwiftType),
+    Back(SwiftType),
+    Exact(SwiftType),
+    BackExact(SwiftType, SwiftType),
+}
+
+impl IteratorClass {
+    /// The impl of `Iterator`.
+    fn iterator(&self) -> SwiftType {
+        match self {
+            IteratorClass::Plain(witness) => witness.clone(),
+            IteratorClass::Back(witness)
+            | IteratorClass::Exact(witness)
+            | IteratorClass::BackExact(witness, _) => witness.clone().member("Bound0", Vec::new()),
+        }
+    }
+
+    /// The runtime's iterator of the value in its place, or owned, stepped by those impls.
+    fn runtime(&self, owning: bool) -> SwiftType {
+        let (runtime, witnesses) = match self {
+            IteratorClass::Plain(witness) => (
+                if owning {
+                    Runtime::SteppedOwning
+                } else {
+                    Runtime::Borrowed
+                },
+                vec![witness.clone()],
+            ),
+            IteratorClass::Back(witness) => (
+                if owning {
+                    Runtime::SteppedBack
+                } else {
+                    Runtime::BorrowedBack
+                },
+                vec![witness.clone()],
+            ),
+            IteratorClass::Exact(witness) => (
+                if owning {
+                    Runtime::SteppedExact
+                } else {
+                    Runtime::BorrowedExact
+                },
+                vec![witness.clone()],
+            ),
+            IteratorClass::BackExact(back, exact) => (
+                if owning {
+                    Runtime::SteppedBackExact
+                } else {
+                    Runtime::BorrowedBackExact
+                },
+                vec![back.clone(), exact.clone()],
+            ),
+        };
+        runtime.ty(witnesses)
+    }
+}
+
 pub(super) fn iterator_implementation(
     made_iterator: ObjectIterator,
     holder: Holder,
-    witness: SwiftType,
+    class: &IteratorClass,
     item: &str,
 ) -> SwiftFunction {
+    let witness = class.iterator();
     let value = Expression::SelfValue.member(VALUE_FIELD);
     // A borrow that is the value itself reaches its own methods where they are called.
     let borrowed = |place: Expression| {
-        let witnessed = Expression::TypeName(Runtime::Borrowed.ty(vec![witness.clone()]));
+        let witnessed = Expression::TypeName(class.runtime(false));
         match made_iterator {
             ObjectIterator::Held => witnessed.call_with(vec![
                 Argument::unlabelled(place),
@@ -300,7 +361,7 @@ pub(super) fn iterator_implementation(
                 )],
             };
             Some(
-                Expression::TypeName(Runtime::SteppedOwning.ty(vec![witness]))
+                Expression::TypeName(class.runtime(true))
                     .call(vec![value.member(VALUE_FIELD), drop]),
             )
         }

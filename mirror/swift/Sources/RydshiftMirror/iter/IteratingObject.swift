@@ -141,3 +141,43 @@ public enum IteratingObject<View: IteratorObjectView>: IteratorWitness {
         try Stepped._dropValue(View.owning(iterator))
     }
 }
+
+/// The impl of `DoubleEndedIterator` of a trait object whose trait has it as a supertrait, through
+/// its vtable: the iterator its view gives steps the value from the back as its impl does.
+public enum BackIteratingObject<View: IteratorObjectView>: DoubleEndedIteratorWitness {
+    public typealias Value = View.Value
+    public typealias Bound0 = IteratingObject<View>
+    typealias Stepped = BackIteratingAs<View.Item, Iter<View.Item>>
+
+    public static func nextBack(_ iterator: MutRef<Value>) throws(Panic) -> View.Item? {
+        try Stepped.nextBack(IteratingObject<View>.held(iterator))
+    }
+
+    public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> View.Item? {
+        try Stepped.nthBack(IteratingObject<View>.held(iterator), index)
+    }
+
+    public static func rfold<Accumulated>(
+        _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, View.Item, Accumulated>
+    ) throws(Panic) -> Accumulated {
+        try Stepped.rfold(View.owning(iterator), initial, folder)
+    }
+
+    public static func tryRfold<Accumulated, Stop>(
+        _ iterator: MutRef<Value>, _ initial: Accumulated,
+        _ folder: (Accumulated, View.Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        try Stepped.tryRfold(IteratingObject<View>.held(iterator), initial, folder)
+    }
+}
+
+/// The impl of `ExactSizeIterator` of a trait object whose trait has it as a supertrait, through
+/// its vtable: the length of the iterator its view gives, as the value's impl says it.
+public enum ExactIteratingObject<View: IteratorObjectView>: ExactSizeIteratorWitness {
+    public typealias Value = View.Value
+    public typealias Bound0 = IteratingObject<View>
+
+    public static func len(_ iterator: Value) throws(Panic) -> Swift.UInt {
+        try View.held(iterator).len()
+    }
+}

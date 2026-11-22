@@ -321,10 +321,12 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        let mut arguments = vec![witness];
+        arguments.extend(self.implied_equalities(symbol, proof, object, span)?);
         let conformer = self
             .module
             .object_namespace_type(symbol, Some(span))?
-            .member(holder, vec![witness]);
+            .member(holder, arguments);
         let made =
             SwiftExpression::TypeName(conformer).call(vec![value, layout, made.glue.clone()]);
         Some(SwiftExpression::Cast {

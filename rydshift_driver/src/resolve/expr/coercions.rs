@@ -326,5 +326,8 @@ fn standard_object(trait_id: StdTrait) -> bool {
             | StdTrait::Binary(_)
             | StdTrait::Assign(_)
             | StdTrait::Unary(_)
+            | StdTrait::Termination
+            | StdTrait::BuildHasher
+            | StdTrait::IntoIterator
     )
 }

@@ -1,0 +1,137 @@
+//! The objects a trait object is made of its supertraits of the standard library's by: an
+//! error's, a formatting trait's, and a supertrait of a runtime object's trait.
+
+use rydshift_ir::call::TraitId;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::symbol::SpanId;
+
+use super::ERROR_SOURCE;
+use super::shape::Formatted;
+use super::standard_kinds::Standard;
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panics;
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+
+impl Lowering<'_, '_> {
+    /// The `dyn Error` of `object`, written and sourced as the object is, retaining `glue` where
+    /// an owning object is upcast and otherwise dropping nothing.
+    pub(super) fn error_supertrait(
+        &mut self,
+        object: SwiftExpression,
+        glue: Option<SwiftExpression>,
+    ) -> SwiftExpression {
+        let render = |lowering: &mut Self, method: &str| {
+            let formatter = lowering.fresh("formatter");
+            SwiftExpression::Closure {
+                params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
+                throws: Some(panics()),
+                output: Runtime::FmtResult.ty(Vec::new()),
+                body: vec![Statement::Return(Some(
+                    object
+                        .clone()
+                        .member(method)
+                        .call(vec![SwiftExpression::Name(formatter)])
+                        .tried(),
+                ))],
+            }
+        };
+        let display = render(self, "Display_fmt");
+        let debug = render(self, "Debug_fmt");
+        let source = SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panics()),
+            output: SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                arguments: vec![Runtime::DynError.ty(Vec::new())],
+            },
+            body: vec![Statement::Return(Some(
+                object.member(ERROR_SOURCE).call(Vec::new()).tried(),
+            ))],
+        };
+        let glue = glue.unwrap_or(SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panics()),
+            output: SwiftType::unit(),
+            body: Vec::new(),
+        });
+        Runtime::DynError
+            .value()
+            .call(vec![display, debug, source, glue])
+    }
+
+    /// The formatting supertrait object of `object`, retaining `glue` where an owning object is
+    /// upcast and otherwise dropping nothing.
+    pub(super) fn formatted_supertrait(
+        &mut self,
+        object: SwiftExpression,
+        formatted: Formatted,
+        glue: Option<SwiftExpression>,
+    ) -> SwiftExpression {
+        let formatter = self.fresh("formatter");
+        let (runtime, method) = match formatted {
+            Formatted::Display => (Runtime::DynDisplay, "Display_fmt"),
+            Formatted::Debug => (Runtime::DynDebug, "Debug_fmt"),
+        };
+        let render = SwiftExpression::Closure {
+            params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
+            throws: Some(panics()),
+            output: Runtime::FmtResult.ty(Vec::new()),
+            body: vec![Statement::Return(Some(
+                object
+                    .clone()
+                    .member(method)
+                    .call(vec![SwiftExpression::Name(formatter)])
+                    .tried(),
+            ))],
+        };
+        let glue = glue.unwrap_or(SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panics()),
+            output: SwiftType::unit(),
+            body: Vec::new(),
+        });
+        runtime.value().call(vec![render, glue])
+    }
+
+    /// `object`, the runtime's object of `standard`, made the object of the supertrait each of
+    /// `steps` reaches in turn, by each runtime type's own upcast, which keeps the glue.
+    pub(super) fn standard_upcasts(
+        &mut self,
+        object: SwiftExpression,
+        standard: Standard,
+        steps: &[TraitId],
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let mut reached = object;
+        let mut current = standard;
+        for step in steps {
+            let upcast = if current == Standard::BufRead && *step == TraitId::Std(StdTrait::IoRead)
+            {
+                Some(("upcastRead", Standard::IoRead))
+            } else if current == Standard::DerefMut && *step == TraitId::Std(StdTrait::Deref) {
+                Some(("upcastDeref", Standard::Deref))
+            } else if current == Standard::PartialOrd && *step == TraitId::Std(StdTrait::PartialEq)
+            {
+                Some(("upcastPartialEq", Standard::PartialEq))
+            } else if current == Standard::View(ViewTrait::BorrowMut)
+                && *step == TraitId::Std(StdTrait::View(ViewTrait::Borrow))
+            {
+                Some(("upcastBorrow", Standard::View(ViewTrait::Borrow)))
+            } else {
+                None
+            };
+            let Some((member, upcast)) = upcast else {
+                self.module.error(
+                    span,
+                    "rydshift: an upcast of a trait object of the standard library's to what its trait does not stand on",
+                );
+                return None;
+            };
+            reached = reached.member(member).call(Vec::new());
+            current = upcast;
+        }
+        Some(reached)
+    }
+}

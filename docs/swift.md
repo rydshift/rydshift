@@ -300,7 +300,20 @@ an upcast to the supertrait's object is that object (`items/objects/viewed.rs`,
 `lang/ObjectViews.swift`, `io/ObjectViewedWriters.swift`). A dereference's object names its
 `Target` as an `Iterator`'s names its `Item`. An object of `Termination` handed to generic code
 takes the runtime's never-called impl (`process/DynTermination.swift`), as Rust never reports an
-unsized value.
+unsized value, and so does one of `IntoIterator` (`iter/DynIntoIterator.swift`). A `PartialOrd`
+supertrait's object compares for equality by the value's impl of the `PartialEq` it stands on,
+which no impl of the trait names: each conformer is generic at it (`ObjectImpliedEq_…`), and the
+object is made with the impl the object's proof carries. A `DoubleEndedIterator` or
+`ExactSizeIterator` supertrait is an iterator supertrait whose item its `Iterator` names: the
+conformer's iterator steps the value from the back, or asks its length, by those impls
+(`BorrowedBack`, `BorrowedExact`, `BorrowedBackExact`, which needs the conformer to say both
+stand on one `Iterator`), and generic code bound by them takes the runtime's
+`BackIteratingObject` and `ExactIteratingObject` of the iterator view. An object of the standard
+library's, or one a trait of the crate's views the value as, is the object of a supertrait of its
+trait by its runtime type's own upcast (`upcastRead`, `upcastDeref`, `upcastBorrow`,
+`upcastPartialEq`, `lang/StandardUpcasts.swift`). A `dyn BuildHasher` is the runtime's
+`DynBuildHasher` of the hasher it makes, whose impl is generic at that hasher's impl, which the
+vtable proof carries.
 The object's witness is generic at the impl of each bound its trait declares on an associated
 type (`ObjectAssociatedBound<index>_<position>`, `shape/bounds.rs`), which the vtable proof carries
 in the order the trait declares them, at the types the object fixes; the witness of a supertrait

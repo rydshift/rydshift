@@ -6,7 +6,7 @@
 //! supertrait: a call through the object, generic code bound by the supertrait, and formatting
 //! by it reach the value's own impl. An upcast to the supertrait's object is that object.
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -18,12 +18,13 @@ use super::shape::{Inherited, ObjectMember, ObjectShape, ObjectSupertrait, fixin
 use super::standard_kinds::Standard;
 use super::vtable_witness::view_witness;
 use crate::SwiftCodegen;
+use crate::body::Lowering;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 
 /// The runtime's witness that views an object as each trait of the standard library's a viewed
 /// supertrait has an impl of.
-const VIEWED: [(StdTrait, Viewed); 21] = [
+const VIEWED: [(StdTrait, Viewed); 22] = [
     (StdTrait::Fmt(FmtTrait::Octal), Viewed::Octal),
     (StdTrait::Fmt(FmtTrait::LowerHex), Viewed::LowerHex),
     (StdTrait::Fmt(FmtTrait::UpperHex), Viewed::UpperHex),
@@ -32,6 +33,7 @@ const VIEWED: [(StdTrait, Viewed); 21] = [
     (StdTrait::Fmt(FmtTrait::UpperExp), Viewed::UpperExp),
     (StdTrait::Fmt(FmtTrait::Pointer), Viewed::Pointer),
     (StdTrait::PartialEq, Viewed::PartialEq),
+    (StdTrait::PartialOrd, Viewed::PartialOrd),
     (StdTrait::View(ViewTrait::AsRef), Viewed::AsRef),
     (StdTrait::View(ViewTrait::Borrow), Viewed::Borrow),
     (StdTrait::View(ViewTrait::AsMut), Viewed::AsMut),
@@ -69,6 +71,9 @@ pub(super) fn view_name(trait_name: &str, witness: &str) -> String {
 /// A supertrait of the standard library's a trait object views the value it was made of as,
 /// which its trait has directly or through supertraits of the crate's.
 pub(super) struct ReachedStandard {
+    /// The supertraits of the crate's the object's trait reaches the declaring trait through, the
+    /// declaring trait last, where it is not the object's own.
+    pub(super) path: Vec<SymbolId>,
     /// The trait that has it, and its name.
     pub(super) declaring: SymbolId,
     pub(super) trait_name: String,
@@ -87,6 +92,12 @@ impl ReachedStandard {
 
     pub(super) fn view(&self) -> String {
         view_name(&self.trait_name, &self.witness)
+    }
+
+    /// The generic of each conformer that is the value's impl of the `PartialEq` a `PartialOrd`
+    /// supertrait stands on, which the impl of the supertrait does not name.
+    pub(super) fn implied_equality(&self) -> String {
+        format!("ObjectImpliedEq_{}_{}", self.trait_name, self.witness)
     }
 }
 
@@ -134,7 +145,7 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Option<Vec<ReachedStandard>> {
         let mut reached = Vec::new();
-        self.reach_standards(shape, object, place, &mut reached)?;
+        self.reach_standards(shape, object, place, &[], &mut reached)?;
         Some(reached)
     }
 
@@ -143,6 +154,7 @@ impl SwiftCodegen<'_> {
         shape: &ObjectShape<'_>,
         object: &TraitObject,
         place: SpanId,
+        path: &[SymbolId],
         reached: &mut Vec<ReachedStandard>,
     ) -> Option<()> {
         let trait_item = self.context.index.trait_item(shape.symbol)?;
@@ -156,6 +168,7 @@ impl SwiftCodegen<'_> {
                         continue;
                     }
                     reached.push(ReachedStandard {
+                        path: path.to_vec(),
                         declaring: shape.symbol,
                         trait_name: trait_name.clone(),
                         witness: supertrait.witness.clone(),
@@ -175,7 +188,9 @@ impl SwiftCodegen<'_> {
                         &trait_item.generics.projections,
                         &inherited_trait.generics.projections,
                     );
-                    self.reach_standards(&inherited_shape, &inherited, place, reached)?;
+                    let mut stepped = path.to_vec();
+                    stepped.push(symbol);
+                    self.reach_standards(&inherited_shape, &inherited, place, &stepped, reached)?;
                 }
                 Inherited::Any | Inherited::Iterator | Inherited::Error => {}
             }
@@ -206,7 +221,7 @@ impl SwiftCodegen<'_> {
                     None
                 }
             }
-            Standard::PartialEq | Standard::Deref | Standard::DerefMut => {
+            Standard::PartialEq | Standard::PartialOrd | Standard::Deref | Standard::DerefMut => {
                 standard.own_witness(asked)
             }
             Standard::ToString => (asked == StdTrait::ToString).then_some("ToString"),
@@ -223,7 +238,7 @@ impl SwiftCodegen<'_> {
             }
             Standard::Seek => (asked == StdTrait::Seek).then_some("Seek"),
             Standard::Error
-            | Standard::PartialOrd
+            | Standard::BuildHasher
             | Standard::Index
             | Standard::IndexMut
             | Standard::Assign(_)
@@ -297,5 +312,35 @@ impl SwiftCodegen<'_> {
             self.object_arguments(&shape, object, Some(span))?,
         );
         Some(Some(self.viewed_witness(entry, asked, view, span)?))
+    }
+}
+
+impl Lowering<'_, '_> {
+    /// The value's impl of the `PartialEq` each `PartialOrd` supertrait of an object of `symbol`,
+    /// `object`, stands on, by `proof`, the impl the object is made of: what its conformer is
+    /// generic at after that impl.
+    pub(super) fn implied_equalities(
+        &self,
+        symbol: SymbolId,
+        proof: &Proof,
+        object: &TraitObject,
+        span: SpanId,
+    ) -> Option<Vec<SwiftType>> {
+        let shape = self.module.object_shape_at(symbol, Some(span))?;
+        let mut witnesses = Vec::new();
+        for reached in self.module.reached_standards(&shape, object, span)? {
+            if reached.standard != Standard::PartialOrd {
+                continue;
+            }
+            let mut stepped = proof.clone();
+            for inherited in &reached.path {
+                stepped = self.supertrait_proof(&stepped, TraitId::User(*inherited), span)?;
+            }
+            let order = self.supertrait_proof(&stepped, reached.trait_id, span)?;
+            let equality =
+                self.supertrait_proof(&order, TraitId::Std(StdTrait::PartialEq), span)?;
+            witnesses.push(self.module.witness_type(&equality, span)?);
+        }
+        Some(witnesses)
     }
 }

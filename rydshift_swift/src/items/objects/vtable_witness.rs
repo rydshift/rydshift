@@ -210,6 +210,55 @@ impl SwiftCodegen<'_> {
                         .member("Termination", Vec::new()),
                 )
             }
+            // What makes a hasher makes it by the impl it was made of, and the hasher it makes is
+            // stepped by that hasher's impl, which the vtable proof carries.
+            (TraitId::Std(StdTrait::BuildHasher), TraitId::Std(StdTrait::BuildHasher))
+                if supertraits.is_empty() =>
+            {
+                let Some(hashing) = proof.nested.first() else {
+                    self.error(
+                        span,
+                        "rydshift: a trait object's vtable proof without the impl of a bound of its associated type",
+                    );
+                    return None;
+                };
+                Some(
+                    self.standard_object_type(Standard::BuildHasher, object, Some(span))?
+                        .member("BuildHasher", vec![self.witness_type(hashing, span)?]),
+                )
+            }
+            // An object of `IntoIterator` only holds the value, which Rust never makes an iterator
+            // of by value: its impl is the runtime's, never called, at the iterator's impl.
+            (TraitId::Std(StdTrait::IntoIterator), TraitId::Std(StdTrait::IntoIterator))
+                if supertraits.is_empty() =>
+            {
+                let fixed = |name: StdAssociatedType| {
+                    object
+                        .associated
+                        .iter()
+                        .find(|(id, _)| *id == AssociatedTypeId::Std(name))
+                        .map(|(_, ty)| ty)
+                };
+                let (Some(item), Some(iterator), Some(iterated)) = (
+                    fixed(StdAssociatedType::Item),
+                    fixed(StdAssociatedType::IntoIter),
+                    proof.nested.first(),
+                ) else {
+                    self.error(
+                        span,
+                        "rydshift: a trait object without the type it binds its trait's associated type to",
+                    );
+                    return None;
+                };
+                Some(Runtime::DynAuto.ty(Vec::new()).member(
+                    "IntoIterator",
+                    vec![
+                        self.swift_type(item, Some(span))?,
+                        self.swift_type(iterator, Some(span))?,
+                        self.witness_type(iterated, span)?,
+                    ],
+                ))
+            }
             // A comparison's, a dereference's or an index's object is its own impl of its trait
             // and of the supertrait it stands on.
             (TraitId::Std(asked), TraitId::Std(owner))
@@ -317,11 +366,16 @@ impl SwiftCodegen<'_> {
             }
             // An `Iterator` supertrait's is the runtime's, which steps the object through the view
             // of it its namespace declares.
-            (TraitId::Std(StdTrait::Iterator), TraitId::User(owner))
-                if supertraits.last() == Some(&TraitId::Std(StdTrait::Iterator)) =>
-            {
+            (
+                TraitId::Std(
+                    asked @ (StdTrait::Iterator
+                    | StdTrait::DoubleEndedIterator
+                    | StdTrait::ExactSizeIterator),
+                ),
+                TraitId::User(owner),
+            ) if supertraits.last() == Some(&TraitId::Std(asked)) => {
                 let shape = self.object_shape_at(owner, Some(span))?;
-                Some(Runtime::Viewed(Viewed::IteratingObject).ty(vec![
+                Some(Runtime::Viewed(iterating_object(asked)).ty(vec![
                     self.object_namespace_type(owner, Some(span))?.member(
                         ITERATOR_VIEW,
                         self.object_arguments(&shape, object, Some(span))?,
@@ -372,5 +426,17 @@ pub(super) const fn view_witness(view: ViewTrait) -> &'static str {
         ViewTrait::Borrow => "Borrow",
         ViewTrait::AsMut => "AsMut",
         ViewTrait::BorrowMut => "BorrowMut",
+    }
+}
+
+/// The runtime's impl of the iterator trait `asked` of a trait object whose trait has it as a
+/// supertrait, through the view of the object its namespace declares.
+pub(super) fn iterating_object(asked: StdTrait) -> Viewed {
+    if asked == StdTrait::DoubleEndedIterator {
+        Viewed::BackIteratingObject
+    } else if asked == StdTrait::ExactSizeIterator {
+        Viewed::ExactIteratingObject
+    } else {
+        Viewed::IteratingObject
     }
 }

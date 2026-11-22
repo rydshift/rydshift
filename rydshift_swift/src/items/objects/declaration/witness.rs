@@ -20,10 +20,11 @@ use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
 use crate::items::objects::shape::{Inherited, ObjectShape, Receiver, fixing, formatted_bound};
 use crate::items::objects::supertrait_witness_name;
+use crate::items::objects::vtable_witness::iterating_object;
 use crate::items::objects::{ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
 use crate::items::shims::requirement_shim;
+use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
-use crate::runtime::{Runtime, Viewed};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Literal, Statement, Type as SwiftType,
 };
@@ -159,12 +160,13 @@ impl<'ir> SwiftCodegen<'ir> {
             } else if shape.supertraits.iter().any(|supertrait| {
                 matches!(supertrait.inherited, Inherited::Iterator)
                     && supertrait.trait_ref == *bound
-            }) {
+            }) && let TraitId::Std(asked) = bound.trait_id
+            {
                 // The runtime's impl of `Iterator` of the object, through the view of it the
                 // namespace declares.
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),
-                    ty: Runtime::Viewed(Viewed::IteratingObject).ty(vec![SwiftType::Named {
+                    ty: Runtime::Viewed(iterating_object(asked)).ty(vec![SwiftType::Named {
                         path: vec![ITERATOR_VIEW.to_owned()],
                         arguments: associated_arguments.clone(),
                     }]),

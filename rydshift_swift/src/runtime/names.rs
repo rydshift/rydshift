@@ -227,6 +227,7 @@ impl Runtime {
             Runtime::TryFromWitness => "TryFromWitness",
             Runtime::DynError => "DynError",
             Runtime::DynHasher => "DynHasher",
+            Runtime::DynBuildHasher => "DynBuildHasher",
             Runtime::DynDisplay => "DynDisplay",
             Runtime::DynAuto => "DynAuto",
             Runtime::DynAsRef => "DynAsRef",

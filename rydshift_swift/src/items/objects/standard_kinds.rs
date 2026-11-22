@@ -15,6 +15,8 @@ pub(crate) enum Standard {
     Format(FmtTrait),
     Error,
     Hasher,
+    /// What makes a hasher, whose object gives the hasher its value makes.
+    BuildHasher,
     IoWrite,
     IoRead,
     BufRead,
@@ -44,6 +46,8 @@ impl Standard {
             Some(Standard::Error)
         } else if trait_id == StdTrait::Hasher {
             Some(Standard::Hasher)
+        } else if trait_id == StdTrait::BuildHasher {
+            Some(Standard::BuildHasher)
         } else if trait_id == StdTrait::IoWrite {
             Some(Standard::IoWrite)
         } else if trait_id == StdTrait::IoRead {
@@ -96,10 +100,11 @@ impl Standard {
             | Standard::View(_)
             | Standard::ToString
             | Standard::PartialEq
+            | Standard::PartialOrd
             | Standard::Deref
             | Standard::DerefMut => true,
             Standard::Error
-            | Standard::PartialOrd
+            | Standard::BuildHasher
             | Standard::Index
             | Standard::IndexMut
             | Standard::Assign(_)
@@ -122,6 +127,7 @@ impl Standard {
             Standard::Format(FmtTrait::Pointer) => Runtime::DynPointer,
             Standard::Error => Runtime::DynError,
             Standard::Hasher => Runtime::DynHasher,
+            Standard::BuildHasher => Runtime::DynBuildHasher,
             Standard::IoWrite => Runtime::DynIoWrite,
             Standard::IoRead => Runtime::Reading(Reading::DynIoRead),
             Standard::BufRead => Runtime::Reading(Reading::DynBufRead),
@@ -150,6 +156,7 @@ impl Standard {
             Standard::Format(_)
             | Standard::Error
             | Standard::Hasher
+            | Standard::BuildHasher
             | Standard::IoWrite
             | Standard::IoRead
             | Standard::BufRead
@@ -186,6 +193,7 @@ impl Standard {
             ) => &[],
             Standard::Error => &[Formatted::Display, Formatted::Debug],
             Standard::Hasher
+            | Standard::BuildHasher
             | Standard::IoWrite
             | Standard::IoRead
             | Standard::BufRead
@@ -221,6 +229,7 @@ impl Standard {
             Standard::Format(_)
             | Standard::Error
             | Standard::Hasher
+            | Standard::BuildHasher
             | Standard::IoWrite
             | Standard::IoRead
             | Standard::BufRead

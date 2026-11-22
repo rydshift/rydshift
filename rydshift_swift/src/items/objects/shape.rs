@@ -75,13 +75,7 @@ pub(crate) struct ObjectSupertrait {
 
 impl ObjectSupertrait {
     pub(crate) fn trait_id(&self) -> TraitId {
-        match self.inherited {
-            Inherited::User(symbol) => TraitId::User(symbol),
-            Inherited::Any => TraitId::Std(StdTrait::Any),
-            Inherited::Iterator => TraitId::Std(StdTrait::Iterator),
-            Inherited::Error => TraitId::Std(StdTrait::Error),
-            Inherited::Standard(_) => self.trait_ref.trait_id,
-        }
+        self.trait_ref.trait_id
     }
 }
 
