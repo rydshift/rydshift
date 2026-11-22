@@ -120,6 +120,7 @@ pub mod into_iterator_values;
 pub mod io_write;
 pub mod io_writers;
 pub mod ip_addr;
+pub mod irrefutable_patterns;
 pub mod iterator_bound_overrides;
 pub mod iterator_defaults;
 pub mod iterator_steps;

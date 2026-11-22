@@ -123,6 +123,7 @@ pub mod index_bounds;
 pub mod index_objects;
 pub mod integers;
 pub mod io_time;
+pub mod irrefutable_patterns;
 pub mod items;
 pub mod iterables;
 pub mod iterated_drops;
