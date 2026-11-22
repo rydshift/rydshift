@@ -111,11 +111,19 @@ impl<'ir> Lowering<'ir, '_> {
             && !matches!(receiver.ty.peel_references(), Type::Std(StdType::Box, parts)
                 if parts.first().and_then(yielded).is_some())
         {
-            if matches!(
-                receiver.ty.peel_references(),
-                Type::TraitObject(object) if matches!(object.trait_id, rydshift_ir::call::TraitId::User(_))
-            ) {
-                let base = self.object_base(Some(&receiver.ty), receiver_value, span)?;
+            let user_object = |ty: &Type| {
+                matches!(ty, Type::TraitObject(object)
+                    if matches!(object.trait_id, rydshift_ir::call::TraitId::User(_)))
+            };
+            // An object of the crate's in a box is stepped as the object, which the box holds.
+            let peeled = receiver.ty.peel_references();
+            let boxed = matches!(peeled, Type::Std(StdType::Box, parts)
+                if parts.first().is_some_and(user_object));
+            if user_object(peeled) || boxed {
+                let mut base = self.object_base(Some(&receiver.ty), receiver_value, span)?;
+                if boxed && matches!(receiver.ty, Type::Reference { .. }) {
+                    base = self.object_base(Some(peeled), base, span)?;
+                }
                 return Some(
                     base.member("borrowedIterator")
                         .call(Vec::new())

@@ -1,7 +1,7 @@
 //! Glue for what a bound on a user trait's associated type gives. The trait protocol requires
 //! each impl witness to drop it, and an enum beside the protocol exposes that drop as `DropGlue`.
 
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::StdAssociatedType;
@@ -166,6 +166,10 @@ impl SwiftCodegen<'_> {
                 for projected in self.expanded_bound(position, bound, &declaration.projections) {
                     let mut selected = proof;
                     for supertrait in &projected.supertraits {
+                        // A trait object's impl of a supertrait is its vtable's too.
+                        if let ProofSource::Vtable { .. } = selected.source {
+                            break;
+                        }
                         let Some(inherited) = selected
                             .supertraits
                             .iter()

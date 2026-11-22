@@ -15,6 +15,7 @@ use rydshift_ir::types::{Captures, Type};
 
 mod located;
 mod owning;
+mod positions;
 
 use super::callables::{ErasedAs, ErasedOf, erased, erased_by};
 use super::crossed::adapters::stepped_range;
@@ -28,6 +29,7 @@ use crate::calls::passed::Deferred;
 use crate::items::folds::{Fold, fit_folders};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use positions::{function_position, generic_position};
 
 /// What crossing a call's arguments leaves the call: how what it gives back crosses to the caller,
 /// and the temporaries it is handed `inout` in place of the caller's places.
@@ -259,7 +261,9 @@ impl<'ir> Lowering<'ir, '_> {
         for ((value, argument), declared) in
             values.iter_mut().zip(argument_types).zip(&callee.params)
         {
-            let function = if generic_position(declared, &erased_params) {
+            let function = if generic_position(declared, &erased_params)
+                || function_position(declared, &erased_params)
+            {
                 self.module.function_behind_object(argument, span)
             } else {
                 None
@@ -480,31 +484,5 @@ impl<'ir> Lowering<'ir, '_> {
             deferred,
             programs,
         })
-    }
-}
-
-/// Whether a parameter of `declared` type is where Swift holds a value as a generic type: a type
-/// parameter other than one of `erased`, which the callee takes as a function, or a projection,
-/// or a borrow of one.
-fn generic_position(declared: &Type, erased: &[&GenericParamId]) -> bool {
-    match declared {
-        Type::Parameter(param) => !erased.contains(&param),
-        Type::Projection { .. } => true,
-        Type::Reference { pointee, .. } => generic_position(pointee, erased),
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Tuple(_)
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Std(..)
-        | Type::Function { .. }
-        | Type::Host(_) => false,
     }
 }

@@ -323,6 +323,11 @@ impl SwiftCodegen<'_> {
             };
             let mut proof = *proof;
             for supertrait in &projected.supertraits {
+                // A trait object's impl of a supertrait is its vtable's too, which gives what
+                // the object's type fixes.
+                if let ProofSource::Vtable { .. } = proof.source {
+                    break;
+                }
                 let Some(inherited) = proof
                     .supertraits
                     .iter()
