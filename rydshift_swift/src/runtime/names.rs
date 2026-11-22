@@ -323,6 +323,7 @@ impl Runtime {
             Runtime::Owning => "Owning",
             Runtime::OwningGlue => "OwningGlue",
             Runtime::ErasedGlue => "ErasedGlue",
+            Runtime::ErasedIterator => "ErasedIterator",
             Runtime::Panic => "Panic",
             Runtime::Panics => "Panics",
             Runtime::ParseBoolError => "ParseBoolError",

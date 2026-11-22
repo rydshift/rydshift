@@ -5,8 +5,10 @@
 //! associated type of its protocol as the bound fixes it, a value the type holds `Any`, as is one
 //! the bound leaves open, and each witness of a supertrait as the runtime's enum generic at it.
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{Generics, ProjectionEquality, TraitRef};
 use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 
 use super::erasures::{Erasure, erasure};
@@ -32,6 +34,9 @@ struct Forwarded {
     witness_protocol: SwiftType,
     requirement: String,
     member: &'static str,
+    /// The runtime's function that reaches, from what the requirement gives, the witness the
+    /// member names, where it is not that itself.
+    through: Option<&'static str>,
 }
 
 impl SwiftCodegen<'_> {
@@ -65,6 +70,7 @@ impl SwiftCodegen<'_> {
                     witness_protocol: Runtime::DropGlue.ty(Vec::new()),
                     requirement: erased_glue_requirement(&name),
                     member: ERASED,
+                    through: None,
                 };
                 let witnesses = self.erased_witnesses(&generics, 0, false, place)?;
                 Some(erased_enum(
@@ -75,6 +81,14 @@ impl SwiftCodegen<'_> {
                     Vec::new(),
                 ))
             })?);
+            let iterated =
+                match self.erased_iterated(protocol, &name, declaration, trait_item, place)? {
+                    Some((iterated, shared)) => {
+                        enums.extend(shared);
+                        Some(iterated)
+                    }
+                    None => None,
+                };
             for (position, bound) in declaration.bounds.iter().enumerate() {
                 let Some(witness_protocol) = self.erased_bound_protocol(bound, place)? else {
                     continue;
@@ -95,8 +109,17 @@ impl SwiftCodegen<'_> {
                                 witness_protocol,
                                 requirement,
                                 member: ERASED,
+                                through: None,
                             },
-                            self.erased_aliases(declaration, bound, shape, place)?,
+                            self.erased_aliases(
+                                declaration,
+                                bound,
+                                shape,
+                                iterated
+                                    .as_ref()
+                                    .map(|name| scoped_type(name, witness, &witnesses)),
+                                place,
+                            )?,
                             Vec::new(),
                         ),
                         None => {
@@ -124,6 +147,7 @@ impl SwiftCodegen<'_> {
                                     witness_protocol,
                                     requirement,
                                     member: FORWARDED,
+                                    through: None,
                                 },
                                 forwarding.members,
                                 forwarding.beside,
@@ -139,6 +163,98 @@ impl SwiftCodegen<'_> {
             }
         }
         Some(enums)
+    }
+
+    /// The erased iterator every bound of `declaration`, named `name`, by an iterator trait whose
+    /// witness names its impl of `Iterator` shares as that impl, where it has such a bound: the
+    /// enum of its bound by `Iterator` where it has one, and otherwise one declared for it, which
+    /// reaches the impl's through the impl's witness of the first such bound.
+    fn erased_iterated(
+        &self,
+        protocol: &str,
+        name: &str,
+        declaration: &AssociatedTypeDeclaration,
+        trait_item: &Trait,
+        place: SpanId,
+    ) -> Option<Option<(String, Option<Declaration>)>> {
+        let beside = declaration
+            .bounds
+            .iter()
+            .enumerate()
+            .find_map(|(position, bound)| {
+                let shape = erasure(bound.trait_id)?;
+                Some((position, bound, shape.iterated?))
+            });
+        let Some((position, bound, through)) = beside else {
+            return Some(None);
+        };
+        if let Some(at) = declaration
+            .bounds
+            .iter()
+            .position(|bound| bound.trait_id == TraitId::Std(StdTrait::Iterator))
+        {
+            return Some(Some((erased_bound_enum(protocol, name, at), None)));
+        }
+        let generics =
+            self.erased_generics(&declaration.own_params, &declaration.own_bounds, place)?;
+        let shared = format!("{protocol}_{name}_Iterated");
+        let declared = self.erased_scoped(trait_item, &generics, place, |witness| {
+            let witnesses = self.erased_witnesses(&generics, 0, true, place)?;
+            let item = self
+                .erased_fixed(declaration, bound, place)?
+                .into_iter()
+                .find(|requirement| {
+                    requirement.left
+                        == SwiftType::Conforming
+                            .member("Bound0", Vec::new())
+                            .member("Item", Vec::new())
+                })
+                .map_or_else(erased_value, |requirement| requirement.right);
+            let forwarded = Forwarded {
+                name: shared.clone(),
+                erased: Runtime::ErasedIterator.ty(Vec::new()),
+                witness_protocol: Runtime::IteratorWitness.ty(Vec::new()),
+                requirement: erased_bound_requirement(name, position),
+                member: ERASED,
+                through: Some(through),
+            };
+            let aliases = vec![
+                Declaration::TypeAlias {
+                    name: "Value".to_owned(),
+                    ty: erased_value(),
+                },
+                Declaration::TypeAlias {
+                    name: "Item".to_owned(),
+                    ty: item,
+                },
+            ];
+            Some(erased_enum(
+                protocol, witness, witnesses, forwarded, aliases,
+            ))
+        })?;
+        Some(Some((shared, Some(declared))))
+    }
+
+    /// What the bound `bound` of `declaration` fixes of its witness, `Self` in what it gives: its
+    /// own and the projections `declaration` fixes, at the placeholders of the type's own
+    /// parameters.
+    fn erased_fixed(
+        &self,
+        declaration: &AssociatedTypeDeclaration,
+        bound: &TraitRef,
+        place: SpanId,
+    ) -> Option<Vec<Requirement>> {
+        let own = &declaration.own_params;
+        let bound = bound.map_types(|ty| placed(ty, own));
+        let projections: Vec<ProjectionEquality> = declaration
+            .projections
+            .iter()
+            .map(|equality| ProjectionEquality {
+                projection: placed(&equality.projection, own),
+                value: placed(&equality.value, own),
+            })
+            .collect();
+        self.bound_requirements(&SwiftType::Conforming, &bound, &projections, place)
     }
 
     /// What `make` makes, handed the name of the enum's parameter that is the impl's witness,
@@ -209,19 +325,10 @@ impl SwiftCodegen<'_> {
         declaration: &AssociatedTypeDeclaration,
         bound: &TraitRef,
         shape: &Erasure,
+        iterated: Option<SwiftType>,
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
-        let own = &declaration.own_params;
-        let bound = bound.map_types(|ty| placed(ty, own));
-        let projections: Vec<ProjectionEquality> = declaration
-            .projections
-            .iter()
-            .map(|equality| ProjectionEquality {
-                projection: placed(&equality.projection, own),
-                value: placed(&equality.value, own),
-            })
-            .collect();
-        let fixed = self.bound_requirements(&SwiftType::Conforming, &bound, &projections, place)?;
+        let fixed = self.erased_fixed(declaration, bound, place)?;
         let found = |path: &[&str]| {
             let wanted = path.iter().fold(SwiftType::Conforming, |base, name| {
                 base.member(name, Vec::new())
@@ -231,6 +338,15 @@ impl SwiftCodegen<'_> {
                 .find(|requirement| requirement.left == wanted)
                 .map(|requirement: &Requirement| requirement.right.clone())
         };
+        if let Some(unmet) = shape.unmet(found) {
+            return self.unsupported(
+                Some(place),
+                &format!(
+                    "a bound of an associated type generic over parameters of its own by `{:?}` {unmet}, reached through a type parameter",
+                    bound.trait_id
+                ),
+            );
+        }
         let mut aliases = vec![Declaration::TypeAlias {
             name: "Value".to_owned(),
             ty: erased_value(),
@@ -242,6 +358,15 @@ impl SwiftCodegen<'_> {
             });
         }
         for member in shape.members {
+            // The impl of `Iterator` an iterator trait's witness names is the one each such bound
+            // of the type shares.
+            if let (Some(_), Some(iterated)) = (shape.iterated, &iterated) {
+                aliases.push(Declaration::TypeAlias {
+                    name: member.name.to_owned(),
+                    ty: iterated.clone(),
+                });
+                continue;
+            }
             let mut arguments = vec![SwiftType::Conforming];
             arguments.extend(
                 member
@@ -285,14 +410,21 @@ fn erased_enum(
         .collect();
     generics.extend(witnesses.generics);
     let mut members = aliases;
+    let given = Expression::TypeName(SwiftType::named(witness, &[]))
+        .member(&forwarded.requirement)
+        .call(handed);
+    let given = match forwarded.through {
+        Some(through) => Expression::TypeName(SwiftType::Named {
+            path: vec![MODULE.to_owned(), through.to_owned()],
+            arguments: Vec::new(),
+        })
+        .call(vec![given]),
+        None => given,
+    };
     members.push(Declaration::StaticComputed {
         name: forwarded.member.to_owned(),
         ty: erased_result(forwarded.witness_protocol),
-        get: vec![Statement::Return(Some(
-            Expression::TypeName(SwiftType::named(witness, &[]))
-                .member(&forwarded.requirement)
-                .call(handed),
-        ))],
+        get: vec![Statement::Return(Some(given))],
     });
     Declaration::Witness {
         name: forwarded.name,
@@ -300,5 +432,21 @@ fn erased_enum(
         conforms: vec![forwarded.erased],
         requirements: witnesses.requirements,
         members,
+    }
+}
+
+/// The enum `name` beside a protocol, at the parameters of an enum of the same scope, generic at
+/// `witness` and at what `witnesses` declare.
+fn scoped_type(name: &str, witness: &str, witnesses: &Witnesses) -> SwiftType {
+    let mut arguments = vec![SwiftType::named(witness, &[])];
+    arguments.extend(
+        witnesses
+            .generics
+            .iter()
+            .map(|generic| SwiftType::named(&generic.name, &[])),
+    );
+    SwiftType::Named {
+        path: vec![name.to_owned()],
+        arguments,
     }
 }

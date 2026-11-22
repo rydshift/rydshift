@@ -17,6 +17,36 @@ pub(crate) struct Erasure {
     pub(crate) types: &'static [&'static str],
     /// The witnesses of supertraits the protocol names as associated types.
     pub(crate) members: &'static [ErasedMember],
+    /// The associated types, each by its path from the witness, the bound must fix: the items an
+    /// erased witness of an iterator trait gives as the impl's, which are the same type.
+    pub(crate) fixed: &'static [&'static [&'static str]],
+    /// The associated types the bound must leave open: what the erased witness holds as `Any`
+    /// as it holds the value itself.
+    pub(crate) open: &'static [&'static str],
+    /// Of an iterator trait whose witness names its impl of `Iterator` as `Bound0`, the runtime's
+    /// function that reaches that impl's witness from the trait's: every such bound of one type
+    /// names the same erased iterator, as generic code bound by two of them asks.
+    pub(crate) iterated: Option<&'static str>,
+}
+
+impl Erasure {
+    /// Why the runtime's erased witness forwards no bound whose associated types `found` gives,
+    /// each by its path from the witness, where it forwards none: one it must fix is open, or one
+    /// it holds as `Any` fixed.
+    pub(crate) fn unmet<Fixed>(&self, found: impl Fn(&[&str]) -> Option<Fixed>) -> Option<String> {
+        if let Some(name) = self
+            .fixed
+            .iter()
+            .find(|path| found(path).is_none())
+            .and_then(|path| path.last())
+        {
+            return Some(format!("that leaves its `{name}` unfixed"));
+        }
+        self.open
+            .iter()
+            .find(|name| found(&[name]).is_some())
+            .map(|name| format!("that fixes its `{name}`"))
+    }
 }
 
 /// The witness of a supertrait an erased witness declares: `name`, the runtime's enum `runtime`
@@ -28,24 +58,60 @@ pub(crate) struct ErasedMember {
     pub(crate) types: &'static [&'static str],
 }
 
-const PLAIN: Erasure = Erasure {
-    types: &[],
-    members: &[],
-};
+/// An erasure that declares `types` and no witness of a supertrait.
+const fn of(types: &'static [&'static str]) -> Erasure {
+    Erasure {
+        types,
+        members: &[],
+        fixed: &[],
+        open: &[],
+        iterated: None,
+    }
+}
 
-const OPERATOR: Erasure = Erasure {
-    types: &["Rhs", "Output"],
-    members: &[],
-};
+const PLAIN: Erasure = of(&[]);
 
-const UNARY: Erasure = Erasure {
-    types: &["Output"],
-    members: &[],
-};
+const OPERATOR: Erasure = of(&["Rhs", "Output"]);
 
-const ASSIGNMENT: Erasure = Erasure {
-    types: &["Rhs"],
-    members: &[],
+const UNARY: Erasure = of(&["Output"]);
+
+const ASSIGNMENT: Erasure = of(&["Rhs"]);
+
+/// An iterator trait other than `Iterator` itself, whose witness names its impl of `Iterator` as
+/// `Bound0`: the runtime's erased witness of that, `member`, of the items the bound fixes, which
+/// `iterated` reaches.
+const fn beside_iterator(member: &'static [ErasedMember], iterated: &'static str) -> Erasure {
+    Erasure {
+        types: &[],
+        members: member,
+        fixed: &[&["Bound0", "Item"]],
+        open: &[],
+        iterated: Some(iterated),
+    }
+}
+
+const DOUBLE_ENDED: Erasure = beside_iterator(
+    &[ErasedMember {
+        name: "Bound0",
+        runtime: "ErasedDoubleEndedIteratorIterator",
+        types: &["Item"],
+    }],
+    "erasedIteratorOfBack",
+);
+
+const EXACT_SIZE: Erasure = beside_iterator(
+    &[ErasedMember {
+        name: "Bound0",
+        runtime: "ErasedExactSizeIteratorIterator",
+        types: &["Item"],
+    }],
+    "erasedIteratorOfExact",
+);
+
+/// A trait made of, or that takes in, the items of an iterator, `A`, which its bound names.
+const ITEMS: Erasure = Erasure {
+    fixed: &[&["A"]],
+    ..of(&["A"])
 };
 
 /// The erasure of a bound by `trait_id`, where the runtime has one: none for a trait of the
@@ -72,17 +138,14 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
             | FmtTrait::UpperExp
             | FmtTrait::Pointer,
         ) => PLAIN,
-        StdTrait::PartialEq | StdTrait::PartialOrd => Erasure {
-            types: &["Other"],
-            members: &[],
-        },
+        StdTrait::PartialEq | StdTrait::PartialOrd => of(&["Other"]),
         StdTrait::Ord => Erasure {
-            types: &[],
             members: &[ErasedMember {
                 name: "Comparing",
                 runtime: "ErasedOrdComparing",
                 types: &[],
             }],
+            ..PLAIN
         },
         StdTrait::Binary(
             BinaryOp::Add
@@ -109,68 +172,58 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
             | BinaryOp::Shr,
         ) => ASSIGNMENT,
         StdTrait::Unary(UnaryOp::Neg | UnaryOp::Not) => UNARY,
-        StdTrait::From => Erasure {
-            types: &["Source"],
-            members: &[],
-        },
-        StdTrait::Into => Erasure {
-            types: &["Target"],
-            members: &[],
-        },
-        StdTrait::TryFrom => Erasure {
-            types: &["Source", "Error"],
-            members: &[],
-        },
-        StdTrait::TryInto => Erasure {
-            types: &["Target", "Error"],
-            members: &[],
-        },
-        StdTrait::FromStr => Erasure {
-            types: &["Err"],
-            members: &[],
-        },
-        StdTrait::View(ViewTrait::AsRef) | StdTrait::Deref => Erasure {
-            types: &["Target"],
-            members: &[],
-        },
-        StdTrait::View(ViewTrait::Borrow) => Erasure {
-            types: &["Borrowed"],
-            members: &[],
-        },
-        StdTrait::View(ViewTrait::AsMut) => Erasure {
-            types: &["Lent"],
-            members: &[],
-        },
+        StdTrait::From => of(&["Source"]),
+        StdTrait::Into => of(&["Target"]),
+        StdTrait::TryFrom => of(&["Source", "Error"]),
+        StdTrait::TryInto => of(&["Target", "Error"]),
+        StdTrait::FromStr => of(&["Err"]),
+        StdTrait::View(ViewTrait::AsRef) | StdTrait::Deref => of(&["Target"]),
+        StdTrait::View(ViewTrait::Borrow) => of(&["Borrowed"]),
+        StdTrait::View(ViewTrait::AsMut) => of(&["Lent"]),
         StdTrait::View(ViewTrait::BorrowMut) => Erasure {
-            types: &["Lent"],
             members: &[ErasedMember {
                 name: "Bound0",
                 runtime: "ErasedBorrowMutBorrow",
                 types: &["Borrowed"],
             }],
+            ..of(&["Lent"])
         },
         StdTrait::DerefMut => Erasure {
-            types: &["Lent"],
             members: &[ErasedMember {
                 name: "Bound0",
                 runtime: "ErasedDerefMutDeref",
                 types: &["Target"],
             }],
+            ..of(&["Lent"])
         },
-        StdTrait::Index => Erasure {
-            types: &["Idx", "Output"],
-            members: &[],
-        },
+        StdTrait::Index => of(&["Idx", "Output"]),
         StdTrait::IndexMut => Erasure {
-            types: &["Idx", "Lent"],
             members: &[ErasedMember {
                 name: "Bound0",
                 runtime: "ErasedIndexMutIndex",
                 types: &["Output"],
             }],
+            ..of(&["Idx", "Lent"])
         },
+        StdTrait::Iterator => Erasure {
+            fixed: &[&["Item"]],
+            ..of(&["Item"])
+        },
+        StdTrait::DoubleEndedIterator => DOUBLE_ENDED,
+        StdTrait::ExactSizeIterator => EXACT_SIZE,
+        StdTrait::IntoIterator => Erasure {
+            types: &["Item", "IntoIter"],
+            members: &[ErasedMember {
+                name: "IntoIterBound0",
+                runtime: "ErasedIntoIteratorIterator",
+                types: &[],
+            }],
+            fixed: &[&["Item"]],
+            open: &["IntoIter"],
+            iterated: None,
+        },
+        StdTrait::Extend | StdTrait::FromIterator | StdTrait::Sum | StdTrait::Product => ITEMS,
         StdTrait::Error => Erasure {
-            types: &[],
             members: &[
                 ErasedMember {
                     name: "Bound0",
@@ -183,6 +236,7 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
                     types: &[],
                 },
             ],
+            ..PLAIN
         },
         StdTrait::Binary(
             BinaryOp::Eq | BinaryOp::Ne | BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge,
@@ -190,14 +244,6 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
         | StdTrait::Assign(
             BinaryOp::Eq | BinaryOp::Ne | BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge,
         )
-        | StdTrait::Iterator
-        | StdTrait::DoubleEndedIterator
-        | StdTrait::ExactSizeIterator
-        | StdTrait::IntoIterator
-        | StdTrait::FromIterator
-        | StdTrait::Extend
-        | StdTrait::Sum
-        | StdTrait::Product
         | StdTrait::Future
         | StdTrait::Hasher
         | StdTrait::BuildHasher

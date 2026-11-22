@@ -343,26 +343,40 @@ impl SwiftCodegen<'_> {
                 .find(|(known, _)| known == name)
                 .map(|(_, trait_id)| *trait_id);
             let (conforms, mut declared, opened_as) = match (trait_id, trait_id.and_then(erasure)) {
-                (Some(_), Some(shape)) => {
-                    let found = |wanted: &str| {
-                        member_fixed
+                (Some(trait_id), Some(shape)) => {
+                    // What the protocol fixes of the witness, by its path from it.
+                    let fixed_at = |path: &[&str]| {
+                        let wanted = path
                             .iter()
-                            .find(|(known, _)| known == wanted)
-                            .map_or_else(erased_value, |(_, ty)| ty.clone())
+                            .fold(base.clone(), |ty, name| ty.member(name, Vec::new()));
+                        clauses
+                            .iter()
+                            .find(|clause| clause.left == wanted)
+                            .map(|clause| expanded(&clause.right))
                     };
+                    if let Some(unmet) = shape.unmet(fixed_at) {
+                        return self.unsupported(
+                            Some(place),
+                            &format!(
+                                "a bound of an associated type generic over parameters of its own by a trait of the crate's whose protocol names a witness of `{trait_id:?}` {unmet}, reached through a type parameter"
+                            ),
+                        );
+                    }
+                    let found = |path: &[&str]| fixed_at(path).unwrap_or_else(erased_value);
                     let mut declared = vec![Declaration::TypeAlias {
                         name: "Value".to_owned(),
-                        ty: found("Value"),
+                        ty: found(&["Value"]),
                     }];
                     for name in shape.types {
                         declared.push(Declaration::TypeAlias {
                             name: (*name).to_owned(),
-                            ty: found(name),
+                            ty: found(&[name]),
                         });
                     }
                     for member in shape.members {
                         let mut arguments = vec![SwiftType::Conforming];
-                        arguments.extend(member.types.iter().map(|_| erased_value()));
+                        arguments
+                            .extend(member.types.iter().map(|name| found(&[member.name, name])));
                         declared.push(Declaration::TypeAlias {
                             name: member.name.to_owned(),
                             ty: SwiftType::Named {
