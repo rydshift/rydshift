@@ -75,6 +75,10 @@ bound of an associated type generic over parameters of its own, that declares bo
 a function of their records, which a use hands from its proof (`calls/records/own.rs`).
 Slice joining and concatenation similarly dispatch generic parts through their selected
 `Borrow<str>` or `Borrow<[T]>` record before calling the text or vector runtime operation.
+`AsRef<[T]>` of a vector's `IntoIter` and `Drain` and of a slice's `Iter` and `IterMut`, each an
+`ArrayIter`, is the elements it has left (`iter/viewed.ts`). The impl of every type by its `Into`,
+`TryFrom` and the `TryInto` that stands on it, is `Ok` of that `into`, as a record and as a direct
+call of a value no cast converts (`calls/records/conversions.rs`).
 Joining slices distinguishes a single-element separator from a slice separator, whose elements
 are cloned into the result in order.
 `ControlFlow` uses the runtime `Result` shape, with `Continue` as success and `Break` as

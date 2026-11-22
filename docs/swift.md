@@ -383,7 +383,9 @@ scope is an internal error. A trait impl's witness is generic at each one its re
 which a proof's site gives; a direct call carries those before the selected function's layouts
 and its trait method's requirements. The witness is also generic at the drop glue of each type
 parameter whose values it may drop (`DropGlue`, `drops/glues.rs`), as a protocol's requirement
-takes no more than its own, and at a type of each const parameter of its impl (`ConstValue`,
+takes no more than its own, and at that of what each of its bounds gives itself, which whoever
+names the witness hands, once for each bound however many of its other bounds reach the same
+type (`drops/projected/witnesses.rs`), and at a type of each const parameter of its impl (`ConstValue`,
 a caseless enum of the module per scalar or structural constant a proof names,
 `items/consts.rs`). Functions and a type's `_drop` take those kinds as metatypes, so a const
 parameter can be read, handed on to another witness, or handed to its destructor. What a trait method's own type parameters build that an impl's method or its default
@@ -803,7 +805,8 @@ parameter: the call hands the view's witness of each of its bounds, `Iterator`,
 `Debug` by that iterator's own impls (`iter/CrossedWitnesses.swift`), `Default` as the view of a
 new one the caller's impl makes, `AsRef<[T]>` as the elements the caller's impl views, each
 crossed as the code handing the view registered (a vector's `IntoIter` and `Drain` and a slice's
-`Iter` and `IterMut` view the elements they have left, `iter/ElementsViewed.swift`),
+`Iter` and `IterMut` view the elements they have left, a `Drain` as the any iterator Swift
+holds it as, `iter/ElementsViewed.swift`),
 `ToOwned` by the view's `Clone`, `Any` by the identity of the caller's type, and the conversions
 and borrows of itself and `IntoIterator`, which every type or iterator has, as at any type
 (`handed/iterated/standard.rs`); a marker has no witness, and no standard iterator meets another
@@ -850,7 +853,9 @@ type whose impl of one of its bounds is instantiated so is held as that impl hol
 handed the glue of that (`handed/selves.rs`), where a projection that type names, of what one of
 the impl's bounds gives, is the type the impl the call selects for that bound gives, and its glue
 the associated type's of the witness the impl's witness is instantiated at for it, and an object made of such an impl holds its value
-crossed so too. A box of a function, as a `dyn Fn` is held, crosses as the function; a
+crossed so too. A call of such an impl's method crosses what its types name of an associated
+type of the crate's, as a field of `Packed<I, C>` holds `C::Elem`, as the type the impl of the
+crate's the call's proof selects gives (`selected_normalized`, `handed/selves.rs`). A box of a function, as a `dyn Fn` is held, crosses as the function; a
 lock's poison and a failed send are made again around what they hold crossed; a join handle is a
 handle of the same thread whose join crosses what the thread gives; and a channel's end is a view
 of the caller's, which shares its counts and crosses each message back as it is sent and each it
@@ -886,7 +891,8 @@ gives; a conformer gives both of the value, and a crossed one gives the original
 itself (`ViewForm`, `objects/viewed.rs`). An object made of a value whose impl
 takes a parameter as a function is made at the impl's types, each type it fixes what the impl
 declares or, of a supertrait, what the impl of the supertrait the proof carries gives where its
-`Self` and arguments are the impl's (`made/members.rs`), of the value crossed to the impl (a
+`Self` and arguments are the impl's, or what the trait's declaration fixes where no proof carries
+that impl, as `trait Op: Fn(u8) -> u8` fixes `Output` (`made/members.rs`), of the value crossed to the impl (a
 copy where it is lent shared, a view of its place where the object owns it or lends it
 mutably), and crosses back to its maker's as an object given back does (`crossed/made.rs`), an
 object of the standard library's as one generic code gives back crosses. A method that takes
@@ -1045,7 +1051,8 @@ option is the option's `as_ref` or `as_mut` (`calls/numbers/shaped.rs`). A mutab
 A box of an iterator of the crate's is the runtime's `Boxed`, which forwards what Rust's
 `impl Iterator for Box<I>` forwards and takes the defaults over its `next` for the rest.
 Standard numeric `TryFrom` and `TryInto` calls are normalized to integer, character or
-`NonZero` conversions before Swift lowering; another operand pair is an internal IR error.
+`NonZero` conversions before Swift lowering. One of the impl of every type by its `Into` of
+another operand is that impl's witness (`TryFromByInto`, `calls/traits/conversions.rs`).
 B-tree ranges read both ends from the view and drop it before checking or searching,
 including when reading an end panics. Bounds of a type different from the stored key search the
 same tree shape after each stored key is viewed through its selected `Borrow` witness. A range's
