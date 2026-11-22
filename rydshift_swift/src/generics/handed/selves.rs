@@ -228,17 +228,19 @@ impl SwiftCodegen<'_> {
             self.error(span, "rydshift: a projection of a type's glue that is none");
             return None;
         };
+        // A projection of an associated type generic over parameters of its own names their
+        // arguments after the trait's, which no bound names.
+        let erased = self.erased_projection(trait_ref, associated);
+        let target = erased
+            .as_ref()
+            .map_or(trait_ref.as_ref(), |(_, trait_only, _)| trait_only);
         // The bound that proves it, itself or through its supertraits.
         let found = witnesses
             .iter()
             .zip(proofs)
             .find_map(|((bound, witness), proof)| {
-                let witness = self.user_supertrait_witness(
-                    bound,
-                    trait_ref,
-                    witness.clone(),
-                    &mut Vec::new(),
-                )?;
+                let witness =
+                    self.user_supertrait_witness(bound, target, witness.clone(), &mut Vec::new())?;
                 Some((witness, proved(proof, trait_ref)?))
             });
         let Some((witness, proof)) = found else {
@@ -257,7 +259,7 @@ impl SwiftCodegen<'_> {
         };
         // A value of an associated type generic over parameters of its own is `Any`, dropped by
         // the glue the impl's witness gives at the arguments the projection gives it.
-        if let Some((_, _, own)) = self.erased_projection(trait_ref, associated) {
+        if let Some((_, _, own)) = erased {
             let glue = self.erased_glue_of(trait_ref.trait_id, associated, witness, &own, span)?;
             return Some((erased_value(), glue));
         }
