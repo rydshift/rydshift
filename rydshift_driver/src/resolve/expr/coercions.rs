@@ -192,6 +192,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .fn_trait_kind_from_def_id(principal.def_id)
             .is_some()
         {
+            // An object of a trait with a callable supertrait made the function it is: an upcast
+            // through its vtable, which holds the function.
+            if let TyKind::Dynamic(source_predicates, ..) = concrete.kind()
+                && source_predicates.principal_def_id().is_some_and(|source| {
+                    self.resolver
+                        .tcx
+                        .fn_trait_kind_from_def_id(source)
+                        .is_none()
+                })
+            {
+                let selected = principal.with_self_ty(self.resolver.tcx, concrete);
+                return CoercionKind::TraitObjectUpcast {
+                    proof: Box::new(self.selected_proof(selected, span)),
+                };
+            }
             let Some(trait_id) = StdTrait::parse(&std_path(self.resolver.tcx, principal.def_id))
             else {
                 self.resolver.error(

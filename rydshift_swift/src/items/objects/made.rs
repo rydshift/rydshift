@@ -327,8 +327,9 @@ impl<'ir> Lowering<'ir, '_> {
             .module
             .object_namespace_type(symbol, Some(span))?
             .member(holder, arguments);
-        let made =
-            SwiftExpression::TypeName(conformer).call(vec![value, layout, made.glue.clone()]);
+        let mut arguments = vec![value, layout, made.glue.clone()];
+        arguments.extend(self.object_callables(symbol, made, object, span)?);
+        let made = SwiftExpression::TypeName(conformer).call(arguments);
         Some(SwiftExpression::Cast {
             value: Box::new(made),
             ty: self.module.object_type_of(object, Some(span))?,

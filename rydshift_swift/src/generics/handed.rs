@@ -236,6 +236,28 @@ impl<'ir> Lowering<'ir, '_> {
         // as `closure_held` says; one handed as a function it erases crosses as its `Owning`.
         let erased_params: Vec<&GenericParamId> =
             functions.iter().map(|function| &function.param).collect();
+        // An object whose trait has a function supertrait, handed where the callee takes a
+        // function, is the function it holds, behind the same pointer.
+        let mut held_functions = Vec::new();
+        for ((value, argument), declared) in
+            values.iter_mut().zip(argument_types).zip(&callee.params)
+        {
+            let function = if generic_position(declared, &erased_params) {
+                self.module.function_behind_object(argument, span)
+            } else {
+                None
+            };
+            if function.is_some() {
+                *value = self.object_function(value.clone(), argument, span)?;
+            }
+            held_functions.push(function);
+        }
+        let argument_types: Vec<&Type> = argument_types
+            .iter()
+            .zip(&held_functions)
+            .map(|(argument, function)| function.as_ref().unwrap_or(argument))
+            .collect();
+        let argument_types = &argument_types[..];
         for ((value, argument), declared) in
             values.iter_mut().zip(argument_types).zip(&callee.params)
         {

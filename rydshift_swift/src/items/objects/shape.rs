@@ -9,6 +9,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
+use super::callables::ObjectCallable;
 use super::standard_kinds::Standard;
 use crate::SwiftCodegen;
 use crate::drops::glues::drops_trait_parameter;
@@ -178,6 +179,8 @@ pub(crate) struct ObjectShape<'ir> {
     /// Whether the trait's protocol asks for no associated type or bound the object cannot name,
     /// so the object has a witness of the trait. Its omitted methods get unreachable bodies.
     pub(crate) complete: bool,
+    /// The supertraits of the function traits, whose function the object holds.
+    pub(crate) callables: Vec<ObjectCallable>,
 }
 
 fn is_self(ty: &Type) -> bool {
@@ -362,6 +365,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let supertraits::HeldSupertraits {
             supertraits,
             witnessed: witnessed_supertraits,
+            callables,
             formats,
             errors,
         } = self.held_supertraits(trait_item, &mut associated)?;
@@ -430,6 +434,7 @@ impl<'ir> SwiftCodegen<'ir> {
             formats,
             errors,
             complete,
+            callables,
         })
     }
 }

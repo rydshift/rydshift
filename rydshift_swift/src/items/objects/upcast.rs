@@ -28,6 +28,18 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // An object whose trait has a function supertrait is the function it holds, behind the
+        // same pointer.
+        if function_behind(ty) {
+            let value = self.value(operand, out)?;
+            let function = self.object_function(value, &operand.ty, span)?;
+            return match unpinned(ty) {
+                Type::Reference { mutable: true, .. } => {
+                    self.unwritten_reference(function, ty, span, out)
+                }
+                _ => Some(function),
+            };
+        }
         let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
             (&proof.source, &proof.trait_ref.self_ty)
         else {
@@ -193,5 +205,30 @@ impl<'ir> Lowering<'ir, '_> {
             )))]),
         }));
         Some(SwiftExpression::Name(name).call(vec![upcast]))
+    }
+}
+
+/// Whether `ty` is a function's object behind a reference, a box or a pin.
+fn function_behind(ty: &Type) -> bool {
+    match unpinned(ty) {
+        Type::Reference { pointee, .. } => matches!(**pointee, Type::Function { .. }),
+        Type::Std(StdType::Box, held) => matches!(held.first(), Some(Type::Function { .. })),
+        Type::Function { .. } => true,
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::TraitObject(_)
+        | Type::Host(_) => false,
     }
 }

@@ -8,6 +8,7 @@ use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
+use super::super::callables::{ObjectCallable, object_callable};
 use super::super::standard_kinds::Standard;
 use super::{Formatted, Inherited, ObjectAssociated, ObjectMember, ObjectSupertrait, ShapeRefusal};
 use crate::SwiftCodegen;
@@ -19,6 +20,8 @@ pub(super) struct HeldSupertraits {
     /// The supertraits whose impl the object's witness names: those of the crate's whose own
     /// object has a witness.
     pub(super) witnessed: Vec<TraitRef>,
+    /// The supertraits of the function traits, whose function the object holds.
+    pub(super) callables: Vec<ObjectCallable>,
     pub(super) formats: Vec<Formatted>,
     /// Whether `Error` is a supertrait, directly or through one of the crate's.
     pub(super) errors: bool,
@@ -98,10 +101,21 @@ impl SwiftCodegen<'_> {
         let mut held = HeldSupertraits {
             supertraits: Vec::new(),
             witnessed: Vec::new(),
+            callables: Vec::new(),
             formats: Vec::new(),
             errors: false,
         };
         for supertrait in &trait_item.supertraits {
+            if let Some(index) = trait_item
+                .generics
+                .bounds
+                .iter()
+                .position(|bound| bound == supertrait)
+                && let Some(callable) = object_callable(trait_item, supertrait, bound_member(index))
+            {
+                held.callables.push(callable);
+                continue;
+            }
             if !self.witnessed(supertrait) {
                 continue;
             }

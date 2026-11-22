@@ -313,7 +313,12 @@ library's, or one a trait of the crate's views the value as, is the object of a 
 trait by its runtime type's own upcast (`upcastRead`, `upcastDeref`, `upcastBorrow`,
 `upcastPartialEq`, `lang/StandardUpcasts.swift`). A `dyn BuildHasher` is the runtime's
 `DynBuildHasher` of the hasher it makes, whose impl is generic at that hasher's impl, which the
-vtable proof carries.
+vtable proof carries. A supertrait of the function traits is the function the value is, the
+`Owning` a `dyn Fn…` is, which each conformer keeps from where the object is made (handed the
+vtable shim's locations where it tracks its caller) and the object protocol gives
+(`items/objects/callables.rs`): a call of the object, its upcast to the function's object, which
+the driver makes a `TraitObjectUpcast`, and a borrow of it handed where generic code takes a
+function are that `Owning`.
 The object's witness is generic at the impl of each bound its trait declares on an associated
 type (`ObjectAssociatedBound<index>_<position>`, `shape/bounds.rs`), which the vtable proof carries
 in the order the trait declares them, at the types the object fixes; the witness of a supertrait

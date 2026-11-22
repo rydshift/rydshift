@@ -26,7 +26,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// code is handed, behind a trait object: its vtable's shim hands it the line of the trait's
     /// method. `value_ty` is the callable's type, or a box of or a borrow of it; an `Owning` of
     /// one keeps what it drops.
-    fn trait_object_callable(
+    pub(crate) fn trait_object_callable(
         &mut self,
         function: SwiftExpression,
         value_ty: &Type,

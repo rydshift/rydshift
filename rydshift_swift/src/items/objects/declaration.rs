@@ -23,6 +23,7 @@ use self::support::{
     ObjectIterator, any_requirement, counted_receiver, drop_implementation, drop_requirement,
     error_source_requirement, format_requirement, glue_type, iterator_requirement,
 };
+use super::callables::callable_requirement;
 use super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation, layout_requirement};
 use super::shape::{
     Formatted, Inherited, ObjectMethod, ObjectShape, fixing, inherited_object, opened_object,
@@ -283,6 +284,19 @@ impl<'ir> SwiftCodegen<'ir> {
         {
             members.push(Declaration::Function(error_source_requirement()));
         }
+        for callable in &shape.callables {
+            let function = fixing(&callable.function, shape.symbol, &shape.associated, opened);
+            members.push(Declaration::Function(SwiftFunction {
+                name: callable_requirement(trait_name, &callable.witness),
+                is_static: false,
+                generics: Vec::new(),
+                params: Vec::new(),
+                throws: None,
+                output: self.swift_type(&function, Some(place))?,
+                requirements: Vec::new(),
+                body: None,
+            }));
+        }
         for supertrait in &shape.supertraits {
             if let Inherited::Standard(standard) = supertrait.inherited {
                 members.push(Declaration::Function(self.viewed_requirement_declaration(
@@ -369,6 +383,23 @@ impl<'ir> SwiftCodegen<'ir> {
                 ],
             },
         ];
+        // The function of each function supertrait, which the object is made with.
+        for callable in self.reached_callables(shape, opened, place)? {
+            let ty = self.swift_type(&callable.function, Some(place))?;
+            members.push(Declaration::Stored {
+                name: callable.field(),
+                ty: ty.clone(),
+            });
+            for member in &mut members {
+                if let Declaration::Initializer { params, body } = member {
+                    params.push(param(&callable.field(), ty.clone()));
+                    body.push(Statement::Assign {
+                        target: Expression::SelfValue.member(&callable.field()),
+                        value: Expression::name(&callable.field()),
+                    });
+                }
+            }
+        }
         for associated in &shape.associated {
             let ty = associated
                 .witness_path

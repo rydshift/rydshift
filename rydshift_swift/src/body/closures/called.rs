@@ -50,6 +50,17 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             borrowed
         };
+        // An object whose trait has a function supertrait is called as the function it holds.
+        if self.module.holds_callable(&called.ty, span) {
+            let value = self.value(called, out)?;
+            let function = self.object_function(value, &called.ty, span)?;
+            let function = self.spill(function, out);
+            let arguments = self.operands(arguments.iter(), out)?;
+            // The function an object holds takes no location: one that tracks its caller was
+            // handed the vtable shim's when the object was made.
+            self.caller_consumed |= caller.is_some();
+            return self.owning_call(function, arguments, receiver, output, span, out);
+        }
         if let Type::Parameter(param) = called.ty.peel_references()
             && !self.module.is_erased(param)
         {
@@ -136,6 +147,20 @@ impl<'ir> Lowering<'ir, '_> {
             };
             return Some(function.call(arguments).tried());
         }
+        self.owning_call(function, arguments, receiver, output, span, out)
+    }
+
+    /// A call of `function`, an `Owning`, with `arguments`: one that consumes it drops what it
+    /// still holds when the call ends, however it ends.
+    fn owning_call(
+        &mut self,
+        function: SwiftExpression,
+        arguments: Vec<SwiftExpression>,
+        receiver: CallReceiver,
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         if receiver == CallReceiver::Borrowed {
             return Some(function.member("call").call(arguments).tried());
         }

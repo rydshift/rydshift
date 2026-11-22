@@ -1,6 +1,7 @@
 //! The members of a trait object's conformer: the vtable's methods, each calling the impl's.
 
-use super::super::shape::{Inherited, ObjectMethod, ObjectShape, inherited_object};
+use super::super::callables::{callable_field, callable_requirement};
+use super::super::shape::{Inherited, ObjectMethod, ObjectShape, fixing, inherited_object};
 use super::support::{
     any_implementation, counted_receiver, error_source_implementation, format_implementation,
     receiver,
@@ -55,6 +56,31 @@ impl<'ir> SwiftCodegen<'ir> {
                 conformer,
                 &trait_name,
             )?));
+        }
+        // The function of a function supertrait is the one the conformer was made with.
+        for callable in &shape.callables {
+            let function = fixing(
+                &callable.function,
+                shape.symbol,
+                &shape.associated,
+                conformer.opened,
+            );
+            let name = callable_requirement(&trait_name, &callable.witness);
+            if !seen.insert(name.clone()) {
+                continue;
+            }
+            members.push(Declaration::Function(SwiftFunction {
+                name,
+                is_static: false,
+                generics: Vec::new(),
+                params: Vec::new(),
+                throws: None,
+                output: self.swift_type(&function, Some(place))?,
+                requirements: Vec::new(),
+                body: Some(vec![Statement::Return(Some(
+                    Expression::SelfValue.member(&callable_field(&trait_name, &callable.witness)),
+                ))]),
+            }));
         }
         for formatted in &shape.formats {
             if !seen.insert(format_method_name(*formatted).to_owned()) {

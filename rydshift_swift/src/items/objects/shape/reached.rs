@@ -56,6 +56,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.object_shape(symbol).is_ok_and(|shape| {
             !shape.methods.is_empty()
                 || !shape.formats.is_empty()
+                || !shape.callables.is_empty()
                 || shape
                     .supertraits
                     .iter()
