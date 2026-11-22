@@ -41,7 +41,7 @@ public struct VecGrowth: Sendable {
 
 /// `RawVec`'s cap, where it is known: unknown where the vector's elements' layout is, or where
 /// it was collected in place of a vector whose was.
-typealias Cap = Swift.UInt?
+@usableFromInline typealias Cap = Swift.UInt?
 
 /// The buffer a vector's `IntoIter` holds: what its vector grew by, and its cap.
 struct VecBuffer {
@@ -109,7 +109,7 @@ extension VecGrowth {
     }
 
     /// `RawVec::grow_one`, as a push grows a full buffer.
-    func grownByOne(_ cap: Cap, _ len: Swift.UInt) -> Cap {
+    @usableFromInline func grownByOne(_ cap: Cap, _ len: Swift.UInt) -> Cap {
         guard let element, let held = cap else { return cap }
         let full = element.isZeroSized ? len == Swift.UInt.max : len == held
         return full ? amortized(cap, len, 1) : cap

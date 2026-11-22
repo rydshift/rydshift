@@ -3,15 +3,44 @@
 /// which Rust never reaches again through the place it moved from, so a `&mut` of a vector is
 /// the vector itself.
 public final class Vec<T> {
-    public var elements: [T]
-    /// What its capacity grows by, and `RawVec`'s cap (`Capacity.swift`).
-    var growth: VecGrowth
-    var cap: Cap
+    @usableFromInline var storedElements: [T]
+    @usableFromInline var storedGrowth: VecGrowth
+    @usableFromInline var storedCap: Cap
+    /// Where the vector is a view of another's place (`placed`): what makes each of its changes
+    /// that vector's too, however the change ends. Any other vector holds none, and a change of
+    /// it costs only the test of this, which a loop of changes makes once (`Placing.swift`).
+    @usableFromInline let placing: Placing<Vec<T>>?
 
-    init(elements: [T], growth: VecGrowth, cap: Cap) {
-        self.elements = elements
-        self.growth = growth
-        self.cap = cap
+    @inlinable public var elements: [T] {
+        _read { yield storedElements }
+        _modify {
+            defer { placing?.written(self) }
+            yield &storedElements
+        }
+    }
+
+    /// What its capacity grows by, and `RawVec`'s cap (`Capacity.swift`).
+    var growth: VecGrowth {
+        _read { yield storedGrowth }
+        _modify {
+            defer { placing?.written(self) }
+            yield &storedGrowth
+        }
+    }
+
+    var cap: Cap {
+        _read { yield storedCap }
+        _modify {
+            defer { placing?.written(self) }
+            yield &storedCap
+        }
+    }
+
+    init(elements: [T], growth: VecGrowth, cap: Cap, placing: Placing<Vec<T>>? = nil) {
+        storedElements = elements
+        storedGrowth = growth
+        storedCap = cap
+        self.placing = placing
     }
 
     /// A vector of `elements` as long as its capacity: an array's, a boxed slice's.
@@ -26,8 +55,34 @@ public final class Vec<T> {
 
     /// The vector as generic code on the other side of a call holds it: each element as that
     /// side holds the element's type, in a buffer of the same capacity and growth.
+    /// A view of another's place crossed back is that vector, which holds each of its changes.
     public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> Vec<Crossed> {
-        Vec<Crossed>(elements: try elements.map(each), growth: growth, cap: cap)
+        if let source = placing?.source as? Vec<Crossed> { return source }
+        return Vec<Crossed>(elements: try storedElements.map(each), growth: storedGrowth, cap: storedCap)
+    }
+
+    /// The vector as the other side of a call holds it, where both reach it as one place: a view
+    /// each of whose changes, made back by `back`, is made this vector's too, in place. An element
+    /// a change puts in the view is made back a value of this vector's, and the view then holds
+    /// one made `toward` of it, as of each it held: an object of the runtime's the view's caller
+    /// puts in it and changes after is a view of this one's too.
+    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> Vec<Other> {
+        if let source = placing?.source as? Vec<Other> { return source }
+        let writing = Placing(source: self) { [self] (changed: Vec<Other>) in
+            take(changed.storedElements.map(back), changed.storedGrowth, changed.storedCap)
+            changed.storedElements = storedElements.map(toward)
+        }
+        return Vec<Other>(
+            elements: storedElements.map(toward), growth: storedGrowth, cap: storedCap,
+            placing: writing)
+    }
+
+    /// What a view of the vector's place holds, as one change of it.
+    func take(_ elements: [T], _ growth: VecGrowth, _ cap: Cap) {
+        storedElements = elements
+        storedGrowth = growth
+        storedCap = cap
+        placing?.written(self)
     }
 
     /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds
@@ -145,17 +200,22 @@ public final class Vec<T> {
         other.elements.removeAll()
     }
 
-    public func push(_ value: T) {
-        growOne()
-        elements.append(value)
+    /// `push`, `pop` and `clear`, inlined, change the stored parts, and a view's source once.
+    @inlinable public func push(_ value: T) {
+        storedCap = storedGrowth.grownByOne(storedCap, Swift.UInt(storedElements.count))
+        storedElements.append(value)
+        placing?.written(self)
     }
 
-    public func pop() -> T? {
-        elements.popLast()
+    @inlinable public func pop() -> T? {
+        let popped = storedElements.popLast()
+        placing?.written(self)
+        return popped
     }
 
-    public func clear() {
-        elements.removeAll(keepingCapacity: true)
+    @inlinable public func clear() {
+        storedElements.removeAll(keepingCapacity: true)
+        placing?.written(self)
     }
 
     /// `Vec::clear` of elements with glue: each dropped in order, as `truncate(0)` drops them.
