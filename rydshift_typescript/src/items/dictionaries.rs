@@ -4,6 +4,7 @@ mod associated;
 mod iterator_types;
 mod objects;
 mod place_records;
+mod record_vtables;
 mod std_records;
 mod std_vtables;
 
@@ -144,6 +145,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 )]),
                 self.dyn_runtime_members(),
             ])),
+            // Its record by name, of a reader it erases, and a buffered reader's that of `Read`,
+            // which its own holds too.
+            // Of a reader and a hasher, their records over the value they erase.
+            TraitId::Std(
+                held @ (StdTrait::IoRead
+                | StdTrait::BufRead
+                | StdTrait::Seek
+                | StdTrait::Hasher
+                | StdTrait::BuildHasher),
+            ) => self.record_object_vtable_type(object, held),
             // An object of auto traits alone is only dropped.
             TraitId::Std(held) if held.object_only_holds() => Some(self.dyn_runtime_members()),
             // A comparison's, a dereference's, an index's, a view's or `ToString`'s.

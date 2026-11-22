@@ -3,7 +3,7 @@
 //! hands them over.
 
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
-use rydshift_ir::item::RequirementCaller;
+use rydshift_ir::item::{RequirementCaller, Trait, TraitMethod};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -175,6 +175,28 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .collect(),
         }
+    }
+
+    /// What `method` of `trait_item`, called through a trait object, takes for the generics it
+    /// declares itself, in the order a call hands them: the records of its own bounds, its
+    /// layouts, its caller's location and its codecs, at the types `written` puts in, which the
+    /// object fixes.
+    pub(crate) fn object_method_generic_params(
+        &self,
+        trait_item: &Trait,
+        method: &TraitMethod,
+        written: &dyn Fn(&Type) -> Type,
+    ) -> Vec<JsParam<'a>> {
+        self.member_generics(
+            &method.generics,
+            &|own_bound| own_bound.map_types(written),
+            trait_item.generics.bounds.len(),
+            Self::glue_parameter_count(&trait_item.generics),
+            &self.required_layouts(method.symbol),
+            method.caller,
+        )
+        .with_codecs(self.required_codecs(method.symbol, written), &self.js)
+        .into_params()
     }
 
     /// Each own type parameter of a method that stands for a callable, with its signature. The

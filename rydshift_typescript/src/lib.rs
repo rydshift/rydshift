@@ -288,6 +288,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// Whether types are being written for the inside of a fat pointer, where a trait object
     /// is the concrete value.
     erase_dyn: Cell<bool>,
+    /// The trait objects whose vtable's type is being written, which a record in it takes as
+    /// whatever value the object was made of.
+    erased_objects: RefCell<Vec<Type>>,
     /// Whether a pattern binds for a guard, which borrows what it binds until it passes, so the
     /// binding owns nothing to drop yet.
     guarded_bindings: Cell<bool>,
@@ -370,6 +373,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             block_temporaries: RefCell::default(),
             root_temporary_holders: RefCell::default(),
             erase_dyn: Cell::new(false),
+            erased_objects: RefCell::default(),
             guarded_bindings: Cell::new(false),
             expanding_records: RefCell::default(),
             beside: Cell::new(false),

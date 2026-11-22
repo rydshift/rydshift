@@ -2,6 +2,7 @@
 //! `Self` is an object of it, or of the standard library's, of an object of it or of a trait it
 //! is a supertrait of.
 
+mod associated;
 mod forwarding;
 mod never_called;
 

@@ -4,6 +4,9 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::Trait;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
@@ -64,37 +67,35 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitId::User(symbol) => {
                     self.user_dyn_dictionary_type(symbol, &inherited, associated)
                 }
-                TraitId::Std(_) => {
-                    let bound = TraitRef {
-                        trait_id: supertrait.trait_id,
-                        self_ty: Type::TraitObject(Box::new(TraitObject {
-                            trait_id: TraitId::User(trait_item.symbol),
-                            arguments: arguments.to_vec(),
-                            associated: associated.to_vec(),
-                        })),
-                        arguments: inherited.clone(),
-                    };
-                    let before = self.projections.borrow().clone();
-                    for projection in self.dictionary_projections(&bound) {
-                        let Type::Projection {
-                            associated: ref id, ..
-                        } = projection
-                        else {
-                            continue;
-                        };
-                        if let Some((_, value)) = associated.iter().find(|(named, _)| named == id) {
-                            self.projections
-                                .borrow_mut()
-                                .insert(projection, value.clone());
-                        }
-                    }
-                    let outer = self.erase_dyn.replace(true);
-                    let record = self.std_dictionary_type(&bound);
-                    self.erase_dyn.set(outer);
-                    *self.projections.borrow_mut() = before;
-                    record
-                }
+                TraitId::Std(_) => self.std_dyn_supertrait_type(
+                    trait_item,
+                    arguments,
+                    associated,
+                    supertrait.trait_id,
+                    &inherited,
+                ),
             };
+            // What a supertrait of the standard library's stands on, the object's vtable holds
+            // beside it, as an impl's record does.
+            if let TraitId::Std(held) = supertrait.trait_id {
+                for (implied, implied_arguments) in std_supertraits(held, &inherited) {
+                    let implied = TraitId::Std(implied);
+                    if seen.contains(&implied) {
+                        continue;
+                    }
+                    seen.push(implied);
+                    let record = self.std_dyn_supertrait_type(
+                        trait_item,
+                        arguments,
+                        associated,
+                        implied,
+                        &implied_arguments,
+                    );
+                    if let Some(name) = self.vtable_member(implied, span) {
+                        keyed.push((name, record, true));
+                    }
+                }
+            }
             if let Some(name) = self.vtable_member(supertrait.trait_id, span) {
                 keyed.push((name, record, true));
             }
@@ -187,24 +188,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .collect();
                 // What a method with bounds of its own is handed for them, as the record of the
                 // impl the object was made of takes it, at the types the object fixes.
-                let own = self
-                    .member_generics(
-                        &method.generics,
-                        &|own_bound| TraitRef {
-                            trait_id: own_bound.trait_id,
-                            self_ty: known(&own_bound.self_ty),
-                            arguments: own_bound.arguments.iter().map(known).collect(),
-                        },
-                        trait_item.generics.bounds.len(),
-                        Self::glue_parameter_count(&trait_item.generics),
-                        &self.required_layouts(method.symbol),
-                        method.caller,
-                    )
-                    .with_codecs(
-                        self.required_codecs(method.symbol, &|ty| known(ty)),
-                        &self.js,
-                    );
-                params.extend(own.into_params());
+                params.extend(self.object_method_generic_params(trait_item, method, &known));
                 Some(self.js.method_signature(
                     &value_case(&symbol.name),
                     Vec::new(),
@@ -264,5 +248,74 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ty_string(),
             ),
         ])
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// The record type the vtable of an object of `trait_item`, at `arguments` and fixing
+    /// `associated`, holds of its supertrait `trait_id` of the standard library's at `inherited`.
+    fn std_dyn_supertrait_type(
+        &self,
+        trait_item: &Trait,
+        arguments: &[Type],
+        associated: &[(AssociatedTypeId, Type)],
+        trait_id: TraitId,
+        inherited: &[Type],
+    ) -> TSType<'a> {
+        let bound = TraitRef {
+            trait_id,
+            self_ty: Type::TraitObject(Box::new(TraitObject {
+                trait_id: TraitId::User(trait_item.symbol),
+                arguments: arguments.to_vec(),
+                associated: associated.to_vec(),
+            })),
+            arguments: inherited.to_vec(),
+        };
+        let before = self.projections.borrow().clone();
+        for projection in self.dictionary_projections(&bound) {
+            let Type::Projection {
+                associated: ref id, ..
+            } = projection
+            else {
+                continue;
+            };
+            if let Some((_, value)) = associated.iter().find(|(named, _)| named == id) {
+                self.projections
+                    .borrow_mut()
+                    .insert(projection, value.clone());
+            }
+        }
+        // The object itself, which its vtable's records take, is erased; every other type,
+        // another trait's object among them, is written as it is.
+        self.erased_objects.borrow_mut().push(bound.self_ty.clone());
+        let record = self.std_dictionary_type(&bound);
+        let _erased = self.erased_objects.borrow_mut().pop();
+        *self.projections.borrow_mut() = before;
+        record
+    }
+}
+
+/// What the standard library's trait `held`, at `arguments`, stands on that has a record: the
+/// supertraits whose records its impl's record holds beside its own.
+fn std_supertraits(held: StdTrait, arguments: &[Type]) -> Vec<(StdTrait, Vec<Type>)> {
+    if held == StdTrait::DoubleEndedIterator || held == StdTrait::ExactSizeIterator {
+        vec![(StdTrait::Iterator, Vec::new())]
+    } else if held == StdTrait::View(ViewTrait::BorrowMut) {
+        vec![(StdTrait::View(ViewTrait::Borrow), arguments.to_vec())]
+    } else if held == StdTrait::DerefMut {
+        vec![(StdTrait::Deref, Vec::new())]
+    } else if held == StdTrait::IndexMut {
+        vec![(StdTrait::Index, arguments.to_vec())]
+    } else if held == StdTrait::BufRead {
+        vec![(StdTrait::IoRead, Vec::new())]
+    } else if held == StdTrait::PartialOrd {
+        vec![(StdTrait::PartialEq, arguments.to_vec())]
+    } else if held == StdTrait::Error {
+        vec![
+            (StdTrait::Fmt(FmtTrait::Debug), Vec::new()),
+            (StdTrait::Fmt(FmtTrait::Display), Vec::new()),
+        ]
+    } else {
+        Vec::new()
     }
 }

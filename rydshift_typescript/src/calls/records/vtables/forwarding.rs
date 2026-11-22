@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
+use crate::calls::records::members::runtime_bound;
 use crate::items::substitutions::substitute_trait_type;
 use crate::js::Param as JsParam;
 use crate::names::value_case;
@@ -234,7 +235,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             }
             let name = value_case(&self.krate.symbols.get(method.symbol)?.name);
-            let params: Vec<JsParam<'a>> = method
+            let mut params: Vec<JsParam<'a>> = method
                 .params
                 .iter()
                 .enumerate()
@@ -244,6 +245,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     optional: false,
                 })
                 .collect();
+            // What the method takes for its own bounds, and the caller's location, handed on.
+            params.extend(
+                self.object_method_generic_params(declaration, method, &|ty| {
+                    substitute_trait_type(ty, declaration, trait_ref)
+                }),
+            );
             let receiver_name = params.first()?.name.clone();
             let receiver = || js.ident(&receiver_name);
             let mut holder = js.member(receiver(), DynField::Vtable.as_str());
@@ -261,6 +268,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let call = js.call(js.member(holder, &name), arguments);
             members.push((name, js.typed_arrow_expr(&[], params, Some(output), call)));
         }
+        members.extend(self.object_associated_members(declaration, trait_ref, vtable, span)?);
         for supertrait in &declaration.supertraits {
             // A formatting supertrait's record forwards to the one the vtable holds by name.
             if let TraitId::Std(StdTrait::Fmt(_)) = supertrait.trait_id {
@@ -281,11 +289,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 ));
                 continue;
             }
-            if !matches!(supertrait.trait_id, TraitId::User(_)) {
-                continue;
-            }
             let selected =
                 supertrait.map_types(|ty| substitute_trait_type(ty, declaration, trait_ref));
+            // Any other of the standard library's with a record is the object's, which its
+            // vtable holds by name.
+            if let TraitId::Std(_) = supertrait.trait_id {
+                if !runtime_bound(supertrait.trait_id) {
+                    continue;
+                }
+                let mut held = vtable.clone();
+                held.trait_ref = selected;
+                members.push((
+                    self.trait_record_member(supertrait.trait_id, span)?,
+                    self.vtable_record(&held, &[supertrait.trait_id], span)?,
+                ));
+                continue;
+            }
             let path: Vec<TraitId> = steps.iter().copied().chain([supertrait.trait_id]).collect();
             members.push((
                 self.trait_record_member(supertrait.trait_id, span)?,

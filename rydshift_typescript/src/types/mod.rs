@@ -139,6 +139,11 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
         let peeled = pointee.peel_references();
+        // The hasher a `BuildHasher` makes is the runtime's `Hasher`, an object a borrow
+        // reaches directly, as the record of `Hash` takes it.
+        if held_as_runtime_hasher(peeled) {
+            return false;
+        }
         let callable = matches!(peeled, Type::Parameter(parameter)
             if self.callable_parameters.borrow().contains_key(parameter));
         let iterator = match peeled {
@@ -226,6 +231,12 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// Whether types are written where a trait object is whatever value it was made of: inside a
+    /// fat pointer, or in the type of an object's vtable.
+    pub(crate) fn erasing_objects(&self) -> bool {
+        self.erase_dyn.get() || !self.erased_objects.borrow().is_empty()
+    }
+
     pub fn ts_type(&self, ty: &Type) -> TSType<'a> {
         let js = &self.js;
         // A trait object behind a runtime wrapper: the vtable travels with the outermost
@@ -233,6 +244,9 @@ impl<'a> TsCodegen<'_, 'a> {
         if !self.erase_dyn.get()
             && let Some(object) = self.fat_tail(ty)
         {
+            if self.erased_objects.borrow().contains(&object) {
+                return js.ty_unknown();
+            }
             let vtable = if let Type::TraitObject(object) = &object {
                 self.dyn_vtable_type(object)
             } else {
@@ -357,7 +371,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             // Inside the wrappers of a fat pointer the value is the concrete one.
-            Type::TraitObject(_) if self.erase_dyn.get() => js.ty_unknown(),
+            Type::TraitObject(_)
+                if self.erase_dyn.get() || self.erased_objects.borrow().contains(ty) =>
+            {
+                js.ty_unknown()
+            }
             Type::TraitObject(object) => match self.dyn_vtable_type(object) {
                 // An object whose trait has a function supertrait holds the function it is.
                 Some(vtable) => match self.callable_object_function(ty) {

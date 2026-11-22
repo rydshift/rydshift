@@ -51,6 +51,16 @@ impl<'a> TsCodegen<'_, 'a> {
             optional: false,
         }];
         params.extend(located.then(|| self.location_param()));
+        // In an object's vtable the method checks its value bivariantly, and so holds the
+        // record of whatever type the object was made of.
+        if self.erasing_objects() {
+            return self.js.ty_literal(vec![self.js.method_signature(
+                method.as_str(),
+                Vec::new(),
+                params,
+                self.compile_type(output),
+            )]);
+        }
         self.js.ty_object(vec![(
             method.as_str().to_string(),
             self.js.ty_function(params, self.compile_type(output)),

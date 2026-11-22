@@ -49,7 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // its iterator bivariantly and so holds the record of whatever type the object was made
         // of; elsewhere a member is a function of the iterator's own type. One an impl may leave
         // out is the method's type, which a record that writes it `undefined` meets too.
-        let erased = self.erase_dyn.get();
+        let erased = self.erasing_objects();
         let member =
             |name: &str, params: Vec<JsParam<'a>>, output: TSType<'a>, optional: bool| match (
                 erased, optional,
@@ -246,26 +246,28 @@ impl<'a> TsCodegen<'_, 'a> {
         output: &Type,
     ) -> TSType<'a> {
         // A method, which a record of a concrete iterator meets as the record of an object's
-        // iterator, as a record's method of `Iterator` does.
+        // iterator, as a record's method of `Iterator` does. One an impl may leave out is the
+        // method's type, which a record that writes it `undefined` meets too.
         let params = vec![JsParam {
             name: RecordParameter::Iterator.as_str().to_string(),
             ty: Some(self.compile_type(iterator)),
             optional: false,
         }];
         let member = method.as_str();
+        let stepping =
+            self.js
+                .method_signature(member, Vec::new(), params, self.compile_type(output));
         self.js.ty_literal(vec![match method {
-            IteratorRecordMethod::Len => self.js.optional_method_signature(
+            IteratorRecordMethod::Len => self.js.optional_property_signature(
                 member,
-                Vec::new(),
-                params,
-                self.compile_type(output),
+                self.js.ty_indexed(
+                    self.js.ty_literal(vec![stepping]),
+                    self.js.ty_string_literal(member),
+                ),
             ),
             IteratorRecordMethod::Next
             | IteratorRecordMethod::SizeHint
-            | IteratorRecordMethod::NextBack => {
-                self.js
-                    .method_signature(member, Vec::new(), params, self.compile_type(output))
-            }
+            | IteratorRecordMethod::NextBack => stepping,
         }])
     }
 }

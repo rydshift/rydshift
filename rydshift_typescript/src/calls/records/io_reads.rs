@@ -3,6 +3,7 @@
 //! a box's or a `&mut`'s the record of what it reaches.
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -410,6 +411,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             ));
         }
-        Some(js.object(properties))
+        // A buffered reader's record holds that of `Read`, its supertrait, the object's too.
+        if held == TraitRecordMember::BufRead {
+            let mut read = bound.clone();
+            read.trait_ref.trait_id = TraitId::Std(StdTrait::IoRead);
+            properties.push((
+                TraitRecordMember::IoRead.as_str().to_string(),
+                self.io_read_vtable_record(&read)?,
+            ));
+        }
+        // Its type gives each operand its own.
+        Some(JsExpression::new_ts_satisfies_expression(
+            SPAN,
+            js.object(properties),
+            self.std_dictionary_type(&bound.trait_ref),
+            js,
+        ))
     }
 }

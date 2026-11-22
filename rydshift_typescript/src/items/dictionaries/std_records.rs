@@ -41,7 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
             params.extend(located.then(|| self.location_param()));
             // A method, which checks its operands bivariantly, where a vtable erases the object's
             // type: it holds the record of whatever type the object was made of.
-            if self.erase_dyn.get() {
+            if self.erasing_objects() {
                 return self.js.ty_literal(vec![self.js.method_signature(
                     method.as_str(),
                     Vec::new(),
