@@ -11,10 +11,9 @@
 //! view's.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::Type;
 
 use super::IMPL;
 use super::members::impl_member;
@@ -23,11 +22,14 @@ use crate::drops::glues::VALUE;
 use crate::generics::handed::iterated::View;
 use crate::generics::own_bound;
 use crate::paths;
-use crate::swift::{Declaration, Generic, Type as SwiftType};
+use crate::swift::{Declaration, Generic, Requirement, Type as SwiftType};
 use crate::witnesses::associated::bound_member;
 
+mod crossable;
 mod members;
 
+pub(crate) use crossable::Crossable;
+use crossable::in_forwarder;
 use members::{SOURCE, viewed_member};
 
 /// The generic parameters of a view's forwarder beside the caller's witness and its iterator:
@@ -46,14 +48,6 @@ fn seen_name(name: &str) -> String {
     format!("Seen_{name}")
 }
 
-/// A member of a trait's protocol a view's forwarder crosses: a type parameter or an associated
-/// type of the trait with no bound of its own, which generic code may hold otherwise than the
-/// caller's impl does.
-pub(crate) enum Crossable {
-    Parameter(usize, GenericParamId),
-    Associated(AssociatedTypeId),
-}
-
 impl<'ir> SwiftCodegen<'ir> {
     /// The witness at `view` of the trait of the crate's `symbol`, met by `caller`, the caller's
     /// impl: the module's forwarder of its views.
@@ -64,7 +58,7 @@ impl<'ir> SwiftCodegen<'ir> {
         symbol: SymbolId,
         caller: SwiftType,
         view: &View,
-        seen: &[Option<SwiftType>],
+        (seen, seen_bounds): (&[Option<SwiftType>], &[Option<SwiftType>]),
         place: SpanId,
     ) -> Option<SwiftType> {
         let Some(trait_item) = self.context.index.trait_item(symbol) else {
@@ -88,82 +82,16 @@ impl<'ir> SwiftCodegen<'ir> {
                     .unwrap_or_else(|| caller.clone().member(name, Vec::new())),
             );
         }
+        for (position, (name, _)) in self.view_crossed_bounds(trait_item).iter().enumerate() {
+            arguments.push(
+                seen_bounds
+                    .get(position)
+                    .cloned()
+                    .flatten()
+                    .unwrap_or_else(|| caller.clone().member(name, Vec::new())),
+            );
+        }
         Some(SwiftType::Named { path, arguments })
-    }
-
-    /// The members of `trait_item`'s protocol a view's forwarder crosses, by their names in it:
-    /// its type parameters, then its associated types, that no bound of the trait's bounds.
-    pub(crate) fn view_crossed_members(&self, trait_item: &Trait) -> Vec<(String, Crossable)> {
-        let bounded = |param: &GenericParamId| {
-            trait_item
-                .generics
-                .bounds
-                .iter()
-                .any(|bound| bound.self_ty == Type::Parameter(param.clone()))
-        };
-        let mut crossed = Vec::new();
-        for (position, param) in trait_item
-            .generics
-            .params
-            .iter()
-            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
-            .enumerate()
-        {
-            if !bounded(&param.id) {
-                crossed.push((
-                    self.trait_parameter_name(trait_item, &param.id),
-                    Crossable::Parameter(position, param.id.clone()),
-                ));
-            }
-        }
-        for declared in &trait_item.associated_types {
-            if declared.bounds.is_empty()
-                && !declared.has_own_generics
-                && let Some(name) = self.associated_name(&declared.id)
-            {
-                crossed.push((name, Crossable::Associated(declared.id.clone())));
-            }
-        }
-        crossed
-    }
-
-    /// What generic code holds each member `view_crossed_members` names of the trait `bound`, a bound
-    /// on `Self` of `trait_item`, a trait of the crate's, as, inside the forwarder of views of
-    /// `trait_item`: the forwarder's own of a parameter of `trait_item` it crosses that `bound`
-    /// hands it, and the impl's otherwise.
-    fn supertrait_seen(&self, trait_item: &Trait, bound: &TraitRef) -> Vec<Option<SwiftType>> {
-        let TraitId::User(symbol) = bound.trait_id else {
-            return Vec::new();
-        };
-        let Some(supertrait) = self.context.index.trait_item(symbol) else {
-            return Vec::new();
-        };
-        let own = self.view_crossed_members(trait_item);
-        let seen_of = |ty: &Type| {
-            own.iter().find_map(|(name, member)| match member {
-                Crossable::Parameter(_, param) if *ty == Type::Parameter(param.clone()) => {
-                    Some(SwiftType::named(&seen_name(name), &[]))
-                }
-                Crossable::Parameter(..) | Crossable::Associated(_) => None,
-            })
-        };
-        self.view_crossed_members(supertrait)
-            .iter()
-            .map(|(_, member)| match member {
-                Crossable::Parameter(position, _) => {
-                    bound.arguments.get(*position).and_then(seen_of)
-                }
-                Crossable::Associated(id) => trait_item
-                    .generics
-                    .projections
-                    .iter()
-                    .find(|equality| {
-                        matches!(&equality.projection, Type::Projection { trait_ref, associated }
-                            if **trait_ref == *bound && associated == id)
-                    })
-                    .and_then(|equality| seen_of(&equality.value)),
-            })
-            .collect()
     }
 
     /// The index of the module's forwarder of views of the trait `symbol`, declared the first time
@@ -230,6 +158,11 @@ impl<'ir> SwiftCodegen<'ir> {
             .into_iter()
             .map(|(name, _)| name)
             .collect();
+        let crossed_bounds: Vec<String> = self
+            .view_crossed_bounds(trait_item)
+            .into_iter()
+            .map(|(name, _)| name)
+            .collect();
         let mut forwarded = Vec::new();
         for member in &members {
             match member {
@@ -247,7 +180,9 @@ impl<'ir> SwiftCodegen<'ir> {
                         ty: view.held.clone(),
                     });
                 }
-                Declaration::AssociatedType { name, .. } if crossed.contains(name) => {
+                Declaration::AssociatedType { name, .. }
+                    if crossed.contains(name) || crossed_bounds.contains(name) =>
+                {
                     forwarded.push(Declaration::TypeAlias {
                         name: name.clone(),
                         ty: SwiftType::named(&seen_name(name), &[]),
@@ -272,7 +207,7 @@ impl<'ir> SwiftCodegen<'ir> {
                             &view,
                             bound,
                             &impl_member(name),
-                            &self.supertrait_seen(trait_item, bound),
+                            (&self.supertrait_seen(trait_item, bound), &[]),
                             place,
                         )?,
                         None => impl_member(name),
@@ -333,15 +268,70 @@ impl<'ir> SwiftCodegen<'ir> {
                 conforms: None,
             },
         ];
-        generics.extend(crossed.iter().map(|name| Generic {
-            name: seen_name(name),
-            conforms: None,
-        }));
+        // Each crossed member is a generic parameter asked what the protocol asks of the member,
+        // of the forwarder's types.
+        let declared: Vec<&String> = members
+            .iter()
+            .filter_map(|member| {
+                if let Declaration::AssociatedType { name, .. } = member {
+                    Some(name)
+                } else {
+                    None
+                }
+            })
+            .collect();
+        let of_forwarder = |ty: &SwiftType| {
+            in_forwarder(ty, &|member: &str| {
+                if member == VALUE {
+                    Some(view.held.clone())
+                } else if crossed
+                    .iter()
+                    .chain(&crossed_bounds)
+                    .any(|known| known == member)
+                {
+                    Some(SwiftType::named(&seen_name(member), &[]))
+                } else if declared.iter().any(|known| *known == member) {
+                    Some(impl_member(member))
+                } else {
+                    None
+                }
+            })
+        };
+        let mut requirements = Vec::new();
+        for member_name in crossed.iter().chain(&crossed_bounds) {
+            let asked = members.iter().find_map(|member| {
+                if let Declaration::AssociatedType {
+                    name: declared,
+                    conforms,
+                    requirements: asked,
+                    ..
+                } = member
+                    && declared == member_name
+                {
+                    Some((conforms, asked))
+                } else {
+                    None
+                }
+            });
+            let (conforms, asked) = match asked {
+                Some((conforms, asked)) => (conforms.clone(), asked.as_slice()),
+                None => (None, &[][..]),
+            };
+            generics.push(Generic {
+                name: seen_name(member_name),
+                conforms: conforms.as_ref().map(of_forwarder),
+            });
+            requirements.extend(asked.iter().map(|requirement| Requirement {
+                left: of_forwarder(&requirement.left),
+                relation: requirement.relation.clone(),
+                right: of_forwarder(&requirement.right),
+            }));
+        }
         Some(Declaration::Witness {
             name,
             generics,
             conforms: vec![protocol],
-            requirements: Vec::new(),
+            requirements,
             members: forwarded,
         })
     }

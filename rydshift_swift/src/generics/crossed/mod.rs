@@ -39,6 +39,7 @@ use crate::types::{mutable_reference_is_object, runtime_future_output, substitut
 use views::Remade;
 
 /// The type parameters a callee takes as `Owning`, and what a call instantiates its generics at.
+#[derive(Clone)]
 pub(crate) struct Instantiation {
     pub(super) owning: Vec<GenericParamId>,
     pub(super) erased: Vec<Erased>,
@@ -60,6 +61,7 @@ pub(crate) struct Instantiation {
 
 /// A type parameter whose values the callee holds as another type of its own, and the glue that
 /// drops one.
+#[derive(Clone)]
 pub(crate) struct StandIn {
     pub(crate) param: GenericParamId,
     pub(crate) held: Held,
@@ -67,6 +69,7 @@ pub(crate) struct StandIn {
 }
 
 /// What a callee holds a value of a type parameter it holds as another type as.
+#[derive(Clone)]
 pub(crate) enum Held {
     /// The runtime's view of the iterator handed for a parameter bound as an iterator of `item`,
     /// which the callee holds otherwise: each item crossed as it is given, every step the

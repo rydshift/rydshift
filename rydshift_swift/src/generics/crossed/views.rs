@@ -9,7 +9,7 @@
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::{Held, Instantiation, Toward};
 use crate::body::Lowering;
@@ -81,14 +81,27 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let fixed = generics
+        let fixed: Vec<(&AssociatedTypeId, &Type)> = generics
             .iter()
             .flat_map(|held| &held.projections)
-            .filter(|equality| {
-                matches!(&equality.projection, Type::Projection { trait_ref, .. } if **trait_ref == *bound)
+            .filter_map(|equality| {
+                if let Type::Projection {
+                    trait_ref,
+                    associated,
+                } = &equality.projection
+                    && **trait_ref == *bound
+                {
+                    Some((associated, &equality.value))
+                } else {
+                    None
+                }
             })
-            .map(|equality| &equality.value);
-        let named: Vec<&Type> = bound.arguments.iter().chain(fixed).collect();
+            .collect();
+        let named: Vec<&Type> = bound
+            .arguments
+            .iter()
+            .chain(fixed.iter().map(|(_, value)| *value))
+            .collect();
         for ty in named {
             if !self.module.held_otherwise(ty, instantiation) {
                 continue;
@@ -127,7 +140,90 @@ impl Lowering<'_, '_> {
                 out.push(self.registration(&implementation.self_ty, &within, toward, span)?);
             }
         }
+        // Each type the bound names that the callee holds otherwise crosses to and from what the
+        // impl holds it as, which the impl's witness names it as, through the caller's.
+        let Some(trait_ref) = implementation.trait_ref.as_ref() else {
+            self.module
+                .error(span, "rydshift: a trait impl without its trait");
+            return None;
+        };
+        let mut matched: Vec<(&Type, &Type)> =
+            bound.arguments.iter().zip(&trait_ref.arguments).collect();
+        for (id, value) in &fixed {
+            let Some(declared) = implementation
+                .associated_types
+                .iter()
+                .find(|declared| declared.id == **id)
+            else {
+                self.module.error(
+                    span,
+                    "rydshift: a trait impl without an associated type its trait declares",
+                );
+                return None;
+            };
+            matched.push((value, &declared.ty));
+        }
+        for (ty, implemented) in matched {
+            if !self.module.held_otherwise(ty, instantiation) {
+                continue;
+            }
+            for toward in [Toward::Callee, Toward::Caller] {
+                out.push(self.composed_registration(
+                    (ty, instantiation),
+                    (implemented, &within),
+                    toward,
+                    span,
+                )?);
+            }
+        }
         Some(())
+    }
+
+    /// The registration of what crosses a value of `ty`, a type of `instantiation`'s callee,
+    /// between the callee and the impl that holds it as `implemented`, of `within`'s terms,
+    /// through the caller: toward the impl where `toward` is the caller, back where it is the
+    /// callee.
+    fn composed_registration(
+        &mut self,
+        (ty, instantiation): (&Type, &Instantiation),
+        (implemented, within): (&Type, &Instantiation),
+        toward: Toward,
+        span: SpanId,
+    ) -> Option<Statement> {
+        let (held, _) = self.sides(ty, instantiation, Toward::Caller, span)?;
+        let (_, impl_held) = self.sides(implemented, within, Toward::Callee, span)?;
+        let (first, second, from, to) = match toward {
+            Toward::Caller => (
+                self.placed_crossing(ty, instantiation, Toward::Caller, span)?,
+                self.placed_crossing(implemented, within, Toward::Callee, span)?,
+                held,
+                impl_held,
+            ),
+            Toward::Callee => (
+                self.placed_crossing(implemented, within, Toward::Caller, span)?,
+                self.placed_crossing(ty, instantiation, Toward::Callee, span)?,
+                impl_held,
+                held,
+            ),
+        };
+        let name = self.fresh("crossing");
+        let composed = SwiftExpression::Closure {
+            params: vec![(name.clone(), from.clone())],
+            throws: None,
+            output: to.clone(),
+            body: vec![Statement::Return(Some(
+                second.call(vec![first.call(vec![SwiftExpression::name(&name)])]),
+            ))],
+        };
+        Some(Statement::Expression(
+            SwiftExpression::TypeName(Runtime::Viewed(Viewed::CrossedViews).ty(Vec::new()))
+                .member("register")
+                .call(vec![
+                    SwiftExpression::Metatype(from),
+                    SwiftExpression::Metatype(to),
+                    composed,
+                ]),
+        ))
     }
 
     /// The registration of what crosses a value of `declared` toward `toward`, by the types it

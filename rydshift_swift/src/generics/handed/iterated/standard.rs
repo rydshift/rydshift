@@ -45,7 +45,7 @@ impl SwiftCodegen<'_> {
         &self,
         view: &View,
         (standard, bound): (StdTrait, &TraitRef),
-        caller: &SwiftType,
+        (caller, seen): (&SwiftType, &[Option<SwiftType>]),
         span: SpanId,
     ) -> Option<SwiftType> {
         let held = || view.held.clone();
@@ -93,11 +93,16 @@ impl SwiftCodegen<'_> {
                     self.error(span, UNMET);
                     return None;
                 }
+                // What the callee holds the elements as, which `forwarded.rs` gives.
+                let Some(Some(element)) = seen.first() else {
+                    self.error(span, UNMET);
+                    return None;
+                };
                 Runtime::Viewed(Viewed::CrossedAsRef).ty(vec![
                     caller.clone(),
                     view.source.clone(),
-                    view.source_item.clone(),
                     view.item.clone(),
+                    element.clone(),
                 ])
             }
             // `impl<T: Clone> ToOwned for T`, which clones by the caller's iterator's `Clone`.
@@ -196,8 +201,9 @@ impl SwiftCodegen<'_> {
     }
 }
 
-/// Whether `trait_id` is a trait whose witness at a view `standard_view_witness` writes.
-pub(super) fn standard_view(trait_id: TraitId) -> bool {
+/// Whether `trait_id` is a trait whose witness at a view `standard_view_witness` writes without
+/// anything the code handing the view registers: all but `AsRef<[T]>`, whose elements cross.
+pub(super) fn unregistered_view(trait_id: TraitId) -> bool {
     matches!(
         trait_id,
         TraitId::Std(
@@ -205,7 +211,7 @@ pub(super) fn standard_view(trait_id: TraitId) -> bool {
                 | StdTrait::Into
                 | StdTrait::TryFrom
                 | StdTrait::TryInto
-                | StdTrait::View(ViewTrait::Borrow | ViewTrait::BorrowMut | ViewTrait::AsRef)
+                | StdTrait::View(ViewTrait::Borrow | ViewTrait::BorrowMut)
                 | StdTrait::IntoIterator
                 | StdTrait::ToOwned
                 | StdTrait::Any
