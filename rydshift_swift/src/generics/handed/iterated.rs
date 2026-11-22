@@ -5,7 +5,6 @@
 //! bound and the glue of the parameter the call hands, or an impl's witness is instantiated at,
 //! are that class's.
 
-use rydshift_ir::body::ObjectProofs;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
 use rydshift_ir::item::Impl;
@@ -21,7 +20,7 @@ use super::selves::held_glues;
 use super::{Callee, Handed};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::items::traits::forwarder::viewed::ObjectInstance;
+use crate::items::traits::forwarder::viewed::ForwardedInstances;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::yielded;
@@ -57,7 +56,7 @@ pub(crate) struct Iterated {
 pub(crate) struct Seen<'seen> {
     pub(crate) members: &'seen [Option<SwiftType>],
     pub(crate) bounds: &'seen [Option<SwiftType>],
-    pub(crate) objects: Option<&'seen [ObjectInstance]>,
+    pub(crate) objects: Option<&'seen ForwardedInstances>,
 }
 
 /// The Swift types of the runtime's view of a caller's iterator: the caller's iterator, what it
@@ -288,7 +287,7 @@ impl SwiftCodegen<'_> {
     /// form, where it hands one.
     pub(crate) fn crossing_view_witness(
         &self,
-        (iterated, objects): (&[Iterated], Option<&[ObjectProofs]>),
+        iterated: &[Iterated],
         (bound, caller, proof): (&TraitRef, &SwiftType, Option<&Proof>),
         handed: &dyn Fn(&TraitRef) -> Option<SwiftType>,
         span: SpanId,
@@ -306,7 +305,7 @@ impl SwiftCodegen<'_> {
         {
             Some(forwarded) => self
                 .forwarded_view_witness(
-                    (iterated, objects),
+                    iterated,
                     (&crossed.view, forwarded),
                     (caller, proof),
                     handed,
@@ -357,11 +356,10 @@ impl SwiftCodegen<'_> {
     }
 
     /// `witnesses`, those a call hands for `bounds` by `proofs`, one of each bound that bears a
-    /// proof, each at the view where it is of a parameter handed one among `iterated`, crossing
-    /// the objects `objects`, those of the calling body, prove the methods of.
+    /// proof, each at the view where it is of a parameter handed one among `iterated`.
     pub(crate) fn crossed_iterator_witnesses(
         &self,
-        (iterated, objects): (&[Iterated], &[ObjectProofs]),
+        iterated: &[Iterated],
         (bounds, proofs): (&[&TraitRef], &[Proof]),
         witnesses: &mut [SwiftExpression],
         span: SpanId,
@@ -388,7 +386,7 @@ impl SwiftCodegen<'_> {
                 }
             })
             .collect();
-        let viewed = self.viewed_witnesses((iterated, Some(objects)), &handed, &originals, span)?;
+        let viewed = self.viewed_witnesses(iterated, &handed, &originals, span)?;
         for (witness, viewed) in witnesses.iter_mut().zip(viewed) {
             if let Some(viewed) = viewed {
                 *witness = SwiftExpression::Metatype(viewed);

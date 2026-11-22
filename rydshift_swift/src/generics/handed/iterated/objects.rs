@@ -1,15 +1,19 @@
-//! What the code handing a view instantiates a view's forwarder at for each trait object it
-//! crosses whose methods have bounds of their own (`forwarder/viewed/objects.rs`): the methods
-//! vacant in the vtable of the object at the caller's types, which the driver proves of each
-//! object a requirement of a callee's bound names (`Body::objects`), and the witness of each
-//! slot of the conformer at the original's form, toward the impl at the callee's and toward
-//! generic code at the impl's, each from the proofs of the method's bounds there.
+//! What the code handing a view instantiates a view's forwarder at for each trait object it, or
+//! the forwarder of one of its supertraits, crosses whose methods have bounds of their own
+//! (`forwarder/viewed/objects.rs`): the methods vacant in the vtable of the object at the caller's
+//! types, which the proof of the bound carries of each object its trait's methods name
+//! (`Proof::objects`), and the witness of each slot of the conformer at the original's form,
+//! toward the impl at the callee's and toward generic code at the impl's, each from the proofs of
+//! the method's bounds there. Where the impl holds the type a bound bounds otherwise than the
+//! caller, its witness is the caller's reached through the crossing the code handing the view
+//! registered of the two forms (`iter/ConvertedWitnesses.swift`).
 
 use rydshift_ir::body::ObjectProofs;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
@@ -20,7 +24,10 @@ use super::{Seen, View};
 use crate::SwiftCodegen;
 use crate::generics::proofs::Taken;
 use crate::items::objects::{Slot, SlotKind};
-use crate::items::traits::forwarder::viewed::ObjectInstance;
+use crate::items::traits::forwarder::viewed::{
+    ForwardedInstances, ObjectInstance, supertrait_terms,
+};
+use crate::runtime::{Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 use crate::witnesses::Witnessed;
 
@@ -31,6 +38,20 @@ const UNGATHERED: &str = "rydshift: a view of an iterator handed without the pro
 /// What a slot of a crossed conformer is written at a side whose forms are other than the
 /// caller's.
 const OTHERWISE: &str = "a trait object a requirement of a trait of the crate's takes or gives whose method has a bound of its own on a type holding a closure or an iterator of closures inside another, or by a trait of the crate's, as the bound of a type parameter generic code takes an iterator of a closure for";
+
+/// The runtime's witness of `trait_id` at a form of a type the caller holds otherwise, through
+/// the caller's impl, where it has one.
+fn converted_witness(trait_id: TraitId) -> Option<Viewed> {
+    if trait_id == TraitId::Std(StdTrait::Clone) {
+        Some(Viewed::ConvertedClone)
+    } else if trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) {
+        Some(Viewed::ConvertedDebug)
+    } else if trait_id == TraitId::Std(StdTrait::Default) {
+        Some(Viewed::ConvertedDefault)
+    } else {
+        None
+    }
+}
 
 /// `object` with each type it holds `at` gives it.
 fn object_at(object: &TraitObject, at: &dyn Fn(&Type) -> Type) -> TraitObject {
@@ -113,46 +134,66 @@ enum Held<'side> {
         view: &'side View,
     },
     /// As an impl that takes some of its parameters as functions holds them.
-    Impl(Instantiation),
+    Impl(Box<ImplHeld>),
+}
+
+/// How an impl that takes some of its parameters as functions holds its types: as `within`
+/// does, its own type, `self_ty`, as `form`.
+struct ImplHeld {
+    within: Instantiation,
+    self_ty: Type,
+    form: SwiftType,
 }
 
 impl SwiftCodegen<'_> {
-    /// What the forwarder of views of `trait_item` is instantiated at for each object it
-    /// crosses, of `forwarded`'s bound, a bound of a parameter handed `view`, proved by `proof` at
-    /// the caller's types, from `objects`, the proofs of the methods of the objects the body
-    /// handing the view holds, where it knows them.
+    /// What the forwarder of views of `trait_item` is instantiated at for each object it and the
+    /// forwarders of its supertraits cross, of `forwarded`'s bound, a bound of a parameter handed
+    /// `view`, proved by `proof` at the caller's types.
     pub(super) fn object_instances(
         &self,
         trait_item: &Trait,
         (forwarded, view): (&Forwarded, &View),
-        (proof, objects): (Option<&Proof>, Option<&[ObjectProofs]>),
+        proof: Option<&Proof>,
         span: SpanId,
-    ) -> Option<Vec<ObjectInstance>> {
+    ) -> Option<ForwardedInstances> {
+        let fixed: Vec<_> = forwarded
+            .callee
+            .fixed
+            .iter()
+            .map(|(id, ty)| (id, ty))
+            .collect();
+        let to_callee = |ty: &Type| at_callee(ty, trait_item, &forwarded.bound, &fixed);
+        self.instances_at(trait_item, (forwarded, view), proof, &to_callee, span)
+    }
+
+    /// The same of `trait_item`, a trait whose terms `to_callee` writes at the callee's, proved by
+    /// `proof`.
+    fn instances_at(
+        &self,
+        trait_item: &Trait,
+        (forwarded, view): (&Forwarded, &View),
+        proof: Option<&Proof>,
+        to_callee: &dyn Fn(&Type) -> Type,
+        span: SpanId,
+    ) -> Option<ForwardedInstances> {
         let callee = &forwarded.callee;
-        let fixed: Vec<_> = callee.fixed.iter().map(|(id, ty)| (id, ty)).collect();
-        let mut instances = Vec::new();
+        let mut own = Vec::new();
         for object in self.forwarded_objects(trait_item) {
             let TraitId::User(symbol) = object.trait_id else {
-                instances.push(ObjectInstance::default());
+                own.push(ObjectInstance::default());
                 continue;
             };
             if !self.object_bounded(object.trait_id) {
-                instances.push(ObjectInstance::default());
+                own.push(ObjectInstance::default());
                 continue;
             }
-            let Some(objects) = objects else {
-                return self.unsupported(
-                    Some(span),
-                    "a bound of an impl's parameter by a trait of the crate's whose requirement takes or gives a trait object whose methods have bounds of their own, as the bound of a type parameter generic code takes an iterator of a closure for",
-                );
-            };
-            let at_callee_object = object_at(&object, &|ty| {
-                at_callee(ty, trait_item, &forwarded.bound, &fixed)
-            });
+            let at_callee_object = object_at(&object, to_callee);
             let at_caller = object_at(&at_callee_object, &|ty| {
                 callee.instantiation.instantiated(ty)
             });
-            let Some(entry) = objects.iter().find(|held| held.object == at_caller) else {
+            let Some(entry) =
+                proof.and_then(|proof| proof.objects.iter().find(|held| held.object == at_caller))
+            else {
                 self.error(span, UNGATHERED);
                 return None;
             };
@@ -174,9 +215,34 @@ impl SwiftCodegen<'_> {
                     written.push(self.slot_witness(slot, entry, side, span)?);
                 }
             }
-            instances.push(ObjectInstance { vacant, slots });
+            own.push(ObjectInstance { vacant, slots });
         }
-        Some(instances)
+        let mut supertraits = Vec::new();
+        for (_, bound) in self.forwarded_supertraits(trait_item) {
+            let TraitId::User(symbol) = bound.trait_id else {
+                continue;
+            };
+            let Some(supertrait) = self.context.index.trait_item(symbol) else {
+                self.error(span, "rydshift: a trait the crate does not have");
+                return None;
+            };
+            let inherited = proof.and_then(|proof| {
+                proof
+                    .supertraits
+                    .iter()
+                    .find(|held| held.trait_ref.trait_id == bound.trait_id)
+            });
+            let at_callee =
+                |ty: &Type| to_callee(&supertrait_terms(ty, (trait_item, supertrait), bound));
+            supertraits.push(self.instances_at(
+                supertrait,
+                (forwarded, view),
+                inherited,
+                &at_callee,
+                span,
+            )?);
+        }
+        Some(ForwardedInstances { own, supertraits })
     }
 
     /// The side the original of an object the impl that `proof` selects gives is of: at the
@@ -205,7 +271,11 @@ impl SwiftCodegen<'_> {
             match self.impl_instantiation(implementation, types, span)? {
                 Some((within, _)) => SlotSide {
                     object: object_at(object, &|ty| at_impl(ty, trait_item, implementation)),
-                    held: Held::Impl(within),
+                    held: Held::Impl(Box::new(ImplHeld {
+                        form: self.callee_type(&implementation.self_ty, &within, span)?,
+                        self_ty: implementation.self_ty.clone(),
+                        within,
+                    })),
                 },
                 None => alike(),
             },
@@ -303,7 +373,7 @@ impl SwiftCodegen<'_> {
                     .any(|parameter| Type::Parameter(parameter.clone()) == forwarded.bound.self_ty)
                     || self.held_otherwise(ty, &forwarded.callee.instantiation)
             }
-            Held::Impl(within) => self.held_otherwise(ty, within),
+            Held::Impl(held) => self.held_otherwise(ty, &held.within),
         }
     }
 
@@ -365,7 +435,21 @@ impl SwiftCodegen<'_> {
                 }
                 self.unsupported(Some(span), OTHERWISE)
             }
-            Held::Impl(within) => {
+            Held::Impl(held) => {
+                let ImplHeld {
+                    within,
+                    self_ty,
+                    form,
+                } = held.as_ref();
+                // The impl's own type, which the code handing the view registered the crossing
+                // of each way, by the caller's impl through that crossing.
+                if on.self_ty == *self_ty
+                    && on.arguments.is_empty()
+                    && let Some(converted) = converted_witness(on.trait_id)
+                {
+                    let caller = self.witness_type(proof, span)?;
+                    return Some(Runtime::Viewed(converted).ty(vec![caller, form.clone()]));
+                }
                 if let Type::Parameter(param) = &on.self_ty
                     && functional
                     && within.erased.iter().any(|erased| erased.param == *param)

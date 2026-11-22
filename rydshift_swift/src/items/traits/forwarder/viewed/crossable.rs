@@ -82,6 +82,62 @@ pub(crate) enum Crossable {
     Associated(AssociatedTypeId),
 }
 
+/// `ty`, of `supertrait`'s terms, in `trait_item`'s, of which `bound` is the bound on `Self` by
+/// `supertrait`: each parameter what `bound` hands it, and each associated type of `Self` what
+/// `trait_item` fixes it at.
+pub(crate) fn supertrait_terms(
+    ty: &Type,
+    (trait_item, supertrait): (&Trait, &Trait),
+    bound: &TraitRef,
+) -> Type {
+    let params: Vec<&GenericParamId> = supertrait
+        .generics
+        .params
+        .iter()
+        .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+        .map(|param| &param.id)
+        .collect();
+    ty.replaced(&|part| match part {
+        Type::Parameter(parameter) if !parameter.is_self => params
+            .iter()
+            .position(|param| *param == parameter)
+            .and_then(|position| bound.arguments.get(position))
+            .cloned(),
+        Type::Projection {
+            trait_ref,
+            associated,
+        } if matches!(&trait_ref.self_ty, Type::Parameter(parameter) if parameter.is_self) => {
+            trait_item
+                .generics
+                .projections
+                .iter()
+                .find(|equality| {
+                    matches!(&equality.projection, Type::Projection { trait_ref, associated: fixed }
+                            if **trait_ref == *bound && fixed == associated)
+                })
+                .map(|equality| equality.value.clone())
+        }
+        Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Host(_) => None,
+    })
+}
+
 impl SwiftCodegen<'_> {
     /// The members of `trait_item`'s protocol a view's forwarder crosses, by their names in it:
     /// its type parameters, then its associated types.
@@ -203,56 +259,7 @@ impl SwiftCodegen<'_> {
         };
         let own = self.view_crossed_members(trait_item);
         let own_bounds = self.view_crossed_bounds(trait_item);
-        let params: Vec<&GenericParamId> = supertrait
-            .generics
-            .params
-            .iter()
-            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
-            .map(|param| &param.id)
-            .collect();
-        // A type of the supertrait's terms in `trait_item`'s: each parameter what `bound` hands
-        // it, and each associated type of `Self` what `trait_item` fixes it at.
-        let ours = |ty: &Type| {
-            ty.replaced(&|part| match part {
-                Type::Parameter(parameter) if !parameter.is_self => params
-                    .iter()
-                    .position(|param| *param == parameter)
-                    .and_then(|position| bound.arguments.get(position))
-                    .cloned(),
-                Type::Projection {
-                    trait_ref,
-                    associated,
-                } if matches!(&trait_ref.self_ty, Type::Parameter(parameter) if parameter.is_self) => {
-                    trait_item
-                        .generics
-                        .projections
-                        .iter()
-                        .find(|equality| {
-                            matches!(&equality.projection, Type::Projection { trait_ref, associated: fixed }
-                                if **trait_ref == *bound && fixed == associated)
-                        })
-                        .map(|equality| equality.value.clone())
-                }
-                Type::Parameter(_)
-                | Type::Projection { .. }
-                | Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Reference { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Adt(..)
-                | Type::Std(..)
-                | Type::Host(_) => None,
-            })
-        };
+        let ours = |ty: &Type| supertrait_terms(ty, (trait_item, supertrait), bound);
         // Whether `ty` names a parameter of `trait_item` its forwarder takes as its own.
         let names_seen = |ty: &Type| {
             let mut named = Vec::new();

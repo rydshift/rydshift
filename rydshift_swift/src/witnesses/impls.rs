@@ -148,7 +148,7 @@ impl SwiftCodegen<'_> {
         // A bound at a view whose forwarder takes the witness of another bound of the impl's
         // takes it as the impl's witness is instantiated at for that bound, at the view where
         // that bound is of a parameter handed one.
-        let viewed = self.viewed_witnesses((iterated, None), &handed, &callers, span)?;
+        let viewed = self.viewed_witnesses(iterated, &handed, &callers, span)?;
         let mut witnesses = Vec::new();
         for (((bound, _), caller), viewed) in handed.into_iter().zip(callers).zip(viewed) {
             if let Some(witness) = viewed.or(caller) {

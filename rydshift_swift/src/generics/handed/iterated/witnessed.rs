@@ -5,7 +5,6 @@
 //! callee's form, or, where none is, the one written at that form from the proof at the caller's
 //! types the bound's proof carries of it.
 
-use rydshift_ir::body::ObjectProofs;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::SpanId;
@@ -25,11 +24,10 @@ const UNPROVED: &str = "rydshift: a view of an iterator handed without the proof
 impl SwiftCodegen<'_> {
     /// The witness at the view of each of `handed`, the bounds a call hands a witness of with the
     /// proof of each, whose witnesses are `originals`, where it is of a parameter handed a view
-    /// among `iterated`. `objects` are the proofs of the methods of the objects the body handing
-    /// the views holds, where it is one.
+    /// among `iterated`.
     pub(crate) fn viewed_witnesses(
         &self,
-        (iterated, objects): (&[Iterated], Option<&[ObjectProofs]>),
+        iterated: &[Iterated],
         handed: &[(&TraitRef, Option<&Proof>)],
         originals: &[Option<SwiftType>],
         span: SpanId,
@@ -60,7 +58,7 @@ impl SwiftCodegen<'_> {
                     continue;
                 };
                 if let Some(witness) = self.crossing_view_witness(
-                    (iterated, objects),
+                    iterated,
                     (bound, caller, *proof),
                     &handed_for,
                     span,
@@ -86,7 +84,7 @@ impl SwiftCodegen<'_> {
     /// callee's form, the one `handed` gives where the call hands it.
     pub(super) fn forwarded_view_witness(
         &self,
-        (iterated, objects): (&[Iterated], Option<&[ObjectProofs]>),
+        iterated: &[Iterated],
         (view, forwarded): (&View, &Forwarded),
         (caller, proof): (&SwiftType, Option<&Proof>),
         handed: &dyn Fn(&TraitRef) -> Option<SwiftType>,
@@ -100,7 +98,7 @@ impl SwiftCodegen<'_> {
             };
             let witness = match handed(&member.bound) {
                 Some(witness) => witness,
-                None => self.member_witness((iterated, objects), member, proof, handed, span)?,
+                None => self.member_witness(iterated, member, proof, handed, span)?,
             };
             seen_bounds.push(Some(witness));
         }
@@ -110,12 +108,7 @@ impl SwiftCodegen<'_> {
                     self.error(span, "rydshift: a trait the crate does not have");
                     return None;
                 };
-                Some(self.object_instances(
-                    trait_item,
-                    (forwarded, view),
-                    (proof, objects),
-                    span,
-                )?)
+                Some(self.object_instances(trait_item, (forwarded, view), proof, span)?)
             }
             TraitId::Std(_) => None,
         };
@@ -126,7 +119,7 @@ impl SwiftCodegen<'_> {
             Seen {
                 members: &forwarded.seen,
                 bounds: &seen_bounds,
-                objects: instances.as_deref(),
+                objects: instances.as_ref(),
             },
             span,
         )
@@ -138,7 +131,7 @@ impl SwiftCodegen<'_> {
     /// call hands it for a bound of the callee's, and the view's witness of a bound of the view.
     fn member_witness(
         &self,
-        (iterated, objects): (&[Iterated], Option<&[ObjectProofs]>),
+        iterated: &[Iterated],
         member: &MemberBound,
         proof: Option<&Proof>,
         handed: &dyn Fn(&TraitRef) -> Option<SwiftType>,
@@ -193,7 +186,7 @@ impl SwiftCodegen<'_> {
                 };
                 let caller = self.witness_type(found, span)?;
                 self.forwarded_view_witness(
-                    (iterated, objects),
+                    iterated,
                     (&crossed.view, forwarded),
                     (&caller, Some(found)),
                     handed,

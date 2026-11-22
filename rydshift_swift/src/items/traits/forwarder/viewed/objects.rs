@@ -5,7 +5,8 @@
 //! closure crossing each value a requirement of it takes or gives, each crossed as the forwarder
 //! crosses it. The methods vacant in the object's vtable pick the conformer, and the witnesses
 //! of the bounds of their own of the others, toward either side, are generics of the forwarder
-//! the code handing the view writes (`generics/handed/iterated/objects.rs`).
+//! the code handing the view writes (`generics/handed/iterated/objects.rs`), as are those of the
+//! forwarder of each supertrait of the crate's, which the forwarder hands it.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::item::Trait;
@@ -107,7 +108,7 @@ fn names_parameter(object: &TraitObject) -> bool {
 
 /// `ty`, of a conformer's generics, with each of `names` the type it pairs with it, a member of
 /// one, `Witness.Value`, a member of that type.
-fn instantiated(ty: &SwiftType, names: &[(String, SwiftType)]) -> SwiftType {
+pub(super) fn instantiated(ty: &SwiftType, names: &[(String, SwiftType)]) -> SwiftType {
     in_forwarder(ty, &|name: &str| {
         names
             .iter()
@@ -204,7 +205,8 @@ impl SwiftCodegen<'_> {
     /// The objects the forwarder of views of `trait_item` crosses, each by the conformer of the
     /// methods `vacant` says are vacant in its vtable, with the forwarder's generics standing for
     /// their slots and what ties those to the types the conformer is made at, of the forwarder's
-    /// types as `of_forwarder` writes them. `leaves` are what the forwarder crosses.
+    /// types as `of_forwarder` writes them, and those generics as what each object is crossed
+    /// by. `leaves` are what the forwarder crosses.
     pub(super) fn forwarder_objects(
         &self,
         trait_item: &Trait,
@@ -212,10 +214,11 @@ impl SwiftCodegen<'_> {
         leaves: &dyn Leaves,
         of_forwarder: &dyn Fn(&SwiftType) -> SwiftType,
         place: SpanId,
-    ) -> Option<(Vec<ForwardedObject>, Vec<Generic>, Vec<Requirement>)> {
+    ) -> Option<ForwardedObjects> {
         let mut objects = Vec::new();
         let mut generics = Vec::new();
         let mut requirements = Vec::new();
+        let mut instances = Vec::new();
         for (index, object) in self.forwarded_objects(trait_item).into_iter().enumerate() {
             let TraitId::User(symbol) = object.trait_id else {
                 continue;
@@ -223,7 +226,7 @@ impl SwiftCodegen<'_> {
             let existential =
                 self.swift_type(&Type::TraitObject(Box::new(object.clone())), Some(place))?;
             let vacant = vacant.get(index).cloned().unwrap_or_default();
-            let crossing = self.crossed_object(symbol, vacant, place)?;
+            let crossing = self.crossed_object(symbol, vacant.clone(), place)?;
             let generic_side: Vec<SwiftType> = existential_arguments(&existential)
                 .iter()
                 .map(of_forwarder)
@@ -262,15 +265,28 @@ impl SwiftCodegen<'_> {
                     *held = named;
                 }
             }
+            instances.push(ObjectInstance {
+                vacant,
+                slots: slots.clone(),
+            });
             objects.push(ForwardedObject {
                 existential,
                 crossing,
                 slots,
             });
         }
-        Some((objects, generics, requirements))
+        Some((objects, generics, requirements, instances))
     }
 }
+
+/// The objects a forwarder crosses, its generics standing for their conformers' slots, what ties
+/// those to its types, and those generics as what each object is crossed by.
+pub(super) type ForwardedObjects = (
+    Vec<ForwardedObject>,
+    Vec<Generic>,
+    Vec<Requirement>,
+    Vec<ObjectInstance>,
+);
 
 /// `value`, an object of `ty`, the existential of a trait's object protocol as generic code writes
 /// it, crossed `toward` a side as the conformer `objects` hold of it, each value a requirement of

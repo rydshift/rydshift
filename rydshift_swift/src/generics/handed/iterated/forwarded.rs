@@ -21,8 +21,10 @@ use crate::items::traits::forwarder::viewed::Crossable;
 use crate::swift::Type as SwiftType;
 
 /// How deep the bounds of members a view's forwarder is instantiated at nest at most: a member
-/// that is the view itself is bounded by a trait whose own members are bounded in turn.
-const NESTED: usize = 4;
+/// that is the view itself is bounded by a trait whose own members are bounded in turn. A proof
+/// carries its members' proofs three deep, the driver's `MEMBER_DEPTH`, and the deepest of these
+/// asks one deeper than it nests.
+const NESTED: usize = 2;
 
 /// A bound of the crate's of a parameter handed a view, with what its forwarder is instantiated
 /// at.

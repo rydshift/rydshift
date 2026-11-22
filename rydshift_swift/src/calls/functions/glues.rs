@@ -167,12 +167,8 @@ impl Lowering<'_, '_> {
                 .count(),
         };
         let proofs = proofs.get(parent_proofs..).unwrap_or_default();
-        self.module.crossed_iterator_witnesses(
-            (iterated, &self.body.objects),
-            (&bounds, proofs),
-            witnesses,
-            span,
-        )?;
+        self.module
+            .crossed_iterator_witnesses(iterated, (&bounds, proofs), witnesses, span)?;
         match owner {
             Owner::Module | Owner::Inherent(_) => {
                 let params = parent

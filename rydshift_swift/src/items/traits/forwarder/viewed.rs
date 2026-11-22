@@ -29,11 +29,13 @@ use crate::witnesses::associated::bound_member;
 mod crossable;
 mod members;
 mod objects;
+mod slots;
 
-pub(crate) use crossable::Crossable;
 use crossable::in_forwarder;
-use members::{SOURCE, ViewLeaves, viewed_member};
+pub(crate) use crossable::{Crossable, supertrait_terms};
+use members::{SOURCE, viewed_member};
 pub(crate) use objects::ObjectInstance;
+pub(crate) use slots::{ForwardedInstances, Vacancies};
 
 /// The generic parameters of a view's forwarder beside the caller's witness and its iterator:
 /// what that iterator yields, and what the callee holds as its items.
@@ -42,7 +44,11 @@ const HELD_ITEM: &str = "HeldItem";
 
 /// What a forwarder of views is declared for: the trait, and the methods vacant in the vtable of
 /// each object it crosses, in the order `forwarded_objects` names them.
-pub(crate) type ViewForwarderKey = (SymbolId, Vec<Vec<SymbolId>>);
+pub(crate) type ViewForwarderKey = (SymbolId, Vacancies);
+
+/// What a forwarder of views meets where it crosses an object whose methods have bounds of their
+/// own and nothing says what crosses it: the proof of a bound carries what does.
+const UNPROVED_OBJECTS: &str = "rydshift: a forwarder of views crossing an object whose methods have bounds of their own, without the proofs of those bounds";
 
 /// The name of the module's forwarder of views it declared `index`th.
 fn forwarder_name(index: usize) -> String {
@@ -74,30 +80,20 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error(place, "rydshift: a trait the crate does not have");
             return None;
         };
-        let objects = self.forwarded_objects(trait_item);
-        let instances: Vec<ObjectInstance> = match seen.objects {
-            Some(instances) => instances.to_vec(),
+        let instances = match seen.objects {
+            Some(instances) => instances.clone(),
             None => {
                 // An object with methods bounded of their own is crossed by what the vtable of
-                // the object the caller's impl makes holds, which only the code handing the view
-                // knows.
-                if objects
-                    .iter()
-                    .any(|object| self.object_bounded(object.trait_id))
-                {
-                    return self.unsupported(
-                        Some(place),
-                        "a requirement of a supertrait of a trait of the crate's, or of a bound of an impl's parameter, that takes or gives a trait object whose methods have bounds of their own, as the bound of a type parameter generic code takes an iterator of a closure for",
-                    );
+                // the object the caller's impl makes holds, which only the proof of the bound
+                // carries.
+                if self.forwarder_bounded(trait_item) {
+                    self.error(place, UNPROVED_OBJECTS);
+                    return None;
                 }
-                objects.iter().map(|_| ObjectInstance::default()).collect()
+                self.unbounded_instances(trait_item)
             }
         };
-        let vacancies: Vec<Vec<SymbolId>> = instances
-            .iter()
-            .map(|instance| instance.vacant.clone())
-            .collect();
-        let index = self.view_forwarder_index((symbol, vacancies), place)?;
+        let index = self.view_forwarder_index((symbol, instances.vacancies()), place)?;
         let mut path = paths::namespace(self.module);
         path.push(forwarder_name(index));
         let mut arguments = vec![
@@ -106,10 +102,28 @@ impl<'ir> SwiftCodegen<'ir> {
             view.source_item.clone(),
             view.item.clone(),
         ];
+        arguments.extend(self.forwarder_seen_arguments(
+            trait_item,
+            &caller,
+            (seen.members, seen.bounds),
+        ));
+        arguments.extend(instances.slots());
+        Some(SwiftType::Named { path, arguments })
+    }
+
+    /// What the forwarder of views of `trait_item`, met by `caller`, is handed for each member
+    /// `view_crossed_members` names and each bound `view_crossed_bounds` names: what `seen` says,
+    /// and the caller's own where it says nothing.
+    pub(super) fn forwarder_seen_arguments(
+        &self,
+        trait_item: &Trait,
+        caller: &SwiftType,
+        (seen, seen_bounds): (&[Option<SwiftType>], &[Option<SwiftType>]),
+    ) -> Vec<SwiftType> {
+        let mut arguments = Vec::new();
         for (position, (name, _)) in self.view_crossed_members(trait_item).iter().enumerate() {
             arguments.push(
-                seen.members
-                    .get(position)
+                seen.get(position)
                     .cloned()
                     .flatten()
                     .unwrap_or_else(|| caller.clone().member(name, Vec::new())),
@@ -117,19 +131,14 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for (position, (name, _)) in self.view_crossed_bounds(trait_item).iter().enumerate() {
             arguments.push(
-                seen.bounds
+                seen_bounds
                     .get(position)
                     .cloned()
                     .flatten()
                     .unwrap_or_else(|| caller.clone().member(name, Vec::new())),
             );
         }
-        for instance in &instances {
-            for slots in &instance.slots {
-                arguments.extend(slots.iter().cloned());
-            }
-        }
-        Some(SwiftType::Named { path, arguments })
+        arguments
     }
 
     /// The index of the module's forwarder of views of the trait of `key`, crossing each object
@@ -188,7 +197,7 @@ impl<'ir> SwiftCodegen<'ir> {
         &self,
         trait_item: &'ir Trait,
         (protocol, name): (SwiftType, String),
-        (own, vacant): (usize, &[Vec<SymbolId>]),
+        (own, vacancies): (usize, &Vacancies),
         place: SpanId,
     ) -> Option<Declaration> {
         let members = self.protocol_requirements(trait_item, own, place)?;
@@ -236,14 +245,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             })
         };
-        // The objects a requirement takes or gives, each crossed by its conformer.
-        let leaves = ViewLeaves {
-            crossed: &crossed,
-            holder: None,
-            objects: &[],
-        };
-        let (objects, slot_generics, slot_requirements) =
-            self.forwarder_objects(trait_item, vacant, &leaves, &of_forwarder, place)?;
+        // The objects a requirement takes or gives, each crossed by its conformer, and the slots
+        // of the forwarders of its supertraits.
+        let slots = self.forwarder_slots(trait_item, vacancies, place)?;
+        let supertraits = self.forwarded_supertraits(trait_item);
         let mut forwarded = Vec::new();
         for member in &members {
             match member {
@@ -296,7 +301,10 @@ impl<'ir> SwiftCodegen<'ir> {
                                 Seen {
                                     members: &self.supertrait_seen(trait_item, bound),
                                     bounds: &seen_bounds,
-                                    objects: None,
+                                    objects: supertraits
+                                        .iter()
+                                        .position(|(held, _)| bound_member(*held) == *name)
+                                        .and_then(|index| slots.template.supertraits.get(index)),
                                 },
                                 place,
                             )?
@@ -309,7 +317,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     });
                 }
                 Declaration::Function(requirement) => {
-                    match viewed_member(requirement, (&crossed, &objects)) {
+                    match viewed_member(requirement, (&crossed, &slots.objects)) {
                         Ok(function) => forwarded.push(Declaration::Function(function)),
                         Err(what) => return self.unsupported(Some(place), what),
                     }
@@ -391,8 +399,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 right: of_forwarder(&requirement.right),
             }));
         }
-        generics.extend(slot_generics);
-        requirements.extend(slot_requirements);
+        generics.extend(slots.generics);
+        requirements.extend(slots.requirements);
         Some(Declaration::Witness {
             name,
             generics,
