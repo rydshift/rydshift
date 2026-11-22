@@ -8,7 +8,7 @@ use std::fmt::Debug;
 use super::Adder;
 
 /// What scales what it is handed by its factor, by impls generic at the factor's type.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct Scaled<T> {
     pub factor: T,
 }

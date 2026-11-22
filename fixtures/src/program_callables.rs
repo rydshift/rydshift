@@ -1,17 +1,24 @@
 //! A type of the program's that implements the function traits: called as itself, which runs the
 //! impl's method, and handed to generic code that calls it as a function, inside what holds it,
 //! a range or an io adapter among them, or lent, held by a type that declares the bound itself,
-//! bound beside it by a trait of the crate's, and dropped by that code as itself.
+//! bound beside it by a trait of the crate's, made or converted by another bound, named inside
+//! other types by its other bounds, and dropped by that code as itself.
 
+use std::borrow::Borrow;
 use std::cell::RefCell;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, LinkedList, VecDeque};
 use std::fmt::Debug;
+use std::future::Future;
 use std::hash::Hash;
+use std::iter::Sum;
 use std::mem::ManuallyDrop;
-use std::ops::{Add, AddAssign};
+use std::ops::{Add, AddAssign, Deref, Index};
+use std::pin::Pin;
 use std::rc::{Rc, Weak};
+use std::str::FromStr;
 use std::sync::{Arc, Mutex};
+use std::task::{Context, Poll, Waker};
 
 /// What adds its step to what it is handed, counting its calls.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -762,7 +769,7 @@ pub fn held_in_writers() {
 }
 
 /// What scales what it is handed by its factor, by impls generic at the factor's type.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct Scaled<T> {
     pub factor: T,
 }
@@ -1001,12 +1008,663 @@ pub fn bound_by_operators() {
     println!("{}", grown(Adder { step: 2, calls: 0 }));
 }
 
+impl FromStr for Adder {
+    type Err = String;
+
+    fn from_str(text: &str) -> Result<Adder, String> {
+        text.parse::<u32>()
+            .map(|step| Adder { step, calls: 0 })
+            .map_err(|error| format!("{error}"))
+    }
+}
+
+fn parsed<F: Fn(u32) -> u32 + FromStr>(text: &str) -> Option<u32> {
+    text.parse::<F>().ok().map(|function| function(1))
+}
+
+fn made_scaled<F: Fn(u32) -> u32 + Default>() -> u32 {
+    F::default()(3)
+}
+
+fn made_in<T: Copy + Into<u32> + Default>() -> u32 {
+    made_scaled::<Scaled<T>>()
+}
+
+/// What makes one of two values of its type.
+pub trait Combined<Other = Self> {
+    fn combined(&self, other: &Other) -> Self;
+}
+
+impl Combined for Adder {
+    fn combined(&self, other: &Adder) -> Adder {
+        Adder {
+            step: self.step.saturating_add(other.step),
+            calls: 0,
+        }
+    }
+}
+
+fn joined<F: Fn(u32) -> u32 + Combined>(first: F, second: F) -> u32 {
+    first.combined(&second)(1)
+}
+
+impl Future for Counter {
+    type Output = u32;
+
+    fn poll(self: Pin<&mut Self>, _context: &mut Context<'_>) -> Poll<u32> {
+        Poll::Ready(self.count)
+    }
+}
+
+fn polled_once<F: FnMut() -> u32 + Future<Output = u32> + Unpin>(
+    mut function: F,
+) -> (u32, Poll<u32>) {
+    let called = function();
+    let polled = Pin::new(&mut function).poll(&mut Context::from_waker(Waker::noop()));
+    (called, polled)
+}
+
+fn owned<F: Fn(u32) -> u32 + ToOwned<Owned = F>>(function: &F) -> u32 {
+    function.to_owned()(1)
+}
+
+#[expect(
+    clippy::useless_conversion,
+    reason = "the fixture converts a value into its own type through `Into`, as generic code does"
+)]
+fn borrowed_and_converted<F: Fn(u32) -> u32 + Borrow<F> + Into<F>>(function: F) -> u32 {
+    let lent: &F = function.borrow();
+    let first = lent(1);
+    let converted: F = function.into();
+    first.saturating_add(converted(2))
+}
+
+impl Sum for Adder {
+    fn sum<I: Iterator<Item = Adder>>(items: I) -> Adder {
+        items.fold(Adder { step: 0, calls: 0 }, |total, item| Adder {
+            step: total.step.saturating_add(item.step),
+            calls: 0,
+        })
+    }
+}
+
+impl FromIterator<Adder> for Adder {
+    fn from_iter<I: IntoIterator<Item = Adder>>(items: I) -> Adder {
+        items.into_iter().sum()
+    }
+}
+
+fn summed<F: Fn(u32) -> u32 + Sum>(items: Vec<F>) -> u32 {
+    items.into_iter().sum::<F>()(1)
+}
+
+fn gathered<F: Fn(u32) -> u32 + FromIterator<F>>(items: Vec<F>) -> u32 {
+    items.into_iter().collect::<F>()(1)
+}
+
+impl AsRef<Adder> for Adder {
+    fn as_ref(&self) -> &Adder {
+        self
+    }
+}
+
+impl AsMut<Adder> for Adder {
+    fn as_mut(&mut self) -> &mut Adder {
+        self
+    }
+}
+
+impl Index<usize> for Adder {
+    type Output = Adder;
+
+    fn index(&self, _position: usize) -> &Adder {
+        self
+    }
+}
+
+fn viewed<F: Fn(u32) -> u32 + AsRef<F> + AsMut<F> + Index<usize, Output = F>>(
+    mut function: F,
+) -> u32 {
+    let first = function.as_ref()(1);
+    let second = (function.as_mut())(2);
+    first.saturating_add(second).saturating_add(function[0](3))
+}
+
+/// What adds one, reaches itself, and is indexed by another of its type.
+#[derive(Debug, Clone, Copy)]
+pub struct Echo {
+    pub step: u32,
+}
+
+impl FnOnce<(u32,)> for Echo {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        Fn::call(&self, arguments)
+    }
+}
+
+impl FnMut<(u32,)> for Echo {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        Fn::call(&*self, arguments)
+    }
+}
+
+impl Fn<(u32,)> for Echo {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.step)
+    }
+}
+
+impl Deref for Echo {
+    type Target = Echo;
+
+    fn deref(&self) -> &Echo {
+        self
+    }
+}
+
+impl Index<Echo> for Echo {
+    type Output = u32;
+
+    fn index(&self, other: Echo) -> &u32 {
+        if other.step > self.step {
+            &u32::MAX
+        } else {
+            &self.step
+        }
+    }
+}
+
+fn dereferenced<F: Fn(u32) -> u32 + Deref<Target = F>>(function: &F) -> u32 {
+    (**function)(1)
+}
+
+fn indexed<F: Index<F, Output = u32> + Copy>(function: F) -> u32 {
+    function[function]
+}
+
+fn reached<F: Fn(u32) -> u32 + Deref<Target = F> + Index<F, Output = u32> + Copy>(
+    function: F,
+) -> (u32, u32) {
+    (dereferenced(&function), indexed(function))
+}
+
+/// What may give another of its type, and takes one it may not have.
+pub trait Maybe: Sized {
+    fn maybe(&self, keep: bool) -> Option<Self>;
+    fn or(self, other: Option<Self>) -> Self;
+}
+
+impl Maybe for Adder {
+    fn maybe(&self, keep: bool) -> Option<Adder> {
+        keep.then(|| Adder {
+            step: self.step.saturating_add(1),
+            calls: 0,
+        })
+    }
+
+    fn or(self, other: Option<Adder>) -> Adder {
+        other.unwrap_or(self)
+    }
+}
+
+fn maybe_applied<F: Fn(u32) -> u32 + Maybe>(function: F) -> (Option<u32>, u32) {
+    let kept = function.maybe(true).map(|made| made(1));
+    let other = function.maybe(false);
+    (kept, function.or(other)(2))
+}
+
+/// What adds its step, and steps to one of twice its step.
+#[derive(Debug)]
+pub struct Doubling {
+    pub step: u32,
+}
+
+impl FnOnce<(u32,)> for Doubling {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        self.call(arguments)
+    }
+}
+
+impl FnMut<(u32,)> for Doubling {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        self.call(arguments)
+    }
+}
+
+impl Fn<(u32,)> for Doubling {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.step)
+    }
+}
+
+impl Iterator for Doubling {
+    type Item = Doubling;
+
+    fn next(&mut self) -> Option<Doubling> {
+        (self.step < 20).then(|| {
+            self.step = self.step.saturating_mul(2);
+            Doubling { step: self.step }
+        })
+    }
+}
+
+#[expect(
+    clippy::while_let_on_iterator,
+    reason = "the fixture steps the value by `next` through its bound, as generic code does"
+)]
+fn stepped<F: Fn(u32) -> u32 + Iterator<Item = F>>(mut function: F) -> Vec<u32> {
+    let mut seen = vec![function(1)];
+    while let Some(next) = function.next() {
+        seen.push(next(1));
+    }
+    seen
+}
+
+/// Each made or converted by another bound: parsed from text, made by its `Default` where its
+/// type names the caller's own parameter, combined with another of its type by a trait of the
+/// crate's whose parameter is `Self`, polled as a future, owned through `Clone`, borrowed and
+/// converted into itself, viewed, reached and indexed as itself, indexed by another of its type,
+/// given and taken in an option by a trait of the crate's, summed and gathered from values of its
+/// type, and stepping to others of its type.
+pub fn made_and_converted() {
+    println!("{:?} {:?}", parsed::<Adder>("4"), parsed::<Adder>("four"));
+    println!("{}", made_in::<u8>());
+    println!(
+        "{}",
+        joined(Adder { step: 2, calls: 0 }, Adder { step: 30, calls: 0 })
+    );
+    println!("{:?}", polled_once(Counter::default()));
+    println!("{}", owned(&Adder { step: 6, calls: 0 }));
+    println!("{}", borrowed_and_converted(Adder { step: 10, calls: 0 }));
+    let adders = || vec![Adder { step: 1, calls: 0 }, Adder { step: 20, calls: 0 }];
+    println!("{} {}", summed(adders()), gathered(adders()));
+    println!("{:?}", stepped(Doubling { step: 3 }));
+    println!(
+        "{}",
+        viewed(Adder {
+            step: 100,
+            calls: 0
+        })
+    );
+    println!("{:?}", reached(Echo { step: 4 }));
+    println!("{:?}", maybe_applied(Adder { step: 7, calls: 0 }));
+}
+
 /// Each dropped by generic code as itself, once: after a call by `FnOnce` took it, and as the
 /// callee lets go of one it called by `Fn`.
 pub fn dropped_by_generic_code() {
     println!("{}", applied_once(Loud { name: "once" }));
     println!("{}", applied_twice(Loud { name: "twice" }, 1));
     println!("end");
+}
+
+/// What adds its step.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Step {
+    pub by: u32,
+}
+
+impl FnOnce<(u32,)> for Step {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        Fn::call(&self, arguments)
+    }
+}
+
+impl FnMut<(u32,)> for Step {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        Fn::call(&*self, arguments)
+    }
+}
+
+impl Fn<(u32,)> for Step {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.by)
+    }
+}
+
+/// What gives, gathers and changes values of its type inside others.
+pub trait Grouped: Sized {
+    fn split(&self) -> Vec<Self>;
+    fn paired(&self) -> (Self, u32);
+    fn checked(&self, limit: u32) -> Result<Self, Self>;
+    fn boxed(&self) -> Box<Self>;
+    fn merged(items: Vec<Self>) -> Self;
+    fn grow_all(items: &mut Vec<Self>);
+    fn swap_in(&mut self, slot: &mut Option<Self>);
+}
+
+impl Grouped for Step {
+    fn split(&self) -> Vec<Step> {
+        vec![Step { by: self.by }, Step { by: 1 }]
+    }
+
+    fn paired(&self) -> (Step, u32) {
+        (
+            Step {
+                by: self.by.saturating_add(1),
+            },
+            self.by,
+        )
+    }
+
+    fn checked(&self, limit: u32) -> Result<Step, Step> {
+        if self.by <= limit {
+            Ok(self.clone())
+        } else {
+            Err(Step { by: limit })
+        }
+    }
+
+    fn boxed(&self) -> Box<Step> {
+        Box::new(Step {
+            by: self.by.saturating_mul(3),
+        })
+    }
+
+    fn merged(items: Vec<Step>) -> Step {
+        Step {
+            by: items
+                .iter()
+                .fold(0, |total: u32, item| total.saturating_add(item.by)),
+        }
+    }
+
+    fn grow_all(items: &mut Vec<Step>) {
+        for item in items.iter_mut() {
+            item.by = item.by.saturating_add(100);
+        }
+        items.push(Step { by: 7 });
+    }
+
+    fn swap_in(&mut self, slot: &mut Option<Step>) {
+        let old = std::mem::replace(self, slot.take().unwrap_or(Step { by: 0 }));
+        *slot = Some(old);
+    }
+}
+
+fn grouped<F: Fn(u32) -> u32 + Grouped>(function: F) -> Vec<u32> {
+    let mut seen: Vec<u32> = function.split().iter().map(|part| part(1)).collect();
+    let (paired, count) = function.paired();
+    seen.push(paired(count));
+    seen.push(match function.checked(5) {
+        Ok(kept) => kept(0),
+        Err(limited) => limited(1000),
+    });
+    seen.push(function.boxed()(0));
+    let mut many = function.split();
+    F::grow_all(&mut many);
+    seen.extend(many.iter().map(|item| item(0)));
+    seen.push(F::merged(many)(0));
+    let mut slot = None;
+    let mut held = function;
+    held.swap_in(&mut slot);
+    seen.push(held(0));
+    seen.push(slot.map_or(0, |taken| taken(0)));
+    seen
+}
+
+/// What names a vector of its type, and totals one.
+pub trait Bundle {
+    type Many;
+    fn many(&self) -> Self::Many;
+    fn total(many: &Self::Many) -> u32;
+}
+
+impl Bundle for Step {
+    type Many = Vec<Step>;
+
+    fn many(&self) -> Vec<Step> {
+        vec![
+            self.clone(),
+            Step {
+                by: self.by.saturating_add(1),
+            },
+        ]
+    }
+
+    fn total(many: &Vec<Step>) -> u32 {
+        many.iter()
+            .fold(0, |total: u32, step| total.saturating_add(step.by))
+    }
+}
+
+fn bundled<F: Fn(u32) -> u32 + Bundle>(function: &F) -> u32 {
+    F::total(&function.many())
+}
+
+impl Add<Vec<Step>> for Step {
+    type Output = Option<Step>;
+
+    fn add(self, more: Vec<Step>) -> Option<Step> {
+        (!more.is_empty()).then(|| Step {
+            by: more
+                .iter()
+                .fold(self.by, |total, step| total.saturating_add(step.by)),
+        })
+    }
+}
+
+fn added<F: Fn(u32) -> u32 + Add<Vec<F>, Output = Option<F>>>(
+    function: F,
+    more: Vec<F>,
+) -> Option<u32> {
+    (function + more).map(|sum| sum(0))
+}
+
+impl PartialEq<u32> for Step {
+    fn eq(&self, other: &u32) -> bool {
+        self.by == *other
+    }
+}
+
+impl PartialOrd<u32> for Step {
+    fn partial_cmp(&self, other: &u32) -> Option<std::cmp::Ordering> {
+        self.by.partial_cmp(other)
+    }
+}
+
+impl PartialEq<Option<Step>> for Step {
+    fn eq(&self, other: &Option<Step>) -> bool {
+        other.as_ref().is_some_and(|step| step.by == self.by)
+    }
+}
+
+fn compared<F: Fn(u32) -> u32 + PartialEq<u32> + PartialOrd<u32> + PartialEq<Option<F>>>(
+    function: &F,
+    other: Option<F>,
+) -> (bool, bool, bool) {
+    (*function == 4, *function < 10, *function == other)
+}
+
+impl From<Vec<Step>> for Step {
+    fn from(steps: Vec<Step>) -> Step {
+        Step {
+            by: steps.len().try_into().unwrap_or(u32::MAX),
+        }
+    }
+}
+
+#[expect(
+    clippy::from_over_into,
+    reason = "the fixture converts into a vector of its type through `Into` itself"
+)]
+impl Into<Vec<Step>> for Step {
+    fn into(self) -> Vec<Step> {
+        vec![
+            Step { by: self.by },
+            Step {
+                by: self.by.saturating_mul(2),
+            },
+        ]
+    }
+}
+
+fn converted<F: Fn(u32) -> u32 + From<Vec<F>> + Into<Vec<F>>>(function: F) -> (u32, Vec<u32>) {
+    let many: Vec<F> = function.into();
+    let counts = many.iter().map(|item| item(0)).collect();
+    (F::from(many)(0), counts)
+}
+
+/// What adds its place, and hops to the next, writing its own `nth` and `count`.
+#[derive(Debug)]
+pub struct Hop {
+    pub at: u32,
+}
+
+impl FnOnce<(u32,)> for Hop {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        Fn::call(&self, arguments)
+    }
+}
+
+impl FnMut<(u32,)> for Hop {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        Fn::call(&*self, arguments)
+    }
+}
+
+impl Fn<(u32,)> for Hop {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.at)
+    }
+}
+
+impl Iterator for Hop {
+    type Item = Hop;
+
+    fn next(&mut self) -> Option<Hop> {
+        (self.at < 5).then(|| {
+            self.at = self.at.saturating_add(1);
+            Hop { at: self.at }
+        })
+    }
+
+    fn nth(&mut self, skipped: usize) -> Option<Hop> {
+        println!("nth {skipped}");
+        self.at = self
+            .at
+            .saturating_add(skipped.try_into().unwrap_or(u32::MAX));
+        self.next()
+    }
+
+    fn count(self) -> usize {
+        println!("count from {}", self.at);
+        2
+    }
+}
+
+fn hopped<F: Fn(u32) -> u32 + Iterator<Item = F>>(mut function: F) -> (Option<u32>, usize) {
+    let reached = function.nth(1).map(|hop| hop(10));
+    (reached, function.count())
+}
+
+/// What adds ten for each left, and steps to pairs of one with fewer left and the count.
+#[derive(Debug)]
+pub struct Pairing {
+    pub left: u32,
+}
+
+impl FnOnce<(u32,)> for Pairing {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        Fn::call(&self, arguments)
+    }
+}
+
+impl FnMut<(u32,)> for Pairing {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        Fn::call(&*self, arguments)
+    }
+}
+
+impl Fn<(u32,)> for Pairing {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.left.saturating_mul(10))
+    }
+}
+
+impl Iterator for Pairing {
+    type Item = (Pairing, u32);
+
+    fn next(&mut self) -> Option<(Pairing, u32)> {
+        (self.left > 0).then(|| {
+            self.left = self.left.saturating_sub(1);
+            (Pairing { left: self.left }, self.left)
+        })
+    }
+}
+
+fn paired_items<F: Fn(u32) -> u32 + Iterator<Item = (F, u32)>>(function: F) -> Vec<u32> {
+    function.map(|(made, left)| made(left)).collect()
+}
+
+/// What adds its step, and makes an iterator of itself and one of ten more.
+#[derive(Debug, Clone)]
+pub struct Spread {
+    pub by: u32,
+}
+
+impl FnOnce<(u32,)> for Spread {
+    type Output = u32;
+
+    extern "rust-call" fn call_once(self, arguments: (u32,)) -> u32 {
+        Fn::call(&self, arguments)
+    }
+}
+
+impl FnMut<(u32,)> for Spread {
+    extern "rust-call" fn call_mut(&mut self, arguments: (u32,)) -> u32 {
+        Fn::call(&*self, arguments)
+    }
+}
+
+impl Fn<(u32,)> for Spread {
+    extern "rust-call" fn call(&self, arguments: (u32,)) -> u32 {
+        arguments.0.saturating_add(self.by)
+    }
+}
+
+impl IntoIterator for Spread {
+    type Item = Spread;
+    type IntoIter = std::vec::IntoIter<Spread>;
+
+    fn into_iter(self) -> std::vec::IntoIter<Spread> {
+        vec![
+            Spread { by: self.by },
+            Spread {
+                by: self.by.saturating_add(10),
+            },
+        ]
+        .into_iter()
+    }
+}
+
+fn spread<F: Fn(u32) -> u32 + IntoIterator<Item = F>>(function: F) -> Vec<u32> {
+    function.into_iter().map(|part| part(1)).collect()
+}
+
+pub fn nested_in_other_types() {
+    println!("{:?}", grouped(Step { by: 9 }));
+    println!("{}", bundled(&Step { by: 3 }));
+    println!(
+        "{:?} {:?}",
+        added(Step { by: 1 }, vec![Step { by: 2 }, Step { by: 3 }]),
+        added(Step { by: 1 }, Vec::new())
+    );
+    println!("{:?}", compared(&Step { by: 4 }, Some(Step { by: 4 })));
+    println!("{:?}", converted(Step { by: 5 }));
+    println!("{:?}", hopped(Hop { at: 0 }));
+    println!("{:?}", paired_items(Pairing { left: 3 }));
+    println!("{:?}", spread(Spread { by: 2 }));
 }
 
 pub fn main() {
@@ -1025,5 +1683,7 @@ pub fn main() {
     copied_through_generic_code();
     bound_by_crate_traits();
     bound_by_operators();
+    made_and_converted();
+    nested_in_other_types();
     dropped_by_generic_code();
 }

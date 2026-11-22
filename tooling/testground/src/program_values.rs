@@ -2,7 +2,8 @@
 //! A type of the program's that implements the function traits: called as itself, which runs the
 //! impl's method, and handed to generic code that calls it as a function, inside what holds it,
 //! a range or an io adapter among them, or lent, held by a type that declares the bound itself,
-//! bound beside it by a trait of the crate's, and dropped by that code as itself.
+//! bound beside it by a trait of the crate's, made or converted by another bound, named inside
+//! other types by its other bounds, and dropped by that code as itself.
 
 use std::cell::RefCell;
 use std::cmp::Reverse;
@@ -14,14 +15,18 @@ use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex};
 
 mod bounded;
+mod conversions;
 mod described;
 mod guards;
 mod io;
+mod nested;
 
 use bounded::{copied_through_generic_code, held_by_bounded};
+use conversions::made_and_converted;
 use described::{bound_by_crate_traits, bound_by_operators};
 use guards::{Loud, held_in_entries, held_in_guards};
 use io::{held_in_ranges_and_readers, held_in_writers};
+use nested::nested_in_other_types;
 
 /// What adds its step to what it is handed, counting its calls.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -465,5 +470,7 @@ pub fn main() {
     copied_through_generic_code();
     bound_by_crate_traits();
     bound_by_operators();
+    made_and_converted();
+    nested_in_other_types();
     dropped_by_generic_code();
 }
