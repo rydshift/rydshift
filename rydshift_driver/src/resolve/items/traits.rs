@@ -236,13 +236,17 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
             // The default's own parameters follow the impl's.
             let _following = resolver.following(associated.def_id);
             let projection = Ty::new_projection(tcx, IsRigid::No, associated.def_id, args);
+            // Projected through the impl, the type's own parameters hold what it declares of them.
             let Ok(concrete) = tcx.try_normalize_erasing_regions(
-                TypingEnv::post_analysis(tcx, impl_id),
+                resolver.associated_value_env(impl_id, associated.def_id, args),
                 Unnormalized::new_wip(projection),
             ) else {
                 resolver.error(
                     span,
-                    "rydshift: an associated type default did not normalize",
+                    format!(
+                        "rydshift: an associated type default did not normalize: `{}` taken by this impl",
+                        tcx.item_name(associated.def_id)
+                    ),
                 );
                 continue;
             };
