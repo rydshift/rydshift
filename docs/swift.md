@@ -841,7 +841,9 @@ of the two forms, and of the iterator's elements: the runtime's `Converted…` o
 the crate's, the module's converted forwarder, each requirement the caller's impl's, the form it
 takes and gives crossed, and each supertrait's witness the one at the form; toward the impl, a
 bound of the view the call hands no witness of is written as any such bound is, from what its
-proof carries of its members and objects
+proof carries of its members and objects, the view's forwarder crossing what the bound names
+beside the view, and the glue of what a method's own bound gives of the view or of the impl's own
+iterator is the glue of what that side holds the item as (`handed/iterated/objects/sides.rs`)
 (`forwarder/converted.rs`, `handed/iterated/converted.rs`) (`forwarder/viewed/objects.rs`,
 `handed/iterated/objects.rs`). What views a new iterator of the caller's, and crosses one
 to such an impl, or a type the bound names otherwise, and back, the code handing the view
@@ -875,7 +877,9 @@ bounds of its own is handed their witnesses, and the glue of what they give, at 
 which the original's takes at its own: the conformer is generic at those too, tied to the
 original's members as the requirement ties its own to the side's (`crossed/bounded.rs`), and the
 crossing site writes them from the proofs of the method's bounds at the object, which the driver
-makes of each object a body's values hold (`Body::objects`): toward the callee what a call of the
+makes of each object a body's values hold (`Body::objects`), found by the object at the caller's
+types with each part a standard iterator's type names again that has no glue left out, as the
+driver names what an iterator owns only where it has glue (`objects/proved.rs`): toward the callee what a call of the
 method there hands, toward the caller what a call of generic code hands for a bound of the same
 type. Where a bound does not hold at the object, the method's entry in the vtable is vacant and
 the conformer's requirement unreachable, so the module declares a conformer per trait and set of
