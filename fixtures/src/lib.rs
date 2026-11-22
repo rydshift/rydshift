@@ -377,6 +377,7 @@ pub mod associated_crate_bounds;
 pub mod associated_default_bounds;
 pub mod associated_default_records;
 pub mod associated_generic_defaults;
+pub mod associated_glued_objects;
 pub mod associated_held_projections;
 pub mod associated_iterated_bounds;
 pub mod associated_laid_bounds;
