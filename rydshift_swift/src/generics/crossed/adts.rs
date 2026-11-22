@@ -9,18 +9,20 @@ use rydshift_ir::types::Type;
 use super::{CROSSING, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::body::adts::built;
+use crate::drops::KEPT_DESTRUCTOR;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::items::adts::{VARIANT, accessor};
 use crate::items::field_name;
-use crate::runtime::thrown::panics;
+use crate::runtime::Runtime;
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
-    Expression as SwiftExpression, Function, Literal, Param, Statement, Type as SwiftType,
+    Argument, Expression as SwiftExpression, Function, Literal, Param, Statement, Type as SwiftType,
 };
 use crate::types::substituted;
 
 impl Lowering<'_, '_> {
     /// `value`, of `declared`, a struct or an enum of the crate's, as the side `toward` holds it.
-    /// A type that keeps its destructor is refused.
+    /// One that keeps its destructor keeps one that runs the original's over a view of itself.
     pub(super) fn crossed_struct(
         &mut self,
         value: SwiftExpression,
@@ -37,14 +39,12 @@ impl Lowering<'_, '_> {
             );
             return None;
         };
-        let adt = self.module.context.index.adt(*symbol);
-        let shape = adt.and_then(|adt| {
-            let fields = adt.fields()?;
-            self.module
-                .kept_destructor_impl(adt)
-                .is_none()
-                .then_some((adt, fields))
-        });
+        let shape = self
+            .module
+            .context
+            .index
+            .adt(*symbol)
+            .and_then(|adt| Some((adt, adt.fields()?)));
         let Some((adt, shape)) = shape else {
             return self.module.unsupported(Some(span), CROSSING);
         };
@@ -72,14 +72,29 @@ impl Lowering<'_, '_> {
             recurs: false,
         });
         let mut body = Vec::new();
-        let made = self.crossed_shape(
-            SwiftExpression::name(&parameter),
-            (adt, shape, arguments, &to),
-            instantiation,
-            toward,
-            span,
-            &mut body,
-        );
+        let kept = if self.module.kept_destructor_impl(adt).is_some() {
+            self.crossed_destructor(
+                SwiftExpression::name(&parameter),
+                (adt, shape, arguments, (&from, &to)),
+                instantiation,
+                toward,
+                span,
+                &mut body,
+            )
+            .map(Some)
+        } else {
+            Some(None)
+        };
+        let made = kept.and_then(|kept| {
+            self.crossed_shape(
+                SwiftExpression::name(&parameter),
+                (adt, shape, arguments, &to, kept),
+                instantiation,
+                toward,
+                span,
+                &mut body,
+            )
+        });
         let recurs = self
             .struct_crossings
             .pop()
@@ -115,11 +130,12 @@ impl Lowering<'_, '_> {
     }
 
     /// `held`, of `adt`'s `shape` at `arguments`, made again as `to` of its fields crossed: a
-    /// struct's, or the fields of the variant an enum is, chosen by which it is.
+    /// struct's, or the fields of the variant an enum is, chosen by which it is, keeping `kept`,
+    /// the destructor it keeps, where it keeps one.
     fn crossed_shape(
         &mut self,
         held: SwiftExpression,
-        (adt, shape, arguments, to): (&Adt, &Fields, &[Type], &SwiftType),
+        (adt, shape, arguments, to, kept): Shape<'_>,
         instantiation: &Instantiation,
         toward: Toward,
         span: SpanId,
@@ -135,7 +151,8 @@ impl Lowering<'_, '_> {
                 span,
                 out,
             )?;
-            return Some(built(AdtKind::Struct, variant, to.clone(), fields, None));
+            let kept = kept.map(kept_argument);
+            return Some(built(AdtKind::Struct, variant, to.clone(), fields, kept));
         }
         let crossed = self.fresh("crossed");
         out.push(Statement::Let {
@@ -154,9 +171,10 @@ impl Lowering<'_, '_> {
                 span,
                 &mut arm,
             )?;
+            let kept = kept.clone().map(kept_argument);
             arm.push(Statement::Assign {
                 target: SwiftExpression::name(&crossed),
-                value: built(AdtKind::Enum, variant, to.clone(), fields, None),
+                value: built(AdtKind::Enum, variant, to.clone(), fields, kept),
             });
             arms.push(arm);
         }
@@ -182,6 +200,103 @@ impl Lowering<'_, '_> {
             });
         }
         Some(SwiftExpression::name(&crossed))
+    }
+
+    /// The destructor a crossing of `held`, a value of `adt` that keeps its destructor, keeps:
+    /// one that runs `held`'s own over a view of the value it drops, which reads that value
+    /// crossed back and writes it crossed again, as Rust's runs it over the value itself.
+    fn crossed_destructor(
+        &mut self,
+        held: SwiftExpression,
+        (adt, shape, arguments, (from, to)): (&Adt, &Fields, &[Type], (&SwiftType, &SwiftType)),
+        instantiation: &Instantiation,
+        toward: Toward,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let original = self.fresh("destructor");
+        out.push(Statement::Let {
+            name: original.clone(),
+            ty: None,
+            value: Some(held.member(KEPT_DESTRUCTOR)),
+        });
+        let place = self.fresh("place");
+        let dropped = SwiftExpression::name(&place).member("value");
+        let mut read = Vec::new();
+        let read_back = self.crossed_shape(
+            dropped.clone(),
+            (
+                adt,
+                shape,
+                arguments,
+                from,
+                Some(SwiftExpression::name(&original)),
+            ),
+            instantiation,
+            toward.back(),
+            span,
+            &mut read,
+        )?;
+        read.push(Statement::Return(Some(read_back)));
+        let written = self.fresh("written");
+        let mut write = Vec::new();
+        let written_again = self.crossed_shape(
+            SwiftExpression::name(&written),
+            (
+                adt,
+                shape,
+                arguments,
+                to,
+                Some(dropped.clone().member(KEPT_DESTRUCTOR)),
+            ),
+            instantiation,
+            toward,
+            span,
+            &mut write,
+        )?;
+        write.push(Statement::Assign {
+            target: dropped,
+            value: written_again,
+        });
+        let view = Runtime::MutRef.value().call_with(vec![
+            Argument {
+                label: Some("get".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: from.clone(),
+                    body: read,
+                },
+            },
+            Argument {
+                label: Some("set".to_owned()),
+                value: SwiftExpression::Closure {
+                    params: vec![(written, from.clone())],
+                    throws: None,
+                    output: SwiftType::unit(),
+                    body: write,
+                },
+            },
+        ]);
+        let lent = Runtime::MutRef.ty(vec![to.clone()]);
+        let destructor = self.fresh("crossed_destructor");
+        out.push(Statement::Let {
+            name: destructor.clone(),
+            ty: Some(SwiftType::Function {
+                params: vec![lent.clone()],
+                throws: Some(Box::new(panic_type())),
+                output: Box::new(SwiftType::unit()),
+            }),
+            value: Some(SwiftExpression::Closure {
+                params: vec![(place, lent)],
+                throws: Some(panics()),
+                output: SwiftType::unit(),
+                body: vec![Statement::Expression(
+                    SwiftExpression::name(&original).call(vec![view]).tried(),
+                )],
+            }),
+        });
+        Some(SwiftExpression::name(&destructor))
     }
 
     /// Each field of `held`, a struct of `adt`'s `variant` at `arguments`, crossed toward
@@ -227,6 +342,24 @@ impl Lowering<'_, '_> {
             crossed.push((index, SwiftExpression::name(&name)));
         }
         Some(crossed)
+    }
+}
+
+/// A struct or an enum of the crate's being made again: its type, the shape of its fields, its type
+/// arguments, the Swift type it is made as, and the destructor it keeps, where it keeps one.
+type Shape<'shape> = (
+    &'shape Adt,
+    &'shape Fields,
+    &'shape [Type],
+    &'shape SwiftType,
+    Option<SwiftExpression>,
+);
+
+/// The argument a value that keeps its destructor is made with, which keeps `destructor`.
+fn kept_argument(destructor: SwiftExpression) -> Argument {
+    Argument {
+        label: Some(KEPT_DESTRUCTOR.to_owned()),
+        value: destructor,
     }
 }
 

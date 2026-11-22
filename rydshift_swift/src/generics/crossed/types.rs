@@ -99,11 +99,24 @@ impl SwiftCodegen<'_> {
             }
             Type::Tuple(parts) if parts.len() == 1 => Some(Runtime::Tuple1.ty(each(parts)?)),
             Type::Tuple(parts) => Some(SwiftType::Tuple(each(parts)?)),
-            Type::Std(StdType::Option, parts) => Some(SwiftType::Named {
+            // A `MaybeUninit` holds its value once one is written into it.
+            Type::Std(StdType::Option | StdType::MaybeUninit, parts) => Some(SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: each(parts)?,
+                arguments: each(parts.get(..1).unwrap_or_default())?,
             }),
-            Type::Std(StdType::Result, parts) => Some(Runtime::RustResult.ty(each(parts)?)),
+            Type::Std(StdType::Result | StdType::ControlFlow, parts) => {
+                Some(Runtime::RustResult.ty(each(parts)?))
+            }
+            Type::Std(StdType::Poll, parts) => {
+                Some(Runtime::Poll.ty(each(parts.get(..1).unwrap_or_default())?))
+            }
+            Type::Std(StdType::Bound, parts) => Some(Runtime::Bound.ty(each(parts)?)),
+            Type::Std(StdType::LazyCell | StdType::LazyLock, parts) => {
+                Some(Runtime::LazyCell.ty(each(parts.get(..1).unwrap_or_default())?))
+            }
+            Type::Std(..) if let Some(class) = self.iterator_class(declared) => {
+                Some(class.runtime.ty(each(&class.parts)?))
+            }
             Type::Std(StdType::Vec, parts) => Some(Runtime::Vec.ty(each(parts)?)),
             Type::Std(StdType::VecDeque, parts) => Some(Runtime::VecDeque.ty(each(parts)?)),
             Type::Std(StdType::HashMap, parts) => Some(Runtime::HashMap.ty(each(parts)?)),

@@ -191,7 +191,6 @@ internal: rydshift: `min` or `max` of an iterator whose items are not known here
 internal: rydshift: `to_vec` without the `Clone` it clones by
 internal: rydshift: a `Debug` of a struct without its formatter
 internal: rydshift: a `Debug` of a tuple without its formatter
-internal: rydshift: a `Peekable` without the type of its items
 internal: rydshift: a `break` out of nothing the body holds
 internal: rydshift: a `continue` of nothing the body holds
 internal: rydshift: a `let` of a local its body does not declare
@@ -919,6 +918,7 @@ internal: rydshift: a copy of an enum with no variant
 internal: rydshift: a standard `DerefMut` proof named a type without a represented standard impl
 internal: rydshift: a standard `Index` proof named a type without a represented standard impl
 internal: rydshift: a struct crossing generic code that is no struct
+internal: rydshift: a standard type crossing generic code that is none
 internal: rydshift: a function value handed to the library without what it takes
 internal: rydshift: a box of a function that is no `Owning` of the runtime's
 internal: rydshift: a copied closure has no clone

@@ -16,11 +16,12 @@ use rydshift_ir::types::{Captures, Type};
 mod located;
 mod owning;
 
-use super::callables::{ErasedAs, ErasedOf, erased};
+use super::callables::{ErasedAs, ErasedOf, erased, erased_by};
 use super::crossed::adapters::stepped_range;
 use super::crossed::{GivenBack, Instantiation, Toward, owns_owning, tracks};
 use super::program_witnesses::makers::names_parameters;
 use super::programs::ProgramCallable;
+use super::type_params;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
@@ -125,6 +126,16 @@ impl SwiftCodegen<'_> {
             }
             Type::Reference { pointee, .. } | Type::Slice(pointee) => otherwise(pointee),
             Type::Array { element, .. } => otherwise(element),
+            // A parameter a struct's own declaration takes as a function it holds in that form on
+            // both sides, as it was built.
+            Type::Adt(symbol, parts, _) if let Some(adt) = self.context.index.adt(*symbol) => {
+                let type_count = adt.type_argument_count();
+                let held = type_params(&adt.generics)
+                    .zip(parts.iter().take(type_count))
+                    .filter(|(param, _)| !erased_by(param, adt.generics.bounds.iter()))
+                    .map(|(_, part)| part);
+                held.chain(parts.iter().skip(type_count)).any(otherwise)
+            }
             Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
                 parts.iter().any(otherwise)
             }

@@ -783,7 +783,16 @@ or trait bound by `Fn…`, with the locations a call hands, so a value the calle
 them, or as a Swift function, crosses the call: an argument that holds one inside a tuple, an
 array, an option, a result, a reference or a struct of the crate's without a destructor its type
 keeps is rebuilt around the callee's form of it, and what the call gives back around the caller's
-(`generics/crossed/`). A place the callee takes `inout` is handed a temporary of its form, crossed
+(`generics/crossed/`), as are a `ControlFlow`, a `Poll`, a `Bound` and a `MaybeUninit` of one; a
+struct or an enum of the crate's that keeps its destructor keeps, made again, one that runs the
+original's over a view of itself that crosses each field back as it is read and again as it is
+written (`crossed/adts.rs`), and a parameter the type's own declaration takes as a function is
+held alike on both sides; a lazy cell not yet made is made by forcing the original. An iterator of
+the standard library's crosses as one of its class of the runtime's, its state kept: an owning
+one's elements crossed, an adapter around a view of what it adapts whose items cross as they are
+given, and its closures handed what they were written for crossed back, and one the runtime holds
+as its `Iter` as such a view; one lent mutably is such a crossing, whose state the original takes
+back as the call ends (`crossed/iterators.rs`, `iter/Crossed*.swift`). A place the callee takes `inout` is handed a temporary of its form, crossed
 back to the place on every exit from the call (`crossed/inout.rs`); a box of a function is the
 box, which takes in place what the callee wrote (`Owning.assign`). A struct or an enum of the
 crate's met again inside itself crosses through a local function of its own that calls itself

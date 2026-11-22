@@ -23,8 +23,10 @@ public final class ZipIter<Left, Right>: Iter<(Left, Right)> {
         }
     }
 
-    /// A clone's: the clones of `original`'s sides, read by position as far as it has read.
-    init(_ left: Iter<Left>, _ right: Iter<Right>, as original: ZipIter<Left, Right>) {
+    /// A clone's, or a crossing's: `original`'s sides made again, read by position as far as it has read.
+    init<OriginalLeft, OriginalRight>(
+        _ left: Iter<Left>, _ right: Iter<Right>, as original: ZipIter<OriginalLeft, OriginalRight>
+    ) {
         self.left = left
         self.right = right
         index = original.index
@@ -168,8 +170,8 @@ public final class ChainIter<Item>: Iter<Item> {
         trusted = first.trustedLen && second.trustedLen
     }
 
-    /// A clone's: the clones of what `original` still holds.
-    init(_ first: Iter<Item>?, _ second: Iter<Item>?, as original: ChainIter<Item>) {
+    /// A clone's, or a crossing's: what `original` still holds made again.
+    init<Original>(_ first: Iter<Item>?, _ second: Iter<Item>?, as original: ChainIter<Original>) {
         self.first = first
         self.second = second
         trusted = original.trusted

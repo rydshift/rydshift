@@ -17,7 +17,7 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::plain::{Holds, plain};
 use super::threads::threaded;
-use super::{float, integer, runtime_future_output, stepped, yielded};
+use super::{float, integer, runtime_future_output, stepped};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 mod named;
@@ -159,7 +159,8 @@ impl SwiftCodegen<'_> {
             // A box of a function is the runtime's `Owning`, an object as a box is: Swift does not
             // compile a closure that throws `Panic` held in a value of a generic class.
             Type::Std(StdType::Box, arguments)
-                if let Some(signature) = arguments.first().and_then(|held| self.signature(held)) =>
+                if let Some(signature) =
+                    arguments.first().and_then(|held| self.signature(held)) =>
             {
                 self.callable_wrapper_type(Runtime::Owning, &signature, span)?
             }
@@ -359,30 +360,10 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Iterated(StdIterator::EscapeAscii), _) => {
                 Runtime::EscapeAscii.ty(Vec::new())
             }
-            Type::Std(StdType::SliceIter | StdType::SliceIterMut | StdType::Bytes, _)
-                if let Some(item) = yielded(ty) =>
-            {
-                Runtime::Elements.ty(vec![self.swift_type(&item, span)?])
-            }
             Type::Std(StdType::Chars, _) => Runtime::Chars.ty(Vec::new()),
             Type::Std(StdType::CharIndices, _) => Runtime::CharIndices.ty(Vec::new()),
-            Type::Std(StdType::OptionIter, _) if let Some(item) = yielded(ty) => {
-                Runtime::Elements.ty(vec![self.swift_type(&item, span)?])
-            }
-            Type::Std(StdType::Peekable, arguments) => {
-                let Some(item) = arguments.first() else {
-                    self.error_at(span, "rydshift: a `Peekable` without the type of its items");
-                    return None;
-                };
-                Runtime::Peekable.ty(vec![self.swift_type(item, span)?])
-            }
-            Type::Std(StdType::Iterated(kind), arguments)
-                if let Some(iterator) = self.precise_iterator_type(*kind, arguments, span) =>
-            {
-                iterator
-            }
-            Type::Std(..) if let Some(item) = yielded(ty) => {
-                Runtime::Iter.ty(vec![self.swift_type(&item, span)?])
+            Type::Std(..) if let Some(class) = self.iterator_class(ty) => {
+                class.runtime.ty(self.swift_types(&class.parts, span)?)
             }
             Type::Std(StdType::FmtArgument, _) => Runtime::Argument.ty(Vec::new()),
             // A thread's, what threads wait on and hand each other, and the panic hook's.

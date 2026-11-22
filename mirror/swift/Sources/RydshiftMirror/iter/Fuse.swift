@@ -18,8 +18,8 @@ public final class FuseIter<Item>: Iter<Item> {
         self.keeps = keeps
     }
 
-    /// A clone's: the clone of what `original` adapts while it still does.
-    init(_ source: Iter<Item>?, as original: FuseIter<Item>) {
+    /// A clone's, or a crossing's: what `original` adapts made again, while it still adapts it.
+    init<Original>(_ source: Iter<Item>?, as original: FuseIter<Original>) {
         self.source = source
         trusted = original.trusted
         reading = original.reading

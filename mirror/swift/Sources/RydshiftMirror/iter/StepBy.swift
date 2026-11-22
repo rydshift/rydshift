@@ -17,8 +17,8 @@ public final class StepByIter<Item>: Iter<Item> {
         stepMinusOne = step - 1
     }
 
-    /// A clone's: the clone of what `original` adapts, as far through its steps.
-    init(_ source: Iter<Item>, as original: StepByIter<Item>) {
+    /// A clone's, or a crossing's: what `source` is made of `original`'s, as far through its steps.
+    init<Original>(_ source: Iter<Item>, as original: StepByIter<Original>) {
         self.source = source
         stepMinusOne = original.stepMinusOne
         firstTake = original.firstTake

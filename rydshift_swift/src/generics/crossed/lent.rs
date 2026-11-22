@@ -2,7 +2,7 @@
 //! values otherwise: a copy of it, each value crossed, which the original takes back, each value
 //! crossed back, as the call ends and with it the borrow; and an entry generic code gives back of
 //! a map's copy, which is the entry of the same bucket of the caller's table
-//! (`HashMapLent.swift`).
+//! (`HashMapLent.swift`). An iterator lent mutably is a crossing of it (`iterators.rs`).
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -24,6 +24,15 @@ impl Lowering<'_, '_> {
         span: SpanId,
         deferred: &mut Vec<Deferred>,
     ) -> Option<Option<SwiftExpression>> {
+        if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = declared
+            && self.module.held_otherwise(pointee, instantiation)
+            && let Some(lent) = self.lent_iterator(value, pointee, instantiation, span, deferred)
+        {
+            return Some(lent);
+        }
         let held = if let Type::Reference {
             mutable: true,
             pointee,
