@@ -7,7 +7,8 @@
 //! fixtures::associated_open_projections, fixtures::associated_glued_objects,
 //! fixtures::associated_contained_objects, fixtures::associated_mutated_places,
 //! fixtures::associated_shaped_bounds, fixtures::associated_refixed_objects,
-//! fixtures::associated_returned_places, fixtures::associated_walked_bounds.
+//! fixtures::associated_returned_places, fixtures::associated_walked_bounds,
+//! fixtures::associated_nested_places, fixtures::associated_backed_bounds.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
@@ -19,10 +20,12 @@
 //! (`bounded.rs`), one of which gives what its bound leaves open (`glued.rs`), whose parameter
 //! holds the associated type inside another type, or which a type of the crate's holds
 //! (`contained.rs`), whose places are changed in place as the other side holds them
-//! (`mutated.rs`) or through a `&mut` the requirement gives back (`returned.rs`), whose bounds
+//! (`mutated.rs`), through a `&mut` the requirement gives back (`returned.rs`) or through a
+//! `&mut` of vectors nested in one an object's method takes or gives (`nested.rs`), whose bounds
 //! fix a witness at a type of the crate's holding the parameter or are by a trait whose own
 //! method is bounded (`refixed.rs`) or by the iterator traits at a type holding the parameter
-//! (`walked.rs`), inside types that keep their
+//! (`walked.rs`), `DoubleEndedIterator` and `ExactSizeIterator` among them (`backed.rs`), inside
+//! types that keep their
 //! destructors (`kept.rs`), inside types generic at a constant or holding a projection (`shaped.rs`), and holding the item of an associated type its
 //! bound by `IntoIterator` leaves open (`bagged.rs`); one held by a type generic code holds as the
 //! impl of a bound of a parameter holds its `Self` (`held.rs`); and those whose impls' proofs of
@@ -32,6 +35,7 @@
 
 use std::fmt::Debug;
 
+mod backed;
 mod bagged;
 mod bounded;
 mod contained;
@@ -43,6 +47,7 @@ mod kept;
 mod laid;
 mod mixed;
 mod mutated;
+mod nested;
 mod objected;
 mod opened;
 mod refixed;
@@ -145,6 +150,8 @@ pub fn main() {
     refixed::refixed_objects();
     returned::returned_places();
     walked::walked_bounds();
+    nested::nested_places();
+    backed::backed_bounds();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);
     let listed: <Listed as Labelled<u8>>::Pair<u16> = vec![1, 2, Listed.tag().into()];
