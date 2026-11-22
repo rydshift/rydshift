@@ -171,6 +171,36 @@ fn shouted<T: BorrowMut<str>>(mut value: T) -> String {
     <T as Borrow<str>>::borrow(&value).to_owned()
 }
 
+fn exchanged<T: BorrowMut<U>, U>(mut value: T, other: U) -> U {
+    std::mem::replace(value.borrow_mut(), other)
+}
+
+fn swapped_in<T: AsMut<U>, U>(mut value: T, other: &mut U) {
+    std::mem::swap(value.as_mut(), other);
+}
+
+/// Objects the runtime holds as its own, written through a view generic code is handed: an
+/// iterator, a deque and a vector cleared, replaced and swapped where the caller holds them.
+fn written_objects() {
+    let mut items = vec![1_u8, 2, 3].into_iter();
+    let _first = items.next();
+    println!("{}", cleared::<&mut std::vec::IntoIter<u8>, std::vec::IntoIter<u8>>(&mut items));
+    println!("{:?} {}", items.next(), items.len());
+    let mut more = vec![4_u8, 5].into_iter();
+    let old = exchanged::<&mut std::vec::IntoIter<u8>, _>(&mut more, vec![6_u8].into_iter());
+    println!("{:?} {:?}", old.collect::<Vec<u8>>(), more.collect::<Vec<u8>>());
+    let mut deque = VecDeque::from([1, 2]);
+    println!("{}", cleared::<&mut VecDeque<i32>, VecDeque<i32>>(&mut deque));
+    println!("{deque:?}");
+    let mut left = vec![7, 8];
+    let mut right = vec![9];
+    swapped_in::<&mut Vec<i32>, Vec<i32>>(&mut left, &mut right);
+    println!("{left:?} {right:?}");
+    let mut text = String::from("before");
+    let old_text = exchanged::<&mut String, String>(&mut text, String::from("after"));
+    println!("{old_text} {text}");
+}
+
 fn views() {
     let mut pair = [1, 2];
     println!("{}", borrowed::<&mut [i32; 2], [i32; 2]>(&mut pair));
@@ -183,6 +213,7 @@ fn views() {
     println!("{}", shouted(text.as_mut_str()));
     println!("{}", cleared::<&mut String, String>(&mut text));
     println!("{pair:?} {numbers:?} {text:?}");
+    written_objects();
 }
 
 fn same<T: Eq>(first: &T, second: &T) -> (bool, bool) {
