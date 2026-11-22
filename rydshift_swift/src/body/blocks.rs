@@ -210,7 +210,9 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(initializer),
                 None,
             ) => self.destructure(pattern, initializer, None, scope, out),
-            (Pattern::Binding { .. }, _, None) => self.binding(pattern, initializer, out),
+            (Pattern::Binding { local, read }, _, None) => {
+                self.binding(*local, read, initializer, out)
+            }
             // `()` binds nothing, as `_` does.
             (Pattern::Wildcard, Some(initializer), None) => {
                 self.ignored(initializer, out)?;
@@ -223,9 +225,16 @@ impl<'ir> Lowering<'ir, '_> {
             (_, Some(initializer), _) => {
                 self.destructure(pattern, initializer, otherwise, scope, out)
             }
-            // `let _: T;`, which a derive writes to check a type, does nothing.
-            (Pattern::Wildcard, None, None) => Some(Vec::new()),
-            (_, None, _) => {
+            // `let (first, second);` declares each local it binds, given its value later;
+            // `let _: T;`, which a derive writes to check a type, declares none.
+            (_, None, None) => {
+                let mut owned = Vec::new();
+                for (local, read) in bound_locals(pattern) {
+                    owned.extend(self.binding(local, read, None, out)?);
+                }
+                Some(owned)
+            }
+            (_, None, Some(_)) => {
                 self.module
                     .error_unplaced("rydshift: a `let` of a pattern with no value to match");
                 None
@@ -285,22 +294,18 @@ impl<'ir> Lowering<'ir, '_> {
     /// the local it binds where the value has drop glue, which what follows it owns.
     fn binding(
         &mut self,
-        pattern: &'ir Pattern,
+        local: LocalId,
+        read: &BindingRead,
         initializer: Option<&'ir Expression>,
         out: &mut Vec<Statement>,
     ) -> Option<Vec<(LocalId, String)>> {
-        let Pattern::Binding { local, read } = pattern else {
-            self.module
-                .error_unplaced("rydshift: a binding `let` of a pattern that is no binding");
-            return None;
-        };
-        let Some(declared) = self.body.local(*local) else {
+        let Some(declared) = self.body.local(local) else {
             self.module
                 .error_unplaced("rydshift: a `let` of a local its body does not declare");
             return None;
         };
         let (span, ty) = (declared.span, &declared.ty);
-        let mutable = self.variable(*local);
+        let mutable = self.variable(local);
         match read {
             BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => {}
             BindingRead::Mutable => {
@@ -311,7 +316,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             }
         }
-        if self.place_only.contains(local)
+        if self.place_only.contains(&local)
             && let Some(initializer) = initializer
             && let ExpressionKind::Borrow {
                 mutable: true,
@@ -319,7 +324,7 @@ impl<'ir> Lowering<'ir, '_> {
             } = &initializer.kind
         {
             let target = self.place(place, out)?;
-            self.declare_inout_alias(*local, target);
+            self.declare_inout_alias(local, target);
             return Some(Vec::new());
         }
         let value = match initializer {
@@ -331,7 +336,7 @@ impl<'ir> Lowering<'ir, '_> {
         // given one, which a flag of the scope that owns it says it holds.
         if owns && value.is_none() {
             let held = self.named_ty(ty, span)?;
-            let name = self.declare(*local, span);
+            let name = self.declare(local, span);
             self.unset.insert(name.clone());
             out.push(Statement::Var {
                 name: name.clone(),
@@ -341,7 +346,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }),
                 value: Some(SwiftExpression::Literal(Literal::Nil)),
             });
-            return Some(vec![(*local, name)]);
+            return Some(vec![(local, name)]);
         }
         // Swift infers an opaque type from the value that gives it, but a value declared before
         // it is made, or a closure whose parameter is of one, gives Swift nothing to infer.
@@ -352,7 +357,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         // A local nothing names and nothing drops is its value evaluated, which Swift binds to
         // no name.
-        if !owns && !self.mentioned(*local) {
+        if !owns && !self.mentioned(local) {
             if let Some(value) = value {
                 out.push(Statement::Assign {
                     target: SwiftExpression::name("_"),
@@ -361,18 +366,18 @@ impl<'ir> Lowering<'ir, '_> {
             }
             return Some(Vec::new());
         }
-        let name = self.declare(*local, span);
+        let name = self.declare(local, span);
         let owned = match (owns, declared.extended) {
             (false, _) => Vec::new(),
-            (true, None) => vec![(*local, name.clone())],
+            (true, None) => vec![(local, name.clone())],
             // `super let` is the standard library's alone (`pin!`), whose block ends in what it
             // makes of the local, which cannot panic: the local is the enclosing block's.
             (true, Some(TemporaryScope::Block)) => {
-                self.extended.push((self.depth, (*local, name.clone())));
+                self.extended.push((self.depth, (local, name.clone())));
                 Vec::new()
             }
             (true, Some(TemporaryScope::Scope(scope))) => {
-                self.hold_scope_local(*local, name.clone(), ty, scope, span)?;
+                self.hold_scope_local(local, name.clone(), ty, scope, span)?;
                 self.unset.insert(name.clone());
                 if let Some(value) = value {
                     out.push(Statement::Assign {
@@ -399,5 +404,46 @@ impl<'ir> Lowering<'ir, '_> {
             }
         });
         Some(owned)
+    }
+}
+
+/// Each local `pattern` binds, with how it binds it, in the order the pattern writes them.
+fn bound_locals(pattern: &Pattern) -> Vec<(LocalId, &BindingRead)> {
+    match pattern {
+        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {
+            Vec::new()
+        }
+        Pattern::Binding { local, read } => vec![(*local, read)],
+        Pattern::BindingAt {
+            local,
+            read,
+            pattern,
+        } => std::iter::once((*local, read))
+            .chain(bound_locals(pattern))
+            .collect(),
+        Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
+            bound_locals(pattern)
+        }
+        // Every alternative binds the same locals.
+        Pattern::Or { alternatives, .. } => {
+            alternatives.first().map(bound_locals).unwrap_or_default()
+        }
+        Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
+            fields
+                .iter()
+                .flat_map(|(_, field)| bound_locals(field))
+                .collect()
+        }
+        Pattern::Slice {
+            prefix,
+            rest,
+            suffix,
+            ..
+        } => prefix
+            .iter()
+            .chain(rest.iter().map(|rest| rest.pattern.as_ref()))
+            .chain(suffix)
+            .flat_map(bound_locals)
+            .collect(),
     }
 }
