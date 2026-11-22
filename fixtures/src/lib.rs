@@ -99,6 +99,7 @@ pub mod bound_std_impls;
 pub mod bound_std_values;
 pub mod bounded_range_loops;
 pub mod buffered_io;
+pub mod c_strings;
 pub mod cleanup_temporaries;
 pub mod collection_drops;
 pub mod collections;
