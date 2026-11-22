@@ -19,7 +19,10 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     /// `selected` is of, in the order the trait declares them, at the type the object fixes the
     /// associated type to: generic code bound by the trait reaches them through the impl, as it
     /// does through an impl of the crate's, and the witness of a supertrait is generic at what
-    /// the object's own is. A type set aside for `Self: Sized` is no type of the object's.
+    /// the object's own is. A type set aside for `Self: Sized` is no type of the object's. After
+    /// them, those of each supertrait of the standard library's whose object only holds its
+    /// value, as the iterator of an `IntoIterator` supertrait, whose impl generic code bound by
+    /// the supertrait steps it by.
     pub(super) fn vtable_associated_proofs(
         &self,
         selected: RustTraitRef<'tcx>,
@@ -36,22 +39,57 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             .instantiate_bound_regions_with_erased(principal)
             .with_self_ty(tcx, selected.self_ty());
         let mut proofs = Vec::new();
-        for associated in tcx.associated_items(own.def_id).in_definition_order() {
+        self.associated_bound_proofs(own, span, &mut proofs);
+        // Through each supertrait of the crate's, once each.
+        let mut pending = vec![own];
+        let mut seen = vec![own.def_id];
+        while let Some(current) = pending.pop() {
+            if !self.resolver.is_user(current.def_id) {
+                continue;
+            }
+            for supertrait in self.record_supertraits(current) {
+                if seen.contains(&supertrait.def_id) {
+                    continue;
+                }
+                seen.push(supertrait.def_id);
+                let holds = StdTrait::parse(&std_path(tcx, supertrait.def_id))
+                    .is_some_and(|held| held.object_only_holds() && !held.is_marker());
+                if holds {
+                    self.associated_bound_proofs(supertrait, span, &mut proofs);
+                } else {
+                    pending.push(supertrait);
+                }
+            }
+        }
+        proofs
+    }
+
+    /// The proof of each bound of each associated type of `trait_ref`'s trait, at the type
+    /// `trait_ref` fixes it to, in the order the trait declares them.
+    fn associated_bound_proofs(
+        &self,
+        trait_ref: RustTraitRef<'tcx>,
+        span: Span,
+        proofs: &mut Vec<Proof>,
+    ) {
+        let tcx = self.resolver.tcx;
+        for associated in tcx.associated_items(trait_ref.def_id).in_definition_order() {
             if associated.is_impl_trait_in_trait()
                 || !matches!(tcx.def_kind(associated.def_id), DefKind::AssocTy)
                 || tcx.generics_require_sized_self(associated.def_id)
             {
                 continue;
             }
-            let projection = Ty::new_projection(tcx, IsRigid::No, associated.def_id, own.args);
+            let projection =
+                Ty::new_projection(tcx, IsRigid::No, associated.def_id, trait_ref.args);
             let fixed = tcx
                 .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(projection))
                 .unwrap_or(projection);
-            for (_, bound, _) in self.associated_runtime_clauses(associated.def_id, own.args) {
+            for (_, bound, _) in self.associated_runtime_clauses(associated.def_id, trait_ref.args)
+            {
                 proofs.push(self.selected_proof(bound.with_replaced_self_ty(tcx, fixed), span));
             }
         }
-        proofs
     }
 
     /// Where `selected` is a trait object's `Any`, the identity of the object's type itself,

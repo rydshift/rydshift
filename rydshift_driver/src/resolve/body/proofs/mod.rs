@@ -398,6 +398,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Extend
                     | StdTrait::Termination
                     | StdTrait::RangeBounds
+                    | StdTrait::SliceIndex
                     | StdTrait::Try
                     | StdTrait::FromResidual
                     | StdTrait::Residual
