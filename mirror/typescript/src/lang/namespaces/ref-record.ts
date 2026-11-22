@@ -6,6 +6,8 @@ export {
 	partialOrd,
 	ord,
 	hash,
+	asRef,
+	borrow,
 	cloneShared,
 	sharedPartialEq,
 	sharedPartialOrd,

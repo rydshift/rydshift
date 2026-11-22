@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::traits::ViewTrait;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum RecordParameter {
@@ -53,6 +54,9 @@ pub enum RefRecordMethod {
     PartialOrd,
     Ord,
     Hash,
+    /// `AsRef` and `Borrow`, which read the value the borrow reaches.
+    AsRef,
+    Borrow,
     /// `Clone` of a shared borrow, which is the borrow itself.
     CloneShared,
     /// `PartialEq` and `PartialOrd` of a shared borrow: the value's, called at the borrow's site.
@@ -72,6 +76,8 @@ impl RefRecordMethod {
             (StdTrait::PartialOrd, Self::PartialOrd),
             (StdTrait::Ord, Self::Ord),
             (StdTrait::Hash, Self::Hash),
+            (StdTrait::View(ViewTrait::AsRef), Self::AsRef),
+            (StdTrait::View(ViewTrait::Borrow), Self::Borrow),
         ]
         .into_iter()
         .find(|(candidate, _)| trait_id == TraitId::Std(*candidate))
@@ -86,6 +92,8 @@ impl RefRecordMethod {
             Self::PartialOrd => "partialOrd",
             Self::Ord => "ord",
             Self::Hash => "hash",
+            Self::AsRef => "asRef",
+            Self::Borrow => "borrow",
             Self::CloneShared => "cloneShared",
             Self::SharedPartialEq => "sharedPartialEq",
             Self::SharedPartialOrd => "sharedPartialOrd",

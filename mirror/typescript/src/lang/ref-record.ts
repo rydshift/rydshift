@@ -49,6 +49,15 @@ export function hash<T>(inner: Hash<T>): Hash<T | Ref<T>> {
   return { hash: (value, state) => inner.hash(deref(value), state) };
 }
 
+/** `AsRef` and `Borrow` of `&mut T`: `T`'s, of the value the borrow reaches. */
+export function asRef<T, U>(inner: { asRef(value: T): U }): { asRef(value: T | Ref<T>): U } {
+  return { asRef: (value) => inner.asRef(deref(value)) };
+}
+
+export function borrow<T, U>(inner: { borrow(value: T): U }): { borrow(value: T | Ref<T>): U } {
+  return { borrow: (value) => inner.borrow(deref(value)) };
+}
+
 /** `Clone` of a shared borrow, which copies the borrow: the value it refers to, not a clone of it. */
 export function cloneShared<T>(): Clone<T> {
   return { clone: (value) => value };
