@@ -1,10 +1,11 @@
 //! What an impl gives as each type its trait's object fixes, of the impl's own types: an
 //! associated type it declares, or one of a supertrait, which the impl of that supertrait gives at
-//! the supertrait's types where its `Self` is the impl's self type.
+//! the supertrait's types where its `Self` is the impl's self type, or, where no proof carries
+//! that impl, the trait's declaration fixes.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{GenericArgument, TraitRef};
-use rydshift_ir::item::Impl;
+use rydshift_ir::generics::{GenericArgument, GenericParamId, TraitRef};
+use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -43,6 +44,11 @@ impl SwiftCodegen<'_> {
         };
         let Some(declaring) = self.declaring_proof(&proof.supertraits, trait_ref, associated)
         else {
+            // A supertrait whose impl no proof carries, as a function trait's, is fixed by what
+            // the trait declares of it, as `Fn(u8) -> u8` fixes `Output`.
+            if let Some(fixed) = self.declared_member(trait_ref, associated, &mut Vec::new()) {
+                return Some(fixed);
+            }
             self.error(
                 span,
                 "rydshift: a trait object's impl whose supertraits' proofs declare no type the object fixes",
@@ -182,24 +188,79 @@ impl SwiftCodegen<'_> {
             bound.trait_id == trait_id
                 && matches!(&bound.self_ty, Type::Parameter(parameter) if parameter.is_self)
         })?;
-        let at = bound.with_arguments(&|parameter| {
-            if parameter.is_self {
-                return Some(GenericArgument::Type(owner.self_ty.clone()));
-            }
-            declared
-                .generics
-                .params
-                .iter()
-                .filter(|param| !param.id.is_self)
-                .position(|param| param.id == *parameter)
-                .and_then(|position| owner.arguments.get(position))
-                .cloned()
-        });
+        let at = bound.with_arguments(&|parameter| declared_argument(declared, owner, parameter));
         Some(TraitRef {
             self_ty: owner.self_ty.clone(),
             ..at
         })
     }
+
+    /// What `owner`, a trait of the crate's at an impl's types, or a supertrait of the crate's it
+    /// declares, fixes `associated` of `Self` as by its declaration, at those types. `seen` holds
+    /// the traits already searched, as supertraits may meet again.
+    fn declared_member(
+        &self,
+        owner: &TraitRef,
+        associated: &AssociatedTypeId,
+        seen: &mut Vec<SymbolId>,
+    ) -> Option<Type> {
+        let TraitId::User(symbol) = owner.trait_id else {
+            return None;
+        };
+        if seen.contains(&symbol) {
+            return None;
+        }
+        seen.push(symbol);
+        let declared = self.context.index.trait_item(symbol)?;
+        let fixed = declared.generics.projections.iter().find(|equality| {
+            matches!(
+                &equality.projection,
+                Type::Projection { trait_ref, associated: fixed }
+                    if fixed == associated
+                        && matches!(&trait_ref.self_ty, Type::Parameter(parameter) if parameter.is_self)
+            )
+        });
+        if let Some(equality) = fixed {
+            return Some(declared_at(declared, owner, &equality.value));
+        }
+        declared
+            .generics
+            .bounds
+            .iter()
+            .filter(|bound| {
+                matches!(bound.trait_id, TraitId::User(_))
+                    && matches!(&bound.self_ty, Type::Parameter(parameter) if parameter.is_self)
+            })
+            .find_map(|bound| {
+                let supertrait = self.supertrait_at(owner, bound.trait_id)?;
+                self.declared_member(&supertrait, associated, seen)
+            })
+    }
+}
+
+/// `ty`, of the declaration of `declared`, at the types of `owner`, that trait at an impl's types.
+fn declared_at(declared: &Trait, owner: &TraitRef, ty: &Type) -> Type {
+    ty.with_arguments(&|parameter| declared_argument(declared, owner, parameter))
+}
+
+/// What `parameter`, of the declaration of `declared`, is at the types of `owner`: its self type,
+/// or the argument at the parameter's place among the trait's own.
+fn declared_argument(
+    declared: &Trait,
+    owner: &TraitRef,
+    parameter: &GenericParamId,
+) -> Option<GenericArgument> {
+    if parameter.is_self {
+        return Some(GenericArgument::Type(owner.self_ty.clone()));
+    }
+    declared
+        .generics
+        .params
+        .iter()
+        .filter(|param| !param.id.is_self)
+        .position(|param| param.id == *parameter)
+        .and_then(|position| owner.arguments.get(position))
+        .cloned()
 }
 
 /// Whether `trait_id` is the trait of the standard library's that declares `associated`.
