@@ -961,6 +961,10 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
     this.values = values.map((value) => ({ value }));
     this.back = values.length;
   }
+  /** The elements it has not given yet, from either end: `AsRef<[T]>` of a vector's `IntoIter`. */
+  asSlice(): T[] {
+    return this.values.slice(this.front, this.back).map((entry) => entry.value);
+  }
   next(): Option<T> {
     if (this.front >= this.back) return null;
     const entry = this.values[this.front];

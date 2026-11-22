@@ -55,6 +55,22 @@ impl IteratorMethod {
     }
 }
 
+/// A method of the runtime's `ArrayIter`, which holds the elements it gives.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ArrayIterMethod {
+    /// The elements it has not given yet: `AsRef<[T]>` of a vector's `IntoIter` and a slice's
+    /// `Iter`.
+    AsSlice,
+}
+
+impl ArrayIterMethod {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::AsSlice => "asSlice",
+        }
+    }
+}
+
 /// What the runtime's fuse does with an iterator once it ends.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum FuseEnd {

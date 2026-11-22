@@ -5,7 +5,7 @@ use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
-use rydshift_ir::std_item::iterator_type::StdIterator;
+use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
@@ -14,6 +14,7 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::iterator::ArrayIterMethod;
 use super::super::runtime::javascript::{RcField, ReferenceField};
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::records::RecordParameter;
@@ -182,6 +183,22 @@ impl<'a> TsCodegen<'_, 'a> {
         let mutable = view.mutable();
         if from == to {
             return Some(value);
+        }
+        // A vector's `IntoIter` and a slice's `Iter` view the elements they have left.
+        if !mutable
+            && let (
+                Type::Std(
+                    StdType::Iterated(StdIterator::Owning(Owner::Vec)) | StdType::SliceIter,
+                    held,
+                ),
+                Type::Slice(element),
+            ) = (from, to)
+            && held.first() == Some(element.as_ref())
+        {
+            return Some(
+                self.js
+                    .call(self.js.member(value, ArrayIterMethod::AsSlice.as_str()), []),
+            );
         }
         let same = match (from, to) {
             // A shared borrow is the value it borrows, and a mutable one of a value-like type a
