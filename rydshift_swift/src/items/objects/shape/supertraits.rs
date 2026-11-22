@@ -10,7 +10,9 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::callables::{ObjectCallable, object_callable};
 use super::super::standard_kinds::Standard;
-use super::{Formatted, Inherited, ObjectAssociated, ObjectMember, ObjectSupertrait, ShapeRefusal};
+use super::{
+    Formatted, Inherited, ObjectAssociated, ObjectMember, ObjectSupertrait, ShapeRefusal, is_self,
+};
 use crate::SwiftCodegen;
 use crate::witnesses::associated::bound_member;
 
@@ -207,15 +209,27 @@ impl SwiftCodegen<'_> {
             formats: Vec::new(),
             errors: false,
         };
+        // A function supertrait holds no record, so it is a bound of `Self` the trait declares
+        // rather than one of the supertraits whose records an impl's holds.
+        for (index, bound) in trait_item.generics.bounds.iter().enumerate() {
+            if is_self(&bound.self_ty)
+                && let Some(callable) = object_callable(trait_item, bound, bound_member(index))
+            {
+                held.callables.push(callable);
+            }
+        }
         for supertrait in &trait_item.supertraits {
-            if let Some(index) = trait_item
+            if trait_item
                 .generics
                 .bounds
                 .iter()
                 .position(|bound| bound == supertrait)
-                && let Some(callable) = object_callable(trait_item, supertrait, bound_member(index))
+                .is_some_and(|index| {
+                    held.callables
+                        .iter()
+                        .any(|callable| callable.witness == bound_member(index))
+                })
             {
-                held.callables.push(callable);
                 continue;
             }
             if !self.witnessed(supertrait) {
