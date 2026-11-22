@@ -108,6 +108,11 @@ impl Printer {
                     type_text(ty)
                 )
             }
+            // A function's or an existential's type is parenthesized before `.self`, which would
+            // otherwise bind to the function's result or the protocol.
+            Expression::Metatype(ty @ (Type::Function { .. } | Type::Existential(_))) => {
+                format!("({}).self", type_text(ty))
+            }
             Expression::Metatype(ty) => format!("{}.self", type_text(ty)),
             Expression::Forced(value) => format!("{}!", self.expression(value, Position::Operand)),
             Expression::InOut(place) => format!("&{}", self.expression(place, Position::Operand)),
