@@ -800,7 +800,15 @@ view of it, which steps the caller's iterator itself, by value, in place or thro
 place, and is given back as the caller's iterator (`Iter.uncrossed`), wherever a value names the
 parameter: the call hands the view's witness of each of its bounds, `Iterator`,
 `DoubleEndedIterator` and `ExactSizeIterator` through the iterator it crosses, `Clone` and
-`Debug` by that iterator's own impls (`iter/CrossedWitnesses.swift`), and its glue, an impl's
+`Debug` by that iterator's own impls (`iter/CrossedWitnesses.swift`), `Default` as the view of a
+new one the caller's impl makes, and a trait of the crate's as the module's forwarder of views,
+each requirement the caller's impl's, handed of a view the view itself where that impl's witness
+is instantiated at it, the caller's iterator where it holds that as the caller does, and that
+iterator crossed to it otherwise, a place of one written back as the call ends, and a `Self` it
+gives viewed as the view it was handed (`items/traits/forwarder/viewed.rs`); what views a new
+iterator of the caller's, and crosses one to such an impl and back, the code handing the view
+registers by the two types it crosses between (`crossed/views.rs`, `iter/CrossedViews.swift`),
+and its glue, an impl's
 witness is instantiated at the view, and an inherent impl's function is named at its type as the callee holds
 it (`handed/iterated.rs`, `crossed/stand_ins.rs`). A parameter of generic code instantiated at a
 type whose impl of one of its bounds is instantiated so is held as that impl holds its `Self`,
