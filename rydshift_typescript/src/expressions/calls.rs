@@ -331,7 +331,8 @@ impl<'a> TsCodegen<'_, 'a> {
  | StdTraitMethodName::BufRead(_)
  | StdTraitMethodName::Seek(_)
                 | StdTraitMethodName::RangeBounds(_)
-                | StdTraitMethodName::Report => self.standard_trait_call(
+                | StdTraitMethodName::Report
+                | StdTraitMethodName::BuildHasher => self.standard_trait_call(
                     StdTraitCall {
                         method: method.method,
                         proofs: &call.proofs,

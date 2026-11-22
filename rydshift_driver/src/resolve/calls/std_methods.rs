@@ -143,7 +143,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::BufRead(_)
             | StdTraitMethodName::Seek(_)
             | StdTraitMethodName::RangeBounds(_)
-            | StdTraitMethodName::Report => self.ty(self_ty, span),
+            | StdTraitMethodName::Report
+            | StdTraitMethodName::BuildHasher => self.ty(self_ty, span),
         };
         let trait_ref = TraitRef {
             trait_id: TraitId::Std(method.trait_id),
@@ -219,7 +220,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::BufRead(_)
                 | StdTraitMethodName::Seek(_)
                 | StdTraitMethodName::RangeBounds(_)
-                | StdTraitMethodName::Report,
+                | StdTraitMethodName::Report
+                | StdTraitMethodName::BuildHasher,
                 _,
             ) => {}
         }

@@ -78,7 +78,8 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::BufRead(_)
             | StdTraitMethodName::Seek(_)
             | StdTraitMethodName::RangeBounds(_)
-            | StdTraitMethodName::Report => Reached::Unlocated,
+            | StdTraitMethodName::Report
+            | StdTraitMethodName::BuildHasher => Reached::Unlocated,
         },
         CallItem::Std(
             StdItem::Any(_)

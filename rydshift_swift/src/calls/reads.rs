@@ -132,6 +132,7 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
+            | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::Hash
             | StdTraitMethodName::Format(_)
             | StdTraitMethodName::TypeId

@@ -95,6 +95,14 @@ impl StdTraitMethod {
                 trait_id: StdTrait::Fmt(FmtTrait::Debug),
                 method: StdTraitMethodName::Format(FmtTrait::Debug),
             },
+            "core::hash::BuildHasher::build_hasher" => Self {
+                trait_id: StdTrait::BuildHasher,
+                method: StdTraitMethodName::BuildHasher,
+            },
+            _ if let Some(format) = formatting_method(path) => Self {
+                trait_id: StdTrait::Fmt(format),
+                method: StdTraitMethodName::Format(format),
+            },
             "core::fmt::Write::write_fmt" => Self {
                 trait_id: StdTrait::FmtWrite,
                 method: StdTraitMethodName::Write(Written::Arguments),
@@ -145,4 +153,20 @@ impl StdTraitMethod {
             }
         })
     }
+}
+
+/// The formatting trait whose `fmt` is at `path`, of the traits but `Display` and `Debug`.
+fn formatting_method(path: &str) -> Option<FmtTrait> {
+    Some(
+        match path.strip_prefix("core::fmt::")?.strip_suffix("::fmt")? {
+            "Octal" => FmtTrait::Octal,
+            "LowerHex" => FmtTrait::LowerHex,
+            "UpperHex" => FmtTrait::UpperHex,
+            "Binary" => FmtTrait::Binary,
+            "LowerExp" => FmtTrait::LowerExp,
+            "UpperExp" => FmtTrait::UpperExp,
+            "Pointer" => FmtTrait::Pointer,
+            _ => return None,
+        },
+    )
 }

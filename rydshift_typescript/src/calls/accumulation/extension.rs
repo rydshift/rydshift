@@ -389,6 +389,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Report
+            | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Write(_)

@@ -213,6 +213,8 @@ pub enum TraitMethod {
     ToOwned,
     ToString,
     Report,
+    /// `BuildHasher::build_hasher`: the hasher the record makes.
+    BuildHasher,
     Sum,
     Product,
     Extend,
@@ -300,6 +302,7 @@ impl TraitMethod {
             Self::ToOwned => "toOwned",
             Self::ToString => "toString",
             Self::Report => "report",
+            Self::BuildHasher => "buildHasher",
             Self::Sum => "sum",
             Self::Product => "product",
             Self::Extend => "extend",

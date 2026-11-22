@@ -191,7 +191,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
-            | StdTraitMethodName::Report => return None,
+            | StdTraitMethodName::Report
+            | StdTraitMethodName::BuildHasher => return None,
             StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::IoRead(_)

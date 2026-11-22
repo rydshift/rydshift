@@ -40,6 +40,7 @@ fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str> {
         StdTraitMethodName::ToString => "toString",
         StdTraitMethodName::ToOwned => "toOwned",
         StdTraitMethodName::Report => "report",
+        StdTraitMethodName::BuildHasher => "buildHasher",
         StdTraitMethodName::Deref => "deref",
         StdTraitMethodName::DerefMut => "derefMut",
         StdTraitMethodName::Index => "index",
@@ -144,7 +145,8 @@ fn takes_iterated(method: StdTraitMethodName) -> bool {
         | StdTraitMethodName::BufRead(_)
         | StdTraitMethodName::Seek(_)
         | StdTraitMethodName::RangeBounds(_)
-        | StdTraitMethodName::Report => false,
+        | StdTraitMethodName::Report
+        | StdTraitMethodName::BuildHasher => false,
     }
 }
 
@@ -200,10 +202,13 @@ impl<'ir> Lowering<'ir, '_> {
         } else if handed(proof)
             || matches!(
                 method,
-                StdTraitMethodName::RangeBounds(_) | StdTraitMethodName::Report
+                StdTraitMethodName::RangeBounds(_)
+                    | StdTraitMethodName::Report
+                    | StdTraitMethodName::BuildHasher
             )
         {
-            // `report` is every impl's witness's, the standard library's among them.
+            // `report` and `build_hasher` are every impl's witness's, the standard library's and
+            // an object's among them.
             (proof, name)
         } else if matches!(
             method,

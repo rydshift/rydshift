@@ -149,6 +149,8 @@ pub enum StdTraitMethodName {
     RangeBounds(RangeBoundsMethod),
     /// `Termination::report`.
     Report,
+    /// `BuildHasher::build_hasher`: a hasher made by the impl.
+    BuildHasher,
 }
 
 /// A method of `RangeBounds`.

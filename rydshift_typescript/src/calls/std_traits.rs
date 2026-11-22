@@ -65,13 +65,19 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: standard trait method without its proof");
         };
         match method {
-            // `report` is the record's, which the impl of the value's type makes.
-            StdTraitMethodName::Report => {
+            // `report` and `build_hasher` are the record's, which the impl of the value's type
+            // makes, an object's among them.
+            StdTraitMethodName::Report | StdTraitMethodName::BuildHasher => {
                 let Some(record) = self.trait_record(proof, span) else {
                     return self.js.undefined();
                 };
+                let member = if method == StdTraitMethodName::Report {
+                    TraitMethod::Report
+                } else {
+                    TraitMethod::BuildHasher
+                };
                 return self.js.call(
-                    self.js.member(record, TraitMethod::Report.as_str()),
+                    self.js.member(record, member.as_str()),
                     self.operands(arguments),
                 );
             }
@@ -204,6 +210,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::TypeId => AnyMember::TypeId.as_str(),
                 StdTraitMethodName::Source => TraitMethod::Source.as_str(),
                 StdTraitMethodName::Report => TraitMethod::Report.as_str(),
+                StdTraitMethodName::BuildHasher => TraitMethod::BuildHasher.as_str(),
                 StdTraitMethodName::Into => {
                     return self.rejected(span, "rydshift: Into must dispatch through From");
                 }
@@ -366,7 +373,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Source
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
-            | StdTraitMethodName::Report => None,
+            | StdTraitMethodName::Report
+            | StdTraitMethodName::BuildHasher => None,
             StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::IoRead(_)
@@ -466,6 +474,7 @@ fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::RangeBounds(_) => None,
         StdTraitMethodName::Report => Some(TraitMethod::Report),
+        StdTraitMethodName::BuildHasher => Some(TraitMethod::BuildHasher),
         StdTraitMethodName::Write(written) => Some(TraitMethod::of_written(written)),
         StdTraitMethodName::IoWrite(written) => Some(TraitMethod::of_io_written(written)),
         StdTraitMethodName::IoRead(read) => TraitMethod::of_io_read(read),

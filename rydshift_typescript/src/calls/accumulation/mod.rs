@@ -75,7 +75,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::ExtendOne
             | StdTraitMethodName::ExtendReserve
-            | StdTraitMethodName::Report => {
+            | StdTraitMethodName::Report
+            | StdTraitMethodName::BuildHasher => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");
             }
             StdTraitMethodName::Write(_)

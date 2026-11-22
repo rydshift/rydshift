@@ -430,6 +430,13 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 None
             }
+            StdTraitMethodName::BuildHasher => {
+                self.module.error(
+                    span,
+                    "rydshift: a `BuildHasher::build_hasher` call bypassed witness dispatch",
+                );
+                None
+            }
         }
     }
 }
