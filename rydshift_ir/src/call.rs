@@ -190,6 +190,11 @@ pub struct Proof {
     /// on one of its type parameters or associated types: what a back end that holds such a type
     /// otherwise than the impl writes the witness of the bound at its own form from.
     pub members: Vec<Proof>,
+    /// Of a trait of the crate's, each trait object of the crate's traits a method of the trait
+    /// takes or gives at this proof's types, or a method of one of those does in turn, with the
+    /// proofs of the bounds of their methods' own: what a back end that meets the trait by
+    /// forwarding each method to the impl crosses those objects by.
+    pub objects: Vec<crate::body::ObjectProofs>,
     /// The overflow behavior of the item that selected this proof. Standard operator witnesses
     /// use it because two items of one module may make different choices.
     pub overflow: Option<super::operator::Overflow>,
@@ -283,6 +288,7 @@ impl Proof {
             nested: nested.into_boxed_slice(),
             supertraits: Vec::new(),
             members: Vec::new(),
+            objects: Vec::new(),
             overflow: None,
             layouts: None,
             eq: EqCapability::No,

@@ -107,39 +107,7 @@ impl<'tcx> Resolver<'tcx> {
         declared: Declared<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
-        let tcx = self.tcx;
-        let proving = ProofCx::of(self, typing_env, owner);
-        trait_refs
-            .into_iter()
-            .zip(declared.trait_refs)
-            .filter(|(trait_ref, _)| {
-                self.is_user(trait_ref.def_id)
-                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
-            })
-            // A bound by a protocol Swift's own types conform to bounds Swift's generic code as
-            // itself, and nothing is handed for it.
-            .filter(|(trait_ref, _)| {
-                !matches!(
-                    self.conformance_of(trait_ref.def_id),
-                    Some((_, ConformanceKind::Direct))
-                )
-            })
-            .filter(|(trait_ref, _)| {
-                let Some(trait_ref) = self.resolve_trait_ref(*trait_ref, span) else {
-                    return false;
-                };
-                !matches!(trait_ref.trait_id, TraitId::Std(trait_id) if trait_id.is_marker())
-            })
-            .map(|(trait_ref, declared_trait_ref)| {
-                let mut proof = proving.selected_proof(trait_ref, span);
-                // The bound as the callee declares it names the callee's parameters.
-                let _declaration = self.declaring(declared.by);
-                proof.declared_trait_ref = self
-                    .resolve_trait_ref(declared_trait_ref, span)
-                    .map(Box::new);
-                proof
-            })
-            .collect()
+        ProofCx::of(self, typing_env, owner).declared_proofs(trait_refs, declared, span)
     }
 
     /// The proof that `self_ty` implements `trait_id`, where `owner`, a body or an item, sees it,
@@ -189,6 +157,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 nested: Box::new([]),
                 supertraits: Vec::new(),
                 members: Vec::new(),
+                objects: Vec::new(),
                 overflow: self
                     .owner
                     .as_local()
@@ -224,5 +193,48 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         );
         select_impl(self.resolver.tcx, self.typing_env, selected)?;
         Some(self.selected_proof(selected, span))
+    }
+
+    /// The proof of each of `trait_refs`, each as `declared` declares it, that an item is handed
+    /// a record or a marker for.
+    pub(super) fn declared_proofs(
+        &self,
+        trait_refs: Vec<RustTraitRef<'tcx>>,
+        declared: Declared<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        let resolver = self.resolver;
+        let tcx = resolver.tcx;
+        trait_refs
+            .into_iter()
+            .zip(declared.trait_refs)
+            .filter(|(trait_ref, _)| {
+                resolver.is_user(trait_ref.def_id)
+                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
+            })
+            // A bound by a protocol Swift's own types conform to bounds Swift's generic code as
+            // itself, and nothing is handed for it.
+            .filter(|(trait_ref, _)| {
+                !matches!(
+                    resolver.conformance_of(trait_ref.def_id),
+                    Some((_, ConformanceKind::Direct))
+                )
+            })
+            .filter(|(trait_ref, _)| {
+                let Some(trait_ref) = resolver.resolve_trait_ref(*trait_ref, span) else {
+                    return false;
+                };
+                !matches!(trait_ref.trait_id, TraitId::Std(trait_id) if trait_id.is_marker())
+            })
+            .map(|(trait_ref, declared_trait_ref)| {
+                let mut proof = self.selected_proof(trait_ref, span);
+                // The bound as the callee declares it names the callee's parameters.
+                let _declaration = resolver.declaring(declared.by);
+                proof.declared_trait_ref = resolver
+                    .resolve_trait_ref(declared_trait_ref, span)
+                    .map(Box::new);
+                proof
+            })
+            .collect()
     }
 }

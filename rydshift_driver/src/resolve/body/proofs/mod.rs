@@ -8,6 +8,7 @@ pub(in crate::resolve) mod copy_parts;
 mod defaults;
 pub(in crate::resolve) mod entry;
 mod members;
+mod objects;
 mod specialized;
 mod standard;
 mod vtables;
@@ -266,6 +267,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let eq = self.eq_capability(selected, trait_ref.trait_id);
         let object_copy = self.object_copy(selected, span);
         let members = self.member_proofs(selected, span);
+        let objects = self.requirement_objects(selected, span);
         Proof {
             trait_ref,
             declared_trait_ref: None,
@@ -275,6 +277,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             nested: nested.into_boxed_slice(),
             supertraits,
             members,
+            objects,
             overflow,
             layouts,
             eq,

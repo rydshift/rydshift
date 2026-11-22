@@ -3,7 +3,6 @@
 mod bindings;
 mod deref_patterns;
 mod moves;
-mod objects;
 mod patterns;
 pub(in crate::resolve) mod proofs;
 mod temporaries;

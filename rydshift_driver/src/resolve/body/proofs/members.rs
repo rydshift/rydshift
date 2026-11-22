@@ -12,7 +12,7 @@ use crate::resolve::selection::holds;
 
 /// How deep the proofs of members' bounds nest at most: a member bound by a trait of the crate's
 /// is proved with its own members' bounds, and an associated type may be its own trait's `Self`.
-const MEMBER_DEPTH: usize = 2;
+pub(super) const MEMBER_DEPTH: usize = 3;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
     /// The proof of each bound the trait of `selected`, where it is one of the crate's, declares
