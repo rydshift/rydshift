@@ -294,6 +294,7 @@ export {
 export {
 	CStr, FromBytesUntilNulError, FromBytesWithNulError, FromVecWithNulError, IntoStringError, NulError,
 } from "./ffi/index.ts";
+export type { CStrBytes } from "./ffi/index.ts";
 export {
 	Fs, FsDirBuilder, FsDirEntry, FsFile, FsFileTimes, FsFileType, FsMetadata, FsOpenOptions, FsPermissions, FsReadDir,
 	FsTryLockError,

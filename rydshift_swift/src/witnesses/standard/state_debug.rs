@@ -8,7 +8,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::runtime_type;
 use crate::SwiftCodegen;
@@ -375,6 +375,16 @@ impl SwiftCodegen<'_> {
             }
             StdIterator::Utf8Chunks => {
                 erased(runtime_named("Utf8Chunks", Vec::new()).member("Debug", Vec::new()))
+            }
+            // Its marker names the slice of the target's `c_char` it points into.
+            StdIterator::CStrBytes => {
+                let marked = if arguments.get(1) == Some(&Type::Int(IntType::U8)) {
+                    "UnsignedChars"
+                } else {
+                    "SignedChars"
+                };
+                let marker = runtime_named("CStrBytes", Vec::new()).member(marked, Vec::new());
+                erased(runtime_named("CStrBytes", Vec::new()).member("Debug", vec![marker]))
             }
             // `DecodeUtf16<I>` derives its `Debug`, bound by the units' iterator's.
             StdIterator::DecodeUtf16 => erased(

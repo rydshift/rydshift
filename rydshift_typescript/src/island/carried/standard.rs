@@ -148,6 +148,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
             | StdIterator::EncodeUtf16
             | StdIterator::EscapeAscii
             | StdIterator::Utf8Chunks
+            | StdIterator::CStrBytes
             | StdIterator::PathComponents
             | StdIterator::PathIter
             | StdIterator::PathAncestors

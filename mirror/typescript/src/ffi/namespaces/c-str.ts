@@ -9,6 +9,7 @@ export {
 	fromCow,
 	fromNonZero,
 	fromVecWithNul,
+	indexFrom,
 	intoBytes,
 	intoBytesWithNul,
 	intoRustString,
@@ -27,6 +28,7 @@ export {
 	toStringLossy,
 	toStringLossyHeld,
 } from "../c-str.ts";
+export { bytes, cloneBytes, DebugCStrBytes, DebugCStrBytesUnsigned } from "../bytes.ts";
 export {
 	fromVecErrorAsBytes,
 	fromVecErrorIntoBytes,
@@ -44,6 +46,7 @@ export {
 	FromStrCStr as FromStr,
 	HashCStr as Hash,
 	IndexCStr as Index,
+	IndexFromCStr as IndexFrom,
 	OrdCStr as Ord,
 	OrdCStr as PartialOrd,
 } from "../records.ts";

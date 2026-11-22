@@ -313,6 +313,7 @@ impl<'tcx> Resolver<'tcx> {
             NamedTypes::Item => Vec::new(),
             NamedTypes::Source => vec![self.iterator_item(types.next()?)?],
             NamedTypes::Held => vec![types.next()?],
+            NamedTypes::Stepped => vec![self.pointed_element(ty)?],
             NamedTypes::SourceAndOutput | NamedTypes::SourceAndState => {
                 let source = self.iterator_item(types.next()?)?;
                 vec![source, types.next()?]
@@ -339,6 +340,31 @@ impl<'tcx> Resolver<'tcx> {
                 .map(|named| self.resolve_type(named, span))
                 .collect(),
         )
+    }
+
+    /// The element of the slice a standard iterator's `phantom` field marks it as pointing into:
+    /// `CStr::bytes`'s `c_char`, which the target defines.
+    fn pointed_element(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let TyKind::Adt(adt, args) = ty.kind() else {
+            return None;
+        };
+        let marker = adt
+            .non_enum_variant()
+            .fields
+            .iter()
+            .find(|field| field.name.as_str() == "phantom")?
+            .ty(self.tcx, args)
+            .skip_normalization();
+        let TyKind::Adt(_, marked) = marker.kind() else {
+            return None;
+        };
+        match marked.types().next()?.kind() {
+            TyKind::Ref(_, pointee, _) => match pointee.kind() {
+                TyKind::Slice(element) => Some(*element),
+                _ => None,
+            },
+            _ => None,
+        }
     }
 
     /// The types of the values a standard iterator owns: those of its type arguments that are

@@ -4,7 +4,6 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::num::NumFunction;
@@ -20,7 +19,6 @@ use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::runtime::dynamic::AnyMember;
 use super::super::runtime::trait_records::TraitMethod;
-use super::super::untranslated::Untranslated;
 use super::accumulation::records::gathering_type;
 use super::std_trait_items::{
     deref_item, from_item, from_iterator_item, index_item, into_iterator_item,
@@ -333,14 +331,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     .unwrap_or_else(|| self.js.undefined()),
                 None => self.rejected(span, "rydshift: `from` without its value"),
             };
-        }
-        if method == StdTraitMethodName::Index
-            && matches!(
-                proof.trait_ref.self_ty.peel_references(),
-                Type::Std(StdType::CStr(CStrType::CStr), _)
-            )
-        {
-            return self.reject_untranslated(Untranslated::CStrIndexedFrom, span);
         }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),

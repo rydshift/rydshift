@@ -78,6 +78,7 @@ parsed_items! {
         CStrAsCStr = "core::ffi::c_str::CStr::as_c_str",
         CStrToStringLossy = "core::ffi::c_str::CStr::to_string_lossy",
         CStrIntoCString = "core::ffi::c_str::CStr::into_c_string",
+        CStrBytes = "core::ffi::c_str::CStr::bytes",
     }
 }
 
@@ -130,6 +131,7 @@ impl CStrFunction {
             Self::CStrIsEmpty => Runtime("isEmpty"),
             Self::CStrToStr => Runtime("toStr"),
             Self::CStrIntoCString => Runtime("fromBoxed"),
+            Self::CStrBytes => Runtime("bytes"),
         }
     }
 }

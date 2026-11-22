@@ -157,6 +157,7 @@ pub(super) fn parts(standard: StdType) -> Parts {
             | StdIterator::EncodeUtf16
             | StdIterator::EscapeAscii
             | StdIterator::Utf8Chunks
+            | StdIterator::CStrBytes
             | StdIterator::PathComponents
             | StdIterator::PathIter
             | StdIterator::PathAncestors

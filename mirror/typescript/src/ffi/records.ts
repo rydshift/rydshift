@@ -18,7 +18,7 @@ import { compareBytes, equalBytes } from "../path/os-str.ts";
 import { CloneUtf8Error, DebugUtf8Error, DisplayUtf8Error, PartialEqUtf8Error } from "../str/utf8-error.ts";
 import { made } from "../vec/capacity.ts";
 import { Debug as DebugVec } from "../vec/records.ts";
-import { type CBytes, C_BYTES, content, empty, newOfText, toOwned } from "./c-str.ts";
+import { type CBytes, C_BYTES, content, empty, indexFrom, newOfText, toOwned } from "./c-str.ts";
 import { debugCStr } from "./debug.ts";
 import { type FromBytesUntilNulError, type FromBytesWithNulError, FromVecWithNulError, IntoStringError, NulError } from "./errors.ts";
 
@@ -67,6 +67,9 @@ export const FromStrCStr: FromStr<CBytes, NulError> = { fromStr: (text) => newOf
 
 /** `Index<RangeFull> for CString`: the C string it owns. */
 export const IndexCStr = { index: (text: CBytes): CBytes => text };
+
+/** `Index<RangeFrom<usize>> for CStr`: the C string from a position before its end. */
+export const IndexFromCStr = { index: (text: CBytes, range: { readonly start: number | bigint }): CBytes => indexFrom(text, range) };
 
 /** A copy of `bytes` of exactly their room. */
 function copied(bytes: readonly number[]): number[] {

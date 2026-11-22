@@ -3,6 +3,9 @@
 // box or a shared pointer of one, is the same bytes.
 
 import type { Cow } from "../borrow/cow.ts";
+import { FORMATTED, panic } from "../lang/panic.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { C_STR_INDEX_FROM } from "../lang/std-locations.ts";
 import type { Result } from "../result/index.ts";
 import { err, ok } from "../result/result.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
@@ -154,6 +157,16 @@ export function fromBytesWithNul(bytes: Slice<number>): Result<number[], FromByt
 	if (position === -1) return err({ tag: "NotNulTerminated" });
 	if (position + 1 !== array.length) return err({ tag: "InteriorNul", 0: position });
 	return ok(array.slice());
+}
+
+/** `Index<RangeFrom<usize>> for CStr`: the C string from `start`, which must fall before the end
+ * of its nul, as `to_bytes_with_nul` holds it. */
+export function indexFrom(text: number[], range: { readonly start: number | bigint }): number[] {
+	const start = range.start;
+	if (BigInt(start) >= BigInt(text.length)) {
+		panic(`index out of bounds: the len is ${text.length} but the index is ${start}`, FORMATTED, "report", stdAt(C_STR_INDEX_FROM));
+	}
+	return text.slice(Number(start));
 }
 
 /** `count_bytes`: how many bytes come before the nul. */

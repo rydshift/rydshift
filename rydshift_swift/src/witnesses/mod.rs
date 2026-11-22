@@ -5,7 +5,7 @@
 
 pub(crate) mod associated;
 mod atomics;
-pub(crate) mod c_strs;
+mod c_strs;
 pub(crate) mod calls;
 mod collections;
 mod conversion_members;
@@ -144,7 +144,7 @@ impl SwiftCodegen<'_> {
         // Text, paths and C strings are the runtime's vector of their bytes, whose witnesses are
         // its own, as the environment's errors' and the file system's types' are.
         let path_witness = if matches!(proof.source, ProofSource::Standard) {
-            self.c_str_witness(proof, span)
+            self.c_str_witness(proof)
                 .or_else(|| self.path_witness(proof, span))
                 .or_else(|| self.env_witness(proof).map(Some))
                 .or_else(|| self.fs_witness(proof).map(Some))

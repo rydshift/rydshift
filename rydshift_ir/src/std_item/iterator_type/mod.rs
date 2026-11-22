@@ -73,6 +73,8 @@ pub enum StdIterator {
     DecodeUtf16,
     EscapeAscii,
     Utf8Chunks,
+    /// The bytes of a C string before its nul, as `CStr::bytes` steps them.
+    CStrBytes,
     /// The runs of a slice whose neighbours a predicate joins, shared or mutable.
     ChunkBy,
     ChunkByMut,
@@ -280,6 +282,7 @@ impl StdIterator {
             "core::char::decode::DecodeUtf16" => Self::DecodeUtf16,
             "core::slice::ascii::EscapeAscii" => Self::EscapeAscii,
             "core::str::lossy::Utf8Chunks" => Self::Utf8Chunks,
+            "core::ffi::c_str::Bytes" => Self::CStrBytes,
             "std::path::Components" => Self::PathComponents,
             "std::path::Iter" => Self::PathIter,
             "std::path::Ancestors" => Self::PathAncestors,
@@ -311,6 +314,9 @@ pub enum NamedTypes {
     SourceAndState,
     /// What it holds and steps through: the reader of `bytes`, `lines` and `split`.
     Held,
+    /// The element of what it points into, which its derived `Debug` names: the `c_char` of the
+    /// C string `CStr::bytes` steps through, as the target defines it.
+    Stepped,
 }
 
 impl NamedTypes {
@@ -318,7 +324,7 @@ impl NamedTypes {
     pub fn count(self) -> usize {
         match self {
             Self::Item => 0,
-            Self::Source | Self::Held => 1,
+            Self::Source | Self::Held | Self::Stepped => 1,
             Self::SourceAndOutput | Self::SourceAndState => 2,
         }
     }

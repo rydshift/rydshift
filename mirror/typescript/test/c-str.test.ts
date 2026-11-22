@@ -8,6 +8,7 @@ import {
 	fromCow,
 	fromNonZero,
 	fromVecWithNul,
+	indexFrom,
 	intoBytes,
 	intoBytesWithNul,
 	intoRustString,
@@ -22,6 +23,7 @@ import {
 	toStr,
 	toStringLossy,
 } from "../src/ffi/c-str.ts";
+import { bytes as cStrBytes, CStrBytes, cloneBytes, DebugCStrBytes, DebugCStrBytesUnsigned } from "../src/ffi/bytes.ts";
 import { FromBytesUntilNulError, type FromBytesWithNulError, FromVecWithNulError, IntoStringError, NulError } from "../src/ffi/errors.ts";
 import {
 	CloneNulError,
@@ -242,5 +244,46 @@ describe("The errors of making a C string", () => {
 		expect(copied(fromBytesWithNulError, { tag: "InteriorNul", 0: 4 })).toEqual({ tag: "InteriorNul", 0: 4 });
 		const into = intoString(literal([0xff, 0]));
 		if (!into.ok) expect(copied(intoStringError, into.error)).toEqual(into.error);
+	});
+});
+
+describe("A C string indexed from a position", () => {
+	it("is the C string from there, up to its nul", () => {
+		const text = literal([0x61, 0x62, 0]);
+		expect(indexFrom(text, { start: 1 })).toEqual([0x62, 0]);
+		expect(indexFrom(text, { start: 2 })).toEqual([0]);
+		expect(indexFrom(text, { start: 2n })).toEqual([0]);
+	});
+
+	it("panics past the end of its nul", () => {
+		expect(() => indexFrom(literal([0x61, 0x62, 0]), { start: 3 })).toThrow("index out of bounds: the len is 3 but the index is 3");
+	});
+});
+
+describe("The bytes of a C string", () => {
+	it("stop at its nul, and stay stopped", () => {
+		const stepped = cStrBytes(literal([0x61, 0x62, 0]));
+		expect(stepped.sizeHint()).toEqual([1, null]);
+		expect(stepped.next()).toBe(0x61);
+		const copy = cloneBytes().clone(stepped);
+		expect(copy).toBeInstanceOf(CStrBytes);
+		expect(copy.count()).toBe(1);
+		expect(stepped.next()).toBe(0x62);
+		expect(stepped.sizeHint()).toEqual([0, 0]);
+		expect(stepped.next()).toBeNull();
+		expect(stepped.next()).toBeNull();
+		expect(copy.next()).toBe(0x62);
+		expect(cStrBytes(empty()).sizeHint()).toEqual([0, 0]);
+	});
+
+	it("write their pointer and the marker of the target's `c_char`", () => {
+		const stepped = cStrBytes(literal([0x61, 0]));
+		const signed = shown(stepped, DebugCStrBytes);
+		expect(signed.startsWith("Bytes { ptr: 0x")).toBe(true);
+		expect(signed.endsWith(", phantom: PhantomData<&[i8]> }")).toBe(true);
+		expect(shown(stepped, DebugCStrBytesUnsigned).endsWith(", phantom: PhantomData<&[u8]> }")).toBe(true);
+		const before = shown(stepped, DebugCStrBytes);
+		stepped.next();
+		expect(shown(stepped, DebugCStrBytes)).not.toBe(before);
 	});
 });

@@ -386,7 +386,10 @@ call. `Component` and `Prefix` are tagged objects, `Prefix`'s server variants ho
 `CStr` and `CString` are the array of their bytes, the nul last, a box or a shared pointer of
 one the same array, and a `CString` a box whose room is its bytes, so `into_bytes` keeps that
 room and `CString::new` of a borrow copies into room for the nul; a C string's `Debug` writes as
-`ByteStr`'s, and its errors are classes, `FromBytesWithNulError` a tagged object (`ffi/`).
+`ByteStr`'s, and its errors are classes, `FromBytesWithNulError` a tagged object (`ffi/`). A
+`CStr` indexed from a position is a copy of its tail, panicking past its nul at the library's
+line, and `CStr::bytes` a class that points into the C string, whose `Debug` writes an address
+of the object that stands for the C string's place, and the `c_char` its marker names.
 `std::env` reads the host process under Deno and Node: its arguments past the runtime's own, its
 environment in the host's order, and its working directory (`env/`). The environment is held as
 Rust's process holds it, as bytes in its order. What the program sets is set on the host too, and

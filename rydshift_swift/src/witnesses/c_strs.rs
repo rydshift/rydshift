@@ -6,17 +6,12 @@ use rydshift_ir::std_item::c_str::{CStrType, c_str_type};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::{CText, Runtime};
 use crate::swift::Type as SwiftType;
-
-/// What a `CStr` indexed from a position is, which panics at a line of the library's that the
-/// location table does not hold.
-pub(crate) const INDEXED_FROM: &str = "a `CStr` indexed from a position, whose panic is at a line of the library's that the location table does not hold";
 
 /// The runtime's declaration of an error of making a C string.
 fn error_runtime(kind: CStrType) -> Option<CText> {
@@ -65,7 +60,7 @@ fn side(ty: &Type) -> Option<Runtime> {
 impl SwiftCodegen<'_> {
     /// The witness of `proof`, a standard impl, where it is one of a C string's or of an error of
     /// making one; `None` for any other.
-    pub(super) fn c_str_witness(&self, proof: &Proof, span: SpanId) -> Option<Option<SwiftType>> {
+    pub(super) fn c_str_witness(&self, proof: &Proof) -> Option<Option<SwiftType>> {
         let TraitId::Std(trait_id) = proof.trait_ref.trait_id else {
             return None;
         };
@@ -174,9 +169,7 @@ impl SwiftCodegen<'_> {
             StdTrait::FromStr if is(own, CStrType::CString) => named("FromStr"),
             StdTrait::ToOwned if is(own, CStrType::CStr) => named("ToOwned"),
             StdTrait::Index if is(peeled, CStrType::CString) => named("Index"),
-            StdTrait::Index if is(peeled, CStrType::CStr) => {
-                Some(self.unsupported(Some(span), INDEXED_FROM))
-            }
+            StdTrait::Index if is(peeled, CStrType::CStr) => named("IndexFrom"),
             // What a `CString` dereferences to and is viewed as is the same bytes.
             StdTrait::Deref if is(peeled, CStrType::CString) => self.same_bytes(),
             StdTrait::View(ViewTrait::AsRef | ViewTrait::Borrow)

@@ -441,6 +441,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdIterator::EncodeUtf16 => codec(IslandIterator::EncodedUtf16, Vec::new()),
             StdIterator::Utf8Chunks => codec(IslandIterator::Utf8Chunks, Vec::new()),
+            StdIterator::CStrBytes => codec(IslandIterator::CStrBytes, Vec::new()),
             StdIterator::PathComponents => codec(IslandIterator::PathComponents, Vec::new()),
             StdIterator::PathIter => codec(IslandIterator::PathIter, Vec::new()),
             StdIterator::PathAncestors => codec(IslandIterator::PathAncestors, Vec::new()),

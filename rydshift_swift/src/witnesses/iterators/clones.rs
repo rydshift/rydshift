@@ -390,6 +390,9 @@ impl SwiftCodegen<'_> {
             StdIterator::Utf8Chunks => {
                 Some(named("Utf8Chunks", Vec::new()).member("Clone", Vec::new()))
             }
+            StdIterator::CStrBytes => {
+                Some(named("CStrBytes", Vec::new()).member("Clone", Vec::new()))
+            }
             StdIterator::DecodeUtf16 => {
                 Some(named("DecodeUtf16", Vec::new()).member("Clone", vec![held(0)?]))
             }

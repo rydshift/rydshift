@@ -8,6 +8,7 @@ import type {
 import type { CBytes } from "./c-str.ts";
 export * as CStr from "./namespaces/c-str.ts";
 export type CStr = CBytes;
+export type { CStrBytes } from "./bytes.ts";
 export * as NulError from "./namespaces/nul-error.ts";
 export type NulError = NulErrorObject;
 export * as FromVecWithNulError from "./namespaces/from-vec-with-nul-error.ts";

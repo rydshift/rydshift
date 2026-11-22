@@ -24,9 +24,6 @@ pub(crate) enum Untranslated {
     Barriers,
     Channels,
     FileLocks,
-    /// A `CStr` indexed from a position, which panics at a line of the library's that the
-    /// location table does not hold.
-    CStrIndexedFrom,
 }
 
 impl Untranslated {
@@ -37,9 +34,6 @@ impl Untranslated {
             Self::Barriers => "`Barrier`",
             Self::Channels => "the channels of `std::sync::mpsc`",
             Self::FileLocks => "the locks of `File`",
-            Self::CStrIndexedFrom => {
-                "a `CStr` indexed from a position, whose panic is at a line of the library's that the location table does not hold"
-            }
         }
     }
 

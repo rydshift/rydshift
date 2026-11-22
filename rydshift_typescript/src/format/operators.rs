@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -67,6 +68,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitMethod::Index
                 };
                 self.slice_index_call(member, indexing, operands, span)
+            }
+            // A `CStr` indexed from a position is the C string from there.
+            OpsFunction::Index
+                if arguments.first().is_some_and(|base| {
+                    matches!(
+                        base.ty.peel_references(),
+                        Type::Std(StdType::CStr(CStrType::CStr), _)
+                    )
+                }) =>
+            {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::CStr, "indexFrom"),
+                    values.collect::<Vec<_>>(),
+                )
             }
             OpsFunction::Index => {
                 let method = match arguments.get(1).map(|index| index.ty.peel_references()) {

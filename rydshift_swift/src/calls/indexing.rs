@@ -21,10 +21,9 @@ use self::generic::GenericAccess;
 use self::ranges::{Lent, Range};
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
-use crate::runtime::Runtime;
+use crate::runtime::{CText, Runtime};
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
-use crate::witnesses::c_strs::INDEXED_FROM;
 
 /// What an index is lowered for: a value read, or a place written. An array is a Swift value,
 /// so a write indexes its place where a read may index a copy.
@@ -167,12 +166,20 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(kind) = CollectionKind::of(&base.ty) {
             return self.collection_index(kind, site, location, proof, span, out);
         }
-        // A `CString` indexed by `..` is the bytes of the `CStr` it owns. A `CStr` indexed from a
-        // position panics at a line of the library's that the location table does not hold.
+        // A `CString` indexed by `..` is the bytes of the `CStr` it owns, and a `CStr` indexed
+        // from a position the C string from there.
         match c_str_type(&base.ty) {
             Some(CStrType::CString) => return self.value(base, out),
             Some(CStrType::CStr) => {
-                return self.module.unsupported(Some(span), INDEXED_FROM);
+                let text = self.value(base, out)?;
+                let range = self.value(index, out)?;
+                return Some(
+                    CText::CStrs
+                        .value()
+                        .member("index")
+                        .call(vec![text, range])
+                        .tried(),
+                );
             }
             Some(
                 CStrType::NulError

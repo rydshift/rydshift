@@ -44,6 +44,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "osStrSliceRange" => Some("text.osStrSliceRange"),
         "osStrSliceStart" => Some("text.osStrSliceStart"),
         "osStrSliceEnd" => Some("text.osStrSliceEnd"),
+        "cStrIndexFrom" => Some("text.cStrIndexFrom"),
         _ => None,
     }
 }
@@ -179,6 +180,10 @@ pub(super) fn record_io_sites() -> io::Result<()> {
     })?;
     record_caught("osStrSliceEnd", || {
         let _part = OsStr::new("é").slice_encoded_bytes(..std::hint::black_box(1));
+    })?;
+    // "ab" is three bytes with its nul, and no tail starts past them.
+    record_caught("cStrIndexFrom", || {
+        let _tail = &c"ab"[std::hint::black_box(3)..];
     })?;
     Ok(())
 }

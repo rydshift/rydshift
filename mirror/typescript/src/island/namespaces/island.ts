@@ -165,6 +165,7 @@ export {
 export { btreeDifference, btreeIntersection, btreeSymmetricDifference, btreeUnion, hashSetOperation } from "../iterator-messages/sets.ts";
 export { args, argsOs, pathAncestors, pathComponents, pathIter, splitPaths, vars, varsOs } from "../iterator-messages/os.ts";
 export { readerBytes, readerLines, readerSplit } from "../iterator-messages/readers.ts";
+export { cStrBytes } from "../iterator-messages/c-strs.ts";
 export { escapeDefault as escapeCharDefault, escapeUnicode as escapeCharUnicode } from "../../char/escapes.ts";
 export { escapeDebug as escapeCharDebug } from "../../char/char.ts";
 export { escapeByte } from "../../vec/ascii.ts";

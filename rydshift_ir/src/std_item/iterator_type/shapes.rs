@@ -7,6 +7,7 @@ impl StdIterator {
     /// what the iterator it adapts gives, what its closure gives, and what a scan keeps.
     pub fn named_types(self) -> NamedTypes {
         match self {
+            Self::CStrBytes => NamedTypes::Stepped,
             Self::Map | Self::FilterMap | Self::MapWhile | Self::Flatten => NamedTypes::Source,
             Self::FlatMap => NamedTypes::SourceAndOutput,
             Self::Scan => NamedTypes::SourceAndState,
@@ -140,6 +141,7 @@ impl StdIterator {
             | Self::StrEscapeUnicode
             | Self::EscapeAscii
             | Self::Utf8Chunks
+            | Self::CStrBytes
             | Self::PathComponents
             | Self::PathIter
             | Self::PathAncestors
@@ -219,6 +221,7 @@ impl StdIterator {
             | Self::StrEscapeUnicode
             | Self::EscapeAscii
             | Self::Utf8Chunks
+            | Self::CStrBytes
             | Self::ChunkByMut
             | Self::PathComponents
             | Self::PathIter

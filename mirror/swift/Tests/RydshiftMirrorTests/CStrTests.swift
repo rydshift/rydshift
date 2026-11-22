@@ -162,3 +162,40 @@ private func cString(_ bytes: [UInt8]) -> Vec<UInt8> { CStrs.literal(bytes + [0]
         try written(width: 36) { (formatter: Formatter) throws(Panic) in try IntoStringError.Display.fmt(error, formatter) }
             == "C string contained non-utf8 bytes   ")
 }
+
+@Test(.stdLocations) func aCStrIsIndexedFromAPositionBeforeTheEndOfItsNul() throws {
+    let text = cString([0x61, 0x62])
+    #expect(try CStrs.index(text, RustRangeFrom(Swift.UInt(1), .checked)).elements == [0x62, 0])
+    #expect(try CStrs.index(text, RustRangeFrom(Swift.UInt(2), .checked)).elements == [0])
+    #expect(try CStrs.IndexFrom.index(text, RustRangeFrom(Swift.UInt(0), .checked), at: testPanicLocation).elements == text.elements)
+    #expect(
+        panicked { () throws(Panic) in try CStrs.index(text, RustRangeFrom(Swift.UInt(3), .checked)) }
+            == "index out of bounds: the len is 3 but the index is 3")
+}
+
+@Test func theBytesOfACStringStopAtItsNul() throws {
+    let stepped = CStrs.bytes(cString([0x61, 0x62]))
+    #expect(try stepped.sizeHint() == (1, nil))
+    #expect(try stepped.next() == 0x61)
+    let copy = try CStrBytes.Clone.clone(stepped, at: testPanicLocation)
+    #expect(try copy.count() == 1)
+    #expect(try stepped.next() == 0x62)
+    #expect(try stepped.sizeHint() == (0, 0))
+    #expect(try stepped.next() == nil)
+    #expect(try stepped.next() == nil)
+    #expect(try copy.next() == 0x62)
+    #expect(try CStrs.bytes(CStrs.empty()).sizeHint() == (0, 0))
+}
+
+@Test func theBytesOfACStringWriteTheirPointerAndMarker() throws {
+    let stepped = CStrs.bytes(cString([0x61]))
+    let signed = try written { (formatter: Formatter) throws(Panic) in
+        try CStrBytes.Debug<CStrBytes.SignedChars>.fmt(stepped, formatter)
+    }
+    #expect(signed.hasPrefix("Bytes { ptr: 0x"))
+    #expect(signed.hasSuffix(", phantom: PhantomData<&[i8]> }"))
+    let unsigned = try written { (formatter: Formatter) throws(Panic) in
+        try CStrBytes.Debug<CStrBytes.UnsignedChars>.fmt(stepped, formatter)
+    }
+    #expect(unsigned.hasSuffix(", phantom: PhantomData<&[u8]> }"))
+}

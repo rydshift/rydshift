@@ -148,6 +148,7 @@ impl SwiftCodegen<'_> {
             | StdIterator::DecodeUtf16
             | StdIterator::EscapeAscii
             | StdIterator::Utf8Chunks
+            | StdIterator::CStrBytes
             | StdIterator::ChunkBy
             | StdIterator::ChunkByMut
             | StdIterator::OnceWith

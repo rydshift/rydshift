@@ -8,7 +8,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -96,6 +96,8 @@ enum IterDebugRecord {
     EncodeUtf16,
     DecodeUtf16,
     Utf8Chunks,
+    CStrBytes,
+    CStrBytesUnsigned,
     EscapeAscii,
     ChunkBy,
     OnceWith,
@@ -189,6 +191,8 @@ impl IterDebugRecord {
             Self::EncodeUtf16 => "encodeUtf16",
             Self::DecodeUtf16 => "decodeUtf16",
             Self::Utf8Chunks => "utf8Chunks",
+            Self::CStrBytes => "cStrBytes",
+            Self::CStrBytesUnsigned => "cStrBytesUnsigned",
             Self::EscapeAscii => "escapeAscii",
             Self::ChunkBy => "chunkBy",
             Self::OnceWith => "onceWith",
@@ -236,7 +240,7 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
         Type::Std(StdType::MapIntoKeys | StdType::MapIntoValues, _) => {
             (IterDebugRecord::HalfListed, FIRST)
         }
-        Type::Std(StdType::Iterated(kind), _) => match kind {
+        Type::Std(StdType::Iterated(kind), arguments) => match kind {
             StdIterator::Owning(Owner::Vec) => (IterDebugRecord::VecIntoIter, FIRST),
             StdIterator::Owning(Owner::Array) => (IterDebugRecord::ArrayIntoIter, FIRST),
             StdIterator::Owning(Owner::Option) => (IterDebugRecord::OptionIntoIter, FIRST),
@@ -345,6 +349,11 @@ fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             // The units' iterator it decodes.
             StdIterator::DecodeUtf16 => (IterDebugRecord::DecodeUtf16, FIRST),
             StdIterator::Utf8Chunks => (IterDebugRecord::Utf8Chunks, NONE),
+            // Its pointer, and the slice of the target's `c_char` its marker names.
+            StdIterator::CStrBytes if arguments.get(1) == Some(&Type::Int(IntType::U8)) => {
+                (IterDebugRecord::CStrBytesUnsigned, NONE)
+            }
+            StdIterator::CStrBytes => (IterDebugRecord::CStrBytes, NONE),
             StdIterator::EscapeAscii => (IterDebugRecord::EscapeAscii, NONE),
             // The elements of the slice it has left.
             StdIterator::ChunkBy | StdIterator::ChunkByMut => (IterDebugRecord::ChunkBy, FIRST),

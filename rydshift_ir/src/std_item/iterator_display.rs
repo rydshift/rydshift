@@ -79,6 +79,7 @@ impl StdIterator {
             | Self::EncodeUtf16
             | Self::DecodeUtf16
             | Self::Utf8Chunks
+            | Self::CStrBytes
             | Self::ChunkBy
             | Self::ChunkByMut
             | Self::OnceWith

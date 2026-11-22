@@ -6,13 +6,11 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::{CStrType, c_str_type};
-use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::trait_records::TraitRecordMember;
-use super::super::super::untranslated::Untranslated;
 
 /// The namespace of the records of `ty`, behind its references, where it is an error of making a
 /// C string.
@@ -71,7 +69,6 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         member: TraitRecordMember,
         trait_ref: &TraitRef,
-        span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let own = &trait_ref.self_ty;
         let peeled = own.peel_references();
@@ -93,8 +90,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 .contains(&name)
                 .then(|| self.runtime_member(namespace, name.as_str()));
         }
-        if member == TraitRecordMember::Index && is(peeled, CStrType::CStr) {
-            return Some(self.reject_untranslated(Untranslated::CStrIndexedFrom, span));
+        // `CStr`'s only index is from a position, before the end of its nul.
+        if member == TraitRecordMember::Index
+            && is(peeled, CStrType::CStr)
+            && matches!(
+                trait_ref.arguments.first(),
+                Some(Type::Std(StdType::RangeFrom, _))
+            )
+        {
+            return Some(self.runtime_member(RuntimeValue::CStr, "IndexFrom"));
         }
         let lent_c_str =
             matches!(own, Type::Reference { pointee, .. } if is(pointee, CStrType::CStr));

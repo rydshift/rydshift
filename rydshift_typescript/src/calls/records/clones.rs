@@ -456,6 +456,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::DecodeUtf16 => (CloneFunction::DecodeUtf16, Vec::new()),
             StdIterator::EscapeAscii => (CloneFunction::EscapeAscii, Vec::new()),
             StdIterator::Utf8Chunks => (CloneFunction::Utf8Chunks, Vec::new()),
+            StdIterator::CStrBytes => (CloneFunction::CStrBytes, Vec::new()),
             StdIterator::OnceWith => (CloneFunction::OnceWith, vec![item()]),
             StdIterator::RepeatWith => (CloneFunction::RepeatWith, vec![item()]),
             StdIterator::SlicePieces => (CloneFunction::SlicePieces, Vec::new()),

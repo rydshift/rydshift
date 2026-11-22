@@ -198,7 +198,8 @@ through a box of a function pointer replaces that function without replacing its
 one a `Box` of it, and a path's `Components` a port of Rust's state machine, as the TypeScript
 runtime's is (`path/`). `CStr` and `CString` are the runtime's `Vec<UInt8>` of their bytes, the
 nul last, a `CString`'s room exactly its bytes as its boxed slice's is, and the errors of making
-one structs and an enum of the runtime's (`ffi/`). `std::env` reads the process through libc as Rust's Unix library does:
+one structs and an enum of the runtime's (`ffi/`). `CStr::bytes` is the class `CStrBytes`, which
+points into the C string as Rust's pointer does, its `Debug` naming the target's `c_char`. `std::env` reads the process through libc as Rust's Unix library does:
 `environ` in its order, `getenv`, `setenv` and `unsetenv`, `getcwd`, `chdir`,
 `_NSGetExecutablePath` and `confstr` (`env/`). `std::fs` makes the calls Rust's Unix library
 makes, in its order (`fs/`): a `File` is its descriptor, opened with the flags `OpenOptions`

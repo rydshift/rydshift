@@ -57,6 +57,8 @@ pub enum CloneFunction {
     DecodeUtf16,
     EscapeAscii,
     Utf8Chunks,
+    /// The bytes of a C string, a record of its namespace.
+    CStrBytes,
     /// The runs a predicate cuts a slice into, which clones the predicate.
     SlicePieces,
     /// The runs whose neighbours a predicate joins, which clones the predicate.
@@ -94,6 +96,7 @@ impl CloneFunction {
             Self::SlicePieces | Self::ChunkBy | Self::EscapeAscii | Self::Utf8Chunks => {
                 RuntimeValue::Vec
             }
+            Self::CStrBytes => RuntimeValue::CStr,
             Self::DecodeUtf16 => RuntimeValue::Char,
             Self::Lowercase => RuntimeValue::ToLowercase,
             Self::PathComponents => RuntimeValue::PathComponents,
@@ -205,6 +208,7 @@ impl CloneFunction {
             Self::DecodeUtf16 => "cloneDecodeUtf16",
             Self::EscapeAscii => "cloneEscapeAscii",
             Self::Utf8Chunks => "cloneUtf8Chunks",
+            Self::CStrBytes => "cloneBytes",
             Self::SlicePieces => "cloneSlicePieces",
             Self::ChunkBy => "cloneChunkBy",
             Self::OnceWith => "cloneOnceWith",
