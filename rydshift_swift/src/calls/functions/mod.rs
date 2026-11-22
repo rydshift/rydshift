@@ -7,6 +7,7 @@
 //! the witness its proof selects is `trait_methods.rs`.
 
 mod boxed_selves;
+mod glues;
 pub(super) mod trait_methods;
 
 use rydshift_ir::call::{Call, ConstArgument, TraitId};
@@ -16,11 +17,10 @@ use rydshift_ir::item::Function;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
-use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
-use crate::generics::{own_bound, type_params};
+use crate::generics::own_bound;
 use crate::index::Owner;
 use crate::items::folds;
 use crate::items::inout::member_place;
@@ -56,104 +56,7 @@ impl<'ir> Lowering<'ir, '_> {
             Owner::Trait(trait_item) => Some(&trait_item.generics),
             Owner::Module => None,
         };
-        let params = || {
-            parent
-                .into_iter()
-                .flat_map(|generics| &generics.params)
-                .chain(&function.generics.params)
-        };
-        // Direct functions take drop glues; witnesses hold their impl's glues.
-        let drops = match owner {
-            Owner::Module | Owner::Inherent(_) => {
-                let bounds = || {
-                    parent
-                        .into_iter()
-                        .flat_map(|generics| &generics.bounds)
-                        .chain(&function.generics.bounds)
-                };
-                let projections: Vec<_> = parent
-                    .into_iter()
-                    .flat_map(|generics| &generics.projections)
-                    .chain(&function.generics.projections)
-                    .cloned()
-                    .collect();
-                let mut owning: Vec<_> = parent.into_iter().flat_map(owning_params).collect();
-                owning.extend(owning_params(&function.generics));
-                let mut drops = self.module.drop_glue_arguments(
-                    params(),
-                    bounds(),
-                    &owning,
-                    &call.type_arguments,
-                    span,
-                )?;
-                drops.extend(self.module.projected_drop_glues(
-                    bounds(),
-                    &projections,
-                    &call.proofs,
-                    span,
-                )?);
-                drops
-            }
-            // A method takes the drop glues declared by its requirement.
-            Owner::TraitImpl(implementation) => {
-                let held = type_params(&implementation.generics).count();
-                let own = call.type_arguments.get(held..).unwrap_or_default();
-                let parent = implementation
-                    .generics
-                    .bounds
-                    .iter()
-                    .filter(|bound| self.module.proof_bearing(bound))
-                    .count();
-                let own_proofs = call.proofs.get(parent..).unwrap_or_default();
-                match self.module.declared_method(implementation, function) {
-                    Some((trait_item, method)) => self.module.method_drop_glues(
-                        trait_item,
-                        &method.generics,
-                        own,
-                        own_proofs,
-                        span,
-                    )?,
-                    None => {
-                        let mut dropping_themselves = owning_params(&function.generics);
-                        dropping_themselves.extend(
-                            SwiftCodegen::iterated_glues(implementation, function)
-                                .into_iter()
-                                .map(|(param, _)| param),
-                        );
-                        self.module.refuse_glue_but_owning(
-                            function.generics.params.iter(),
-                            &dropping_themselves,
-                            own,
-                            span,
-                        )?;
-                        if self.module.hands_own_projected(implementation, function) {
-                            self.module
-                                .own_projected_glues(&function.generics, own_proofs, span)?
-                        } else {
-                            Vec::new()
-                        }
-                    }
-                }
-            }
-            // A default drops its trait's type parameters through the protocol witness, and is
-            // handed the drops of its own as its requirement is.
-            Owner::Trait(trait_item) => {
-                let held = type_params(&trait_item.generics).count();
-                let parent = trait_item
-                    .generics
-                    .bounds
-                    .iter()
-                    .filter(|bound| self.module.proof_bearing(bound))
-                    .count();
-                self.module.method_drop_glues(
-                    trait_item,
-                    &function.generics,
-                    call.type_arguments.get(held..).unwrap_or_default(),
-                    call.proofs.get(parent..).unwrap_or_default(),
-                    span,
-                )?
-            }
-        };
+        let drops = self.call_drop_glues(owner, function, parent, call, span)?;
         let programs = self.module.program_callables(
             parent,
             &function.generics,
@@ -332,6 +235,14 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         passed_arguments.deferred.extend(handed.deferred);
         let given = handed.given;
+        let (mut witnesses, mut drops) = (witnesses, drops);
+        self.iterated_handed(
+            owner,
+            function,
+            parent,
+            &handed.iterated,
+            (&mut witnesses, &mut drops),
+        );
         values.extend(witnesses);
         // A function of a module or of a type's own impl is handed its const arguments and the
         // layouts it needs; a member of a witness, what any call of the trait's method it meets

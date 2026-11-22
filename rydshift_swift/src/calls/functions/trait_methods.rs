@@ -255,14 +255,18 @@ impl<'ir> Lowering<'ir, '_> {
                 .filter(|erased| erased.held == ErasedAs::Owning)
                 .map(|erased| erased.param)
         }));
-        values.extend(self.module.proof_witnesses_within(
+        let mut witnesses = self.module.proof_witnesses_within(
             site.generics.bounds.iter(),
             &context,
             &owning,
             site.proofs,
             &handed.programs,
             span,
-        )?);
+        )?;
+        let own_bounds: Vec<&TraitRef> = site.generics.bounds.iter().collect();
+        self.module
+            .crossed_iterator_witnesses(&handed.iterated, &own_bounds, &mut witnesses);
+        values.extend(witnesses);
         // What the method's own type parameters build that the impl meeting it sorts by, then
         // the values of its own const parameters.
         values.extend(
@@ -273,7 +277,7 @@ impl<'ir> Lowering<'ir, '_> {
             self.module
                 .const_argument_values(site.const_arguments, span)?,
         );
-        values.extend(match site.trait_item {
+        let mut glues = match site.trait_item {
             Some(trait_item) => self.module.method_drop_glues(
                 trait_item,
                 site.generics,
@@ -285,7 +289,19 @@ impl<'ir> Lowering<'ir, '_> {
                 self.module
                     .standard_drop_glues(site.generics, site.dropped, site.proofs, span)?
             }
-        });
+        };
+        let trait_bounds = site
+            .trait_item
+            .into_iter()
+            .flat_map(|trait_item| &trait_item.generics.bounds);
+        self.module.crossed_iterator_glues(
+            &handed.iterated,
+            type_params(site.generics),
+            trait_bounds.chain(&site.generics.bounds),
+            |param| Some(param.clone()),
+            &mut glues,
+        );
+        values.extend(glues);
         values.extend(site.extra.iter().cloned());
         if let Some(caller) = site.caller {
             values.push(self.caller_location(caller, span)?);

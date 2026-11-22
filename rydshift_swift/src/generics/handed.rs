@@ -13,6 +13,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
+pub(crate) mod iterated;
 mod located;
 mod owning;
 mod positions;
@@ -29,6 +30,7 @@ use crate::body::Lowering;
 use crate::calls::passed::Deferred;
 use crate::items::folds::{Fold, fit_folders};
 use crate::swift::{Expression as SwiftExpression, Statement};
+use iterated::Iterated;
 use positions::{function_position, generic_position};
 
 /// What crossing a call's arguments leaves the call: how what it gives back crosses to the caller,
@@ -40,6 +42,9 @@ pub(crate) struct Handed {
     /// The values of the program's the call hands as functions, whose other bounds' witnesses
     /// read them.
     pub(crate) programs: Vec<ProgramCallable>,
+    /// The parameters the call hands a crossed iterator for, whose witnesses and glues the call
+    /// hands of it (`iterated.rs`).
+    pub(crate) iterated: Vec<Iterated>,
 }
 
 /// A function of the crate's a call hands values to.
@@ -325,7 +330,45 @@ impl<'ir> Lowering<'ir, '_> {
             arguments: type_arguments.to_vec(),
             programs,
         };
-        self.crossed_arguments(values, argument_types, callee, instantiation, span, out)
+        let iterated = self
+            .module
+            .iterated_params(callee.own, &instantiation, span)?;
+        if iterated.is_empty() {
+            return self.crossed_arguments(
+                values,
+                argument_types,
+                callee,
+                instantiation,
+                span,
+                out,
+            );
+        }
+        // Each parameter handed a crossed iterator is that iterator where a value names it.
+        let named = |declared: &Type| {
+            declared.replaced(&|part| {
+                iterated.iter().find_map(|crossed| {
+                    (*part == Type::Parameter(crossed.param.clone()))
+                        .then(|| crossed.declared.clone())
+                })
+            })
+        };
+        let output = named(callee.output);
+        let crossing = Callee {
+            parent: callee.parent,
+            own: callee.own,
+            params: callee
+                .params
+                .iter()
+                .map(|declared| Cow::Owned(named(declared)))
+                .collect(),
+            output: &output,
+            folds: callee.folds,
+            proofs: callee.proofs,
+        };
+        let mut handed =
+            self.crossed_arguments(values, argument_types, &crossing, instantiation, span, out)?;
+        handed.iterated = iterated;
+        Some(handed)
     }
 
     /// `values`, of `argument_types`, crossed to `callee` as `instantiation` makes them, and how
@@ -435,6 +478,7 @@ impl<'ir> Lowering<'ir, '_> {
             given,
             deferred,
             programs,
+            iterated: Vec::new(),
         })
     }
 }
