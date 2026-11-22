@@ -1,7 +1,9 @@
-//! A value of a type that holds the value's own type, taken or given by a requirement the
-//! forwarder meets: each value of the type it holds read through what holds it toward the impl,
-//! and made the function of it toward generic code, inside an optional, a result, a vector, a box,
-//! an array or a tuple.
+//! A value of a type that holds a type a forwarder crosses, taken or given by a requirement it
+//! meets: each value of that type crossed as the forwarder's leaves say (`Leaves`), inside an
+//! optional, a result, a vector, a box, an array or a tuple. A program value's forwarder reads
+//! the value through what holds it toward the impl and makes the function of it toward generic
+//! code (`ProgramLeaves`); a view's crosses the view and the members its bound names otherwise
+//! (`viewed.rs`).
 
 use super::MAKING;
 use super::members::{impl_member, member_name, names_value, self_member};
@@ -85,6 +87,49 @@ fn expanded_member<'members>(
         .map(|(member, expanded)| (member.as_str(), expanded))
 }
 
+/// What a forwarder crosses at the leaves of a type a requirement takes or gives.
+pub(crate) trait Leaves {
+    /// The member of the protocol a value of `ty` is that crosses, where it is one.
+    fn leaf<'ty>(&self, ty: &'ty SwiftType) -> Option<&'ty str>;
+    /// The type a member that holds a leaf inside another is, where `ty` is such a member.
+    fn expanded(&self, ty: &SwiftType) -> Option<&SwiftType>;
+    /// Whether `ty` holds a leaf anywhere in it.
+    fn holds(&self, ty: &SwiftType) -> bool;
+    /// `value`, of the member `member`, crossed `toward` a side.
+    fn crossed_leaf(&self, value: Expression, member: &str, toward: Toward) -> Expression;
+}
+
+/// The leaves of a forwarder of a value of the program's held as a function: the value and the
+/// members of `members` that are its type, given back made a function as `holder` was, or by
+/// the maker where the requirement was handed none.
+pub(crate) struct ProgramLeaves<'leaves> {
+    pub(crate) members: &'leaves Members,
+    pub(crate) holder: Option<&'leaves Expression>,
+}
+
+impl Leaves for ProgramLeaves<'_> {
+    fn leaf<'ty>(&self, ty: &'ty SwiftType) -> Option<&'ty str> {
+        self_member(ty, self.members)
+    }
+
+    fn expanded(&self, ty: &SwiftType) -> Option<&SwiftType> {
+        expanded_member(ty, self.members).map(|(_, expanded)| expanded)
+    }
+
+    fn holds(&self, ty: &SwiftType) -> bool {
+        names_value(ty, self.members)
+    }
+
+    fn crossed_leaf(&self, value: Expression, member: &str, toward: Toward) -> Expression {
+        match toward {
+            Toward::Impl => value
+                .member("programValue")
+                .call(vec![Expression::Metatype(impl_member(member))]),
+            Toward::Generic => remade(value, self.holder),
+        }
+    }
+}
+
 /// Which side a value crosses to.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Toward {
@@ -94,12 +139,12 @@ pub(crate) enum Toward {
     Generic,
 }
 
-/// `ty` as the impl writes it: each member that is the value's type its own, `Impl.member`.
-pub(crate) fn impl_type(ty: &SwiftType, members: &Members) -> SwiftType {
-    if let Some(member) = self_member(ty, members) {
+/// `ty` as the impl writes it: each member that is a leaf its own, `Impl.member`.
+pub(crate) fn impl_type(ty: &SwiftType, leaves: &dyn Leaves) -> SwiftType {
+    if let Some(member) = leaves.leaf(ty) {
         return impl_member(member);
     }
-    let each = |parts: &[SwiftType]| parts.iter().map(|part| impl_type(part, members)).collect();
+    let each = |parts: &[SwiftType]| parts.iter().map(|part| impl_type(part, leaves)).collect();
     match ty {
         SwiftType::Named { path, arguments } => SwiftType::Named {
             path: path.clone(),
@@ -107,10 +152,8 @@ pub(crate) fn impl_type(ty: &SwiftType, members: &Members) -> SwiftType {
         },
         SwiftType::Tuple(parts) => SwiftType::Tuple(each(parts)),
         SwiftType::Opaque(parts) => SwiftType::Opaque(each(parts)),
-        SwiftType::Metatype(inner) => SwiftType::Metatype(Box::new(impl_type(inner, members))),
-        SwiftType::Existential(inner) => {
-            SwiftType::Existential(Box::new(impl_type(inner, members)))
-        }
+        SwiftType::Metatype(inner) => SwiftType::Metatype(Box::new(impl_type(inner, leaves))),
+        SwiftType::Existential(inner) => SwiftType::Existential(Box::new(impl_type(inner, leaves))),
         SwiftType::Function {
             params,
             throws,
@@ -118,14 +161,14 @@ pub(crate) fn impl_type(ty: &SwiftType, members: &Members) -> SwiftType {
         } => SwiftType::Function {
             params: each(params),
             throws: throws.clone(),
-            output: Box::new(impl_type(output, members)),
+            output: Box::new(impl_type(output, leaves)),
         },
         SwiftType::Member {
             base,
             name,
             arguments,
         } => SwiftType::Member {
-            base: Box::new(impl_type(base, members)),
+            base: Box::new(impl_type(base, leaves)),
             name: name.clone(),
             arguments: each(arguments),
         },
@@ -145,18 +188,17 @@ pub(super) fn remade(made: Expression, holder: Option<&Expression>) -> Expressio
 }
 
 /// The function that crosses a value of `part`, as generic code writes it, `toward` a side.
-pub(super) fn crossing(
+pub(crate) fn crossing(
     part: &SwiftType,
-    members: &Members,
+    leaves: &dyn Leaves,
     toward: Toward,
-    holder: Option<&Expression>,
 ) -> Option<Expression> {
     let name = "part".to_owned();
-    let crossed_part = crossed(Expression::name(&name), part, members, toward, holder)?
+    let crossed_part = crossed(Expression::name(&name), part, leaves, toward)?
         .unwrap_or_else(|| Expression::name(&name));
     let (from, to) = match toward {
-        Toward::Impl => (part.clone(), impl_type(part, members)),
-        Toward::Generic => (impl_type(part, members), part.clone()),
+        Toward::Impl => (part.clone(), impl_type(part, leaves)),
+        Toward::Generic => (impl_type(part, leaves), part.clone()),
     };
     Some(Expression::Closure {
         params: vec![(name, from)],
@@ -167,33 +209,27 @@ pub(super) fn crossing(
 }
 
 /// `value`, of `ty` as generic code writes it, crossed `toward` a side. `Some(None)` where `ty`
-/// holds none of the value's type, and None where it holds it in a type nothing crosses.
+/// holds no leaf, and None where it holds one in a type nothing crosses.
 pub(crate) fn crossed(
     value: Expression,
     ty: &SwiftType,
-    members: &Members,
+    leaves: &dyn Leaves,
     toward: Toward,
-    holder: Option<&Expression>,
 ) -> Option<Option<Expression>> {
-    if let Some(member) = self_member(ty, members) {
-        return Some(Some(match toward {
-            Toward::Impl => value
-                .member("programValue")
-                .call(vec![Expression::Metatype(impl_member(member))]),
-            Toward::Generic => remade(value, holder),
-        }));
+    if let Some(member) = leaves.leaf(ty) {
+        return Some(Some(leaves.crossed_leaf(value, member, toward)));
     }
-    // A member that holds the value's type inside another crosses as that type, which the
-    // forwarder says the impl's member is.
-    if let Some((_, expanded)) = expanded_member(ty, members) {
+    // A member that holds a leaf inside another crosses as that type, which the forwarder says
+    // the impl's member is.
+    if let Some(expanded) = leaves.expanded(ty) {
         return Some(Some(
-            crossed(value.clone(), expanded, members, toward, holder)?.unwrap_or(value),
+            crossed(value.clone(), expanded, leaves, toward)?.unwrap_or(value),
         ));
     }
-    if !names_value(ty, members) {
+    if !leaves.holds(ty) {
         return Some(None);
     }
-    let each = |part: &SwiftType| crossing(part, members, toward, holder);
+    let each = |part: &SwiftType| crossing(part, leaves, toward);
     match ty {
         SwiftType::Named { path, arguments } => {
             let path: Vec<&str> = path.iter().map(String::as_str).collect();
@@ -209,9 +245,8 @@ pub(crate) fn crossed(
                     Some(Some(value.member("crossed").call(vec![each(part)?])))
                 }
                 (["RydshiftMirror", "Box"], [part]) => {
-                    let held =
-                        crossed(value.clone().member("value"), part, members, toward, holder)?
-                            .unwrap_or_else(|| value.member("value"));
+                    let held = crossed(value.clone().member("value"), part, leaves, toward)?
+                        .unwrap_or_else(|| value.member("value"));
                     Some(Some(
                         Expression::TypeName(SwiftType::named("RydshiftMirror", &["Box"]))
                             .call(vec![held]),
@@ -219,10 +254,10 @@ pub(crate) fn crossed(
                 }
                 (["RydshiftMirror", "RustResult"], [payload, failure]) => {
                     let mut made = value;
-                    if names_value(payload, members) {
+                    if leaves.holds(payload) {
                         made = made.member("map").call(vec![each(payload)?]);
                     }
-                    if names_value(failure, members) {
+                    if leaves.holds(failure) {
                         made = made.member("mapErr").call(vec![each(failure)?]);
                     }
                     Some(Some(made))
@@ -236,11 +271,11 @@ pub(crate) fn crossed(
             let mut made = Vec::new();
             for (index, part) in parts.iter().enumerate() {
                 let field = Expression::name(&whole).member(&index.to_string());
-                made.push(crossed(field.clone(), part, members, toward, holder)?.unwrap_or(field));
+                made.push(crossed(field.clone(), part, leaves, toward)?.unwrap_or(field));
             }
             let (from, to) = match toward {
-                Toward::Impl => (ty.clone(), impl_type(ty, members)),
-                Toward::Generic => (impl_type(ty, members), ty.clone()),
+                Toward::Impl => (ty.clone(), impl_type(ty, leaves)),
+                Toward::Generic => (impl_type(ty, leaves), ty.clone()),
             };
             Some(Some(
                 Expression::Closure {

@@ -13,7 +13,7 @@ use super::super::programs::ProgramCallable;
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::items::traits::forwarder::IMPL;
-use crate::items::traits::forwarder::nested::{Toward, crossed, impl_type};
+use crate::items::traits::forwarder::nested::{ProgramLeaves, Toward, crossed, impl_type};
 use crate::paths;
 use crate::runtime::{ProgramName, Runtime, SideHolder, SideMember, SideOf};
 use crate::swift::{
@@ -122,21 +122,14 @@ fn crossing_name(index: usize) -> String {
 
 /// The declaration of the crossing of `shape`, named `name`, with `count` parts.
 fn crossing_declaration(name: String, shape: &SwiftType, count: usize) -> Option<Declaration> {
-    let own_type = impl_type(shape, &Vec::new());
-    let toward_impl = crossed(
-        Expression::name("seen"),
-        shape,
-        &Vec::new(),
-        Toward::Impl,
-        None,
-    )??;
-    let toward_generic = crossed(
-        Expression::name("own"),
-        shape,
-        &Vec::new(),
-        Toward::Generic,
-        None,
-    )??;
+    let members = Vec::new();
+    let leaves = ProgramLeaves {
+        members: &members,
+        holder: None,
+    };
+    let own_type = impl_type(shape, &leaves);
+    let toward_impl = crossed(Expression::name("seen"), shape, &leaves, Toward::Impl)??;
+    let toward_generic = crossed(Expression::name("own"), shape, &leaves, Toward::Generic)??;
     let mut generics = vec![
         Generic {
             name: HOLDER.to_owned(),

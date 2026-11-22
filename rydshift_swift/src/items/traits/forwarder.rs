@@ -25,10 +25,10 @@ use crate::witnesses::associated::{associated_bound_member, bound_member};
 
 mod members;
 pub(crate) mod nested;
-mod viewed;
+pub(crate) mod viewed;
 
 use members::{forwarded_member, impl_member, makes_value};
-use nested::{Members, impl_type, is_member, member_type};
+use nested::{Members, ProgramLeaves, impl_type, is_member, member_type};
 
 /// The generic parameter that is the witness of the value's own impl.
 pub(crate) const IMPL: &str = "Impl";
@@ -262,7 +262,13 @@ impl<'ir> SwiftCodegen<'ir> {
             .map(|(member, expanded)| Requirement {
                 left: impl_member(member),
                 relation: Relation::Same,
-                right: impl_type(expanded, selves),
+                right: impl_type(
+                    expanded,
+                    &ProgramLeaves {
+                        members: selves,
+                        holder: None,
+                    },
+                ),
             })
             .collect();
         if makes {

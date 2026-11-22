@@ -2,7 +2,9 @@
 //! value and each member that is its type read through what holds it.
 
 use super::IMPL;
-use super::nested::{Members, Toward, crossed, crossing, impl_type, is_member, member_type};
+use super::nested::{
+    Members, ProgramLeaves, Toward, crossed, crossing, impl_type, is_member, member_type,
+};
 use crate::drops::glues::VALUE;
 use crate::runtime::Runtime;
 use crate::swift::{
@@ -135,6 +137,14 @@ pub(super) fn forwarded_member(
         }
     });
     let mut deferred = Vec::new();
+    let to_impl_leaves = ProgramLeaves {
+        members,
+        holder: None,
+    };
+    let to_generic_leaves = ProgramLeaves {
+        members,
+        holder: holder.as_ref(),
+    };
     for param in &requirement.params {
         let name = Expression::name(&param.name);
         let taken = self_member(&param.ty, members);
@@ -175,18 +185,17 @@ pub(super) fn forwarded_member(
                 } else {
                     (name.clone().member("value"), lent_inner(&param.ty)?.clone())
                 };
-                let to_impl = crossed(place.clone(), &held_type, members, Toward::Impl, None)??;
+                let to_impl = crossed(place.clone(), &held_type, &to_impl_leaves, Toward::Impl)??;
                 statements.push(Statement::Var {
                     name: lent.clone(),
-                    ty: Some(impl_type(&held_type, members)),
+                    ty: Some(impl_type(&held_type, &to_impl_leaves)),
                     value: Some(to_impl),
                 });
                 let back = crossed(
                     Expression::name(&lent),
                     &held_type,
-                    members,
+                    &to_generic_leaves,
                     Toward::Generic,
-                    holder.as_ref(),
                 )??;
                 deferred.push(Statement::Assign {
                     target: place,
@@ -196,41 +205,46 @@ pub(super) fn forwarded_member(
                     Expression::InOut(Box::new(Expression::name(&lent)))
                 } else {
                     let written = format!("{}_written", param.name);
-                    Expression::TypeName(Runtime::MutRef.ty(vec![impl_type(&held_type, members)]))
-                        .call_with(vec![
-                            Argument {
-                                label: Some("get".to_owned()),
-                                value: Expression::Closure {
-                                    params: Vec::new(),
-                                    throws: None,
-                                    output: impl_type(&held_type, members),
-                                    body: vec![Statement::Return(Some(Expression::name(&lent)))],
-                                },
+                    Expression::TypeName(
+                        Runtime::MutRef.ty(vec![impl_type(&held_type, &to_impl_leaves)]),
+                    )
+                    .call_with(vec![
+                        Argument {
+                            label: Some("get".to_owned()),
+                            value: Expression::Closure {
+                                params: Vec::new(),
+                                throws: None,
+                                output: impl_type(&held_type, &to_impl_leaves),
+                                body: vec![Statement::Return(Some(Expression::name(&lent)))],
                             },
-                            Argument {
-                                label: Some("set".to_owned()),
-                                value: Expression::Closure {
-                                    params: vec![(written.clone(), impl_type(&held_type, members))],
-                                    throws: None,
-                                    output: SwiftType::unit(),
-                                    body: vec![Statement::Assign {
-                                        target: Expression::name(&lent),
-                                        value: Expression::name(&written),
-                                    }],
-                                },
+                        },
+                        Argument {
+                            label: Some("set".to_owned()),
+                            value: Expression::Closure {
+                                params: vec![(
+                                    written.clone(),
+                                    impl_type(&held_type, &to_impl_leaves),
+                                )],
+                                throws: None,
+                                output: SwiftType::unit(),
+                                body: vec![Statement::Assign {
+                                    target: Expression::name(&lent),
+                                    value: Expression::name(&written),
+                                }],
                             },
-                        ])
+                        },
+                    ])
                 }
             } else if is_named(&param.ty, &["RydshiftMirror", "Vec"]) {
                 // A vector is the place of its elements, which the original takes back.
-                let to_impl = crossed(name.clone(), &param.ty, members, Toward::Impl, None)??;
+                let to_impl = crossed(name.clone(), &param.ty, &to_impl_leaves, Toward::Impl)??;
                 statements.push(Statement::Let {
                     name: lent.clone(),
                     ty: None,
                     value: Some(to_impl),
                 });
                 let element = lent_inner(&param.ty)?;
-                let back = crossing(element, members, Toward::Generic, holder.as_ref())?;
+                let back = crossing(element, &to_generic_leaves, Toward::Generic)?;
                 deferred.push(Statement::Expression(
                     name.clone()
                         .member("takeBack")
@@ -238,7 +252,7 @@ pub(super) fn forwarded_member(
                 ));
                 Expression::name(&lent)
             } else {
-                crossed(name.clone(), &param.ty, members, Toward::Impl, None)??
+                crossed(name.clone(), &param.ty, &to_impl_leaves, Toward::Impl)??
             }
         } else if param.inout {
             Expression::InOut(Box::new(name))
@@ -261,9 +275,8 @@ pub(super) fn forwarded_member(
     let given = crossed(
         called.clone(),
         &requirement.output,
-        members,
+        &to_generic_leaves,
         Toward::Generic,
-        holder.as_ref(),
     )?
     .unwrap_or(called);
     if !deferred.is_empty() {
