@@ -1,6 +1,7 @@
 //! Type drop glue.
 
 mod adts;
+mod constraints;
 mod mentions;
 mod standard;
 
@@ -17,7 +18,7 @@ use rydshift_ir::types::Type;
 use super::shapes::{StdDrop, std_drop};
 use super::{DropSupport, TsCodegen};
 use crate::index_number;
-use crate::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
+use crate::js::{Function as JsFunction, Param as JsParam, Visibility};
 use crate::names::Positional;
 use crate::runtime::RuntimeValue;
 use crate::runtime::cells::GuardMember;
@@ -264,16 +265,16 @@ impl<'a> TsCodegen<'_, 'a> {
         self.projections.replace(outer_known);
         self.projection_names.replace(outer_names);
         self.parameter_glue.replace(outer_glue);
-        let names: Vec<String> = mentioned
-            .iter()
-            .map(|parameter| self.generic_parameter(parameter))
-            .chain(associated.into_iter().map(|(_, name)| name))
-            .collect();
+        let type_params = self.glue_type_params(
+            ty,
+            &mentioned,
+            associated.into_iter().map(|(_, name)| name).collect(),
+        );
         let declaration = self.js.function_decl(
             &name,
             Visibility::Local,
             JsFunction {
-                type_params: TypeParam::unconstrained(&names),
+                type_params,
                 params,
                 return_type: self.js.ty_void(),
                 body,

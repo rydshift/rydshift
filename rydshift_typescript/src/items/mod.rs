@@ -93,7 +93,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .collect()
     }
 
-    pub(super) fn callable_parameter_type(
+    pub(crate) fn callable_parameter_type(
         &self,
         ty: &Type,
         parent: Option<&Generics>,
