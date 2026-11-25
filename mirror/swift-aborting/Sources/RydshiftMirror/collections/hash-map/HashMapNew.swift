@@ -22,11 +22,22 @@ extension HashMap where S == RandomState {
     }
 }
 
-/// The place of the value in bucket `index` of `table`.
-func valuePlace<K, V>(_ table: RawTable<(key: K, value: V)>, _ index: Swift.Int) -> MutRef<V> {
-    MutRef(
+/// The place of the value in bucket `index` of `table`, which calls `changed` as a write through
+/// it ends, where the table's map is a view of another's place.
+func valuePlace<K, V>(
+    _ table: RawTable<(key: K, value: V)>, _ index: Swift.Int, _ changed: (() -> Void)? = nil
+) -> MutRef<V> {
+    guard let changed else {
+        return MutRef(
+            get: { table.item(index).value },
+            set: { (written: V) in table.slots[index] = (table.item(index).key, written) })
+    }
+    return MutRef(
         get: { table.item(index).value },
-        set: { (written: V) in table.slots[index] = (table.item(index).key, written) })
+        set: { (written: V) in
+            table.slots[index] = (table.item(index).key, written)
+            changed()
+        })
 }
 
 /// A count of entries, which a table cannot hold more of than an `isize` counts.

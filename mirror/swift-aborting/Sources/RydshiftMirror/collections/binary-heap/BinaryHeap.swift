@@ -11,6 +11,8 @@ public final class BinaryHeap<T> {
     var lt: (T, T, Location) -> Swift.Bool
     /// The heap a copy lent to generic code was made of, whose guard one the copy gave back is.
     var origin: AnyObject?
+    /// The heap a view of a place was made of (`placed`), which crossing the view back gives.
+    var source: AnyObject?
 
     /// The vector's elements, changed in place.
     public var values: [T] {
@@ -36,7 +38,7 @@ public final class BinaryHeap<T> {
 
     public func swap(with other: BinaryHeap<T>) {
         if self === other { return }
-        Swift.swap(&data, &other.data)
+        data.swap(with: other.data)
         Swift.swap(&le, &other.le)
         Swift.swap(&ge, &other.ge)
         Swift.swap(&lt, &other.lt)

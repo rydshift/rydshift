@@ -81,17 +81,16 @@ public class CopyingIter<Item>: Iter<Item> {
 /// `advance_back_by`.
 public final class CopiedIter<Item>: CopyingIter<Item> {
     override func site(_ call: CopyingCall) -> Location? {
-        let sites = StdLocations.current.iterators
         switch call {
-        case .next: return sites.copiedNextNext
-        case .nextBack: return sites.copiedNextBackNextBack
-        case .sizeHint: return sites.copiedSizeHintSizeHint
-        case .len: return sites.copiedLenLen
-        case .isEmpty: return sites.copiedIsEmptyIsEmpty
-        case .fold: return sites.copiedFoldFold
-        case .rfold: return sites.copiedRfoldRfold
-        case .tryFold: return sites.copiedTryFoldTryFold
-        case .tryRfold: return sites.copiedTryRfoldTryRfold
+        case .next: return StdLocations.current.iterators.copiedNextNext
+        case .nextBack: return StdLocations.current.iterators.copiedNextBackNextBack
+        case .sizeHint: return StdLocations.current.iterators.copiedSizeHintSizeHint
+        case .len: return StdLocations.current.iterators.copiedLenLen
+        case .isEmpty: return StdLocations.current.iterators.copiedIsEmptyIsEmpty
+        case .fold: return StdLocations.current.iterators.copiedFoldFold
+        case .rfold: return StdLocations.current.iterators.copiedRfoldRfold
+        case .tryFold: return StdLocations.current.iterators.copiedTryFoldTryFold
+        case .tryRfold: return StdLocations.current.iterators.copiedTryRfoldTryRfold
         }
     }
 

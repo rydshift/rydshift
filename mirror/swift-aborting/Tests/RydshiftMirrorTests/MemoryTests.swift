@@ -4,10 +4,21 @@ import Testing
 
 private func pointedValue() -> Int32 { 3 }
 
+/// What generated code declares to read a function's address: a field of its function type.
+private struct PointedHolder {
+    let function: () -> Int32
+}
+
 @Test func aFunctionHasAStableNonzeroAddress() {
     let function: () -> Int32 = pointedValue
-    #expect(Memory.functionAddress(function) != 0)
-    #expect(Memory.functionAddress(function) == Memory.functionAddress(function))
+    let first = PointedHolder(function: function)
+    let second = PointedHolder(function: function)
+    #expect(Memory.address(of: first) != 0)
+    #expect(Memory.address(of: first) == Memory.address(of: second))
+    let offset: Int32 = 4
+    let closure: () -> Int32 = { offset }
+    let copy = closure
+    #expect(Memory.address(of: PointedHolder(function: closure)) == Memory.address(of: PointedHolder(function: copy)))
 }
 
 @Test func memoryPlaces() throws {

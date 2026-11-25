@@ -35,21 +35,30 @@ public struct StdLocations: Sendable {
         self.layouts = layouts
     }
 
-    private static let storage = Synchronization.Mutex<StdLocations?>(nil)
+    /// The address of the table `set` placed, which is never freed or replaced: every read of a
+    /// site projects it out of this one copy, with neither a lock nor a copy of the table.
+    private static let placed = Synchronization.Atomic<Swift.UInt>(0)
 
-    /// Sets the program's standard-library locations before its main function runs.
+    /// Sets the program's standard-library locations before its main function runs, once for the
+    /// process.
     public static func set(_ table: StdLocations) {
-        storage.withLock { current in current = table }
+        let held = UnsafeMutablePointer<StdLocations>.allocate(capacity: 1)
+        held.initialize(to: table)
+        let (exchanged, _) = placed.compareExchange(
+            expected: 0, desired: Swift.UInt(bitPattern: held), ordering: .releasing)
+        guard exchanged else {
+            fatalError("rydshift: standard-library panic locations were set more than once")
+        }
     }
 
     /// The program's standard-library locations, which generated code reads a site of where a
     /// check of the library's the program holds panics.
     public static var current: StdLocations {
-        storage.withLock { current in
-            guard let current else {
+        unsafeAddress {
+            guard let table = UnsafePointer<StdLocations>(bitPattern: placed.load(ordering: .acquiring)) else {
                 fatalError("rydshift: standard-library panic locations were read before they were set")
             }
-            return current
+            return table
         }
     }
 }

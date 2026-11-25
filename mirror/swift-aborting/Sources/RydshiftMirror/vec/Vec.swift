@@ -10,11 +10,14 @@ public final class Vec<T> {
     /// that vector's too, however the change ends. Any other vector holds none, and a change of
     /// it costs only the test of this, which a loop of changes makes once (`Placing.swift`).
     @usableFromInline let placing: Placing<Vec<T>>?
+    /// Where the vector is the source of views (`placed`): what makes each hold its elements again
+    /// as a change of it ends.
+    @usableFromInline var viewers: Viewers? = nil
 
     @inlinable public var elements: [T] {
         _read { yield storedElements }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedElements
         }
     }
@@ -23,7 +26,7 @@ public final class Vec<T> {
     var growth: VecGrowth {
         _read { yield storedGrowth }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedGrowth
         }
     }
@@ -31,7 +34,7 @@ public final class Vec<T> {
     var cap: Cap {
         _read { yield storedCap }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedCap
         }
     }
@@ -41,6 +44,21 @@ public final class Vec<T> {
         storedGrowth = growth
         storedCap = cap
         self.placing = placing
+    }
+
+    /// What ends each change: a view makes it its source's, and a source makes each of its live
+    /// views hold what it holds again (`Placing.swift`).
+    @inlinable func wrote() {
+        placing?.written(self)
+        viewers?.refresh()
+    }
+
+    /// The live views of this source, made as the first view is.
+    var viewing: Viewers {
+        if let viewers { return viewers }
+        let made = Viewers()
+        viewers = made
+        return made
     }
 
     /// A vector of `elements` as long as its capacity: an array's, a boxed slice's.
@@ -59,30 +77,6 @@ public final class Vec<T> {
     public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> Vec<Crossed> {
         if let source = placing?.source as? Vec<Crossed> { return source }
         return Vec<Crossed>(elements: try storedElements.map(each), growth: storedGrowth, cap: storedCap)
-    }
-
-    /// The vector as the other side of a call holds it, where both reach it as one place: a view
-    /// each of whose changes, made back by `back`, is made this vector's too, in place. An element
-    /// a change puts in the view is made back a value of this vector's, and the view then holds
-    /// one made `toward` of it, as of each it held: an object of the runtime's the view's caller
-    /// puts in it and changes after is a view of this one's too.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> Vec<Other> {
-        if let source = placing?.source as? Vec<Other> { return source }
-        let writing = Placing(source: self) { [self] (changed: Vec<Other>) in
-            take(changed.storedElements.map(back), changed.storedGrowth, changed.storedCap)
-            changed.storedElements = storedElements.map(toward)
-        }
-        return Vec<Other>(
-            elements: storedElements.map(toward), growth: storedGrowth, cap: storedCap,
-            placing: writing)
-    }
-
-    /// What a view of the vector's place holds, as one change of it.
-    func take(_ elements: [T], _ growth: VecGrowth, _ cap: Cap) {
-        storedElements = elements
-        storedGrowth = growth
-        storedCap = cap
-        placing?.written(self)
     }
 
     /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds
@@ -204,18 +198,18 @@ public final class Vec<T> {
     @inlinable public func push(_ value: T) {
         storedCap = storedGrowth.grownByOne(storedCap, Swift.UInt(storedElements.count))
         storedElements.append(value)
-        placing?.written(self)
+        wrote()
     }
 
     @inlinable public func pop() -> T? {
         let popped = storedElements.popLast()
-        placing?.written(self)
+        wrote()
         return popped
     }
 
     @inlinable public func clear() {
         storedElements.removeAll(keepingCapacity: true)
-        placing?.written(self)
+        wrote()
     }
 
     /// `Vec::clear` of elements with glue: each dropped in order, as `truncate(0)` drops them.

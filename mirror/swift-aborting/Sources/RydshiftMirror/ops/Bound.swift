@@ -51,6 +51,16 @@ public enum Bound<T> {
         }
     }
 
+    /// The end in a place both sides of a call reach, made again around what it holds as the other
+    /// side holds it, each object of the runtime's in it a view (`Placing.swift`).
+    public func placed<U>(_ each: (T) -> U) -> Bound<U> {
+        switch self {
+        case .Unbounded: return .Unbounded
+        case .Included(let value): return .Included(each(value))
+        case .Excluded(let value): return .Excluded(each(value))
+        }
+    }
+
     /// `Bound<&T>::cloned`: a borrow of a value is the value, so the bound holds a clone of it.
     public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) -> Bound<T>
     where Cloning.Value == T {

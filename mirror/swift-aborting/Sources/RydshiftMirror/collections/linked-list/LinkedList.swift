@@ -18,9 +18,20 @@ public final class LinkedList<T> {
 
     var head: Node?
     var tail: Node?
-    public private(set) var len: Swift.UInt = 0
+    public internal(set) var len: Swift.UInt = 0
+    /// Where the list is a view of another's place (`placed`): what makes each of its changes that
+    /// list's too, however the change ends. Any other list holds none (`Placing.swift`).
+    let placing: Placing<LinkedList<T>>?
+    /// Where the list is the source of views: what makes each hold its elements again.
+    var viewers: Viewers? = nil
 
-    public init() {}
+    public init() {
+        placing = nil
+    }
+
+    init(placing: Placing<LinkedList<T>>) {
+        self.placing = placing
+    }
 
     /// Each element, front to back.
     public var elements: [T] {
@@ -38,15 +49,23 @@ public final class LinkedList<T> {
     public func front() -> T? { head?.element }
     public func back() -> T? { tail?.element }
 
-    static func place(_ node: Node) -> MutRef<T> {
-        MutRef(get: { node.element }, set: { node.element = $0 })
+    /// The place of `node`'s element, a write through which a view makes its source's.
+    func place(_ node: Node) -> MutRef<T> {
+        guard placing != nil || viewers != nil else {
+            return MutRef(get: { node.element }, set: { node.element = $0 })
+        }
+        return MutRef(get: { node.element }, set: { [self] in
+            node.element = $0
+            wrote()
+        })
     }
 
     /// `front_mut` and `back_mut`: the place of an end's element.
-    public func frontMut() -> MutRef<T>? { head.map(Self.place) }
-    public func backMut() -> MutRef<T>? { tail.map(Self.place) }
+    public func frontMut() -> MutRef<T>? { head.map(place) }
+    public func backMut() -> MutRef<T>? { tail.map(place) }
 
     public func pushFront(_ value: T) {
+        defer { wrote() }
         let node = Node(value, prev: nil, next: head)
         if let first = head { first.prev = node } else { tail = node }
         head = node
@@ -54,6 +73,7 @@ public final class LinkedList<T> {
     }
 
     public func pushBack(_ value: T) {
+        defer { wrote() }
         let node = Node(value, prev: tail, next: nil)
         if let last = tail { last.next = node } else { head = node }
         tail = node
@@ -61,6 +81,7 @@ public final class LinkedList<T> {
     }
 
     public func popFront() -> T? {
+        defer { wrote() }
         guard let node = head else { return nil }
         head = node.next
         if let first = head { first.prev = nil } else { tail = nil }
@@ -69,6 +90,7 @@ public final class LinkedList<T> {
     }
 
     public func popBack() -> T? {
+        defer { wrote() }
         guard let node = tail else { return nil }
         tail = node.prev
         if let last = tail { last.next = nil } else { head = nil }
@@ -78,6 +100,7 @@ public final class LinkedList<T> {
 
     /// The list emptied, what it held handed back as a list of its own.
     func taken() -> LinkedList<T> {
+        defer { wrote() }
         let whole = LinkedList<T>()
         (whole.head, whole.tail, whole.len) = (head, tail, len)
         (head, tail, len) = (nil, nil, 0)
@@ -112,6 +135,7 @@ public final class LinkedList<T> {
 
     /// `append`: `other`'s nodes moved behind this list's, `other` left empty.
     public func append(_ other: LinkedList<T>) {
+        defer { wrote() }
         let moved = other.taken()
         guard let last = tail else {
             (head, tail, len) = (moved.head, moved.tail, moved.len)
@@ -139,6 +163,7 @@ public final class LinkedList<T> {
     /// `split_off`: the elements from `at` on as a list of their own, walking to the node before
     /// them from the nearer end.
     public func splitOff(_ at: Swift.UInt) -> LinkedList<T> {
+        defer { wrote() }
         guard at <= len else {
             Panics.raise("Cannot split off at a nonexistent index", at: StdLocations.current.collections.linkedListSplitOff)
         }
@@ -155,6 +180,7 @@ public final class LinkedList<T> {
 
     /// `remove` (unstable `linked_list_remove`): the element at `at`, unlinked.
     public func remove(_ at: Swift.UInt) -> T {
+        defer { wrote() }
         guard at < len, let node = node(at: at) else {
             Panics.raise(
                 "Cannot remove at an index outside of the list bounds", at: StdLocations.current.collections.linkedListRemove)
@@ -174,10 +200,11 @@ public final class LinkedList<T> {
     public func retainMut(
         _ keep: (MutRef<T>) -> Swift.Bool, _ dropElement: ((T) -> Void)? = nil
     ) {
+        defer { wrote() }
         var node = head
         while let held = node {
             let next = held.next
-            if !(keep(Self.place(held))) {
+            if !(keep(place(held))) {
                 unlink(held)
                 dropElement?(held.element)
             }
@@ -218,7 +245,7 @@ public final class LinkedList<T> {
         var lent: [MutRef<T>] = []
         var node = head
         while let held = node {
-            lent.append(Self.place(held))
+            lent.append(place(held))
             node = held.next
         }
         return lent
@@ -232,6 +259,7 @@ public final class LinkedList<T> {
 
     /// `mem::replace` of the list a `&mut` is, and an assignment through one.
     public func replace(with other: LinkedList<T>) -> LinkedList<T> {
+        defer { wrote() }
         let old = taken()
         let given = other.taken()
         (head, tail, len) = (given.head, given.tail, given.len)
@@ -240,6 +268,10 @@ public final class LinkedList<T> {
 
     /// `mem::swap` of two lists.
     public func swap(with other: LinkedList<T>) {
+        defer {
+            wrote()
+            other.wrote()
+        }
         if self === other { return }
         let mine = taken()
         let theirs = other.taken()

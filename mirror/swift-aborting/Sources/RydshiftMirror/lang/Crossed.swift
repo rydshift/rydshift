@@ -90,6 +90,7 @@ extension LinkedList {
     /// The list as generic code holds it: each element as that side holds the element's type, in
     /// the same order.
     public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> LinkedList<Crossed> {
+        if let source = placing?.source as? LinkedList<Crossed> { return source }
         let crossed = LinkedList<Crossed>()
         for element in elements { crossed.pushBack(try each(element)) }
         return crossed
@@ -98,8 +99,10 @@ extension LinkedList {
 
 extension BTreeMap {
     /// The map as generic code holds it: each value as that side holds the value's type, in the
-    /// same place of a tree of the same shape, dropped as the original's would be.
+    /// same place of a tree of the same shape, dropped as the original's would be. A view of
+    /// another's place crossed back is that map, which holds each of its changes.
     public func crossed<Crossed>(_ each: @escaping (V) -> Crossed, _ back: @escaping (Crossed) -> V) -> BTreeMap<K, Crossed> {
+        if let source = placing?.source as? BTreeMap<K, Crossed> { return source }
         let crossed = BTreeMap<K, Crossed>(
             compare, EntryDrops(key: drops.key, value: crossedDrop(drops.value, back)))
         crossed.root = root.map { (tree: TreeNode<K, V>) in tree.crossed(each, parent: nil) }
@@ -181,8 +184,9 @@ extension RwLockWriteGuard {
 extension BTreeMap {
     /// The map moved to the side that holds its keys as `toward` makes them: each in the same
     /// place of a tree of the same shape, which the order of the keys they are made of, read
-    /// through `back`, keeps.
+    /// through `back`, keeps. A view of another's place crossed back is that map.
     public func crossedKeys<Other>(_ toward: @escaping (K) -> Other, _ back: @escaping (Other) -> K) -> BTreeMap<Other, V> {
+        if let source = placing?.source as? BTreeMap<Other, V> { return source }
         let compare = compare
         let crossed = BTreeMap<Other, V>(
             { (key: Other, other: Other) in compare(back(key), back(other)) },
@@ -234,6 +238,7 @@ extension BinaryHeap {
     /// The heap moved to the side that holds its elements as `toward` makes them: each where it
     /// was, which the comparisons of the elements they are made of, read through `back`, keep.
     public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> BinaryHeap<Other> {
+        if let source = source as? BinaryHeap<Other> { return source }
         let (le, ge, lt) = (le, ge, lt)
         return BinaryHeap<Other>(
             data.lent(toward),

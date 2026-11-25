@@ -8,11 +8,14 @@ public final class Box<T> {
     /// that box's too, however the change ends. Any other box holds none, and a change of it
     /// costs only the test of this, which a loop of changes makes once (`Placing.swift`).
     @usableFromInline let placing: Placing<Box<T>>?
+    /// Where the box is the source of views (`placed`): what makes each hold its value again as a
+    /// change of it ends.
+    @usableFromInline var viewers: Viewers? = nil
 
     @inlinable public var value: T {
         _read { yield storedValue }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedValue
         }
     }
@@ -26,6 +29,21 @@ public final class Box<T> {
     init(_ value: T, placing: Placing<Box<T>>) {
         storedValue = value
         self.placing = placing
+    }
+
+    /// What ends each change: a view makes it its source's, and a source makes each of its live
+    /// views hold what it holds again (`Placing.swift`).
+    @inlinable func wrote() {
+        placing?.written(self)
+        viewers?.refresh()
+    }
+
+    /// The live views of this source, made as the first view is.
+    var viewing: Viewers {
+        if let viewers { return viewers }
+        let made = Viewers()
+        viewers = made
+        return made
     }
 
     /// The box as generic code on the other side of a call holds it, around what it holds made
@@ -42,9 +60,15 @@ public final class Box<T> {
         if let source = placing?.source as? Box<Other> { return source }
         let writing = Placing(source: self) { [self] (changed: Box<Other>) in
             value = back(changed.storedValue)
-            changed.storedValue = toward(storedValue)
         }
-        return Box<Other>(toward(storedValue), placing: writing)
+        let made = Box<Other>(toward(storedValue), placing: writing)
+        viewing.add { [weak self, weak made] () -> Swift.Bool in
+            guard let self, let made else { return false }
+            made.storedValue = toward(storedValue)
+            made.viewers?.refresh()
+            return true
+        }
+        return made
     }
 
     /// `mem::replace` of the box a `&mut` is, and an assignment through one: it holds
