@@ -18,7 +18,7 @@ public final class BTreeEntry<K, V> {
     public var key: K { kv?.key ?? given }
 
     func inserted(_ value: V) -> MutRef<V> {
-        defer { map.placing?.written(map) }
+        defer { map.wrote() }
         return map.place(map.insert(at: edge, given, value))
     }
 
@@ -91,7 +91,7 @@ extension BTreeEntry {
 
     /// `OccupiedEntry::insert`: the value replaced, given back.
     public func insert(_ value: V) -> V {
-        defer { map.placing?.written(map) }
+        defer { map.wrote() }
         let held = pair
         let previous = held.value
         held.node.values[held.index] = value
@@ -100,7 +100,7 @@ extension BTreeEntry {
 
     /// `OccupiedEntry::remove_entry`: the pair, taken out of the tree.
     public func removeEntry() -> (K, V) {
-        defer { map.placing?.written(map) }
+        defer { map.wrote() }
         let removed = map.remove(at: pair)
         return (removed.key, removed.value)
     }
@@ -117,7 +117,7 @@ extension BTreeEntry {
     public func insertEntry(_ value: V) throws(Panic) -> BTreeEntry<K, V> {
         if kv == nil {
             kv = map.insert(at: edge, given, value)
-            map.placing?.written(map)
+            map.wrote()
         } else {
             let replaced = insert(value)
             try map.drops.dropValue(replaced)
@@ -166,7 +166,7 @@ extension BTreeMap {
     /// own key.
     public func append(_ other: BTreeMap<K, V>) throws(Panic) {
         if other.length == 0 { return }
-        defer { placing?.written(self) }
+        defer { wrote() }
         guard let tree = root, length > 0 else {
             swap(with: other)
             return

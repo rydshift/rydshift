@@ -75,9 +75,9 @@ public enum Cow<B, O> {
         switch cow.value {
         case .Owned(let owned): return owned
         case .Borrowed(let borrowed):
-            let made = try Owning.toOwned(borrowed, dropping)
-            cow.value = .Owned(made)
-            return made
+            cow.value = .Owned(try Owning.toOwned(borrowed, dropping))
+            // What the place holds now, which a view of a place made a view of what it put in.
+            return cow.value.ownedValue
         }
     }
 }

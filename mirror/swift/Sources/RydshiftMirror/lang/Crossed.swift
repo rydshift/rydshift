@@ -89,6 +89,7 @@ extension LinkedList {
     /// The list as generic code holds it: each element as that side holds the element's type, in
     /// the same order.
     public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> LinkedList<Crossed> {
+        if let source = placing?.source as? LinkedList<Crossed> { return source }
         let crossed = LinkedList<Crossed>()
         for element in elements { crossed.pushBack(try each(element)) }
         return crossed
@@ -236,6 +237,7 @@ extension BinaryHeap {
     /// The heap moved to the side that holds its elements as `toward` makes them: each where it
     /// was, which the comparisons of the elements they are made of, read through `back`, keep.
     public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> BinaryHeap<Other> {
+        if let source = source as? BinaryHeap<Other> { return source }
         let (le, ge, lt) = (le, ge, lt)
         return BinaryHeap<Other>(
             data.lent(toward),

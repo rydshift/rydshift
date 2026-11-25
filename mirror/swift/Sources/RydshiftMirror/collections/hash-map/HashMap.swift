@@ -13,6 +13,8 @@ public final class HashMap<K, V, S> {
     /// map's too, however the change ends. Any other map holds none, and a change of it costs only
     /// the test of this (`Placing.swift`).
     let placing: Placing<HashMap<K, V, S>>?
+    /// Where the map is the source of views: what makes each hold its entries again.
+    var viewers: Viewers? = nil
     /// Whether a view took another map's state and hashers since its place last took its changes.
     var rehashed = false
     init(
@@ -130,16 +132,12 @@ public final class HashMap<K, V, S> {
         valuePlace(table, index, changed)
     }
 
-    /// What a place or an entry of the map calls as a change through it ends, where it is a view.
-    var changed: (() -> Void)? {
-        placing.map { (placing: Placing<HashMap<K, V, S>>) in { [self] in placing.written(self) } }
-    }
 
     /// The entry of `key`: the key is hashed and searched for, each stored key asked whether it
     /// is `key` (`rustc_entry`), and a vacant entry makes room for one more. An occupied entry
     /// drops `key` before it is made, and a panic drops it as it unwinds.
     public func entry(_ key: K, _ drops: EntryDrops<K, V> = .none) throws(Panic) -> HashEntry<K, V> {
-        defer { placing?.written(self) }
+        defer { wrote() }
         let hash: UInt64
         let found: Swift.Int?
         do {
@@ -160,7 +158,7 @@ public final class HashMap<K, V, S> {
     /// `key`. The key is hashed, the map makes room, and then the key is compared; a panic in any
     /// of them drops the value, then the key, the parameters of the frame it unwinds.
     public func insert(_ key: K, _ value: V, _ drops: EntryDrops<K, V> = .none) throws(Panic) -> V? {
-        defer { placing?.written(self) }
+        defer { wrote() }
         let hash: UInt64
         let placed: (found: Swift.Bool, index: Swift.Int)
         do {
@@ -288,7 +286,7 @@ public final class HashMap<K, V, S> {
 
     /// Removes the entry of `key`, which even an empty map hashes for, and gives it back.
     public func removeEntry(_ key: K) throws(Panic) -> (K, V)? {
-        defer { placing?.written(self) }
+        defer { wrote() }
         let hash = try hashOf(key)
         let found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in
             try keyEq(key, entry.key, StdLocations.current.collections.hashMapEquivalentKey)
@@ -309,7 +307,7 @@ public final class HashMap<K, V, S> {
     where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
         Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
     {
-        defer { placing?.written(self) }
+        defer { wrote() }
         let hash = try Building.hashOne(state, key, hashing)
         let found = try table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in
             try Comparing.eq(
@@ -348,17 +346,17 @@ public final class HashMap<K, V, S> {
 
     /// Makes room for `additional` more entries, hashing every key again when entries move.
     public func reserve(_ additional: Swift.UInt, _ drops: EntryDrops<K, V> = .none) throws(Panic) {
-        defer { placing?.written(self) }
+        defer { wrote() }
         try table.reserve(additional, rehash, entryDrop(drops))
     }
 
     public func shrinkTo(_ minimum: Swift.UInt) throws(Panic) {
-        defer { placing?.written(self) }
+        defer { wrote() }
         try table.shrink(to: Swift.Int(clamping: minimum), rehash)
     }
 
     public func shrinkToFit() throws(Panic) {
-        defer { placing?.written(self) }
+        defer { wrote() }
         try table.shrink(to: 0, rehash)
     }
 
@@ -366,7 +364,7 @@ public final class HashMap<K, V, S> {
     /// A destructor that panics leaves the rest undropped, and the map empty. An empty map is
     /// left as it is.
     public func clear(_ drops: EntryDrops<K, V> = .none) throws(Panic) {
-        defer { placing?.written(self) }
+        defer { wrote() }
         if table.items == 0 { return }
         let dropped = entries
         table.clearNoDrop()
@@ -444,12 +442,12 @@ public final class HashMap<K, V, S> {
     /// Takes every entry out as what `item` makes of it, emptying the table, which a drain that
     /// panics as it drops leaves with no buckets.
     func drained<Item>(_ item: ((key: K, value: V)) -> Item) -> TableDrain<Item> {
-        defer { placing?.written(self) }
+        defer { wrote() }
         let taken = entries.map(item)
         table.clearNoDrop()
         return TableDrain(taken) { () in
             self.table.adopt(RawTable.empty(self.table.group, self.table.itemSize))
-            self.placing?.written(self)
+            self.wrote()
         }
     }
 
@@ -458,7 +456,7 @@ public final class HashMap<K, V, S> {
     public func retain(
         _ keep: (K, MutRef<V>) throws(Panic) -> Swift.Bool, _ drops: EntryDrops<K, V> = .none
     ) throws(Panic) {
-        defer { placing?.written(self) }
+        defer { wrote() }
         for index in table.fullIndices() where !(try keep(table.item(index).key, place(index))) {
             let removed = table.erase(index)
             try drops.dropPair(removed.key, removed.value)
@@ -469,7 +467,7 @@ public final class HashMap<K, V, S> {
     public func retainObjects(
         _ keep: (K, V) throws(Panic) -> Swift.Bool, _ drops: EntryDrops<K, V> = .none
     ) throws(Panic) {
-        defer { placing?.written(self) }
+        defer { wrote() }
         for index in table.fullIndices() {
             let entry = table.item(index)
             if !(try keep(entry.key, entry.value)) {

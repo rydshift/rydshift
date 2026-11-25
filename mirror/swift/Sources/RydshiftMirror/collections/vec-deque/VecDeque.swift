@@ -16,7 +16,10 @@ public final class VecDeque<T> {
     /// Where the deque is a view of another's place (`placed`): what makes each of its changes
     /// that deque's too, however the change ends. Any other deque holds none, and a change of it
     /// costs only the test of this (`Placing.swift`).
-    let placing: Placing<VecDeque<T>>?
+    @usableFromInline let placing: Placing<VecDeque<T>>?
+    /// Where the deque is the source of views (`placed`): what makes each hold its elements again
+    /// as a change of it ends.
+    @usableFromInline var viewers: Viewers? = nil
 
     init(
         ring: [T?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap,
@@ -28,6 +31,21 @@ public final class VecDeque<T> {
         storedGrowth = growth
         storedCap = cap
         self.placing = placing
+    }
+
+    /// What ends each change: a view makes it its source's, and a source makes each of its live
+    /// views hold what it holds again (`Placing.swift`).
+    @inlinable func wrote() {
+        placing?.written(self)
+        viewers?.refresh()
+    }
+
+    /// The live views of this source, made as the first view is.
+    var viewing: Viewers {
+        if let viewers { return viewers }
+        let made = Viewers()
+        viewers = made
+        return made
     }
 
     /// `VecDeque::new`. Its cap is unknown where its elements' layout is, so its ring grows as
@@ -314,7 +332,7 @@ public final class VecDeque<T> {
     /// source once.
     public func pushBack(_ value: T) throws(Panic) {
         if isFull { try grow() }
-        defer { placing?.written(self) }
+        defer { wrote() }
         if zeroSized {
             storedRing.append(value)
         } else {
@@ -337,7 +355,7 @@ public final class VecDeque<T> {
 
     public func popBack() -> T? {
         guard storedCount > 0 else { return nil }
-        defer { placing?.written(self) }
+        defer { wrote() }
         storedCount -= 1
         if zeroSized { return storedRing.removeLast() }
         let position = slot(storedCount)
@@ -347,7 +365,7 @@ public final class VecDeque<T> {
 
     public func popFront() -> T? {
         guard storedCount > 0 else { return nil }
-        defer { placing?.written(self) }
+        defer { wrote() }
         storedCount -= 1
         if zeroSized {
             storedZeroHead = zeroWrapAdd(storedZeroHead, 1)

@@ -21,8 +21,7 @@ extension BTreeMap {
                 tree.crossedPairs(keyBack, back, parent: nil)
             }
             length = changed.length
-            placing?.written(self)
-            if let view = changed.root, let tree = root { view.refresh(tree, toward) }
+            wrote()
         }
         let compare = compare
         let made = BTreeMap<OtherKey, Other>(
@@ -31,6 +30,33 @@ extension BTreeMap {
             placing: writing)
         made.root = root.map { (tree: TreeNode<K, V>) in tree.crossedPairs(keyToward, toward, parent: nil) }
         made.length = length
+        viewing.add { [weak self, weak made] () -> Swift.Bool in
+            guard let self, let made else { return false }
+            // A view whose tree has the source's shape keeps its nodes, which what it lent reaches.
+            if let view = made.root, let tree = root, view.sameShape(tree) {
+                view.refresh(tree, toward)
+            } else {
+                made.root = root.map { (tree: TreeNode<K, V>) in tree.crossedPairs(keyToward, toward, parent: nil) }
+            }
+            made.length = length
+            made.viewers?.refresh()
+            return true
+        }
+        return made
+    }
+
+    /// What ends each change: a view makes it its source's, and a source makes each of its live
+    /// views hold what it holds again (`Placing.swift`).
+    func wrote() {
+        placing?.written(self)
+        viewers?.refresh()
+    }
+
+    /// The live views of this source, made as the first view is.
+    var viewing: Viewers {
+        if let viewers { return viewers }
+        let made = Viewers()
+        viewers = made
         return made
     }
 
@@ -41,6 +67,20 @@ extension BTreeMap {
 }
 
 extension TreeNode {
+    /// Whether `other` and the nodes under it are of this one's shape, node for node.
+    func sameShape<OtherKey, OtherValue>(_ other: TreeNode<OtherKey, OtherValue>) -> Swift.Bool {
+        guard keys.count == other.keys.count else { return false }
+        switch (edges, other.edges) {
+        case (nil, nil): return true
+        case (let mine?, let theirs?):
+            return mine.count == theirs.count
+                && zip(mine, theirs).allSatisfy { (pair: (TreeNode<K, V>, TreeNode<OtherKey, OtherValue>)) in
+                    pair.0.sameShape(pair.1)
+                }
+        default: return false
+        }
+    }
+
     /// Holds the values of `source`, a tree of this one's shape, each made by `toward`, in this
     /// node and each under it, which stay the nodes they are.
     func refresh<SourceKey, SourceValue>(

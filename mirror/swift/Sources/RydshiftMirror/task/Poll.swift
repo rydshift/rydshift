@@ -34,6 +34,15 @@ public enum Poll<T> {
         case .pending: return .pending
         }
     }
+
+    /// The poll in a place both sides of a call reach, made again around what it holds as the other
+    /// side holds it, each object of the runtime's in it a view (`Placing.swift`).
+    public func placed<U>(_ each: (T) -> U) -> Poll<U> {
+        switch self {
+        case .ready(let value): return .ready(each(value))
+        case .pending: return .pending
+        }
+    }
 }
 
 /// `?` of a poll of a result, as `Try` of `Poll<Result<O, E>>` and `Poll<Option<Result<O, E>>>`

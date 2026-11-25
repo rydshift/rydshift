@@ -29,23 +29,40 @@ extension HashMap {
             table.takeBack(changed.table) { (entry: (key: OtherKey, value: Other)) -> (key: K, value: V) in
                 (key: keyBack(entry.key), value: back(entry.value))
             }
-            placing?.written(self)
-            changed.table.takeBack(table) { (entry: (key: K, value: V)) -> (key: OtherKey, value: Other) in
-                (key: keyToward(entry.key), value: toward(entry.value))
-            }
+            wrote()
         }
-        let hashOf = hashOf
-        let keyEq = keyEq
-        return HashMap<OtherKey, Other, S>(
-            state,
-            { (key: OtherKey) throws(Panic) -> UInt64 in try hashOf(keyBack(key)) },
-            { (key: OtherKey, other: OtherKey, location: Location) throws(Panic) -> Swift.Bool in
-                try keyEq(keyBack(key), keyBack(other), location)
-            },
+        let made = HashMap<OtherKey, Other, S>(
+            state, viewHash(keyBack), viewEq(keyBack),
             table.mapped { (entry: (key: K, value: V)) -> (key: OtherKey, value: Other) in
                 (key: keyToward(entry.key), value: toward(entry.value))
             },
             placing: writing)
+        viewing.add { [weak self, weak made] () -> Swift.Bool in
+            guard let self, let made else { return false }
+            made.state = state
+            made.hashOf = viewHash(keyBack)
+            made.keyEq = viewEq(keyBack)
+            made.table.takeBack(table) { (entry: (key: K, value: V)) -> (key: OtherKey, value: Other) in
+                (key: keyToward(entry.key), value: toward(entry.value))
+            }
+            made.viewers?.refresh()
+            return true
+        }
+        return made
+    }
+
+    /// How a view whose keys `keyBack` makes this map's hashes a key: as this map does now.
+    func viewHash<OtherKey>(_ keyBack: @escaping (OtherKey) -> K) -> (OtherKey) throws(Panic) -> UInt64 {
+        { [unowned self] (key: OtherKey) throws(Panic) -> UInt64 in try hashOf(keyBack(key)) }
+    }
+
+    /// How a view whose keys `keyBack` makes this map's compares two keys: as this map does now.
+    func viewEq<OtherKey>(
+        _ keyBack: @escaping (OtherKey) -> K
+    ) -> (OtherKey, OtherKey, Location) throws(Panic) -> Swift.Bool {
+        { [unowned self] (key: OtherKey, other: OtherKey, location: Location) throws(Panic) -> Swift.Bool in
+            try keyEq(keyBack(key), keyBack(other), location)
+        }
     }
 
     /// `placed` of a map whose keys both sides hold alike.
@@ -56,7 +73,7 @@ extension HashMap {
     /// `mem::replace` of the map a `&mut` is, and an assignment through one: it holds `other`'s
     /// entries and state, and what it held is a map of its own.
     public func replace(with other: HashMap<K, V, S>) -> HashMap<K, V, S> {
-        defer { placing?.written(self) }
+        defer { wrote() }
         let old = HashMap(state, hashOf, keyEq, table)
         state = other.state
         hashOf = other.hashOf
@@ -71,6 +88,29 @@ extension HashMap {
         if self === other { return }
         let held = replace(with: other)
         _ = other.replace(with: held)
+    }
+}
+
+extension HashMap {
+    /// What ends each change: a view makes it its source's, and a source makes each of its live
+    /// views hold what it holds again (`Placing.swift`).
+    func wrote() {
+        placing?.written(self)
+        viewers?.refresh()
+    }
+
+    /// The live views of this source, made as the first view is.
+    var viewing: Viewers {
+        if let viewers { return viewers }
+        let made = Viewers()
+        viewers = made
+        return made
+    }
+
+    /// What a place or an entry of the map calls as a change through it ends, where the map is a
+    /// view or the source of one.
+    var changed: (() -> Void)? {
+        placing == nil && viewers == nil ? nil : { [self] in wrote() }
     }
 }
 

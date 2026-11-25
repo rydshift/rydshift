@@ -37,7 +37,7 @@ extension HashMap {
         table.takeBack(lent.table) { (entry: (key: K, value: Lent)) -> (key: K, value: V) in
             (key: entry.key, value: back(entry.value))
         }
-        placing?.written(self)
+        wrote()
     }
 }
 

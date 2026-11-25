@@ -32,7 +32,7 @@ extension HashMap {
         table.takeBack(lent.table) { (entry: (key: LentKey, value: Lent)) -> (key: K, value: V) in
             (key: keyBack(entry.key), value: valueBack(entry.value))
         }
-        placing?.written(self)
+        wrote()
     }
 }
 
@@ -92,7 +92,7 @@ extension BTreeMap {
     public func takeBackKeyed<LentKey, Lent>(
         _ lent: BTreeMap<LentKey, Lent>, _ keyBack: (LentKey) -> K, _ valueBack: (Lent) -> V
     ) {
-        defer { placing?.written(self) }
+        defer { wrote() }
         root = lent.root.map { (tree: TreeNode<LentKey, Lent>) in
             tree.crossedPairs(keyBack, valueBack, parent: nil)
         }

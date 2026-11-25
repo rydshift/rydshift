@@ -6,7 +6,7 @@ extension VecDeque {
     var ring: [T?] {
         _read { yield storedRing }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedRing
         }
     }
@@ -14,7 +14,7 @@ extension VecDeque {
     var head: Swift.Int {
         _read { yield storedHead }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedHead
         }
     }
@@ -22,7 +22,7 @@ extension VecDeque {
     var count: Swift.Int {
         _read { yield storedCount }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedCount
         }
     }
@@ -30,7 +30,7 @@ extension VecDeque {
     var growth: VecGrowth {
         _read { yield storedGrowth }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedGrowth
         }
     }
@@ -38,7 +38,7 @@ extension VecDeque {
     var cap: Cap {
         _read { yield storedCap }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedCap
         }
     }
@@ -47,7 +47,7 @@ extension VecDeque {
     var zeroHead: Swift.UInt {
         _read { yield storedZeroHead }
         _modify {
-            defer { placing?.written(self) }
+            defer { wrote() }
             yield &storedZeroHead
         }
     }
