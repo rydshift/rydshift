@@ -5,6 +5,7 @@
 //! a variable that holds its value. A lowering gives `None` where control does not reach past
 //! what it lowered, a `return`, a `break` or a panic, so nothing after it is written.
 
+mod addressed;
 pub(crate) mod adts;
 mod arrays;
 mod blocks;

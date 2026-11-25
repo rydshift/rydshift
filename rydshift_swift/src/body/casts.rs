@@ -10,15 +10,10 @@ use super::Lowering;
 use crate::SwiftCodegen;
 use crate::items::adts::DISCRIMINANT;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{
+    Expression as SwiftExpression, Generic, Requirement, Statement, Type as SwiftType,
+};
 use crate::types::{float, integer};
-
-pub(super) fn function_address(value: SwiftExpression) -> SwiftExpression {
-    Runtime::Memory
-        .value()
-        .member("functionAddress")
-        .call(vec![value])
-}
 
 impl<'ir> Lowering<'ir, '_> {
     /// `operand as target`.
@@ -30,17 +25,24 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let value = self.value(operand, out)?;
-        self.module.cast_value(value, &operand.ty, target, span)
+        let (generics, requirements) = match &self.machine_scope {
+            Some(scope) => (scope.generics.as_slice(), scope.requirements.as_slice()),
+            None => (&[][..], &[][..]),
+        };
+        self.module
+            .cast_value(value, &operand.ty, target, (generics, requirements), span)
     }
 }
 
 impl SwiftCodegen<'_> {
-    /// `value`, of `from`, cast `as target`.
+    /// `value`, of `from`, cast `as target`, where `scope`'s generics and requirements are those
+    /// of the function the cast is in.
     pub(crate) fn cast_value(
         &self,
         value: SwiftExpression,
         from: &Type,
         target: &Type,
+        scope: (&[Generic], &[Requirement]),
         span: SpanId,
     ) -> Option<SwiftExpression> {
         if from == target {
@@ -68,7 +70,8 @@ impl SwiftCodegen<'_> {
         Some(match from {
             Type::Int(_) => truncated(*to, value),
             Type::Function { .. } => {
-                let address = function_address(value);
+                let (generics, requirements) = scope;
+                let address = self.function_address(value, from, generics, requirements, span)?;
                 truncated(*to, address)
             }
             Type::Float(from) => {

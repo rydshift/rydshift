@@ -172,7 +172,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         if let ExpressionKind::Cast(operand) = &expression.kind {
             let value = self.computed_value(operand, span)?;
-            return self.cast_value(value, &operand.ty, &expression.ty, span);
+            return self.cast_value(value, &operand.ty, &expression.ty, (&[], &[]), span);
         }
         if let ExpressionKind::Scope { value, .. } = &expression.kind {
             return self.computed_value(value, span);

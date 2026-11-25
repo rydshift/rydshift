@@ -1,23 +1,12 @@
-/// A function wrapped so Swift fixes its variadic calling convention before its representation
-/// is inspected.
-private struct AddressedFunction<each Argument, Output> {
-    let function: (repeat each Argument) throws(Panic) -> Output
-
-    /// The closure's context, which its copies share, or the code of a function that captures
-    /// nothing and has none, which is never zero, as a Rust function pointer is not.
-    var address: Swift.UInt {
-        let (code, context) = Swift.unsafeBitCast(self, to: (Swift.UInt, Swift.UInt).self)
-        return context == 0 ? code : context
-    }
-}
-
 /// Operations that replace values held in Swift places.
 public enum Memory {
-    /// A stable address word for a Rust function-pointer-to-integer cast.
-    public static func functionAddress<each Argument, Output>(
-        _ function: @escaping (repeat each Argument) throws(Panic) -> Output
-    ) -> Swift.UInt {
-        AddressedFunction(function: function).address
+    /// The address word of the function `holder` holds alone, in a field of its function type, as
+    /// the code that has it does: the closure's context, which its copies share, or the code of a
+    /// function that captures nothing and has none, which is never zero, as a Rust function pointer
+    /// is not. Handed to generic code bare, the function would be wrapped anew in a thunk.
+    public static func address<Holder>(of holder: Holder) -> Swift.UInt {
+        let (code, context) = Swift.unsafeBitCast(holder, to: (Swift.UInt, Swift.UInt).self)
+        return context == 0 ? code : context
     }
 
     @inlinable

@@ -9,7 +9,6 @@ use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
-use super::casts::function_address;
 use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
@@ -204,8 +203,8 @@ impl<'ir> Lowering<'ir, '_> {
             let operator = if op == BinaryOp::Eq { "==" } else { "!=" };
             return Some(infix(
                 operator,
-                function_address(left),
-                function_address(right),
+                self.function_address(left, &lhs.ty, span)?,
+                self.function_address(right, &rhs.ty, span)?,
             ));
         }
         let witnessed = proof.filter(|proof| by_witness(proof, [&lhs.ty, &rhs.ty].into_iter()));

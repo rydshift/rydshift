@@ -151,16 +151,17 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let address = |value| {
-                    Runtime::Memory
-                        .value()
-                        .member("functionAddress")
-                        .call(vec![value])
+                let (Some(left_ty), Some(right_ty)) = (arguments.first(), arguments.get(1)) else {
+                    self.module.error(
+                        span,
+                        "rydshift: `ptr::fn_addr_eq` without two function pointers",
+                    );
+                    return None;
                 };
                 Some(crate::body::operators::infix(
                     "==",
-                    address(left),
-                    address(right),
+                    self.function_address(left, &left_ty.ty, span)?,
+                    self.function_address(right, &right_ty.ty, span)?,
                 ))
             }
             // A `ManuallyDrop` is the value it holds, whose glue its type keeps from running, and

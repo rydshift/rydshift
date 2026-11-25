@@ -239,6 +239,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The crossing of each shape of type that holds a value of the program's held as a function,
     /// with how many parts it is generic at (`generics/program_witnesses/sides.rs`).
     pub(crate) program_sides: RefCell<Vec<(swift::Type, usize, Declaration)>>,
+    /// The holders a function pointer's address is read from, one for each place one is read
+    /// (`body/addressed.rs`).
+    pub(crate) addressed_functions: RefCell<Vec<Declaration>>,
     /// The witness of each trait of the crate's the module reads a value of the program's held as
     /// a function by, with its index and whether it makes new values, or none where its protocol
     /// has none (`items/traits/forwarder.rs`).
@@ -307,6 +310,7 @@ impl<'ir> SwiftCodegen<'ir> {
             called_views: RefCell::new(Vec::new()),
             program_makers: RefCell::new(Vec::new()),
             program_sides: RefCell::new(Vec::new()),
+            addressed_functions: RefCell::new(Vec::new()),
             program_forwarders: RefCell::new(Vec::new()),
             view_forwarders: RefCell::new(Vec::new()),
             converted_forwarders: RefCell::new(Vec::new()),
@@ -344,6 +348,7 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.converted_forwarder_declarations());
         members.extend(self.program_maker_declarations());
         members.extend(self.program_side_declarations());
+        members.extend(self.addressed_function_declarations());
         members.extend(self.crossed_object_declarations());
         members.extend(self.type_name_declarations());
         members.extend(self.type_identity_declarations());
