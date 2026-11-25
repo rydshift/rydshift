@@ -18,7 +18,7 @@ use crate::resolve::Resolver;
 
 /// An associated type generic over parameters of its own, a bound of which an impl's proof
 /// proves.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(in crate::resolve) struct ProvedAssociated {
     /// The trait's declaration of the type.
     pub(in crate::resolve) declaration: DefId,
@@ -80,6 +80,11 @@ impl<'tcx> Resolver<'tcx> {
             resolver: self,
             previous,
         }
+    }
+
+    /// The associated type whose bounds' proofs each demand made now is of.
+    pub(in crate::resolve) fn proved_associated(&self) -> Option<ProvedAssociated> {
+        self.layout_demands.borrow().proving
     }
 
     /// `ty`, of `owner`'s generics with `proved`'s own parameters past them, in the generics of

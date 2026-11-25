@@ -9,12 +9,14 @@ mod defaults;
 pub(in crate::resolve) mod entry;
 mod members;
 mod objects;
+mod proved;
 mod specialized;
 mod standard;
 mod vtables;
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 
+use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
     GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv,
@@ -34,6 +36,7 @@ use super::super::selection::{
 };
 use crate::resolve::calls::addressed::{ADDRESSED, addressed};
 use crate::resolve::layouts::DemandKind;
+use proved::ProvedKey;
 
 struct ProofCx<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
@@ -43,6 +46,15 @@ struct ProofCx<'r, 'tcx> {
     following: Vec<rustc_middle::ty::Clause<'tcx>>,
     /// How deep the proofs of members' bounds being made nest (`members.rs`).
     members: Cell<usize>,
+    /// Whether a proof is being made: what it proves on the way carries no proofs of members or
+    /// objects, which a back end reads only of a proof asked for, of its members and of its
+    /// supertraits. Each level of them proves bounds again, so carrying them everywhere makes the
+    /// proofs, and the work, grow with the power of the levels.
+    inside: Cell<bool>,
+    /// The proofs made so far, each by what it is made of. The proofs of a bound's members and
+    /// objects prove bounds again a level deeper, and each of those its own, so a bound met again
+    /// at the same depth is the proof already made, or the levels multiply the work.
+    proved: RefCell<FxHashMap<ProvedKey<'tcx>, Proof>>,
 }
 
 impl<'r, 'tcx> ProofCx<'r, 'tcx> {
@@ -53,6 +65,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             owner,
             following: Vec::new(),
             members: Cell::new(0),
+            inside: Cell::new(false),
+            proved: RefCell::default(),
         }
     }
 
@@ -63,6 +77,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             owner,
             following: Vec::new(),
             members: Cell::new(0),
+            inside: Cell::new(false),
+            proved: RefCell::default(),
         }
     }
 
@@ -70,7 +86,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         self.resolver.resolve_type(ty, span)
     }
 
-    fn selected_proof(&self, selected: RustTraitRef<'tcx>, span: Span) -> Proof {
+    fn made_proof(&self, selected: RustTraitRef<'tcx>, span: Span, expanding: bool) -> Proof {
         let tcx = self.resolver.tcx;
         // Written as the body sees it: a callee's bound at what the call instantiates it at may
         // name a projection rustc normalizes there, as `<Enumerate<I> as Iterator>::Item`.
@@ -111,7 +127,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 ));
                 const_arguments = self.resolver.const_arguments(arguments, span);
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
-                supertraits = self.supertrait_proofs(selected, span);
+                supertraits = self.supertrait_proofs(selected, span, expanding);
                 match self.resolver.symbol_of(impl_id) {
                     Some(symbol) => ProofSource::Local(symbol),
                     None => {
@@ -152,7 +168,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 nested.extend(made);
                 let cloned = self.cloned_item_proof(selected, &nested, span);
                 nested.extend(cloned);
-                supertraits = self.supertrait_proofs(selected, span);
+                supertraits = self.supertrait_proofs(selected, span, expanding);
                 ProofSource::Standard
             }
             Some(SelectedImpl::Builtin {
@@ -169,7 +185,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                         .map(|trait_ref| self.selected_proof(trait_ref, span))
                         .collect()
                 };
-                supertraits = self.supertrait_proofs(selected, span);
+                supertraits = self.supertrait_proofs(selected, span, expanding);
                 ProofSource::Builtin
             }
             Some(SelectedImpl::Vtable) => {
@@ -266,8 +282,14 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         }
         let eq = self.eq_capability(selected, trait_ref.trait_id);
         let object_copy = self.object_copy(selected, span);
-        let members = self.member_proofs(selected, span);
-        let objects = self.requirement_objects(selected, span);
+        let (members, objects) = if expanding {
+            (
+                self.member_proofs(selected, span),
+                self.requirement_objects(selected, span),
+            )
+        } else {
+            (Vec::new(), Vec::new())
+        };
         Proof {
             trait_ref,
             declared_trait_ref: None,
@@ -345,10 +367,23 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             .collect()
     }
 
-    fn supertrait_proofs(&self, trait_ref: RustTraitRef<'tcx>, span: Span) -> Vec<Proof> {
+    /// The proofs of the supertraits of `trait_ref` a record holds, each asked for where the
+    /// proof they are of is `expanding`.
+    fn supertrait_proofs(
+        &self,
+        trait_ref: RustTraitRef<'tcx>,
+        span: Span,
+        expanding: bool,
+    ) -> Vec<Proof> {
         self.record_supertraits(trait_ref)
             .into_iter()
-            .map(|supertrait| self.selected_proof(supertrait, span))
+            .map(|supertrait| {
+                if expanding {
+                    self.asked_proof(supertrait, span)
+                } else {
+                    self.selected_proof(supertrait, span)
+                }
+            })
             .collect()
     }
 

@@ -62,7 +62,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 // show here is left to the back end, which reports the bound it needs.
                 ((self.resolver.is_user(bound.def_id) || self.runtime_trait(bound.def_id))
                     && holds(tcx, self.typing_env, clause))
-                .then(|| self.selected_proof(bound, span))
+                .then(|| self.asked_proof(bound, span))
             })
             .collect();
         self.members.set(depth);

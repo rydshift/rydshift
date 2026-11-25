@@ -87,6 +87,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             owner: impl_id.to_def_id(),
             following,
             members: Cell::new(0),
+            inside: Cell::new(false),
+            proved: std::cell::RefCell::default(),
         }
     }
 
