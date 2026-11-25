@@ -1,5 +1,5 @@
 //! Covers: fixtures::object_crossings, fixtures::object_placed_rows,
-//! fixtures::object_placed_shelves.
+//! fixtures::object_placed_shelves, fixtures::object_placed_wrappers.
 //! Trait objects of the crate's traits, a boxed `dyn Future`, a map's entries, a heap's guard,
 //! projections, iterators handed to impls' methods and a trait's default method, values and
 //! objects of those impls, whose types name what a bound gives, handed to generic code, and boxed
@@ -9,7 +9,8 @@
 //! The iterators handed to impls' methods, the default method and the values and objects of those
 //! impls are in `handed_iterators`, objects whose methods take a `&mut` of vectors of the closure
 //! nested in a vector and of a deque of it in `placed_rows`, and objects whose methods take a
-//! `&mut` of vectors of structs, maps and boxed objects holding it in `placed_shelves`.
+//! `&mut` of vectors of structs, maps and boxed objects holding it in `placed_shelves`, and generic
+//! code handed a `&mut` of vectors of lists, heaps and wrappers holding it in `placed_wrappers`.
 
 use std::cmp::Ordering;
 use std::collections::binary_heap::PeekMut;
@@ -21,6 +22,7 @@ use std::task::{Context, Poll, Waker};
 mod handed_iterators;
 mod placed_rows;
 mod placed_shelves;
+mod placed_wrappers;
 
 use handed_iterators::{iterated_impls, packed};
 
@@ -335,5 +337,6 @@ pub fn main() {
     boxes();
     placed_rows::placed_rows();
     placed_shelves::placed_shelves();
+    placed_wrappers::placed_wrappers();
     println!("end");
 }

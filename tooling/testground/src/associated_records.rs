@@ -8,7 +8,8 @@
 //! fixtures::associated_contained_objects, fixtures::associated_mutated_places,
 //! fixtures::associated_shaped_bounds, fixtures::associated_refixed_objects,
 //! fixtures::associated_returned_places, fixtures::associated_walked_bounds,
-//! fixtures::associated_nested_places, fixtures::associated_backed_bounds.
+//! fixtures::associated_nested_places, fixtures::associated_backed_bounds,
+//! fixtures::associated_charted_places.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
@@ -21,7 +22,8 @@
 //! holds the associated type inside another type, or which a type of the crate's holds
 //! (`contained.rs`), whose places are changed in place as the other side holds them
 //! (`mutated.rs`), through a `&mut` the requirement gives back (`returned.rs`) or through a
-//! `&mut` of vectors nested in one an object's method takes or gives (`nested.rs`), whose bounds
+//! `&mut` of vectors nested in one an object's method takes or gives (`nested.rs`) or of maps and
+//! sets of it (`charted.rs`), whose bounds
 //! fix a witness at a type of the crate's holding the parameter or are by a trait whose own
 //! method is bounded (`refixed.rs`) or by the iterator traits at a type holding the parameter
 //! (`walked.rs`), `DoubleEndedIterator` and `ExactSizeIterator` among them (`backed.rs`), inside
@@ -38,6 +40,7 @@ use std::fmt::Debug;
 mod backed;
 mod bagged;
 mod bounded;
+mod charted;
 mod contained;
 mod crated;
 mod glued;
@@ -151,6 +154,7 @@ pub fn main() {
     returned::returned_places();
     walked::walked_bounds();
     nested::nested_places();
+    charted::charted_places();
     backed::backed_bounds();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);

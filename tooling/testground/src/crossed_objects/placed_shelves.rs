@@ -2,7 +2,8 @@
 //! take a `&mut` of vectors of a struct of the crate's holding a vector of it, of maps of it and of
 //! boxed trait objects naming it, and give back a `&mut` of a struct in one, crossing to generic
 //! code and back, and such vectors handed to generic code itself: what each side changes in each
-//! element, in place or by putting in an element it then changes, is the other's.
+//! element, in place or by putting in an element it then changes, is the other's, and a place
+//! read again after the other side changed it through what it gave back holds that change.
 
 use std::collections::HashMap;
 
@@ -154,6 +155,8 @@ fn stocked<F: Fn(u8) -> u8>(
         first.items.push(last);
         first.label += 100;
     }
+    // What the shelves hold again here, after the object changed them through another path.
+    println!("{:?}", shelved(shelves));
 }
 
 fn restocked<F: Fn(u8) -> u8>(shelves: &mut Vec<Shelf<F>>, function: F, more: F) {
