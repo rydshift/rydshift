@@ -12,13 +12,14 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{Instantiation, Toward, is_placed_object};
+use super::{Instantiation, Toward};
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::items::recast::Crossing;
 use crate::runtime::Runtime;
 use crate::swift::throws::{expression_throws, may_throw};
 use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::erased_assertion;
 
 /// What a view of `ty` is made of: the element of a vector, a deque or a box of anything but a
 /// function or a trait object, which a `&mut` of it is the object of.
@@ -63,11 +64,6 @@ fn holds_object(ty: &Type) -> bool {
     });
     holds.get()
 }
-
-/// What no view is made of: a value in a place both sides reach that holds an object of the
-/// runtime's inside a standard type made again around what it holds, which a copy would lose the
-/// callee's changes of.
-const PLACED: &str = "a value of a type that holds a closure, in a place generic code that takes the closure as a function reaches, which holds an object of the runtime's inside a standard type no view is written of";
 
 impl Lowering<'_, '_> {
     /// `value`, the vector, deque or box of `element` a `&mut` is, as a view of it the side
@@ -141,9 +137,11 @@ impl Lowering<'_, '_> {
             return self.crossed(value, declared, instantiation, toward, span, out);
         }
         match declared {
-            Type::Std(StdType::Vec | StdType::VecDeque, parts)
-                if let Some(element) = parts.first() =>
-            {
+            // A list and a heap are views as a vector is, a heap over a view of its vector.
+            Type::Std(
+                StdType::Vec | StdType::VecDeque | StdType::LinkedList | StdType::BinaryHeap,
+                parts,
+            ) if let Some(element) = parts.first() => {
                 self.crossed_placed_object(value, element, instantiation, toward, span)
             }
             // A box of a callable is the function, which is called or replaced whole.
@@ -191,11 +189,79 @@ impl Lowering<'_, '_> {
                 let back = self.placed_crossing(element, instantiation, toward.back(), span)?;
                 Some(value.member("placed").call(vec![there, back]))
             }
-            Type::Std(StdType::Option, parts) if let Some(held) = parts.first() => {
+            // An option and a `MaybeUninit`, which Swift holds as one, map what they hold.
+            Type::Std(StdType::Option | StdType::MaybeUninit, parts)
+                if let Some(held) = parts.first() =>
+            {
                 let each = self.placed_value_crossing(held, instantiation, toward, span)?;
                 Some(value.member("map").call(vec![each]))
             }
-            Type::Std(StdType::Result, parts) if let [ok, err] = parts.as_slice() => {
+            Type::Std(StdType::Poll | StdType::Bound, parts) if let Some(held) = parts.first() => {
+                let each = self.placed_value_crossing(held, instantiation, toward, span)?;
+                Some(value.member("placed").call(vec![each]))
+            }
+            // A pin, a `ManuallyDrop` and an `UnsafeCell` are the value they hold.
+            Type::Std(StdType::Pin | StdType::ManuallyDrop | StdType::UnsafeCell, parts)
+                if let Some(held) = parts.first() =>
+            {
+                self.placed_value(value, held, instantiation, toward, span, out)
+            }
+            Type::Std(StdType::Reverse, parts) if let Some(held) = parts.first() => {
+                let made =
+                    self.placed_value(value.member("_0"), held, instantiation, toward, span, out)?;
+                Some(Runtime::Reverse.value().call(vec![made]))
+            }
+            // An `AssertUnwindSafe` the callable it holds erases crosses as that callable.
+            Type::Std(StdType::AssertUnwindSafe, parts)
+                if let Some(held) = parts.first()
+                    && !erased_assertion(&instantiation.instantiated(declared)) =>
+            {
+                let made =
+                    self.placed_value(value.member("_0"), held, instantiation, toward, span, out)?;
+                Some(Runtime::AssertUnwindSafe.value().call(vec![made]))
+            }
+            // A `Cow` holds what it borrows, which nothing changes, or what it owns, a view.
+            Type::Std(StdType::Cow, parts) if let [borrowed, owned] = parts.as_slice() => {
+                let lent = Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(borrowed.clone()),
+                };
+                let borrowing = self.placed_crossing(&lent, instantiation, toward, span)?;
+                let owning = self.placed_value_crossing(owned, instantiation, toward, span)?;
+                Some(value.member("crossed").call(vec![borrowing, owning]))
+            }
+            // A range, an io adapter over what it holds, a lock's poison and a send that failed are
+            // made again around what they hold, each a view.
+            Type::Std(
+                StdType::Range
+                | StdType::RangeInclusive
+                | StdType::RangeFrom
+                | StdType::RangeTo
+                | StdType::RangeToInclusive
+                | StdType::Cursor
+                | StdType::IoTake
+                | StdType::BufReader
+                | StdType::IoChain
+                | StdType::PoisonError
+                | StdType::TryLockError
+                | StdType::SendError
+                | StdType::TrySendError,
+                parts,
+            ) => {
+                let mut crossings = Vec::new();
+                for part in parts {
+                    crossings.push(self.placed_value_crossing(
+                        part,
+                        instantiation,
+                        toward,
+                        span,
+                    )?);
+                }
+                Some(value.member("crossed").call(crossings))
+            }
+            Type::Std(StdType::Result | StdType::ControlFlow, parts)
+                if let [ok, err] = parts.as_slice() =>
+            {
                 let oks = self.placed_value_crossing(ok, instantiation, toward, span)?;
                 let errs = self.placed_value_crossing(err, instantiation, toward, span)?;
                 let mapped = value.member("map").call(vec![oks]);
@@ -227,15 +293,11 @@ impl Lowering<'_, '_> {
                 span,
                 out,
             ),
-            // A counted pointer shares the original's counts, and a cell or a lock crosses as a
-            // view of the original's value.
-            Type::Std(StdType::Rc | StdType::Weak, _) => {
-                self.crossed(value, declared, instantiation, toward, span, out)
-            }
-            Type::Std(..) if is_placed_object(declared) => {
-                self.crossed(value, declared, instantiation, toward, span, out)
-            }
-            Type::Std(..) => self.module.unsupported(Some(span), PLACED),
+            // Any other standard type holding an object of the runtime's crosses as a view of the
+            // original or shares it: a counted pointer its counts, a cell, a lock, a guard, a
+            // channel's end, a thread's handle, a lazy cell, an iterator, an entry and a writer
+            // the original's value, through it.
+            Type::Std(..) => self.crossed(value, declared, instantiation, toward, span, out),
             Type::Unit
             | Type::Never
             | Type::Bool
