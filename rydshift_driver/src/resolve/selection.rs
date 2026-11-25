@@ -171,9 +171,16 @@ pub(super) fn core_trait_at(tcx: TyCtxt<'_>, path: &str) -> Option<DefId> {
         .crates(())
         .iter()
         .find(|krate| tcx.crate_name(**krate) == sym::core)?;
+    // The trait's own name rules out nearly every other, so the whole path, which is written
+    // anew for each trait it is asked of, is written for the few left.
+    let name = path.rsplit("::").next()?;
     tcx.traits(*core)
         .iter()
-        .find(|definition| super::paths::std_path(tcx, **definition) == path)
+        .find(|definition| {
+            tcx.opt_item_name(**definition)
+                .is_some_and(|item| item.as_str() == name)
+                && super::paths::std_path(tcx, **definition) == path
+        })
         .copied()
 }
 
