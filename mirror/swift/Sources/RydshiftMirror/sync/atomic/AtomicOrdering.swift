@@ -35,14 +35,16 @@ public enum AtomicOrdering: Swift.Int, Sendable {
 
     /// Rust's `atomic_compare_exchange`, which refuses a failure ordering that would store.
     func checkFailure() throws(Panic) {
-        let library = StdLocations.current.library
-        try refuseFailure(acqRel: library.atomicAcqRelFailure, release: library.atomicReleaseFailure)
+        try refuseFailure(
+            acqRel: StdLocations.current.library.atomicAcqRelFailure,
+            release: StdLocations.current.library.atomicReleaseFailure)
     }
 
     /// Rust's `atomic_compare_exchange_weak`, which refuses the same orderings at lines of its own.
     func checkWeakFailure() throws(Panic) {
-        let library = StdLocations.current.library
-        try refuseFailure(acqRel: library.atomicAcqRelWeakFailure, release: library.atomicReleaseWeakFailure)
+        try refuseFailure(
+            acqRel: StdLocations.current.library.atomicAcqRelWeakFailure,
+            release: StdLocations.current.library.atomicReleaseWeakFailure)
     }
 
     private func refuseFailure(acqRel: Location, release: Location) throws(Panic) {

@@ -84,9 +84,8 @@ public final class EnvVars: Iter<(RustString, RustString)> {
 
     override func nextImpl() throws(Panic) -> (RustString, RustString)? {
         guard let (key, value) = try inner.next() else { return nil }
-        let library = StdLocations.current.library
-        let name = try unwrappedString(key, at: library.envVarsKey)
-        return (name, try unwrappedString(value, at: library.envVarsValue))
+        let name = try unwrappedString(key, at: StdLocations.current.library.envVarsKey)
+        return (name, try unwrappedString(value, at: StdLocations.current.library.envVarsValue))
     }
 
     override func sizeHintImpl() throws(Panic) -> SizeHint { try inner.sizeHint() }
