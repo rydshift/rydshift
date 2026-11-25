@@ -252,6 +252,25 @@ fn pointed_value() -> i32 {
     3
 }
 
+/// Whether generic code reads one address of a function pointer of its own parameter's type
+/// however often it reads it.
+#[expect(
+    unpredictable_function_pointer_comparisons,
+    reason = "function-pointer identity"
+)]
+fn generic_address<T>(function: fn(T) -> T) -> (bool, bool, bool) {
+    let same = function;
+    (
+        function as usize == same as usize,
+        function == same,
+        std::ptr::fn_addr_eq(function, same),
+    )
+}
+
+fn kept<T>(value: T) -> T {
+    value
+}
+
 #[expect(
     unpredictable_function_pointer_comparisons,
     reason = "function-pointer identity"
@@ -269,6 +288,7 @@ fn values() {
             std::ptr::fn_addr_eq(function, same)
         )
     );
+    println!("{:?}", generic_address::<i32>(kept));
     println!(
         "{} {} {} {}",
         0b1100u8 & 0b1010u8,

@@ -15,6 +15,25 @@ pub fn panic_case_division_by_zero() {
     println!("{}", 1 / zero);
 }
 
+/// Whether generic code reads one address of a function pointer of its own parameter's type
+/// however often it reads it.
+#[expect(
+    unpredictable_function_pointer_comparisons,
+    reason = "the fixture holds function-pointer identity behavior"
+)]
+fn generic_address<T>(function: fn(T) -> T) -> (bool, bool, bool) {
+    let same = function;
+    (
+        function as usize == same as usize,
+        function == same,
+        std::ptr::fn_addr_eq(function, same),
+    )
+}
+
+fn kept<T>(value: T) -> T {
+    value
+}
+
 #[expect(
     unpredictable_function_pointer_comparisons,
     reason = "the fixture holds function-pointer identity behavior"
@@ -35,6 +54,10 @@ pub fn main() {
             function != same,
             std::ptr::fn_addr_eq(function, same)
         )
+    );
+    println!(
+        "generic function pointer identity = {:?}",
+        generic_address::<i32>(kept)
     );
     for pair in [(7, 2), (-7, 2), (7, -2)] {
         println!("arithmetic({pair:?}) = {:?}", arithmetic(pair.0, pair.1));
