@@ -364,7 +364,8 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
             Countdown(items: [5, 6]), [UInt8](),
             RydshiftMirror.Owning({ (folded: [UInt8], item: Any) throws(Panic) in folded + [item as! UInt8] }, drop: nil))
         #expect(folded == [5, 6])
-        #expect(ErasedRecord.entries == ["own count", "own max"])
+        // The provided `fold` takes the iterator by value and drops what it leaves of it.
+        #expect(ErasedRecord.entries == ["own count", "own max", "drop []"])
     }
 
     @Test(.stdLocations) func anErasedDoubleEndedIteratorOfOpenItemsReadsTheImplsAsAny() throws {
