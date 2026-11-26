@@ -1,5 +1,5 @@
 //! Covers: fixtures::closure_taking_values, fixtures::callable_bound_steps,
-//! fixtures::function_values.
+//! fixtures::function_values, fixtures::function_pointer_containers.
 //! Functions and callables taken as values: generic functions, trait methods and a constructor
 //! handed a function, a closure owning a destructor, a borrow of one and a `&mut` of one or of a
 //! box of one; a callable bound handed on as a weaker one; the shared pins `as_ref`, `get_ref`
@@ -346,10 +346,76 @@ fn std_values() {
     );
 }
 
+fn pointer_doubled(value: i32) -> i32 {
+    value * 2
+}
+
+fn pointer_tripled(value: i32) -> i32 {
+    value * 3 + 1
+}
+
+fn pointers_equal<T: PartialEq>(left: T, right: T) -> bool {
+    left == right
+}
+
+fn first_pointer<T: Copy>(values: &[T]) -> Option<T> {
+    values.first().copied()
+}
+
+/// A function pointer's identity where generic code holds it: in a vector and an option, compared
+/// by generic code, given back by it and compared with the caller's, and cast to an address.
+#[expect(
+    unpredictable_function_pointer_comparisons,
+    reason = "function-pointer identity"
+)]
+#[expect(
+    clippy::useless_vec,
+    reason = "the pointers are held in a vector, which generic code holds"
+)]
+fn pointer_identity() {
+    let function: fn(i32) -> i32 = pointer_doubled;
+    let other: fn(i32) -> i32 = pointer_tripled;
+    let held = vec![function, function, other];
+    println!(
+        "{} {} {} {}",
+        held[0] == held[1],
+        held[0] == held[2],
+        std::ptr::fn_addr_eq(held[0], held[1]),
+        held[1] as usize == function as usize
+    );
+    println!(
+        "{} {} {}",
+        held.iter().filter(|each| **each == function).count(),
+        held.contains(&other),
+        held.iter().position(|each| *each == other).unwrap_or(9)
+    );
+    let optional = Some(function);
+    println!(
+        "{} {} {}",
+        optional == Some(function),
+        optional == Some(other),
+        optional.map(|each| each as usize) == Some(function as usize)
+    );
+    println!(
+        "{} {} {}",
+        pointers_equal(function, function),
+        pointers_equal(function, other),
+        pointers_equal(Some(other), Some(other))
+    );
+    let given = first_pointer(&[function, other]);
+    println!(
+        "{} {} {}",
+        given == Some(function),
+        given.is_some_and(|each| std::ptr::fn_addr_eq(each, function)),
+        given.map_or(0, |each| each(5))
+    );
+}
+
 pub fn main() {
     taking_values();
     bound_steps();
     std_values();
+    pointer_identity();
 }
 
 pub fn panic_case_unwrap_through_value() {

@@ -577,3 +577,4 @@ pub mod unsafe_cells;
 pub mod usize_limits;
 pub mod wrapping_saturating;
 pub mod writer_limits;
+pub mod function_pointer_containers;

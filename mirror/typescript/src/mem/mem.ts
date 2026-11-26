@@ -1,7 +1,7 @@
 import { panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import { isRef } from "../lang/ref.ts";
-import type { Clone, Default } from "../lang/traits.ts";
+import type { Clone, Default, PartialEq } from "../lang/traits.ts";
 
 const functionAddresses = new WeakMap<object, bigint>();
 let nextFunctionAddress = 1n;
@@ -15,6 +15,12 @@ export function functionAddress(value: object): bigint {
   functionAddresses.set(value, address);
   return address;
 }
+
+/** A function pointer's `PartialEq` and `Eq`, which compare the addresses `fn_addr_eq` reads. */
+export const FunctionPartialEq = {
+  isEq: true,
+  eq: (left: object, right: object): boolean => functionAddress(left) === functionAddress(right),
+} satisfies PartialEq<object>;
 
 /** The same address in programs configured to represent pointer-sized integers as numbers. */
 export function functionAddressNumber(value: object): number {

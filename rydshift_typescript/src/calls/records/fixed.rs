@@ -37,16 +37,23 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.future_record(arguments);
         }
+        // A function pointer is equal to another by the address `ptr::fn_addr_eq` reads.
+        if member == TraitRecordMember::PartialEq
+            && matches!(ty.peel_references(), Type::Function { .. })
+        {
+            return Some(self.runtime_member(RuntimeValue::Mem, "FunctionPartialEq"));
+        }
         if matches!(ty.peel_references(), Type::Std(StdType::Discriminant, _)) {
             return Some(self.runtime_member(RuntimeValue::Discriminant, member.as_str()));
         }
         if matches!(ty.peel_references(), Type::Std(StdType::IoErrorKind, _)) {
-            return Some(match member {
-                TraitRecordMember::Debug => self.runtime_member(RuntimeValue::Io, "ErrorKindDebug"),
-                TraitRecordMember::Display => {
-                    self.runtime_member(RuntimeValue::Io, "ErrorKindDisplay")
-                }
-                _ => self.runtime_member(RuntimeValue::Str, member.as_str()),
+            // Its formatting is its own; its comparisons and hash are its name's.
+            return Some(if member == TraitRecordMember::Debug {
+                self.runtime_member(RuntimeValue::Io, "ErrorKindDebug")
+            } else if member == TraitRecordMember::Display {
+                self.runtime_member(RuntimeValue::Io, "ErrorKindDisplay")
+            } else {
+                self.runtime_member(RuntimeValue::Str, member.as_str())
             });
         }
         Some(self.runtime_member(fixed_namespace(ty, self.program)?, member.as_str()))
