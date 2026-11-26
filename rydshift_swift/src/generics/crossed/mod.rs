@@ -13,6 +13,7 @@ mod alike;
 mod erased;
 mod functions;
 mod inout;
+mod instantiation;
 mod iterators;
 mod lent;
 pub(crate) mod made;
@@ -39,7 +40,6 @@ use crate::body::expressions::tuple_field;
 use crate::items::recast::Crossing;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::substituted::substituted;
 use crate::types::{mutable_reference_is_object, runtime_future_output};
 use tried::tried_where;
 use views::Remade;
@@ -63,6 +63,9 @@ pub(crate) struct Instantiation {
     /// of, with that type: what an impl's `Self` names of what its bounds give, at the impls the
     /// call selects.
     pub(crate) normalized: Vec<(Type, Type)>,
+    /// Each projection of `normalized` as the callee writes it, with the type the selected impl
+    /// gives at the callee's types: what the callee holds a value of it as.
+    pub(crate) declared: Vec<(Type, Type)>,
 }
 
 /// A type parameter whose values the callee holds as another type of its own, and the glue that
@@ -87,53 +90,6 @@ pub(crate) enum Held {
         declared: Type,
         within: Box<Instantiation>,
     },
-}
-
-impl Instantiation {
-    /// How the callee holds a value of `declared`, where it is a parameter it holds as another
-    /// type.
-    pub(crate) fn stand_in(&self, declared: &Type) -> Option<&StandIn> {
-        let Type::Parameter(param) = declared else {
-            return None;
-        };
-        self.stand_ins
-            .iter()
-            .find(|stand_in| stand_in.param == *param)
-    }
-
-    /// The value of the program's the call hands as `param`, where it hands one.
-    pub(super) fn program(&self, param: &GenericParamId) -> Option<&ProgramCallable> {
-        self.programs.iter().find(|program| program.param == *param)
-    }
-
-    pub(super) fn instantiated(&self, declared: &Type) -> Type {
-        let instantiated = substituted(declared, &self.params, &self.arguments);
-        if self.normalized.is_empty() {
-            return instantiated;
-        }
-        instantiated.replaced(&|part| {
-            self.normalized
-                .iter()
-                .find(|(projection, _)| projection == part)
-                .map(|(_, known)| known.clone())
-        })
-    }
-
-    /// The callable an `AssertUnwindSafe` holds, where `declared` is a parameter of `asserted`
-    /// the call instantiates at one of a callable that tracks no caller.
-    pub(super) fn asserted_callable(&self, declared: &Type) -> Option<Type> {
-        let Type::Parameter(param) = declared else {
-            return None;
-        };
-        if !self.asserted.contains(param) {
-            return None;
-        }
-        let Type::Std(StdType::AssertUnwindSafe, held) = self.instantiated(declared) else {
-            return None;
-        };
-        let function = held.into_iter().next()?;
-        (matches!(function, Type::Function { .. }) && !tracks(&function)).then_some(function)
-    }
 }
 
 /// What a call gives back that crosses to its caller, where the callee holds it otherwise.
@@ -231,6 +187,11 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // A projection the selected impl gives a type of the callee's for crosses as that type.
+        if let Some(held) = instantiation.declared_value(declared) {
+            let held = held.clone();
+            return self.crossed(value, &held, instantiation, toward, span, out);
+        }
         if instantiation.stand_in(declared).is_some() {
             return self.crossed_stand_in(value, declared, instantiation, toward, span, out)?;
         }

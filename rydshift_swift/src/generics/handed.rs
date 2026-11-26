@@ -213,19 +213,21 @@ impl<'ir> Lowering<'ir, '_> {
                 programs: Vec::new(),
                 stand_ins: Vec::new(),
                 normalized: Vec::new(),
+                declared: Vec::new(),
             };
             ranges.stand_ins = self.module.impl_selves(callee, &ranges, span)?;
             let erased =
                 self.module
                     .erased_normalized(declared(callee), &ranges, selecting(callee));
             ranges.normalized.extend(erased);
-            let selected = self.module.selected_normalized(
+            let (selected, held) = self.module.selected_normalized(
                 declared(callee).chain(callee.named_at),
                 &ranges,
                 selecting(callee),
                 span,
             )?;
             ranges.normalized.extend(selected);
+            ranges.declared.extend(held);
             let crosses = callee
                 .params
                 .iter()
@@ -296,19 +298,21 @@ impl<'ir> Lowering<'ir, '_> {
             programs,
             stand_ins: Vec::new(),
             normalized: Vec::new(),
+            declared: Vec::new(),
         };
         instantiation.stand_ins = self.module.impl_selves(callee, &instantiation, span)?;
         let erased =
             self.module
                 .erased_normalized(declared(callee), &instantiation, selecting(callee));
         instantiation.normalized.extend(erased);
-        let selected = self.module.selected_normalized(
+        let (selected, held) = self.module.selected_normalized(
             declared(callee).chain(callee.named_at),
             &instantiation,
             selecting(callee),
             span,
         )?;
         instantiation.normalized.extend(selected);
+        instantiation.declared.extend(held);
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
         let iterated = self
             .module

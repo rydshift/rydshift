@@ -6,7 +6,7 @@
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::item::Impl;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::super::crossed::{Held, Instantiation, StandIn};
@@ -286,7 +286,7 @@ impl SwiftCodegen<'_> {
         instantiation: &Instantiation,
         proofs: impl Iterator<Item = &'declared Proof> + Clone,
         span: SpanId,
-    ) -> Option<Vec<(Type, Type)>> {
+    ) -> Option<(Vec<(Type, Type)>, Vec<(Type, Type)>)> {
         let mut projections: Vec<Type> = Vec::new();
         for ty in declared {
             let (_, named, _) = glue_shape(ty);
@@ -297,6 +297,7 @@ impl SwiftCodegen<'_> {
             }
         }
         let mut normalized = Vec::new();
+        let mut held = Vec::new();
         for projection in &projections {
             let Type::Projection {
                 trait_ref,
@@ -318,13 +319,47 @@ impl SwiftCodegen<'_> {
                 .clone()
                 .find_map(|proof| proved_as(proof, at.as_ref()));
             if let Some(selected) = selected
-                && let ProofSource::Local(_) = selected.source
+                && let ProofSource::Local(symbol) = selected.source
             {
                 let known = self.given_associated(selected, associated, span)?;
                 normalized.push((instantiated, known));
+                if let Some(value) = self.declared_associated(symbol, trait_ref, associated) {
+                    held.push((projection.clone(), value));
+                }
             }
         }
-        Some(normalized)
+        Some((normalized, held))
+    }
+
+    /// What the impl `symbol` gives as `associated` of `trait_ref`, as the callee writes it: the
+    /// impl's type at the callee's arguments of the trait, each of the impl's parameters the one
+    /// the trait takes in its place. None where the impl's trait takes a parameter otherwise.
+    fn declared_associated(
+        &self,
+        symbol: SymbolId,
+        trait_ref: &TraitRef,
+        associated: &AssociatedTypeId,
+    ) -> Option<Type> {
+        let implementation = self.context.index.implementation(symbol)?;
+        let implemented = implementation.trait_ref.as_ref()?;
+        let value = implementation
+            .associated_types
+            .iter()
+            .find(|value| value.id == *associated)?;
+        let mut arguments = Vec::new();
+        for param in &implementation.generics.params {
+            let named = Type::Parameter(param.id.clone());
+            let at = std::iter::once((&implemented.self_ty, &trait_ref.self_ty))
+                .chain(implemented.types().zip(trait_ref.types()))
+                .find(|(own, _)| **own == named)
+                .map(|(_, callee)| callee.clone())?;
+            arguments.push(at);
+        }
+        Some(substituted(
+            &value.ty,
+            &implementation.generics.params,
+            &arguments,
+        ))
     }
 
     /// Each projection `implementation`'s `Self` names, as `within` instantiates it, with the

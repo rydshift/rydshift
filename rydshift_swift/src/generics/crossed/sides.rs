@@ -68,6 +68,7 @@ impl<'ir> Lowering<'ir, '_> {
         toward: Toward,
         span: SpanId,
     ) -> Option<(SwiftType, SwiftType)> {
+        let declared = instantiation.declared_value(declared).unwrap_or(declared);
         let callee = self.module.callee_type(declared, instantiation, span)?;
         let caller = self.ty(&instantiation.instantiated(declared), span)?;
         Some(match toward {

@@ -20,6 +20,9 @@ impl SwiftCodegen<'_> {
         declared: &Type,
         instantiation: &Instantiation,
     ) -> bool {
+        if let Some(value) = instantiation.declared_value(declared) {
+            return self.held_otherwise(value, instantiation);
+        }
         if let Some(stand_in) = instantiation.stand_in(declared) {
             return match &stand_in.held {
                 Held::Iterator { .. } => true,

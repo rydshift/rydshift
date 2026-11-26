@@ -278,6 +278,7 @@ impl SwiftCodegen<'_> {
             programs: Vec::new(),
             stand_ins: Vec::new(),
             normalized: Vec::new(),
+            declared: Vec::new(),
         };
         let iterated = self.iterated_params(&[&implementation.generics], &instantiation, span)?;
         instantiation.stand_ins = iterated.iter().map(Iterated::stand_in).collect();
