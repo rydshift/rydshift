@@ -10,13 +10,15 @@ use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{CROSSING, Instantiation, Toward};
+use super::{CROSSING, Held, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::generics::callables::callable;
+use crate::generics::handed::iterated::converted::ImplForm;
 use crate::generics::proofs::Taken;
 use crate::items::objects::{Bounded, CrossingWay, ORIGINAL, Slot, SlotKind};
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::yielded;
 
 /// What a crossing site meets where the body holds no proof of a method's own bounds at the object
 /// it crosses: the driver proves those of every object a body's values hold.
@@ -231,7 +233,40 @@ impl Lowering<'_, '_> {
                             owning: &instantiation.owning,
                             programs: &instantiation.programs,
                         };
-                        self.module.proof_witness(&fixed, proof, &taken, span)
+                        let witness = self.module.proof_witness(&fixed, proof, &taken, span)?;
+                        // A bound on an iterator the callee holds otherwise than the caller is
+                        // met at the callee's form, which the original's slot is of, by the
+                        // caller's witness converted.
+                        let form = self
+                            .module
+                            .callee_type(&fixed.self_ty, instantiation, span)?;
+                        let caller = self.ty(&instantiation.instantiated(&fixed.self_ty), span)?;
+                        if form == caller {
+                            return Some(witness);
+                        }
+                        let item = match yielded(&fixed.self_ty) {
+                            Some(item) => Some(item),
+                            None => match instantiation
+                                .stand_in(&fixed.self_ty)
+                                .map(|stand_in| &stand_in.held)
+                            {
+                                Some(Held::Iterator { item, .. }) => Some(item.clone()),
+                                Some(Held::Impl { .. }) | None => None,
+                            },
+                        };
+                        let item = match item {
+                            Some(item) => {
+                                Some(self.module.callee_type(&item, instantiation, span)?)
+                            }
+                            None => None,
+                        };
+                        self.module.form_witness(
+                            &ImplForm { form, item, caller },
+                            (&fixed, &witness),
+                            None,
+                            &[],
+                            span,
+                        )
                     }
                 }
             }
