@@ -14,12 +14,13 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::super::erased_result;
+use super::super::erasures::erasure;
 use crate::SwiftCodegen;
 use crate::items::recast::{Leaf, cast};
 use crate::items::recasters::{Recasting, RuntimeRecaster, recaster};
 use crate::runtime::Runtime;
 use crate::swift::{
-    Declaration, Expression, Function, Relation, Requirement, Statement, Type as SwiftType,
+    Declaration, Expression, Function, Generic, Relation, Requirement, Statement, Type as SwiftType,
 };
 
 /// The generic parameter of an adapter that is the witness it is handed.
@@ -234,6 +235,53 @@ impl SwiftCodegen<'_> {
                 None => by_witness.push((generic.to_owned(), vec![fixed])),
             }
         }
+        // A witness a clause ties a member of to one an adapted witness's clause fixes is adapted
+        // at the same: `Tally: Sum<<P as IntoIterator>::Item>` adapts `Sum` with `IntoIterator`.
+        loop {
+            let mut tied = Vec::new();
+            for clause in &function.requirements {
+                if !matches!(clause.relation, Relation::Same) {
+                    continue;
+                }
+                for (one, other) in [(&clause.left, &clause.right), (&clause.right, &clause.left)] {
+                    let (Some((generic, name)), Some((adapted, member))) = (
+                        witness_member(one, function),
+                        witness_member(other, function),
+                    ) else {
+                        continue;
+                    };
+                    if by_witness.iter().any(|(known, _)| known == generic) {
+                        continue;
+                    }
+                    let fixed = by_witness
+                        .iter()
+                        .find(|(known, _)| known == adapted)
+                        .and_then(|(_, fixed)| fixed.iter().find(|fixed| fixed.name == member));
+                    if let Some(fixed) = fixed {
+                        tied.push((
+                            generic.to_owned(),
+                            Fixed {
+                                name,
+                                side: fixed.side.clone(),
+                                opened: fixed.opened.clone(),
+                            },
+                        ));
+                    }
+                }
+            }
+            if tied.is_empty() {
+                break;
+            }
+            for (generic, fixed) in tied {
+                match by_witness.iter_mut().find(|(known, _)| *known == generic) {
+                    Some((_, types)) if types.iter().all(|known| known.name != fixed.name) => {
+                        types.push(fixed);
+                    }
+                    Some(_) => {}
+                    None => by_witness.push((generic, vec![fixed])),
+                }
+            }
+        }
         // Glue of what an adapted witness gives is the adapter's glue of the same: the glue handed
         // where the adapter gives what the witness does, and read back at what a clause fixes.
         let mut glued = Vec::new();
@@ -273,13 +321,54 @@ impl SwiftCodegen<'_> {
             {
                 continue;
             }
-            let adapted_elsewhere = by_witness.iter().any(|(generic, _)| {
-                names_generic(&clause.right, generic)
-                    || (names_generic(&clause.left, generic)
-                        && witness_member(&clause.left, function)
-                            .is_none_or(|(named, _)| named != generic))
-            });
-            if adapted_elsewhere {
+            // A clause tying what adapters recast to each other holds of the adapters, each made
+            // of what it adapts, which the clause ties, as one naming what an adapter passes on as
+            // the handed witness gives it does; one tying what an adapter recasts to what a witness
+            // handed as it is gives cannot.
+            // The witnesses of supertraits the erased witness of `generic`'s trait names, which
+            // its adapter makes of the handed witness's, as it does every type it fixes.
+            let witness_members = |generic: &str| -> Vec<&'static str> {
+                function
+                    .generics
+                    .iter()
+                    .find(|declared| declared.name == generic)
+                    .and_then(|declared| declared.conforms.as_ref())
+                    .and_then(|conforms| {
+                        scope
+                            .traits
+                            .iter()
+                            .find(|(protocol, _)| protocol == conforms)
+                    })
+                    .and_then(|(_, trait_id)| erasure(*trait_id))
+                    .map_or_else(Vec::new, |shape| {
+                        shape.members.iter().map(|member| member.name).collect()
+                    })
+            };
+            let recast = |side: &SwiftType| match witness_member(side, function) {
+                Some((generic, member)) => by_witness.iter().any(|(known, fixed)| {
+                    known == generic
+                        && (witness_members(generic).contains(&member.as_str())
+                            || fixed.iter().any(|fixed| {
+                                fixed.name == member
+                                    || fixed
+                                        .name
+                                        .strip_prefix(member.as_str())
+                                        .is_some_and(|rest| rest.starts_with('.'))
+                            }))
+                }),
+                None => by_witness
+                    .iter()
+                    .any(|(known, _)| names_generic(side, known)),
+            };
+            let witnessed = |side: &SwiftType| {
+                function.generics.iter().any(|generic: &Generic| {
+                    generic.conforms.is_some() && names_generic(side, &generic.name)
+                })
+            };
+            let mixed =
+                (recast(&clause.left) && witnessed(&clause.right) && !recast(&clause.right))
+                    || (recast(&clause.right) && witnessed(&clause.left) && !recast(&clause.left));
+            if mixed {
                 return self.unsupported(
                     Some(place),
                     "a bound of an associated type generic over parameters of its own by a trait of the crate's with a method whose where-clause ties a witness that gives the trait's associated types to another, reached through a type parameter",
