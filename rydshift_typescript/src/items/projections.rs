@@ -177,18 +177,37 @@ impl TsCodegen<'_, '_> {
         bounds: impl IntoIterator<Item = &'t TraitRef>,
     ) -> Vec<(Type, Type)> {
         let mut fixed = Vec::new();
-        for bound in bounds {
+        // Each bound, and each supertrait of the crate's of one, once: what a trait's own
+        // equalities fix of its supertraits is fixed of the bound's type too.
+        let mut pending: Vec<TraitRef> = bounds.into_iter().cloned().collect();
+        let mut seen: Vec<TraitRef> = Vec::new();
+        while let Some(bound) = pending.pop() {
+            if seen.contains(&bound) {
+                continue;
+            }
             let Some(declaration) = self.index.user_trait(bound.trait_id) else {
+                seen.push(bound);
                 continue;
             };
-            for associated in &declaration.associated_types {
-                for equality in &associated.projections {
-                    fixed.push((
-                        substitute_trait_type(&equality.projection, declaration, bound),
-                        substitute_trait_type(&equality.value, declaration, bound),
-                    ));
-                }
+            let equalities = declaration
+                .associated_types
+                .iter()
+                .flat_map(|associated| &associated.projections)
+                .chain(&declaration.generics.projections);
+            for equality in equalities {
+                fixed.push((
+                    substitute_trait_type(&equality.projection, declaration, &bound),
+                    substitute_trait_type(&equality.value, declaration, &bound),
+                ));
             }
+            pending.extend(
+                declaration
+                    .supertraits
+                    .iter()
+                    .filter(|supertrait| matches!(supertrait.trait_id, TraitId::User(_)))
+                    .map(|supertrait| substitute_trait_ref(supertrait, declaration, &bound)),
+            );
+            seen.push(bound);
         }
         fixed
     }
