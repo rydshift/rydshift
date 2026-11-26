@@ -9,7 +9,7 @@ mod print;
 pub mod throws;
 
 pub use abort::{aborting, removing_unread};
-pub use held::holding_assigned_closures;
+pub use held::holding_closures;
 pub use print::print_file;
 
 /// A source file of one Swift module.

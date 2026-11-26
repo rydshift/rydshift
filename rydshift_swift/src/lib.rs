@@ -403,7 +403,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .chain(entry)
                 .collect(),
         };
-        let file = swift::holding_assigned_closures(file);
+        let file = swift::holding_closures(file);
         // A program that aborts on a panic links the runtime that throws none.
         let file = match self.context.krate.program.panics {
             Panics::Throw => file,
