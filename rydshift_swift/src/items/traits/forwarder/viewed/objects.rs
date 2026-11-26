@@ -258,7 +258,7 @@ impl SwiftCodegen<'_> {
                 requirements.extend(crossing.slot_requirements.iter().map(|requirement| {
                     Requirement {
                         left: instantiated(&requirement.left, &names),
-                        relation: requirement.relation.clone(),
+                        relation: requirement.relation,
                         right: instantiated(&requirement.right, &names),
                     }
                 }));

@@ -171,7 +171,7 @@ impl<'ir> SwiftCodegen<'ir> {
             if names(bound, &slotted) {
                 declared.slot_requirements.push(Requirement {
                     left: bound.left.renamed(&renames),
-                    relation: bound.relation.clone(),
+                    relation: bound.relation,
                     right: bound.right.renamed(&renames),
                 });
             }

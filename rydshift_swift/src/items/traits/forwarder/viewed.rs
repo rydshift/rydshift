@@ -414,7 +414,7 @@ impl<'ir> SwiftCodegen<'ir> {
             });
             requirements.extend(asked.iter().map(|requirement| Requirement {
                 left: of_forwarder(&requirement.left),
-                relation: requirement.relation.clone(),
+                relation: requirement.relation,
                 right: of_forwarder(&requirement.right),
             }));
         }

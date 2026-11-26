@@ -289,7 +289,7 @@ impl SwiftCodegen<'_> {
             }));
             requirements.extend(slots.requirements.iter().map(|requirement| Requirement {
                 left: rename(&requirement.left),
-                relation: requirement.relation.clone(),
+                relation: requirement.relation,
                 right: rename(&requirement.right),
             }));
             template.supertraits.push(slots.template.renamed(&rename));

@@ -166,7 +166,7 @@ pub struct Requirement {
 }
 
 /// What a `where` clause requires of its left type.
-#[derive(Clone, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Relation {
     /// That it is the right one: `==`.
     Same,

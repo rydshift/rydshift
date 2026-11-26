@@ -33,7 +33,10 @@ pub(crate) enum Proved {
     /// handed the bound.
     Caller { ty: Type },
     /// As the impl's form of `ty`, of its terms, as `within` holds them.
-    Impl { ty: Type, within: Instantiation },
+    Impl {
+        ty: Type,
+        within: Box<Instantiation>,
+    },
 }
 
 impl SwiftCodegen<'_> {
@@ -85,7 +88,7 @@ impl SwiftCodegen<'_> {
                 };
                 Some(Proved::Impl {
                     ty,
-                    within: proving.clone(),
+                    within: Box::new(proving.clone()),
                 })
             }
             None => Some(Proved::Caller {
