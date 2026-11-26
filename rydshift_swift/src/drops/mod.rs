@@ -104,7 +104,10 @@ impl SwiftCodegen<'_> {
                     Glue::Runs
                 } else if let Some(known) = self.known_projection(ty) {
                     self.glue_within(&known, visiting)
-                } else if self.witness_drops(trait_ref, *associated) {
+                } else if self.erased_item_bound(trait_ref, *associated).is_some()
+                    || self.erased_declared_bound(trait_ref, *associated).is_some()
+                    || self.witness_drops(trait_ref, *associated)
+                {
                     Glue::Runs
                 } else {
                     self.error_unplaced(
@@ -302,6 +305,18 @@ impl SwiftCodegen<'_> {
                     )]
                 } else if let Some(known) = self.known_projection(ty) {
                     self.drop_value(&known, value, span)?
+                } else if let Some(glue) =
+                    match self.erased_item_glue(trait_ref, *associated, span)? {
+                        Some(glue) => Some(glue),
+                        None => self.erased_declared_glue(trait_ref, *associated, span)?,
+                    }
+                {
+                    vec![Statement::Expression(
+                        Expression::TypeName(glue)
+                            .member("drop")
+                            .call(vec![value])
+                            .tried(),
+                    )]
                 } else if self.witness_drops(trait_ref, *associated) {
                     self.projection_drop(trait_ref, id, value, span)?
                 } else {

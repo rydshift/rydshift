@@ -3,11 +3,13 @@
 //! witness of each of the type's bounds, generic at the type's arguments, of the type the impl
 //! writes or takes by default, read at them.
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{AssociatedTypeDeclaration, Impl};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{StdAssociatedType, Type};
 
 use super::super::traits::erased_associated::{
-    erased_bound_requirement, erased_glue_requirement, placed,
+    erased_bound_requirement, erased_glue_requirement, erased_item_requirement, item_trait, placed,
 };
 use crate::SwiftCodegen;
 use crate::drops::glues::{HeldGlue, drop_glue_parameter};
@@ -92,11 +94,7 @@ impl SwiftCodegen<'_> {
         &self,
         declaration: &AssociatedTypeDeclaration,
         generics: &rydshift_ir::generics::Generics,
-        (name, ty, value): (
-            &str,
-            &rydshift_ir::types::Type,
-            &rydshift_ir::item::AssociatedTypeValue,
-        ),
+        (name, ty, value): (&str, &Type, &rydshift_ir::item::AssociatedTypeValue),
         offset: usize,
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
@@ -131,6 +129,26 @@ impl SwiftCodegen<'_> {
                 protocol,
                 Some(vec![Statement::Return(Some(Expression::Metatype(witness)))]),
             ));
+            if let Some(trait_id) = item_trait(bound.trait_id) {
+                // The item is the impl's of `Iterator`, which an iterator trait refines.
+                let Some(given) = std::iter::once(&proof)
+                    .chain(proof.supertraits.iter())
+                    .find(|given| given.trait_ref.trait_id == TraitId::Std(trait_id))
+                else {
+                    self.error(
+                        place,
+                        "rydshift: the proof of an iterator trait without its impl of `Iterator`",
+                    );
+                    return None;
+                };
+                let glue = self.given_glue(given, StdAssociatedType::Item, place)?;
+                members.push(Self::erased_requirement(
+                    erased_item_requirement(name, position),
+                    self.erased_witnesses(generics, offset, None, place)?,
+                    Runtime::DropGlue.ty(Vec::new()),
+                    Some(vec![Statement::Return(Some(Expression::Metatype(glue)))]),
+                ));
+            }
         }
         Some(members)
     }

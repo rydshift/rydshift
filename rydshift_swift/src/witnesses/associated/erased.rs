@@ -8,11 +8,13 @@ use rydshift_ir::generics::{GenericArgument, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::drops::glues::defaults::member_glue_name;
-use crate::items::traits::erased_associated::erased_bound_enum;
+use crate::items::traits::erased_associated::{
+    erased_bound_enum, item_trait, member_item_glue_name,
+};
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
@@ -188,6 +190,64 @@ impl SwiftCodegen<'_> {
         let witness = self.projection_witness_type(&trait_only, span)?;
         self.erased_glue_of(trait_ref.trait_id, associated, witness, &own, span)
             .map(Some)
+    }
+
+    /// Where `trait_ref`'s self type is a value of an associated type generic over parameters of
+    /// its own, and `associated` the item a bound of it by an iterator trait gives: that type's
+    /// trait at the trait's arguments, the type's own arguments, the type, and the bound's place.
+    pub(crate) fn erased_item_bound(
+        &self,
+        trait_ref: &TraitRef,
+        associated: StdAssociatedType,
+    ) -> Option<(TraitRef, Vec<GenericArgument>, AssociatedTypeId, usize)> {
+        if associated != StdAssociatedType::Item {
+            return None;
+        }
+        let item = item_trait(trait_ref.trait_id)?;
+        let Type::Projection {
+            trait_ref: held,
+            associated: member,
+        } = &trait_ref.self_ty
+        else {
+            return None;
+        };
+        let (declaration, trait_only, own) = self.erased_projection(held, member)?;
+        let position = declaration
+            .bounds
+            .iter()
+            .position(|bound| item_trait(bound.trait_id) == Some(item))?;
+        Some((trait_only, own, member.clone(), position))
+    }
+
+    /// The glue the impl's witness gives of what `trait_ref`, a bound by an iterator trait of a
+    /// value of an associated type generic over parameters of its own, gives as `associated`.
+    pub(crate) fn erased_item_glue(
+        &self,
+        trait_ref: &TraitRef,
+        associated: StdAssociatedType,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let Some((trait_only, own, member, position)) =
+            self.erased_item_bound(trait_ref, associated)
+        else {
+            return Some(None);
+        };
+        let Some(name) = self.associated_name(&member) else {
+            self.error(
+                span,
+                "rydshift: an associated type the symbol table does not name",
+            );
+            return None;
+        };
+        let witness = self.projection_witness_type(&trait_only, span)?;
+        let path = self.beside_protocol(
+            trait_only.trait_id,
+            |protocol| member_item_glue_name(protocol, &name, position),
+            span,
+        )?;
+        let mut arguments = vec![witness];
+        arguments.extend(self.erased_arguments(&own, span)?);
+        Some(Some(SwiftType::Named { path, arguments }))
     }
 
     /// The glue of a value of `associated` of `trait_id`, of the impl `witness` is, at `own`, the

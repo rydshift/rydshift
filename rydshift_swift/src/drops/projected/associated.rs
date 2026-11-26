@@ -2,9 +2,10 @@
 //! each impl witness to drop it, and an enum beside the protocol exposes that drop as `DropGlue`.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::StdAssociatedType;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type as IrType};
 
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -181,7 +182,7 @@ impl SwiftCodegen<'_> {
     pub(crate) fn associated_projection_glue_type(
         &self,
         source: &Proof,
-        associated: &rydshift_ir::types::AssociatedTypeId,
+        associated: &AssociatedTypeId,
         bound_index: usize,
         given: StdAssociatedType,
         span: SpanId,
@@ -283,5 +284,67 @@ impl SwiftCodegen<'_> {
             selected = inherited;
         }
         Some(selected)
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// Where `trait_ref` is a bound an associated type of a trait of the crate's declares, on a
+    /// value of that type a value generic code holds as `Any` gives, and the trait's protocol
+    /// drops what it gives as `given`: the proof of the trait the value's impl registered, the
+    /// associated type, and the bound's place.
+    pub(crate) fn erased_declared_bound(
+        &self,
+        trait_ref: &TraitRef,
+        given: StdAssociatedType,
+    ) -> Option<(Proof, AssociatedTypeId, usize)> {
+        let IrType::Projection {
+            trait_ref: inner,
+            associated,
+        } = &trait_ref.self_ty
+        else {
+            return None;
+        };
+        let TraitId::User(_) = inner.trait_id else {
+            return None;
+        };
+        let declaration = self.associated_declaration(inner.trait_id, associated)?;
+        let position = declaration.bounds.iter().position(|bound| {
+            bound.trait_id == trait_ref.trait_id && bound.arguments == trait_ref.arguments
+        })?;
+        let bound = declaration.bounds.get(position)?;
+        if !self
+            .expanded_bound(position, bound, &declaration.projections)
+            .iter()
+            .any(|projected| projected.associated == given)
+        {
+            return None;
+        }
+        let proof = self
+            .erased_proofs
+            .borrow()
+            .iter()
+            .find(|(proof, _)| proof.trait_ref == **inner)
+            .map(|(proof, _)| proof.clone())?;
+        Some((proof, associated.clone(), position))
+    }
+
+    /// The glue of what `trait_ref`, such a bound, gives as `given`.
+    pub(crate) fn erased_declared_glue(
+        &self,
+        trait_ref: &TraitRef,
+        given: StdAssociatedType,
+        span: SpanId,
+    ) -> Option<Option<Type>> {
+        let Some((proof, associated, position)) = self.erased_declared_bound(trait_ref, given)
+        else {
+            return Some(None);
+        };
+        Some(Some(self.associated_projection_glue_type(
+            &proof,
+            &associated,
+            position,
+            given,
+            span,
+        )?))
     }
 }

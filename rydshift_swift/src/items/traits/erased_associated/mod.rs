@@ -17,6 +17,7 @@ use rydshift_ir::generics::{
     Placeholder, TraitRef,
 };
 use rydshift_ir::item::AssociatedTypeDeclaration;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
@@ -87,6 +88,30 @@ fn erased_consts(named: &[&[GenericParam]]) -> Vec<(GenericParamId, HeldConst)> 
 /// The requirement of a trait's protocol that gives the glue of its associated type `name`.
 pub(crate) fn erased_glue_requirement(name: &str) -> String {
     format!("_{name}_glue")
+}
+
+/// The requirement of a trait's protocol that gives the glue of the items of what its associated
+/// type `name` is, by its bound at `position` by an iterator trait.
+pub(crate) fn erased_item_requirement(name: &str, position: usize) -> String {
+    format!("_{name}_bound{position}_item")
+}
+
+/// The enum beside `protocol` that is the glue of the items of `member`, by its bound at
+/// `position` by an iterator trait.
+pub(crate) fn member_item_glue_name(protocol: &str, member: &str, position: usize) -> String {
+    format!("{protocol}_{member}_Bound{position}Item_Glue")
+}
+
+/// The trait whose `Item` the bound by `trait_id` gives: `Iterator` of an iterator trait, and
+/// `IntoIterator` of itself.
+pub(crate) fn item_trait(trait_id: TraitId) -> Option<StdTrait> {
+    match trait_id {
+        TraitId::Std(
+            StdTrait::Iterator | StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator,
+        ) => Some(StdTrait::Iterator),
+        TraitId::Std(StdTrait::IntoIterator) => Some(StdTrait::IntoIterator),
+        TraitId::Std(_) | TraitId::User(_) => None,
+    }
 }
 
 /// The requirement of a trait's protocol that gives the witness of the bound at `position` of
@@ -259,6 +284,15 @@ impl SwiftCodegen<'_> {
                 protocol,
                 None,
             ));
+            // The items of an iterator's are dropped by the glue the impl gives of them.
+            if item_trait(bound.trait_id).is_some() {
+                requirements.push(Self::erased_requirement(
+                    erased_item_requirement(name, position),
+                    self.erased_witnesses(generics, 0, None, place)?,
+                    Runtime::DropGlue.ty(Vec::new()),
+                    None,
+                ));
+            }
         }
         Some(requirements)
     }

@@ -14,8 +14,8 @@ use rydshift_ir::symbol::SpanId;
 use super::erasures::{Erasure, erasure};
 use super::forwarded::{Beside, FORWARDED};
 use super::{
-    erased_bound_enum, erased_bound_requirement, erased_glue_requirement, erased_result,
-    erased_value, placed, placed_bound,
+    erased_bound_enum, erased_bound_requirement, erased_glue_requirement, erased_item_requirement,
+    erased_result, erased_value, item_trait, member_item_glue_name, placed, placed_bound,
 };
 use crate::SwiftCodegen;
 use crate::drops::glues::defaults::member_glue_name;
@@ -81,6 +81,30 @@ impl SwiftCodegen<'_> {
                         Vec::new(),
                     ))
                 })?);
+                // The glue of the items of an iterator's, which the impl gives.
+                for (position, bound) in declaration.bounds.iter().enumerate() {
+                    if item_trait(bound.trait_id).is_none() {
+                        continue;
+                    }
+                    enums.push(self.erased_scoped(trait_item, &generics, place, |witness| {
+                        let forwarded = Forwarded {
+                            name: member_item_glue_name(protocol, &name, position),
+                            erased: Runtime::ErasedGlue.ty(Vec::new()),
+                            witness_protocol: Runtime::DropGlue.ty(Vec::new()),
+                            requirement: erased_item_requirement(&name, position),
+                            member: ERASED,
+                            through: None,
+                        };
+                        let witnesses = self.erased_witnesses(&generics, 0, None, place)?;
+                        Some(erased_enum(
+                            protocol,
+                            witness,
+                            witnesses,
+                            forwarded,
+                            Vec::new(),
+                        ))
+                    })?);
+                }
                 let iterated =
                     match self.erased_iterated(protocol, &name, declaration, trait_item, place)? {
                         Some((iterated, shared)) => {
