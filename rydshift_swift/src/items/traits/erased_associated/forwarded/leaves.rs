@@ -190,3 +190,84 @@ pub(super) fn opened_siblings(ty: &SwiftType, siblings: &[String]) -> SwiftType 
     }
     ty.clone()
 }
+
+/// `ty`, each member of a witness enum beside the forwarding one, `Self.PartBound0.Item` or
+/// `PartBound0.Item`, that the enum declares as `Any`, at any depth: `Any` itself, which no cast
+/// makes a value one of.
+pub(super) fn erased_siblings(
+    ty: &SwiftType,
+    siblings: &[(String, Vec<(String, SwiftType)>)],
+) -> SwiftType {
+    let each = |parts: &[SwiftType]| -> Vec<SwiftType> {
+        parts
+            .iter()
+            .map(|part| erased_siblings(part, siblings))
+            .collect()
+    };
+    match ty {
+        SwiftType::Member {
+            base,
+            name,
+            arguments,
+        } => {
+            let sibling = match base.as_ref() {
+                SwiftType::Named { path, arguments } if arguments.is_empty() => {
+                    path.first().filter(|_| path.len() == 1)
+                }
+                SwiftType::Member {
+                    base: root,
+                    name,
+                    arguments,
+                } if **root == SwiftType::Conforming && arguments.is_empty() => Some(name),
+                SwiftType::Named { .. }
+                | SwiftType::Member { .. }
+                | SwiftType::Tuple(_)
+                | SwiftType::Metatype(_)
+                | SwiftType::Function { .. }
+                | SwiftType::Existential(_)
+                | SwiftType::Opaque(_)
+                | SwiftType::Conforming
+                | SwiftType::Any => None,
+            };
+            let erased = arguments.is_empty()
+                && sibling.is_some_and(|sibling| {
+                    siblings
+                        .iter()
+                        .find(|(known, _)| known == sibling)
+                        .and_then(|(_, aliases)| aliases.iter().find(|(alias, _)| alias == name))
+                        .is_some_and(|(_, alias)| *alias == SwiftType::Any)
+                });
+            if erased {
+                return SwiftType::Any;
+            }
+            SwiftType::Member {
+                base: Box::new(erased_siblings(base, siblings)),
+                name: name.clone(),
+                arguments: each(arguments),
+            }
+        }
+        SwiftType::Named { path, arguments } => SwiftType::Named {
+            path: path.clone(),
+            arguments: each(arguments),
+        },
+        SwiftType::Tuple(parts) => SwiftType::Tuple(each(parts)),
+        SwiftType::Opaque(parts) => SwiftType::Opaque(each(parts)),
+        SwiftType::Metatype(inner) => {
+            SwiftType::Metatype(Box::new(erased_siblings(inner, siblings)))
+        }
+        SwiftType::Existential(inner) => {
+            SwiftType::Existential(Box::new(erased_siblings(inner, siblings)))
+        }
+        SwiftType::Function {
+            params,
+            throws,
+            output,
+        } => SwiftType::Function {
+            params: each(params),
+            throws: throws.clone(),
+            output: Box::new(erased_siblings(output, siblings)),
+        },
+        SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
+    }
+}

@@ -22,7 +22,9 @@ use adapters::Scope;
 use adts::Adts;
 use adts::recasting::{Through, through_recaster};
 use functions::{forwarded_function, opening};
-use leaves::{opened_leaf, opened_members, opened_siblings, renamed_leaves, sibling_members};
+use leaves::{
+    erased_siblings, opened_leaf, opened_members, opened_siblings, renamed_leaves, sibling_members,
+};
 
 use super::enums::ERASED;
 use super::erasures::erasure;
@@ -397,8 +399,14 @@ impl SwiftCodegen<'_> {
             Some(&through)
         };
         // A type a witness beside it gives is what that witness declares it as, a value of which
-        // the opened impl's casts as a value of the enum's own associated types.
-        let side = |ty: &SwiftType| sibling_members(&expanded(ty), &sibling_aliases);
+        // the opened impl's casts as a value of the enum's own associated types; one it declares
+        // `Any`, at any depth, is `Any`, which holds a value uncast.
+        let side = |ty: &SwiftType| {
+            erased_siblings(
+                &sibling_members(&expanded(ty), &sibling_aliases),
+                &sibling_aliases,
+            )
+        };
         let scope = Scope {
             at_opened: &at_opened,
             at_side: &expanded,
