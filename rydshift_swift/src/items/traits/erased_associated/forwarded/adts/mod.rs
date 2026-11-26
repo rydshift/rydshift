@@ -473,9 +473,10 @@ fn declared_function(
         recaster_params(recast, &mut generics, &mut params, &mut requirements);
     }
     params.extend(kept);
+    // A member of the module's namespace, which the types declared in it call by its name.
     Function {
         name: function.name.clone(),
-        is_static: false,
+        is_static: true,
         generics,
         params,
         throws: None,
