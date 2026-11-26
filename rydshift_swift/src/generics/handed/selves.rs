@@ -4,7 +4,7 @@
 //! a crossed iterator as that iterator, and the call hands the glue of what the callee holds.
 
 use rydshift_ir::call::{Proof, ProofSource};
-use rydshift_ir::generics::{GenericParamId, TraitRef};
+use rydshift_ir::generics::{GenericArgument, GenericParamId, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
@@ -53,6 +53,9 @@ pub(super) fn held_glues(instantiation: &Instantiation) -> Vec<(GenericParamId, 
         .map(|stand_in| (stand_in.param.clone(), stand_in.glue.clone()))
         .collect()
 }
+
+/// Each projection with the type it is known as.
+type Normalized = Vec<(Type, Type)>;
 
 impl SwiftCodegen<'_> {
     /// Each type parameter of `callee` that `instantiation` instantiates at a type whose impl
@@ -286,7 +289,7 @@ impl SwiftCodegen<'_> {
         instantiation: &Instantiation,
         proofs: impl Iterator<Item = &'declared Proof> + Clone,
         span: SpanId,
-    ) -> Option<(Vec<(Type, Type)>, Vec<(Type, Type)>)> {
+    ) -> Option<(Normalized, Normalized)> {
         let mut projections: Vec<Type> = Vec::new();
         for ty in declared {
             let (_, named, _) = glue_shape(ty);
@@ -321,7 +324,7 @@ impl SwiftCodegen<'_> {
             if let Some(selected) = selected
                 && let ProofSource::Local(symbol) = selected.source
             {
-                let known = self.given_associated(selected, associated, span)?;
+                let known = self.given_projection(selected, &instantiated, span)?;
                 normalized.push((instantiated, known));
                 if let Some(value) = self.declared_associated(symbol, trait_ref, associated) {
                     held.push((projection.clone(), value));
@@ -355,8 +358,26 @@ impl SwiftCodegen<'_> {
                 .map(|(_, callee)| callee.clone())?;
             arguments.push(at);
         }
+        // A type generic over parameters of its own is at the arguments the projection gives
+        // them, after its trait's.
+        let own_arguments: Vec<GenericArgument> = trait_ref
+            .arguments
+            .iter()
+            .skip(implemented.arguments.len())
+            .cloned()
+            .collect();
+        let at_own = value.ty.with_arguments(&|parameter| {
+            value
+                .own_params
+                .iter()
+                .position(|param| param.id == *parameter)
+                .and_then(|position| {
+                    let argument: Option<&GenericArgument> = own_arguments.get(position);
+                    argument.cloned()
+                })
+        });
         Some(substituted(
-            &value.ty,
+            &at_own,
             &implementation.generics.params,
             &arguments,
         ))
@@ -400,7 +421,9 @@ impl SwiftCodegen<'_> {
                 continue;
             };
             let known = match (&selected.source, associated) {
-                (ProofSource::Local(_), _) => self.given_associated(selected, associated, span)?,
+                (ProofSource::Local(_), _) => {
+                    self.given_projection(selected, &within.instantiated(projection), span)?
+                }
                 (ProofSource::Standard | ProofSource::Builtin, AssociatedTypeId::Std(standard)) => {
                     self.given_type(selected, *standard, span)?
                 }

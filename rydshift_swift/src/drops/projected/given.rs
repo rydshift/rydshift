@@ -3,6 +3,7 @@
 //! gives the projection itself.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -190,6 +191,62 @@ impl SwiftCodegen<'_> {
             &implementation.generics.params,
             &proof.type_arguments,
         ))
+    }
+
+    /// What `projection` is where `proof`, an impl of the crate's, proves its bound: the value the
+    /// impl gives its type, a type generic over parameters of its own at the arguments the
+    /// projection gives them, after its trait's.
+    pub(crate) fn given_projection(
+        &self,
+        proof: &Proof,
+        projection: &Type,
+        span: SpanId,
+    ) -> Option<Type> {
+        let Type::Projection {
+            trait_ref,
+            associated,
+        } = projection
+        else {
+            self.error(
+                span,
+                "rydshift: the value of what is no projection asked of an impl",
+            );
+            return None;
+        };
+        let ProofSource::Local(symbol) = proof.source else {
+            return self.given_associated(proof, associated, span);
+        };
+        let implementation = self.context.index.implementation(symbol);
+        let value = implementation.and_then(|implementation| {
+            implementation
+                .associated_types
+                .iter()
+                .find(|value| value.id == *associated)
+        });
+        let given = self.given_associated(proof, associated, span)?;
+        let (Some(implementation), Some(value)) = (implementation, value) else {
+            return Some(given);
+        };
+        let trait_arguments = implementation
+            .trait_ref
+            .as_ref()
+            .map_or(0, |implemented| implemented.arguments.len());
+        let own: Vec<GenericArgument> = trait_ref
+            .arguments
+            .iter()
+            .skip(trait_arguments)
+            .cloned()
+            .collect();
+        Some(given.with_arguments(&|parameter| {
+            value
+                .own_params
+                .iter()
+                .position(|param| param.id == *parameter)
+                .and_then(|position| {
+                    let argument: Option<&GenericArgument> = own.get(position);
+                    argument.cloned()
+                })
+        }))
     }
 }
 
