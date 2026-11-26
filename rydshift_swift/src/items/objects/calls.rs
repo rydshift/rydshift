@@ -255,6 +255,8 @@ impl<'ir> Lowering<'ir, '_> {
                 .runtime()
                 .ty(Vec::new())
                 .member(formatted.witness(), Vec::new());
+            // The layout of what the object was made of, which the formatting object keeps.
+            let layout = base.clone().member(LAYOUT).call(Vec::new());
             let render = self.format_closure(witness, base);
             let glue = glue.take().unwrap_or(SwiftExpression::Closure {
                 params: Vec::new(),
@@ -266,7 +268,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Formatted::Display => Runtime::DynDisplay,
                 Formatted::Debug => Runtime::DynDebug,
             };
-            return Some(runtime.value().call(vec![render, glue]));
+            return Some(runtime.value().call(vec![render, glue, layout]));
         }
         // An object of the standard library's is the object of a supertrait of its trait by its
         // runtime type's own upcast.
