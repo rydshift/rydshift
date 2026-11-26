@@ -57,8 +57,11 @@ pub(crate) fn parameter(id: &GenericParamId) -> String {
         .next()
         .is_some_and(|first| first.is_alphabetic() || first == '_')
         && characters.all(|character| character.is_alphanumeric() || character == '_');
-    if identifier {
+    // `Value` is what a witness names `Self`, which a parameter of the program's would shadow.
+    if identifier && id.name != "Value" {
         id.name.clone()
+    } else if identifier {
+        format!("{}_{}", id.name, id.index)
     } else {
         format!("T{}", id.index)
     }
