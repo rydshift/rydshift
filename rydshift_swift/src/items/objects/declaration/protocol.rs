@@ -3,11 +3,11 @@
 //! of the standard library's, each iterator it makes, its drop and its layout.
 
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::TraitObject;
+use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::callables::callable_requirement;
 use super::super::layout::layout_requirement;
-use super::super::shape::{Inherited, ObjectShape, fixing, inherited_object};
+use super::super::shape::{Inherited, ObjectMember, ObjectShape, fixing, inherited_object};
 use super::super::viewed::ViewForm;
 use super::iterator;
 use super::support::{
@@ -59,7 +59,16 @@ impl<'ir> SwiftCodegen<'ir> {
                     self.object_arguments(&inherited_shape, &inherited_object, Some(place))?;
                 for (associated, argument) in inherited_shape.associated.iter().zip(arguments) {
                     let named = SwiftType::named(&associated.name, &[]);
-                    if argument != named {
+                    // One the refining trait leaves as the supertrait's own is that member.
+                    let inherited = matches!(
+                        (&associated.id, associated.fixed(&inherited_object)),
+                        (
+                            ObjectMember::Associated(id),
+                            Some(Type::Projection { trait_ref, associated: fixed }),
+                        ) if fixed == id
+                            && matches!(&trait_ref.self_ty, Type::Parameter(param) if param.is_self)
+                    );
+                    if argument != named && !inherited {
                         requirements.push(Requirement {
                             left: named,
                             relation: Relation::Same,

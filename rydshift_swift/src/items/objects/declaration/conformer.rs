@@ -9,10 +9,11 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation};
-use super::super::shape::{ObjectMember, ObjectShape};
+use super::super::shape::{Inherited, ObjectMember, ObjectShape};
 use super::super::standard_kinds::Standard;
 use super::super::viewed::ReachedStandard;
 use super::support::{drop_implementation, glue_type};
+use super::witness::generics::owner_opened;
 use super::{Conformer, GLUE, Holder, VALUE_FIELD, param, witness_value};
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
@@ -118,6 +119,43 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: associated.name.clone(),
                 ty,
             });
+        }
+        // Each supertrait of the crate's is the impl's witness of it, which a type the trait
+        // writes of it names, and what its object's protocol declares of its own is the
+        // witness's too.
+        let mut declared: Vec<String> = shape
+            .associated
+            .iter()
+            .map(|associated| associated.name.clone())
+            .collect();
+        for supertrait in &shape.supertraits {
+            let Inherited::User(symbol) = supertrait.inherited else {
+                continue;
+            };
+            let inherited = witness.clone().member(&supertrait.witness, Vec::new());
+            members.push(Declaration::TypeAlias {
+                name: supertrait.witness.clone(),
+                ty: inherited.clone(),
+            });
+            let inherited_shape = self.object_shape_at(symbol, Some(place))?;
+            let bounds =
+                self.object_member_bounds(&inherited_shape, &owner_opened(&inherited_shape))?;
+            members.extend(Self::member_bound_aliases(&bounds, &inherited));
+            for associated in &inherited_shape.associated {
+                if declared.contains(&associated.name) {
+                    continue;
+                }
+                declared.push(associated.name.clone());
+                members.push(Declaration::TypeAlias {
+                    name: associated.name.clone(),
+                    ty: associated
+                        .witness_path
+                        .iter()
+                        .fold(inherited.clone(), |ty, member| {
+                            ty.member(member, Vec::new())
+                        }),
+                });
+            }
         }
         let member_bounds = self.object_member_bounds(shape, opened)?;
         members.extend(Self::member_bound_aliases(&member_bounds, &witness));
