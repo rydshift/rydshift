@@ -322,6 +322,16 @@ impl<'ir> Lowering<'ir, '_> {
         if forwarded_write && let Some(writer) = values.first_mut() {
             *writer = writer.clone().member("value");
         }
+        // A writer the resolver hands as the object itself is lent as the place of it, which an
+        // object's witness takes.
+        if matches!(method, StdTraitMethodName::Write(_))
+            && matches!(proof.source, ProofSource::Vtable { .. })
+            && let (Some(writer), Some(argument)) = (values.first_mut(), arguments.first())
+            && matches!(argument.ty, rydshift_ir::types::Type::TraitObject(_))
+        {
+            let object = self.spill(writer.clone(), out);
+            *writer = self.lent_object_reference(object, &argument.ty, span)?;
+        }
         // What makes a collection, a sum or a product, or extends one, is handed how what it takes
         // is iterated.
         if takes_iterated(method) {
