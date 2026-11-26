@@ -128,7 +128,7 @@ pub(crate) fn erased_bound_enum(protocol: &str, name: &str, position: usize) -> 
 
 /// The `Any` generic code holds a value of such a type as.
 pub(crate) fn erased_value() -> SwiftType {
-    SwiftType::named("Any", &[])
+    SwiftType::Any
 }
 
 /// `any P.Type`, the impl's witness or glue a requirement gives.

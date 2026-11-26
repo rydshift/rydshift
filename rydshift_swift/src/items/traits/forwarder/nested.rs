@@ -73,6 +73,7 @@ pub(crate) fn replaced_type(ty: &SwiftType, from: &SwiftType, to: &SwiftType) ->
             arguments: each(arguments),
         },
         SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
     }
 }
 
@@ -240,6 +241,7 @@ pub(crate) fn impl_type(ty: &SwiftType, leaves: &dyn Leaves) -> SwiftType {
             arguments: each(arguments),
         },
         SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
     }
 }
 
@@ -413,6 +415,7 @@ pub(crate) fn crossed(
         SwiftType::Opaque(_)
         | SwiftType::Metatype(_)
         | SwiftType::Member { .. }
-        | SwiftType::Conforming => None,
+        | SwiftType::Conforming
+        | SwiftType::Any => None,
     }
 }

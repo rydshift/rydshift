@@ -210,6 +210,7 @@ pub fn type_text(ty: &Type) -> String {
                     | Type::Tuple(_)
                     | Type::Metatype(_)
                     | Type::Conforming
+                    | Type::Any
                     | Type::Existential(_)
                     | Type::Opaque(_)
                     | Type::Member { .. } => type_text(param),
@@ -221,6 +222,7 @@ pub fn type_text(ty: &Type) -> String {
             format!("({}){throws} -> {}", params.join(", "), type_text(output))
         }
         Type::Conforming => "Self".to_owned(),
+        Type::Any => "Any".to_owned(),
         Type::Existential(protocol) => format!("any {}", type_text(protocol)),
         Type::Opaque(protocols) => {
             let protocols: Vec<String> = protocols.iter().map(type_text).collect();

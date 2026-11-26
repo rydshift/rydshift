@@ -88,6 +88,7 @@ fn shape(ty: &SwiftType, program: &SwiftType, parts: &mut Vec<SwiftType>) -> Swi
             arguments: each(arguments, parts),
         },
         SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
     }
 }
 
@@ -111,7 +112,7 @@ fn holds(ty: &SwiftType, program: &SwiftType) -> bool {
             SwiftType::Member {
                 base, arguments, ..
             } => holds_part(base) || arguments.iter().any(holds_part),
-            SwiftType::Conforming => false,
+            SwiftType::Conforming | SwiftType::Any => false,
         }
 }
 

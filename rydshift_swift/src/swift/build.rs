@@ -17,7 +17,7 @@ impl Type {
             Type::Member {
                 base, arguments, ..
             } => base.holds_opaque() || arguments.iter().any(Type::holds_opaque),
-            Type::Conforming => false,
+            Type::Conforming | Type::Any => false,
         }
     }
 
@@ -63,6 +63,7 @@ impl Type {
                 arguments: each(arguments),
             },
             Type::Conforming => Type::Conforming,
+            Type::Any => Type::Any,
         }
     }
 

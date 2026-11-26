@@ -58,6 +58,7 @@ pub(super) fn renamed_leaves(
         },
         SwiftType::Opaque(parts) => SwiftType::Opaque(each(parts)),
         SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
     }
 }
 
@@ -100,6 +101,7 @@ pub(super) fn opened_members(ty: &SwiftType) -> SwiftType {
             output: Box::new(opened_members(output)),
         },
         SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
     }
 }
 
@@ -122,7 +124,8 @@ fn chain(ty: &SwiftType) -> Option<Vec<String>> {
         | SwiftType::Metatype(_)
         | SwiftType::Function { .. }
         | SwiftType::Existential(_)
-        | SwiftType::Opaque(_) => None,
+        | SwiftType::Opaque(_)
+        | SwiftType::Any => None,
     }
 }
 

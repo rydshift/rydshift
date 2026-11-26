@@ -83,6 +83,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     | SwiftType::Metatype(_)
                     | SwiftType::Function { .. }
                     | SwiftType::Conforming
+                    | SwiftType::Any
                     | SwiftType::Existential(_)
                     | SwiftType::Opaque(_) => None,
                 })
@@ -143,5 +144,6 @@ pub(super) fn substituted(ty: &SwiftType, names: &[String], arguments: &[SwiftTy
             output: Box::new(substituted(output, names, arguments)),
         },
         SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
     }
 }

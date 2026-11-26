@@ -88,7 +88,7 @@ impl Leaves for ViewLeaves<'_> {
             SwiftType::Member {
                 base, arguments, ..
             } => holds(base) || arguments.iter().any(holds),
-            SwiftType::Conforming => false,
+            SwiftType::Conforming | SwiftType::Any => false,
         }
     }
 

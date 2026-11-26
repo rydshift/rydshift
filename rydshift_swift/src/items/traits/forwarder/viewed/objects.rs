@@ -75,7 +75,8 @@ fn existential_arguments(ty: &SwiftType) -> &[SwiftType] {
             | SwiftType::Metatype(_)
             | SwiftType::Existential(_)
             | SwiftType::Function { .. }
-            | SwiftType::Conforming => &[],
+            | SwiftType::Conforming
+            | SwiftType::Any => &[],
         },
         SwiftType::Named { .. }
         | SwiftType::Member { .. }
@@ -83,7 +84,8 @@ fn existential_arguments(ty: &SwiftType) -> &[SwiftType] {
         | SwiftType::Opaque(_)
         | SwiftType::Metatype(_)
         | SwiftType::Function { .. }
-        | SwiftType::Conforming => &[],
+        | SwiftType::Conforming
+        | SwiftType::Any => &[],
     }
 }
 

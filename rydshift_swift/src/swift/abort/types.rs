@@ -64,6 +64,7 @@ pub(super) fn ty(written: Type) -> Type {
             }
         }
         Type::Conforming => Type::Conforming,
+        Type::Any => Type::Any,
         Type::Existential(base) => Type::Existential(Box::new(ty(*base))),
         Type::Opaque(protocols) => Type::Opaque(types(protocols)),
         Type::Member {

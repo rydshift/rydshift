@@ -31,7 +31,8 @@ pub(super) fn member_name(ty: &SwiftType) -> Option<&str> {
         | SwiftType::Metatype(_)
         | SwiftType::Existential(_)
         | SwiftType::Function { .. }
-        | SwiftType::Conforming => None,
+        | SwiftType::Conforming
+        | SwiftType::Any => None,
     }
 }
 
@@ -79,7 +80,7 @@ pub(super) fn names_value(ty: &SwiftType, members: &Members) -> bool {
                 || names(base)
                 || arguments.iter().any(names)
         }
-        SwiftType::Conforming => false,
+        SwiftType::Conforming | SwiftType::Any => false,
     }
 }
 

@@ -65,7 +65,7 @@ impl Leaves for FormLeaves<'_> {
             SwiftType::Member {
                 base, arguments, ..
             } => holds(base) || arguments.iter().any(holds),
-            SwiftType::Conforming => false,
+            SwiftType::Conforming | SwiftType::Any => false,
         }
     }
 
@@ -105,7 +105,8 @@ fn lent_place(ty: &SwiftType) -> Option<&SwiftType> {
         | SwiftType::Metatype(_)
         | SwiftType::Existential(_)
         | SwiftType::Function { .. }
-        | SwiftType::Conforming => None,
+        | SwiftType::Conforming
+        | SwiftType::Any => None,
     }
 }
 

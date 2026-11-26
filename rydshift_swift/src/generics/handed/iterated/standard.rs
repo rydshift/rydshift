@@ -34,7 +34,8 @@ pub(super) fn arguments(caller: &SwiftType) -> &[SwiftType] {
         | SwiftType::Metatype(_)
         | SwiftType::Existential(_)
         | SwiftType::Function { .. }
-        | SwiftType::Conforming => &[],
+        | SwiftType::Conforming
+        | SwiftType::Any => &[],
     }
 }
 

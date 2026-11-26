@@ -35,6 +35,7 @@ fn existential(ty: &SwiftType) -> Option<(&[String], &[SwiftType])> {
         | SwiftType::Metatype(_)
         | SwiftType::Function { .. }
         | SwiftType::Conforming
+        | SwiftType::Any
         | SwiftType::Existential(_)
         | SwiftType::Opaque(_) => None,
     }

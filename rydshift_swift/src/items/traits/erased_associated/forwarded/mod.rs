@@ -245,6 +245,7 @@ impl SwiftCodegen<'_> {
                     | SwiftType::Metatype(_)
                     | SwiftType::Function { .. }
                     | SwiftType::Conforming
+                    | SwiftType::Any
                     | SwiftType::Existential(_)
                     | SwiftType::Opaque(_) => None,
                 })

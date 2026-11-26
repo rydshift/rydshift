@@ -223,6 +223,8 @@ pub enum Type {
     },
     /// The type that conforms to the protocol an extension is of: `Self`.
     Conforming,
+    /// A value of any type at all: `Any`, which a name of the program's never is.
+    Any,
     /// A value of any type that conforms to a protocol: `any Swift.Error`.
     Existential(Box<Type>),
     /// A value of one type only the code that made it knows, which conforms to each protocol:

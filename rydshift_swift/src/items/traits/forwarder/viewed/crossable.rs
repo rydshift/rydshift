@@ -71,6 +71,7 @@ pub(super) fn in_forwarder(
             arguments: each(arguments),
         },
         SwiftType::Conforming => SwiftType::Conforming,
+        SwiftType::Any => SwiftType::Any,
     }
 }
 

@@ -101,7 +101,7 @@ fn names_generic(ty: &SwiftType, generic: &str) -> bool {
         SwiftType::Function { params, output, .. } => {
             params.iter().any(|part| names_generic(part, generic)) || names_generic(output, generic)
         }
-        SwiftType::Conforming => false,
+        SwiftType::Conforming | SwiftType::Any => false,
     }
 }
 
@@ -145,6 +145,7 @@ fn witness_member<'clause>(
         | SwiftType::Metatype(_)
         | SwiftType::Function { .. }
         | SwiftType::Conforming
+        | SwiftType::Any
         | SwiftType::Existential(_)
         | SwiftType::Opaque(_) => None,
     }

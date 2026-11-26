@@ -101,6 +101,7 @@ pub(crate) fn runtime_arguments(ty: &SwiftType, runtime: Runtime) -> Option<&[Sw
         | SwiftType::Metatype(_)
         | SwiftType::Function { .. }
         | SwiftType::Conforming
+        | SwiftType::Any
         | SwiftType::Existential(_)
         | SwiftType::Opaque(_)
         | SwiftType::Member { .. } => None,
@@ -118,6 +119,7 @@ pub(crate) fn swift_arguments<'ty>(ty: &'ty SwiftType, name: &str) -> Option<&'t
         | SwiftType::Metatype(_)
         | SwiftType::Function { .. }
         | SwiftType::Conforming
+        | SwiftType::Any
         | SwiftType::Existential(_)
         | SwiftType::Opaque(_)
         | SwiftType::Member { .. } => None,
