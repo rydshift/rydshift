@@ -63,7 +63,9 @@ pub(super) fn declarations(
 
 fn inferred_type(value: &Expression) -> Option<Type> {
     match value {
-        Expression::Typed { ty, .. } | Expression::Cast { ty, .. } => Some(ty.clone()),
+        Expression::Typed { ty, .. }
+        | Expression::Cast { ty, .. }
+        | Expression::FunctionValue { ty, .. } => Some(ty.clone()),
         Expression::Call { callee, .. } => match callee.as_ref() {
             Expression::TypeName(ty) => Some(ty.clone()),
             Expression::Name(_)
@@ -85,6 +87,7 @@ fn inferred_type(value: &Expression) -> Option<Type> {
             | Expression::Subscript { .. }
             | Expression::Indexed { .. }
             | Expression::Cast { .. }
+            | Expression::FunctionValue { .. }
             | Expression::Metatype(_)
             | Expression::Typed { .. }
             | Expression::Closure { .. }

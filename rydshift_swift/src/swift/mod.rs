@@ -418,6 +418,12 @@ pub enum Expression {
         ty: Type,
         cast: Cast,
     },
+    /// A function of the program named as a value, at its function type `ty`: written as `value`
+    /// is, and held in a constant of `ty` before a call is handed it (`held.rs`).
+    FunctionValue {
+        value: Box<Expression>,
+        ty: Type,
+    },
     /// A type as a value: `Swift.Int32.self`.
     Metatype(Type),
     /// A literal read as `ty`: `(5 as Swift.Int32)`. Swift gives a literal the type of its

@@ -117,6 +117,7 @@ fn called(value: &Expression) -> Option<&String> {
         | Expression::Subscript { .. }
         | Expression::Indexed { .. }
         | Expression::Cast { .. }
+        | Expression::FunctionValue { .. }
         | Expression::Metatype(_)
         | Expression::Typed { .. }
         | Expression::Closure { .. }
@@ -231,7 +232,9 @@ fn expression(value: &mut Expression, visit: &mut impl FnMut(&mut Expression)) {
                 expression(&mut argument.value, visit);
             }
         }
-        Expression::Cast { value, .. } => expression(value, visit),
+        Expression::Cast { value, .. } | Expression::FunctionValue { value, .. } => {
+            expression(value, visit)
+        }
         Expression::Closure { body, .. } | Expression::Asynchronous { body, .. } => {
             each_expression(body, visit);
         }

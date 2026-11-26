@@ -247,6 +247,10 @@ pub(super) fn expression(written: Expression) -> Expression {
             ty: ty(target),
             cast,
         },
+        Expression::FunctionValue { value, ty: target } => Expression::FunctionValue {
+            value: boxed(*value),
+            ty: ty(target),
+        },
         Expression::Metatype(named) => Expression::Metatype(ty(named)),
         Expression::Typed { literal, ty: read } => Expression::Typed {
             literal,

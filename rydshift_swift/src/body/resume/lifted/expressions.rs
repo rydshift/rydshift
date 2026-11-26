@@ -132,7 +132,7 @@ fn closed_in_expression(value: &Expression, names: &mut BTreeSet<String>) {
                 visit(&argument.value);
             }
         }
-        Expression::Cast { value, .. } => visit(value),
+        Expression::Cast { value, .. } | Expression::FunctionValue { value, .. } => visit(value),
         Expression::Name(_)
         | Expression::Literal(_)
         | Expression::TypeName(_)
@@ -220,6 +220,10 @@ pub(super) fn rewrite_expression(
             value: boxed(value),
             ty,
             cast,
+        },
+        Expression::FunctionValue { value, ty } => Expression::FunctionValue {
+            value: boxed(value),
+            ty,
         },
         Expression::Closure {
             params,

@@ -107,6 +107,7 @@ fn expression_bodies(
         | Expression::InOut(base)
         | Expression::Whole(base)
         | Expression::Cast { value: base, .. }
+        | Expression::FunctionValue { value: base, .. }
         | Expression::Prefix { operand: base, .. } => expression_bodies(base, rewrite),
         Expression::Call { callee, arguments }
         | Expression::Indexed {

@@ -97,7 +97,9 @@ pub fn expression_throws_counted(expression: &Expression, counted: Counted) -> b
         | Expression::Forced(base)
         | Expression::Whole(base)
         | Expression::InOut(base) => expression_throws(base),
-        Expression::Cast { value, .. } | Expression::Await(value) => expression_throws(value),
+        Expression::Cast { value, .. }
+        | Expression::FunctionValue { value, .. }
+        | Expression::Await(value) => expression_throws(value),
         Expression::Indexed { base, arguments } => {
             expression_throws(base)
                 || arguments

@@ -95,6 +95,7 @@ impl Lowering<'_, '_> {
                 | Expression::Whole(_)
                 | Expression::Indexed { .. }
                 | Expression::Cast { .. }
+                | Expression::FunctionValue { .. }
                 | Expression::Metatype(_)
                 | Expression::SelfValue
                 | Expression::SuperInit => None,
@@ -118,6 +119,7 @@ impl Lowering<'_, '_> {
             | Expression::Whole(_)
             | Expression::Indexed { .. }
             | Expression::Cast { .. }
+            | Expression::FunctionValue { .. }
             | Expression::Metatype(_)
             | Expression::SelfValue
             | Expression::SuperInit => None,

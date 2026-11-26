@@ -3,6 +3,7 @@
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::Type;
 
 use super::super::Lowering;
 use crate::index::Owner;
@@ -113,7 +114,18 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         if !function.caller.tracks() && !takes_inout(function) {
-            return Some(callee);
+            let params: Vec<Type> = function
+                .parameter_types()
+                .into_iter()
+                .map(std::borrow::Cow::into_owned)
+                .collect();
+            let ty = self
+                .module
+                .function_type(&params, &function.output, Some(span))?;
+            return Some(SwiftExpression::FunctionValue {
+                value: Box::new(callee),
+                ty,
+            });
         }
         let mut params = Vec::new();
         let mut arguments = Vec::new();

@@ -277,6 +277,10 @@ fn read_of(expression: Expression, names: &BTreeSet<String>) -> Expression {
             ty,
             cast,
         },
+        Expression::FunctionValue { value, ty } => Expression::FunctionValue {
+            value: boxed(value),
+            ty,
+        },
         Expression::Closure {
             params,
             throws,
