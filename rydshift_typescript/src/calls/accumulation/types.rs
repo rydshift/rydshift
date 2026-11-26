@@ -20,6 +20,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let self_ty = &bound.self_ty;
         let argument = bound.types().next().unwrap_or(self_ty);
         let type_param = |name: &str| TypeParam {
+            default: None,
             name: name.to_string(),
             constraint: None,
         };

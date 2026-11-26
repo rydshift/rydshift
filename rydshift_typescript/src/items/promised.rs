@@ -32,6 +32,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .type_params
             .iter()
             .map(|param| TypeParam {
+                default: None,
                 name: param.name.clone(),
                 constraint: param
                     .constraint

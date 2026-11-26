@@ -4,12 +4,14 @@
 use std::collections::HashMap;
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::call::{Call, ConstArgument};
+use rydshift_ir::call::{Call, ConstArgument, Proof};
 use rydshift_ir::generics::{GenericParam, GenericParamKind};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::items::projections::collect_projections;
+use super::super::super::runtime::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The type arguments a call writes out, of a callee that takes `given` and gives `output`
@@ -74,9 +76,21 @@ impl<'a> TsCodegen<'_, 'a> {
             )
             .iter()
             .map(|projection| {
+                let key = self.projection_key(&instantiated(projection));
+                // A type of a value of a type generic over types of its own that no impl the call
+                // proves gives, as what the standard library makes of it, is any type of its
+                // arguments.
+                if self.is_family(projection) {
+                    return Some(
+                        self.family_argument(&key, &call.proofs)
+                            .unwrap_or_else(|| self.runtime_type(RuntimeType::TypeLambda)),
+                    );
+                }
                 shown
-                    .get(&self.projection_key(&instantiated(projection)))
-                    .map(|value| self.generic_argument_type(value))
+                    .get(&key)
+                    .cloned()
+                    .or_else(|| self.proved_argument(&key, &call.proofs))
+                    .map(|value| self.generic_argument_type(&value))
             })
             .collect();
         let Some(associated) = associated else {
@@ -103,6 +117,92 @@ impl<'a> TsCodegen<'_, 'a> {
             .chain(associated)
             .collect()
     }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// What a call hands the parameter that stands for `key`, an associated type generic over
+    /// types of its own: the caller's own parameter for it, or the interface of the value the impl
+    /// one of `proofs` proves gives it.
+    fn family_argument(&self, key: &Type, proofs: &[Proof]) -> Option<TSType<'a>> {
+        if let Some(name) = self.projection_names.borrow().get(key) {
+            return Some(self.js.ty_ref(name, Vec::new()));
+        }
+        let key = self.proved(key, proofs);
+        if let Some(name) = self.projection_names.borrow().get(&key) {
+            return Some(self.js.ty_ref(name, Vec::new()));
+        }
+        // The type itself, or a type of its value, which is of the impl of that type.
+        let (inner, path) = self.family_path(&key)?;
+        let Type::Projection {
+            associated: inner_associated,
+            ..
+        } = &inner
+        else {
+            return None;
+        };
+        self.proved_lambda(proof_of(self, &inner, proofs)?, inner_associated, &path)
+    }
+
+    /// What a call hands the parameter that stands for `key`, which the types it is handed do not
+    /// show: what the impls `proofs` prove give it, where that names no projection left.
+    fn proved_argument(&self, key: &Type, proofs: &[Proof]) -> Option<Type> {
+        let proved = self.proved(key, proofs);
+        let mut left = Vec::new();
+        collect_projections(&proved, &mut left);
+        left.retain(|projection| {
+            !self
+                .projection_names
+                .borrow()
+                .contains_key(&self.projection_key(projection))
+        });
+        left.is_empty().then_some(proved)
+    }
+
+    /// `ty` with each projection whose bound one of `proofs` proves by an impl of the crate's
+    /// written as the value the impl gives it, inner projections first. One of a type generic over
+    /// types of its own that `ty` names as a parameter, with no arguments, stays.
+    fn proved(&self, ty: &Type, proofs: &[Proof]) -> Type {
+        ty.replaced(&|part| {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = part
+            else {
+                return None;
+            };
+            let inner = Type::Projection {
+                trait_ref: Box::new(trait_ref.map_types(|held: &Type| self.proved(held, proofs))),
+                associated: associated.clone(),
+            };
+            let value =
+                proof_of(self, &inner, proofs).and_then(|proof| self.proved_value(proof, &inner));
+            Some(value.unwrap_or(inner))
+        })
+    }
+}
+
+/// The proof among `proofs`, or those they hold, of the bound `projection` projects.
+fn proof_of<'p>(
+    codegen: &TsCodegen<'_, '_>,
+    projection: &Type,
+    proofs: &'p [Proof],
+) -> Option<&'p Proof> {
+    let Type::Projection { associated, .. } = projection else {
+        return None;
+    };
+    let key = codegen.projection_key(projection);
+    let mut pending: Vec<&Proof> = proofs.iter().collect();
+    while let Some(proof) = pending.pop() {
+        let proved = codegen.projection_key(&Type::Projection {
+            trait_ref: Box::new(proof.trait_ref.clone()),
+            associated: associated.clone(),
+        });
+        if proved == key {
+            return Some(proof);
+        }
+        pending.extend(proof.nested.iter().chain(&proof.supertraits));
+    }
+    None
 }
 
 /// Binds each projection `pattern` holds to the type `given` holds in its place. A `!` there

@@ -271,6 +271,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_union(vec![js.ty_number(), js.ty_bigint()])
             }
             Type::Int(_) | Type::Float(_) => js.ty_number(),
+            Type::Parameter(param) if let Some(argument) = self.lambda_argument(param) => argument,
             Type::Parameter(param) => {
                 let try_fold = self.try_fold.borrow().clone();
                 match try_fold {
@@ -326,11 +327,40 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     self.compile_type(item)
                 }
-                None => self
-                    .projection_names
-                    .borrow()
-                    .get(&self.projection_key(ty))
-                    .map_or_else(|| js.ty_never(), |name| js.ty_ref(name, Vec::new())),
+                // What `into_iter` makes of an iterable of the standard library's, whose type the
+                // projections it names that the scope knows may only show.
+                None if let Type::Projection {
+                    trait_ref,
+                    associated:
+                        AssociatedTypeId::Std(
+                            made @ (StdAssociatedType::Item | StdAssociatedType::IntoIter),
+                        ),
+                } = ty
+                    && trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator)
+                    && let Some((item, iterator)) = self
+                        .known_projections(&trait_ref.self_ty)
+                        .made_into_iterator() =>
+                {
+                    self.compile_type(if *made == StdAssociatedType::Item {
+                        &item
+                    } else {
+                        &iterator
+                    })
+                }
+                // A projection a type's declaration or glue declares a parameter for, as it is.
+                None if let Some(name) = self.applied_names.borrow().get(ty).cloned() => {
+                    js.ty_ref(&name, Vec::new())
+                }
+                // A type generic over types of its own that an impl in scope gives a value.
+                None if let Some(value) = self.family_value(ty) => self.compile_type(&value),
+                None => {
+                    let name = self
+                        .projection_names
+                        .borrow()
+                        .get(&self.projection_key(ty))
+                        .cloned();
+                    name.map_or_else(|| js.ty_never(), |name| self.named_projection(&name, ty))
+                }
             },
             Type::Reference { pointee, .. } if self.resolved_slice_element(pointee).is_some() => {
                 let Some(element) = self.resolved_slice_element(pointee) else {
@@ -425,5 +455,15 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(_, _) => self.ts_std_type(ty),
         }
+    }
+}
+
+impl TsCodegen<'_, '_> {
+    /// `ty` with each projection in it the scope knows the value of written as that value.
+    fn known_projections(&self, ty: &Type) -> Type {
+        ty.replaced(&|part| {
+            let value = self.projections.borrow().get(part).cloned()?;
+            Some(self.known_projections(&value))
+        })
     }
 }

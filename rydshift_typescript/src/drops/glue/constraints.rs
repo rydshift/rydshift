@@ -32,6 +32,7 @@ impl<'a> TsCodegen<'_, 'a> {
         mentioned
             .iter()
             .map(|parameter| TypeParam {
+                default: None,
                 name: self.generic_parameter(parameter),
                 constraint: held
                     .iter()
@@ -41,6 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map(|callable| self.compile_type(&callable)),
             })
             .chain(associated.into_iter().map(|name| TypeParam {
+                default: None,
                 name,
                 constraint: None,
             }))

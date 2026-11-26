@@ -355,7 +355,7 @@ impl<'a> Js<'a> {
                 SPAN,
                 BindingIdentifier::new(SPAN, self.ident_str(&param.name), self),
                 param.constraint,
-                None,
+                param.default,
                 false,
                 false,
                 false,

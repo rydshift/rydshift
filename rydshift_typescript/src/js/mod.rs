@@ -11,6 +11,7 @@ use oxc_str::{Ident, Str};
 
 mod expressions;
 mod functions;
+mod interfaces;
 mod statements;
 mod templates;
 mod types;
@@ -37,10 +38,11 @@ pub enum Visibility {
     Local,
 }
 
-/// A TypeScript type parameter, `name extends constraint`.
+/// A TypeScript type parameter, `name extends constraint = default`.
 pub struct TypeParam<'a> {
     pub name: String,
     pub constraint: Option<TSType<'a>>,
+    pub default: Option<TSType<'a>>,
 }
 
 impl<'a> TypeParam<'a> {
@@ -50,6 +52,7 @@ impl<'a> TypeParam<'a> {
             .map(|name| TypeParam {
                 name: name.clone(),
                 constraint: None,
+                default: None,
             })
             .collect()
     }

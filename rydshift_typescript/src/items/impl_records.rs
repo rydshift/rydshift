@@ -14,16 +14,20 @@ use rydshift_ir::types::Type;
 
 use super::super::calls::instantiate::instantiate_type;
 use super::super::calls::records::members::runtime_bound;
-use super::super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
+use super::super::js::{Function as JsFunction, Param as JsParam, Visibility};
 use super::super::names::Positional;
 use super::super::{BoundDictionary, TsCodegen};
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 
 impl<'a> TsCodegen<'_, 'a> {
-    pub(crate) fn generate_impl_record(&self, implementation: &Impl) -> Option<Statement<'a>> {
-        let trait_ref = implementation.trait_ref.as_ref()?;
+    /// The record of `implementation`, after the interface of each value it gives a type generic
+    /// over types of its own.
+    pub(crate) fn generate_impl_record(&self, implementation: &Impl) -> Vec<Statement<'a>> {
+        let Some(trait_ref) = implementation.trait_ref.as_ref() else {
+            return Vec::new();
+        };
         if !runtime_bound(trait_ref.trait_id) {
-            return None;
+            return Vec::new();
         }
         self.proof_dictionaries.borrow_mut().clear();
         let glue_params = self.bind_parameter_glue(None, &implementation.generics);
@@ -49,6 +53,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     associated.ty.clone(),
                 )
             }));
+        self.family_values.borrow_mut().clear();
+        self.record_family_values(trait_ref, &implementation.associated_types, &|ty| {
+            ty.clone()
+        });
         if let Some(declaration) = self.index.user_trait(trait_ref.trait_id) {
             self.projections
                 .borrow_mut()
@@ -91,6 +99,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     | ProofSource::OpaqueZip => None,
                 })
                 .flat_map(|(proof, bound_impl)| {
+                    self.record_family_values(
+                        &proof.trait_ref,
+                        &bound_impl.associated_types,
+                        &|ty| instantiate_type(ty, &bound_impl.generics, &proof.type_arguments),
+                    );
                     bound_impl.associated_types.iter().map(|associated| {
                         (
                             Type::Projection {
@@ -106,17 +119,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                 }),
         );
+        let mut statements = self.family_lambdas(implementation);
         // Each associated type of its own parameters that the records of its bounds or the type
         // it is for name is a type parameter of the record's factory, as of a generic function.
         let (before, associated) = self.bind_own_projections(
             &implementation.generics,
             std::iter::once(&implementation.self_ty).chain(trait_ref.types()),
         );
-        let statement = self.within_item(implementation.symbol, || {
+        statements.extend(self.within_item(implementation.symbol, || {
             self.impl_record_statement(implementation, trait_ref, glue_params, &associated)
-        });
+        }));
         self.restore_projections(before);
-        statement
+        self.family_values.borrow_mut().clear();
+        statements
     }
 
     /// The declaration of the record of `implementation`, an impl of `trait_ref`: the record, or
@@ -255,10 +270,11 @@ impl<'a> TsCodegen<'_, 'a> {
                             Type::clone,
                         )
                         .into_iter()
-                        .chain(associated.iter().map(|name| TypeParam {
-                            name: name.clone(),
-                            constraint: None,
-                        }))
+                        .chain(
+                            associated
+                                .iter()
+                                .map(|name| self.associated_type_param(name)),
+                        )
                         .collect(),
                     params,
                     return_type,

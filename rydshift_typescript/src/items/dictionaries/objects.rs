@@ -2,7 +2,9 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericArgument, GenericParamId, GenericParamKind, TraitRef};
+use rydshift_ir::generics::{
+    GenericArgument, GenericParamId, GenericParamKind, Generics, ProjectionEquality, TraitRef,
+};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -176,6 +178,35 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .filter_map(|method| {
                 let symbol = self.krate.symbols.get(method.symbol)?;
+                // What the method's own bounds fix associated types at, at the types the object
+                // fixes, and a type parameter of the method's own for each other they name.
+                let (before, associated) = self.bind_own_projections(
+                    &Generics {
+                        params: method.generics.params.clone(),
+                        bounds: method
+                            .generics
+                            .bounds
+                            .iter()
+                            .map(|bound| bound.map_types(known))
+                            .collect(),
+                        projections: method
+                            .generics
+                            .projections
+                            .iter()
+                            .map(|equality| ProjectionEquality {
+                                projection: known(&equality.projection),
+                                value: known(&equality.value),
+                            })
+                            .collect(),
+                    },
+                    method
+                        .params
+                        .iter()
+                        .chain(std::iter::once(&method.output))
+                        .map(&known)
+                        .collect::<Vec<_>>()
+                        .iter(),
+                );
                 let mut params: Vec<JsParam<'a>> = method
                     .params
                     .iter()
@@ -189,12 +220,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 // What a method with bounds of its own is handed for them, as the record of the
                 // impl the object was made of takes it, at the types the object fixes.
                 params.extend(self.object_method_generic_params(trait_item, method, &known));
-                Some(self.js.method_signature(
+                let signature = self.js.method_signature(
                     &value_case(&symbol.name),
-                    Vec::new(),
+                    associated
+                        .iter()
+                        .map(|name| self.associated_type_param(name))
+                        .collect(),
                     params,
                     erased(&method.output),
-                ))
+                );
+                self.restore_projections(before);
+                Some(signature)
             });
         self.js.ty_literal(methods.collect())
     }

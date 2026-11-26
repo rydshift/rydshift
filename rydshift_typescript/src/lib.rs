@@ -229,6 +229,16 @@ pub struct TsCodegen<'ir, 'a> {
     proof_dictionaries: RefCell<HashMap<usize, BoundDictionary>>,
     projections: RefCell<HashMap<Type, Type>>,
     projection_names: RefCell<HashMap<Type, String>>,
+    /// While the interface of an impl's value of a generic associated type is written, the
+    /// position of each type parameter of the value's own among the arguments it reads.
+    lambda_arguments: RefCell<HashMap<GenericParamId, usize>>,
+    /// The value each impl in scope gives a type generic over types of its own, by the projection
+    /// as TypeScript tells it apart, with the parameters of its own it names.
+    family_values: RefCell<HashMap<Type, (Vec<GenericParamId>, Type)>>,
+    /// The parameter a type's declaration, or its glue, declares for each projection it names,
+    /// by the projection as it is: a type generic over types of its own is applied to its
+    /// arguments there, as what a use hands is too.
+    applied_names: RefCell<HashMap<Type, String>>,
     callable_parameters: RefCell<HashMap<GenericParamId, Type>>,
     /// Whether calls through callable type parameters take Rust's caller locations.
     located_callable_parameters: Cell<bool>,
@@ -343,6 +353,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             proof_dictionaries: RefCell::default(),
             projections: RefCell::default(),
             projection_names: RefCell::default(),
+            lambda_arguments: RefCell::default(),
+            family_values: RefCell::default(),
+            applied_names: RefCell::default(),
             callable_parameters: RefCell::default(),
             located_callable_parameters: Cell::new(true),
             try_fold: RefCell::new(None),
@@ -438,6 +451,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     fn runtime_type(&self, ty: RuntimeType) -> TSType<'a> {
         self.runtime_types.borrow_mut().insert(ty);
         self.js.ty_ref(self.runtime_local(ty.as_str()), Vec::new())
+    }
+
+    /// The name a runtime type is imported under, as a declaration that names it is written.
+    fn runtime_type_name(&self, ty: RuntimeType) -> String {
+        self.runtime_types.borrow_mut().insert(ty);
+        self.runtime_local(ty.as_str()).to_owned()
     }
 
     fn runtime_type_with_arguments(

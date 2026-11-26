@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use rydshift_ir::adt::Adt;
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{ConstArgument, TraitId};
 use rydshift_ir::generics::{GenericArgument, Generics, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
@@ -20,7 +20,7 @@ use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 /// associated types. A trait whose associated type is bound by the trait itself never ends.
 const NESTED_BOUNDS: usize = 4;
 
-pub(super) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
+pub(crate) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
     match ty {
         Type::Projection { trait_ref, .. } => {
             output.push(ty.clone());
@@ -99,8 +99,11 @@ impl TsCodegen<'_, '_> {
         // A projection of the method's own type parameters is its own, whatever is bound around
         // it, and so is one a bound of the method's own introduces, which nothing around names.
         unresolved.retain(|projection| {
+            // What TypeScript tells the projection apart by, which a type generic over types of
+            // its own is not of the arguments it gives them.
             let mut mentioned = Vec::new();
-            projection.collect_parameters(&mut mentioned);
+            self.projection_key(projection)
+                .collect_parameters(&mut mentioned);
             !self.projections.borrow().contains_key(projection)
                 && !held_as_runtime_hasher(projection)
                 && (mentioned
@@ -190,12 +193,10 @@ impl TsCodegen<'_, '_> {
         fixed
     }
 
-    /// The associated types a function's signature names that no equality of its generics or
-    /// of those around it binds, in the order the function declares a type parameter for each.
     /// `ty` with each projection in it as TypeScript tells projections apart: of its trait's own
-    /// type arguments alone. No TypeScript type depends on a constant, an array's length among
-    /// them, and none can apply a generic associated type to its own arguments, so every value of
-    /// one is the one type TypeScript names it by.
+    /// arguments, and of no constant that is a parameter. No TypeScript type depends on the value
+    /// a constant parameter takes, and a type generic over types of its own is a `TypeLambda` of
+    /// its arguments (`families.rs`), so every value of one is the one type it is named by.
     pub(crate) fn projection_key(&self, ty: &Type) -> Type {
         ty.replaced(&|part| {
             let Type::Projection {
@@ -228,7 +229,12 @@ impl TsCodegen<'_, '_> {
                             GenericArgument::Type(ty) => {
                                 Some(GenericArgument::Type(self.projection_key(ty)))
                             }
-                            GenericArgument::Const(_) => None,
+                            // A constant's value tells two projections apart; a parameter, a
+                            // value no TypeScript type knows, does not.
+                            GenericArgument::Const(ConstArgument::Parameter(_)) => None,
+                            GenericArgument::Const(constant) => {
+                                Some(GenericArgument::Const(constant.clone()))
+                            }
                         })
                         .collect(),
                 }),
@@ -237,6 +243,8 @@ impl TsCodegen<'_, '_> {
         })
     }
 
+    /// The associated types a function's signature names that no equality of its generics or
+    /// of those around it binds, in the order the function declares a type parameter for each.
     pub(crate) fn unresolved_projections<'t>(
         &self,
         parent: Option<&Generics>,

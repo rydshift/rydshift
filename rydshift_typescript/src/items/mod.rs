@@ -9,6 +9,7 @@ mod constants;
 mod copies;
 mod defaults;
 mod dictionaries;
+mod families;
 mod impl_records;
 mod method_generics;
 pub(crate) mod projections;
@@ -75,9 +76,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> Vec<TypeParam<'a>> {
         names
             .iter()
-            .map(|name| TypeParam {
-                name: name.clone(),
-                constraint: own
+            .map(|name| {
+                let callable = own
                     .params
                     .iter()
                     .find(|param| self.generic_parameter(&param.id) == *name)
@@ -88,7 +88,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                             own,
                         )
                     })
-                    .map(|callable| self.compile_type(&selected(&callable))),
+                    .map(|callable| self.compile_type(&selected(&callable)));
+                match callable {
+                    Some(callable) => TypeParam {
+                        name: name.clone(),
+                        constraint: Some(callable),
+                        default: None,
+                    },
+                    // One that stands for an associated type generic over types of its own is a
+                    // `TypeLambda`.
+                    None => self.associated_type_param(name),
+                }
             })
             .collect()
     }
@@ -407,6 +417,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .filter_map(|param| match param.kind {
                     // A parameter that stands for a callable is one of its signature.
                     GenericParamKind::Type => Some(TypeParam {
+                        default: None,
                         name: self.generic_parameter(&param.id),
                         constraint: self
                             .callable_parameters
@@ -416,10 +427,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     }),
                     GenericParamKind::Const(_) => None,
                 })
-                .chain(unresolved.iter().enumerate().map(|(index, _)| TypeParam {
-                    name: Positional::Associated.name(index),
-                    constraint: None,
-                }))
+                .chain(
+                    (0..unresolved.len()).map(|index| {
+                        self.associated_type_param(&Positional::Associated.name(index))
+                    }),
+                )
                 .collect(),
             params,
             return_type: if made {

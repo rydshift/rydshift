@@ -164,6 +164,7 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             let generics = match consumer {
                 OwnConsumer::FindMap => vec![TypeParam {
+                    default: None,
                     name: MAPPED.to_string(),
                     constraint: None,
                 }],
@@ -213,6 +214,7 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.optional_method_signature(
             IteratorOverride::Fold.as_str(),
             vec![TypeParam {
+                default: None,
                 name: FOLDED.to_string(),
                 constraint: None,
             }],

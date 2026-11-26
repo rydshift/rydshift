@@ -137,6 +137,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .map(|index| Positional::Associated.name(index))
             .collect();
         let values_before = std::mem::take(&mut *self.projections.borrow_mut());
+        let applied_before = self.applied_names.replace(
+            adt.projections
+                .iter()
+                .cloned()
+                .zip(projected.iter().cloned())
+                .collect(),
+        );
         let before = std::mem::replace(
             &mut *self.projection_names.borrow_mut(),
             adt.projections
@@ -151,6 +158,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             Representation::Opaque(_) => self.runtime_type(RuntimeType::Handle),
         };
         *self.projection_names.borrow_mut() = before;
+        self.applied_names.replace(applied_before);
         *self.projections.borrow_mut() = values_before;
         let exported = self.naming.exports.contains(&adt.symbol);
         let type_params: Vec<String> = adt

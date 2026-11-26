@@ -34,6 +34,7 @@ export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, i
 export type { Ref } from "./ref.ts";
 export type { DynVtable, ErrorVtable } from "./dyn.ts";
 export type { Glue, Remade } from "./closure.ts";
+export type { Applied, TypeLambda } from "./type-lambda.ts";
 export type {
 	Binary,
 	Clone,

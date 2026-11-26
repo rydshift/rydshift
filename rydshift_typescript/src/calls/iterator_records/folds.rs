@@ -120,6 +120,7 @@ impl<'a> TsCodegen<'_, 'a> {
             IteratorOverride::Fold.as_str().to_string(),
             self.js.constrained_arrow_expr(
                 vec![TypeParam {
+                    default: None,
                     name: folded.to_string(),
                     constraint: None,
                 }],
@@ -189,10 +190,12 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.constrained_arrow_expr(
                 vec![
                     TypeParam {
+                        default: None,
                         name: accumulated.to_string(),
                         constraint: None,
                     },
                     TypeParam {
+                        default: None,
                         name: stop.to_string(),
                         constraint: None,
                     },
@@ -261,6 +264,7 @@ impl<'a> TsCodegen<'_, 'a> {
             overridden.as_str().to_string(),
             self.js.constrained_arrow_expr(
                 vec![TypeParam {
+                    default: None,
                     name: stop.to_string(),
                     constraint: None,
                 }],

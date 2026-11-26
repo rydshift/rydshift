@@ -7,7 +7,7 @@ use rydshift_ir::item::{Trait, TraitMethod as TraitMethodDeclaration};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
-use super::super::super::js::{Param as JsParam, TypeParam};
+use super::super::super::js::Param as JsParam;
 use super::super::super::names::value_case;
 use super::super::substitutions::{
     at_bound, renamed, renamed_apart, substitute_trait_ref, substitute_trait_type,
@@ -91,10 +91,11 @@ impl<'a> TsCodegen<'_, 'a> {
             &generics,
             |ty| substitute_trait_type(ty, trait_item, bound),
         );
-        type_params.extend(associated.iter().map(|name| TypeParam {
-            name: name.clone(),
-            constraint: None,
-        }));
+        type_params.extend(
+            associated
+                .iter()
+                .map(|name| self.associated_type_param(name)),
+        );
         params.extend(own.into_params());
         // A method signature checks its parameters both ways, so the record of an impl,
         // whose `&mut Self` is one representation, fits a parameter that allows either.

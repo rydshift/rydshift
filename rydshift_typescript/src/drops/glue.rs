@@ -242,6 +242,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let outer_names = self
             .projection_names
             .replace(associated.iter().cloned().collect());
+        let outer_applied = self.applied_names.replace(
+            opaque
+                .iter()
+                .filter(|opaque| matches!(opaque, Type::Projection { .. }))
+                .cloned()
+                .zip(associated.iter().map(|(_, name)| name.clone()))
+                .collect(),
+        );
         let outer_known = self.projections.take();
         let erased = self.erase_dyn.replace(false);
         let body = self.drop_glue_body(ty, value);
@@ -269,6 +277,7 @@ impl<'a> TsCodegen<'_, 'a> {
         self.erase_dyn.set(erased);
         self.projections.replace(outer_known);
         self.projection_names.replace(outer_names);
+        self.applied_names.replace(outer_applied);
         self.parameter_glue.replace(outer_glue);
         let type_params = self.glue_type_params(
             ty,

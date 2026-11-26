@@ -24,8 +24,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ordered_implementations(self.module)
                 .into_iter()
                 .filter(|implementation| self.items.includes(implementation.symbol))
-                .filter_map(|implementation| self.generate_impl_record(implementation))
-                .map(|statement| vec![statement]),
+                .map(|implementation| self.generate_impl_record(implementation)),
         );
         generated
     }

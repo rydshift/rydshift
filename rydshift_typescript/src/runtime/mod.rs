@@ -362,6 +362,8 @@ runtime_names! {
         Alignment => "Alignment",
         RangeFull => "RangeFull",
         SliceMut => "SliceMut",
+        TypeLambda => "TypeLambda",
+        Applied => "Applied",
         FmtError => "FmtError",
         Discriminant => "DiscriminantObject",
         HashMap => "HashMap",

@@ -34,6 +34,7 @@ export {
   unwinding,
 } from "./lang/index.ts";
 export type {
+  Applied,
   Binary,
   Clone,
   Debug,
@@ -54,6 +55,7 @@ export type {
   PartialOrd,
   Ref,
   Remade,
+  TypeLambda,
   UpperExp,
   UpperHex,
 } from "./lang/index.ts";
