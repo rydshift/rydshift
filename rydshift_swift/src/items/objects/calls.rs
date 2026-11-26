@@ -128,6 +128,17 @@ impl<'ir> Lowering<'ir, '_> {
             all.values = values.collect();
             (arguments.first().map(|first| &first.ty), reference, all)
         };
+        // The rest of the arguments, after the receiver, as the protocol's requirement takes them.
+        self.lent_generic_places(
+            &mut passed_arguments.values,
+            (
+                arguments.get(1..).unwrap_or_default(),
+                held.method.params.get(1..).unwrap_or_default(),
+                passed.get(1..).unwrap_or_default(),
+            ),
+            span,
+            out,
+        )?;
         let values = std::mem::take(&mut passed_arguments.values).into_iter();
         // The `Rc` a method taking it is handed is the one the object is reached through, made
         // once.

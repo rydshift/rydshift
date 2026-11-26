@@ -146,32 +146,19 @@ impl<'ir> Lowering<'ir, '_> {
     /// takes them, then the witnesses of the method's own bounds, the layouts and the values of
     /// the const parameters it is handed, the drops of its own type parameters and the caller's
     /// location.
-    pub(crate) fn witness_method_call(
+    /// Each of `values`, of `arguments` to a method declared to take `params`, that is a `&mut`
+    /// the method holds as one of a type parameter or a projection, as generic code takes it: a
+    /// mutable slice the place of its elements, and an object of the runtime's that changes in
+    /// place its `MutRef`. An argument `passed` is handed as a place already.
+    pub(crate) fn lent_generic_places(
         &mut self,
-        site: &WitnessCall<'_>,
-        arguments: &'ir [Expression],
-        output: &Type,
+        values: &mut [SwiftExpression],
+        (arguments, params, passed): (&[Expression], &[Type], &[bool]),
         span: SpanId,
         out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let places: Vec<Option<&Type>> = (0..arguments.len())
-            .map(|position| declared_place(site.params, site.lending, position))
-            .collect();
-        let passed: Vec<bool> = places.iter().map(Option::is_some).collect();
-        let generic_slices: Vec<bool> = places
-            .iter()
-            .map(|place| {
-                place.is_some_and(|ty| matches!(ty, Type::Parameter(_) | Type::Projection { .. }))
-            })
-            .collect();
-        let mut passed_arguments =
-            self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
-        let values = &mut passed_arguments.values;
-        for (position, ((value, argument), param)) in values
-            .iter_mut()
-            .zip(arguments)
-            .zip(site.params)
-            .enumerate()
+    ) -> Option<()> {
+        for (position, ((value, argument), param)) in
+            values.iter_mut().zip(arguments).zip(params).enumerate()
         {
             if passed.get(position) == Some(&true) {
                 continue;
@@ -195,7 +182,6 @@ impl<'ir> Lowering<'ir, '_> {
             ) {
                 continue;
             }
-            // A mutable slice is lent to generic code as the place of its elements.
             if matches!(&**argument_pointee, Type::Slice(_)) {
                 *value = value.clone().member("genericPlace");
                 continue;
@@ -210,6 +196,36 @@ impl<'ir> Lowering<'ir, '_> {
             };
             *value = self.lent_object_reference(object, argument_pointee, span)?;
         }
+        Some(())
+    }
+
+    pub(crate) fn witness_method_call(
+        &mut self,
+        site: &WitnessCall<'_>,
+        arguments: &'ir [Expression],
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let places: Vec<Option<&Type>> = (0..arguments.len())
+            .map(|position| declared_place(site.params, site.lending, position))
+            .collect();
+        let passed: Vec<bool> = places.iter().map(Option::is_some).collect();
+        let generic_slices: Vec<bool> = places
+            .iter()
+            .map(|place| {
+                place.is_some_and(|ty| matches!(ty, Type::Parameter(_) | Type::Projection { .. }))
+            })
+            .collect();
+        let mut passed_arguments =
+            self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
+        self.lent_generic_places(
+            &mut passed_arguments.values,
+            (arguments, site.params, &passed),
+            span,
+            out,
+        )?;
+        let values = &mut passed_arguments.values;
         // A box of `Self` the protocol takes is its `Box`, of the callable the body holds as one.
         if let Some(self_ty) = site.self_ty {
             for (position, param) in site.params.iter().enumerate() {
