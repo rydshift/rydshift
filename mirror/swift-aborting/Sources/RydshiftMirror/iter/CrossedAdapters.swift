@@ -6,7 +6,9 @@
 
 extension Elements {
     /// Its elements crossed, in one that stands where it stands: how it is read by position, the
-    /// buffer of the vector or deque it gives up and where that deque splits, kept.
+    /// buffer of the vector or deque it gives up and where that deque splits, kept. Each step of
+    /// the crossing, and each element written through it, is this one's too, as a `&mut` of this
+    /// one an object is made of reaches it through a crossing made each time it is read.
     public func crossed<Other>(_ toward: (Item) -> Other, _ returning: @escaping (Other) -> Item) -> Elements<Other> {
         let start = elements.startIndex
         let made = Elements<Other>(elements.map(toward), reading)
@@ -18,6 +20,16 @@ extension Elements {
         made.dequeHead = dequeHead
         made.dequeSplit = dequeSplit.map { (split: Swift.Int) in split - start }
         crossedDrops(made, returning)
+        made.mirror = { [unowned made] (written: Swift.Bool) in
+            if written {
+                for position in made.front..<made.back {
+                    self.elements[start + position] = returning(made.elements[position])
+                }
+            }
+            self.front = start + made.front
+            self.back = start + made.back
+            self.dequeSplit = made.dequeSplit.map { (split: Swift.Int) in start + split }
+        }
         return made
     }
 }

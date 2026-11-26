@@ -4,10 +4,13 @@
 /// position is its Rust type's: a slice's iterator wherever, a vector's or an array's where its
 /// elements are `Copy`, an option's not at all.
 public final class Elements<Item>: Iter<Item> {
-    var elements: ArraySlice<Item>
+    /// What writes each change of a crossing of another's into that one (`CrossedAdapters.swift`):
+    /// of the elements it holds where `true`, and otherwise of where it stands.
+    var mirror: ((Swift.Bool) -> Void)?
+    var elements: ArraySlice<Item> { didSet { mirror?(true) } }
     var reading: Access
-    var front: Swift.Int
-    var back: Swift.Int
+    var front: Swift.Int { didSet { mirror?(false) } }
+    var back: Swift.Int { didSet { mirror?(false) } }
     /// The buffer of the vector it gives up the elements of, where it is a `vec::IntoIter`, and
     /// whether it is that iterator itself rather than `Copied` or `Cloned` of it.
     var buffer: VecBuffer?
@@ -20,7 +23,7 @@ public final class Elements<Item>: Iter<Item> {
     /// Where a deque's `Iter` or `IterMut` gives way from its first slice's iterator to its
     /// second's, which `next` swaps to the back once the first runs out and `next_back` to the
     /// front once the second does, as Rust's swaps them; a fold steps through both unswapped.
-    var dequeSplit: Swift.Int?
+    var dequeSplit: Swift.Int? { didSet { mirror?(false) } }
 
     public init(_ elements: ArraySlice<Item>, _ reading: Access) {
         self.elements = elements
@@ -446,49 +449,5 @@ extension Iter {
     ) -> RepeatN<Item> where Cloning.Value == Item {
         if count == 0 { dropItem(value) }
         return repeatN(value, count, cloning).dropping(dropItem)
-    }
-}
-
-/// The items of a collection's iterator, taken when it was made, front to back: those of a hash
-/// table in the order it iterates, of a tree in order. Its hint is exact where the Rust type's is,
-/// and what a hash table gives up it drops as hashbrown's does.
-public final class Listed<Item>: Iter<Item> {
-    let items: [Item]
-    let counted: Swift.Bool
-    var front = 0
-    var back: Swift.Int
-
-    init(_ items: [Item], counted: Swift.Bool = true) {
-        self.items = items
-        self.counted = counted
-        back = items.count
-    }
-
-    override var heldItems: [Item]? { Swift.Array(items[front..<back]) }
-
-    override func nextImpl() -> Item? {
-        guard front < back else { return nil }
-        defer { front += 1 }
-        return items[front]
-    }
-
-    override func nextBackImpl() -> Item? {
-        guard front < back else { return nil }
-        back -= 1
-        return items[back]
-    }
-
-    override func sizeHintImpl() -> SizeHint {
-        guard counted else { return (0, nil) }
-        let left = Swift.UInt(back - front)
-        return (left, left)
-    }
-
-    /// The drop of what a hash table gives up: the items it still holds, in order, the rest
-    /// undropped once one panics, as hashbrown's `RawIntoIter` drops them.
-    override func dropImpl() {
-        let left = items[front..<back]
-        front = back
-        for item in left { discard(item) }
     }
 }
