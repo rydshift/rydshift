@@ -1,9 +1,11 @@
-//! The glue of a value of an associated type of a trait of the crate's, through its witness.
+//! The glue of a value of an associated type of a trait of the crate's, or of one of the
+//! standard library's its witness drops, through its witness.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::AssociatedTypeId;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 use super::defaults::member_glue_name;
 use crate::SwiftCodegen;
@@ -93,5 +95,32 @@ impl SwiftCodegen<'_> {
             path,
             arguments: vec![witness],
         })
+    }
+
+    /// The glue of what `trait_ref`, a bound of the standard library's no glue is handed for,
+    /// gives as `associated`, which its witness drops: an iterable's iterator by its own.
+    pub(super) fn witness_glue_type(
+        &self,
+        trait_ref: &TraitRef,
+        associated: StdAssociatedType,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        if !self.witness_drops(trait_ref, associated) {
+            self.error(
+                span,
+                "rydshift: the glue of what a bound of the standard library's gives, which no witness in scope drops",
+            );
+            return None;
+        }
+        let witness = self.projection_witness_type(trait_ref, span)?;
+        let iterable = trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator);
+        if associated == StdAssociatedType::IntoIter && iterable {
+            return Some(Runtime::IntoIteratorGlue.ty(vec![witness]));
+        }
+        self.error(
+            span,
+            "rydshift: the glue of what a bound of the standard library's gives, of which the runtime has none",
+        );
+        None
     }
 }

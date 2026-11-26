@@ -147,12 +147,51 @@ impl SwiftCodegen<'_> {
         trait_ref: &TraitRef,
         associated: StdAssociatedType,
     ) -> bool {
-        dropped_by_witness(trait_ref.trait_id, associated)
-            && self
-                .bounds
+        dropped_by_witness(trait_ref.trait_id, associated) && self.witness_in_scope(trait_ref)
+    }
+
+    /// Whether a witness of `trait_ref` is in scope, as a projection of it reads it: a bound of
+    /// the item, one of an associated type of the trait object being declared, the proof of a
+    /// bound of a value generic code holds as `Any`, or a bound an associated type declares of a
+    /// type whose bound has one. Making the witness can need the glue being asked for, so this
+    /// asks only whether there is one.
+    fn witness_in_scope(&self, trait_ref: &TraitRef) -> bool {
+        if self
+            .bounds
+            .borrow()
+            .iter()
+            .any(|(_, bound)| bound == trait_ref)
+            || self
+                .object_member_witnesses
                 .borrow()
                 .iter()
-                .any(|(_, bound)| bound == trait_ref)
+                .any(|(bound, _)| bound == trait_ref)
+        {
+            return true;
+        }
+        if self.erased_member(trait_ref)
+            && self
+                .erased_proofs
+                .borrow()
+                .iter()
+                .any(|(proof, _)| proof.trait_ref == *trait_ref)
+        {
+            return true;
+        }
+        let Type::Projection {
+            trait_ref: inner,
+            associated,
+        } = &trait_ref.self_ty
+        else {
+            return false;
+        };
+        self.associated_declaration(inner.trait_id, associated)
+            .is_some_and(|declaration| {
+                declaration.bounds.iter().any(|bound| {
+                    bound.trait_id == trait_ref.trait_id && bound.arguments == trait_ref.arguments
+                })
+            })
+            && self.witness_in_scope(inner)
     }
 
     /// The member of the witness of an impl that drops `ty`, what it gives as `associated`, where

@@ -10,7 +10,7 @@ use rydshift_ir::generics::{GenericParam, GenericParamId, ParamOwner, Placeholde
 use rydshift_ir::item::{Function, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::Glue;
 use crate::SwiftCodegen;
@@ -291,6 +291,14 @@ impl SwiftCodegen<'_> {
         }
         if let Type::Parameter(param) = ty {
             return self.parameter_drop_glue_type(param, span);
+        }
+        // What a bound of the standard library's gives is dropped by its witness.
+        if let Type::Projection {
+            trait_ref,
+            associated: AssociatedTypeId::Std(associated),
+        } = ty
+        {
+            return self.witness_glue_type(trait_ref, *associated, span);
         }
         let (shape, projections, parameters) = glue_shape(ty);
         let mut arguments = Vec::new();
