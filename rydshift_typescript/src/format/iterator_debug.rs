@@ -77,16 +77,19 @@ impl<'a> TsCodegen<'_, 'a> {
             record
         };
         let mut records = Vec::with_capacity(parts.len());
-        for proof in parts.iter().copied() {
+        for (position, proof) in parts.iter().copied().enumerate() {
             let Some(mut made) = self.fmt_record_for_bound(proof, span) else {
                 return Some(None);
             };
             // An adapter holds a program's iterator as the runtime steps it, by its record: the
-            // iterator's `Debug` writes the value the record steps.
-            if matches!(
-                proof.trait_ref.self_ty.peel_references(),
-                Type::Parameter(_) | Type::Projection { .. } | Type::Adt(..)
-            ) {
+            // iterator's `Debug` writes the value the record steps. What the record holds of
+            // another kind, an item or a state, its `Debug` writes as itself.
+            if record.holds_iterator_at(position)
+                && matches!(
+                    proof.trait_ref.self_ty.peel_references(),
+                    Type::Parameter(_) | Type::Projection { .. } | Type::Adt(..)
+                )
+            {
                 made = self.js.call(
                     self.runtime_member(RuntimeValue::IterDebug, IterDebugRecord::Program.as_str()),
                     [made],

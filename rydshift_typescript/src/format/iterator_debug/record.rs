@@ -96,6 +96,99 @@ pub(super) enum IterDebugRecord {
 }
 
 impl IterDebugRecord {
+    /// Whether the record is handed the `Debug` of an iterator it adapts at `position` among
+    /// the records it is made of.
+    pub(crate) fn holds_iterator_at(self, position: usize) -> bool {
+        match self {
+            Self::Map
+            | Self::Filter
+            | Self::FilterMap
+            | Self::Rev
+            | Self::Inspect
+            | Self::Copied
+            | Self::Cloned
+            | Self::Enumerate
+            | Self::Take
+            | Self::Skip
+            | Self::TakeWhile
+            | Self::SkipWhile
+            | Self::StepBy
+            | Self::Fuse
+            | Self::Peekable
+            | Self::Cycle
+            | Self::MapWhile
+            | Self::Scan => position == 0,
+            Self::Chain | Self::Zip | Self::AdaptiveZip | Self::FlatMap | Self::Flatten => {
+                position < 2
+            }
+            Self::SliceIter
+            | Self::SliceIterMut
+            | Self::VecIntoIter
+            | Self::ArrayIntoIter
+            | Self::OptionIntoIter
+            | Self::OptionIter
+            | Self::Once
+            | Self::Empty
+            | Self::Bytes
+            | Self::Chars
+            | Self::CharIndices
+            | Self::OpaqueZip
+            | Self::Repeat
+            | Self::RepeatN
+            | Self::IoBytes
+            | Self::IoLines
+            | Self::IoSplit
+            | Self::SlicePieces
+            | Self::SliceWindows
+            | Self::StrPieces
+            | Self::StrEscapeDebug
+            | Self::DequeIter
+            | Self::ListIter
+            | Self::ListIterMut
+            | Self::DequeIterMut
+            | Self::OptionIterMut
+            | Self::ResultIterMut
+            | Self::EntriesMut
+            | Self::ListedMut
+            | Self::SetIntoIter
+            | Self::VecDrain
+            | Self::StringDrain
+            | Self::DequeDrain
+            | Self::HeapDrain
+            | Self::CharEscapeDebug
+            | Self::Entries
+            | Self::Listed
+            | Self::HalfListed
+            | Self::HashDrainEntries
+            | Self::HashDrainListed
+            | Self::HashSetOperation
+            | Self::SetRange
+            | Self::ResultIter
+            | Self::ResultIntoIter
+            | Self::BTreeSetDifference
+            | Self::BTreeSetIntersection
+            | Self::BTreeSetUnion
+            | Self::BTreeSetSymmetricDifference
+            | Self::FromFn
+            | Self::Successors
+            | Self::CharEscapeDefault
+            | Self::CharEscapeUnicode
+            | Self::StrEscapeDefault
+            | Self::StrEscapeUnicode
+            | Self::EncodeUtf16
+            | Self::DecodeUtf16
+            | Self::Utf8Chunks
+            | Self::CStrBytes
+            | Self::CStrBytesUnsigned
+            | Self::EscapeAscii
+            | Self::ChunkBy
+            | Self::OnceWith
+            | Self::RepeatWith
+            | Self::Program
+            | Self::Crossed => false,
+        }
+    }
+
     pub(super) const fn as_str(self) -> &'static str {
         match self {
             Self::SliceIter => "sliceIter",
