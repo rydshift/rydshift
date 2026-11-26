@@ -10,7 +10,8 @@ use super::MAKING;
 use super::members::{impl_member, member_name, names_value, self_member};
 use crate::drops::glues::VALUE;
 use crate::runtime::thrown::panics;
-use crate::swift::{Expression, Statement, Type as SwiftType};
+use crate::runtime::{Runtime, Viewed};
+use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 
 /// The members of a trait's protocol that hold the value's type, each by its name and its type as
 /// generic code writes it, the value's type itself `Value`.
@@ -108,6 +109,62 @@ pub(crate) trait Leaves {
         ty: &SwiftType,
         toward: Toward,
     ) -> Option<Expression>;
+    /// `value`, an item of the iterator a bound on the value is, `ty`, crossed `toward` a side,
+    /// where the two sides hold its items otherwise.
+    fn crossed_item(
+        &self,
+        _value: Expression,
+        _ty: &SwiftType,
+        _toward: Toward,
+    ) -> Option<Expression> {
+        None
+    }
+}
+
+/// The bound on the value whose item `ty` is: `Bound2.Item`.
+pub(crate) fn bound_item(ty: &SwiftType) -> Option<&str> {
+    if let SwiftType::Named { path, arguments } = ty
+        && arguments.is_empty()
+        && let [bound, item] = path.as_slice()
+        && item == "Item"
+        && bound.starts_with("Bound")
+    {
+        return Some(bound);
+    }
+    if let SwiftType::Member {
+        base,
+        name,
+        arguments,
+    } = ty
+        && name == "Item"
+        && arguments.is_empty()
+        && let SwiftType::Named { path, arguments } = base.as_ref()
+        && arguments.is_empty()
+        && let [bound] = path.as_slice()
+        && bound.starts_with("Bound")
+    {
+        Some(bound)
+    } else {
+        None
+    }
+}
+
+/// `value`, an item of the iterator `bound` is, crossed `toward` a side by what the code that
+/// handed the view registered of its items each way (`crossedItems`).
+pub(crate) fn crossed_bound_item(value: Expression, bound: &str, toward: Toward) -> Expression {
+    let item = match toward {
+        Toward::Impl => SwiftType::named(super::IMPL, &[bound, "Item"]),
+        Toward::Generic => SwiftType::named(bound, &["Item"]),
+    };
+    Expression::TypeName(Runtime::Viewed(Viewed::CrossedViews).ty(Vec::new()))
+        .member("converted")
+        .call_with(vec![
+            Argument { label: None, value },
+            Argument {
+                label: Some("as".to_owned()),
+                value: Expression::Metatype(item),
+            },
+        ])
 }
 
 /// The leaves of a forwarder of a value of the program's held as a function: the value and the
@@ -284,6 +341,9 @@ pub(crate) fn crossed(
 ) -> Option<Option<Expression>> {
     if let Some(member) = leaves.leaf(ty) {
         return Some(Some(leaves.crossed_leaf(value, member, toward)));
+    }
+    if let Some(item) = leaves.crossed_item(value.clone(), ty, toward) {
+        return Some(Some(item));
     }
     // A member that holds a leaf inside another crosses as that type, which the forwarder says
     // the impl's member is.

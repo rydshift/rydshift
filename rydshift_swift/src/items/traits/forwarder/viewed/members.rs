@@ -5,7 +5,9 @@
 
 use super::super::IMPL;
 use super::super::members::{impl_member, member_name};
-use super::super::nested::{Leaves, Toward, crossed, crossing, impl_type};
+use super::super::nested::{
+    Leaves, Toward, bound_item, crossed, crossed_bound_item, crossing, impl_type,
+};
 use super::caller_name;
 use super::objects::{ForwardedObject, crossed_object};
 use crate::drops::glues::VALUE;
@@ -72,7 +74,7 @@ impl Leaves for ViewLeaves<'_> {
     }
 
     fn holds(&self, ty: &SwiftType) -> bool {
-        if self.leaf(ty).is_some() {
+        if self.leaf(ty).is_some() || bound_item(ty).is_some() {
             return true;
         }
         let holds = |part: &SwiftType| self.holds(part);
@@ -133,6 +135,15 @@ impl Leaves for ViewLeaves<'_> {
         toward: Toward,
     ) -> Option<Expression> {
         crossed_object(value, ty, (self.objects, self), toward)
+    }
+    // An item of the view's, or of the form's, is held otherwise than the impl's.
+    fn crossed_item(
+        &self,
+        value: Expression,
+        ty: &SwiftType,
+        toward: Toward,
+    ) -> Option<Expression> {
+        bound_item(ty).map(|bound| crossed_bound_item(value, bound, toward))
     }
 }
 
