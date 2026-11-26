@@ -2,6 +2,7 @@
 
 mod associated;
 mod iterator_types;
+mod methods;
 mod objects;
 mod place_records;
 mod record_vtables;
@@ -24,7 +25,7 @@ use super::super::runtime::iterator::IteratorRecordMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::{IteratorSupertrait, TraitMethod, TraitRecordMember};
 use super::super::runtime::{RuntimeType, RuntimeValue};
-use super::substitutions::{renamed, renamed_apart, substitute_trait_ref, substitute_trait_type};
+use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The type of a trait object's vtable. `None` for a standard trait whose objects are only
@@ -215,6 +216,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.runtime_member(RuntimeValue::Dyn, DynDrop::CopyKey.as_str()),
                     js.ty_string(),
                 ),
+                js.optional_computed_property_signature(
+                    self.runtime_member(RuntimeValue::Dyn, DynDrop::Placed.as_str()),
+                    js.ty_boolean(),
+                ),
             ]),
         ])
     }
@@ -309,82 +314,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .iter()
                         .any(|param| matches!(param.kind, GenericParamKind::Type))
             })
-            .filter_map(|method| {
-                let symbol = self.krate.symbols.get(method.symbol)?;
-                let (generics, renaming) = renamed_apart(&method.generics, &outer);
-                // Each parameter that stands for a callable is written as its signature.
-                let callables = self.own_callables(Some(&trait_item.generics), &generics);
-                let inlined = |ty: &Type| {
-                    ty.with_parameters(&|parameter| {
-                        callables
-                            .iter()
-                            .find(|(id, _)| id == parameter)
-                            .map(|(_, callable)| callable.clone())
-                    })
-                };
-                let mut params: Vec<JsParam<'a>> = method
-                    .params
-                    .iter()
-                    .map(|ty| inlined(&renamed(ty, &renaming)))
-                    .enumerate()
-                    .map(|(index, ty)| JsParam {
-                        name: format!("arg{index}"),
-                        ty: Some(
-                            self.receiver_type(&ty, &substitute_trait_type(&ty, trait_item, bound)),
-                        ),
-                        optional: false,
-                    })
-                    .collect();
-                // What the method takes for the generics it declares itself.
-                let mut own = self
-                    .member_generics(
-                        &generics,
-                        &|own_bound| substitute_trait_ref(own_bound, trait_item, bound),
-                        trait_item.generics.bounds.len(),
-                        Self::glue_parameter_count(&trait_item.generics),
-                        &self.required_layouts(method.symbol),
-                        method.caller,
-                    )
-                    .with_codecs(
-                        self.required_codecs(method.symbol, &|ty| {
-                            substitute_trait_type(
-                                &inlined(&renamed(ty, &renaming)),
-                                trait_item,
-                                bound,
-                            )
-                        }),
-                        &self.js,
-                    );
-                let selected_callables: Vec<_> = callables
-                    .iter()
-                    .map(|(parameter, callable)| {
-                        (
-                            parameter.clone(),
-                            substitute_trait_type(callable, trait_item, bound),
-                        )
-                    })
-                    .collect();
-                self.inline_callables(&mut own, &selected_callables);
-                let type_params = self.callable_type_params(
-                    &own.type_params,
-                    Some(&trait_item.generics),
-                    &generics,
-                    |ty| substitute_trait_type(ty, trait_item, bound),
-                );
-                params.extend(own.into_params());
-                // A method signature checks its parameters both ways, so the record of an impl,
-                // whose `&mut Self` is one representation, fits a parameter that allows either.
-                Some(self.js.method_signature(
-                    &value_case(&symbol.name),
-                    type_params,
-                    params,
-                    self.compile_type(&substitute_trait_type(
-                        &inlined(&renamed(&method.output, &renaming)),
-                        trait_item,
-                        bound,
-                    )),
-                ))
-            });
+            .filter_map(|method| self.dictionary_method(trait_item, bound, &outer, method));
         let constants = trait_item
             .associated_constants
             .iter()

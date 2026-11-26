@@ -4,7 +4,8 @@ use std::collections::HashSet;
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{
-    GenericArgument, GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef,
+    GenericArgument, GenericParam, GenericParamId, GenericParamKind, Generics, ProjectionEquality,
+    TraitRef,
 };
 use rydshift_ir::item::Trait;
 use rydshift_ir::types::Type;
@@ -190,4 +191,25 @@ pub(super) fn substitute_standard_trait_ref(
             selected.types().nth(argument).cloned()
         })
     })
+}
+
+/// `generics`, a method's of `trait_item`, with what its bounds and equalities name of the trait's
+/// `Self` and parameters as `bound` gives them.
+pub(super) fn at_bound(generics: &Generics, trait_item: &Trait, bound: &TraitRef) -> Generics {
+    Generics {
+        params: generics.params.clone(),
+        bounds: generics
+            .bounds
+            .iter()
+            .map(|own| substitute_trait_ref(own, trait_item, bound))
+            .collect(),
+        projections: generics
+            .projections
+            .iter()
+            .map(|equality| ProjectionEquality {
+                projection: substitute_trait_type(&equality.projection, trait_item, bound),
+                value: substitute_trait_type(&equality.value, trait_item, bound),
+            })
+            .collect(),
+    }
 }

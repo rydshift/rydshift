@@ -97,15 +97,19 @@ impl TsCodegen<'_, '_> {
         }
         unresolved.extend(self.bound_projections(None, own));
         // A projection of the method's own type parameters is its own, whatever is bound around
-        // it; any other is bound there.
+        // it, and so is one a bound of the method's own introduces, which nothing around names.
         unresolved.retain(|projection| {
             let mut mentioned = Vec::new();
             projection.collect_parameters(&mut mentioned);
             !self.projections.borrow().contains_key(projection)
                 && !held_as_runtime_hasher(projection)
-                && mentioned
+                && (mentioned
                     .iter()
                     .any(|parameter| own.params.iter().any(|param| param.id == *parameter))
+                    || !self
+                        .projection_names
+                        .borrow()
+                        .contains_key(&self.projection_key(projection)))
         });
         let mut unresolved: Vec<Type> = unresolved
             .iter()

@@ -202,9 +202,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let own_consts = own.const_names();
             let own_glue = own.glue_names();
             let mut own_type_params = own.type_params.clone();
-            if own_parameters {
-                own_type_params.extend(associated);
-            }
+            own_type_params.extend(associated);
             let mut params: Vec<_> = parameter_types
                 .iter()
                 .zip(&object_behind_generic)
