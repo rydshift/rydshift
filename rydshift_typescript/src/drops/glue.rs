@@ -290,7 +290,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Adt(symbol, arguments, const_arguments) => self.adt_drops(
                 *symbol,
-                arguments,
+                (arguments, const_arguments),
                 &const_arguments
                     .iter()
                     .enumerate()

@@ -1,6 +1,7 @@
 //! Algebraic data types declared by the crate.
 
-use super::generics::{GenericParam, GenericParamKind};
+use super::call::ConstArgument;
+use super::generics::{GenericArgument, GenericParam, GenericParamKind};
 use super::symbol::SymbolId;
 use super::types::{IntType, Type};
 
@@ -88,24 +89,40 @@ impl Adt {
 
     /// The type of a field declared `declared` of a value of it at `arguments`, those of a
     /// `Type::Adt`: each projection it names is its argument, and each type parameter its own.
-    pub fn field_type(&self, declared: &Type, arguments: &[Type]) -> Type {
+    pub fn field_type(
+        &self,
+        declared: &Type,
+        arguments: &[Type],
+        constants: &[ConstArgument],
+    ) -> Type {
         let count = self.type_argument_count();
         let projected = declared.replaced(&|part| {
             let position = self.projections.iter().position(|known| known == part)?;
             arguments.get(count.saturating_add(position)).cloned()
         });
-        let params: Vec<&GenericParam> = self
+        let types: Vec<&GenericParam> = self
             .generics
             .params
             .iter()
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .collect();
-        projected.with_parameters(&|parameter| {
-            params
+        let consts: Vec<&GenericParam> = self
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+            .collect();
+        // A const parameter is its argument wherever the field names it, as an array's length.
+        projected.with_arguments(&|parameter| {
+            if let Some(position) = types.iter().position(|param| param.id == *parameter) {
+                return arguments.get(position).cloned().map(GenericArgument::Type);
+            }
+            consts
                 .iter()
                 .position(|param| param.id == *parameter)
-                .and_then(|position| arguments.get(position))
+                .and_then(|position| constants.get(position))
                 .cloned()
+                .map(GenericArgument::Const)
         })
     }
 }

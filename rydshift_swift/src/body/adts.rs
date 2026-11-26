@@ -8,6 +8,7 @@ mod standard_names;
 use std::borrow::Cow;
 
 use rydshift_ir::adt::{AdtKind, Variant};
+use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::{Destructor, Expression, ExpressionKind};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -359,11 +360,12 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let arguments: &[Type] = if let Type::Adt(_, arguments, _) = ty.peel_references() {
-            arguments
-        } else {
-            &[]
-        };
+        let (arguments, constants): (&[Type], &[ConstArgument]) =
+            if let Type::Adt(_, arguments, constants) = ty.peel_references() {
+                (arguments, constants)
+            } else {
+                (&[], &[])
+            };
         // An enum of one variant is always it.
         if kind == AdtKind::Enum && variants > 1 {
             matched.condition(SwiftExpression::Binary {
@@ -384,7 +386,7 @@ impl<'ir> Lowering<'ir, '_> {
                 AdtKind::Struct => field_name(field, *index),
                 AdtKind::Enum => accessor(declared, *index),
             };
-            let field_type = adt.field_type(&field.ty, arguments);
+            let field_type = adt.field_type(&field.ty, arguments, constants);
             let held = self.field_place(
                 place.clone().member(&member),
                 VariantOf { symbol, variant },

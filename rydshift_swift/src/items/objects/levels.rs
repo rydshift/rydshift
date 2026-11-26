@@ -104,8 +104,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 return Some((levels, source, *object));
             }
             let (
-                Type::Adt(symbol, source_arguments, _),
-                Type::Adt(target_symbol, target_arguments, _),
+                Type::Adt(symbol, source_arguments, source_constants),
+                Type::Adt(target_symbol, target_arguments, target_constants),
             ) = (&source, &target)
             else {
                 self.error(
@@ -137,8 +137,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            let next_source = adt.field_type(&field.ty, source_arguments);
-            let next_target = adt.field_type(&field.ty, target_arguments);
+            let next_source = adt.field_type(&field.ty, source_arguments, source_constants);
+            let next_target = adt.field_type(&field.ty, target_arguments, target_constants);
             levels.push(Level {
                 declared,
                 target: target.clone(),

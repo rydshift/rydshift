@@ -115,8 +115,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 let value = self.js.member(self.js.ident(&base), key);
                 let value = if copied_base_fields.contains(&field_index) {
-                    let field_ty = if let Type::Adt(_, arguments, _) = ty {
-                        adt.field_type(&field.ty, arguments)
+                    let field_ty = if let Type::Adt(_, arguments, constants) = ty {
+                        adt.field_type(&field.ty, arguments, constants)
                     } else {
                         field.ty.clone()
                     };

@@ -46,7 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return DropSupport::None;
         }
         match ty {
-            Type::Adt(symbol, arguments, _) => {
+            Type::Adt(symbol, arguments, constants) => {
                 let Some(adt) = self.index.adt(*symbol) else {
                     return DropSupport::None;
                 };
@@ -71,7 +71,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             DropSupport::None
                         },
                         |support, field| {
-                            let field_ty = adt.field_type(&field.ty, arguments);
+                            let field_ty = adt.field_type(&field.ty, arguments, constants);
                             merge_support(support, self.drop_support(&field_ty, visiting))
                         },
                     )

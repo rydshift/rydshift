@@ -44,7 +44,8 @@ impl<'a> TsCodegen<'_, 'a> {
         Called { call, generics }: Called<'_>,
         within: &mut Vec<Type>,
     ) -> bool {
-        let (Type::Adt(symbol, held, _), Type::Adt(made_symbol, made, _)) = (declared, actual)
+        let (Type::Adt(symbol, held, held_constants), Type::Adt(made_symbol, made, made_constants)) =
+            (declared, actual)
         else {
             return false;
         };
@@ -67,8 +68,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let holds = fields.variants.iter().any(|variant| {
             variant.fields.iter().any(|field| {
                 self.holds_program_callable_within(
-                    &adt.field_type(&field.ty, held),
-                    &adt.field_type(&field.ty, made),
+                    &adt.field_type(&field.ty, held, held_constants),
+                    &adt.field_type(&field.ty, made, made_constants),
                     Called { call, generics },
                     within,
                 )
@@ -162,7 +163,9 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Vec<Statement<'a>> {
         let js = &self.js;
-        let (Type::Adt(symbol, held, _), Type::Adt(_, made, _)) = (declared, actual) else {
+        let (Type::Adt(symbol, held, held_constants), Type::Adt(_, made, made_constants)) =
+            (declared, actual)
+        else {
             return Vec::new();
         };
         let Some(adt) = self.index.adt(*symbol) else {
@@ -175,8 +178,8 @@ impl<'a> TsCodegen<'_, 'a> {
         for (variant_index, variant) in fields.variants.iter().enumerate() {
             let mut converted = Vec::new();
             for (field_index, field) in variant.fields.iter().enumerate() {
-                let field_declared = adt.field_type(&field.ty, held);
-                let field_actual = adt.field_type(&field.ty, made);
+                let field_declared = adt.field_type(&field.ty, held, held_constants);
+                let field_actual = adt.field_type(&field.ty, made, made_constants);
                 if !self.holds_program_callable(
                     &field_declared,
                     &field_actual,

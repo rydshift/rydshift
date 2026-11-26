@@ -229,7 +229,7 @@ impl SwiftCodegen<'_> {
                     .call(vec![value]),
             );
         }
-        let RustType::Adt(symbol, arguments, _) = ty else {
+        let RustType::Adt(symbol, arguments, constants) = ty else {
             return Some(value);
         };
         let Some(adt) = self.context.index.adt(*symbol) else {
@@ -255,7 +255,7 @@ impl SwiftCodegen<'_> {
                 } else {
                     accessor(variant, index)
                 };
-                let field_type = adt.field_type(&field.ty, arguments);
+                let field_type = adt.field_type(&field.ty, arguments, constants);
                 copied.push((
                     index,
                     self.copy_impl_value(

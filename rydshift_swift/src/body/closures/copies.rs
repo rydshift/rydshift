@@ -3,7 +3,7 @@
 //! from copies of what it holds, and what holds it is built again around the copies.
 
 use rydshift_ir::adt::AdtKind;
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{ConstArgument, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -110,8 +110,8 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A copy of a shared borrow borrows the same value.
             Type::Reference { mutable: false, .. } => Some(value),
-            Type::Adt(symbol, arguments, _) => {
-                self.copied_adt(value, (*symbol, arguments), ty, bound, span, out)
+            Type::Adt(symbol, arguments, constants) => {
+                self.copied_adt(value, (*symbol, arguments, constants), ty, bound, span, out)
             }
             // What holds a closure a copy makes again only through a bound is copied as Swift
             // copies it where the closure is not such a closure.
@@ -169,12 +169,12 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// A copy of `value`, of `ty`, a struct or an enum `symbol` of the crate's at `arguments`: the
-    /// variant it is, built again of copies of its fields.
+    /// A copy of `value`, of `ty`, a struct or an enum `symbol` of the crate's at `arguments` and
+    /// `constants`: the variant it is, built again of copies of its fields.
     fn copied_adt(
         &mut self,
         value: SwiftExpression,
-        (symbol, arguments): (SymbolId, &[Type]),
+        (symbol, arguments, constants): (SymbolId, &[Type], &[ConstArgument]),
         ty: &Type,
         bound: &[Proof],
         span: SpanId,
@@ -206,7 +206,7 @@ impl<'ir> Lowering<'ir, '_> {
             let mut copies = Vec::new();
             for (index, field) in variant.fields.iter().enumerate() {
                 let read = source.clone().member(&field_name(field, index));
-                let field_type = adt.field_type(&field.ty, arguments);
+                let field_type = adt.field_type(&field.ty, arguments, constants);
                 copies.push((index, self.copy_of(read, &field_type, bound, span, out)?));
             }
             return Some(built(AdtKind::Struct, variant, swift_type, copies, None));
@@ -219,7 +219,7 @@ impl<'ir> Lowering<'ir, '_> {
             let mut copies = Vec::new();
             for (index, field) in variant.fields.iter().enumerate() {
                 let read = source.clone().member(&accessor(variant, index));
-                let field_type = adt.field_type(&field.ty, arguments);
+                let field_type = adt.field_type(&field.ty, arguments, constants);
                 copies.push((
                     index,
                     self.copy_of(read, &field_type, bound, span, &mut body)?,

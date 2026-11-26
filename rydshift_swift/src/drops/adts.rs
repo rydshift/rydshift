@@ -90,7 +90,12 @@ impl SwiftCodegen<'_> {
     /// What dropping a value of `adt` at `arguments` runs. A value that stays in an island is
     /// dropped there, through the export that releases it, which a type has where some island
     /// function gives a value of it.
-    pub(super) fn adt_glue(&self, adt: &Adt, arguments: &[Type], visiting: &mut Vec<Type>) -> Glue {
+    pub(super) fn adt_glue(
+        &self,
+        adt: &Adt,
+        (arguments, constants): (&[Type], &[ConstArgument]),
+        visiting: &mut Vec<Type>,
+    ) -> Glue {
         if let Representation::Opaque(opaque) = &adt.representation {
             return if opaque.drop.is_some() {
                 Glue::Runs
@@ -100,7 +105,7 @@ impl SwiftCodegen<'_> {
         }
         let fields: Vec<Type> = declared_fields(adt)
             .iter()
-            .map(|field| adt.field_type(field, arguments))
+            .map(|field| adt.field_type(field, arguments, constants))
             .collect();
         let glue = destructor_glue(adt).and(self.parts_glue(&fields, visiting));
         if glue != Glue::Runs {

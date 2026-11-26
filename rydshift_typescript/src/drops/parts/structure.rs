@@ -79,7 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect(),
             }],
-            Type::Adt(symbol, arguments, _) => {
+            Type::Adt(symbol, arguments, constants) => {
                 let Some(adt) = self.index.adt(*symbol) else {
                     return Vec::new();
                 };
@@ -108,7 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 Some((
                                     PartStep::Field { variant, field },
                                     place.clone().field(key),
-                                    adt.field_type(&declared.ty, arguments),
+                                    adt.field_type(&declared.ty, arguments, constants),
                                 ))
                             })
                             .collect(),

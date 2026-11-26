@@ -388,7 +388,7 @@ impl Lowering<'_, '_> {
             Type::Std(StdType::BTreeEntry(EntryVariant::Entry), arguments) => {
                 Some(entry_parts(CollectionKind::BTreeMap, arguments, value))
             }
-            Type::Adt(symbol, arguments, _) => {
+            Type::Adt(symbol, arguments, constants) => {
                 let Some((adt, fields)) = self
                     .module
                     .context
@@ -403,7 +403,7 @@ impl Lowering<'_, '_> {
                     variant
                         .fields
                         .iter()
-                        .map(|field| adt.field_type(&field.ty, arguments))
+                        .map(|field| adt.field_type(&field.ty, arguments, constants))
                         .collect()
                 };
                 let steps = |index: usize, variant: &Variant| -> Vec<(PartStep, Type)> {

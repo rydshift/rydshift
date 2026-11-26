@@ -154,7 +154,7 @@ impl Lowering<'_, '_> {
                     return glue();
                 };
                 // A destructor of its own runs on what is left whatever the pattern takes.
-                let (None, Some(declared), Type::Adt(_, arguments, _)) = (
+                let (None, Some(declared), Type::Adt(_, arguments, constants)) = (
                     adt.destructor,
                     adt.fields()
                         .and_then(|declared| declared.variants.get(*variant)),
@@ -163,7 +163,7 @@ impl Lowering<'_, '_> {
                     return glue();
                 };
                 for (index, field) in declared.fields.iter().enumerate() {
-                    let part = adt.field_type(&field.ty, arguments);
+                    let part = adt.field_type(&field.ty, arguments, constants);
                     let left = match fields.iter().find(|(matched, _)| *matched == index) {
                         Some((_, pattern)) => self.leaves_glue(pattern, &part, span)?,
                         None => self.module.has_glue(&part, span)?,

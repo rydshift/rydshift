@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement, TSType};
 use rydshift_ir::adt::{Adt, AdtKind, Representation, Variant};
+use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::Destructor;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -19,7 +20,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn adt_drops(
         &self,
         symbol: SymbolId,
-        arguments: &[Type],
+        (arguments, constants): (&[Type], &[ConstArgument]),
         const_arguments: &[String],
         value: &str,
     ) -> Vec<Statement<'a>> {
@@ -57,7 +58,11 @@ impl<'a> TsCodegen<'_, 'a> {
             // records it keeps are the data's.
             let unsized_struct = match fields.kind {
                 AdtKind::Struct => self
-                    .unsized_field(&Type::Adt(adt.symbol, arguments.to_vec(), Box::default()))
+                    .unsized_field(&Type::Adt(
+                        adt.symbol,
+                        arguments.to_vec(),
+                        Box::new(constants.to_vec()),
+                    ))
                     .and(fields.variants.first()),
                 AdtKind::Enum => None,
             };
@@ -68,9 +73,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.js.ident(value),
             };
             let mut values = vec![match unsized_struct {
-                Some(variant) => {
-                    self.unsized_view(adt, arguments, variant, &|| self.js.ident(value))
-                }
+                Some(variant) => self.unsized_view(adt, (arguments, constants), variant, &|| {
+                    self.js.ident(value)
+                }),
                 None => self.js.ident(value),
             }];
             values.extend(
@@ -85,7 +90,13 @@ impl<'a> TsCodegen<'_, 'a> {
         match fields.kind {
             AdtKind::Struct => {
                 if let Some(variant) = fields.variants.first() {
-                    body.extend(self.variant_field_drops(adt, arguments, variant, 0, value));
+                    body.extend(self.variant_field_drops(
+                        adt,
+                        (arguments, constants),
+                        variant,
+                        0,
+                        value,
+                    ));
                 }
                 // The fields drop after the destructor however it ends, and each whatever the
                 // ones before it did.
@@ -95,7 +106,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 for (variant_index, variant) in fields.variants.iter().enumerate() {
                     let fields = self.continuing(self.variant_field_drops(
                         adt,
-                        arguments,
+                        (arguments, constants),
                         variant,
                         variant_index,
                         value,
@@ -278,7 +289,7 @@ impl<'a> TsCodegen<'_, 'a> {
     fn unsized_view(
         &self,
         adt: &Adt,
-        arguments: &[Type],
+        (arguments, constants): (&[Type], &[ConstArgument]),
         variant: &Variant,
         fat: &dyn Fn() -> JsExpression<'a>,
     ) -> JsExpression<'a> {
@@ -295,7 +306,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .fields
                     .get(&(adt.symbol, 0, field_index))?
                     .clone();
-                let ty = adt.field_type(&field.ty, arguments);
+                let ty = adt.field_type(&field.ty, arguments, constants);
                 if field_index != last {
                     let written = "written";
                     return Some(Accessor {
@@ -325,16 +336,22 @@ impl<'a> TsCodegen<'_, 'a> {
                     ])
                 };
                 let nested = match &ty {
-                    Type::Adt(symbol, held, _) => self
+                    Type::Adt(symbol, held, held_constants) => self
                         .index
                         .adt(*symbol)
                         .and_then(|inner| Some((inner, inner.fields()?.variants.first()?)))
-                        .map(|(inner, inner_variant)| (inner, held, inner_variant)),
+                        .map(|(inner, inner_variant)| {
+                            (
+                                inner,
+                                (held.as_slice(), held_constants.as_slice()),
+                                inner_variant,
+                            )
+                        }),
                     _ => None,
                 };
                 let read = match nested {
-                    Some((inner, held, inner_variant)) => {
-                        self.unsized_view(inner, held, inner_variant, &pair)
+                    Some((inner, parts, inner_variant)) => {
+                        self.unsized_view(inner, parts, inner_variant, &pair)
                     }
                     None => pair(),
                 };
@@ -351,7 +368,7 @@ impl<'a> TsCodegen<'_, 'a> {
     fn variant_field_drops(
         &self,
         adt: &Adt,
-        arguments: &[Type],
+        (arguments, constants): (&[Type], &[ConstArgument]),
         variant: &Variant,
         variant_index: usize,
         value: &str,
@@ -359,14 +376,17 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         // A struct that holds a trait object is the data of its pair with the vtable, and that
         // trait object a pair of its own.
-        let unsized_field =
-            self.unsized_field(&Type::Adt(adt.symbol, arguments.to_vec(), Box::default()));
+        let unsized_field = self.unsized_field(&Type::Adt(
+            adt.symbol,
+            arguments.to_vec(),
+            Box::new(constants.to_vec()),
+        ));
         variant
             .fields
             .iter()
             .enumerate()
             .filter_map(|(field_index, field)| {
-                let ty = adt.field_type(&field.ty, arguments);
+                let ty = adt.field_type(&field.ty, arguments, constants);
                 let key = self
                     .naming
                     .fields

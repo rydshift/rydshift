@@ -4,7 +4,7 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use rydshift_ir::adt::{Adt, AdtKind, Representation, Variant};
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{ConstArgument, Proof};
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -37,6 +37,7 @@ pub(super) fn untyped<'a>(name: &str) -> JsParam<'a> {
 struct WireRecord<'ir> {
     adt: &'ir Adt,
     arguments: &'ir [Type],
+    constants: &'ir [ConstArgument],
     crossing: Crossing<'ir>,
 }
 
@@ -291,7 +292,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 let key = self.field_key(record.adt.symbol, index, field_index, span);
                 let part = self.js.member(self.js.ident(value), &key);
                 self.write_part(
-                    &record.adt.field_type(&field.ty, record.arguments),
+                    &record
+                        .adt
+                        .field_type(&field.ty, record.arguments, record.constants),
                     record.crossing,
                     writer,
                     part,
@@ -329,7 +332,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 (
                     self.field_key(record.adt.symbol, index, field_index, span),
                     self.read_part(
-                        &record.adt.field_type(&field.ty, record.arguments),
+                        &record
+                            .adt
+                            .field_type(&field.ty, record.arguments, record.constants),
                         record.crossing,
                         reader,
                         span,
@@ -350,12 +355,13 @@ impl<'a> TsCodegen<'_, 'a> {
         crossing: Crossing<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let Type::Adt(_, arguments, _) = ty else {
+        let Type::Adt(_, arguments, constants) = ty else {
             return self.uncrossed(span, crossing, "a record codec requested for another type");
         };
         let record = WireRecord {
             adt,
             arguments,
+            constants,
             crossing,
         };
         let variant_number = |index: usize| {

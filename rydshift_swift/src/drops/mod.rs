@@ -73,8 +73,8 @@ impl SwiftCodegen<'_> {
         }
         visiting.push(ty.clone());
         let glue = match ty {
-            Type::Adt(symbol, arguments, _) => match self.context.index.adt(*symbol) {
-                Some(adt) => self.adt_glue(adt, arguments, visiting),
+            Type::Adt(symbol, arguments, constants) => match self.context.index.adt(*symbol) {
+                Some(adt) => self.adt_glue(adt, (arguments, constants), visiting),
                 None => {
                     self.error_unplaced(
                         "rydshift: drop analysis reached an ADT absent from the crate index",
