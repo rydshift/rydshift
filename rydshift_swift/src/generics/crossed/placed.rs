@@ -13,6 +13,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::{Instantiation, Toward};
+use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::expressions::tuple_field;
 use crate::items::recast::Crossing;
@@ -63,6 +64,27 @@ fn holds_object(ty: &Type) -> bool {
         None
     });
     holds.get()
+}
+
+impl SwiftCodegen<'_> {
+    /// Whether `declared`, a `&mut` generic code is handed, crosses as a view of the place: one
+    /// of a slice, or of a vector, a deque or a box of anything but a callable.
+    pub(crate) fn crosses_as_view(&self, declared: &Type) -> bool {
+        let Type::Reference {
+            mutable: true,
+            pointee,
+        } = declared
+        else {
+            return false;
+        };
+        if matches!(**pointee, Type::Slice(_)) {
+            return true;
+        }
+        placed_element(pointee).is_some_and(|element| {
+            !matches!(**pointee, Type::Std(StdType::Box, _))
+                || self.callable_signature(element).is_none()
+        })
+    }
 }
 
 impl Lowering<'_, '_> {

@@ -353,9 +353,8 @@ impl<'ir> Lowering<'ir, '_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if let Some(element) = placed::placed_element(pointee)
-                && (!matches!(**pointee, Type::Std(StdType::Box, _))
-                    || self.module.callable_signature(element).is_none()) =>
+            } if self.module.crosses_as_view(declared)
+                && let Some(element) = placed::placed_element(pointee) =>
             {
                 self.crossed_placed_object(value, element, instantiation, toward, span)
             }

@@ -11,6 +11,7 @@ use std::borrow::Cow;
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics};
+use rydshift_ir::item::Lending;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -66,6 +67,9 @@ pub(crate) struct Callee<'callee> {
     pub(crate) own: &'callee Generics,
     /// The declared type of each parameter, the receiver's first.
     pub(crate) params: Vec<Cow<'callee, Type>>,
+    /// Whether the borrow each parameter lends ends with the call, where the callee says: one it
+    /// keeps, as what it gives back may hold, crosses as a view of the place.
+    pub(crate) lending: &'callee [Lending],
     pub(crate) output: &'callee Type,
     /// The fold of the iterator traits it is an impl's own of, whose folder it takes as the
     /// runtime's witnesses hand it.
@@ -349,8 +353,11 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Handed> {
         let mut deferred = Vec::new();
-        for ((value, argument), declared) in
-            values.iter_mut().zip(argument_types).zip(&callee.params)
+        for (position, ((value, argument), declared)) in values
+            .iter_mut()
+            .zip(argument_types)
+            .zip(&callee.params)
+            .enumerate()
         {
             if let Type::Reference { mutable, pointee } = &**declared
                 && let Some(param) = owning_param(pointee, &instantiation.owning)
@@ -389,8 +396,13 @@ impl<'ir> Lowering<'ir, '_> {
                 *value = lent?;
                 continue;
             }
-            if let Some(lent) =
-                self.lent_taken_back(value, declared, &instantiation, span, &mut deferred)
+            // A borrow the callee keeps, as what it gives back may hold, outlives the call: a
+            // place that crosses as a view crosses so, not as a copy taken back as the call ends.
+            let kept = matches!(callee.lending.get(position), Some(Lending::Kept))
+                && self.module.crosses_as_view(declared);
+            if !kept
+                && let Some(lent) =
+                    self.lent_taken_back(value, declared, &instantiation, span, &mut deferred)
             {
                 *value = lent?;
                 continue;

@@ -245,6 +245,7 @@ impl<'ir> Lowering<'ir, '_> {
             parent,
             own: site.generics,
             params: site.params.iter().map(Cow::Borrowed).collect(),
+            lending: site.lending,
             output: site.output,
             folds: None,
             proofs: site.proofs,

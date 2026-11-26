@@ -227,6 +227,7 @@ impl<'ir> Lowering<'ir, '_> {
             parent,
             own: &function.generics,
             params: function.parameter_types(),
+            lending: &function.lending,
             output: &function.output,
             folds: match owner {
                 Owner::TraitImpl(implementation) => implementation
