@@ -28,6 +28,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let TyKind::Alias(_, alias) = part.kind() else {
                     continue;
                 };
+                // A value of such a type is dropped, and so is what it gives, through the
+                // witnesses of its bounds, which no expression need name.
+                if let Some(generic) = alias.kind.try_to_projection()
+                    && tcx
+                        .generics_of(generic)
+                        .own_params
+                        .iter()
+                        .any(|param| !matches!(param.kind, GenericParamDefKind::Lifetime))
+                {
+                    for proof in self.associated_bound_proofs(generic, alias.args, expr.span) {
+                        if !proofs
+                            .iter()
+                            .any(|known| known.trait_ref == proof.trait_ref)
+                        {
+                            proofs.push(proof);
+                        }
+                    }
+                }
                 if alias.kind.try_to_projection().is_none() {
                     continue;
                 }

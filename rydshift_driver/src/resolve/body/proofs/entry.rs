@@ -22,6 +22,22 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         ProofCx::of(self.resolver, self.typing_env, self.owner).selected_proof(selected, span)
     }
 
+    /// The proof of each bound with a runtime witness the associated type `associated` declares,
+    /// at `arguments`.
+    pub(in crate::resolve) fn associated_bound_proofs(
+        &self,
+        associated: DefId,
+        arguments: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        let proofs = ProofCx::of(self.resolver, self.typing_env, self.owner);
+        proofs
+            .associated_runtime_clauses(associated, arguments)
+            .into_iter()
+            .map(|(_, trait_ref, _)| proofs.selected_proof(trait_ref, span))
+            .collect()
+    }
+
     pub(in crate::resolve) fn prove(
         &self,
         trait_id: StdTrait,
