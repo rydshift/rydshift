@@ -282,13 +282,24 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         }
         let eq = self.eq_capability(selected, trait_ref.trait_id);
         let object_copy = self.object_copy(selected, span);
-        let (members, objects) = if expanding {
-            (
-                self.member_proofs(selected, span),
-                self.requirement_objects(selected, span),
-            )
+        // A proof carries the proofs of its members' bounds and of the methods of the objects its
+        // trait's methods reach where it is asked for, and the latter too where its type holds a
+        // closure, which a view of an iterator handed by a nested proof crosses them for.
+        let members = if expanding {
+            self.member_proofs(selected, span)
         } else {
-            (Vec::new(), Vec::new())
+            Vec::new()
+        };
+        let objects = if expanding
+            || selected
+                .self_ty()
+                .walk()
+                .filter_map(|part| part.as_type())
+                .any(|part| matches!(part.kind(), TyKind::Closure(..)))
+        {
+            self.requirement_objects(selected, span)
+        } else {
+            Vec::new()
         };
         Proof {
             trait_ref,
