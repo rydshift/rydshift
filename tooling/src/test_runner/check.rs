@@ -7,7 +7,7 @@ use std::path::Path;
 use rydshift_ir::plugin::conformance::CheckReport;
 
 use super::arguments::RunnerError;
-use super::process::{BUILD_TIMEOUT, BackEnd, process_failure, run_command};
+use super::process::{BackEnd, CHECK_TIMEOUT, process_failure, run_command};
 use super::published::Variant;
 
 /// What the back end checks of a build: the crate it is of, and the modules, each with its
@@ -51,8 +51,7 @@ pub(super) fn check(
         command.args(["--binary", binary]);
     }
     command.args(variant.conformance_arguments());
-    // The check compiles the whole output, which grows with the suite, as a build does.
-    let ran = run_command(command, root, BUILD_TIMEOUT, verbose)?;
+    let ran = run_command(command, root, CHECK_TIMEOUT, verbose)?;
     if !ran.status.success() || ran.timed_out {
         return Ok(CheckReport {
             global: vec![format!(
