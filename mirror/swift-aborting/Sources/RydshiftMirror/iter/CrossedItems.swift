@@ -122,11 +122,14 @@ extension CrossedIter: CrossingSource {
 
 extension Iter {
     /// This iterator, each item crossed to the other side of a generic call by `toward` as it is
-    /// given, and back by `back` where it is handed back.
+    /// given, and back by `back` where it is handed back: as the code the view is handed to
+    /// crosses an item it holds alone, as one a bound's witness drops.
     public func crossedItems<Other>(
         _ toward: @escaping (Item) -> Other, _ back: @escaping (Other) -> Item
     ) -> Iter<Other> {
-        CrossedIter(self, toward, back)
+        CrossedViews.register(Item.self, Other.self, toward)
+        CrossedViews.register(Other.self, Item.self, back)
+        return CrossedIter(self, toward, back)
     }
 
     /// The iterator this one, which `crossedItems` made, is the crossing of, as the side that
