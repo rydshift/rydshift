@@ -119,4 +119,13 @@ describe("a runtime hasher's record", () => {
 		expect(object.finish()).toBe(direct.finish());
 		expect(held.finish()).toBe(direct.finish());
 	});
+	// An object of a trait whose supertrait `Hasher` is holds its record by the trait's name.
+	it("hashes through the Hasher record an object of a subtrait holds by name", () => {
+		const direct = new DefaultHasher();
+		direct.writeU32(7);
+		const held = new DefaultHasher();
+		const object = dynamic({ data: held, vtable: { Mixer: {}, Hasher: record } });
+		object.writeU32(7);
+		expect(object.finish()).toBe(direct.finish());
+	});
 });

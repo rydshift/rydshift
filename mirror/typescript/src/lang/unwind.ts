@@ -5,6 +5,7 @@ import type { Formatter } from "../fmt/fmt.ts";
 import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import type { Result } from "../result/index.ts";
 import { COPY_KEY, DROP_GLUE } from "./dyn.ts";
+import type { PLACED } from "./dyn-places.ts";
 import { calledOnce } from "./called-once.ts";
 import type { Location } from "./location.ts";
 import { panic, type PanicHookInfo, type PanicPayload, RustPanic } from "./panic.ts";
@@ -26,7 +27,7 @@ export interface PayloadIdentities {
 export interface PayloadObject {
 	readonly layout?: SortLayout | undefined;
 	readonly data: unknown;
-	readonly vtable: { readonly typeId: string; readonly Any: { readonly typeId: string }; readonly [DROP_GLUE]?: (data: never) => unknown; readonly [COPY_KEY]?: string };
+	readonly vtable: { readonly typeId: string; readonly Any: { readonly typeId: string }; readonly [DROP_GLUE]?: (data: never) => unknown; readonly [COPY_KEY]?: string; readonly [PLACED]?: boolean };
 }
 
 function object(data: unknown, typeId: string, layout?: SortLayout, drop?: (data: never) => unknown): PayloadObject {

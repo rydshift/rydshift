@@ -30,6 +30,7 @@ export {
   objectPartialEq,
   objectPartialOrd,
 } from "../dyn-records.ts";
+export { field, lent, place, PLACED, viewed } from "../dyn-places.ts";
 export { objectBuildHasher } from "../../hash/build.ts";
 export { objectHasher } from "../../hash/forwarding.ts";
 export { textError, textErrorLayout } from "../text-error.ts";

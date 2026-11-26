@@ -317,7 +317,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.mutable_target(&bound.trait_ref.self_ty)),
                 optional: false,
             }];
-            let mut values = vec![js.member(js.ident(writer), DynField::Data.as_str())];
+            // Each method takes the writer by `&mut`, and is handed a place of it.
+            let mut values = vec![self.object_place(js.ident(writer))];
             if let Some(operand) = operand {
                 params.push(JsParam {
                     name: "operand".to_string(),

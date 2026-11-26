@@ -83,6 +83,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 layout: bound.layouts,
                                 owned: Some(source),
                                 copy: bound.object_copy.as_deref(),
+                                lent: None,
                             },
                             span,
                         )

@@ -230,8 +230,8 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// What the runtime keeps on a vtable beside the trait's members: the glue that drops the
-    /// value, on a trait object that owns one with drop glue, and the key its object crosses a
-    /// worker's message by.
+    /// value, on a trait object that owns one with drop glue, the key its object crosses a
+    /// worker's message by, and the mark of a value a `&mut` reaches through a `Ref`.
     pub(super) fn dyn_runtime_members(&self) -> TSType<'a> {
         self.js.ty_literal(vec![
             self.js.optional_computed_method_signature(
@@ -246,6 +246,10 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.optional_computed_property_signature(
                 self.runtime_member(RuntimeValue::Dyn, DynDrop::CopyKey.as_str()),
                 self.js.ty_string(),
+            ),
+            self.js.optional_computed_property_signature(
+                self.runtime_member(RuntimeValue::Dyn, DynDrop::Placed.as_str()),
+                self.js.ty_boolean(),
             ),
         ])
     }

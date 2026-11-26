@@ -7,6 +7,7 @@ import { some } from "../option/option.ts";
 import { type Ref, ref } from "./ref.ts";
 import { dropRc, Rc } from "../rc/rc.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
+import type { PLACED } from "./dyn-places.ts";
 
 interface FormatRecord {
   fmt(value: unknown, formatter: Formatter): unknown;
@@ -119,6 +120,7 @@ export interface ErrorVtable
   readonly Error: ErrorRecord;
   readonly [DROP_GLUE]?: (data: never) => unknown;
   readonly [COPY_KEY]?: string;
+  readonly [PLACED]?: boolean;
 }
 
 interface Owning {

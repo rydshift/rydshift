@@ -373,7 +373,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     optional: false,
                 }))
                 .collect();
-                let values = std::iter::once(js.member(js.ident(reader), DynField::Data.as_str()))
+                // Each method takes the reader by `&mut`, and is handed a place of it.
+                let values = std::iter::once(self.object_place(js.ident(reader)))
                     .chain(operands.iter().map(|name| js.ident(name)));
                 (
                     method.as_str().to_string(),
@@ -399,7 +400,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }))
             .collect();
             let values = [
-                js.member(js.ident(reader), DynField::Data.as_str()),
+                self.object_place(js.ident(reader)),
                 js.ident("buf"),
                 js.ident("cursor"),
             ];

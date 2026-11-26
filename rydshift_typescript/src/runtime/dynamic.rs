@@ -24,6 +24,9 @@ pub enum DynDrop {
     Glue,
     /// The runtime's symbol a vtable keys the key of its object's copy by.
     CopyKey,
+    /// The runtime's symbol a vtable is marked by where its object's value is one a `&mut`
+    /// reaches through a `Ref`.
+    Placed,
     /// The runtime function that runs that glue.
     Run,
 }
@@ -34,6 +37,7 @@ impl DynDrop {
             // A symbol, so no member named by a trait can be it.
             Self::Glue => "DROP_GLUE",
             Self::CopyKey => "COPY_KEY",
+            Self::Placed => "PLACED",
             Self::Run => "drop",
         }
     }
@@ -249,6 +253,15 @@ pub enum DynMade {
     TextError,
     /// What registers the layout a text error a worker's message copies keeps.
     TextErrorLayout,
+    /// An object made of a `&mut` of its value, whose data is read and written through it.
+    Lent,
+    /// The object a struct's unsized last field holds, whose data is read and written in the
+    /// struct.
+    Field,
+    /// An object upcast, whose data is read and written in the object it views.
+    Viewed,
+    /// What a method that takes an object's value by `&mut` is handed.
+    Place,
 }
 
 impl DynMade {
@@ -256,6 +269,10 @@ impl DynMade {
         match self {
             Self::TextError => "textError",
             Self::TextErrorLayout => "textErrorLayout",
+            Self::Lent => "lent",
+            Self::Field => "field",
+            Self::Viewed => "viewed",
+            Self::Place => "place",
         }
     }
 }

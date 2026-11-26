@@ -37,10 +37,13 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(step) = steps.last() {
             holder = js.member(holder, &self.vtable_member(*step, span)?);
         }
-        let called = js.call(
-            js.member(holder, method.as_str()),
-            [js.member(js.ident(object), DynField::Data.as_str())],
-        );
+        // Lent, the method takes the value by `&mut`, and is handed a place of it.
+        let data = if lent {
+            self.object_place(js.ident(object))
+        } else {
+            js.member(js.ident(object), DynField::Data.as_str())
+        };
+        let called = js.call(js.member(holder, method.as_str()), [data]);
         let borrowed = Type::Reference {
             mutable: lent,
             pointee: Box::new(bound.trait_ref.self_ty.clone()),
@@ -76,10 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let called = js.call(
             js.member(holder, method.as_str()),
-            [
-                js.member(js.ident(object), DynField::Data.as_str()),
-                js.ident(right),
-            ],
+            [self.object_place(js.ident(object)), js.ident(right)],
         );
         let target = Type::Reference {
             mutable: true,
@@ -257,7 +257,17 @@ impl<'a> TsCodegen<'_, 'a> {
             if let Some(step) = steps.last() {
                 holder = js.member(holder, &self.vtable_member(*step, span)?);
             }
-            let arguments: Vec<_> = std::iter::once(js.member(receiver(), DynField::Data.as_str()))
+            // A method that takes the value by `&mut` is handed a place of it where the vtable
+            // says a `&mut` of it is one.
+            let data = if matches!(
+                method.params.first(),
+                Some(Type::Reference { mutable: true, .. })
+            ) {
+                self.object_place(receiver())
+            } else {
+                js.member(receiver(), DynField::Data.as_str())
+            };
+            let arguments: Vec<_> = std::iter::once(data)
                 .chain(params.iter().skip(1).map(|param| js.ident(&param.name)))
                 .collect();
             let output = self.compile_type(&substitute_trait_type(

@@ -96,9 +96,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ];
             records.extend(extension.map(|principal| self.js.member(vtable(), principal.as_str())));
             let record = self.object_members(records);
-            let data = self
-                .js
-                .member(self.js.ident(&object), DynField::Data.as_str());
+            // Stepping takes the iterator by `&mut`, and is handed a place of it.
+            let data = self.object_place(self.js.ident(&object));
             return self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
@@ -139,9 +138,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 _ => records.push(self.js.object_of_spreads(extensions)),
             }
             let record = self.object_members(records);
-            let data = self
-                .js
-                .member(self.js.ident(&object), DynField::Data.as_str());
+            // Stepping takes the iterator by `&mut`, and is handed a place of it.
+            let data = self.object_place(self.js.ident(&object));
             return self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,
@@ -166,9 +164,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 .js
                 .member(self.js.ident(&object), DynField::Vtable.as_str());
             let record = self.object_members(vec![self.js.member(vtable, &member)]);
-            let data = self
-                .js
-                .member(self.js.ident(&object), DynField::Data.as_str());
+            // Stepping takes the iterator by `&mut`, and is handed a place of it.
+            let data = self.object_place(self.js.ident(&object));
             return self.js.call(
                 self.runtime_member(
                     RuntimeValue::Iter,

@@ -6,7 +6,6 @@ use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -14,12 +13,10 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::host::functions::plain_function;
 use super::super::host::worker::spawned;
-use super::super::js::Param as JsParam;
-use super::super::runtime::dynamic::{DynDrop, DynField};
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
 use super::super::runtime::iterator::IteratorMethod;
-use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::{RuntimeType, RuntimeValue};
 
 pub(crate) mod copies;
 mod text_errors;
@@ -33,6 +30,8 @@ pub(crate) struct MadeObject<'p> {
     pub(crate) layout: Option<LayoutSite>,
     pub(crate) owned: Option<&'p Type>,
     pub(crate) copy: Option<&'p ObjectCopy>,
+    /// What the object is made of a `&mut` of, where it is.
+    pub(crate) lent: Option<&'p Type>,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -57,7 +56,6 @@ impl<'a> TsCodegen<'_, 'a> {
             if !seen.contains(&trait_id) {
                 seen.push(trait_id);
                 let record = self.trait_record(supertrait, span)?;
-                let record = self.through_place(proof, supertrait, record);
                 keyed.push((
                     self.vtable_member(trait_id, span)?,
                     self.borrowed_iterator_record(record, trait_id, borrowed_iterator),
@@ -66,76 +64,6 @@ impl<'a> TsCodegen<'_, 'a> {
             self.object_supertrait_records(supertrait, span, borrowed_iterator, seen, keyed)?;
         }
         Some(())
-    }
-
-    /// `record`, of the supertrait `supertrait` of the object `proof` proves: where the object's
-    /// trait takes its value by `&mut` and the value is one a mutable borrow holds as a reference
-    /// object, the object holds that place, and the record of `Deref`, `Index` or `Borrow`, which
-    /// takes the value by `&self`, reads the value out of it.
-    fn through_place(
-        &self,
-        proof: &Proof,
-        supertrait: &Proof,
-        record: JsExpression<'a>,
-    ) -> JsExpression<'a> {
-        let js = &self.js;
-        let pair = (proof.trait_ref.trait_id, supertrait.trait_ref.trait_id);
-        let member = if pair
-            == (
-                TraitId::Std(StdTrait::DerefMut),
-                TraitId::Std(StdTrait::Deref),
-            ) {
-            "deref"
-        } else if pair
-            == (
-                TraitId::Std(StdTrait::IndexMut),
-                TraitId::Std(StdTrait::Index),
-            )
-        {
-            "index"
-        } else if pair
-            == (
-                TraitId::Std(StdTrait::View(ViewTrait::BorrowMut)),
-                TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
-            )
-        {
-            "borrow"
-        } else {
-            return record;
-        };
-        let held = &proof.trait_ref.self_ty;
-        if !self.reference_is_boxed(held) {
-            return record;
-        }
-        let name = self.temp("vt");
-        self.push(js.let_decl(&name, None, Some(record), true));
-        let place = self.temp("place");
-        let index = self.temp("index");
-        let mut params = vec![JsParam {
-            name: place.clone(),
-            ty: Some(
-                self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(held)]),
-            ),
-            optional: false,
-        }];
-        let mut values = vec![js.member(js.ident(&place), ReferenceField::Value.as_str())];
-        if member == "index" {
-            let indexed = supertrait
-                .trait_ref
-                .types()
-                .next()
-                .map(|argument| self.compile_type(argument));
-            params.push(JsParam {
-                name: index.clone(),
-                ty: indexed,
-                optional: false,
-            });
-            values.push(js.ident(&index));
-        }
-        js.object([(
-            member.to_owned(),
-            js.arrow_expr(params, js.call(js.member(js.ident(&name), member), values)),
-        )])
     }
 
     /// `operand` coerced by `kind` to the type of `expression`.
@@ -155,6 +83,13 @@ impl<'a> TsCodegen<'_, 'a> {
             copy,
         } = kind
         {
+            let lent = match &operand.ty {
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                } => Some(pointee.as_ref()),
+                _ => None,
+            };
             return self.trait_object(
                 value,
                 MadeObject {
@@ -163,6 +98,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     layout: Some(*layout),
                     owned: owned.as_ref(),
                     copy: copy.as_deref(),
+                    lent,
                 },
                 expression.span,
             );
@@ -260,6 +196,7 @@ impl<'a> TsCodegen<'_, 'a> {
             layout,
             owned,
             copy,
+            lent,
         } = made;
         let key = copy.map(|copy| self.object_copy_key(&made, copy, span));
         let layout = self
@@ -267,18 +204,17 @@ impl<'a> TsCodegen<'_, 'a> {
             .into_iter()
             .next()
             .unwrap_or_else(|| self.js.undefined());
-        // Each method of `fmt::Write` takes its writer by `&mut`: an object that owns a value
-        // whose `&mut` is a holder of it holds the value in one.
-        let data = if trait_id == TraitId::Std(StdTrait::FmtWrite)
-            && owned.is_some_and(|owned| self.reference_is_boxed(owned))
-        {
-            self.js.call(self.runtime(RuntimeValue::CellRef), [data])
-        } else {
-            data
-        };
         let Some(vtable) = self.object_vtable(trait_id, proof, owned, key.as_deref(), span) else {
             return self.js.undefined();
         };
+        // A `&mut` of a value a `Ref` reaches is that `Ref`: the object reads and writes its
+        // value through it.
+        if lent.is_some_and(|pointee| self.reference_is_boxed(pointee)) {
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Dyn, DynMade::Lent.as_str()),
+                [data, layout, vtable],
+            );
+        }
         self.js.object([
             (DynField::Data.as_str().to_string(), data),
             (DynField::Layout.as_str().to_string(), layout),
@@ -313,6 +249,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.string(key),
             )
         });
+        // A method that takes a value a `&mut` reaches through a `Ref` by `&mut` is handed a
+        // place of the object's data.
+        let placed = self.reference_is_boxed(&proof.trait_ref.self_ty).then(|| {
+            (
+                self.runtime_member(RuntimeValue::Dyn, DynDrop::Placed.as_str()),
+                self.js.bool(true),
+            )
+        });
         // An object no call reaches into has no record: its vtable holds the drop glue.
         if let TraitId::Std(held) = trait_id
             && held.object_only_holds()
@@ -336,7 +280,7 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.js.object_with_computed(
             Some(self.js.ident(&record_name)),
             keyed,
-            glue.into_iter().chain(copied),
+            glue.into_iter().chain(copied).chain(placed),
         ))
     }
 
@@ -402,26 +346,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 &target,
             )
         });
-        self.js.object([
-            (
-                DynField::Data.as_str().to_string(),
-                self.js
-                    .member(self.js.ident(&object_name), DynField::Data.as_str()),
-            ),
-            (
-                DynField::Layout.as_str().to_string(),
-                self.js
-                    .member(self.js.ident(&object_name), DynField::Layout.as_str()),
-            ),
-            (
-                DynField::Vtable.as_str().to_string(),
+        // The upcast's data is the source's, which a method that takes it by `&mut` writes.
+        self.js.call(
+            self.runtime_member(RuntimeValue::Dyn, DynMade::Viewed.as_str()),
+            [
+                self.js.ident(&object_name),
                 self.js.object_of_spreads(
                     std::iter::once(source_vtable)
                         .chain(target_record)
                         .collect(),
                 ),
-            ),
-        ])
+            ],
+        )
     }
 }
 

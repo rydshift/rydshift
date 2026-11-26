@@ -106,11 +106,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let receiver = self.js.call(self.runtime(RuntimeValue::Deref), [receiver]);
         let object = self.spill("dyn", receiver, held_ty);
-        let mut call_arguments = vec![
-            self.js
-                .member(self.js.ident(&object), DynField::Data.as_str()),
-        ];
-        call_arguments.extend(values);
+        let mut call_arguments = Vec::new();
         let mut holder = self
             .js
             .member(self.js.ident(&object), DynField::Vtable.as_str());
@@ -141,6 +137,22 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(declaring) = declaring else {
             return self.rejected(span, "rydshift: a trait object's method of no trait");
         };
+        // A method that takes the value by `&mut` is handed a place of it where the vtable says
+        // a `&mut` of it is one.
+        let by_mutable_reference = declaring.methods.iter().any(|declared| {
+            declared.symbol == method
+                && matches!(
+                    declared.params.first(),
+                    Some(Type::Reference { mutable: true, .. })
+                )
+        });
+        call_arguments.push(if by_mutable_reference {
+            self.object_place(self.js.ident(&object))
+        } else {
+            self.js
+                .member(self.js.ident(&object), DynField::Data.as_str())
+        });
+        call_arguments.extend(values);
         let tracked = declaring.methods.iter().any(|declared| {
             declared.symbol == method && declared.caller == RequirementCaller::Tracked
         });

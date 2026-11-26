@@ -1,4 +1,5 @@
 import { Hasher } from "./hash.ts";
+import { place } from "../lang/dyn-places.ts";
 import type { Slice } from "../vec/indexing.ts";
 
 /** How the program holds an `isize` or a `usize`, made from its 64 bits. */
@@ -201,32 +202,43 @@ export function ofWide<T>(target: T, record: HasherRecord<T, bigint>): Hasher {
 	return new ForwardingHasher(target, record, BIGINTS);
 }
 
-interface DynamicHasher<P extends number | bigint> {
+interface DynamicHasher {
 	readonly data: unknown;
-	readonly vtable: HasherRecord<unknown, P>;
+	readonly vtable: unknown;
 }
 
-function isDynamicHasher<P extends number | bigint>(
-	value: unknown,
-): value is DynamicHasher<P> {
-	if (
-		typeof value !== "object" || value === null || !("data" in value) ||
-		!("vtable" in value)
-	) return false;
-	const record = value.vtable;
+function isHasherRecord<P extends number | bigint>(
+	record: unknown,
+): record is HasherRecord<unknown, P> {
 	return typeof record === "object" && record !== null && "write" in record &&
 		typeof record.write === "function" &&
 		"finish" in record && typeof record.finish === "function";
+}
+
+/**
+ * The record of `Hasher` `vtable` holds: the vtable itself, of a `dyn Hasher`, or its member of
+ * the trait's name, of an object of a trait whose supertrait `Hasher` is.
+ */
+function hasherRecord<P extends number | bigint>(
+	vtable: unknown,
+): HasherRecord<unknown, P> | undefined {
+	if (isHasherRecord<P>(vtable)) return vtable;
+	if (typeof vtable === "object" && vtable !== null && "Hasher" in vtable && isHasherRecord<P>(vtable.Hasher)) {
+		return vtable.Hasher;
+	}
+	return undefined;
 }
 
 function dynamicWith<P extends number | bigint>(
 	value: unknown,
 	pointer: PointerSized<P>,
 ): Hasher {
-	if (!isDynamicHasher<P>(value)) {
-		throw new Error("rydshift: a dynamic hasher has no Hasher vtable");
+	if (typeof value !== "object" || value === null || !("data" in value) || !("vtable" in value)) {
+		throw new Error("rydshift: a dynamic hasher is no trait object");
 	}
-	return new ForwardingHasher(value.data, value.vtable, pointer);
+	const record = hasherRecord<P>(value.vtable);
+	if (record === undefined) throw new Error("rydshift: a dynamic hasher has no Hasher vtable");
+	return new ForwardingHasher(value, objectHasher<DynamicHasher, P>(() => record), pointer);
 }
 
 /** A `dyn Hasher` as the runtime's hasher. */
@@ -264,70 +276,71 @@ class RecordHasher<T, P extends number | bigint> extends Hasher {
  * record `held` reaches in its vtable, and one the value's impl leaves out is Rust's default for
  * that impl.
  */
-export function objectHasher<Object extends { data: unknown }, P extends number | bigint>(
+export function objectHasher<Object extends { readonly data: unknown; readonly vtable: unknown }, P extends number | bigint>(
 	held: (object: Object) => HasherRecord<unknown, P>,
 ): HasherRecord<Object, P> {
-	const defaults = (object: Object): Hasher => new RecordHasher(object.data, held(object));
+	const defaults = (object: Object): Hasher => new RecordHasher(place(object), held(object));
 	return {
-		write: (object, bytes) => held(object).write(object.data, bytes),
+		write: (object, bytes) => held(object).write(place(object), bytes),
 		finish: (object) => held(object).finish(object.data),
+		// Each method that takes the hasher by `&mut` is handed a place of it.
 		writeU8(object, value) {
 			const record = held(object);
-			return record.writeU8 ? record.writeU8(object.data, value) : defaults(object).writeU8(value);
+			return record.writeU8 ? record.writeU8(place(object), value) : defaults(object).writeU8(value);
 		},
 		writeU16(object, value) {
 			const record = held(object);
-			return record.writeU16 ? record.writeU16(object.data, value) : defaults(object).writeU16(value);
+			return record.writeU16 ? record.writeU16(place(object), value) : defaults(object).writeU16(value);
 		},
 		writeU32(object, value) {
 			const record = held(object);
-			return record.writeU32 ? record.writeU32(object.data, value) : defaults(object).writeU32(value);
+			return record.writeU32 ? record.writeU32(place(object), value) : defaults(object).writeU32(value);
 		},
 		writeU64(object, value) {
 			const record = held(object);
-			return record.writeU64 ? record.writeU64(object.data, value) : defaults(object).writeU64(value);
+			return record.writeU64 ? record.writeU64(place(object), value) : defaults(object).writeU64(value);
 		},
 		writeU128(object, value) {
 			const record = held(object);
-			return record.writeU128 ? record.writeU128(object.data, value) : defaults(object).writeU128(value);
+			return record.writeU128 ? record.writeU128(place(object), value) : defaults(object).writeU128(value);
 		},
 		writeUsize(object, value) {
 			const record = held(object);
-			return record.writeUsize ? record.writeUsize(object.data, value) : defaults(object).writeUsize(value);
+			return record.writeUsize ? record.writeUsize(place(object), value) : defaults(object).writeUsize(value);
 		},
 		writeI8(object, value) {
 			const record = held(object);
-			return record.writeI8 ? record.writeI8(object.data, value) : defaults(object).writeI8(value);
+			return record.writeI8 ? record.writeI8(place(object), value) : defaults(object).writeI8(value);
 		},
 		writeI16(object, value) {
 			const record = held(object);
-			return record.writeI16 ? record.writeI16(object.data, value) : defaults(object).writeI16(value);
+			return record.writeI16 ? record.writeI16(place(object), value) : defaults(object).writeI16(value);
 		},
 		writeI32(object, value) {
 			const record = held(object);
-			return record.writeI32 ? record.writeI32(object.data, value) : defaults(object).writeI32(value);
+			return record.writeI32 ? record.writeI32(place(object), value) : defaults(object).writeI32(value);
 		},
 		writeI64(object, value) {
 			const record = held(object);
-			return record.writeI64 ? record.writeI64(object.data, value) : defaults(object).writeI64(value);
+			return record.writeI64 ? record.writeI64(place(object), value) : defaults(object).writeI64(value);
 		},
 		writeI128(object, value) {
 			const record = held(object);
-			return record.writeI128 ? record.writeI128(object.data, value) : defaults(object).writeI128(value);
+			return record.writeI128 ? record.writeI128(place(object), value) : defaults(object).writeI128(value);
 		},
 		writeIsize(object, value) {
 			const record = held(object);
-			return record.writeIsize ? record.writeIsize(object.data, value) : defaults(object).writeIsize(value);
+			return record.writeIsize ? record.writeIsize(place(object), value) : defaults(object).writeIsize(value);
 		},
 		writeLengthPrefix(object, length) {
 			const record = held(object);
 			return record.writeLengthPrefix
-				? record.writeLengthPrefix(object.data, length)
+				? record.writeLengthPrefix(place(object), length)
 				: defaults(object).writeLengthPrefix(Number(length));
 		},
 		writeStr(object, value) {
 			const record = held(object);
-			return record.writeStr ? record.writeStr(object.data, value) : defaults(object).writeStr(value);
+			return record.writeStr ? record.writeStr(place(object), value) : defaults(object).writeStr(value);
 		},
 	};
 }

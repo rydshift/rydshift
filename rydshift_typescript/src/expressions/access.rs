@@ -7,7 +7,7 @@ use rydshift_ir::symbol::{CallerLocation, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::DynField;
+use super::super::runtime::dynamic::{DynField, DynMade};
 use super::super::runtime::javascript::std_field_member;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::vec::VecMethod;
@@ -92,21 +92,30 @@ impl<'a> TsCodegen<'_, 'a> {
         if *field_ty != unsized_field {
             return js.member(js.member(base, DynField::Data.as_str()), key);
         }
+        // The field's object reads and writes its data in the struct, so a method that takes it
+        // by `&mut` writes the struct's field.
         let pair = self.spill("held", base, base_ty);
-        js.object([
-            (
-                DynField::Data.as_str().to_string(),
-                js.member(js.member(js.ident(&pair), DynField::Data.as_str()), key),
-            ),
-            (
-                DynField::Layout.as_str().to_string(),
-                js.member(js.ident(&pair), DynField::Layout.as_str()),
-            ),
-            (
-                DynField::Vtable.as_str().to_string(),
-                js.member(js.ident(&pair), DynField::Vtable.as_str()),
-            ),
-        ])
+        let key = key.parse::<u32>().map_or_else(
+            |_| js.string(key),
+            |position| js.number(f64::from(position)),
+        );
+        js.call(
+            self.runtime_member(RuntimeValue::Dyn, DynMade::Field.as_str()),
+            [
+                js.member(js.ident(&pair), DynField::Data.as_str()),
+                key,
+                js.ident(&pair),
+            ],
+        )
+    }
+
+    /// What a method that takes the value of `object`, a trait object, by `&mut` is handed: a
+    /// place of its data where its vtable says a `&mut` of the value is one, the data otherwise.
+    pub(crate) fn object_place(&self, object: JsExpression<'a>) -> JsExpression<'a> {
+        self.js.call(
+            self.runtime_member(RuntimeValue::Dyn, DynMade::Place.as_str()),
+            [object],
+        )
     }
 
     /// `holder`, what `field_holder` gives for a value of `base_ty`, held in a binding of the

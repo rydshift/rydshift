@@ -101,7 +101,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             RuntimeValue::Iter,
                             IteratorMethod::from_record(self.program.integers).as_str(),
                         ),
-                        [self.js.member(object(), DynField::Data.as_str()), record],
+                        [self.object_place(object()), record],
                     );
                     self.js.call(
                         self.runtime_member(RuntimeValue::Iter, method.as_str()),

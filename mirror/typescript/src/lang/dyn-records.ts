@@ -3,6 +3,7 @@
 // holds, so a method the value's type does not override is the trait's default for that type.
 import { greaterOrEqual, greaterThan, lessOrEqual, lessThan, notEqual } from "../cmp/cmp.ts";
 import type { Dyn } from "./index.ts";
+import { place } from "./dyn-places.ts";
 import type { Location } from "./location.ts";
 import type { PartialEq, PartialOrd } from "./traits.ts";
 
@@ -36,7 +37,7 @@ export function objectDeref<Object extends Dyn<unknown>, Target>(
 export function objectDerefMut<Object extends Dyn<unknown>, Target>(
   held: Held<Object, { derefMut(value: unknown): Target }>,
 ): { derefMut(value: Object): Target } {
-  return { derefMut: (object) => held(object).derefMut(object.data) };
+  return { derefMut: (object) => held(object).derefMut(place(object)) };
 }
 
 export function objectIndex<Object extends Dyn<unknown>, Index, Output>(
@@ -48,5 +49,5 @@ export function objectIndex<Object extends Dyn<unknown>, Index, Output>(
 export function objectIndexMut<Object extends Dyn<unknown>, Index, Output>(
   held: Held<Object, { indexMut(left: unknown, right: Index, at?: Location): Output }>,
 ): { indexMut(left: Object, right: Index, at?: Location): Output } {
-  return { indexMut: (object, right, at) => held(object).indexMut(object.data, right, at) };
+  return { indexMut: (object, right, at) => held(object).indexMut(place(object), right, at) };
 }
