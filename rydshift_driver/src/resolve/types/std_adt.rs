@@ -448,7 +448,9 @@ impl<'tcx> Resolver<'tcx> {
                 StdAssociatedType::parse(tcx.item_name(*item).as_str())
                     == Some(StdAssociatedType::IntoIter)
             })?;
-        let projection = Ty::new_projection(tcx, IsRigid::No, made, [iterable]);
+        // An `impl Trait` in it is proved by the type it hides, which normalization never reveals
+        // where analysis left it rigid.
+        let projection = Ty::new_projection(tcx, IsRigid::No, made, [reveal_opaque(tcx, iterable)]);
         tcx.try_normalize_erasing_regions(self.typing_env(), Unnormalized::new_wip(projection))
             .ok()
     }
@@ -469,7 +471,8 @@ impl<'tcx> Resolver<'tcx> {
             self.error(span, "rydshift: `ToOwned` has no `Owned`");
             return Type::Never;
         };
-        let projection = Ty::new_projection(tcx, IsRigid::No, owned, [borrowed]);
+        let projection =
+            Ty::new_projection(tcx, IsRigid::No, owned, [reveal_opaque(tcx, borrowed)]);
         let normalized = tcx
             .try_normalize_erasing_regions(self.typing_env(), Unnormalized::new_wip(projection))
             .unwrap_or(projection);
