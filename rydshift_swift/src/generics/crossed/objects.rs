@@ -10,6 +10,7 @@ use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::remade::named_bound;
 use super::{CROSSING, Held, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::generics::callables::callable;
@@ -65,17 +66,6 @@ impl Lowering<'_, '_> {
             | Type::Std(..)
             | Type::Host(_) => None,
         };
-        let vacant = proved.map_or_else(Vec::new, |entry| {
-            entry
-                .methods
-                .iter()
-                .filter(|method| method.proofs.is_none())
-                .map(|method| method.method)
-                .collect()
-        });
-        let crossing = self
-            .module
-            .crossed_object(symbol, Bounded::Slotted(vacant), span)?;
         let mut members = Vec::new();
         for associated in &shape.associated {
             let Some(member) = associated.fixed(object) else {
@@ -87,6 +77,23 @@ impl Lowering<'_, '_> {
             };
             members.push((associated.name.clone(), member.clone()));
         }
+        // A method whose bounds the body cannot prove is vacant, but for one met by the `Owning`
+        // the caller holds (`remade.rs`).
+        let mut vacant = Vec::new();
+        let mut remade = Vec::new();
+        for method in proved.iter().flat_map(|entry| &entry.methods) {
+            if method.proofs.is_some() {
+                continue;
+            }
+            if self.remade_method(method.method, &members, instantiation, span)? {
+                remade.push(method.method);
+            } else {
+                vacant.push(method.method);
+            }
+        }
+        let crossing = self
+            .module
+            .crossed_object(symbol, Bounded::Slotted(vacant), span)?;
         let mut reached = Vec::new();
         let mut originals = Vec::new();
         for (_, member) in &members {
@@ -127,7 +134,11 @@ impl Lowering<'_, '_> {
         let (from, to) = self.sides(declared, instantiation, toward, span)?;
         reached.extend(originals);
         for slot in &crossing.slots {
-            reached.push(self.slot_type(slot, proved, &members, instantiation, toward, span)?);
+            reached.push(if remade.contains(&slot.method) {
+                self.remade_slot(slot, &members, instantiation, toward, span)?
+            } else {
+                self.slot_type(slot, proved, &members, instantiation, toward, span)?
+            });
         }
         let made = SwiftExpression::TypeName(SwiftType::Named {
             path: crossing.path.clone(),
@@ -155,6 +166,26 @@ impl Lowering<'_, '_> {
     /// and the slot is what a call of the method there hands; toward the caller, it is the
     /// callee's, whose members the bound names as `members` are, and the slot is what a call of
     /// generic code hands for a bound of the same type.
+    /// The type of `slot`, of a method met by the `Owning` the caller holds (`remade.rs`).
+    fn remade_slot(
+        &mut self,
+        slot: &Slot,
+        members: &[(String, Type)],
+        instantiation: &Instantiation,
+        toward: Toward,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        match &slot.kind {
+            SlotKind::Witness { bound, .. } => {
+                self.remade_witness(&named_bound(bound, members), instantiation, toward, span)
+            }
+            SlotKind::Glue { .. } => {
+                self.module.error(span, UNPROVED);
+                None
+            }
+        }
+    }
+
     fn slot_type(
         &mut self,
         slot: &Slot,

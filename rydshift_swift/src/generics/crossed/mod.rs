@@ -19,6 +19,7 @@ mod lent;
 pub(crate) mod made;
 mod objects;
 mod placed;
+mod remade;
 mod shared;
 mod sides;
 mod stand_ins;
