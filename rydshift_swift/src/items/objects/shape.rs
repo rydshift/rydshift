@@ -23,6 +23,7 @@ use crate::witnesses::associated::copied;
 
 mod inherited;
 pub(crate) use inherited::inherited_object;
+mod bound_items;
 mod bounds;
 mod fixed;
 mod reached;
@@ -128,11 +129,16 @@ impl Formatted {
 }
 
 /// What an associated type of a trait object's protocol stands for: a type parameter of the
-/// trait, at its position among them, or an associated type of it.
+/// trait, at its position among them, an associated type of it, or an associated type of a bound
+/// it declares on one of those, which a method of its vtable names (`shape/bound_items.rs`).
 #[derive(Clone, PartialEq, Eq)]
 pub(crate) enum ObjectMember {
     Parameter(usize, GenericParamId),
     Associated(AssociatedTypeId),
+    BoundItem {
+        bound: TraitRef,
+        item: AssociatedTypeId,
+    },
 }
 
 /// A type parameter or associated type of a trait, which a trait object of it fixes: its protocol
@@ -150,14 +156,17 @@ pub(crate) struct ObjectAssociated {
 
 impl ObjectAssociated {
     /// The type `object` fixes it at.
-    pub(crate) fn fixed<'object>(&self, object: &'object TraitObject) -> Option<&'object Type> {
+    pub(crate) fn fixed(&self, object: &TraitObject) -> Option<Type> {
         match &self.id {
-            ObjectMember::Parameter(position, _) => object.types().nth(*position),
+            ObjectMember::Parameter(position, _) => object.types().nth(*position).cloned(),
             ObjectMember::Associated(id) => object
                 .associated
                 .iter()
                 .find(|(fixed, _)| fixed == id)
-                .map(|(_, ty)| ty),
+                .map(|(_, ty)| ty.clone()),
+            ObjectMember::BoundItem { bound, item } => {
+                bound_items::fixed_bound_item(&self.name, bound, item, object)
+            }
         }
     }
 }
@@ -455,7 +464,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 bounded,
             });
         }
-        Ok(ObjectShape {
+        let mut shape = ObjectShape {
             symbol,
             parameters,
             associated,
@@ -466,6 +475,11 @@ impl<'ir> SwiftCodegen<'ir> {
             errors,
             complete,
             callables,
-        })
+        };
+        let items = self.bound_items(&shape).ok_or(Internal(
+            "rydshift: an associated type of a bound a trait object's method names, without its bound",
+        ))?;
+        shape.associated.extend(items);
+        Ok(shape)
     }
 }

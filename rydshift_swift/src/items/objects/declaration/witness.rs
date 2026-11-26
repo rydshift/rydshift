@@ -107,6 +107,20 @@ impl<'ir> SwiftCodegen<'ir> {
                     ObjectMember::Parameter(..) | ObjectMember::Associated(_) => {
                         self.swift_type(&member, span)?
                     }
+                    // What the witness of the bound it is of gives.
+                    ObjectMember::BoundItem { .. } => {
+                        let (Some(bound_member), Some(item)) = (
+                            associated.witness_path.iter().rev().nth(1),
+                            associated.witness_path.last(),
+                        ) else {
+                            self.error(
+                                place,
+                                "rydshift: an associated type of a bound a trait object's method names, without its bound's witness",
+                            );
+                            return None;
+                        };
+                        SwiftType::named(bound_member, &[]).member(item, Vec::new())
+                    }
                 };
                 members.push(Declaration::TypeAlias {
                     name: associated.name.clone(),
@@ -161,7 +175,7 @@ impl<'ir> SwiftCodegen<'ir> {
             };
             // One the owner's trait takes as a parameter it erases is what the owner's protocol
             // writes, as its bound by this supertrait requires.
-            let erased = owner_member_index(owner, fixed)
+            let erased = owner_member_index(owner, &fixed)
                 .and_then(|index| owner.associated.get(index))
                 .and_then(|member| match &member.id {
                     ObjectMember::Parameter(_, parameter)
@@ -169,21 +183,23 @@ impl<'ir> SwiftCodegen<'ir> {
                     {
                         Some(parameter.clone())
                     }
-                    ObjectMember::Parameter(..) | ObjectMember::Associated(_) => None,
+                    ObjectMember::Parameter(..)
+                    | ObjectMember::Associated(_)
+                    | ObjectMember::BoundItem { .. } => None,
                 });
             let ty = match erased {
                 Some(parameter) => self
                     .in_trait_scope(owner, || self.swift_type(&Type::Parameter(parameter), span))?,
-                None => self.swift_type(fixed, span)?,
+                None => self.swift_type(&fixed, span)?,
             };
             members.push(Declaration::TypeAlias {
                 name: associated.name.clone(),
                 ty,
             });
             if associated.needs_drop {
-                let glue = match owner_associated(owner, fixed) {
+                let glue = match owner_associated(owner, &fixed) {
                     Some(index) => SwiftType::named(&associated_drop_generic(index), &[]),
-                    None => self.drop_glue_type(fixed, place)?,
+                    None => self.drop_glue_type(&fixed, place)?,
                 };
                 glues.push((associated.id.clone(), glue.clone()));
                 members.push(associated_drop_implementation(&associated.name, glue));

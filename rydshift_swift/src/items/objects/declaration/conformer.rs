@@ -110,7 +110,9 @@ impl<'ir> SwiftCodegen<'ir> {
                         self.swift_type(&Type::Parameter(parameter.clone()), Some(place))
                     })?
                 }
-                ObjectMember::Parameter(..) | ObjectMember::Associated(_) => associated
+                ObjectMember::Parameter(..)
+                | ObjectMember::Associated(_)
+                | ObjectMember::BoundItem { .. } => associated
                     .witness_path
                     .iter()
                     .fold(witness.clone(), |ty, member| ty.member(member, Vec::new())),

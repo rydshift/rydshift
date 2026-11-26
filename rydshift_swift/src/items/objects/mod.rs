@@ -155,7 +155,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            arguments.push(member(fixed)?);
+            arguments.push(member(&fixed)?);
         }
         let (mut path, name) = self.object_protocol_name(symbol, Some(span))?;
         path.push(name);
@@ -180,7 +180,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            arguments.push(self.swift_type(ty, span)?);
+            arguments.push(self.swift_type(&ty, span)?);
         }
         Some(arguments)
     }
@@ -210,7 +210,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            arguments.push(self.swift_type(ty, Some(span))?);
+            arguments.push(self.swift_type(&ty, Some(span))?);
         }
         for associated in open() {
             if !associated.needs_drop {
@@ -223,7 +223,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            arguments.push(self.drop_glue_type(ty, span)?);
+            arguments.push(self.drop_glue_type(&ty, span)?);
         }
         for bound in self.object_associated_bounds(shape)? {
             if !self.witnessed(bound.bound) {

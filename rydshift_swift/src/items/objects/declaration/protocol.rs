@@ -61,7 +61,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     let named = SwiftType::named(&associated.name, &[]);
                     // One the refining trait leaves as the supertrait's own is that member.
                     let inherited = matches!(
-                        (&associated.id, associated.fixed(&inherited_object)),
+                        (&associated.id, associated.fixed(&inherited_object).as_ref()),
                         (
                             ObjectMember::Associated(id),
                             Some(Type::Projection { trait_ref, associated: fixed }),
@@ -92,6 +92,21 @@ impl<'ir> SwiftCodegen<'ir> {
                 requirements: Vec::new(),
             })
             .collect::<Vec<_>>();
+        // An associated type of a bound a method names is what the bound's witness gives.
+        for associated in &shape.associated {
+            if let ObjectMember::BoundItem { .. } = associated.id
+                && let (Some(bound_member), Some(item)) = (
+                    associated.witness_path.iter().rev().nth(1),
+                    associated.witness_path.last(),
+                )
+            {
+                requirements.push(Requirement {
+                    left: SwiftType::named(bound_member, &[]).member(item, Vec::new()),
+                    relation: Relation::Same,
+                    right: SwiftType::named(&associated.name, &[]),
+                });
+            }
+        }
         let member_bounds = self.object_member_bounds(shape, opened)?;
         members.extend(self.member_bound_declarations(&member_bounds, place)?);
         for method in &shape.methods {

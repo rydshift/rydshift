@@ -100,8 +100,7 @@ impl SwiftCodegen<'_> {
                     .find(|member| {
                         member.id == ObjectMember::Associated(AssociatedTypeId::Std(name))
                     })
-                    .and_then(|member| member.fixed(object))
-                    .cloned(),
+                    .and_then(|member| member.fixed(object)),
             }
         };
         Some(HeldTypes {
