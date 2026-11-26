@@ -3,7 +3,7 @@
 //! associated type of the crate's whose bound fixes it, or a type with an impl of the crate's.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{GenericArgument, GenericParam, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::folded::{Folded, folded};
 use rydshift_ir::types::tried::standard_projection;
@@ -11,7 +11,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::given;
 use crate::SwiftCodegen;
-use crate::types::substituted::substituted;
+use crate::types::substituted::substituted_arguments;
 use crate::types::{runtime_future_output, yielded};
 
 impl SwiftCodegen<'_> {
@@ -128,16 +128,26 @@ impl SwiftCodegen<'_> {
             .associated_types
             .iter()
             .find(|declaration| declaration.id == *associated)?;
-        // Its bounds are written of the trait's own parameters, `Self` first.
-        let arguments: Vec<Type> = std::iter::once(owner.self_ty.clone())
-            .chain(owner.types().cloned())
+        // Its bounds are written of the trait's own parameters, `Self` first, and of its own,
+        // which the projection's arguments give after the trait's.
+        let arguments: Vec<GenericArgument> =
+            std::iter::once(GenericArgument::Type(owner.self_ty.clone()))
+                .chain(owner.arguments.iter().cloned())
+                .collect();
+        let params: Vec<GenericParam> = trait_item
+            .generics
+            .params
+            .iter()
+            .chain(&declaration.own_params)
+            .cloned()
             .collect();
-        let params = &trait_item.generics.params;
         declaration
             .projections
             .iter()
-            .find(|equality| substituted(&equality.projection, params, &arguments) == *projected)
-            .map(|equality| substituted(&equality.value, params, &arguments))
+            .find(|equality| {
+                substituted_arguments(&equality.projection, &params, &arguments) == *projected
+            })
+            .map(|equality| substituted_arguments(&equality.value, &params, &arguments))
     }
 }
 
