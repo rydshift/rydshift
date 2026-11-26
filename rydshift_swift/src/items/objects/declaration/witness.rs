@@ -22,7 +22,7 @@ use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
 use crate::items::objects::holding::held_iterator_generic;
 use crate::items::objects::shape::{
-    Inherited, ObjectMember, ObjectShape, Receiver, fixing, formatted_bound,
+    Inherited, ObjectMember, ObjectShape, Receiver, formatted_bound,
 };
 use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::viewed::ViewForm;
@@ -94,9 +94,22 @@ impl<'ir> SwiftCodegen<'ir> {
         for (index, associated) in shape.associated.iter().enumerate() {
             if own {
                 let member = owner_member(owner, index);
+                // A parameter the trait erases is what its protocol writes.
+                let ty = match &associated.id {
+                    ObjectMember::Parameter(_, parameter)
+                        if self.erased_trait_parameters(shape).contains(parameter) =>
+                    {
+                        self.in_trait_scope(shape, || {
+                            self.swift_type(&Type::Parameter(parameter.clone()), span)
+                        })?
+                    }
+                    ObjectMember::Parameter(..) | ObjectMember::Associated(_) => {
+                        self.swift_type(&member, span)?
+                    }
+                };
                 members.push(Declaration::TypeAlias {
                     name: associated.name.clone(),
-                    ty: self.swift_type(&member, span)?,
+                    ty,
                 });
                 if associated.needs_drop {
                     let glue = match (&associated.bound, owner_associated(owner, &member)) {
@@ -329,19 +342,17 @@ impl<'ir> SwiftCodegen<'ir> {
             for (position, ty) in method.method.params.iter().enumerate().skip(1) {
                 let name = format!("param{position}");
                 let passed = requirement_place(method.method, position);
-                let fixed = fixing(
-                    passed.unwrap_or(ty),
-                    shape.symbol,
-                    &shape.associated,
-                    &conformed.object,
-                );
+                // A parameter the trait erases is what its protocol writes, as the object's
+                // protocol and its conformers write it.
                 let mut parameter = param(
                     &name,
-                    if passed.is_some() {
-                        self.swift_inout_type(&fixed, span)?
-                    } else {
-                        self.swift_type(&fixed, span)?
-                    },
+                    self.object_member_type(
+                        shape,
+                        passed.unwrap_or(ty),
+                        &conformed.object,
+                        passed.is_some(),
+                        span,
+                    )?,
                 );
                 parameter.inout = passed.is_some();
                 params.push(parameter);
@@ -362,13 +373,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 generics: Vec::new(),
                 params,
                 throws: Some(panics()),
-                output: self.swift_type(
-                    &fixing(
-                        &method.method.output,
-                        shape.symbol,
-                        &shape.associated,
-                        &conformed.object,
-                    ),
+                output: self.object_member_type(
+                    shape,
+                    &method.method.output,
+                    &conformed.object,
+                    false,
                     span,
                 )?,
                 requirements: Vec::new(),
