@@ -26,7 +26,7 @@ use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::own_bound;
 use crate::swift::{Declaration, Param, Relation, Requirement, Type as SwiftType};
 use crate::witnesses::associated::{
-    associated_bound_member, associated_drop, bound_member, copied,
+    associated_bound_member, associated_drop, bound_member, copied, supertrait_bounds,
 };
 
 mod declarations;
@@ -346,12 +346,37 @@ impl<'ir> SwiftCodegen<'ir> {
             } else if self.witnessed(bound) {
                 let member = bound_member(position);
                 names.push(member.clone());
-                types.push(self.bound_declaration(
-                    member,
+                let mut declaration = self.bound_declaration(
+                    member.clone(),
                     bound,
                     &trait_item.generics.projections,
                     place,
-                )?);
+                )?;
+                // A supertrait the trait is bound by too is the one the bound's witness names, so
+                // the two witnesses agree on what the supertrait gives.
+                if let Declaration::AssociatedType { requirements, .. } = &mut declaration {
+                    for (step, supertrait) in supertrait_bounds(bound.trait_id).iter().enumerate() {
+                        let Some(other) = trait_item.generics.bounds.iter().enumerate().position(
+                            |(at, other)| {
+                                at != own
+                                    && other.trait_id == *supertrait
+                                    && other.self_ty == bound.self_ty
+                                    && other.arguments == bound.arguments
+                                    && self.direct_protocol(other.trait_id).is_none()
+                                    && self.witnessed(other)
+                            },
+                        ) else {
+                            continue;
+                        };
+                        requirements.push(Requirement {
+                            left: SwiftType::named(&member, &[])
+                                .member(&bound_member(step), Vec::new()),
+                            relation: Relation::Same,
+                            right: SwiftType::named(&bound_member(other), &[]),
+                        });
+                    }
+                }
+                types.push(declaration);
             }
         }
         debug_assert!({
