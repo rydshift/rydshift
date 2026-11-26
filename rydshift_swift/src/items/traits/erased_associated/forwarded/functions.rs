@@ -63,7 +63,7 @@ pub(super) fn opening(
 /// enum's, each leaf `leaf` says by Swift's cast and every other value `remade` makes. None where
 /// a value of the two crosses in no shape `recast` makes.
 pub(super) fn forwarded_function(
-    (function, method): (&Function, &TraitMethod),
+    (function, method): (&Function, Option<&TraitMethod>),
     protocol: &SwiftType,
     expanded: &impl Fn(&SwiftType) -> SwiftType,
     at_opened: &impl Fn(&SwiftType) -> SwiftType,
@@ -101,8 +101,7 @@ pub(super) fn forwarded_function(
             runtime_arguments(&theirs, Runtime::MutRef),
         ) && !cast(ours, theirs, leaf)
             && method
-                .lending
-                .get(position)
+                .and_then(|method| method.lending.get(position))
                 .is_some_and(|lending| lending.passed())
         {
             // A place no cast makes the impl's, whose borrow ends with the call, is read out as
@@ -128,8 +127,7 @@ pub(super) fn forwarded_function(
                 leaf,
                 remade,
                 method
-                    .params
-                    .get(position)
+                    .and_then(|method| method.params.get(position))
                     .map_or(Crossing::Moved, Crossing::of),
             )?
         };
@@ -161,7 +159,7 @@ pub(super) fn forwarded_function(
             (&given_type, &ours),
             leaf,
             remade,
-            Crossing::of(&method.output),
+            method.map_or(Crossing::Moved, |method| Crossing::of(&method.output)),
         )?)));
     }
     let open = Function {

@@ -394,17 +394,13 @@ impl SwiftCodegen<'_> {
             let Declaration::Function(function) = requirement else {
                 continue;
             };
-            // The method the requirement is, or the shim of a method's that hands no location.
-            let Some(method) = trait_item.methods.iter().find(|method| {
+            // The method the requirement is, or the shim of a method's that hands no location;
+            // none for one the protocol declares of its own, as a generic associated type's glue
+            // or witness, whose values cross as they are moved.
+            let method = trait_item.methods.iter().find(|method| {
                 self.symbol_name(method.symbol)
                     .is_some_and(|name| name == function.name || shim_name(&name) == function.name)
-            }) else {
-                self.error(
-                    place,
-                    "rydshift: a forwarding enum's requirement that is no method of its trait",
-                );
-                return None;
-            };
+            });
             // A requirement whose own where-clause fixes what a witness it is handed gives by the
             // protocol's associated types hands the impl's an adapter of it at the opened
             // witness's.
