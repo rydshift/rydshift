@@ -28,7 +28,7 @@ use crate::drops::glues::VALUE;
 use crate::generics::handed::iterated::converted::ImplForm;
 use crate::generics::own_bound;
 use crate::paths;
-use crate::runtime::Viewed;
+use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Declaration, Generic, Type as SwiftType};
 use crate::witnesses::associated::bound_member;
 use member::{FormLeaves, converted_member};
@@ -253,6 +253,19 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
+        // The form is the runtime's iterator of its items where the trait is an iterator trait's,
+        // whose witness at the form is the runtime's of that iterator.
+        let iterated = trait_item.generics.bounds.iter().any(|bound| {
+            is_self(&bound.self_ty)
+                && matches!(
+                    bound.trait_id,
+                    TraitId::Std(
+                        StdTrait::Iterator
+                            | StdTrait::DoubleEndedIterator
+                            | StdTrait::ExactSizeIterator
+                    )
+                )
+        });
         let mut generics = vec![
             Generic {
                 name: IMPL.to_owned(),
@@ -260,7 +273,8 @@ impl<'ir> SwiftCodegen<'ir> {
             },
             Generic {
                 name: FORM.to_owned(),
-                conforms: None,
+                conforms: iterated
+                    .then(|| Runtime::Iter.ty(vec![SwiftType::named(FORM_ITEM, &[])])),
             },
             Generic {
                 name: FORM_ITEM.to_owned(),
