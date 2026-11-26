@@ -201,6 +201,44 @@ pub(super) fn attribute(out: &Path, shared: &[String], reported: &str, report: &
     }
 }
 
+/// How compiling the library ended: with what compiles of it, or with an error of no module's.
+#[derive(PartialEq, Eq)]
+enum Left {
+    Compiled,
+    Unattributed,
+}
+
+/// Compiles `library` by `command` until what is left of it compiles, leaving out each module
+/// whose Swift does not, with its errors in `report` as its own.
+fn leave_failing_out(
+    out: &Path,
+    shared: &[String],
+    library: &mut Vec<PathBuf>,
+    report: &mut CheckReport,
+    command: &dyn Fn(&[PathBuf]) -> Command,
+) -> Result<Left, String> {
+    while !library.is_empty() {
+        let Some(reported) = compiled(command(library))? else {
+            break;
+        };
+        let mut attempt = CheckReport::default();
+        attribute(out, shared, &reported, &mut attempt);
+        let failing: BTreeSet<String> = attempt.per_module.keys().cloned().collect();
+        for (module, errors) in attempt.per_module {
+            report.per_module.entry(module).or_default().extend(errors);
+        }
+        report.per_binary.extend(attempt.per_binary);
+        if failing.is_empty() || !attempt.global.is_empty() {
+            report.global.extend(attempt.global);
+            return Ok(Left::Unattributed);
+        }
+        library.retain(
+            |file| !matches!(owner(out, file), Owner::Module(module) if failing.contains(&module)),
+        );
+    }
+    Ok(Left::Compiled)
+}
+
 pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     if let Some(platform) = Checked::of(&arguments.options)? {
         return super::platform::check(arguments, platform);
@@ -259,8 +297,20 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
         })
         .collect();
     // A module whose Swift does not compile is left out and the rest compiled again, so its
-    // errors are its own and the others still run.
-    while !library.is_empty() {
+    // errors are its own and the others still run. Those that do not typecheck are left out
+    // first, as a typecheck is quick beside the optimized build of the rest.
+    let typechecked = |files: &[PathBuf]| {
+        let mut command = swiftc(&runtime, deployment, Compilation::Batched);
+        islands.include(&mut command);
+        command
+            .args(["-parse-as-library", "-typecheck"])
+            .args(["-module-name", krate])
+            .arg("-I")
+            .arg(&modules_directory)
+            .args(files);
+        command
+    };
+    let built = |files: &[PathBuf]| {
         let mut command = swiftc(&runtime, deployment, Compilation::Batched);
         islands.include(&mut command);
         command
@@ -277,24 +327,15 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
             .arg(&modules_directory)
             .arg("-o")
             .arg(build.join(format!("lib{krate}.a")))
-            .args(&library);
-        let Some(reported) = compiled(command)? else {
-            break;
-        };
-        let mut attempt = CheckReport::default();
-        attribute(out, &arguments.shared, &reported, &mut attempt);
-        let failing: BTreeSet<String> = attempt.per_module.keys().cloned().collect();
-        for (module, errors) in attempt.per_module {
-            report.per_module.entry(module).or_default().extend(errors);
-        }
-        report.per_binary.extend(attempt.per_binary);
-        if failing.is_empty() || !attempt.global.is_empty() {
-            report.global.extend(attempt.global);
+            .args(files);
+        command
+    };
+    for command in [&typechecked as &dyn Fn(&[PathBuf]) -> Command, &built] {
+        if leave_failing_out(out, &arguments.shared, &mut library, &mut report, command)?
+            == Left::Unattributed
+        {
             return Ok(report);
         }
-        library.retain(
-            |file| !matches!(owner(out, file), Owner::Module(module) if failing.contains(&module)),
-        );
     }
     let cases: Vec<(String, String)> = arguments
         .cases
