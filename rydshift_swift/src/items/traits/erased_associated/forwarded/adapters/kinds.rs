@@ -16,6 +16,7 @@ use crate::SwiftCodegen;
 use crate::items::recasters::{Recasting, RuntimeRecaster, recast_sides};
 use crate::runtime::MODULE;
 use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftType};
+use crate::witnesses::associated::associated_bound_member;
 
 /// The recasting witness of `conforms`, a witness protocol of the runtime's.
 fn recasting_path(conforms: &SwiftType) -> Option<Vec<String>> {
@@ -164,6 +165,21 @@ impl SwiftCodegen<'_> {
             });
         }
         for member in shape.members {
+            // The witness of a bound of a type the adapter leaves the handed witness's is the
+            // handed witness's own, which steps that type.
+            let unfixed = shape.types.iter().any(|associated| {
+                !fixed.iter().any(|fixed| fixed.name == *associated)
+                    && (0..shape.members.len()).any(|position| {
+                        member.name == associated_bound_member(associated, position)
+                    })
+            });
+            if unfixed {
+                members.push(Declaration::TypeAlias {
+                    name: member.name.to_owned(),
+                    ty: SwiftType::named(HANDED, &[member.name]),
+                });
+                continue;
+            }
             let mut member_arguments = vec![SwiftType::Conforming];
             member_arguments.extend(member.types.iter().map(|name| {
                 let path = format!("{}.{name}", member.name);

@@ -139,3 +139,54 @@ pub(super) fn opened(ty: &SwiftType) -> bool {
 pub(super) fn opened_leaf(from: &SwiftType, to: &SwiftType) -> bool {
     opened(from) || opened(to)
 }
+
+/// `ty`, where it is a member of a witness enum beside the forwarding one, `PartBound0.Item`,
+/// what that enum declares it as, of `siblings`, each enum's name with its aliases.
+pub(super) fn sibling_members(
+    ty: &SwiftType,
+    siblings: &[(String, Vec<(String, SwiftType)>)],
+) -> SwiftType {
+    if let SwiftType::Member {
+        base,
+        name,
+        arguments,
+    } = ty
+        && let SwiftType::Named {
+            path,
+            arguments: held,
+        } = base.as_ref()
+        && arguments.is_empty()
+        && held.is_empty()
+        && let [sibling] = path.as_slice()
+        && let Some((_, alias)) = siblings
+            .iter()
+            .find(|(known, _)| known == sibling)
+            .and_then(|(_, aliases)| aliases.iter().find(|(alias, _)| alias == name))
+    {
+        return alias.clone();
+    }
+    ty.clone()
+}
+
+/// `ty`, where it is a member of a witness enum beside the forwarding one, `PartBound0.Item`, of
+/// `siblings`, the opened impl's witness's of the same: a value of one the requirement takes or
+/// gives itself, which Swift casts. One inside another type is the enum's on both sides.
+pub(super) fn opened_siblings(ty: &SwiftType, siblings: &[String]) -> SwiftType {
+    if let SwiftType::Member {
+        base,
+        name,
+        arguments,
+    } = ty
+        && let SwiftType::Named {
+            path,
+            arguments: held,
+        } = base.as_ref()
+        && arguments.is_empty()
+        && held.is_empty()
+        && let [sibling] = path.as_slice()
+        && siblings.contains(sibling)
+    {
+        return SwiftType::named(OPENED, &[sibling.as_str(), name.as_str()]);
+    }
+    ty.clone()
+}

@@ -7,6 +7,7 @@
 
 mod adapters;
 mod adts;
+mod apart;
 mod functions;
 mod leaves;
 
@@ -20,8 +21,9 @@ use std::cell::RefCell;
 use adapters::Scope;
 use adts::Adts;
 use adts::recasting::{Through, through_recaster};
+use apart::apart_from;
 use functions::{forwarded_function, opening};
-use leaves::{opened_leaf, opened_members, renamed_leaves};
+use leaves::{opened_leaf, opened_members, opened_siblings, renamed_leaves, sibling_members};
 
 use super::enums::ERASED;
 use super::erasures::erasure;
@@ -221,6 +223,8 @@ impl SwiftCodegen<'_> {
             })
             .collect();
         let mut enums = Vec::new();
+        // What each witness enum beside it declares its associated types as.
+        let mut sibling_aliases: Vec<(String, Vec<(String, SwiftType)>)> = Vec::new();
         for requirement in &requirements {
             let Declaration::AssociatedType {
                 name,
@@ -326,6 +330,19 @@ impl SwiftCodegen<'_> {
                     );
                 }
             };
+            sibling_aliases.push((
+                name.clone(),
+                declared
+                    .iter()
+                    .filter_map(|declaration| {
+                        if let Declaration::TypeAlias { name, ty } = declaration {
+                            Some((name.clone(), ty.clone()))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect(),
+            ));
             declared.push(opening(opened_as, protocol, beside, name, member_protocol));
             members.push(Declaration::TypeAlias {
                 name: name.clone(),
@@ -339,10 +356,18 @@ impl SwiftCodegen<'_> {
                 members: declared,
             });
         }
+        // What a witness beside it gives is what the opened impl's witness of the same gives.
+        let siblings: Vec<String> = sibling_aliases
+            .iter()
+            .map(|(sibling, _)| sibling.clone())
+            .collect();
         let at_opened = |ty: &SwiftType| {
-            opened_members(&renamed_leaves(ty, &names, &|name: &str| {
-                SwiftType::named(OPENED, &[name])
-            }))
+            opened_siblings(
+                &opened_members(&renamed_leaves(ty, &names, &|name: &str| {
+                    SwiftType::named(OPENED, &[name])
+                })),
+                &siblings,
+            )
         };
         // The trait of each witness protocol the trait's methods are handed, which a where-clause
         // of one may fix by the protocol's associated types.
@@ -372,6 +397,9 @@ impl SwiftCodegen<'_> {
         } else {
             Some(&through)
         };
+        // A type a witness beside it gives is what that witness declares it as, a value of which
+        // the opened impl's casts as a value of the enum's own associated types.
+        let side = |ty: &SwiftType| sibling_members(&expanded(ty), &sibling_aliases);
         let scope = Scope {
             at_opened: &at_opened,
             at_side: &expanded,
@@ -395,6 +423,8 @@ impl SwiftCodegen<'_> {
             let Declaration::Function(function) = requirement else {
                 continue;
             };
+            // Its own generics are named apart from the enum's, which they would shadow.
+            let function = &apart_from(function, &beside.generics);
             // The method the requirement is, or the shim of a method's that hands no location;
             // none for one the protocol declares of its own, as a generic associated type's glue
             // or witness, whose values cross as they are moved.
@@ -411,7 +441,7 @@ impl SwiftCodegen<'_> {
             let Some(forwarded) = forwarded_function(
                 (function, method),
                 protocol,
-                &expanded,
+                &side,
                 &at_opened,
                 &adapted.handed,
                 (&leaf, &adts),
