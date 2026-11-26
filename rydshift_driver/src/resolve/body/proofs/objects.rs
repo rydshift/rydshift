@@ -225,16 +225,18 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     /// The proofs of the bounds `method` declares of its own, at `arguments`.
     fn own_proofs(&self, method: DefId, arguments: GenericArgsRef<'tcx>, span: Span) -> Vec<Proof> {
         let identity = GenericArgs::identity_for_item(self.resolver.tcx, method);
-        self.declared_proofs(
-            self.resolver
-                .own_elaborated_trait_refs(method, arguments, span),
-            Declared {
-                trait_refs: self
-                    .resolver
-                    .own_elaborated_trait_refs(method, identity, span),
-                by: method,
-            },
-            span,
-        )
+        self.asking(|| {
+            self.declared_proofs(
+                self.resolver
+                    .own_elaborated_trait_refs(method, arguments, span),
+                Declared {
+                    trait_refs: self
+                        .resolver
+                        .own_elaborated_trait_refs(method, identity, span),
+                    by: method,
+                },
+                span,
+            )
+        })
     }
 }

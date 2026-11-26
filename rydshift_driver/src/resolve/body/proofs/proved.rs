@@ -52,9 +52,15 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     /// The proof of `selected`, made as one asked for: carrying the proofs of its members and
     /// objects, where the proof being made asks for it as one of its members or supertraits.
     pub(super) fn asked_proof(&self, selected: RustTraitRef<'tcx>, span: Span) -> Proof {
+        self.asking(|| self.selected_proof(selected, span))
+    }
+
+    /// What `making` makes, each proof in it made as one asked for: those of the methods of an
+    /// object a proof carries, which a back end reads the members and objects of too.
+    pub(super) fn asking<Made>(&self, making: impl FnOnce() -> Made) -> Made {
         let inside = self.inside.replace(false);
-        let proof = self.selected_proof(selected, span);
+        let made = making();
         self.inside.set(inside);
-        proof
+        made
     }
 }
