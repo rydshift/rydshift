@@ -6,7 +6,9 @@
 //! type's initializer's, crashes its IR generation or its inliner where it throws a type.
 //!
 //! A closure held in a constant may escape, so one that names a parameter that may not, a
-//! nonescaping function, an `inout` or `self`, is left where it is.
+//! nonescaping function, an `inout` or `self`, is left where it is. So is one that takes a tuple,
+//! or gives a function that does, whose constant the compiler crashes on as it writes the thunk
+//! to a pack's elements.
 
 use std::collections::BTreeSet;
 
@@ -243,6 +245,7 @@ fn called_in(
                     ..
                 } = &argument.value
                     && !names_any(&argument.value, pinned)
+                    && !takes_tuple(params, output)
                 {
                     Some(Type::Function {
                         params: params.iter().map(|(_, ty)| ty.clone()).collect(),
@@ -387,4 +390,11 @@ fn statement_names_any(statement: &Statement, pinned: &BTreeSet<String>) -> bool
         Statement::Local(function) => function.body.as_deref().is_some_and(block),
         Statement::Break(_) | Statement::Continue(_) | Statement::Suspend { .. } => false,
     }
+}
+
+/// Whether a closure of `params` giving `output` takes a tuple, or gives a function that does.
+fn takes_tuple(params: &[(String, Type)], output: &Type) -> bool {
+    params.iter().any(|(_, ty)| matches!(ty, Type::Tuple(_)))
+        || matches!(output, Type::Function { params, .. }
+            if params.iter().any(|param| matches!(param, Type::Tuple(_))))
 }
