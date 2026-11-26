@@ -288,6 +288,19 @@ impl<'ir> SwiftCodegen<'ir> {
                 remaining = rest;
                 continue;
             }
+            // A comparison's witness names the impl of `PartialEq` it refines as `Equating`, and an
+            // order's through the comparison it names.
+            if *step == TraitId::Std(StdTrait::PartialEq)
+                && matches!(current, TraitId::Std(StdTrait::PartialOrd | StdTrait::Ord))
+            {
+                if current == TraitId::Std(StdTrait::Ord) {
+                    witness = witness.member("Comparing", Vec::new());
+                }
+                witness = witness.member("Equating", Vec::new());
+                current = *step;
+                remaining = rest;
+                continue;
+            }
             // A double-ended iterator's witness names its impl of `Iterator` as a bound, a
             // mutable borrow's its impl of `Borrow`, and an error's its `Debug` and `Display`.
             if let Some(position) = supertrait_position(current, *step) {

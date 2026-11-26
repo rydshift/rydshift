@@ -208,6 +208,10 @@ fn read_protocol(root: &Path, text: &str, name: &str) -> Result<Protocol, String
                 continue;
             };
             let (conforms, clauses) = conforms.split_once(" where ").unwrap_or((conforms, ""));
+            // A default an impl may leave it at is no part of what it conforms to.
+            let conforms = conforms
+                .split_once(" = ")
+                .map_or(conforms, |(conforms, _)| conforms);
             let mut fixed = Vec::new();
             for clause in split_top(clauses) {
                 let (left, right) = clause

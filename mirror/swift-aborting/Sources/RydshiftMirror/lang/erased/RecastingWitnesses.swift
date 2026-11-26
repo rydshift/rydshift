@@ -194,6 +194,7 @@ public enum RecastingPartialOrd<Handed: PartialOrdWitness, ValueRecaster: Recast
 where ValueRecaster.Held == Handed.Value, OtherRecaster.Held == Handed.Other {
     public typealias Value = ValueRecaster.Target
     public typealias Other = OtherRecaster.Target
+    public typealias Equating = RecastingPartialEq<Handed.Equating, ValueRecaster, OtherRecaster>
 
     public static func partialCmp( _ value: Value, _ other: Other, at location: Location ) -> Ordering? {
         return Handed.partialCmp(ValueRecaster.back(value), OtherRecaster.back(other), at: location)

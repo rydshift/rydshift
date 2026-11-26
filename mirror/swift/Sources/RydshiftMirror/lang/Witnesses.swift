@@ -152,6 +152,17 @@ extension PartialEqWitness {
     }
 }
 
+/// The `PartialEq` a `PartialOrd` impl's types have: equal where `partialCmp` gives `Equal`, as
+/// Rust requires of the two.
+public enum PartialEqByComparing<Comparing: PartialOrdWitness>: PartialEqWitness {
+    public typealias Value = Comparing.Value
+    public typealias Other = Comparing.Other
+
+    public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+        try Comparing.partialCmp(value, other, at: location) == .Equal
+    }
+}
+
 /// A `PartialEq` witness accompanied by Rust's marker-trait fact that the same type is `Eq`.
 public enum EqPartialEq<Held: PartialEqWitness>: PartialEqWitness {
     public typealias Value = Held.Value
@@ -215,6 +226,11 @@ public protocol DefaultWitness {
 public protocol PartialOrdWitness {
     associatedtype Value
     associatedtype Other
+    /// The impl of `PartialEq` Rust's `PartialOrd` refines, of the same types: by default the
+    /// equality `partialCmp` gives, which Rust requires the two to agree on, unless an impl names
+    /// its type's own.
+    associatedtype Equating: PartialEqWitness = PartialEqByComparing<Self>
+        where Equating.Value == Value, Equating.Other == Other
     static func partialCmp(
         _ value: Value, _ other: Other, at location: Location
     ) throws(Panic) -> Ordering?
