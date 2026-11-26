@@ -16,7 +16,7 @@ mod holding;
 mod iterators;
 mod layout;
 mod levels;
-mod made;
+pub(crate) mod made;
 mod made_value;
 mod proved;
 mod shape;

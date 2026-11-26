@@ -107,7 +107,7 @@ pub(super) fn pointer_of<'ty>(source: &'ty Type, target: &Type) -> Option<(Point
 
 /// A `&mut` of `target`, of `ty`, through which nothing is written: Rust assigns no value to an
 /// unsized place, and the object of a shared borrow is never borrowed mutably.
-pub(super) fn unwritten(target: SwiftExpression, ty: SwiftType) -> SwiftExpression {
+pub(crate) fn unwritten(target: SwiftExpression, ty: SwiftType) -> SwiftExpression {
     SwiftExpression::Call {
         callee: Box::new(Runtime::MutRef.value()),
         arguments: vec![

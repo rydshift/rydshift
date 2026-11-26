@@ -15,6 +15,7 @@ mod parsed;
 use super::indexing::{Access, IndexSite};
 use crate::body::Lowering;
 use crate::items::names::method_name;
+use crate::items::objects::made::unwritten;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, mutable_reference_is_object};
@@ -366,11 +367,14 @@ impl<'ir> Lowering<'ir, '_> {
                 let witness = self.witness(hashed, span)?;
                 let hashing = self.module.witness_type(hasher, span)?;
                 // A hasher that is a `&mut` itself, as a `&mut dyn Hasher` is, comes as that
-                // reference, which the `&mut` the call hands is of.
+                // reference, which the `&mut` the call hands is of: a place generic code only
+                // reads, as it has no hasher of its own to write to it.
                 let mut values = match arguments {
                     [value, state] if state.ty == hasher.trait_ref.self_ty => {
                         let value = self.value(value, out)?;
-                        vec![value, self.mutable_borrow(state, span, out)?]
+                        let state_value = self.value(state, out)?;
+                        let held = self.spill(state_value, out);
+                        vec![value, unwritten(held, self.ty(&state.ty, span)?)]
                     }
                     _ => self.operands(arguments.iter(), out)?,
                 };
