@@ -11,6 +11,7 @@ use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
 pub mod folded;
+mod made;
 pub mod operated;
 mod queries;
 mod replace;
