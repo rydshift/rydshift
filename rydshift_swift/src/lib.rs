@@ -242,6 +242,11 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The holders a function pointer's address is read from, one for each place one is read
     /// (`body/addressed.rs`).
     pub(crate) addressed_functions: RefCell<Vec<Declaration>>,
+    /// The witness of each bound of an associated type of the trait object whose protocol and
+    /// conformers are being declared, as the protocol names it
+    /// (`items/objects/declaration/member_bounds.rs`).
+    pub(crate) object_member_witnesses:
+        RefCell<Vec<(rydshift_ir::generics::TraitRef, swift::Type)>>,
     /// The witness of each trait of the crate's the module reads a value of the program's held as
     /// a function by, with its index and whether it makes new values, or none where its protocol
     /// has none (`items/traits/forwarder.rs`).
@@ -311,6 +316,7 @@ impl<'ir> SwiftCodegen<'ir> {
             program_makers: RefCell::new(Vec::new()),
             program_sides: RefCell::new(Vec::new()),
             addressed_functions: RefCell::new(Vec::new()),
+            object_member_witnesses: RefCell::new(Vec::new()),
             program_forwarders: RefCell::new(Vec::new()),
             view_forwarders: RefCell::new(Vec::new()),
             converted_forwarders: RefCell::new(Vec::new()),

@@ -159,6 +159,15 @@ impl<'ir> SwiftCodegen<'ir> {
 
     /// The same, where a bound in scope proves `trait_ref`.
     pub(super) fn bound_projected_witness(&self, trait_ref: &TraitRef) -> Option<SwiftType> {
+        // A bound of an associated type of the trait object being declared is the protocol's.
+        if let Some((_, witness)) = self
+            .object_member_witnesses
+            .borrow()
+            .iter()
+            .find(|(bound, _)| bound == trait_ref)
+        {
+            return Some(witness.clone());
+        }
         let index = self
             .bounds
             .borrow()

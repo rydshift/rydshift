@@ -83,6 +83,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 requirements: Vec::new(),
             })
             .collect::<Vec<_>>();
+        let member_bounds = self.object_member_bounds(shape, opened)?;
+        members.extend(self.member_bound_declarations(&member_bounds, place)?);
         for method in &shape.methods {
             if method.bounded {
                 let trait_item = self.context.index.trait_item(shape.symbol)?;

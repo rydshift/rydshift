@@ -9,6 +9,7 @@ pub(crate) mod crossed;
 mod erased;
 mod formatting;
 mod iterator;
+mod member_bounds;
 mod members;
 mod protocol;
 mod std_witnesses;
@@ -144,15 +145,33 @@ impl<'ir> SwiftCodegen<'ir> {
         let trait_name = self.symbol_name(shape.symbol)?;
         let opened = associated_parameters(shape);
         let object = self.object_type_of(&opened, span)?;
-        let protocol =
-            self.object_protocol_declaration(shape, protocol_name, &trait_name, &opened, place)?;
-        let mut namespace_members = Vec::new();
-        for holder in [Holder::Boxed, Holder::Placed, Holder::Lent] {
-            namespace_members.push(self.object_conformer(shape, holder, &opened, place)?);
-        }
+        // The protocol and its conformers name the witness of a bound of an associated type as an
+        // associated type of the protocol's.
+        let member_bounds = self.object_member_bounds(shape, &opened)?;
+        let witnesses = Self::member_bound_witnesses(&member_bounds);
+        let (protocol, mut namespace_members) = self.with_member_witnesses(witnesses, || {
+            let protocol = self.object_protocol_declaration(
+                shape,
+                protocol_name,
+                &trait_name,
+                &opened,
+                place,
+            )?;
+            let mut conformers = Vec::new();
+            for holder in [Holder::Boxed, Holder::Placed, Holder::Lent] {
+                conformers.push(self.object_conformer(shape, holder, &opened, place)?);
+            }
+            Some((protocol, conformers))
+        })?;
         if shape.complete {
-            namespace_members.push(self.object_witness_declaration(shape, span)?);
-            namespace_members.extend(self.supertrait_witnesses(shape, place)?);
+            // The object's witnesses are generic at the impl of each bound of an associated type.
+            let witnesses = self.object_witness_bound_generics(shape)?;
+            let declared = self.with_member_witnesses(witnesses, || {
+                let mut declared = vec![self.object_witness_declaration(shape, span)?];
+                declared.extend(self.supertrait_witnesses(shape, place)?);
+                Some(declared)
+            })?;
+            namespace_members.extend(declared);
         }
         for formatted in &shape.formats {
             namespace_members.push(format_witness(*formatted, &object, shape));

@@ -382,7 +382,7 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// `associatedtype member`, the witness of `bound`, with what `projections` fix of it.
-    fn bound_declaration(
+    pub(crate) fn bound_declaration(
         &self,
         member: String,
         bound: &TraitRef,

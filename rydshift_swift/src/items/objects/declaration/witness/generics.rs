@@ -1,7 +1,9 @@
 //! What the witnesses of a trait object are generic at, and the types of the object at those
 //! generics.
 
-use rydshift_ir::generics::{GenericParamId, ParamOwner, Placeholder, ProjectionEquality};
+use rydshift_ir::generics::{
+    GenericParamId, ParamOwner, Placeholder, ProjectionEquality, TraitRef,
+};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
@@ -99,6 +101,28 @@ impl SwiftCodegen<'_> {
             )?);
         }
         Some((generics, requirements))
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// Each bound of an associated type of `shape`'s trait at the generics of the object's
+    /// witnesses, with the generic that is its impl.
+    pub(in crate::items::objects::declaration) fn object_witness_bound_generics(
+        &self,
+        shape: &ObjectShape<'_>,
+    ) -> Option<Vec<(TraitRef, SwiftType)>> {
+        let opened = owner_opened(shape);
+        Some(
+            self.object_associated_bounds(shape)?
+                .into_iter()
+                .filter(|bound| self.direct_protocol(bound.bound.trait_id).is_none())
+                .map(|bound| {
+                    let (fixed, _) = self.fixed_object_bound(shape, &opened, &bound);
+                    let generic = associated_bound_generic(bound.associated, bound.position);
+                    (fixed, SwiftType::named(&generic, &[]))
+                })
+                .collect(),
+        )
     }
 }
 

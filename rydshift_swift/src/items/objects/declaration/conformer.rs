@@ -119,6 +119,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 ty,
             });
         }
+        let member_bounds = self.object_member_bounds(shape, opened)?;
+        members.extend(Self::member_bound_aliases(&member_bounds, &witness));
         let implied: Vec<ReachedStandard> = self
             .reached_standards(shape, opened, place)?
             .into_iter()
