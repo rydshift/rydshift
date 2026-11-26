@@ -29,7 +29,14 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Vec<Declaration> {
         let mut requirements = Vec::new();
-        for declaration in &trait_item.associated_types {
+        // A type generic over parameters of its own has no witness of its bounds of the
+        // protocol's: generic code holds its values as `Any`, whose bounds' witnesses and glue
+        // its erased requirements give (`items/traits/erased_associated`).
+        for declaration in trait_item
+            .associated_types
+            .iter()
+            .filter(|declaration| !declaration.has_own_generics)
+        {
             let Some(name) = self.associated_name(&declaration.id) else {
                 continue;
             };
@@ -74,7 +81,14 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Vec<Declaration> {
         let mut glues = Vec::new();
-        for declaration in &trait_item.associated_types {
+        // A type generic over parameters of its own has no witness of its bounds of the
+        // protocol's: generic code holds its values as `Any`, whose bounds' witnesses and glue
+        // its erased requirements give (`items/traits/erased_associated`).
+        for declaration in trait_item
+            .associated_types
+            .iter()
+            .filter(|declaration| !declaration.has_own_generics)
+        {
             let Some(name) = self.associated_name(&declaration.id) else {
                 continue;
             };
@@ -144,7 +158,14 @@ impl SwiftCodegen<'_> {
         place: SpanId,
     ) -> Option<Vec<Declaration>> {
         let mut drops = Vec::new();
-        for declaration in &trait_item.associated_types {
+        // A type generic over parameters of its own has no witness of its bounds of the
+        // protocol's: generic code holds its values as `Any`, whose bounds' witnesses and glue
+        // its erased requirements give (`items/traits/erased_associated`).
+        for declaration in trait_item
+            .associated_types
+            .iter()
+            .filter(|declaration| !declaration.has_own_generics)
+        {
             let Some(name) = self.associated_name(&declaration.id) else {
                 continue;
             };
@@ -190,6 +211,37 @@ impl SwiftCodegen<'_> {
         let TraitId::User(symbol) = source.trait_ref.trait_id else {
             return None;
         };
+        // What the declaration fixes the bound's type at has the glue of that type, and no enum
+        // of the protocol's (`associated_projection_glues`, which expands the bound).
+        let fixed = self
+            .context
+            .index
+            .trait_item(symbol)
+            .and_then(|trait_item| {
+                trait_item
+                    .associated_types
+                    .iter()
+                    .find(|declaration| declaration.id == *associated)
+            })
+            .and_then(|declaration| {
+                let bound = declaration.bounds.get(bound_index)?;
+                declaration.projections.iter().find_map(|equality| {
+                    let IrType::Projection {
+                        trait_ref,
+                        associated: projected,
+                    } = &equality.projection
+                    else {
+                        return None;
+                    };
+                    (*projected == AssociatedTypeId::Std(given)
+                        && trait_ref.trait_id == bound.trait_id
+                        && trait_ref.self_ty == bound.self_ty)
+                        .then(|| equality.value.clone())
+                })
+            });
+        if let Some(fixed) = fixed {
+            return self.drop_glue_type(&fixed, span);
+        }
         let Some(name) = self.associated_name(associated) else {
             self.error(
                 span,
