@@ -6,7 +6,7 @@
 //! the bound leaves open, and each witness of a supertrait as the runtime's enum generic at it.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{Generics, ProjectionEquality, TraitRef};
+use rydshift_ir::generics::{GenericParamKind, Generics, ProjectionEquality, TraitRef};
 use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -312,10 +312,17 @@ impl SwiftCodegen<'_> {
         };
         let at = generics.bounds.len();
         let witness = witness_parameter(at);
-        let renamed = self
-            .trait_parameter_renames(trait_item)
-            .into_iter()
-            .map(|(param, name)| (param, format!("{witness}.{name}")))
+        // Beside the protocol, each of the trait's type parameters is the witness's associated
+        // type, renamed or not.
+        let renamed = trait_item
+            .generics
+            .params
+            .iter()
+            .filter(|param| !param.id.is_self && matches!(param.kind, GenericParamKind::Type))
+            .map(|param| {
+                let name = self.trait_parameter_name(trait_item, &param.id);
+                (param.id.clone(), format!("{witness}.{name}"))
+            })
             .collect();
         let mut bounds: Vec<(usize, TraitRef)> =
             generics.bounds.iter().cloned().enumerate().collect();
