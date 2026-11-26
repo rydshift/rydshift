@@ -377,7 +377,9 @@ impl SwiftCodegen<'_> {
             }
             SlotKind::Glue { index, projection } => {
                 let projected = named(projection);
-                if self.held_at(&projected, &side.held) {
+                if self.held_at(&projected, &side.held)
+                    || self.item_held_otherwise(&projected, &side.held)
+                {
                     return self.side_glue(&projected, &side.held, span);
                 }
                 let glues = self.projected_glue_types(

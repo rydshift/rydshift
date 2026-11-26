@@ -122,6 +122,16 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// Whether `projection` is the item of the impl's own iterator, which the impl `held` says
+    /// holds otherwise than the caller.
+    pub(super) fn item_held_otherwise(&self, projection: &Type, held: &Held<'_>) -> bool {
+        match held {
+            Held::Impl(held) => item_of(projection, &held.self_ty, &held.within)
+                .is_some_and(|item| self.held_otherwise(&item, &held.within)),
+            Held::Alike | Held::Callee(_) => false,
+        }
+    }
+
     /// The witness of `on`, a bound at the types of the code `held` says holds them, by `proof`,
     /// its proof at the caller's: as it is where that code holds them as the caller does, the
     /// view's of a bound of the view, the impl's form's of a bound of the impl's own type, and a
