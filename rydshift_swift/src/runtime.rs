@@ -218,6 +218,7 @@ pub(crate) enum Runtime {
     OwningGlue,
     ErasedGlue,
     ErasedIterator,
+    ErasedForms,
     RecastGlue,
     Panic,
     Panics,

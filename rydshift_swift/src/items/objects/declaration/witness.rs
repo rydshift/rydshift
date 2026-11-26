@@ -11,7 +11,7 @@ pub(super) mod generics;
 use self::generics::{
     associated_bound_drop_generic, associated_bound_generic, associated_drop_generic,
     associated_drop_implementation, dropping_implementation, owner_associated, owner_member,
-    owner_opened,
+    owner_member_index, owner_opened, same_form,
 };
 use super::{object_method_name, param};
 use crate::SwiftCodegen;
@@ -79,6 +79,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let dynamic = Type::TraitObject(Box::new(opened.clone()));
         let trait_name = self.symbol_name(shape.symbol)?;
         let own = shape.symbol == owner.symbol;
+        let owner_erased = self.owner_erased_members(owner, span)?;
         let mut members = vec![Declaration::TypeAlias {
             name: VALUE.to_owned(),
             ty: object,
@@ -158,9 +159,26 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
+            // One the owner's trait takes as a parameter it erases is what the owner's protocol
+            // writes, as its bound by this supertrait requires.
+            let erased = owner_member_index(owner, fixed)
+                .and_then(|index| owner.associated.get(index))
+                .and_then(|member| match &member.id {
+                    ObjectMember::Parameter(_, parameter)
+                        if self.erased_trait_parameters(owner).contains(parameter) =>
+                    {
+                        Some(parameter.clone())
+                    }
+                    ObjectMember::Parameter(..) | ObjectMember::Associated(_) => None,
+                });
+            let ty = match erased {
+                Some(parameter) => self
+                    .in_trait_scope(owner, || self.swift_type(&Type::Parameter(parameter), span))?,
+                None => self.swift_type(fixed, span)?,
+            };
             members.push(Declaration::TypeAlias {
                 name: associated.name.clone(),
-                ty: self.swift_type(fixed, span)?,
+                ty,
             });
             if associated.needs_drop {
                 let glue = match owner_associated(owner, fixed) {
@@ -344,48 +362,57 @@ impl<'ir> SwiftCodegen<'ir> {
                 let passed = requirement_place(method.method, position);
                 // A parameter the trait erases is what its protocol writes, as the object's
                 // protocol and its conformers write it.
-                let mut parameter = param(
-                    &name,
-                    self.object_member_type(
-                        shape,
-                        passed.unwrap_or(ty),
-                        &conformed.object,
-                        passed.is_some(),
-                        span,
-                    )?,
-                );
+                let written = self.object_member_type(
+                    shape,
+                    passed.unwrap_or(ty),
+                    &conformed.object,
+                    passed.is_some(),
+                    span,
+                )?;
+                let erased = written.substituted(&owner_erased);
+                let mut parameter = param(&name, erased.clone());
                 parameter.inout = passed.is_some();
                 params.push(parameter);
                 let value = Expression::Name(name);
                 arguments.push(if passed.is_some() {
                     Expression::InOut(Box::new(value))
-                } else {
+                } else if erased == written {
                     value
+                } else {
+                    same_form(value, written)
                 });
             }
             if method.method.caller == RequirementCaller::Tracked {
                 params.push(param(CALLER, Runtime::Location.ty(Vec::new())));
                 arguments.push(Expression::name(CALLER));
             }
+            // What the object gives at its own form is what the owner's protocol writes, which
+            // the object's form is wherever generic code holds it by the owner's trait.
+            let output = self.object_member_type(
+                shape,
+                &method.method.output,
+                &conformed.object,
+                false,
+                span,
+            )?;
+            let called = held
+                .member(&object_method_name(&trait_name, &method.name))
+                .call(arguments)
+                .tried();
+            let given = if output.substituted(&owner_erased) == output {
+                called
+            } else {
+                same_form(called, output.substituted(&owner_erased))
+            };
             let declared = Declaration::Function(SwiftFunction {
                 name: method.name.clone(),
                 is_static: true,
                 generics: Vec::new(),
                 params,
                 throws: Some(panics()),
-                output: self.object_member_type(
-                    shape,
-                    &method.method.output,
-                    &conformed.object,
-                    false,
-                    span,
-                )?,
+                output: output.substituted(&owner_erased),
                 requirements: Vec::new(),
-                body: Some(vec![Statement::Return(Some(
-                    held.member(&object_method_name(&trait_name, &method.name))
-                        .call(arguments)
-                        .tried(),
-                ))]),
+                body: Some(vec![Statement::Return(Some(given))]),
             });
             members.extend(self.caller_members(
                 &declared,

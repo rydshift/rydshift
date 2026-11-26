@@ -10,12 +10,12 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type}
 use super::super::param;
 use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
-use crate::items::objects::shape::{ObjectShape, fixing, opened_object};
+use crate::items::objects::shape::{ObjectMember, ObjectShape, fixing, opened_object};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement, Statement,
-    Type as SwiftType,
+    Argument, Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement,
+    Statement, Type as SwiftType,
 };
 
 impl SwiftCodegen<'_> {
@@ -258,17 +258,65 @@ pub(in crate::items::objects::declaration) fn owner_opened(owner: &ObjectShape<'
     )
 }
 
+impl SwiftCodegen<'_> {
+    /// Each of `owner`'s members that is a parameter the owner's trait erases, by the name its
+    /// witness writes it as, with what the owner's protocol writes it as, which a supertrait's
+    /// witness writes it as too.
+    pub(in crate::items::objects::declaration) fn owner_erased_members(
+        &self,
+        owner: &ObjectShape<'_>,
+        span: Option<SpanId>,
+    ) -> Option<Vec<(String, SwiftType)>> {
+        let erased_parameters = self.erased_trait_parameters(owner);
+        let mut erased = Vec::new();
+        for (index, member) in owner.associated.iter().enumerate() {
+            if let ObjectMember::Parameter(_, parameter) = &member.id
+                && erased_parameters.contains(parameter)
+                && let SwiftType::Named { path, arguments } =
+                    self.swift_type(&owner_member(owner, index), span)?
+                && let [name] = path.as_slice()
+                && arguments.is_empty()
+            {
+                let written = self.in_trait_scope(owner, || {
+                    self.swift_type(&Type::Parameter(parameter.clone()), span)
+                })?;
+                erased.push((name.clone(), written));
+            }
+        }
+        Some(erased)
+    }
+}
+
 /// The position among `owner`'s open types of `ty`, where it is one of the generics of its witness.
 pub(super) fn owner_associated(owner: &ObjectShape<'_>, ty: &Type) -> Option<usize> {
+    owner_member_index(owner, ty).filter(|index| {
+        owner
+            .associated
+            .get(*index)
+            .is_some_and(|associated| associated.needs_drop)
+    })
+}
+
+/// The position among `owner`'s types of `ty`, where it is the member its witness writes there,
+/// whatever its witness is handed for it.
+pub(super) fn owner_member_index(owner: &ObjectShape<'_>, ty: &Type) -> Option<usize> {
     let Type::Parameter(parameter) = ty else {
         return None;
     };
     (0..owner.associated.len()).find(|index| {
         parameter.owner == ParamOwner::Placeholder(Placeholder::ObjectMember)
             && parameter.name == associated_generic_usize(*index)
-            && owner
-                .associated
-                .get(*index)
-                .is_some_and(|associated| associated.needs_drop)
     })
+}
+
+/// `value` as `form`, which it is where it is the form the owner's protocol writes of a parameter
+/// its trait erases.
+pub(super) fn same_form(value: Expression, form: SwiftType) -> Expression {
+    Runtime::ErasedForms.value().member("same").call_with(vec![
+        Argument::unlabelled(value),
+        Argument {
+            label: Some("as".to_owned()),
+            value: Expression::Metatype(form),
+        },
+    ])
 }
