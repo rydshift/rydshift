@@ -163,6 +163,9 @@ impl<'ir> SwiftCodegen<'ir> {
             Code::Body { params, body } => (params, body),
             Code::Island(island) => return self.island_binding(function, island, member),
         };
+        // What the signature drops of a value held as `Any` is dropped by a witness its proof
+        // gives, before the body is lowered.
+        self.register_erased_proofs(body);
         let Some(rust_name) = self
             .context
             .index
