@@ -59,7 +59,9 @@ impl<'ir> Lowering<'ir, '_> {
                 *value = value.clone().member("genericPlace");
                 continue;
             }
-            if !mutable_reference_is_object(pointee) {
+            // An object the resolver hands as itself is lent as the place of it too.
+            if !mutable_reference_is_object(pointee) && !matches!(argument.ty, Type::TraitObject(_))
+            {
                 continue;
             }
             let object = if self.settled(value) {
