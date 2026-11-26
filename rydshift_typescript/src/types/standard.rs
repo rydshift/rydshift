@@ -164,6 +164,18 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 js.ty_unknown()
             }
+            // A box of an object whose vtable the program writes no type of is the object, made
+            // with its value's layout and its vtable.
+            Type::Std(StdType::Box, arguments)
+                if let Some(Type::TraitObject(object)) = arguments.first()
+                    && !self.erase_dyn.get()
+                    && !self.erased_objects.borrow().iter().any(
+                        |erased| matches!(erased, Type::TraitObject(held) if held == object),
+                    )
+                    && self.dyn_vtable_type(object).is_none() =>
+            {
+                self.runtime_type_with_arguments(RuntimeType::Dyn, vec![js.ty_unknown()])
+            }
             Type::Std(
                 StdType::Box
                 | StdType::MaybeUninit

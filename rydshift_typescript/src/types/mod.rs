@@ -309,6 +309,23 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     self.compile_type(&operand)
                 }
+                // What an iterator of the standard library's gives is what its type names.
+                None if let Type::Projection {
+                    trait_ref,
+                    associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+                } = ty
+                    && matches!(
+                        trait_ref.trait_id,
+                        TraitId::Std(
+                            StdTrait::Iterator
+                                | StdTrait::DoubleEndedIterator
+                                | StdTrait::ExactSizeIterator
+                        )
+                    )
+                    && let Some(item) = trait_ref.self_ty.iterator_item() =>
+                {
+                    self.compile_type(item)
+                }
                 None => self
                     .projection_names
                     .borrow()
