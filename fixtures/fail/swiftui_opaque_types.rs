@@ -86,5 +86,3 @@ pub fn chosen(main: MainThread, other: MainThread, wide: bool) {
     }
     let _ = view;
 }
-
-fn main() {}
