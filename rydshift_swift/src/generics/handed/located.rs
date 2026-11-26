@@ -149,6 +149,18 @@ impl Lowering<'_, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let owned = self.owning_moved_in(value, ty, span, out)?;
+        self.handed_owning(owned, ty, span, out)
+    }
+
+    /// `owned`, the `Owning` of a function value of `ty`, as `handed_function` hands it: a box
+    /// of a function is the function's `Owning` already.
+    pub(crate) fn handed_owning(
+        &mut self,
+        owned: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         if self.module.takes_locations(ty) {
             return Some(owned);
         }

@@ -354,15 +354,22 @@ impl Lowering<'_, '_> {
             return Some(None);
         }
         let mut body = Vec::new();
-        let function = match made.pointer {
+        let handed = match made.pointer {
             // A box of a function is the function's `Owning`.
-            Pointer::Boxed => made.held.clone(),
-            Pointer::Mutable if !mutable_reference_is_object(made.concrete) => {
-                made.held.clone().member("value")
+            Pointer::Boxed => {
+                self.handed_owning(made.held.clone(), made.concrete, span, &mut body)?
             }
-            Pointer::Mutable | Pointer::Shared => made.held.clone(),
+            Pointer::Mutable if !mutable_reference_is_object(made.concrete) => self
+                .handed_function(
+                    made.held.clone().member("value"),
+                    made.concrete,
+                    span,
+                    &mut body,
+                )?,
+            Pointer::Mutable | Pointer::Shared => {
+                self.handed_function(made.held.clone(), made.concrete, span, &mut body)?
+            }
         };
-        let handed = self.handed_function(function, made.concrete, span, &mut body)?;
         let value_type = witness.clone().member("Value", Vec::new());
         let (held, held_type) = match made.pointer {
             Pointer::Boxed => (
