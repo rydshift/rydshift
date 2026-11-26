@@ -17,7 +17,7 @@ use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObje
 
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
-use super::super::js::Param as JsParam;
+use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::iterator::IteratorRecordMethod;
@@ -445,10 +445,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     params.extend(self.associated_required_parameters(associated, &|written| {
                         substitute_trait_type(written, trait_item, bound)
                     }));
+                    // Generic over the type's own parameters, which its records are of.
                     let ty = if params.is_empty() {
                         ty
                     } else {
-                        self.js.ty_function(params, ty)
+                        let own: Vec<String> = associated
+                            .own_params
+                            .iter()
+                            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+                            .map(|param| self.generic_parameter(&param.id))
+                            .collect();
+                        self.js
+                            .ty_generic_function(TypeParam::unconstrained(&own), params, ty)
                     };
                     Some((name, ty, true))
                 })

@@ -3,7 +3,7 @@
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, TraitRef};
+use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::{AssociatedTypeDeclaration, AssociatedTypeValue, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -147,12 +147,21 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .into_iter()
                     .map(|(_, parameter)| parameter)
                     .collect();
+                // Generic over the type's own parameters, which its records are of.
+                let mut own = Vec::new();
                 if let Some(declaration) = self.associated_declaration_of(trait_ref, &associated.id)
                 {
                     params.extend(self.associated_required_parameters(declaration, &written));
+                    own.extend(
+                        declaration
+                            .own_params
+                            .iter()
+                            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+                            .map(|param| self.generic_parameter(&param.id)),
+                    );
                 }
                 if !params.is_empty() {
-                    record = self.js.arrow_expr(params, record);
+                    record = self.js.generic_arrow_expr(&own, params, record);
                 }
                 let member = self.associated_bound_member_name(&associated.id, bound_index)?;
                 // `Try`'s residual is a `Residual` whose family's `Try` is the impl's again: each

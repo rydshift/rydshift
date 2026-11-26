@@ -254,9 +254,19 @@ impl<'a> Js<'a> {
     }
 
     pub fn ty_function(&self, params: Vec<Param<'a>>, return_type: TSType<'a>) -> TSType<'a> {
+        self.ty_generic_function(Vec::new(), params, return_type)
+    }
+
+    /// `<T, U>(params) => return_type`, without type parameters where `type_params` is empty.
+    pub fn ty_generic_function(
+        &self,
+        type_params: Vec<TypeParam<'a>>,
+        params: Vec<Param<'a>>,
+        return_type: TSType<'a>,
+    ) -> TSType<'a> {
         TSType::new_ts_function_type(
             SPAN,
-            None,
+            self.constrained_type_parameters(type_params),
             None,
             self.formal_parameters(params),
             TSTypeAnnotation::boxed(SPAN, return_type, self),
