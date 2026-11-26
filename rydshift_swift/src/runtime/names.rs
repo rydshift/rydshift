@@ -327,6 +327,7 @@ impl Runtime {
             Runtime::ErasedGlue => "ErasedGlue",
             Runtime::ErasedIterator => "ErasedIterator",
             Runtime::ErasedForms => "ErasedForms",
+            Runtime::FormedItemsView => "FormedItemsView",
             Runtime::RecastGlue => "RecastGlue",
             Runtime::Panic => "Panic",
             Runtime::Panics => "Panics",

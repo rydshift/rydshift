@@ -4,6 +4,7 @@
 use rydshift_ir::generics::{
     GenericParamId, ParamOwner, Placeholder, ProjectionEquality, TraitRef,
 };
+use rydshift_ir::item::Trait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
 
@@ -262,6 +263,36 @@ impl SwiftCodegen<'_> {
     /// Each of `owner`'s members that is a parameter the owner's trait erases, by the name its
     /// witness writes it as, with what the owner's protocol writes it as, which a supertrait's
     /// witness writes it as too.
+    /// What `shape`'s trait's protocol writes the items of its iterator supertrait as, where the
+    /// trait fixes them at a parameter it erases.
+    pub(super) fn erased_items(
+        &self,
+        shape: &ObjectShape<'_>,
+        trait_item: &Trait,
+        span: Option<SpanId>,
+    ) -> Option<Option<SwiftType>> {
+        let erased_parameters = self.erased_trait_parameters(shape);
+        let Some(parameter) = trait_item.generics.projections.iter().find_map(|equality| {
+            if let Type::Projection {
+                associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+                trait_ref,
+            } = &equality.projection
+                && matches!(&trait_ref.self_ty, Type::Parameter(id) if id.is_self)
+                && let Type::Parameter(parameter) = &equality.value
+                && erased_parameters.contains(parameter)
+            {
+                Some(parameter.clone())
+            } else {
+                None
+            }
+        }) else {
+            return Some(None);
+        };
+        Some(Some(self.in_trait_scope(shape, || {
+            self.swift_type(&Type::Parameter(parameter), span)
+        })?))
+    }
+
     pub(in crate::items::objects::declaration) fn owner_erased_members(
         &self,
         owner: &ObjectShape<'_>,

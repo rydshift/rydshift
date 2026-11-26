@@ -221,13 +221,18 @@ impl<'ir> SwiftCodegen<'ir> {
             }) && let TraitId::Std(asked) = bound.trait_id
             {
                 // The runtime's impl of `Iterator` of the object, through the view of it the
-                // namespace declares.
+                // namespace declares, its items at the form the trait's protocol writes where it
+                // fixes them at a parameter it erases.
+                let mut view = SwiftType::Named {
+                    path: vec![ITERATOR_VIEW.to_owned()],
+                    arguments: associated_arguments.clone(),
+                };
+                if let Some(form) = self.erased_items(shape, trait_item, span)? {
+                    view = Runtime::FormedItemsView.ty(vec![view, form]);
+                }
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),
-                    ty: Runtime::Viewed(iterating_object(asked)).ty(vec![SwiftType::Named {
-                        path: vec![ITERATOR_VIEW.to_owned()],
-                        arguments: associated_arguments.clone(),
-                    }]),
+                    ty: Runtime::Viewed(iterating_object(asked)).ty(vec![view]),
                 });
             } else if let Some(supertrait) = shape
                 .supertraits
