@@ -7,7 +7,6 @@
 
 mod adapters;
 mod adts;
-mod apart;
 mod functions;
 mod leaves;
 
@@ -18,10 +17,10 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use std::cell::RefCell;
 
+use crate::swift::apart::apart_from;
 use adapters::Scope;
 use adts::Adts;
 use adts::recasting::{Through, through_recaster};
-use apart::apart_from;
 use functions::{forwarded_function, opening};
 use leaves::{opened_leaf, opened_members, opened_siblings, renamed_leaves, sibling_members};
 

@@ -1,10 +1,10 @@
-//! A requirement a forwarding enum meets, with its own generics named apart from the enum's.
+//! A function with its own generics named apart from those of the declaration it is a member of.
 
-use crate::swift::{Function, Generic, Param, Requirement, Type as SwiftType};
+use super::{Function, Generic, Param, Requirement, Type as SwiftType};
 
 /// `function` with each generic parameter of its own that one of `generics` names renamed apart
 /// from them, in its parameters, what it gives and its `where` clause.
-pub(super) fn apart_from(function: &Function, generics: &[Generic]) -> Function {
+pub(crate) fn apart_from(function: &Function, generics: &[Generic]) -> Function {
     let taken = |name: &str| {
         generics.iter().any(|generic| generic.name == name)
             || function.generics.iter().any(|generic| generic.name == name)

@@ -1,6 +1,7 @@
 //! A small Swift syntax tree: what the back end builds, and `print` writes as source.
 
 mod abort;
+pub(crate) mod apart;
 mod bodies;
 mod build;
 mod held;

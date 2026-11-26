@@ -16,7 +16,9 @@ use super::super::shims::requirement_shim;
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::runtime::{Runtime, Tries};
-use crate::swift::{Declaration, Type as SwiftType};
+use crate::swift::apart::apart_from;
+use crate::swift::{Declaration, Generic, Type as SwiftType};
+use crate::types::parameter;
 use crate::types::substituted::substituted_arguments;
 use rydshift_ir::symbol::SpanId;
 
@@ -321,7 +323,33 @@ impl<'ir> SwiftCodegen<'ir> {
         let outer = self.witnessing_declared.replace(true);
         let requirement = self.requirement(&method, &standard);
         self.witnessing_declared.set(outer);
+        // Its own generics are named apart from the impl's witness's, which they would shadow: the
+        // impl's type parameters, their glue and the witness of each of its bounds.
         let requirement = requirement?;
+        let requirement = if let Declaration::Function(required) = &requirement {
+            {
+                let taken: Vec<Generic> = implementation
+                    .generics
+                    .params
+                    .iter()
+                    .flat_map(|param| {
+                        let name = parameter(&param.id);
+                        [format!("Drop{name}"), name]
+                    })
+                    .chain(
+                        (0..=implementation.generics.bounds.len())
+                            .map(|index| format!("Witness{index}")),
+                    )
+                    .map(|name| Generic {
+                        name,
+                        conforms: None,
+                    })
+                    .collect();
+                Declaration::Function(apart_from(required, &taken))
+            }
+        } else {
+            requirement
+        };
         let met = Met {
             requirement,
             shim: None,
