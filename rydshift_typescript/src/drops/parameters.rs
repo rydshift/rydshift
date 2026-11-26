@@ -8,6 +8,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::TsCodegen;
+use crate::expressions::properties::is_inert;
 use crate::js::Param as JsParam;
 use crate::names::Positional;
 use crate::naming::associated_drop_member;
@@ -399,6 +400,15 @@ impl<'a> TsCodegen<'_, 'a> {
             BinaryOperator::StrictInequality,
             js.undefined(),
         );
+        // What makes the value runs whether or not the type has glue to drop it.
+        if !is_inert(&value) {
+            let held = self.temp("dropped");
+            let drop = js.call(self.held_glue(ty)?, [js.ident(&held)]);
+            return Some(js.block(vec![
+                js.let_decl(&held, None, Some(value), true),
+                js.if_stmt(handed, vec![js.expr_stmt(drop)], None),
+            ]));
+        }
         let drop = js.call(self.held_glue(ty)?, [value]);
         Some(js.if_stmt(handed, vec![js.expr_stmt(drop)], None))
     }
