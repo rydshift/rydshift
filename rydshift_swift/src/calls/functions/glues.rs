@@ -1,10 +1,12 @@
 //! The glue a call of a function of the crate's hands for each type parameter whose values the
 //! callee may drop, and the witnesses and glues of a parameter handed a crossed iterator.
 
-use rydshift_ir::call::{Call, Proof};
-use rydshift_ir::generics::{GenericParamId, Generics, TraitRef};
+use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::generics::{GenericParamId, Generics, ProjectionEquality, TraitRef};
 use rydshift_ir::item::Function;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -171,17 +173,50 @@ impl Lowering<'_, '_> {
             .crossed_iterator_witnesses(iterated, (&bounds, proofs), witnesses, span)?;
         match owner {
             Owner::Module | Owner::Inherent(_) => {
-                let params = parent
-                    .into_iter()
-                    .flat_map(|generics| &generics.params)
-                    .chain(&own.params);
+                let params = || {
+                    parent
+                        .into_iter()
+                        .flat_map(|generics| &generics.params)
+                        .chain(&own.params)
+                };
                 self.module.crossed_iterator_glues(
                     held,
-                    params,
+                    params(),
                     bounds.iter().copied(),
                     |param| Some(param.clone()),
                     glues,
                 );
+                // What `into_iter` makes of the view of an iterator the callee holds otherwise is
+                // the view itself, which its glue drops, after the glues of the parameters.
+                let offset = self
+                    .module
+                    .dropped_params(params(), bounds.iter().copied())
+                    .len();
+                let projections: Vec<ProjectionEquality> = parent
+                    .into_iter()
+                    .flat_map(|generics| &generics.projections)
+                    .chain(&own.projections)
+                    .cloned()
+                    .collect();
+                for (index, projected) in self
+                    .module
+                    .expanded_projected_bounds(bounds.iter().copied(), &projections)
+                    .into_iter()
+                    .enumerate()
+                {
+                    if projected.associated == StdAssociatedType::IntoIter
+                        && projected.supertraits.is_empty()
+                        && projected.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator)
+                        && let Type::Parameter(param) = &projected.trait_ref.self_ty
+                        && let Some((_, crossed)) =
+                            held.iter().find(|(held_param, _)| held_param == param)
+                        && let Some(glue) = offset
+                            .checked_add(index)
+                            .and_then(|position| glues.get_mut(position))
+                    {
+                        *glue = SwiftExpression::Metatype(crossed.clone());
+                    }
+                }
             }
             // A method of an impl is handed the glues its trait's method declares, of the
             // parameter of its own at the same place.

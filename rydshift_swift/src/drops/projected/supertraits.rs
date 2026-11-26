@@ -9,16 +9,16 @@ use crate::SwiftCodegen;
 use crate::witnesses::associated::supertrait_bounds;
 
 /// A projection reached from a declared bound, directly or through its supertraits.
-pub(super) struct BoundProjection {
-    pub(super) index: usize,
-    pub(super) trait_ref: TraitRef,
-    pub(super) associated: StdAssociatedType,
-    pub(super) supertraits: Vec<TraitId>,
+pub(crate) struct BoundProjection {
+    pub(crate) index: usize,
+    pub(crate) trait_ref: TraitRef,
+    pub(crate) associated: StdAssociatedType,
+    pub(crate) supertraits: Vec<TraitId>,
 }
 
 impl SwiftCodegen<'_> {
     /// What the declared `bounds` and their supertraits give that generic code may drop.
-    pub(super) fn expanded_projected_bounds<'bound>(
+    pub(crate) fn expanded_projected_bounds<'bound>(
         &self,
         bounds: impl Iterator<Item = &'bound TraitRef>,
         projections: &[ProjectionEquality],
