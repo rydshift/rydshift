@@ -58,6 +58,11 @@ impl<'a> TsCodegen<'_, 'a> {
             bind_projections(&instantiated(declared), given, &mut shown);
         }
         bind_projections(&instantiated(&function.output), output, &mut shown);
+        // Each projection as the callee's type parameters name it, apart from constants.
+        let shown: HashMap<Type, Type> = shown
+            .into_iter()
+            .map(|(projection, value)| (self.projection_key(&projection), value))
+            .collect();
         let associated: Option<Vec<TSType<'a>>> = self
             .unresolved_projections(
                 parent,
@@ -70,7 +75,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .map(|projection| {
                 shown
-                    .get(&instantiated(projection))
+                    .get(&self.projection_key(&instantiated(projection)))
                     .map(|value| self.generic_argument_type(value))
             })
             .collect();

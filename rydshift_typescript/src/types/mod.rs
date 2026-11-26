@@ -329,7 +329,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self
                     .projection_names
                     .borrow()
-                    .get(ty)
+                    .get(&self.projection_key(ty))
                     .map_or_else(|| js.ty_never(), |name| js.ty_ref(name, Vec::new())),
             },
             Type::Reference { pointee, .. } if self.resolved_slice_element(pointee).is_some() => {

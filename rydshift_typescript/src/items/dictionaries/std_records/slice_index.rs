@@ -33,7 +33,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let named = match &output {
             Type::Projection { trait_ref, .. } => {
                 matches!(trait_ref.self_ty, Type::TraitObject(_))
-                    || self.projection_names.borrow().contains_key(&output)
+                    || self
+                        .projection_names
+                        .borrow()
+                        .contains_key(&self.projection_key(&output))
             }
             Type::Unit
             | Type::Never

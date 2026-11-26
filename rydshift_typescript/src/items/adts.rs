@@ -141,7 +141,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             &mut *self.projection_names.borrow_mut(),
             adt.projections
                 .iter()
-                .cloned()
+                .map(|projection| self.projection_key(projection))
                 .zip(projected.iter().cloned())
                 .collect(),
         );

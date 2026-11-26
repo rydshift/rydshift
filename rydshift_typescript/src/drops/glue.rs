@@ -229,7 +229,12 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .filter(|opaque| matches!(opaque, Type::Projection { .. }))
             .enumerate()
-            .map(|(index, opaque)| (opaque.clone(), Positional::Associated.name(index)))
+            .map(|(index, opaque)| {
+                (
+                    self.projection_key(opaque),
+                    Positional::Associated.name(index),
+                )
+            })
             .collect();
         let outer_glue = self
             .parameter_glue

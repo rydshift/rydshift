@@ -11,7 +11,7 @@ mod defaults;
 mod dictionaries;
 mod impl_records;
 mod method_generics;
-mod projections;
+pub(crate) mod projections;
 mod promised;
 pub(super) mod substitutions;
 mod try_fold;

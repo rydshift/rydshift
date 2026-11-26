@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{Generics, TraitRef};
+use rydshift_ir::generics::{GenericArgument, Generics, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::place_projection;
@@ -107,6 +107,10 @@ impl TsCodegen<'_, '_> {
                     .iter()
                     .any(|parameter| own.params.iter().any(|param| param.id == *parameter))
         });
+        let mut unresolved: Vec<Type> = unresolved
+            .iter()
+            .map(|projection| self.projection_key(projection))
+            .collect();
         unresolved.sort_by_key(|projection| format!("{projection:?}"));
         unresolved.dedup();
         let offset = self.projection_names.borrow().len();
@@ -184,6 +188,51 @@ impl TsCodegen<'_, '_> {
 
     /// The associated types a function's signature names that no equality of its generics or
     /// of those around it binds, in the order the function declares a type parameter for each.
+    /// `ty` with each projection in it as TypeScript tells projections apart: of its trait's own
+    /// type arguments alone. No TypeScript type depends on a constant, an array's length among
+    /// them, and none can apply a generic associated type to its own arguments, so every value of
+    /// one is the one type TypeScript names it by.
+    pub(crate) fn projection_key(&self, ty: &Type) -> Type {
+        ty.replaced(&|part| {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = part
+            else {
+                return None;
+            };
+            let trait_arguments = self.index.user_trait(trait_ref.trait_id).map(|trait_item| {
+                trait_item
+                    .generics
+                    .params
+                    .iter()
+                    .filter(|param| !param.id.is_self)
+                    .count()
+            });
+            Some(Type::Projection {
+                trait_ref: Box::new(TraitRef {
+                    trait_id: trait_ref.trait_id,
+                    self_ty: self.projection_key(&trait_ref.self_ty),
+                    arguments: trait_ref
+                        .arguments
+                        .iter()
+                        .enumerate()
+                        .filter(|(position, _)| {
+                            trait_arguments.is_none_or(|count| *position < count)
+                        })
+                        .filter_map(|(_, argument)| match argument {
+                            GenericArgument::Type(ty) => {
+                                Some(GenericArgument::Type(self.projection_key(ty)))
+                            }
+                            GenericArgument::Const(_) => None,
+                        })
+                        .collect(),
+                }),
+                associated: associated.clone(),
+            })
+        })
+    }
+
     pub(crate) fn unresolved_projections<'t>(
         &self,
         parent: Option<&Generics>,
@@ -211,6 +260,10 @@ impl TsCodegen<'_, '_> {
         unresolved.retain(|projection| {
             !bound.contains(&projection) && !held_as_runtime_hasher(projection)
         });
+        let mut unresolved: Vec<Type> = unresolved
+            .iter()
+            .map(|projection| self.projection_key(projection))
+            .collect();
         unresolved.sort_by_key(|projection| format!("{projection:?}"));
         unresolved.dedup();
         unresolved
