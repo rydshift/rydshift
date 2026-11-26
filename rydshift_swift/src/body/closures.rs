@@ -103,14 +103,63 @@ impl<'ir> Lowering<'ir, '_> {
         // One that captures is bound to a constant before it is handed on: Swift's optimizer fails
         // on a literal of a typed-throws closure that captures a constant handed to a generic
         // parameter.
-        let function = if captures.is_empty() && lent.is_empty() {
-            lowered?
+        let lowered = lowered?;
+        // Swift's SILGen crashes on a function value that takes a tuple handed to the pack of an
+        // `Owning`, which a closure written where it is handed does not.
+        let tupled = if let SwiftExpression::Closure {
+            params,
+            throws,
+            output,
+            ..
+        } = &lowered
+            && params
+                .iter()
+                .any(|(_, ty)| matches!(ty, SwiftType::Tuple(parts) if !parts.is_empty()))
+        {
+            Some((params.clone(), throws.clone(), output.clone()))
         } else {
-            self.spill(lowered?, out)
+            None
+        };
+        let function = if captures.is_empty() && lent.is_empty() {
+            lowered
+        } else {
+            self.spill(lowered, out)
         };
         if !self.module.owns(owned_types) {
             return Some(function);
         }
+        let function = match tupled {
+            Some((params, throws, output))
+                if !matches!(function, SwiftExpression::Closure { .. }) =>
+            {
+                let forwarded: Vec<(String, SwiftType)> = params
+                    .iter()
+                    .enumerate()
+                    .map(|(position, (_, ty))| (format!("forwarded{position}"), ty.clone()))
+                    .collect();
+                let called = function.call_with(
+                    forwarded
+                        .iter()
+                        .map(|(name, _)| Argument {
+                            label: None,
+                            value: SwiftExpression::name(name),
+                        })
+                        .collect(),
+                );
+                let called = if throws.is_some() {
+                    called.tried()
+                } else {
+                    called
+                };
+                SwiftExpression::Closure {
+                    params: forwarded,
+                    throws,
+                    output,
+                    body: vec![Statement::Return(Some(called))],
+                }
+            }
+            Some(_) | None => function,
+        };
         Some(Runtime::Owning.value().call_with(vec![
             Argument {
                 label: None,
