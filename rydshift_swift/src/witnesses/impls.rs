@@ -92,16 +92,45 @@ impl SwiftCodegen<'_> {
                 None => self.swift_type(ty, Some(span))?,
             });
         }
-        arguments.extend(
-            self.impl_bound_witnesses(implementation, witnesses, &iterated, span)?
-                .into_iter()
-                .map(|(_, witness)| witness),
-        );
+        let bound_witnesses =
+            self.impl_bound_witnesses(implementation, witnesses, &iterated, span)?;
+        arguments.extend(bound_witnesses.iter().map(|(_, witness)| witness.clone()));
         arguments.extend(self.witness_const_kinds(implementation, consts, span)?);
         arguments.extend(layouts);
         arguments.extend(glues);
         arguments.extend(self.witness_glue_types(implementation, witnesses, span)?);
-        arguments.extend(self.witness_projection_arguments(implementation, self_type, span)?);
+        let mut projected = self.witness_projection_arguments(implementation, self_type, span)?;
+        // A witness instantiated at a crossed iterator is of the value as the impl holds its
+        // `Self`, which holds a value of an associated type generic over parameters of its own as
+        // `Any`, dropped by the glue the impl's witness of its bound gives.
+        if !iterated.is_empty() {
+            let projections = self.witness_projections(implementation);
+            let count = projections.len();
+            for (position, projection) in projections.iter().enumerate() {
+                let Type::Projection {
+                    trait_ref,
+                    associated,
+                } = projection
+                else {
+                    continue;
+                };
+                if self.erased_projection(trait_ref, associated).is_none() {
+                    continue;
+                }
+                let (held, glue) =
+                    self.projected_held(projection, (witnesses, &bound_witnesses), span)?;
+                if let Some(slot) = projected.get_mut(position) {
+                    *slot = held;
+                }
+                if let Some(slot) = count
+                    .checked_add(position)
+                    .and_then(|position| projected.get_mut(position))
+                {
+                    *slot = glue;
+                }
+            }
+        }
+        arguments.extend(projected);
         Some(SwiftType::Named { path, arguments })
     }
 

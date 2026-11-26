@@ -218,7 +218,7 @@ impl SwiftCodegen<'_> {
     /// associated type of the witness the impl's witness is instantiated at for the bound that
     /// proves it, one of `witnesses`, by the proof of it among `proofs`, and what that impl's
     /// glue of it is.
-    fn projected_held(
+    pub(crate) fn projected_held(
         &self,
         projection: &Type,
         (proofs, witnesses): (&[Proof], &[(&TraitRef, SwiftType)]),
