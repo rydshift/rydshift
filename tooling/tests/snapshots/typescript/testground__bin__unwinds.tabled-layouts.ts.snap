@@ -8,6 +8,71 @@ Layouts.setTabled([
 		"[identity]",
 		["[identity]", "[identity]"],
 		{
+			size: 4,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "(u16, u16)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 6,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "([u8; 3], [u8; 3])",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(u64, u64)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 3,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "[u8; 3]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
 			size: 16,
 			align: 8,
 			copy: true,

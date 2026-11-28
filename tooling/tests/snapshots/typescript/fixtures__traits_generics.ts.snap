@@ -16,6 +16,7 @@ const panicSite8 = Location.at("fixtures/src/traits_generics.rs", 56, 34);
 const panicSite9 = Location.at("fixtures/src/traits_generics.rs", 84, 14);
 const panicSite10 = Location.at("fixtures/src/traits_generics.rs", 112, 9);
 const panicSite11 = Location.at("fixtures/src/traits_generics.rs", 118, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite12 = Location.at("fixtures/src/traits_generics.rs", 126, 18);
 const panicSite13 = Location.at("fixtures/src/traits_generics.rs", 167, 11);
 const panicSite14 = Location.at("fixtures/src/traits_generics.rs", 201, 26);
@@ -24,14 +25,15 @@ const panicSite16 = Location.at("fixtures/src/traits_generics.rs", 213, 48);
 const panicSite17 = Location.at("fixtures/src/traits_generics.rs", 247, 54);
 const panicSite18 = Location.at("fixtures/src/traits_generics.rs", 145, 5);
 function dropGlue0(value: Dyn<{
-	"area"(arg0: unknown): number;
+	"area"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Shape: {
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -125,16 +127,13 @@ export function clone(self: Scalar): Scalar {
 	return { 0: copy[0] } satisfies Scalar;
 }
 export function eq(self: Scalar, other: Scalar): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function add2(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Add.add(self[0], other[0], panicSite4) } satisfies Scalar;
+	return { 0: I32.add(self[0], other[0], panicSite4) } satisfies Scalar;
 }
 export function mul(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Mul.mul(self[0], other[0], panicSite5) } satisfies Scalar;
+	return { 0: I32.mul(self[0], other[0], panicSite5) } satisfies Scalar;
 }
 export function neg(self: Scalar): Scalar {
 	return { 0: I32.neg(self[0], panicSite6) } satisfies Scalar;
@@ -242,7 +241,7 @@ export function from(source: SourceA): Scalar {
 	return { 0: source[0] } satisfies Scalar;
 }
 export function from2(source: SourceB): Scalar {
-	return { 0: I32.Mul.mul(source[0], 10, panicSite9) } satisfies Scalar;
+	return { 0: I32.mul(source[0], 10, panicSite9) } satisfies Scalar;
 }
 export type Wrapper<T> = {
 	value: T;
@@ -317,24 +316,24 @@ export type Square = {
 	0: number;
 };
 export function area(self: Square): number {
-	return I32.Mul.mul(self[0], self[0], panicSite10);
+	return I32.mul(self[0], self[0], panicSite10);
 }
 export type Rectangle = {
 	0: number;
 	1: number;
 };
 export function area2(self: Rectangle): number {
-	return I32.Mul.mul(self[0], self[1], panicSite11);
+	return I32.mul(self[0], self[1], panicSite11);
 }
 export function apply(function_: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"], value: number): number {
-	return function_(value, Location.std().library.fnCall, Location.std().library.fnCall);
+	return function_(value, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 }
 export function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_274566(amount);
+	return closureOf$[crate]_333938(amount);
 }
 export function first(self: Wrapper<number>): number {
 	return self.value;
@@ -447,10 +446,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function eq2(self: Ranked, other: Ranked): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.rank, other.rank) && {
+	return self.rank === other.rank && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.name, other.name);
@@ -490,10 +486,7 @@ export function eq3(self: Priority, other: Priority): boolean {
 	const enum_: Priority = self;
 	const s: number | bigint = enum_ === "Low" ? 0 : enum_ === "Medium" ? 1 : 2;
 	const enum_2: Priority = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Low" ? 0 : enum_2 === "Medium" ? 1 : 2);
+	return s === (enum_2 === "Low" ? 0 : enum_2 === "Medium" ? 1 : 2);
 }
 export function partialCmp2(self: Priority, other: Priority): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -727,14 +720,15 @@ export function main(): undefined {
 	const s2: unknown = Vec.new() satisfies unknown;
 	const vt = impl19;
 	const held: Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 3 } satisfies Square,
 		layout: {
@@ -752,14 +746,15 @@ export function main(): undefined {
 		}
 	};
 	let s!: Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -803,23 +798,25 @@ export function main(): undefined {
 		}
 	}
 	const shapes: Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -841,27 +838,29 @@ export function main(): undefined {
 		try {
 			loop: for (const item of shapes) {
 				const shape: Dyn<{
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				} & {
 					readonly Shape: {
-						"area"(arg0: unknown): number;
+						"area"(arg0: unknown, caller0?: Location): number;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = item;
 				let v14!: Arguments;
 				const dyn: Dyn<{
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				} & {
 					readonly Shape: {
-						"area"(arg0: unknown): number;
+						"area"(arg0: unknown, caller0?: Location): number;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(shape);
-				const args27: [number] = [dyn.vtable.area(dyn.data)] satisfies [number];
+				const args27: [number] = [dyn.vtable.area(dyn.data, void 0)] satisfies [number];
 				const args28: Argument[] = [Fmt.arg(args27[0], I32.Debug.fmt)] satisfies Argument[];
 				v14 = Fmt.compose(["trait object area = ", "\n"], args28, [{
 					arg: 0,
@@ -879,7 +878,7 @@ export function main(): undefined {
 			const double: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = (value: number): number => {
-				return I32.Mul.mul(value, 2, panicSite14);
+				return I32.mul(value, 2, panicSite14);
 			};
 			let v15!: Arguments;
 			const args29: [number] = [apply(double, 4)] satisfies [number];
@@ -897,7 +896,7 @@ export function main(): undefined {
 			}]);
 			print(v15);
 			let v16!: Arguments;
-			const args31: [number] = [makeAdder(5)(7, panicSite15, Location.std().library.fnCall)] satisfies [number];
+			const args31: [number] = [makeAdder(5)(7, panicSite15, Location.stdAt(stdSite0))] satisfies [number];
 			const args32: Argument[] = [Fmt.arg(args31[0], I32.Debug.fmt)] satisfies Argument[];
 			v16 = Fmt.compose(["impl fn = ", "\n"], args32, [{
 				arg: 0,
@@ -1149,14 +1148,15 @@ export function main(): undefined {
 			}
 			live2 = false;
 			const items: Dyn<{
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = shapes;
 			let taken = 0;
 			{
@@ -1165,30 +1165,32 @@ export function main(): undefined {
 					loop5: for (const item6 of items) {
 						taken = taken + 1;
 						const shape2: Dyn<{
-							"area"(arg0: unknown): number;
+							"area"(arg0: unknown, caller0?: Location): number;
 						} & {
 							readonly Shape: {
-								"area"(arg0: unknown): number;
+								"area"(arg0: unknown, caller0?: Location): number;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = item6;
 						{
 							let unwound2 = false;
 							try {
 								let v25!: Arguments;
 								const dyn2: Dyn<{
-									"area"(arg0: unknown): number;
+									"area"(arg0: unknown, caller0?: Location): number;
 								} & {
 									readonly Shape: {
-										"area"(arg0: unknown): number;
+										"area"(arg0: unknown, caller0?: Location): number;
 									};
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}> = deref(shape2);
-								const args49: [number] = [dyn2.vtable.area(dyn2.data)] satisfies [number];
+								const args49: [number] = [dyn2.vtable.area(dyn2.data, void 0)] satisfies [number];
 								const args50: Argument[] = [Fmt.arg(args49[0], I32.Debug.fmt)] satisfies Argument[];
 								v25 = Fmt.compose(["owned trait object = ", "\n"], args50, [{
 									arg: 0,
@@ -1239,7 +1241,7 @@ export function main(): undefined {
 			] satisfies number[]) {
 				const amount: number = item7;
 				let v26!: Arguments;
-				const args51: [number, number] = [makeAdder(amount)(3, panicSite17, Location.std().library.fnCall), amount] satisfies [number, number];
+				const args51: [number, number] = [makeAdder(amount)(3, panicSite17, Location.stdAt(stdSite0)), amount] satisfies [number, number];
 				const args52: Argument[] = [Fmt.arg(args51[1], I32.Display.fmt), Fmt.arg(args51[0], I32.Debug.fmt)] satisfies Argument[];
 				v26 = Fmt.compose([
 					"returned closure ",
@@ -1433,19 +1435,19 @@ export const impl37 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl34 = { cmp: (arg0: Priority, arg1: Priority) => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$[crate]_274566 = (amount2: number): {
+const closureOf$[crate]_333938 = (amount2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("[crate]:274566", [amount2], (value: number): number => {
-		return I32.Add.add(value, amount3, panicSite12);
+	return Island.closureMade("[crate]:333938", [amount2], (value: number): number => {
+		return I32.add(value, amount3, panicSite12);
 	});
 };
-Island.registerClosure("[crate]:274566", Island.of<[number]>({
+Island.registerClosure("[crate]:333938", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.i32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_274566);
+}), closureOf$[crate]_333938);

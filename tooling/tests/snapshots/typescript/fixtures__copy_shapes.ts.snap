@@ -19,16 +19,13 @@ export function fmt(self: Count, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Count", [self[0]], [I32.Debug]);
 }
 export function eq(self: Count, other: Count): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Count): undefined {
 	return;
 }
 export function bump(self: Count): Count {
-	return { 0: I32.Add.add(self[0], 1, panicSite0) } satisfies Count;
+	return { 0: I32.add(self[0], 1, panicSite0) } satisfies Count;
 }
 export function code(self: Count): number {
 	return self[0];
@@ -189,10 +186,7 @@ function keysMatch<K>(left: [K, K], right: [K, K], dictionary1: {
 			isEq: true
 		}),
 		isEq: true
-	}.eq(left, right) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(dictionary1.code(left[0]), dictionary1.code(right[0]));
+	}.eq(left, right) && dictionary1.code(left[0]) === dictionary1.code(right[0]);
 }
 export function main(): undefined {
 	let v!: Arguments;

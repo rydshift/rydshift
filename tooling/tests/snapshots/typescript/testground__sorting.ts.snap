@@ -48,51 +48,95 @@ function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue2<T>(value: [T, number], drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
-	}
-}
-function dropGlue3<T>(value: [T, number][], drop0?: (value: T) => void): void {
+function dropGlue2<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue2(element, drop0);
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
 	});
 }
-function dropGlue4<T>(value: [T, number | bigint], drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+function dropGlue3<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue4<T>(value: [T, number], drop0?: (value: T) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
-function dropGlue6<T>(value: Option<T>, drop0?: (value: T) => void): void {
+function dropGlue5<T>(value: [T, number][], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue4(element, drop0);
+	});
+}
+function dropGlue6<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue7<T>(value: [T, number | bigint], drop0?: (value: T) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue8<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue10<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
-function dropGlue5<T>(value: Option<T>[], drop0?: (value: T) => void): void {
+function dropGlue9<T>(value: Option<T>[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue6(element, drop0);
+		dropGlue10(element, drop0);
 	});
 }
-function dropGlue7<Self>(value: Self[], drop0?: (value: Self) => void): void {
-	Vec.dropEach(value, (element) => {
-		if (drop0 !== void 0) {
-			drop0(element);
-		}
-	});
-}
-function dropGlue8<R>(value: R[], drop0?: (value: R) => void): void {
+function dropGlue11<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue9(value: Sorted<number>): void {
+function dropGlue12<Self>(value: Self[], drop0?: (value: Self) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue13<R>(value: R[], drop0?: (value: R) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue14(value: Sorted<number>): void {
 	drop_2(value, value[Destructor.RECORDS][0], value[Destructor.RECORDS][1], value[Destructor.RECORDS][2], value[Destructor.RECORDS][3], value[Destructor.LAYOUTS][0]);
 }
-function dropGlue10(value: Dyn<{
+function dropGlue15(value: Dyn<{
 	"arrange"(arg0: unknown): undefined;
 } & {
 	readonly Arrange: {
@@ -101,18 +145,29 @@ function dropGlue10(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
 	});
 }
-function dropGlue11(value: Tick): void {
+function dropGlue16(value: Tick): void {
 	drop_4(value);
 }
-function dropGlue12(value: Tick[]): void {
+function dropGlue17(value: Tick[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue11(element);
+		dropGlue16(element);
 	});
+}
+function dropGlue18<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
 }
 type Compared = {
 	0: number;
@@ -331,7 +386,7 @@ function scrambled(count: number, modulus: number): number[] {
 	});
 }
 function compared(count: number, modulus: number): Compared[] {
-	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), pointed$[crate]_199813), void 0, {
+	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), pointed$[crate]_248087), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -630,7 +685,7 @@ function orders(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let cells: Cell<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), pointed$[crate]_200183), void 0, {
+	let cells: Cell<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), pointed$[crate]_248457), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -933,7 +988,7 @@ function orders(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_200475), void 0, {
+	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_248749), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1155,14 +1210,14 @@ function forwarded<T>(values: T[], dictionary1: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue2(values, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue2(values, drop0);
 				}
 			}
 		}
@@ -1272,14 +1327,14 @@ function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
 				unwound = true;
 				unwinding(thrown, () => {
 					if (live) {
-						dropGlue1(copy, drop0);
+						dropGlue3(copy, drop0);
 					}
 				});
 				throw thrown;
 			} finally {
 				if (!unwound) {
 					if (live) {
-						dropGlue1(copy, drop0);
+						dropGlue3(copy, drop0);
 					}
 				}
 			}
@@ -1341,7 +1396,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 				}
 			}
 			let pairs2: [T, number][] = Iter.collectVec(Iter.zip(held, s, void 0, void 0, drop0), (value: [T, number]): void => {
-				dropGlue2(value, drop0);
+				dropGlue4(value, drop0);
 			}, Layouts.tuple([layout0, {
 				size: 4,
 				align: 4,
@@ -1366,7 +1421,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 					}]));
 					live3 = false;
 					const held2: ArrayIter<[T, number]> = Vec.intoIter<[T, number]>(pairs2, (value: [T, number]): void => {
-						dropGlue2(value, drop0);
+						dropGlue4(value, drop0);
 					});
 					let s2!: {
 						"call"(arg0: [T, number], caller0?: Location, traitCaller?: Location): T;
@@ -1414,8 +1469,11 @@ function sortedPairs<T>(values: T[], dictionary1: {
 										unwound3 = true;
 										unwinding(thrown3, () => {
 											if (!moved) {
-												if (drop0 !== void 0) {
-													drop0(parameter[0]);
+												{
+													const dropped2 = parameter[0];
+													if (drop0 !== void 0) {
+														drop0(dropped2);
+													}
 												}
 											}
 										});
@@ -1423,8 +1481,11 @@ function sortedPairs<T>(values: T[], dictionary1: {
 									} finally {
 										if (!unwound3) {
 											if (!moved) {
-												if (drop0 !== void 0) {
-													drop0(parameter[0]);
+												{
+													const dropped2 = parameter[0];
+													if (drop0 !== void 0) {
+														drop0(dropped2);
+													}
 												}
 											}
 										}
@@ -1453,14 +1514,14 @@ function sortedPairs<T>(values: T[], dictionary1: {
 					unwound5 = true;
 					unwinding(thrown5, () => {
 						if (live3) {
-							dropGlue3(pairs2, drop0);
+							dropGlue5(pairs2, drop0);
 						}
 					});
 					throw thrown5;
 				} finally {
 					if (!unwound5) {
 						if (live3) {
-							dropGlue3(pairs2, drop0);
+							dropGlue5(pairs2, drop0);
 						}
 					}
 				}
@@ -1469,14 +1530,14 @@ function sortedPairs<T>(values: T[], dictionary1: {
 			unwound6 = true;
 			unwinding(thrown6, () => {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue6(values, drop0);
 				}
 			});
 			throw thrown6;
 		} finally {
 			if (!unwound6) {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue6(values, drop0);
 				}
 			}
 		}
@@ -1521,7 +1582,7 @@ function sortedThrough<T>(values: T[], dictionary1: {
 				}
 			}
 			return sorted<[T, number | bigint]>(Iter.collectVec(Iter.zip(held, s, void 0, void 0, drop0), (value: [T, number | bigint]): void => {
-				dropGlue4(value, drop0);
+				dropGlue7(value, drop0);
 			}, Layouts.tuple([layout0, {
 				size: 8,
 				align: 8,
@@ -1548,20 +1609,20 @@ function sortedThrough<T>(values: T[], dictionary1: {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]), (value: [T, number | bigint]): void => {
-				dropGlue4(value, drop0);
+				dropGlue7(value, drop0);
 			});
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue8(values, drop0);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue8(values, drop0);
 				}
 			}
 		}
@@ -1608,14 +1669,14 @@ function sortedOptions<T>(values: Option<T>[], dictionary1: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue5(values, drop0);
+					dropGlue9(values, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue5(values, drop0);
+					dropGlue9(values, drop0);
 				}
 			}
 		}
@@ -1757,14 +1818,14 @@ function tree<T>(values: T[], dictionary1: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue11(values, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue1(values, drop0);
+					dropGlue11(values, drop0);
 				}
 			}
 		}
@@ -1857,14 +1918,14 @@ export function ranked<Self>(items: Self[], dictionary1: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue7(items, drop0);
+					dropGlue12(items, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue7(items, drop0);
+					dropGlue12(items, drop0);
 				}
 			}
 		}
@@ -1886,14 +1947,14 @@ function rank<R>(items: R[], dictionary1: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue8(items, drop0);
+					dropGlue13(items, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue8(items, drop0);
+					dropGlue13(items, drop0);
 				}
 			}
 		}
@@ -2469,6 +2530,7 @@ function generic(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: compared(4, 37),
 		layout: {
@@ -2500,6 +2562,7 @@ function generic(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -2565,6 +2628,7 @@ function generic(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"arrange"(arg0: unknown): undefined;
 	} & {
@@ -2574,6 +2638,7 @@ function generic(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -2602,6 +2667,7 @@ function generic(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = item;
 				const dyn: Dyn<{
 					"arrange"(arg0: unknown): undefined;
@@ -2612,8 +2678,9 @@ function generic(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(object_);
-				dyn.vtable.arrange(dyn.data);
+				dyn.vtable.arrange(Dyn.place(dyn));
 			}
 			let v11!: Arguments;
 			const args21: [Compared[], Option<number>[]] = [rank<Compared>(compared(5, 37), impl21(impl5)), rank<Option<number>>(Vec.made([
@@ -2681,7 +2748,7 @@ function generic(): undefined {
 			print(v11);
 			const sort: {
 				"call"(arg0: [Compared, number][], caller0?: Location, traitCaller?: Location): [Compared, number][];
-			}["call"] = pointed$[crate]_201549;
+			}["call"] = pointed$[crate]_249823;
 			let v12!: Arguments;
 			const args23: [[Compared, number][]] = [sort(Vec.made([
 				[{ 0: 2 } satisfies Compared, 1] satisfies [Compared, number],
@@ -2710,7 +2777,7 @@ function generic(): undefined {
 			}]);
 			print(v12);
 			let v13!: Arguments;
-			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), pointed$[crate]_201601), void 0, {
+			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), pointed$[crate]_249875), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2778,24 +2845,24 @@ function generic(): undefined {
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
-						dropGlue9(_sorted);
+						dropGlue14(_sorted);
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
-						dropGlue9(_sorted);
+						dropGlue14(_sorted);
 					}
 				}
 			}
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
-				dropGlue10(objects);
+				dropGlue15(objects);
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
-				dropGlue10(objects);
+				dropGlue15(objects);
 			}
 		}
 	}
@@ -2808,7 +2875,7 @@ export function main(): undefined {
 export function panicCaseStableComparison(): undefined {
 	let values: Tick[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40, 97), void 0, "positional"), (value: number): Tick => {
 		return { 0: Result.unwrapOr(U8.tryCast(value, "u32"), 0) } satisfies Tick;
-	}), dropGlue11, {
+	}), dropGlue16, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -2854,12 +2921,12 @@ export function panicCaseStableComparison(): undefined {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue12(values);
+				dropGlue17(values);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue12(values);
+				dropGlue17(values);
 			}
 		}
 	}
@@ -2867,7 +2934,7 @@ export function panicCaseStableComparison(): undefined {
 export function panicCaseUnstableComparison(): undefined {
 	let values: Tick[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40, 97), void 0, "positional"), (value: number): Tick => {
 		return { 0: Result.unwrapOr(U8.tryCast(value, "u32"), 0) } satisfies Tick;
-	}), dropGlue11, {
+	}), dropGlue16, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -2913,12 +2980,12 @@ export function panicCaseUnstableComparison(): undefined {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue12(values);
+				dropGlue17(values);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue12(values);
+				dropGlue17(values);
 			}
 		}
 	}
@@ -3159,32 +3226,32 @@ export function impl22<T>(dictionary1: {
 					">"
 				]
 			}), (value: Option<T>): void => {
-				dropGlue6(value, drop0);
+				dropGlue18(value, drop0);
 			});
 		},
 		Ord: supertrait0
 	};
 	return record4;
 }
-const pointed$[crate]_199813: {
+const pointed$[crate]_248087: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Compared;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:199813", pointed$[crate]_199813);
-const pointed$[crate]_200183: {
+Island.registerValue("[crate]:248087", pointed$[crate]_248087);
+const pointed$[crate]_248457: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Cell<number>;
 }["call"] = (argument0_: number): Cell<number> => {
 	return Cell.new(argument0_);
 };
-Island.registerValue("[crate]:200183", pointed$[crate]_200183);
-const pointed$[crate]_200475: {
+Island.registerValue("[crate]:248457", pointed$[crate]_248457);
+const pointed$[crate]_248749: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Compared;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:200475", pointed$[crate]_200475);
-const pointed$[crate]_201549: {
+Island.registerValue("[crate]:248749", pointed$[crate]_248749);
+const pointed$[crate]_249823: {
 	"call"(arg0: [Compared, number][], caller0?: Location, traitCaller?: Location): [Compared, number][];
 }["call"] = (argument0: [Compared, number][]): [Compared, number][] => {
 	return sorted<[Compared, number]>(argument0, Tuple.Ord<[Compared, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Compared, number]>([impl4, U8.PartialOrd]), {
@@ -3206,8 +3273,8 @@ const pointed$[crate]_201549: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:201549", pointed$[crate]_201549);
-const pointed$[crate]_201601: {
+Island.registerValue("[crate]:249823", pointed$[crate]_249823);
+const pointed$[crate]_249875: {
 	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0: number[]): number[] => {
 	return sorted<number>(argument0, U32.Ord, U32.PartialOrd, {
@@ -3223,4 +3290,4 @@ const pointed$[crate]_201601: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:201601", pointed$[crate]_201601);
+Island.registerValue("[crate]:249875", pointed$[crate]_249875);

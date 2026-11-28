@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
 import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, SliceMut, Cursor, IoChain } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/read_buf_counts.rs", 23, 73);
 const panicSite1 = Location.at("fixtures/src/read_buf_counts.rs", 38, 64);
@@ -723,21 +723,21 @@ function toEnd(): Result<undefined, IoError> {
 	}
 	const count: number | bigint = try_.value;
 	let v!: Arguments;
-	const args: [Cow<string, string>, boolean, number | bigint] = [
-		Str.fromUtf8Lossy(read2),
+	const args: [Cow<string, RustString>, boolean, number | bigint] = [
+		RustString.fromUtf8Lossy(read2),
 		IntegerCrossing.wideHybrid(Vec.capacity(read2)) >= count,
 		count
-	] satisfies [Cow<string, string>, boolean, number | bigint];
+	] satisfies [Cow<string, RustString>, boolean, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Usize.Display.fmt),
 		Fmt.arg(args[0], Cow.Debug(Str.Debug, {
 			toOwned: (value: string) => {
-				return value;
+				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: string) => {
-				return value;
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
 			} }
-		}, Str.Debug).fmt),
+		}, RustString.Debug).fmt),
 		Fmt.arg(args[1], Bool.Display.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
@@ -781,7 +781,7 @@ function toEnd(): Result<undefined, IoError> {
 		}
 	]);
 	print(v);
-	let text: string = "";
+	let text: RustString = RustString.new();
 	let borrow2: number[] | SliceMut<number> = Vec.indexRange([
 		116,
 		101,
@@ -794,14 +794,14 @@ function toEnd(): Result<undefined, IoError> {
 		borrow2 = value2;
 	}), ref(() => {
 		return text;
-	}, (value3: string) => {
+	}, (value3: RustString) => {
 		text = value3;
 	})), (crossed2) => {
 		return IntegerCrossing.wideHybrid(crossed2);
 	});
 	let v2!: Arguments;
-	const args3: [Result<number | bigint, IoError>, string] = [readText, text] satisfies [Result<number | bigint, IoError>, string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args3[1], Str.Debug.fmt)] satisfies Argument[];
+	const args3: [Result<number | bigint, IoError>, RustString] = [readText, text] satisfies [Result<number | bigint, IoError>, RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -960,7 +960,7 @@ export const impl0 = {
 	readToEnd: (reader: Lying, buf: number[]) => {
 		return Io.defaultReadToEnd(impl0, reader, buf);
 	},
-	readToString: (reader: Lying, buf: Ref<string>) => {
+	readToString: (reader: Lying, buf: Ref<RustString>) => {
 		return Io.defaultReadToString(impl0, reader, buf);
 	},
 	isReadVectored: (reader: Lying) => {

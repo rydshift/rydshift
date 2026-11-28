@@ -4,6 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Str, RustString, Fmt, Closure, print, Vec, some, ok, err, Option, Result, Tuple, RefRecord, deref, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, ArrayIter, FromFnIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, TakeWhileIter, SkipWhileIter, MapWhileIter, ScanIter, InspectIter, Remade } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const stdSite2 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+const stdSite3 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite0 = Location.at("fixtures/src/std_forwarded_locations.rs", 11, 5);
 const panicSite1 = Location.at("fixtures/src/std_forwarded_locations.rs", 19, 5);
 const panicSite2 = Location.at("fixtures/src/std_forwarded_locations.rs", 33, 5);
@@ -143,11 +147,11 @@ export function nextBack(self: Values): Option<Tracked> {
 }
 function wrapperSites(): undefined {
 	const _boxed: Tracked = { clone: (value: Tracked) => {
-		return impl0.clone(value, Location.std().library.boxCloneValue);
+		return impl0.clone(value, Location.stdAt(stdSite0));
 	} }.clone({ 0: "box" } satisfies Tracked);
 	const _ok: Option<OrderingType> = Result.PartialOrd(impl3, impl3).partialCmp(ok({ 0: "result ok" } satisfies Tracked), ok({ 0: "result ok" } satisfies Tracked));
 	const _error: Option<OrderingType> = Result.PartialOrd(impl3, impl3).partialCmp(err({ 0: "result err" } satisfies Tracked), err({ 0: "result err" } satisfies Tracked));
-	const _vector: Tracked[] = Vec.Clone(impl0, void 0, Location.std().collections.vecCloneElement).clone(Vec.made([{ 0: "vec clone" } satisfies Tracked] satisfies Tracked[], {
+	const _vector: Tracked[] = Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(Vec.made([{ 0: "vec clone" } satisfies Tracked] satisfies Tracked[], {
 		size: 16,
 		align: 8,
 		niche: {
@@ -177,12 +181,12 @@ function wrapperSites(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const _slice: Tracked[] = Vec.Clone(impl0, void 0, Location.std().collections.vecCloneElement).clone(boxedSlice);
+	const _slice: Tracked[] = Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(boxedSlice);
 	const _equal: boolean = {
 		...Vec.PartialEq({
 			...impl1,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite2)),
 		isEq: true
 	}.eq(Vec.made([{ 0: "slice eq" } satisfies Tracked] satisfies Tracked[], {
 		size: 16,
@@ -259,7 +263,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Tracked;
 		}["call"]> => {
-			const made: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture2]);
+			const made: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture2]);
 			return make(made[0]);
 		});
 	};
@@ -287,7 +291,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
 		}["call"]> => {
-			const made2: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture4]);
+			const made2: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture4]);
 			return make2(made2[0]);
 		});
 	};
@@ -315,7 +319,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made3: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture6]);
+			const made3: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture6]);
 			return make3(made3[0]);
 		});
 	};
@@ -343,7 +347,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
 		}["call"]> => {
-			const made4: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture8]);
+			const made4: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture8]);
 			return make4(made4[0]);
 		});
 	};
@@ -371,7 +375,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): boolean;
 		}["call"]> => {
-			const made5: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture10]);
+			const made5: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture10]);
 			return make5(made5[0]);
 		});
 	};
@@ -399,7 +403,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made6: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture12]);
+			const made6: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture12]);
 			return make6(made6[0]);
 		});
 	};
@@ -428,7 +432,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, arg1: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made7: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture14]);
+			const made7: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture14]);
 			return make7(made7[0]);
 		});
 	};
@@ -456,7 +460,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made8: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture16]);
+			const made8: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture16]);
 			return make8(made8[0]);
 		});
 	};
@@ -484,7 +488,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(arg0: Tracked, caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made9: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture18]);
+			const made9: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture18]);
 			return make9(made9[0]);
 		});
 	};
@@ -506,7 +510,7 @@ function adapterSites(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): Option<Tracked>;
 		}["call"]> => {
-			const made10: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.std().library.closureCloneCapture).clone([capture20]);
+			const made10: [Tracked] = Tuple.Clone<[Tracked]>([impl0], [void 0], Location.stdAt(stdSite3)).clone([capture20]);
 			return make10(made10[0]);
 		});
 	};

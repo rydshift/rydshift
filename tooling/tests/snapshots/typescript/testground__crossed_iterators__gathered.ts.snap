@@ -1,0 +1,1023 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I32, U8, IntegerCrossing, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
+import { offset } from "../crossed_iterators.ts";
+const panicSite0 = Location.at("tooling/testground/src/crossed_iterators/gathered.rs", 13, 52);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite1 = Location.at("tooling/testground/src/crossed_iterators/gathered.rs", 14, 9);
+const panicSite2 = Location.at("tooling/testground/src/crossed_iterators/gathered.rs", 20, 36);
+const panicSite3 = Location.at("tooling/testground/src/crossed_iterators/gathered.rs", 26, 9);
+const panicSite4 = Location.at("tooling/testground/src/crossed_iterators/gathered.rs", 92, 30);
+const panicSite5 = Location.at("tooling/testground/src/crossed_iterators/gathered.rs", 92, 15);
+function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue2<F>(value: [F, number], drop0?: (value: F) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue3<E>(value: E[], drop0?: (value: E) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue4<E>(value: Option<E>, drop0?: (value: E) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as E;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue5<E>(value: [E, number], drop0?: (value: E) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+export function took<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: ArrayIter<F>, with_: F[], drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			const held: number = Iter.sum(Iter.map(Vec.iter(with_), (function_: F): number => {
+				return function_(panicSite0, Location.stdAt(stdSite0));
+			}), I32);
+			return I32.add(I32.mul(Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Iter.len(self)), "usize"), -1), 1e3, panicSite1), held, panicSite1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(with_, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(with_, drop0);
+			}
+		}
+	}
+}
+export function took2<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: ArrayIter<F>, with_: Option<F>, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: Option<F> = with_;
+			let s!: number;
+			let s2!: {
+				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = -1;
+					s2 = (function_: F): number => {
+						{
+							let unwound = false;
+							try {
+								return function_(panicSite2, Location.stdAt(stdSite0));
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(function_);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(function_);
+									}
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue1(held, drop0);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue1(held, drop0);
+						}
+					}
+				}
+			}
+			return Option.mapOr(held, s, s2);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue1(with_, drop0);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue1(with_, drop0);
+				}
+			}
+		}
+	}
+}
+export function took3<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: ArrayIter<F>, with_: [F, number], drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return I32.mul(with_[0](panicSite3, Location.stdAt(stdSite0)), I32.cast(with_[1], "u8"), panicSite3);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(with_, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(with_, drop0);
+			}
+		}
+	}
+}
+type Collector = {};
+export function many<
+	T,
+	E
+>(self: Collector, with_: T, other: E[], dictionary2: {
+	"took"(arg0: T, arg1: E[]): number;
+}, drop0?: (value: T) => void, drop1?: (value: E) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: T = with_;
+			live = false;
+			return dictionary2.took(s, other);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue3(other, drop1);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue3(other, drop1);
+				}
+			}
+		}
+	}
+}
+export function maybe<
+	T,
+	E
+>(self: Collector, with_: T, other: Option<E>, dictionary2: {
+	"took"(arg0: T, arg1: Option<E>): number;
+}, drop0?: (value: T) => void, drop1?: (value: E) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: T = with_;
+			live = false;
+			return dictionary2.took(s, other);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue4(other, drop1);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue4(other, drop1);
+				}
+			}
+		}
+	}
+}
+export function tagged<
+	T,
+	E
+>(self: Collector, with_: T, other: [E, number], dictionary2: {
+	"took"(arg0: T, arg1: [E, number]): number;
+}, drop0?: (value: T) => void, drop1?: (value: E) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: T = with_;
+			live = false;
+			return dictionary2.took(s, other);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue5(other, drop1);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue5(other, drop1);
+				}
+			}
+		}
+	}
+}
+export function collector<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+		"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+	}): number;
+	"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
+		"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+	}): number;
+	"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+		"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+	}): number;
+} & {
+	readonly Collects: {
+		"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+		}): number;
+		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+		}): number;
+		"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+		}): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: Dyn<{
+		"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+		}): number;
+		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+		}): number;
+		"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+		}): number;
+	} & {
+		readonly Collects: {
+			"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+			}): number;
+			"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+			}): number;
+			"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+			}): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = impl3<ArrayIter<F>, F>((value: ArrayIter<F>): void => {
+		Iter.drop(value);
+	}, drop0);
+	v = {
+		data: {} satisfies Collector,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_iterators::gathered::Collector",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Collects: vt
+		}
+	};
+	return v;
+}
+function collectedOf<
+	I,
+	F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(items: I, first: F, second: F, third: F, dictionary2: {
+	readonly next: (iterator: I, caller0?: Location) => Option<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: F) => void) | undefined;
+}, dictionary3: {
+	"collector"(arg0: I): Dyn<{
+		"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+			"took"(arg0: I, arg1: F[]): number;
+		}): number;
+		"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+			"took"(arg0: I, arg1: Option<F>): number;
+		}): number;
+		"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+			"took"(arg0: I, arg1: [F, number]): number;
+		}): number;
+	} & {
+		readonly Collects: {
+			"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+				"took"(arg0: I, arg1: F[]): number;
+			}): number;
+			"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+				"took"(arg0: I, arg1: Option<F>): number;
+			}): number;
+			"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+				"took"(arg0: I, arg1: [F, number]): number;
+			}): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+}, dictionary4: {
+	"took"(arg0: I, arg1: F[]): number;
+}, dictionary5: {
+	"took"(arg0: I, arg1: Option<F>): number;
+}, dictionary6: {
+	"took"(arg0: I, arg1: [F, number]): number;
+}, layout0: SortLayout | undefined, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number, number, number] {
+	let live = true;
+	let live2 = true;
+	let live3 = true;
+	let live4 = true;
+	{
+		let unwound9 = false;
+		try {
+			{
+				let unwound8 = false;
+				try {
+					{
+						let unwound7 = false;
+						try {
+							{
+								let unwound6 = false;
+								try {
+									const collector2: Dyn<{
+										"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+											"took"(arg0: I, arg1: F[]): number;
+										}): number;
+										"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+											"took"(arg0: I, arg1: Option<F>): number;
+										}): number;
+										"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+											"took"(arg0: I, arg1: [F, number]): number;
+										}): number;
+									} & {
+										readonly Collects: {
+											"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+												"took"(arg0: I, arg1: F[]): number;
+											}): number;
+											"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+												"took"(arg0: I, arg1: Option<F>): number;
+											}): number;
+											"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+												"took"(arg0: I, arg1: [F, number]): number;
+											}): number;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}> = dictionary3.collector(items);
+									{
+										let unwound5 = false;
+										try {
+											const s2: Dyn<{
+												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+													"took"(arg0: I, arg1: F[]): number;
+												}): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+													"took"(arg0: I, arg1: Option<F>): number;
+												}): number;
+												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+													"took"(arg0: I, arg1: [F, number]): number;
+												}): number;
+											} & {
+												readonly Collects: {
+													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+														"took"(arg0: I, arg1: F[]): number;
+													}): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+														"took"(arg0: I, arg1: Option<F>): number;
+													}): number;
+													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+														"took"(arg0: I, arg1: [F, number]): number;
+													}): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = collector2;
+											const s3: I = items;
+											const s: unknown = Vec.new() satisfies unknown;
+											live2 = false;
+											const dyn: Dyn<{
+												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+													"took"(arg0: I, arg1: F[]): number;
+												}): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+													"took"(arg0: I, arg1: Option<F>): number;
+												}): number;
+												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+													"took"(arg0: I, arg1: [F, number]): number;
+												}): number;
+											} & {
+												readonly Collects: {
+													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+														"took"(arg0: I, arg1: F[]): number;
+													}): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+														"took"(arg0: I, arg1: Option<F>): number;
+													}): number;
+													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+														"took"(arg0: I, arg1: [F, number]): number;
+													}): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = deref(s2);
+											const s6: number = dyn.vtable.many(dyn.data, s3, Vec.made([first] satisfies F[], layout0), dictionary4);
+											const s4: Dyn<{
+												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+													"took"(arg0: I, arg1: F[]): number;
+												}): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+													"took"(arg0: I, arg1: Option<F>): number;
+												}): number;
+												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+													"took"(arg0: I, arg1: [F, number]): number;
+												}): number;
+											} & {
+												readonly Collects: {
+													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+														"took"(arg0: I, arg1: F[]): number;
+													}): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+														"took"(arg0: I, arg1: Option<F>): number;
+													}): number;
+													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+														"took"(arg0: I, arg1: [F, number]): number;
+													}): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = collector2;
+											const s5: I = items;
+											live3 = false;
+											const dyn2: Dyn<{
+												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+													"took"(arg0: I, arg1: F[]): number;
+												}): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+													"took"(arg0: I, arg1: Option<F>): number;
+												}): number;
+												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+													"took"(arg0: I, arg1: [F, number]): number;
+												}): number;
+											} & {
+												readonly Collects: {
+													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+														"took"(arg0: I, arg1: F[]): number;
+													}): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+														"took"(arg0: I, arg1: Option<F>): number;
+													}): number;
+													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+														"took"(arg0: I, arg1: [F, number]): number;
+													}): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = deref(s4);
+											const s9: number = s6;
+											const s10: number = dyn2.vtable.maybe(dyn2.data, s5, some(second), dictionary5);
+											const s7: Dyn<{
+												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+													"took"(arg0: I, arg1: F[]): number;
+												}): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+													"took"(arg0: I, arg1: Option<F>): number;
+												}): number;
+												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+													"took"(arg0: I, arg1: [F, number]): number;
+												}): number;
+											} & {
+												readonly Collects: {
+													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+														"took"(arg0: I, arg1: F[]): number;
+													}): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+														"took"(arg0: I, arg1: Option<F>): number;
+													}): number;
+													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+														"took"(arg0: I, arg1: [F, number]): number;
+													}): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = collector2;
+											const s8: I = items;
+											live4 = false;
+											const dyn3: Dyn<{
+												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+													"took"(arg0: I, arg1: F[]): number;
+												}): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+													"took"(arg0: I, arg1: Option<F>): number;
+												}): number;
+												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+													"took"(arg0: I, arg1: [F, number]): number;
+												}): number;
+											} & {
+												readonly Collects: {
+													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
+														"took"(arg0: I, arg1: F[]): number;
+													}): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
+														"took"(arg0: I, arg1: Option<F>): number;
+													}): number;
+													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
+														"took"(arg0: I, arg1: [F, number]): number;
+													}): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = deref(s7);
+											const s13: number = s9;
+											const s14: number = s10;
+											const s15: number = dyn3.vtable.tagged(dyn3.data, s8, [third, 3] satisfies [F, number], dictionary6);
+											const impl = dictionary2;
+											let provided!: MapIter<F, number>;
+											const own = Reflect.get(impl, "map");
+											if (own !== void 0) {
+												live = false;
+												const held2: I = items;
+												let s12!: {
+													"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+												}["call"];
+												let live6 = true;
+												{
+													let unwound4 = false;
+													try {
+														s12 = (function_2: F): number => {
+															{
+																let unwound3 = false;
+																try {
+																	return function_2(panicSite4, Location.stdAt(stdSite0));
+																} catch (thrown3) {
+																	unwound3 = true;
+																	unwinding(thrown3, () => {
+																		if (drop1 !== void 0) {
+																			drop1(function_2);
+																		}
+																	});
+																	throw thrown3;
+																} finally {
+																	if (!unwound3) {
+																		if (drop1 !== void 0) {
+																			drop1(function_2);
+																		}
+																	}
+																}
+															}
+														};
+														live6 = false;
+													} catch (thrown4) {
+														unwound4 = true;
+														unwinding(thrown4, () => {
+															if (live6) {
+																if (drop0 !== void 0) {
+																	drop0(held2);
+																}
+															}
+														});
+														throw thrown4;
+													} finally {
+														if (!unwound4) {
+															if (live6) {
+																if (drop0 !== void 0) {
+																	drop0(held2);
+																}
+															}
+														}
+													}
+												}
+												provided = own(held2, s12, panicSite5);
+											} else {
+												live = false;
+												const held: I = items;
+												let s11!: {
+													"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+												}["call"];
+												let live5 = true;
+												{
+													let unwound2 = false;
+													try {
+														s11 = (function_: F): number => {
+															{
+																let unwound = false;
+																try {
+																	return function_(panicSite4, Location.stdAt(stdSite0));
+																} catch (thrown) {
+																	unwound = true;
+																	unwinding(thrown, () => {
+																		if (drop1 !== void 0) {
+																			drop1(function_);
+																		}
+																	});
+																	throw thrown;
+																} finally {
+																	if (!unwound) {
+																		if (drop1 !== void 0) {
+																			drop1(function_);
+																		}
+																	}
+																}
+															}
+														};
+														live5 = false;
+													} catch (thrown2) {
+														unwound2 = true;
+														unwinding(thrown2, () => {
+															if (live5) {
+																if (drop0 !== void 0) {
+																	drop0(held);
+																}
+															}
+														});
+														throw thrown2;
+													} finally {
+														if (!unwound2) {
+															if (live5) {
+																if (drop0 !== void 0) {
+																	drop0(held);
+																}
+															}
+														}
+													}
+												}
+												provided = Iter.map(Iter.fromRecordHybrid(held, dictionary2, drop0), s11);
+											}
+											return [
+												s13,
+												s14,
+												s15,
+												Iter.sum(provided, I32)
+											] satisfies [number, number, number, number];
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												Dyn.drop(collector2);
+											});
+											throw thrown5;
+										} finally {
+											if (!unwound5) {
+												Dyn.drop(collector2);
+											}
+										}
+									}
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live4) {
+											if (drop1 !== void 0) {
+												drop1(third);
+											}
+										}
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										if (live4) {
+											if (drop1 !== void 0) {
+												drop1(third);
+											}
+										}
+									}
+								}
+							}
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								if (live3) {
+									if (drop1 !== void 0) {
+										drop1(second);
+									}
+								}
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								if (live3) {
+									if (drop1 !== void 0) {
+										drop1(second);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(first);
+							}
+						}
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(first);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+export function gatheredObjects(): undefined {
+	const base: number = 160;
+	let v!: Arguments;
+	const args: [[number, number, number, number]] = [collectedOf<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Vec.intoIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Vec.made([offset(base, 1), offset(base, 2)] satisfies {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_iterators::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), offset(base, 3), offset(base, 4), offset(base, 5), {
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, impl4<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_iterators::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), impl1<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), impl2<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_iterators::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, number, number, number]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number, number, number]>([
+		I32.Debug,
+		I32.Debug,
+		I32.Debug,
+		I32.Debug
+	]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function impl0<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+} {
+	const record = { took: (arg0: ArrayIter<F>, arg1: F[]) => {
+		return took<F>(arg0, arg1, drop0);
+	} };
+	return record;
+}
+export function impl1<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+} {
+	const record2 = { took: (arg0: ArrayIter<F>, arg1: Option<F>) => {
+		return took2<F>(arg0, arg1, drop0);
+	} };
+	return record2;
+}
+export function impl2<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+} {
+	const record3 = { took: (arg0: ArrayIter<F>, arg1: [F, number]) => {
+		return took3<F>(arg0, arg1, drop0);
+	} };
+	return record3;
+}
+export function impl3<
+	T,
+	E
+>(drop0?: (value: T) => void, drop1?: (value: E) => void): {
+	"many"(arg0: Collector, arg1: T, arg2: E[], dictionary4: {
+		"took"(arg0: T, arg1: E[]): number;
+	}): number;
+	"maybe"(arg0: Collector, arg1: T, arg2: Option<E>, dictionary4: {
+		"took"(arg0: T, arg1: Option<E>): number;
+	}): number;
+	"tagged"(arg0: Collector, arg1: T, arg2: [E, number], dictionary4: {
+		"took"(arg0: T, arg1: [E, number]): number;
+	}): number;
+} {
+	const record4 = {
+		many: (arg0: Collector, arg1: T, arg2: E[], dictionary2: {
+			"took"(arg0: T, arg1: E[]): number;
+		}) => {
+			return many<T, E>(arg0, arg1, arg2, dictionary2, drop0, drop1);
+		},
+		maybe: (arg0: Collector, arg1: T, arg2: Option<E>, dictionary2: {
+			"took"(arg0: T, arg1: Option<E>): number;
+		}) => {
+			return maybe<T, E>(arg0, arg1, arg2, dictionary2, drop0, drop1);
+		},
+		tagged: (arg0: Collector, arg1: T, arg2: [E, number], dictionary2: {
+			"took"(arg0: T, arg1: [E, number]): number;
+		}) => {
+			return tagged<T, E>(arg0, arg1, arg2, dictionary2, drop0, drop1);
+		}
+	};
+	return record4;
+}
+export function impl4<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(layout0: SortLayout, drop0?: (value: F) => void): {
+	"collector"(arg0: ArrayIter<F>): Dyn<{
+		"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+		}): number;
+		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+		}): number;
+		"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+		}): number;
+	} & {
+		readonly Collects: {
+			"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+			}): number;
+			"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+			}): number;
+			"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+			}): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+} {
+	const record5 = { collector: (arg0: ArrayIter<F>) => {
+		return collector<F>(arg0, layout0, drop0);
+	} };
+	return record5;
+}

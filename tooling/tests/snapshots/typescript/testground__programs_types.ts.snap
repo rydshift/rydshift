@@ -64,7 +64,7 @@ export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
 }
 export function tryFrom(value: bigint): Result<Meters, string> {
-	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_189782), (_: TryFromIntError): string => {
+	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_235128), (_: TryFromIntError): string => {
 		return "distance out of range";
 	});
 }
@@ -76,7 +76,7 @@ export function fromStr(text: string): Result<Meters, RustString> {
 		return err(try_.error);
 	}
 	const number_: string = try_.value;
-	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_189810), (error: ParseIntError): RustString => {
+	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_235156), (error: ParseIntError): RustString => {
 		return RustString.toString(error, ParseIntError.Display);
 	});
 }
@@ -411,7 +411,7 @@ export function main(): undefined {
 			"-7m",
 			"oops",
 			"8"
-		] satisfies string[], pointed$[crate]_190483),
+		] satisfies string[], pointed$[crate]_235829),
 		distance
 	] satisfies [number, Result<Meters, RustString>[], Meters];
 	const args2: Argument[] = [
@@ -1084,21 +1084,21 @@ export const impl54 = { clone: (arg0: Label, _at?: Location) => {
 export const impl55 = { fmt: (arg0: Label, arg1: Formatter) => {
 	return fmt9(arg0, arg1);
 } };
-const pointed$[crate]_189782: {
+const pointed$[crate]_235128: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:189782", pointed$[crate]_189782);
-const pointed$[crate]_189810: {
+Island.registerValue("[crate]:235128", pointed$[crate]_235128);
+const pointed$[crate]_235156: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:189810", pointed$[crate]_189810);
-const pointed$[crate]_190483: {
+Island.registerValue("[crate]:235156", pointed$[crate]_235156);
+const pointed$[crate]_235829: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<Meters, RustString>;
 }["call"] = (argument0_: string): Result<Meters, RustString> => {
 	return impl16.fromStr(argument0_);
 };
-Island.registerValue("[crate]:190483", pointed$[crate]_190483);
+Island.registerValue("[crate]:235829", pointed$[crate]_235829);

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Never, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_array_moves.rs", 72, 5);
 function dropGlue0(value: Noisy): void {
@@ -1336,6 +1336,7 @@ export function panicCaseArrayPartialMove(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 function either(pair: [Option<Noisy>, Option<Noisy>]): undefined {
 	let moved = false;

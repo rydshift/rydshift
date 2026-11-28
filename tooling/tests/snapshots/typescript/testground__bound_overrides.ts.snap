@@ -77,8 +77,24 @@ function dropGlue0<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue1<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -196,7 +212,7 @@ export function product<P>(self: Countdown, dictionary1: {
 }
 export function cmp<
 	I,
-	Associated0
+	Associated0 = unknown
 >(self: Countdown, other: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -269,8 +285,8 @@ export function cmp<
 }
 export function partialCmp<
 	I,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Countdown, other: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -447,8 +463,8 @@ export function partialCmp<
 }
 export function eq<
 	I,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Countdown, other: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -532,14 +548,14 @@ export function eq<
 							unwound2 = true;
 							unwinding(thrown2, () => {
 								if (live2) {
-									dropGlue0(held, dictionary1.Item_drop);
+									dropGlue1(held, dictionary1.Item_drop);
 								}
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
 								if (live2) {
-									dropGlue0(held, dictionary1.Item_drop);
+									dropGlue1(held, dictionary1.Item_drop);
 								}
 							}
 						}
@@ -936,7 +952,7 @@ export function map<
 }
 export function chain<
 	U,
-	Associated0
+	Associated0 = unknown
 >(self: Mapped, other: U, dictionary1: {
 	readonly intoIter: (value: U) => Associated0;
 	readonly intoIter_0: {
@@ -1133,8 +1149,8 @@ export function tryFind<
 	Parameter1 extends {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, boolean>;
 	}["call"],
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Stepped, f: Parameter1, drop0?: (value: ControlFlow<R, boolean>) => void, drop1?: (value: Parameter1) => void): ControlFlow<R, Option<number>> {
 	{
 		let unwound = false;
@@ -1182,8 +1198,8 @@ export function tryReduce<
 	Parameter1 extends {
 		"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, number>;
 	}["call"],
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Stepped, f: Parameter1, drop0?: (value: ControlFlow<R, number>) => void, drop1?: (value: Parameter1) => void): ControlFlow<R, Option<number>> {
 	{
 		let unwound = false;
@@ -1243,9 +1259,9 @@ export function next4(self: Maybes): Option<Option<number>> {
 }
 export function tryCollect<
 	B,
-	Associated0,
-	Associated1,
-	Associated2
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown
 >(self: Maybes, dictionary2: ResidualRecord<B, Option<B>, Option<never>>, dictionary3: {
 	"fromIter"<
 		Taken,
@@ -1492,7 +1508,7 @@ function folded<I>(items: I, dictionary1: {
 }
 function doubled<
 	R,
-	Associated0
+	Associated0 = unknown
 >(value: R, dictionary1: TryRecord<R, number, Associated0>, drop0?: (value: R) => void): R {
 	let live = true;
 	{
@@ -1607,7 +1623,7 @@ function outcomes(first: Outcome): Outcome {
 	}
 	const taken: number = v;
 	let v2!: number;
-	let patternValue2: Result<number, Failure> = branch(doubled(({
+	let patternValue2: Result<number, Failure> = branch(doubled<Outcome, Failure>(({
 		tag: "Done",
 		0: taken
 	} satisfies Outcome) as Outcome, impl7));
@@ -3423,7 +3439,7 @@ function fromTheBack<
 		"call"(caller0?: Location, traitCaller?: Location): I;
 	}["call"]
 >(make: Parameter1, dictionary2: {
-	readonly nextBack: (iterator: I) => Option<number>;
+	"nextBack"(iterator: I): Option<number>;
 }, dictionary3: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -4380,7 +4396,7 @@ export const impl0 = {
 	},
 	cmp: <
 		I,
-		Associated0
+		Associated0 = unknown
 	>(arg0: Countdown, arg1: I, dictionary1: {
 		readonly intoIter: (value: I) => Associated0;
 		readonly intoIter_0: {
@@ -4421,8 +4437,8 @@ export const impl0 = {
 	},
 	partialCmp: <
 		I,
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Countdown, arg1: I, dictionary1: {
 		readonly intoIter: (value: I) => Associated0;
 		readonly intoIter_0: {
@@ -4461,8 +4477,8 @@ export const impl0 = {
 	},
 	eq: <
 		I,
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Countdown, arg1: I, dictionary1: {
 		readonly intoIter: (value: I) => Associated0;
 		readonly intoIter_0: {
@@ -4620,7 +4636,7 @@ export const impl1 = {
 	},
 	chain: <
 		U,
-		Associated0
+		Associated0 = unknown
 	>(arg0: Mapped, arg1: U, dictionary2: {
 		readonly intoIter: (value: U) => Associated0;
 		readonly intoIter_0: {
@@ -4670,8 +4686,8 @@ export const impl2 = {
 		Parameter1 extends {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, boolean>;
 		}["call"],
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Stepped | Ref<Stepped>, arg1: Parameter1, caller0?: Location, drop0?: (value: ControlFlow<R, boolean>) => void, drop1?: (value: Parameter1) => void): ControlFlow<R, Option<number>> => {
 		return tryFind(deref(arg0), arg1, drop0, drop1);
 	},
@@ -4680,8 +4696,8 @@ export const impl2 = {
 		Parameter1 extends {
 			"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, number>;
 		}["call"],
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Stepped | Ref<Stepped>, arg1: Parameter1, caller0?: Location, drop0?: (value: ControlFlow<R, number>) => void, drop1?: (value: Parameter1) => void): ControlFlow<R, Option<number>> => {
 		return tryReduce(deref(arg0), arg1, drop0, drop1);
 	}
@@ -4692,7 +4708,9 @@ export const impl3 = {
 	},
 	tryCollect: <
 		B,
-		Associated0
+		Associated0 = unknown,
+		Associated1 = unknown,
+		Associated2 = unknown
 	>(arg0: Maybes | Ref<Maybes>, dictionary2: TryRecord<Option<number>, number, Option<never>>, dictionary3: ResidualRecord<B, Option<B>, Option<never>>, dictionary4: {
 		"fromIter"<
 			Taken,

@@ -20,6 +20,7 @@ function dropGlue1(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -33,7 +34,7 @@ type Noisy = {
 	1: number;
 };
 export function area(self: Square): number {
-	return U32.Mul.mul(self[0], self[0], panicSite0);
+	return U32.mul(self[0], self[0], panicSite0);
 }
 export function name(self: Square): string {
 	return "square";
@@ -73,6 +74,7 @@ function boxed(noisy: boolean, name3: string): Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }> {
 	let v!: Dyn<{
 		"area"(arg0: unknown): number;
@@ -85,6 +87,7 @@ function boxed(noisy: boolean, name3: string): Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const c: boolean = noisy;
 	let v4!: Dyn<{
@@ -98,6 +101,7 @@ function boxed(noisy: boolean, name3: string): Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
 		let v5!: Dyn<{
@@ -111,6 +115,7 @@ function boxed(noisy: boolean, name3: string): Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>;
 		const vt3 = impl1;
 		v5 = {
@@ -173,6 +178,7 @@ function describe(shape: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	let v!: Arguments;
 	const dyn: Dyn<{
@@ -186,6 +192,7 @@ function describe(shape: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	const s: string = dyn.vtable.name(dyn.data);
 	const dyn2: Dyn<{
@@ -199,6 +206,7 @@ function describe(shape: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	const args: [string, number] = [s, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -239,6 +247,7 @@ function describe(shape: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	return dyn3.vtable.area(dyn3.data);
 }
@@ -253,6 +262,7 @@ function consume(shape: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	{
 		let unwound = false;
@@ -269,6 +279,7 @@ function consume(shape: Dyn<{
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(shape);
 			const args: [string] = [dyn.vtable.name(dyn.data)] satisfies [string];
 			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -295,6 +306,7 @@ function consume(shape: Dyn<{
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(shape);
 			return dyn2.vtable.area(dyn2.data);
 		} catch (thrown) {
@@ -322,6 +334,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = boxed(true, "first");
 	{
 		let unwound6 = false;
@@ -337,12 +350,13 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = boxed(false, "second");
 			{
 				let unwound5 = false;
 				try {
 					let v!: Arguments;
-					const args: [number] = [U32.Add.add(describe(first), describe(second), panicSite1)] satisfies [number];
+					const args: [number] = [U32.add(describe(first), describe(second), panicSite1)] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,
@@ -426,6 +440,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = boxed(true, "in array");
 							let s!: Dyn<{
 								"area"(arg0: unknown): number;
@@ -438,6 +453,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>;
 							let live = true;
 							{
@@ -472,6 +488,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>[] = [held, s] satisfies Dyn<{
 								"area"(arg0: unknown): number;
 								"name"(arg0: unknown): string;
@@ -483,6 +500,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>[];
 							{
 								let unwound3 = false;
@@ -513,6 +531,7 @@ export function main(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = boxed(true, "old");
 									{
 										let unwound2 = false;
@@ -529,6 +548,7 @@ export function main(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref(slot);
 											const args9: [string] = [dyn.vtable.name(dyn.data)] satisfies [string];
 											const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
@@ -555,6 +575,7 @@ export function main(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = slot;
 											slot = boxed(true, "new");
 											Dyn.drop(old);
@@ -570,6 +591,7 @@ export function main(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref(slot);
 											const args11: [string] = [dyn2.vtable.name(dyn2.data)] satisfies [string];
 											const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];

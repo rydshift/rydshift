@@ -149,6 +149,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: { 0: 5 } satisfies Noisy,
 				layout: {
@@ -180,6 +181,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
 					const args5: [number] = [dyn.vtable.get(dyn.data)] satisfies [number];
 					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];

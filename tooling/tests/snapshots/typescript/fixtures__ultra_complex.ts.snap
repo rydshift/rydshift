@@ -2,12 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Poll, FilterIter, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/ultra_complex.rs", 33, 33);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite1 = Location.at("fixtures/src/ultra_complex.rs", 7, 10);
+const stdSite1 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite2 = Location.at("fixtures/src/ultra_complex.rs", 143, 9);
 const panicSite3 = Location.at("fixtures/src/ultra_complex.rs", 151, 21);
+const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite4 = Location.at("fixtures/src/ultra_complex.rs", 153, 5);
 const panicSite5 = Location.at("fixtures/src/ultra_complex.rs", 171, 21);
 const panicSite6 = Location.at("fixtures/src/ultra_complex.rs", 171, 9);
@@ -29,8 +32,11 @@ function dropGlue0<U>(value: Expr<U>, drop0?: (value: U) => void): void {
 	let failure3!: unknown;
 	try {
 		if (value.tag === "Number") {
-			if (drop0 !== void 0) {
-				drop0(value[0]);
+			{
+				const dropped = value[0];
+				if (drop0 !== void 0) {
+					drop0(dropped);
+				}
 			}
 		}
 	} catch (error5) {
@@ -91,8 +97,11 @@ function dropGlue1<T>(value: Expr<T>, drop0?: (value: T) => void): void {
 	let failure3!: unknown;
 	try {
 		if (value.tag === "Number") {
-			if (drop0 !== void 0) {
-				drop0(value[0]);
+			{
+				const dropped = value[0];
+				if (drop0 !== void 0) {
+					drop0(dropped);
+				}
 			}
 		}
 	} catch (error5) {
@@ -188,6 +197,7 @@ function dropGlue6(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -273,7 +283,7 @@ const Expr = {
 			matched = true;
 			return ({
 				tag: "Number",
-				0: deref(f)(dictionary1.clone(n), panicSite0, Location.std().library.fnMutCallMut)
+				0: deref(f)(dictionary1.clone(n), panicSite0, Location.stdAt(stdSite0))
 			} satisfies Expr<U>) as Expr<U>;
 		}
 		let left!: Expr<T>;
@@ -382,7 +392,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 	if (!matched && true && self.tag === "Add" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
 		matched = true;
 		const held: Expr<T> = { clone: (value: Expr<T>) => {
-			return impl0<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+			return impl0<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite1));
 		} }.clone(__self0_2);
 		let s!: Expr<T>;
 		let live = true;
@@ -390,7 +400,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 			let unwound = false;
 			try {
 				s = { clone: (value: Expr<T>) => {
-					return impl0<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+					return impl0<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite1));
 				} }.clone(__self1);
 				live = false;
 			} catch (thrown) {
@@ -420,7 +430,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 	if (!matched && true && self.tag === "Mul" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
 		matched = true;
 		const held2: Expr<T> = { clone: (value: Expr<T>) => {
-			return impl0<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+			return impl0<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite1));
 		} }.clone(__self0_3);
 		let s2!: Expr<T>;
 		let live2 = true;
@@ -428,7 +438,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 			let unwound2 = false;
 			try {
 				s2 = { clone: (value: Expr<T>) => {
-					return impl0<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+					return impl0<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite1));
 				} }.clone(__self1_2);
 				live2 = false;
 			} catch (thrown2) {
@@ -459,7 +469,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 		return ({
 			tag: "Neg",
 			0: { clone: (value: Expr<T>) => {
-				return impl0<T>(dictionary1, drop0).clone(value, Location.std().library.boxCloneValue);
+				return impl0<T>(dictionary1, drop0).clone(value, Location.stdAt(stdSite1));
 			} }.clone(__self0_4)
 		} satisfies Expr<T>) as Expr<T>;
 	}
@@ -596,7 +606,7 @@ export function get<T>(self: T[], idx: number | bigint, drop0?: (value: T) => vo
 }
 function describeContainer<
 	C,
-	Associated0
+	Associated0 = unknown
 >(c: C, dictionary1: {
 	"len"(arg0: C): number | bigint;
 	"get"(arg0: C, arg1: number | bigint): Option<Associated0>;
@@ -666,10 +676,10 @@ export function fmt3(self: Rect, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Rect", ["w", "h"], [self.w, self.h], [F64.Debug, F64.Debug]);
 }
 export function area(self: Circle): number {
-	return F64.Mul.mul(F64.Mul.mul(3.141592653589793, self.r), self.r);
+	return 3.141592653589793 * self.r * self.r;
 }
 export function area2(self: Rect): number {
-	return F64.Mul.mul(self.w, self.h);
+	return self.w * self.h;
 }
 function totalArea(shapes: Dyn<{
 	"area"(arg0: unknown): number;
@@ -685,6 +695,7 @@ function totalArea(shapes: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[] | SliceMut<Dyn<{
 	"area"(arg0: unknown): number;
 } & {
@@ -699,6 +710,7 @@ function totalArea(shapes: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): number {
 	return Iter.sum(Iter.map(Vec.iter(shapes), (s: Dyn<{
 		"area"(arg0: unknown): number;
@@ -714,6 +726,7 @@ function totalArea(shapes: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>): number => {
 		const dyn: Dyn<{
 			"area"(arg0: unknown): number;
@@ -729,6 +742,7 @@ function totalArea(shapes: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(s);
 		return dyn.vtable.area(dyn.data);
 	}), F64);
@@ -760,18 +774,18 @@ function closureWeirdness(): number | bigint {
 		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 	}["call"]> => {
 		return Closure.remade((): number | bigint => {
-			return Usize.Add.add(IntegerCrossing.wideHybrid(RustString.len(captured2)), counter2, panicSite3);
+			return Usize.add(IntegerCrossing.wideHybrid(RustString.len(captured2)), counter2, panicSite3);
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 		}["call"]> => {
-			const made: [RustString, number | bigint] = Tuple.Clone<[RustString, number | bigint]>([RustString.Clone, Usize.Clone], [void 0, void 0], Location.std().library.closureCloneCapture).clone([captured2, counter2]);
+			const made: [RustString, number | bigint] = Tuple.Clone<[RustString, number | bigint]>([RustString.Clone, Usize.Clone], [void 0, void 0], Location.stdAt(stdSite2)).clone([captured2, counter2]);
 			return make(made[0], made[1]);
 		});
 	};
 	const g: Remade<{
 		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
 	}["call"]> = make(captured, counter);
-	return Usize.Add.add(Usize.Add.add(a, b, panicSite4), g(), panicSite4);
+	return Usize.add(Usize.add(a, b, panicSite4), g(), panicSite4);
 }
 type SharedState = {
 	inner: Rc<RefCell<number>>;
@@ -968,7 +982,7 @@ function asyncAdd(x: number, y: number): Future<number> {
 	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 		const x3: number = x2;
 		const y3: number = y2;
-		return I32.Add.add(x3, y3, panicSite9);
+		return I32.add(x3, y3, panicSite9);
 	});
 }
 function asyncChain(xs: number[]): Future<number> {
@@ -1026,10 +1040,10 @@ function asyncChain(xs: number[]): Future<number> {
 	});
 }
 function evenLenStrings(v: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(v), closureOf$[crate]_278614());
+	return Iter.filter(Vec.intoIter<RustString>(v), closureOf$[crate]_337986());
 }
 function evenLenInts(v: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$[crate]_278634());
+	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$[crate]_338006());
 }
 function labelledLoops(xs: number[] | SliceMut<number>): number {
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(xs)), (crossed) => {
@@ -1044,24 +1058,15 @@ function labelledLoops(xs: number[] | SliceMut<number>): number {
 		true && (i = patternValue[0], true) && (x = patternValue[1], true);
 		let y: number = x;
 		loop2: while (true) {
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(y, 0)) {
+			if (y === 0) {
 				continue loop;
 			}
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(y, 1)) {
+			if (y === 1) {
 				break loop2;
 			}
 			y = I32.sub(y, 1, panicSite14);
 		}
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(i, 2)) {
+		if (i === 2) {
 			break loop;
 		}
 	}
@@ -1109,7 +1114,7 @@ function inferenceFun(): undefined {
 }
 export function blockOn<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -1239,7 +1244,7 @@ export function main(): undefined {
 	const exprDoubled: Expr<number> = Expr.map<number, number, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>(impl0<number>(I32.Clone).clone(expr), (x: number): number => {
-		return I32.Mul.mul(x, 2, panicSite19);
+		return I32.mul(x, 2, panicSite19);
 	}, I32.Clone, I32.Clone, I32.Default);
 	let v!: Arguments;
 	const args: [Expr<number>, Expr<number>] = [expr, exprDoubled] satisfies [Expr<number>, Expr<number>];
@@ -1353,7 +1358,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [describeContainer(nums, impl5<number>(), I32.Debug)] satisfies [RustString];
+	const args11: [RustString] = [describeContainer<number[], number>(nums, impl5<number>(), I32.Debug)] satisfies [RustString];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["describe_container(nums): ", "\n"], args12, [{
 		arg: 0,
@@ -1383,6 +1388,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { r: 2 } satisfies Circle,
 		layout: {
@@ -1414,6 +1420,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -1471,6 +1478,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"area"(arg0: unknown): number;
 	} & {
@@ -1485,6 +1493,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1667,7 +1676,7 @@ export function main(): undefined {
 									let matched: boolean = false;
 									let x2!: number;
 									if (!matched && true && value !== null && (x2 = value, true)) {
-										if (Cmp.gt(I32.PartialOrd, x2, 10)) {
+										if (x2 > 10) {
 											matched = true;
 											let v15!: RustString;
 											let v16!: Arguments;
@@ -1740,7 +1749,7 @@ export function main(): undefined {
 									let matched2: boolean = false;
 									let x4!: number;
 									if (!matched2 && true && value2 !== null && (x4 = value2, true)) {
-										if (Cmp.gt(I32.PartialOrd, x4, 10)) {
+										if (x4 > 10) {
 											matched2 = true;
 											let v21!: RustString;
 											let v22!: Arguments;
@@ -1813,7 +1822,7 @@ export function main(): undefined {
 									let matched3: boolean = false;
 									let x6!: number;
 									if (!matched3 && true && value3 !== null && (x6 = value3, true)) {
-										if (Cmp.gt(I32.PartialOrd, x6, 10)) {
+										if (x6 > 10) {
 											matched3 = true;
 											let v27!: RustString;
 											let v28!: Arguments;
@@ -2205,35 +2214,29 @@ export function impl9(supertrait0: {
 export const impl10 = { clone: (arg0: SharedState, _at?: Location) => {
 	return clone2(arg0);
 } };
-const closureOf$[crate]_278614 = (): {
+const closureOf$[crate]_337986 = (): {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:278614", [], (x: RustString): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, RustString.Display))), 2, panicSite12), 0);
+	return Island.closureMade("[crate]:337986", [], (x: RustString): boolean => {
+		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, RustString.Display))), 2, panicSite12) === 0;
 	});
 };
-Island.registerClosure("[crate]:278614", Island.of<[]>({
+Island.registerClosure("[crate]:337986", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_278614);
-const closureOf$[crate]_278634 = (): {
+}), closureOf$[crate]_337986);
+const closureOf$[crate]_338006 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:278634", [], (x: number): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, I32.Display))), 2, panicSite13), 0);
+	return Island.closureMade("[crate]:338006", [], (x: number): boolean => {
+		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, I32.Display))), 2, panicSite13) === 0;
 	});
 };
-Island.registerClosure("[crate]:278634", Island.of<[]>({
+Island.registerClosure("[crate]:338006", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_278634);
+}), closureOf$[crate]_338006);

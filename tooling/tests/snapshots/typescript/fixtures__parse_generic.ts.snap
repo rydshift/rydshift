@@ -9,11 +9,19 @@ function dropGlue0<
 	Associated0
 >(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	} else if (drop1 !== void 0) {
-		drop1(value.error);
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
 	}
 }
 type Point = {
@@ -24,13 +32,7 @@ export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 export function fromStr(text: string): Result<Point, RustString> {
 	let x!: string;
@@ -80,7 +82,7 @@ export function fromStr(text: string): Result<Point, RustString> {
 }
 function read<
 	T,
-	Associated0
+	Associated0 = unknown
 >(text: string, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -96,8 +98,11 @@ function read<
 			unwound = true;
 			unwinding(thrown, () => {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			});
@@ -105,8 +110,11 @@ function read<
 		} finally {
 			if (!unwound) {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			}
@@ -116,7 +124,7 @@ function read<
 }
 function readAll<
 	T,
-	Associated0
+	Associated0 = unknown
 >(texts: string[] | SliceMut<string>, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -128,7 +136,7 @@ function readAll<
 }
 function described<
 	T,
-	Associated0
+	Associated0 = unknown
 >(text: string, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -200,8 +208,11 @@ function described<
 				if (live) {
 					if (!temporary.ok) {
 						if (!moved) {
-							if (dictionary1.Err_drop !== void 0) {
-								dictionary1.Err_drop(temporary.error);
+							{
+								const dropped3 = temporary.error;
+								if (dictionary1.Err_drop !== void 0) {
+									dictionary1.Err_drop(dropped3);
+								}
 							}
 						}
 					} else {
@@ -215,8 +226,11 @@ function described<
 				if (live) {
 					if (!temporary.ok) {
 						if (!moved) {
-							if (dictionary1.Err_drop !== void 0) {
-								dictionary1.Err_drop(temporary.error);
+							{
+								const dropped3 = temporary.error;
+								if (dictionary1.Err_drop !== void 0) {
+									dictionary1.Err_drop(dropped3);
+								}
 							}
 						}
 					} else {
@@ -319,7 +333,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<Point>] = [read("1, 2", impl3)] satisfies [Option<Point>];
+	const args13: [Option<Point>] = [read<Point, RustString>("1, 2", impl3)] satisfies [Option<Point>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,

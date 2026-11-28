@@ -178,7 +178,7 @@ export function tryRfold<
 }
 function counted<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -230,7 +230,7 @@ function counted<
 }
 function last<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -585,7 +585,7 @@ function reduced<I>(items: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:153562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:196755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: number, argument1_: number): number => {
 							return U32.wrappingAdd(argument0_, argument1_);
 						};
@@ -637,7 +637,7 @@ function reduced<I>(items: I, dictionary1: {
 }
 function advanced<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1045,9 +1045,9 @@ function positioned<I>(items: I, dictionary1: {
 }
 function advancedBack<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<Associated0>;
+	"nextBack"(iterator: I): Option<Associated0>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1095,7 +1095,7 @@ function advancedBack<
 	}
 }
 function foundBack<I>(items: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<number>;
+	"nextBack"(iterator: I): Option<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1145,7 +1145,7 @@ function foundBack<I>(items: I, dictionary1: {
 	}
 }
 function positionedBack<I>(items: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<number>;
+	"nextBack"(iterator: I): Option<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1168,7 +1168,9 @@ function positionedBack<I>(items: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, dictionary3: {
-	readonly len?: ((iterator: I) => number | bigint) | undefined;
+	readonly len?: {
+		"len"(iterator: I): number | bigint;
+	}["len"] | undefined;
 }, drop0?: (value: I) => void): Option<number | bigint> {
 	{
 		let unwound = false;
@@ -1200,7 +1202,7 @@ function positionedBack<I>(items: I, dictionary1: {
 	}
 }
 export function panicCaseCountReachesFold(): undefined {
-	const _count: number | bigint = counted({ 0: some(1) } satisfies Folds, impl0);
+	const _count: number | bigint = counted<Folds, number>({ 0: some(1) } satisfies Folds, impl0);
 	return;
 }
 export function panicCaseLastReachesFold(): undefined {
@@ -1391,7 +1393,7 @@ export const impl2 = {};
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:153562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:196755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number, argument1_: number): number => {
 			return U32.wrappingAdd(argument0_, argument1_);
 		};
@@ -1413,7 +1415,7 @@ export const impl2 = {};
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:3637", function<I>(items: I, dictionary1: {
+Island.registerMaker("values:[crate]:5414", function<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
@@ -1435,7 +1437,7 @@ Island.registerMaker("values:[crate]:3637", function<I>(items: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:153562:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:196755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number, argument1_: number): number => {
 			return U32.wrappingAdd(argument0_, argument1_);
 		};

@@ -173,7 +173,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	LocalKey.update(COUNTER(), (value: number): number => {
-		return U32.Mul.mul(value, 3, panicSite0);
+		return U32.mul(value, 3, panicSite0);
 	});
 	let v5!: Arguments;
 	const args9: [number] = [LocalKey.get(COUNTER())] satisfies [number];
@@ -221,7 +221,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	const tried: Result<number, AccessError> = LocalKey.tryWith(COUNTER(), (counter: Cell<number>): number => {
-		return U32.Add.add(Cell.get(counter), 1, panicSite1);
+		return U32.add(Cell.get(counter), 1, panicSite1);
 	});
 	let v8!: Arguments;
 	const args15: [Result<number, AccessError>] = [tried] satisfies [Result<number, AccessError>];
@@ -239,8 +239,8 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	const doubled: number = LocalKey.with(COUNTER(), (counter2: Cell<number>): number => {
-		Cell.set(counter2, U32.Add.add(Cell.get(counter2), 4, panicSite2));
-		return U32.Mul.mul(Cell.get(counter2), 2, panicSite3);
+		Cell.set(counter2, U32.add(Cell.get(counter2), 4, panicSite2));
+		return U32.mul(Cell.get(counter2), 2, panicSite3);
 	});
 	let v9!: Arguments;
 	const args17: [number] = [doubled] satisfies [number];
@@ -277,8 +277,8 @@ export function main(): undefined {
 		const s: LocalKey<Cell<number>> = DEPTH();
 		const counter4: Cell<number> = counter3;
 		return LocalKey.with(s, (depth: Cell<number>): number => {
-			Cell.set(depth, U32.Add.add(Cell.get(depth), 1, panicSite4));
-			return U32.Add.add(Cell.get(counter4), Cell.get(depth), panicSite5);
+			Cell.set(depth, U32.add(Cell.get(depth), 1, panicSite4));
+			return U32.add(Cell.get(counter4), Cell.get(depth), panicSite5);
 		});
 	});
 	let v11!: Arguments;
@@ -521,9 +521,9 @@ export function panicCaseWithBorrowMutWhileBorrowed(): undefined {
 	});
 	return;
 }
-Island.registerValue("[crate]:6713", COUNTER());
-Island.registerValue("[crate]:6714", PRESET());
-Island.registerValue("[crate]:6715", DEPTH());
-Island.registerValue("[crate]:6716", NAMES());
-Island.registerValue("[crate]:6717", TOTAL());
-Island.registerValue("[crate]:6718", GUARDED());
+Island.registerValue("[crate]:9168", COUNTER());
+Island.registerValue("[crate]:9169", PRESET());
+Island.registerValue("[crate]:9170", DEPTH());
+Island.registerValue("[crate]:9171", NAMES());
+Island.registerValue("[crate]:9172", TOTAL());
+Island.registerValue("[crate]:9173", GUARDED());

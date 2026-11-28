@@ -5,8 +5,10 @@ import "./fixtures.std-locations.ts";
 import { U32, Usize, IntegerCrossing, RustString, Fmt, print, unwinding, ref, deref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/callable_bound_steps.rs", 8, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite1 = Location.at("fixtures/src/callable_bound_steps.rs", 8, 18);
 const panicSite2 = Location.at("fixtures/src/callable_bound_steps.rs", 12, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite3 = Location.at("fixtures/src/callable_bound_steps.rs", 18, 5);
 const panicSite4 = Location.at("fixtures/src/callable_bound_steps.rs", 26, 5);
 const panicSite5 = Location.at("fixtures/src/callable_bound_steps.rs", 31, 30);
@@ -18,15 +20,15 @@ function callMut<G extends {
 	{
 		let unwound = false;
 		try {
-			return U32.Add.add(deref(ref(() => {
+			return U32.add(deref(ref(() => {
 				return function_;
 			}, (value: G) => {
 				function_ = value;
-			}))(panicSite0, Location.std().library.fnMutCallMut), deref(ref(() => {
+			}))(panicSite0, Location.stdAt(stdSite0)), deref(ref(() => {
 				return function_;
 			}, (value2: G) => {
 				function_ = value2;
-			}))(panicSite1, Location.std().library.fnMutCallMut), panicSite0);
+			}))(panicSite1, Location.stdAt(stdSite0)), panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -57,7 +59,7 @@ function callOnce<H extends {
 			{
 				let unwound = false;
 				try {
-					v = once(panicSite2, Location.std().library.fnOnceCallOnce);
+					v = once(panicSite2, Location.stdAt(stdSite1));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -105,9 +107,9 @@ function shared<F extends {
 		try {
 			const first: number = callMut<F>(function_);
 			const second: number = callOnce<F>(function_);
-			const s: number = U32.Add.add(first, second, panicSite3);
+			const s: number = U32.add(first, second, panicSite3);
 			live = false;
-			return U32.Add.add(s, callMut<F>(function_, drop0), panicSite3);
+			return U32.add(s, callMut<F>(function_, drop0), panicSite3);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -172,7 +174,7 @@ function mutable<F extends {
 				function_ = value;
 			})));
 			live = false;
-			return U32.Add.add(s, callOnce<F>(function_, drop0), panicSite4);
+			return U32.add(s, callOnce<F>(function_, drop0), panicSite4);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -200,7 +202,7 @@ export function main(): undefined {
 	const args: [number] = [shared<{
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"]>((): number => {
-		return U32.Add.add(base, 1, panicSite5);
+		return U32.add(base, 1, panicSite5);
 	})] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -219,7 +221,7 @@ export function main(): undefined {
 	const args3: [number] = [sharedOnce<{
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"]>((): number => {
-		return U32.Mul.mul(base, 3, panicSite6);
+		return U32.mul(base, 3, panicSite6);
 	})] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{

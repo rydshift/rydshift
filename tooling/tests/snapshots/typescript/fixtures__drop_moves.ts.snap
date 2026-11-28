@@ -264,10 +264,7 @@ function looped(): undefined {
 		{
 			let unwound = false;
 			try {
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(round, 1)) {
+				if (round === 1) {
 					live = false;
 					consume(value);
 					continue loop;
@@ -601,10 +598,7 @@ function loopBreak(): undefined {
 			let round: number = 0;
 			loop: while (true) {
 				round = I32.add(round, 1, panicSite0);
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(round, 2)) {
+				if (round === 2) {
 					live = false;
 					consume(value);
 					break loop;

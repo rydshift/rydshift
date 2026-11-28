@@ -1,0 +1,39 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum process_id {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let direct: Swift.UInt32 = RydshiftMirror.Process.id()
+            let assigned_closure_0 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return RydshiftMirror.Process.id()
+            }
+            _ = assigned_closure_0
+            let indirect: Swift.UInt32 = RydshiftMirror.Process.id()
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (Swift.Bool, Swift.Bool, Swift.Bool) = (direct != (0 as Swift.UInt32), indirect != (0 as Swift.UInt32), direct == indirect)
+                let value_1: Swift.Bool = args.0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
+                }
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_2: Swift.Bool = args.1
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_2, formatter_1)
+                }
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_4: Swift.Bool = args.2
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_4, formatter_2)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, RydshiftMirror.Argument(called_closure_3)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

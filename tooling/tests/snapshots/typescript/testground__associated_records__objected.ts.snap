@@ -1,0 +1,1840 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U8, Usize, Str, RustString, Fmt, Dyn, print, Vec, some, unwinding, Option, Tuple, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/associated_records/objected.rs", 78, 17);
+function dropGlue0<V>(value: [V, number], drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue1<V>(value: Dyn<{
+	"show"(arg0: unknown, arg1: [V, number]): RustString;
+	"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+} & {
+	readonly Shower: {
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+export function shownTwice<
+	Self,
+	P
+>(self: Self, part2: P, dictionary2: DynBound<Self, {
+	"show"(arg0: Self, arg1: P): RustString;
+	"shownTwice"(arg0: Self, arg1: P): RustString;
+}, {
+	"show"(arg0: Self, arg1: P): RustString;
+	"shownTwice"(arg0: Self, arg1: P): RustString;
+}>, drop0?: (value: Self) => void, drop1?: (value: P) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [RustString, RustString] = [dictionary2.show(self, part2), dictionary2.show(self, part2)] satisfies [RustString, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Plain = {};
+export function show<P>(self: Plain, part2: P, dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [P] = [part2] satisfies [P];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["plain ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Fancy = {
+	0: number;
+};
+export function show2<P>(self: Fancy, part2: P, dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number, P] = [self[0], part2] satisfies [number, P];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"fancy",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Tally = {
+	0: number | bigint;
+};
+export function count<P>(self: Tally, part2: P, dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): number | bigint {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [P] = [part2] satisfies [P];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+			v = Fmt.compose(["counting ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const value: number | bigint = Usize.wrappingAdd(self[0], 1);
+			self[0] = value;
+			return self[0];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(part2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(part2);
+				}
+			}
+		}
+	}
+}
+type Frame<V> = {
+	0: V;
+	1: number;
+};
+export function fmt<V>(self: Frame<V>, f: Formatter, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Frame", [self[0], self[1]], [dictionary1, U8.Debug]);
+}
+export function part<V>(self: Frame<V>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): [V, number] {
+	const held: V = dictionary2.clone(self[0], panicSite0);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = self[1];
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [V, number];
+}
+export function framed<V>(self: Frame<V>, shower2: Dyn<{
+	"show"(arg0: unknown, arg1: [V, number]): RustString;
+	"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+} & {
+	readonly Shower: {
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): RustString {
+	let v!: RustString;
+	let tmp!: [V, number] | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const s: Dyn<{
+				"show"(arg0: unknown, arg1: [V, number]): RustString;
+				"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: [V, number]): RustString;
+					"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = shower2;
+			const t: [V, number] = part<V>(self, dictionary1, dictionary2, drop0);
+			tmp = t;
+			const dyn: Dyn<{
+				"show"(arg0: unknown, arg1: [V, number]): RustString;
+				"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: [V, number]): RustString;
+					"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(s);
+			const args: [RustString] = [dyn.vtable.shownTwice(dyn.data, t)] satisfies [RustString];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["<", ">"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp, drop0);
+				}
+			}
+		}
+	}
+	return v;
+}
+export function shower<V>(self: Frame<V>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): Dyn<{
+	"show"(arg0: unknown, arg1: [V, number]): RustString;
+	"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+} & {
+	readonly Shower: {
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: Dyn<{
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = impl1<[V, number]>(Tuple.Debug<[V, number]>([dictionary1, U8.Debug]), (value: [V, number]): void => {
+		dropGlue0(value, drop0);
+	});
+	v = {
+		data: { 0: self[1] } satisfies Fancy,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::associated_records::objected::Fancy",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shower: vt
+		}
+	};
+	return v;
+}
+export function counted<V>(self: Frame<V>, counter: Dyn<{
+	"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+} & {
+	readonly Counter: {
+		"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): number | bigint {
+	const dyn: Dyn<{
+		"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+	} & {
+		readonly Counter: {
+			"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(counter);
+	dyn.vtable.count(Dyn.place(dyn), part<V>(self, dictionary1, dictionary2, drop0));
+	const dyn2: Dyn<{
+		"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+	} & {
+		readonly Counter: {
+			"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(counter);
+	return dyn2.vtable.count(Dyn.place(dyn2), part<V>(self, dictionary1, dictionary2, drop0));
+}
+export function all<V>(self: Frame<V>, showers: Dyn<{
+	"show"(arg0: unknown, arg1: [V, number]): RustString;
+	"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+} & {
+	readonly Shower: {
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[], dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): RustString[] {
+	{
+		let unwound2 = false;
+		try {
+			const s2: ArrayIter<Dyn<{
+				"show"(arg0: unknown, arg1: [V, number]): RustString;
+				"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: [V, number]): RustString;
+					"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = Vec.iter(showers);
+			const self2: Frame<V> = self;
+			return Iter.collectVec(Iter.map(s2, (shower2: Dyn<{
+				"show"(arg0: unknown, arg1: [V, number]): RustString;
+				"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: [V, number]): RustString;
+					"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): RustString => {
+				let tmp!: [V, number] | undefined;
+				{
+					let unwound = false;
+					try {
+						const s: Dyn<{
+							"show"(arg0: unknown, arg1: [V, number]): RustString;
+							"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+						} & {
+							readonly Shower: {
+								"show"(arg0: unknown, arg1: [V, number]): RustString;
+								"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = shower2;
+						const t: [V, number] = part<V>(self2, dictionary1, dictionary2, drop0);
+						tmp = t;
+						const dyn: Dyn<{
+							"show"(arg0: unknown, arg1: [V, number]): RustString;
+							"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+						} & {
+							readonly Shower: {
+								"show"(arg0: unknown, arg1: [V, number]): RustString;
+								"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = deref(s);
+						return dyn.vtable.show(dyn.data, t);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (tmp !== void 0) {
+								dropGlue0(tmp, drop0);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (tmp !== void 0) {
+								dropGlue0(tmp, drop0);
+							}
+						}
+					}
+				}
+			}), void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(showers, drop0);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(showers, drop0);
+			}
+		}
+	}
+}
+export function maybe<V>(self: Frame<V>, shower2: Option<Dyn<{
+	"show"(arg0: unknown, arg1: [V, number]): RustString;
+	"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+} & {
+	readonly Shower: {
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): RustString {
+	const s2: Option<Dyn<{
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = shower2;
+	const s3: {
+		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	}["call"] = (): RustString => {
+		return RustString.from("none");
+	};
+	const self2: Frame<V> = self;
+	return Option.mapOrElse(s2, s3, (shower3: Dyn<{
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): RustString => {
+		let tmp!: [V, number] | undefined;
+		{
+			let unwound = false;
+			try {
+				const s: Dyn<{
+					"show"(arg0: unknown, arg1: [V, number]): RustString;
+					"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+				} & {
+					readonly Shower: {
+						"show"(arg0: unknown, arg1: [V, number]): RustString;
+						"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = shower3;
+				const t: [V, number] = part<V>(self2, dictionary1, dictionary2, drop0);
+				tmp = t;
+				const dyn: Dyn<{
+					"show"(arg0: unknown, arg1: [V, number]): RustString;
+					"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+				} & {
+					readonly Shower: {
+						"show"(arg0: unknown, arg1: [V, number]): RustString;
+						"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = deref(s);
+				return dyn.vtable.show(dyn.data, t);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						dropGlue0(tmp, drop0);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						dropGlue0(tmp, drop0);
+					}
+				}
+			}
+		}
+	});
+}
+type Framing = {
+	0: number;
+};
+export function frame<V>(self: Framing, value: V, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): Frame<V> {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: V = value;
+			let s!: number;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = self[0];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return {
+				0: held,
+				1: s
+			} satisfies Frame<V>;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function frames<
+	F,
+	Associated0 extends TypeLambda = TypeLambda,
+	Associated1 extends TypeLambda = TypeLambda
+>(framer: F, dictionary1: {
+	"frame"<V>(arg0: F, arg1: V, dictionary3: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary4: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop1?: (value: V) => void): Applied<Associated1, [V]>;
+	readonly frame_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, {
+		"part"(arg0: Applied<Associated1, [V]>): Applied<Associated0, [V]>;
+		"framed"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): RustString;
+		"shower"(arg0: Applied<Associated1, [V]>): Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		"counted"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"count"(arg0: unknown, arg1: Applied<Associated0, [V]>): number | bigint;
+		} & {
+			readonly Counter: {
+				"count"(arg0: unknown, arg1: Applied<Associated0, [V]>): number | bigint;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): number | bigint;
+		"all"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>[]): RustString[];
+		"maybe"(arg0: Applied<Associated1, [V]>, arg1: Option<Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>): RustString;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+		} & {
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	}, {
+		"part"(arg0: Applied<Associated1, [V]>): Applied<Associated0, [V]>;
+		"framed"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): RustString;
+		"shower"(arg0: Applied<Associated1, [V]>): Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		"counted"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"count"(arg0: unknown, arg1: Applied<Associated0, [V]>): number | bigint;
+		} & {
+			readonly Counter: {
+				"count"(arg0: unknown, arg1: Applied<Associated0, [V]>): number | bigint;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): number | bigint;
+		"all"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>[]): RustString[];
+		"maybe"(arg0: Applied<Associated1, [V]>, arg1: Option<Dyn<{
+			"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [V]>): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>): RustString;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+		} & {
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	}>;
+}, layout0: SortLayout, drop0?: (value: F) => void): RustString {
+	const frame2: Applied<Associated1, [string]> = dictionary1.frame(framer, "tile", Str.Debug, RefRecord.cloneShared<string>());
+	const s: Applied<Associated1, [string]> = frame2;
+	const vt = impl0<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).part_0);
+	const framed2: RustString = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).framed(s, {
+		data: {} satisfies Plain,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::associated_records::objected::Plain",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shower: vt
+		}
+	});
+	const shower2: Dyn<{
+		"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+		"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+			"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).shower(frame2);
+	{
+		let unwound3 = false;
+		try {
+			const dyn: Dyn<{
+				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(shower2);
+			const shown: RustString = dyn.vtable.show(dyn.data, dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part(frame2));
+			const dyn2: Dyn<{
+				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(shower2);
+			const twice: RustString = dyn2.vtable.shownTwice(dyn2.data, dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part(frame2));
+			let tally: Tally = { 0: 10 } satisfies Tally;
+			const s2: Applied<Associated1, [string]> = frame2;
+			const vt2 = impl2<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_0);
+			const counted2: number | bigint = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).counted(s2, {
+				data: tally,
+				layout: {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					name: "testground::associated_records::objected::Tally",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Counter: vt2
+				}
+			});
+			const s7: Applied<Associated1, [string]> = frame2;
+			const s6: unknown = Vec.new() satisfies unknown;
+			const vt3 = impl0<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_0);
+			const held2: Dyn<{
+				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = {
+				data: {} satisfies Plain,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					name: "testground::associated_records::objected::Plain",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Shower: vt3
+				}
+			};
+			let s4!: Dyn<{
+				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let s5!: Dyn<{
+				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					const vt4 = impl1<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_0);
+					const held: Dyn<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+						"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+							"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = {
+						data: { 0: 7 } satisfies Fancy,
+						layout: {
+							size: 1,
+							align: 1,
+							copy: false,
+							freeze: true,
+							name: "testground::associated_records::objected::Fancy",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt4,
+							Shower: vt4
+						}
+					};
+					let s3!: Dyn<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+						"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+							"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let live = true;
+					{
+						let unwound = false;
+						try {
+							s3 = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+								size: 16,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: true,
+								freeze: true,
+								name: "&str",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}).shower(frame2);
+							live = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live) {
+									Dyn.drop(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live) {
+									Dyn.drop(held);
+								}
+							}
+						}
+					}
+					s4 = held;
+					s5 = s3;
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							Dyn.drop(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							Dyn.drop(held2);
+						}
+					}
+				}
+			}
+			const all2: RustString[] = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).all(s7, Vec.made([
+				held2,
+				s4,
+				s5
+			] satisfies Dyn<{
+				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+					"shownTwice"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>[], Layouts.laid({
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				}
+			}, false, true, [
+				"alloc::boxed::Box<dyn testground::associated_records::objected::Shower<",
+				layout0,
+				">>"
+			])));
+			const s8: Applied<Associated1, [string]> = frame2;
+			const vt5 = impl1<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_0);
+			const some2: RustString = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).maybe(s8, some({
+				data: { 0: 1 } satisfies Fancy,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					name: "testground::associated_records::objected::Fancy",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt5,
+					Shower: vt5
+				}
+			}));
+			const none: RustString = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).maybe(frame2, null);
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [number | bigint, RustString, RustString, RustString, number | bigint, RustString[], RustString, RustString] = [
+				tally[0],
+				framed2,
+				shown,
+				twice,
+				counted2,
+				all2,
+				some2,
+				none
+			] satisfies [number | bigint, RustString, RustString, RustString, number | bigint, RustString[], RustString, RustString];
+			const args2: Argument[] = [
+				Fmt.arg(args[1], RustString.Display.fmt),
+				Fmt.arg(args[2], RustString.Display.fmt),
+				Fmt.arg(args[3], RustString.Display.fmt),
+				Fmt.arg(args[4], Usize.Display.fmt),
+				Fmt.arg(args[0], Usize.Display.fmt),
+				Fmt.arg(args[5], Vec.Debug(RustString.Debug).fmt),
+				Fmt.arg(args[6], RustString.Display.fmt),
+				Fmt.arg(args[7], RustString.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" | ",
+				" | ",
+				" | ",
+				" ",
+				" | ",
+				" | ",
+				" | ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 6,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 7,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Dyn.drop(shower2);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Dyn.drop(shower2);
+			}
+		}
+	}
+}
+export function objectRequirements(): undefined {
+	let v!: Arguments;
+	const args: [RustString] = [frames<Framing, impl5_Frame_Part, impl5_Frame>({ 0: 2 } satisfies Framing, impl5, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, u8)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustString] = [frames<Framing, impl5_Frame_Part, impl5_Frame>({ 0: 5 } satisfies Framing, impl5, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, u8)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function impl0<P>(dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): {
+	"show"(arg0: Plain, arg1: P): RustString;
+	"shownTwice"(arg0: Plain, arg1: P): RustString;
+} {
+	const record = {
+		show: (arg0: Plain, arg1: P) => {
+			return show<P>(arg0, arg1, dictionary1, drop0);
+		},
+		shownTwice: (arg0: Plain, arg1: P) => {
+			return shownTwice<Plain, P>(arg0, arg1, record, void 0, drop0);
+		}
+	};
+	return record;
+}
+export function impl1<P>(dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): {
+	"show"(arg0: Fancy, arg1: P): RustString;
+	"shownTwice"(arg0: Fancy, arg1: P): RustString;
+} {
+	const record2 = {
+		show: (arg0: Fancy, arg1: P) => {
+			return show2<P>(arg0, arg1, dictionary1, drop0);
+		},
+		shownTwice: (arg0: Fancy, arg1: P) => {
+			return shownTwice<Fancy, P>(arg0, arg1, record2, void 0, drop0);
+		}
+	};
+	return record2;
+}
+export function impl2<P>(dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): {
+	"count"(arg0: Tally | Ref<Tally>, arg1: P): number | bigint;
+} {
+	const record3 = { count: (arg0: Tally | Ref<Tally>, arg1: P) => {
+		return count<P>(deref(arg0), arg1, dictionary1, drop0);
+	} };
+	return record3;
+}
+export function impl3<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	"fmt"(value: Frame<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record4 = { fmt: (arg0: Frame<V>, arg1: Formatter) => {
+		return fmt<V>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record4;
+}
+export function impl4<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, supertrait0: {
+	"fmt"(value: Frame<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): {
+	"part"(arg0: Frame<V>): [V, number];
+	"framed"(arg0: Frame<V>, arg1: Dyn<{
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): RustString;
+	"shower"(arg0: Frame<V>): Dyn<{
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	"counted"(arg0: Frame<V>, arg1: Dyn<{
+		"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+	} & {
+		readonly Counter: {
+			"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): number | bigint;
+	"all"(arg0: Frame<V>, arg1: Dyn<{
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[]): RustString[];
+	"maybe"(arg0: Frame<V>, arg1: Option<Dyn<{
+		"show"(arg0: unknown, arg1: [V, number]): RustString;
+		"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+	} & {
+		readonly Shower: {
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>): RustString;
+	readonly Debug: {
+		"fmt"(value: Frame<V>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: [V, number], formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_1: {
+		readonly clone: (value: [V, number], at?: Location) => [V, number];
+	} & {
+		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: Location): undefined;
+	};
+	readonly Part_drop?: ((value: [V, number]) => void) | undefined;
+} {
+	const record5 = {
+		part: (arg0: Frame<V>) => {
+			return part<V>(arg0, dictionary1, dictionary2, drop0);
+		},
+		framed: (arg0: Frame<V>, arg1: Dyn<{
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: [V, number]): RustString;
+				"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return framed<V>(arg0, arg1, dictionary1, dictionary2, layout0, drop0);
+		},
+		shower: (arg0: Frame<V>) => {
+			return shower<V>(arg0, dictionary1, dictionary2, layout0, drop0);
+		},
+		counted: (arg0: Frame<V>, arg1: Dyn<{
+			"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+		} & {
+			readonly Counter: {
+				"count"(arg0: unknown, arg1: [V, number]): number | bigint;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return counted<V>(arg0, arg1, dictionary1, dictionary2, layout0, drop0);
+		},
+		all: (arg0: Frame<V>, arg1: Dyn<{
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: [V, number]): RustString;
+				"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>[]) => {
+			return all<V>(arg0, arg1, dictionary1, dictionary2, layout0, drop0);
+		},
+		maybe: (arg0: Frame<V>, arg1: Option<Dyn<{
+			"show"(arg0: unknown, arg1: [V, number]): RustString;
+			"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+		} & {
+			readonly Shower: {
+				"show"(arg0: unknown, arg1: [V, number]): RustString;
+				"shownTwice"(arg0: unknown, arg1: [V, number]): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return maybe<V>(arg0, arg1, dictionary1, dictionary2, layout0, drop0);
+		},
+		Part_drop: (value: [V, number]): void => {
+			dropGlue0(value, drop0);
+		},
+		part_0: Tuple.Debug<[V, number]>([dictionary1, U8.Debug]),
+		part_1: Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]),
+		Debug: supertrait0
+	};
+	return record5;
+}
+export interface impl5_Frame extends TypeLambda {
+	readonly target: Frame<this["arguments"][0]>;
+}
+export interface impl5_Frame_Part extends TypeLambda {
+	readonly target: [this["arguments"][0], number];
+}
+export const impl5 = {
+	frame: <V>(arg0: Framing, arg1: V, dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop0?: (value: V) => void): Frame<V> => {
+		return frame(arg0, arg1, dictionary1, dictionary2, drop0);
+	},
+	frame_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, required0: SortLayout) => {
+		return {
+			...impl4<V>(dictionary1, dictionary2, impl3<V>(dictionary1), required0),
+			Debug: impl3<V>(dictionary1)
+		};
+	}
+};

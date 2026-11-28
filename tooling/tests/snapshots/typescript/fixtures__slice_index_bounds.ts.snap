@@ -6,11 +6,11 @@ import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, Optio
 import type { Arguments, Argument, Ref, Formatter, SliceMut, SliceIndexRecord } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/slice_index_bounds.rs", 20, 15);
 const panicSite1 = Location.at("fixtures/src/slice_index_bounds.rs", 30, 14);
-const panicSite2 = Location.at("fixtures/src/slice_index_bounds.rs", 50, 24);
-const panicSite3 = Location.at("fixtures/src/slice_index_bounds.rs", 59, 37);
+const panicSite2 = Location.at("fixtures/src/slice_index_bounds.rs", 64, 24);
+const panicSite3 = Location.at("fixtures/src/slice_index_bounds.rs", 73, 37);
 function got<
 	I,
-	Associated0
+	Associated0 = unknown
 >(values: number[] | SliceMut<number>, index: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>>, dictionary2: {
 	"fmt"(value: Associated0, formatter: Formatter): unknown;
 } & {
@@ -46,7 +46,7 @@ function got<
 }
 function gotText<
 	I,
-	Associated0
+	Associated0 = unknown
 >(text: string, index: I, dictionary1: SliceIndexRecord<string, Ref<string>, I, Associated0, Associated0 | Ref<Associated0>>, drop0?: (value: I) => void): Option<Associated0> {
 	let live = true;
 	{
@@ -79,7 +79,7 @@ function gotText<
 function indexed<
 	C,
 	I,
-	Associated0
+	Associated0 = unknown
 >(container: C, index: I, dictionary2: {
 	readonly index: (left: C, right: I, at?: Location) => Associated0;
 } & {

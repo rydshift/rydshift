@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Vec, Cmp, some, panicLiteral, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Vec, some, panicLiteral, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/control_flow.rs", 13, 12);
 const panicSite1 = Location.at("fixtures/src/control_flow.rs", 16, 9);
@@ -34,10 +34,7 @@ const panicSite26 = Location.at("fixtures/src/control_flow.rs", 285, 35);
 export function findFor(values: number[] | SliceMut<number>, target: number): number {
 	loop: for (const item of values) {
 		const value: number = item;
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value, target)) {
+		if (value === target) {
 			return value;
 		}
 	}
@@ -46,8 +43,8 @@ export function findFor(values: number[] | SliceMut<number>, target: number): nu
 export function findWhile(limit: number): number {
 	let current: number = 0;
 	loop: while (true) {
-		if (Cmp.lt(I32.PartialOrd, current, limit)) {
-			if (Cmp.gt(I32.PartialOrd, I32.Mul.mul(current, current, panicSite0), 20)) {
+		if (current < limit) {
+			if (I32.mul(current, current, panicSite0) > 20) {
 				return current;
 			}
 			current = I32.add(current, 1, panicSite1);
@@ -62,8 +59,8 @@ export function returnFromLoop(value: number): number {
 		if (false) {
 			continue loop;
 		}
-		if (Cmp.ge(I32.PartialOrd, value, 0)) {
-			return I32.Add.add(value, 1, panicSite2);
+		if (value >= 0) {
+			return I32.add(value, 1, panicSite2);
 		}
 		return -1;
 	}
@@ -105,15 +102,12 @@ export function whileControls(limit: number): number[] {
 	}) satisfies number[];
 	let current: number = 0;
 	loop: while (true) {
-		if (Cmp.lt(I32.PartialOrd, current, limit)) {
+		if (current < limit) {
 			current = I32.add(current, 1, panicSite3);
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(current, 2, panicSite4), 0)) {
+			if (I32.rem(current, 2, panicSite4) === 0) {
 				continue loop;
 			}
-			if (Cmp.gt(I32.PartialOrd, current, 7)) {
+			if (current > 7) {
 				break loop;
 			}
 			Vec.push(values, current);
@@ -135,10 +129,10 @@ export function forControls(limit: number): number[] {
 	}) satisfies number[];
 	loop: for (const item of Range.new<number>(0, limit)) {
 		const current: number = item;
-		if (Cmp.lt(I32.PartialOrd, current, 2)) {
+		if (current < 2) {
 			continue loop;
 		}
-		if (Cmp.gt(I32.PartialOrd, current, 5)) {
+		if (current > 5) {
 			break loop;
 		}
 		Vec.push(values, current);
@@ -159,13 +153,10 @@ export function loopControls(limit: number): [number[], number] {
 	let v!: number;
 	loop: while (true) {
 		current = I32.add(current, 1, panicSite5);
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(current, 3, panicSite6), 0)) {
+		if (I32.rem(current, 3, panicSite6) === 0) {
 			continue loop;
 		}
-		if (Cmp.ge(I32.PartialOrd, current, limit)) {
+		if (current >= limit) {
 			v = current;
 			break loop;
 		}
@@ -174,7 +165,7 @@ export function loopControls(limit: number): [number[], number] {
 	const stopped: number = v;
 	return [values, stopped] satisfies [number[], number];
 }
-export function labeledGrid(stop: number): [number, number][] {
+export function labeledGrid(stop2: number): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -188,13 +179,10 @@ export function labeledGrid(stop: number): [number, number][] {
 		const row: number = item;
 		loop2: for (const item2 of Range.new<number>(0, 4)) {
 			const column: number = item2;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column, 1)) {
+			if (column === 1) {
 				continue loop2;
 			}
-			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite7), stop)) {
+			if (I32.add(row, column, panicSite7) >= stop2) {
 				break loop;
 			}
 			Vec.push(seen, [row, column] satisfies [number, number]);
@@ -216,10 +204,7 @@ export function labeledContinue(limit: number): [number, number][] {
 		const row: number = item;
 		loop2: for (const item2 of Range.new<number>(0, 3)) {
 			const column: number = item2;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column, 1)) {
+			if (column === 1) {
 				continue loop;
 			}
 			Vec.push(seen, [row, column] satisfies [number, number]);
@@ -231,8 +216,8 @@ export function labeledValue(limit: number): number {
 	loop: while (true) {
 		loop2: for (const item of Range.new<number>(0, 10)) {
 			const value: number = item;
-			if (Cmp.ge(I32.PartialOrd, value, limit)) {
-				return I32.Mul.mul(value, 2, panicSite8);
+			if (value >= limit) {
+				return I32.mul(value, 2, panicSite8);
 				break loop;
 			}
 		}
@@ -246,10 +231,10 @@ export function expressionValues(condition: boolean, value: number): [number, nu
 	} else {
 		v3 = 2;
 	}
-	const conditional: number = I32.Add.add(v3, 1, panicSite9);
+	const conditional: number = I32.add(v3, 1, panicSite9);
 	let v4!: number;
 	const factor: number = 2;
-	v4 = I32.Mul.mul(factor, 3, panicSite10);
+	v4 = I32.mul(factor, 3, panicSite10);
 	const block: number = v4;
 	let v5!: number;
 	let matched: boolean = false;
@@ -272,14 +257,14 @@ export function expressionValues(condition: boolean, value: number): [number, nu
 	] satisfies [number, number, number];
 }
 export function consume(value: number): number {
-	return I32.Add.add(value, 3, panicSite11);
+	return I32.add(value, 3, panicSite11);
 }
 export function closureReturn(values: number[] | SliceMut<number>): number[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
-		if (Cmp.lt(I32.PartialOrd, value, 0)) {
+		if (value < 0) {
 			return 0;
 		}
-		return I32.Mul.mul(value, 2, panicSite12);
+		return I32.mul(value, 2, panicSite12);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -301,18 +286,15 @@ export function complexWhile(left: number, right: number): number[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: while (true) {
-		let b: boolean = Cmp.lt(I32.PartialOrd, left, 8) && Cmp.gt(I32.PartialOrd, right, 0);
+		let b: boolean = left < 8 && right > 0;
 		let v!: boolean;
 		if (b) {
 			left = I32.add(left, 1, panicSite13);
-			v = {
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(left, 2, panicSite14), 0) || Cmp.gt(I32.PartialOrd, right, 2);
+			v = I32.rem(left, 2, panicSite14) === 0 || right > 2;
 			b = v;
 		}
 		if (b) {
-			Vec.push(values, I32.Add.add(left, right, panicSite15));
+			Vec.push(values, I32.add(left, right, panicSite15));
 			right = I32.sub(right, 1, panicSite16);
 		} else {
 			break loop;
@@ -338,7 +320,7 @@ export function operandOrder(): [number, number[]] {
 	let v!: number;
 	Vec.push(log, 2);
 	v = 2;
-	const total: number = I32.Add.add(s, v, panicSite17);
+	const total: number = I32.add(s, v, panicSite17);
 	return [total, log] satisfies [number, number[]];
 }
 export function letElse(value: Option<number>): number {
@@ -346,16 +328,16 @@ export function letElse(value: Option<number>): number {
 	if (!(true && value !== null && (number_ = value, true))) {
 		return -1;
 	}
-	return I32.Mul.mul(number_, 2, panicSite18);
+	return I32.mul(number_, 2, panicSite18);
 }
 export function shadowing(value: number): [number, number] {
 	const original: number = value;
-	const value2: number = I32.Add.add(value, 1, panicSite19);
+	const value2: number = I32.add(value, 1, panicSite19);
 	let v!: number;
-	const value3: number = I32.Mul.mul(value2, 2, panicSite20);
-	v = I32.Add.add(value3, 1, panicSite21);
+	const value3: number = I32.mul(value2, 2, panicSite20);
+	v = I32.add(value3, 1, panicSite21);
 	const inner: number = v;
-	return [I32.Add.add(original, value2, panicSite22), inner] satisfies [number, number];
+	return [I32.add(original, value2, panicSite22), inner] satisfies [number, number];
 }
 export function main(): undefined {
 	const values: number[] = [
@@ -652,9 +634,9 @@ export function main(): undefined {
 		4,
 		7
 	] satisfies number[]) {
-		const stop: number = item9;
+		const stop2: number = item9;
 		let v9!: Arguments;
-		const args17: [[number, number][], number] = [labeledGrid(stop), stop] satisfies [[number, number][], number];
+		const args17: [[number, number][], number] = [labeledGrid(stop2), stop2] satisfies [[number, number][], number];
 		const args18: Argument[] = [Fmt.arg(args17[1], I32.Display.fmt), Fmt.arg(args17[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 		v9 = Fmt.compose([
 			"labeled_grid(",
@@ -955,8 +937,8 @@ export function main(): undefined {
 	let v19!: Arguments;
 	let v20!: number;
 	const increment: number = 3;
-	v20 = I32.Add.add(increment, 1, panicSite23);
-	const args37: [number] = [I32.Mul.mul(5, v20, panicSite24)] satisfies [number];
+	v20 = I32.add(increment, 1, panicSite23);
+	const args37: [number] = [I32.mul(5, v20, panicSite24)] satisfies [number];
 	const args38: Argument[] = [Fmt.arg(args37[0], I32.Debug.fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["block operand = ", "\n"], args38, [{
 		arg: 0,
@@ -985,7 +967,7 @@ export function main(): undefined {
 	if (!matched) {
 		v22 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const args39: [number] = [I32.Add.add(2, v22, panicSite25)] satisfies [number];
+	const args39: [number] = [I32.add(2, v22, panicSite25)] satisfies [number];
 	const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["match operand = ", "\n"], args40, [{
 		arg: 0,
@@ -1007,7 +989,7 @@ export function main(): undefined {
 	} else {
 		v26 = 5;
 	}
-	const args41: [number] = [I32.Mul.mul(2, v26, panicSite26)] satisfies [number];
+	const args41: [number] = [I32.mul(2, v26, panicSite26)] satisfies [number];
 	const args42: Argument[] = [Fmt.arg(args41[0], I32.Debug.fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["if operand = ", "\n"], args42, [{
 		arg: 0,

@@ -13,7 +13,7 @@ export function main(): undefined {
 	let v!: Arguments;
 	const args: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
 		Usize.checkedAdd(below, 1),
-		Usize.checkedSub(below, Usize.Add.add(below, 1, panicSite0)),
+		Usize.checkedSub(below, Usize.add(below, 1, panicSite0)),
 		below
 	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
 	const args2: Argument[] = [
@@ -122,10 +122,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [boolean] = [{
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(Usize.wrappingSub(0, 1), 18446744073709551615n)] satisfies [boolean];
+	const args9: [boolean] = [Usize.wrappingSub(0, 1) === 18446744073709551615n] satisfies [boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -155,10 +152,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [boolean] = [{
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(Usize.saturatingAdd(18446744073709551615n, 5), 18446744073709551615n)] satisfies [boolean];
+	const args13: [boolean] = [Usize.saturatingAdd(18446744073709551615n, 5) === 18446744073709551615n] satisfies [boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -212,7 +206,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})));
 	let v9!: Arguments;
-	const args17: [number | bigint] = [Usize.Mul.mul(length, Usize.shl(1, 50, panicSite2), panicSite3)] satisfies [number | bigint];
+	const args17: [number | bigint] = [Usize.mul(length, Usize.shl(1, 50, panicSite2), panicSite3)] satisfies [number | bigint];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,

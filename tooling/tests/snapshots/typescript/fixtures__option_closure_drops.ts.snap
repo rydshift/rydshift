@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Cmp, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
+import { U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/option_closure_drops.rs", 41, 5);
 const panicSite1 = Location.at("fixtures/src/option_closure_drops.rs", 52, 34);
@@ -79,7 +79,7 @@ function kept(noisy: Noisy, value: number): number {
 			const length: number = Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Str.len(name(noisy))), "usize"), 0);
 			live = false;
 			dropGlue0(noisy);
-			return U32.Add.add(value, length, panicSite0);
+			return U32.add(value, length, panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -111,7 +111,7 @@ function options(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = Closure.owning((value: number): number => {
-				return U32.Add.add(value, U32.cast({
+				return U32.add(value, U32.cast({
 					...RefRecord.sharedPartialEq({
 						...Str.PartialEq,
 						isEq: true
@@ -167,7 +167,7 @@ function options(): undefined {
 					const closure2: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"] = Closure.owning((value2: number): number => {
-						return U32.Add.add(value2, U32.cast({
+						return U32.add(value2, U32.cast({
 							...RefRecord.sharedPartialEq({
 								...Str.PartialEq,
 								isEq: true
@@ -386,7 +386,7 @@ function options(): undefined {
 													const closure6: {
 														"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 													}["call"] = Closure.owning((value4: number): boolean => {
-														return Cmp.gt(U32.PartialOrd, value4, 1) && !Str.isEmpty(name(held12));
+														return value4 > 1 && !Str.isEmpty(name(held12));
 													}, (): void => {
 														if (owned6) {
 															dropGlue0(held12);
@@ -586,7 +586,7 @@ function options(): undefined {
 																					const closure10: {
 																						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 																					}["call"] = Closure.owning((value5: number): number => {
-																						return U32.Add.add(value5, U32.cast({
+																						return U32.add(value5, U32.cast({
 																							...RefRecord.sharedPartialEq({
 																								...Str.PartialEq,
 																								isEq: true
@@ -642,7 +642,7 @@ function options(): undefined {
 																							const closure11: {
 																								"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 																							}["call"] = Closure.owning((value6: number): boolean => {
-																								return Cmp.gt(U32.PartialOrd, value6, 1) && !Str.isEmpty(name(held22));
+																								return value6 > 1 && !Str.isEmpty(name(held22));
 																							}, (): void => {
 																								if (owned11) {
 																									dropGlue0(held22);
@@ -692,7 +692,7 @@ function options(): undefined {
 																									const closure12: {
 																										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 																									}["call"] = Closure.owning((value7: number): boolean => {
-																										return Cmp.gt(U32.PartialOrd, value7, 1) && !Str.isEmpty(name(held24));
+																										return value7 > 1 && !Str.isEmpty(name(held24));
 																									}, (): void => {
 																										if (owned12) {
 																											dropGlue0(held24);
@@ -802,7 +802,7 @@ function options(): undefined {
 																													const closure14: {
 																														"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
 																													}["call"] = Closure.owning((value10: Ref<number>): boolean => {
-																														return Cmp.gt(U32.PartialOrd, value10.v, 1) && !Str.isEmpty(name(held28));
+																														return value10.v > 1 && !Str.isEmpty(name(held28));
 																													}, (): void => {
 																														if (owned14) {
 																															dropGlue0(held28);
@@ -1102,7 +1102,7 @@ function eitherClosure(): undefined {
 							const mapped2: Noisy = mapped;
 							let owned2 = true;
 							s3 = Closure.owning((value: number): number => {
-								return U32.Add.add(value, U32.cast({
+								return U32.add(value, U32.cast({
 									...RefRecord.sharedPartialEq({
 										...Str.PartialEq,
 										isEq: true
@@ -1230,7 +1230,7 @@ function eitherClosure(): undefined {
 											const mapped4: Noisy = mapped3;
 											let owned4 = true;
 											s6 = Closure.owning((value2: number): number => {
-												return U32.Add.add(value2, U32.cast({
+												return U32.add(value2, U32.cast({
 													...RefRecord.sharedPartialEq({
 														...Str.PartialEq,
 														isEq: true
@@ -1402,7 +1402,7 @@ function results(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = Closure.owning((value: number): number => {
-				return U32.Add.add(value, U32.cast({
+				return U32.add(value, U32.cast({
 					...RefRecord.sharedPartialEq({
 						...Str.PartialEq,
 						isEq: true
@@ -1458,7 +1458,7 @@ function results(): undefined {
 					const closure2: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 					}["call"] = Closure.owning((value2: number): number => {
-						return U32.Add.add(value2, U32.cast({
+						return U32.add(value2, U32.cast({
 							...RefRecord.sharedPartialEq({
 								...Str.PartialEq,
 								isEq: true
@@ -1514,7 +1514,7 @@ function results(): undefined {
 							const closure3: {
 								"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
 							}["call"] = Closure.owning((error: string): number | bigint => {
-								return Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(error)), IntegerCrossing.wideHybrid(Str.len(name(held6))), panicSite10);
+								return Usize.add(IntegerCrossing.wideHybrid(Str.len(error)), IntegerCrossing.wideHybrid(Str.len(name(held6))), panicSite10);
 							}, (): void => {
 								if (owned3) {
 									dropGlue0(held6);
@@ -1889,7 +1889,7 @@ export function panicCaseMapPanics(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = Closure.owning((value: number): number => {
-				if (Cmp.gt(U32.PartialOrd, value, 0)) {
+				if (value > 0) {
 					let v!: Arguments;
 					const args: [string] = [name(held2)] satisfies [string];
 					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -1983,7 +1983,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 							const mapped2: Noisy = mapped;
 							let owned2 = true;
 							s3 = Closure.owning((value: number): number => {
-								if (Cmp.gt(U32.PartialOrd, value, 0)) {
+								if (value > 0) {
 									let v!: Arguments;
 									const args: [string] = [name(mapped2)] satisfies [string];
 									const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];

@@ -49,10 +49,7 @@ export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x);
+	return self.x === other.x;
 }
 function same<T>(value: T, dictionary1: {
 	readonly from: (value: T, at?: Location) => T;

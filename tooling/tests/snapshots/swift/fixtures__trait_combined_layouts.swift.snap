@@ -1,0 +1,154 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum trait_combined_layouts {
+        public protocol CombinedLayout {
+            associatedtype Value
+
+            static func __Associated9342_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+
+            static func _shim_combined_layout<U, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where DropU.Value == U
+
+            static func combined_layout<U, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ required0: Required0.Type, _ dropU: DropU.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt where DropU.Value == U
+        }
+
+        public enum CombinedLayout__Associated9342_Output_Glue<Witness1: CombinedLayout, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+            public static var erased: any RydshiftMirror.DropGlue.Type {
+                    return Witness1.__Associated9342_Output_glue(Drop_Own0.self)
+            }
+        }
+
+        public struct Holder<T> {
+            public var _0: T
+
+            public init(_ _0: T) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropT: RydshiftMirror.DropGlue>(_ value: Self, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where DropT.Value == T {
+                try DropT.drop(value._0)
+            }
+        }
+
+        public enum impl0<T, Layout0: RydshiftMirror.TypeLayoutKind, DropT: RydshiftMirror.DropGlue>: crate.trait_combined_layouts.CombinedLayout where DropT.Value == T {
+            public typealias Value = crate.trait_combined_layouts.Holder<T>
+
+            public static func __Associated9342_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+                return crate.trait_combined_layouts.drop_glue_0<T, DropT, _Own0, Drop_Own0>.self
+            }
+
+            public static func combined_layout<U, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.trait_combined_layouts.Holder<T>, _ required0: Required0.Type, _ dropU: DropU.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt where DropU.Value == U {
+                return try Self.combined_layout(this, required0, dropU)
+            }
+
+            public static func _shim_combined_layout<U, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.trait_combined_layouts.Holder<T>, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where DropU.Value == U {
+                return try Self.combined_layout(this, required0, dropU)
+            }
+
+            public static func combined_layout<U, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.trait_combined_layouts.Holder<T>, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where DropU.Value == U {
+                return Swift.UInt(crate.trait_combined_layouts._Composed0<Layout0, Required0>.rust.size)
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.trait_combined_layouts.impl0<Swift.UInt32, crate.trait_combined_layouts._Layout0, RydshiftMirror.NoGlue<Swift.UInt32>>.combined_layout(crate.trait_combined_layouts.Holder<Swift.UInt32>((3 as Swift.UInt32)), crate.trait_combined_layouts._Layout1.self, RydshiftMirror.NoGlue<Swift.UInt64>.self))
+                let value_1: Swift.UInt = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("combined layout "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public enum drop_glue_0<T, DropT: RydshiftMirror.DropGlue, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropT.Value == T, Drop_Own0.Value == _Own0 {
+            public typealias Value = (T, _Own0)
+
+            public static func drop(_ value: (T, _Own0)) throws(RydshiftMirror.Panic) -> () {
+                do throws(RydshiftMirror.Panic) {
+                    try DropT.drop(value.0)
+                } catch let dropping {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try Drop_Own0.drop(value.1)
+                    }
+                    RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                    throw dropping
+                }
+                try Drop_Own0.drop(value.1)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u64")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 15722555938753352277, high: 10453070263357365569)
+            }
+        }
+
+        public enum _Composed0<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout.univariant([Part0.rust, Part1.rust], RydshiftMirror.LayoutRepr.rust, maybeUnsized: true)
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: Part0.layout.copy && Part1.layout.copy, freeze: Part0.layout.freeze && Part1.layout.freeze)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout.zero
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("("), Part0.name(), RydshiftMirror.Str(", "), Part1.name(), RydshiftMirror.Str(")")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: the identity of a composed type no generic code reads")
+            }
+        }
+    }
+}

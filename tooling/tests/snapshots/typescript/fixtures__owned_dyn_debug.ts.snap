@@ -44,7 +44,7 @@ export function main(): undefined {
 		let unwound6 = false;
 		try {
 			const vt = Rc.Debug(U32.Debug);
-			const shown: unknown = {
+			const shown: Dyn<unknown> = {
 				data: Rc.Clone<number>().clone(original),
 				layout: {
 					size: 8,
@@ -72,7 +72,7 @@ export function main(): undefined {
 				let unwound5 = false;
 				try {
 					let v!: Arguments;
-					const args: [unknown] = [shown] satisfies [unknown];
+					const args: [Dyn<unknown>] = [shown] satisfies [Dyn<unknown>];
 					const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
 						"fmt"(value: unknown, formatter: Formatter): unknown;
 					} & {
@@ -140,7 +140,8 @@ export function main(): undefined {
 								},
 								vtable: {
 									...vt2,
-									Debug: vt2
+									Debug: vt2,
+									[Dyn.PLACED]: true
 								}
 							};
 							let live2 = true;
@@ -197,7 +198,8 @@ export function main(): undefined {
 												},
 												vtable: {
 													...vt3,
-													Debug: vt3
+													Debug: vt3,
+													[Dyn.PLACED]: true
 												}
 											};
 											let live3 = true;

@@ -2,16 +2,22 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Str, Fmt, Closure, print, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, Location } from "@rydshift/mirror";
+import { Str, Fmt, Closure, print, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_callable_drops.rs", 13, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite1 = Location.at("fixtures/src/generic_callable_drops.rs", 27, 13);
 const panicSite2 = Location.at("fixtures/src/generic_callable_drops.rs", 46, 9);
 const panicSite3 = Location.at("fixtures/src/generic_callable_drops.rs", 54, 5);
 const panicSite4 = Location.at("fixtures/src/generic_callable_drops.rs", 60, 5);
-function dropGlue0<Call>(value: Holder<Call>, drop0?: (value: Call) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+function dropGlue0<Call extends {
+	"call"(caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>(value: Holder<Call>, drop0?: (value: Call) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue1(value: Loud): void {
@@ -88,7 +94,7 @@ const Holder = {
 				{
 					let unwound = false;
 					try {
-						once(panicSite0, Location.std().library.fnOnceCallOnce);
+						once(panicSite0, Location.stdAt(stdSite0));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -110,8 +116,11 @@ const Holder = {
 				unwound2 = true;
 				unwinding(thrown2, () => {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0]);
+						{
+							const dropped2 = self[0];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				});
@@ -119,8 +128,11 @@ const Holder = {
 			} finally {
 				if (!unwound2) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0]);
+						{
+							const dropped2 = self[0];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				}
@@ -173,7 +185,7 @@ export function drop_2<Call extends {
 				{
 					let unwound = false;
 					try {
-						once(panicSite1, Location.std().library.fnOnceCallOnce);
+						once(panicSite1, Location.stdAt(stdSite0));
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -447,6 +459,7 @@ export function panicCaseGenericCallableHolderDrop(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseGenericCallableDestructor(): undefined {
 	const loud: Loud = { 0: "destructor panic" } satisfies Loud;
@@ -502,4 +515,5 @@ export function panicCaseGenericCallableDestructor(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }

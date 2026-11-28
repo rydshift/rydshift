@@ -560,7 +560,7 @@ export function main(): undefined {
 												try {
 													let v14!: Arguments;
 													const s2: number = RefCell.replaceWithRef(counter, (value4: Ref<number>): number => {
-														return I32.Add.add(value4.v, 4, panicSite6);
+														return I32.add(value4.v, 4, panicSite6);
 													}, panicSite7);
 													const t3: BorrowRef<number> = RefCell.borrow(counter, panicSite8);
 													tmp3 = t3;
@@ -1193,7 +1193,7 @@ export function main(): undefined {
 													}
 												}
 												const value11: number = v27;
-												const value12: Mutex<number> = Mutex.new(I32.Add.add(value11, 10, panicSite28));
+												const value12: Mutex<number> = Mutex.new(I32.add(value11, 10, panicSite28));
 												Mem.replaceObject(lock, value12);
 											}
 											let tmp12!: MutexGuard<number> | undefined;

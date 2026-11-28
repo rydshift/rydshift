@@ -107,7 +107,7 @@ const Counter = { advance: function(self: Counter, by: number): number {
 		}
 	}).encode(call, self);
 	Island.u32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:505", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:514", call, (changed) => {
 		assignInPlace(self, Island.of<Counter>({
 			encode: (writer, value) => {
 				Island.u32.encode(writer, value.count);
@@ -131,7 +131,7 @@ export function fmt4(self: Counter, f: Formatter): Result<undefined, FmtError> {
 function bump(count: Ref<number>): undefined {
 	const call = Island.begin();
 	Island.u32.encode(call, count.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:506", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:515", call, (changed) => {
 		count.v = Island.u32.decode(changed);
 	});
 	Island.finish(answer);
@@ -140,7 +140,7 @@ function append(text: Ref<string>, suffix: string): number {
 	const call = Island.begin();
 	Island.string.encode(call, text.v);
 	Island.text.encode(call, suffix);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:507", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:516", call, (changed) => {
 		text.v = Island.string.decode(changed);
 	});
 	const value = Island.u32.decode(answer);
@@ -151,7 +151,7 @@ function push(numbers: number[], value: number): undefined {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:508", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:517", call, (changed) => {
 		Vec.adopt(numbers, Island.ownedVec(Island.u8).decode(changed));
 	});
 	Island.finish(answer);
@@ -159,7 +159,7 @@ function push(numbers: number[], value: number): undefined {
 function emptied(words: string[]): number {
 	const call = Island.begin();
 	Island.ownedVec(Island.string).encode(call, words);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:509", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:518", call, (changed) => {
 		Vec.adopt(words, Island.ownedVec(Island.string).decode(changed));
 	});
 	const value = Island.u32.decode(answer);
@@ -169,7 +169,7 @@ function emptied(words: string[]): number {
 function reverse(numbers: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, Vec.toVec(numbers));
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:510", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:519", call, (changed) => {
 		Vec.copyFromSlice(numbers, Island.vec(Island.u16).decode(changed));
 	});
 	Island.finish(answer);
@@ -178,7 +178,7 @@ function swap(left: Ref<bigint>, right: Ref<bigint>): undefined {
 	const call = Island.begin();
 	Island.i64.encode(call, left.v);
 	Island.i64.encode(call, right.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:511", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:520", call, (changed) => {
 		left.v = Island.i64.decode(changed);
 		right.v = Island.i64.decode(changed);
 	});
@@ -199,7 +199,7 @@ function shift(point: Point, by: number): undefined {
 		}
 	}).encode(call, point);
 	Island.i32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:512", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:521", call, (changed) => {
 		assignInPlace(point, Island.of<Point>({
 			encode: (writer, value) => {
 				Island.i32.encode(writer, value.x);
@@ -223,7 +223,7 @@ function turn(direction: Ref<Direction>): undefined {
 		"South",
 		"West"
 	]).encode(call, direction.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:513", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:522", call, (changed) => {
 		direction.v = Island.names<Direction>([
 			"North",
 			"East",
@@ -267,7 +267,7 @@ function grow(shape: Shape): undefined {
 			]);
 		}
 	}).encode(call, shape);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:514", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:523", call, (changed) => {
 		assignInPlace(shape, Island.of<Shape>({
 			encode: (writer, value) => {
 				if (value.tag === "Empty") {
@@ -306,7 +306,7 @@ function grow(shape: Shape): undefined {
 function taken(slot: Ref<Option<string>>): Option<string> {
 	const call = Island.begin();
 	Island.option(Island.string).encode(call, slot.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:515", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:524", call, (changed) => {
 		slot.v = Island.option(Island.string).decode(changed);
 	});
 	const value = Island.option(Island.string).decode(answer);
@@ -316,7 +316,7 @@ function taken(slot: Ref<Option<string>>): Option<string> {
 function settled(outcome: Ref<Result<number, string>>): undefined {
 	const call = Island.begin();
 	Island.result(Island.u8, Island.string).encode(call, outcome.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:516", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:525", call, (changed) => {
 		outcome.v = Island.result(Island.u8, Island.string).decode(changed);
 	});
 	Island.finish(answer);
@@ -324,7 +324,7 @@ function settled(outcome: Ref<Result<number, string>>): undefined {
 function rotate(values: number[]): undefined {
 	const call = Island.begin();
 	Island.array(Island.u8, 4).encode(call, values);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:517", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:526", call, (changed) => {
 		assignInPlace(values, Island.array(Island.u8, 4).decode(changed));
 	});
 	Island.finish(answer);
@@ -340,7 +340,7 @@ function relabel(pair: Ref<[number, string]>): undefined {
 			return [Island.u8.decode(reader2), Island.string.decode(reader2)];
 		}
 	}).encode(call, pair.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:518", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:527", call, (changed) => {
 		pair.v = Island.of<[number, string]>({
 			encode: (writer, value) => {
 				Island.u8.encode(writer, value[0]);
@@ -356,7 +356,7 @@ function relabel(pair: Ref<[number, string]>): undefined {
 function longest(words: string[] | SliceMut<string>): string {
 	const call = Island.begin();
 	Island.vec(Island.string).encode(call, Vec.toVec(words));
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:519", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:528", call, (changed) => {
 		Vec.copyFromSlice(words, Island.vec(Island.string).decode(changed));
 	});
 	const value = Island.text.decode(answer);
@@ -367,7 +367,7 @@ function pushThenFail(numbers: number[], value: number): undefined {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:520", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:529", call, (changed) => {
 		Vec.adopt(numbers, Island.ownedVec(Island.u8).decode(changed));
 	});
 	Island.finish(answer);

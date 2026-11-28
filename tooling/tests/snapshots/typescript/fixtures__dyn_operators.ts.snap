@@ -6,10 +6,10 @@ import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, 
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/dyn_operators.rs", 26, 19);
 const panicSite1 = Location.at("fixtures/src/dyn_operators.rs", 26, 9);
-const panicSite2 = Location.at("fixtures/src/dyn_operators.rs", 77, 29);
-const panicSite3 = Location.at("fixtures/src/dyn_operators.rs", 77, 40);
-const panicSite4 = Location.at("fixtures/src/dyn_operators.rs", 78, 12);
-const panicSite5 = Location.at("fixtures/src/dyn_operators.rs", 79, 27);
+const panicSite2 = Location.at("fixtures/src/dyn_operators.rs", 82, 29);
+const panicSite3 = Location.at("fixtures/src/dyn_operators.rs", 82, 40);
+const panicSite4 = Location.at("fixtures/src/dyn_operators.rs", 83, 12);
+const panicSite5 = Location.at("fixtures/src/dyn_operators.rs", 84, 27);
 const panicSite6 = Location.at("fixtures/src/dyn_operators.rs", 53, 5);
 const panicSite7 = Location.at("fixtures/src/dyn_operators.rs", 59, 5);
 type Score = {
@@ -19,25 +19,19 @@ export function fmt(self: Score, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Score", [self[0]], [U32.Debug]);
 }
 export function eq(self: Score, other: Score): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Score, other: Score): Option<OrderingType> {
 	return U32.PartialOrd.partialCmp(self[0], other[0]);
 }
 export function eq2(self: Score, other: number): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other);
+	return self[0] === other;
 }
 export function partialCmp2(self: Score, other: number): Option<OrderingType> {
 	return U32.PartialOrd.partialCmp(self[0], other);
 }
 export function addAssign(self: Score, other: number): undefined {
-	const value: number = U32.Mul.mul(other, 2, panicSite0);
+	const value: number = U32.mul(other, 2, panicSite0);
 	self[0] = U32.add(self[0], value, panicSite1);
 	return;
 }
@@ -82,6 +76,7 @@ function compared(equal: Dyn<({
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, ordered: Dyn<{
 	"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
 } & {
@@ -96,6 +91,7 @@ function compared(equal: Dyn<({
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
@@ -113,6 +109,7 @@ function compared(equal: Dyn<({
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>) => {
 				return value.vtable;
 			}),
@@ -132,6 +129,7 @@ function compared(equal: Dyn<({
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>) => {
 				return value.vtable;
 			}),
@@ -151,6 +149,7 @@ function compared(equal: Dyn<({
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
 			return value.vtable;
 		}), ordered, 10)
@@ -217,6 +216,7 @@ function compared(equal: Dyn<({
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
 			return value.vtable;
 		}).partialCmp(ordered, 3),
@@ -234,6 +234,7 @@ function compared(equal: Dyn<({
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
 			return value.vtable;
 		}), ordered, 3),
@@ -251,6 +252,7 @@ function compared(equal: Dyn<({
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
 			return value.vtable;
 		}), ordered, 3)
@@ -312,6 +314,7 @@ function dereferenced(held: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, changed: Dyn<{
 	"derefMut"(left: unknown): Ref<RustString>;
 } & {
@@ -324,6 +327,7 @@ function dereferenced(held: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	let v!: Arguments;
 	const args: [number | bigint, string] = [IntegerCrossing.wideHybrid(RustString.len(Dyn.objectDeref((value: Dyn<{
@@ -335,6 +339,7 @@ function dereferenced(held: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
 	}).deref(held))), Dyn.objectDeref((value: Dyn<{
@@ -346,6 +351,7 @@ function dereferenced(held: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
 	}).deref(held).text] satisfies [number | bigint, string];
@@ -388,6 +394,7 @@ function dereferenced(held: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
 	}).derefMut(changed);
@@ -405,6 +412,7 @@ function dereferenced(held: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable.Deref;
 	}).deref(changed).text] satisfies [string];
@@ -432,6 +440,7 @@ function indexed(values: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, changed: Dyn<{
 	"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
 } & {
@@ -444,6 +453,7 @@ function indexed(values: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	let v!: Arguments;
 	const args: [number, number] = [Dyn.objectIndex((value: Dyn<{
@@ -455,6 +465,7 @@ function indexed(values: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
 	}).index(values, 0, panicSite2), Dyn.objectIndex((value: Dyn<{
@@ -466,6 +477,7 @@ function indexed(values: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
 	}).index(values, 1, panicSite3)] satisfies [number, number];
@@ -508,6 +520,7 @@ function indexed(values: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
 	}).indexMut(changed, 0, panicSite4).v = 99;
@@ -524,6 +537,7 @@ function indexed(values: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable.Index;
 	}).index(changed, 0, panicSite5)] satisfies [number];
@@ -551,6 +565,7 @@ function assigned(sum: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, product: Dyn<{
 	"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
 } & {
@@ -560,6 +575,7 @@ function assigned(sum: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	({ addAssign: (left: Dyn<{
 		"addAssign"(left: unknown, right: number, at?: Location): undefined;
@@ -570,8 +586,9 @@ function assigned(sum: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, right: number) => {
-		return left.vtable.addAssign(left.data, right);
+		return left.vtable.addAssign(Dyn.place(left), right);
 	} }).addAssign(sum, 5);
 	({ mulAssign: (left: Dyn<{
 		"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
@@ -582,8 +599,9 @@ function assigned(sum: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, right: bigint) => {
-		return left.vtable.mulAssign(left.data, right);
+		return left.vtable.mulAssign(Dyn.place(left), right);
 	} }).mulAssign(product, 3n);
 	return;
 }
@@ -606,6 +624,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: score,
 		layout: {
@@ -660,6 +679,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: 3,
 		layout: {
@@ -673,7 +693,8 @@ export function main(): undefined {
 		},
 		vtable: {
 			...vt3,
-			PartialEq: vt3
+			PartialEq: vt3,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt4 = U32.PartialOrd;
@@ -694,7 +715,8 @@ export function main(): undefined {
 			PartialEq: {
 				...U32.PartialEq,
 				isEq: true
-			}
+			},
+			[Dyn.PLACED]: true
 		}
 	});
 	const vt5 = {
@@ -714,6 +736,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 7 } satisfies Score,
 		layout: {
@@ -748,6 +771,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>) => {
 					return value.vtable;
 				}),
@@ -778,6 +802,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: holder,
 				layout: {
@@ -852,6 +877,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: RustString.from("standard"),
 				layout: {
@@ -871,44 +897,39 @@ export function main(): undefined {
 				},
 				vtable: {
 					...vt8,
-					Deref: vt8
+					Deref: vt8,
+					[Dyn.PLACED]: true
 				}
 			};
 			const vt9 = { derefMut: (value: Ref<RustString>) => {
 				return value;
 			} };
-			const vt10 = { deref: (value: RustString) => {
-				return value;
-			} };
-			dereferenced(s4, {
-				data: ref(() => {
-					return boxedString;
-				}, (value: RustString) => {
-					boxedString = value;
-				}),
-				layout: {
-					size: 8,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: false,
-					freeze: true,
-					name: "alloc::boxed::Box<alloc::string::String>",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			dereferenced(s4, Dyn.lent(ref(() => {
+				return boxedString;
+			}, (value: RustString) => {
+				boxedString = value;
+			}), {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
 				},
-				vtable: {
-					...vt9,
-					DerefMut: vt9,
-					Deref: { deref: (place: Ref<RustString>) => {
-						return vt10.deref(place.v);
-					} }
-				}
-			});
+				copy: false,
+				freeze: true,
+				name: "alloc::boxed::Box<alloc::string::String>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, {
+				...vt9,
+				DerefMut: vt9,
+				Deref: { deref: (value: RustString) => {
+					return value;
+				} },
+				[Dyn.PLACED]: true
+			}));
 			let v3!: Arguments;
 			const args5: [RustString] = [boxedString] satisfies [RustString];
 			const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
@@ -950,7 +971,7 @@ export function main(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) } satisfies Backwards;
-			const vt11 = impl9;
+			const vt10 = impl9;
 			const s5: Dyn<{
 				"index"(left: unknown, right: number | bigint, at?: Location): number;
 			} & {
@@ -960,6 +981,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: backwards,
 				layout: {
@@ -978,11 +1000,11 @@ export function main(): undefined {
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
-					...vt11,
-					Index: vt11
+					...vt10,
+					Index: vt10
 				}
 			};
-			const vt12 = impl10;
+			const vt11 = impl10;
 			indexed(s5, {
 				data: target,
 				layout: {
@@ -1001,8 +1023,8 @@ export function main(): undefined {
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
-					...vt12,
-					IndexMut: vt12,
+					...vt11,
+					IndexMut: vt11,
 					Index: impl9
 				}
 			});
@@ -1030,7 +1052,7 @@ export function main(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			const vt13 = { index: (left: number[], right: number | bigint, at?: Location) => {
+			const vt12 = { index: (left: number[], right: number | bigint, at?: Location) => {
 				return Vec.index(left, right, at);
 			} };
 			const s6: Dyn<{
@@ -1042,6 +1064,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: Vec.made([1, 2] satisfies number[], {
 					size: 1,
@@ -1068,11 +1091,11 @@ export function main(): undefined {
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
-					...vt13,
-					Index: vt13
+					...vt12,
+					Index: vt12
 				}
 			};
-			const vt14 = { indexMut: (left: number[], right: number | bigint, at?: Location) => {
+			const vt13 = { indexMut: (left: number[], right: number | bigint, at?: Location) => {
 				return Vec.indexMut(mirrorDeref(left), right, at);
 			} };
 			indexed(s6, {
@@ -1093,8 +1116,8 @@ export function main(): undefined {
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
-					...vt14,
-					IndexMut: vt14,
+					...vt13,
+					IndexMut: vt13,
 					Index: { index: (left: number[], right: number | bigint, at?: Location) => {
 						return Vec.index(left, right, at);
 					} }
@@ -1117,7 +1140,7 @@ export function main(): undefined {
 			print(v5);
 			let sum: Score = { 0: 1 } satisfies Score;
 			let product: bigint = 2n;
-			const vt15 = impl6;
+			const vt14 = impl6;
 			const s7: Dyn<{
 				"addAssign"(left: unknown, right: number, at?: Location): undefined;
 			} & {
@@ -1127,6 +1150,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: sum,
 				layout: {
@@ -1139,35 +1163,32 @@ export function main(): undefined {
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
 				vtable: {
-					...vt15,
-					AddAssign: vt15
+					...vt14,
+					AddAssign: vt14
 				}
 			};
-			const vt16 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
+			const vt15 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
 				left.v = I64.Mul.mul(left.v, right);
 			} };
-			assigned(s7, {
-				data: ref(() => {
-					return product;
-				}, (value2: bigint) => {
-					product = value2;
-				}),
-				layout: {
-					size: 8,
-					align: 8,
-					copy: true,
-					freeze: true,
-					name: "i64",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				},
-				vtable: {
-					...vt16,
-					MulAssign: vt16
-				}
-			});
+			assigned(s7, Dyn.lent(ref(() => {
+				return product;
+			}, (value2: bigint) => {
+				product = value2;
+			}), {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "i64",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, {
+				...vt15,
+				MulAssign: vt15,
+				[Dyn.PLACED]: true
+			}));
 			let plain: number = 10;
-			const vt17 = { addAssign: (left: Ref<number>, right: number): undefined => {
+			const vt16 = { addAssign: (left: Ref<number>, right: number): undefined => {
 				left.v = U32.Add.add(left.v, right);
 			} };
 			const s8: Dyn<{
@@ -1179,49 +1200,44 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
-			}> = {
-				data: ref(() => {
-					return plain;
-				}, (value3: number) => {
-					plain = value3;
-				}),
-				layout: {
-					size: 4,
-					align: 4,
-					copy: true,
-					freeze: true,
-					name: "u32",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				},
-				vtable: {
-					...vt17,
-					AddAssign: vt17
-				}
-			};
-			const vt18 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
+				readonly [Dyn.PLACED]?: boolean;
+			}> = Dyn.lent(ref(() => {
+				return plain;
+			}, (value3: number) => {
+				plain = value3;
+			}), {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "u32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, {
+				...vt16,
+				AddAssign: vt16,
+				[Dyn.PLACED]: true
+			});
+			const vt17 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
 				left.v = I64.Mul.mul(left.v, right);
 			} };
-			assigned(s8, {
-				data: ref(() => {
-					return product;
-				}, (value4: bigint) => {
-					product = value4;
-				}),
-				layout: {
-					size: 8,
-					align: 8,
-					copy: true,
-					freeze: true,
-					name: "i64",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				},
-				vtable: {
-					...vt18,
-					MulAssign: vt18
-				}
-			});
+			assigned(s8, Dyn.lent(ref(() => {
+				return product;
+			}, (value4: bigint) => {
+				product = value4;
+			}), {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "i64",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, {
+				...vt17,
+				MulAssign: vt17,
+				[Dyn.PLACED]: true
+			}));
 			let v6!: Arguments;
 			const args11: [Score, bigint, number] = [
 				sum,

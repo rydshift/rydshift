@@ -103,7 +103,7 @@ function pairs(start: number): [Noisy, Noisy][] {
 	{
 		let unwound = false;
 		try {
-			s = { 0: U8.Add.add(start, 1, panicSite0) } satisfies Noisy;
+			s = { 0: U8.add(start, 1, panicSite0) } satisfies Noisy;
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -128,13 +128,13 @@ function pairs(start: number): [Noisy, Noisy][] {
 	{
 		let unwound5 = false;
 		try {
-			const held2: Noisy = { 0: U8.Add.add(start, 2, panicSite1) } satisfies Noisy;
+			const held2: Noisy = { 0: U8.add(start, 2, panicSite1) } satisfies Noisy;
 			let s2!: Noisy;
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
-					s2 = { 0: U8.Add.add(start, 3, panicSite2) } satisfies Noisy;
+					s2 = { 0: U8.add(start, 3, panicSite2) } satisfies Noisy;
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -158,13 +158,13 @@ function pairs(start: number): [Noisy, Noisy][] {
 			{
 				let unwound4 = false;
 				try {
-					const held3: Noisy = { 0: U8.Add.add(start, 4, panicSite3) } satisfies Noisy;
+					const held3: Noisy = { 0: U8.add(start, 4, panicSite3) } satisfies Noisy;
 					let s3!: Noisy;
 					let live3 = true;
 					{
 						let unwound3 = false;
 						try {
-							s3 = { 0: U8.Add.add(start, 5, panicSite4) } satisfies Noisy;
+							s3 = { 0: U8.add(start, 5, panicSite4) } satisfies Noisy;
 							live3 = false;
 						} catch (thrown3) {
 							unwound3 = true;
@@ -291,7 +291,7 @@ function both(pairs2: [Noisy, Noisy][]): number {
 											debugHex: null
 										}]);
 										print(v);
-										total = U8.add(total, U8.Add.add(left[0], right[0], panicSite5), panicSite6);
+										total = U8.add(total, U8.add(left[0], right[0], panicSite5), panicSite6);
 									} catch (thrown) {
 										unwound = true;
 										unwinding(thrown, () => {
@@ -565,7 +565,7 @@ function nothingBound(values: Noisy[]): undefined {
 		}
 	}
 }
-function until(pairs2: [Noisy, Noisy][], stop: number): undefined {
+function until(pairs2: [Noisy, Noisy][], stop2: number): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -593,10 +593,7 @@ function until(pairs2: [Noisy, Noisy][], stop: number): undefined {
 								{
 									let unwound = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(left[0], stop)) {
+										if (left[0] === stop2) {
 											let v!: Arguments;
 											const args: [number] = [left[0]] satisfies [number];
 											const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1168,7 +1165,7 @@ function parameter(parameter2: [Noisy, Noisy]): number {
 			{
 				let unwound = false;
 				try {
-					return U8.Add.add(left[0], right[0], panicSite7);
+					return U8.add(left[0], right[0], panicSite7);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1460,7 +1457,7 @@ const Tally = {
 									}
 								]);
 								print(v);
-								return U8.Add.add(self[0], left[0], panicSite8);
+								return U8.add(self[0], left[0], panicSite8);
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -2009,10 +2006,7 @@ function continued(pairs2: [Noisy, Noisy][], skipped: number): undefined {
 								{
 									let unwound = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(left[0], skipped)) {
+										if (left[0] === skipped) {
 											let v!: Arguments;
 											const args: [number] = [left[0]] satisfies [number];
 											const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2158,7 +2152,7 @@ function continued(pairs2: [Noisy, Noisy][], skipped: number): undefined {
 		}
 	}
 }
-function returned(pairs2: [Noisy, Noisy][], stop: number): number {
+function returned(pairs2: [Noisy, Noisy][], stop2: number): number {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -2183,10 +2177,7 @@ function returned(pairs2: [Noisy, Noisy][], stop: number): number {
 								{
 									let unwound = false;
 									try {
-										if ({
-											...U8.PartialEq,
-											isEq: true
-										}.eq(left[0], stop)) {
+										if (left[0] === stop2) {
 											let v!: Arguments;
 											const args: [number] = [left[0]] satisfies [number];
 											const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2476,7 +2467,7 @@ function labelled(outer: [Noisy, Noisy][]): undefined {
 								{
 									let unwound4 = false;
 									try {
-										const items: [Noisy, Noisy][] = pairs(U8.Add.add(left[0], 100, panicSite10));
+										const items: [Noisy, Noisy][] = pairs(U8.add(left[0], 100, panicSite10));
 										let taken = 0;
 										{
 											let unwound3 = false;
@@ -2495,10 +2486,7 @@ function labelled(outer: [Noisy, Noisy][]): undefined {
 															{
 																let unwound = false;
 																try {
-																	if ({
-																		...U8.PartialEq,
-																		isEq: true
-																	}.eq(inner[0], 114)) {
+																	if (inner[0] === 114) {
 																		let v!: Arguments;
 																		const args: [number] = [inner[0]] satisfies [number];
 																		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2678,7 +2666,7 @@ function checked(index: number | bigint, parameter2: [Noisy, Noisy]): number {
 				let unwound = false;
 				try {
 					const values: number[] = [1, 2] satisfies number[];
-					return U8.Add.add(left[0], Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite11), panicSite12);
+					return U8.add(left[0], Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite11), panicSite12);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -3729,7 +3717,7 @@ export function panicCaseLoopBodyPanics(): undefined {
 							let unwound = false;
 							try {
 								let v!: Arguments;
-								const args: [number] = [U8.Add.add(left[0], Vec.index(values, IntegerCrossing.narrowHybrid(Usize.cast(U8.sub(left[0], 90, panicSite13), "u8")), panicSite14), panicSite15)] satisfies [number];
+								const args: [number] = [U8.add(left[0], Vec.index(values, IntegerCrossing.narrowHybrid(Usize.cast(U8.sub(left[0], 90, panicSite13), "u8")), panicSite14), panicSite15)] satisfies [number];
 								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 								v = Fmt.compose(["left ", "\n"], args2, [{
 									arg: 0,

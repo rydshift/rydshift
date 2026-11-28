@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, RangeFrom, deref, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, RangeFrom, deref, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SpliceIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_splices.rs", 18, 9);
 const panicSite1 = Location.at("fixtures/src/iterator_splices.rs", 19, 14);
@@ -42,14 +42,11 @@ export function next(self: Counted): Option<number> {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.left, 0)) {
+	if (self.left === 0) {
 		return null;
 	}
 	self.left = I32.sub(self.left, 1, panicSite0);
-	return some(I32.Mul.mul(self.left, 10, panicSite1));
+	return some(I32.mul(self.left, 10, panicSite1));
 }
 export function sizeHint(self: Counted): [number | bigint, Option<number | bigint>] {
 	let v!: Arguments;
@@ -850,7 +847,7 @@ function mapped(): undefined {
 			}), Iter.filter(Iter.map(Vec.iter(source), (value: number): number => {
 				return I32.mul(value, 2, panicSite2);
 			}), (value2: number): boolean => {
-				return Cmp.gt(I32.PartialOrd, value2, 10);
+				return value2 > 10;
 			}));
 			tmp = t;
 		} catch (thrown) {
@@ -987,7 +984,7 @@ export function panicCaseReplacementPanics(): undefined {
 						return IntegerCrossing.narrowHybrid(crossed);
 					}), Iter.fromFn((): Option<Loud> => {
 						made = I32.add(made, 1, panicSite3);
-						if (!Cmp.lt(I32.PartialOrd, made, 13)) {
+						if (!(made < 13)) {
 							let v!: Arguments;
 							const args: [number] = [made] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -1041,7 +1038,7 @@ export const impl0 = {
 	next: (arg0: Counted | Ref<Counted>) => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Counted) => {
+	sizeHint: (arg0: Counted, caller0?: Location) => {
 		return sizeHint(arg0);
 	}
 };

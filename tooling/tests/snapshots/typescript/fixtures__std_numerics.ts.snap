@@ -2121,7 +2121,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v40);
-	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$[crate]_254831), void 0, {
+	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$[crate]_310196), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -2130,7 +2130,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$[crate]_254845), void 0, {
+	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$[crate]_310210), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -2170,15 +2170,15 @@ export function main(): undefined {
 	print(v41);
 	return;
 }
-const pointed$[crate]_254831: {
+const pointed$[crate]_310196: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return F64.ceil(argument0_);
 };
-Island.registerValue("[crate]:254831", pointed$[crate]_254831);
-const pointed$[crate]_254845: {
+Island.registerValue("[crate]:310196", pointed$[crate]_310196);
+const pointed$[crate]_310210: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_2: number): number => {
 	return I32.abs(argument0_2);
 };
-Island.registerValue("[crate]:254845", pointed$[crate]_254845);
+Island.registerValue("[crate]:310210", pointed$[crate]_310210);

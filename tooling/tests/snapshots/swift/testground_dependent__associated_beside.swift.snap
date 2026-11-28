@@ -1,0 +1,193 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_dependency_base_0_1_0_[crate]
+
+extension crate {
+    public enum associated_beside {
+        public struct Tagged<V> {
+            public var _0: V
+
+            public init(_ _0: V) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropV: RydshiftMirror.DropGlue>(_ value: Self, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where DropV.Value == V {
+                try DropV.drop(value._0)
+            }
+        }
+
+        public enum impl0<V, Layout0: RydshiftMirror.TypeLayoutKind, DropV: RydshiftMirror.DropGlue>: fixtures_dependency_base_0_1_0_[crate].crate.held.Measured where DropV.Value == V {
+            public typealias Value = crate.associated_beside.Tagged<V>
+
+            public static func size(_ this: crate.associated_beside.Tagged<V>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.size(this)
+            }
+
+            public static func _shim_size(_ this: crate.associated_beside.Tagged<V>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.size(this)
+            }
+
+            public static func size(_ this: crate.associated_beside.Tagged<V>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return Swift.UInt(Layout0.rust.size)
+            }
+
+            public static func same(_ this: crate.associated_beside.Tagged<V>, _ other: RydshiftMirror.TypeId, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.same(this, other)
+            }
+
+            public static func _shim_same(_ this: crate.associated_beside.Tagged<V>, _ other: RydshiftMirror.TypeId) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.same(this, other)
+            }
+
+            public static func same(_ this: crate.associated_beside.Tagged<V>, _ other: RydshiftMirror.TypeId) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(RydshiftMirror.Identified<V, Layout0>.typeId(), other, at: RydshiftMirror.Location(file: "tooling/testground/dependent/src/associated_beside.rs", line: (19 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            }
+        }
+
+        public struct Local {
+            public init() {
+            }
+        }
+
+        public enum impl1: fixtures_dependency_base_0_1_0_[crate].crate.held.Holder {
+            public typealias Value = crate.associated_beside.Local
+
+            public static func __Associated39_Holding_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+                return crate.associated_beside.drop_glue_0<_Own0, Drop_Own0>.self
+            }
+
+            public static func __Associated39_Holding_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ required0: Required0.Type) -> any fixtures_dependency_base_0_1_0_[crate].crate.held.Measured.Type where Drop_Own0.Value == _Own0 {
+                return crate.associated_beside.impl0<(_Own0, Swift.UInt8), crate.associated_beside._Tabled0<Required0>, crate.associated_beside.drop_glue_1<_Own0, Drop_Own0>>.self
+            }
+
+            public static func hold<V, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.associated_beside.Local, _ value: V, _ required0: Required0.Type, _ dropV: DropV.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.associated_beside.Tagged<(V, Swift.UInt8)> where DropV.Value == V {
+                return try Self.hold(this, value, required0, dropV)
+            }
+
+            public static func _shim_hold<V, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.associated_beside.Local, _ value: V, _ required0: Required0.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> crate.associated_beside.Tagged<(V, Swift.UInt8)> where DropV.Value == V {
+                return try Self.hold(this, value, required0, dropV)
+            }
+
+            public static func hold<V, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ param1: V, _ required0: Required0.Type, _ dropV: DropV.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Any where DropV.Value == V {
+                let given: crate.associated_beside.Tagged<(V, Swift.UInt8)> = try Self.hold(param0, param1, required0, dropV)
+                return given
+            }
+
+            public static func _shim_hold<V, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ param1: V, _ required0: Required0.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where DropV.Value == V {
+                let given: crate.associated_beside.Tagged<(V, Swift.UInt8)> = try Self.hold(param0, param1, required0, dropV)
+                return given
+            }
+
+            public static func hold<V, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ this: crate.associated_beside.Local, _ value: V, _ required0: Required0.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> crate.associated_beside.Tagged<(V, Swift.UInt8)> where DropV.Value == V {
+                var live_value: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_value = false
+                    let operand: Swift.Optional<V> = .`some`(value)
+                    let result: crate.associated_beside.Tagged<(V, Swift.UInt8)> = crate.associated_beside.Tagged<(V, Swift.UInt8)>((operand!, (3 as Swift.UInt8)))
+                    if RydshiftMirror.Live.holds(live_value) {
+                        live_value = false
+                        try DropV.drop(value)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_value) {
+                            try DropV.drop(value)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try fixtures_dependency_base_0_1_0_[crate].crate.held.measured(crate.associated_beside.Local(), crate.associated_beside.impl1.self, RydshiftMirror.NoGlue<crate.associated_beside.Local>.self)
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_1: RydshiftMirror.RustString = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try crate.associated_beside.impl1.hold(crate.associated_beside.Local(), (1 as Swift.UInt8), crate.associated_beside._Layout0.self, RydshiftMirror.NoGlue<Swift.UInt8>.self))._0.1)
+                let value_3: Swift.UInt8 = args_2._0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_3, formatter_1)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            return
+        }
+
+        public enum drop_glue_0<_Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where Drop_Own0.Value == _Own0 {
+            public typealias Value = crate.associated_beside.Tagged<(_Own0, Swift.UInt8)>
+
+            public static func drop(_ value: crate.associated_beside.Tagged<(_Own0, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> () {
+                try crate.associated_beside.Tagged<(_Own0, Swift.UInt8)>._drop(value, crate.associated_beside.drop_glue_1<_Own0, Drop_Own0>.self)
+            }
+        }
+
+        public enum drop_glue_1<_Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where Drop_Own0.Value == _Own0 {
+            public typealias Value = (_Own0, Swift.UInt8)
+
+            public static func drop(_ value: (_Own0, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
+                try Drop_Own0.drop(value.0)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
+            }
+        }
+
+        public enum _Tabled0<Part0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).rust
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).copy, freeze: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).freeze)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).discriminant
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).name
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).id
+            }
+        }
+    }
+}

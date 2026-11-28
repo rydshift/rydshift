@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, Cmp, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_collections.rs", 53, 9);
 const panicSite1 = Location.at("fixtures/src/program_collections.rs", 55, 13);
@@ -80,7 +80,7 @@ function runQueue(): string[] {
 		let patternValue: Option<Task> = VecDeque.popFront(queue);
 		if (true && patternValue !== null && (task = patternValue, true)) {
 			Vec.push(done, task.name);
-			if (Cmp.gt(U8.PartialOrd, task.priority, 2)) {
+			if (task.priority > 2) {
 				VecDeque.pushFront(queue, {
 					name: "audit",
 					priority: 1
@@ -119,13 +119,10 @@ function slidingSums(values: number[] | SliceMut<number>, width: number | bigint
 		value = patternValue, true;
 		VecDeque.pushBack(window, value);
 		sum = I32.add(sum, value, panicSite0);
-		if (Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(VecDeque.len(window)), width)) {
+		if (IntegerCrossing.wideHybrid(VecDeque.len(window)) > width) {
 			sum = I32.sub(sum, Option.unwrapOr(VecDeque.popFront(window), 0), panicSite1);
 		}
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(IntegerCrossing.wideHybrid(VecDeque.len(window)), width)) {
+		if (IntegerCrossing.wideHybrid(VecDeque.len(window)) === width) {
 			Vec.push(sums, sum);
 		}
 	}
@@ -211,7 +208,7 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 		let patternValue3: Option<Reverse<[number, number | bigint, number | bigint]>> = BinaryHeap.pop(heap);
 		if (true && patternValue3 !== null && true && true && true && (value2 = patternValue3[0][0], true) && (listIndex2 = patternValue3[0][1], true) && (valueIndex = patternValue3[0][2], true)) {
 			Vec.push(merged, value2);
-			const nextIndex: number | bigint = Usize.Add.add(valueIndex, 1, panicSite2);
+			const nextIndex: number | bigint = Usize.add(valueIndex, 1, panicSite2);
 			let next!: number;
 			let patternValue4: Option<number> = Vec.get(Vec.index(lists, IntegerCrossing.narrowHybrid(listIndex2), panicSite3), IntegerCrossing.narrowHybrid(nextIndex));
 			if (true && patternValue4 !== null && (next = patternValue4, true)) {
@@ -249,9 +246,9 @@ function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, 
 		let columnDelta!: number;
 		const patternValue = item2;
 		true && (rowDelta = patternValue[0], true) && (columnDelta = patternValue[1], true);
-		const nextRow: number = I32.Add.add(I32.cast(row, "usize"), rowDelta, panicSite4);
-		const nextColumn: number = I32.Add.add(I32.cast(column, "usize"), columnDelta, panicSite5);
-		let b: boolean = Cmp.ge(I32.PartialOrd, nextRow, 0) && Cmp.ge(I32.PartialOrd, nextColumn, 0);
+		const nextRow: number = I32.add(I32.cast(row, "usize"), rowDelta, panicSite4);
+		const nextColumn: number = I32.add(I32.cast(column, "usize"), columnDelta, panicSite5);
+		let b: boolean = nextRow >= 0 && nextColumn >= 0;
 		let line!: number[];
 		if (b) {
 			let patternValue2: Option<number[]> = Vec.get(grid, IntegerCrossing.narrowHybrid(Usize.cast(nextRow, "i32")));
@@ -1093,10 +1090,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.retain(numbers, (value9: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value9, 2, panicSite7), 0);
+		return I32.rem(value9, 2, panicSite7) === 0;
 	});
 	Vec.sortUnstableBy(numbers, (left2: number, right2: number): OrderingType => {
 		return I32.Ord.cmp(right2, left2);
@@ -1391,7 +1385,7 @@ export function main(): undefined {
 	let small!: number[];
 	let large!: number[];
 	const patternValue4 = Iter.partition(Vec.intoIter<number>(values, void 0, "positional"), (value12: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value12, 3);
+		return value12 < 3;
 	}, void 0, {
 		size: 4,
 		align: 4,

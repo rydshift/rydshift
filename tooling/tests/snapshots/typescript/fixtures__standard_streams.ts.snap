@@ -4,6 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, eprint, Io, Island, Vec, ok, err, Result, Tuple, Unit, ref, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { IoError, Arguments, Argument, Ref, SliceMut, Remade } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function output(): Result<undefined, IoError> {
 	let out: undefined = void 0;
 	const try_: Result<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
@@ -247,7 +248,7 @@ function input(): Result<undefined, IoError> {
 		return locked;
 	}, (value2: undefined) => {
 		locked = value2;
-	})), pointed$[crate]_234013)] satisfies [Result<number | bigint, IoError>];
+	})), pointed$[crate]_289378)] satisfies [Result<number | bigint, IoError>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -377,7 +378,7 @@ function input(): Result<undefined, IoError> {
 		}, (): Remade<{
 			"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): [number | bigint, number | bigint];
 		}["call"]> => {
-			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 			return make();
 		});
 	};
@@ -466,9 +467,9 @@ export function main(): undefined {
 	print(v2);
 	return;
 }
-const pointed$[crate]_234013: {
+const pointed$[crate]_289378: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: number[] | SliceMut<number>): number | bigint => {
 	return IntegerCrossing.wideHybrid(Vec.len(argument0_));
 };
-Island.registerValue("[crate]:234013", pointed$[crate]_234013);
+Island.registerValue("[crate]:289378", pointed$[crate]_289378);

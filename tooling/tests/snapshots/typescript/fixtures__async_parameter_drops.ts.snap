@@ -909,6 +909,6 @@ export function mainFuture(): Future<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
-export const impl1 = { poll: (arg0: Yield, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl1 = { poll: (arg0: Yield | Ref<Yield>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };

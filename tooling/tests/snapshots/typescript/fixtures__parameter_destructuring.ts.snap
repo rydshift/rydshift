@@ -29,8 +29,11 @@ const panicSite21 = Location.at("fixtures/src/parameter_destructuring.rs", 194, 
 const panicSite22 = Location.at("fixtures/src/parameter_destructuring.rs", 194, 5);
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -67,14 +70,14 @@ export function testTupleParams(parameter: [number, number]): number {
 	let y!: number;
 	const patternValue = parameter;
 	true && (x = patternValue[0], true) && (y = patternValue[1], true);
-	return I32.Add.add(x, y, panicSite0);
+	return I32.add(x, y, panicSite0);
 }
 export function testStructParams(parameter: Point): number {
 	let x!: number;
 	let y!: number;
 	const patternValue = parameter;
 	true && (x = patternValue.x, true) && (y = patternValue.y, true);
-	return I32.Mul.mul(x, y, panicSite1);
+	return I32.mul(x, y, panicSite1);
 }
 export function testMixedParams(name: RustString, parameter: Point, age: number): RustString {
 	let x!: number;
@@ -157,7 +160,7 @@ export function testNestedTupleParams(parameter: [[number, number], [number, num
 	let d!: number;
 	const patternValue = parameter;
 	true && true && (a = patternValue[0][0], true) && (b = patternValue[0][1], true) && true && (c = patternValue[1][0], true) && (d = patternValue[1][1], true);
-	return I32.Add.add(I32.Add.add(I32.Add.add(a, b, panicSite2), c, panicSite2), d, panicSite2);
+	return I32.add(I32.add(I32.add(a, b, panicSite2), c, panicSite2), d, panicSite2);
 }
 export function testNestedStructParams(parameter: Rectangle): number {
 	let x1!: number;
@@ -166,14 +169,14 @@ export function testNestedStructParams(parameter: Rectangle): number {
 	let y2!: number;
 	const patternValue = parameter;
 	true && true && (x1 = patternValue.topLeft.x, true) && (y1 = patternValue.topLeft.y, true) && true && (x2 = patternValue.bottomRight.x, true) && (y2 = patternValue.bottomRight.y, true);
-	return I32.Mul.mul(I32.sub(x2, x1, panicSite3), I32.sub(y2, y1, panicSite4), panicSite3);
+	return I32.mul(I32.sub(x2, x1, panicSite3), I32.sub(y2, y1, panicSite4), panicSite3);
 }
 export function testStructRenamedParams(parameter: Point): number {
 	let width!: number;
 	let height!: number;
 	const patternValue = parameter;
 	true && (width = patternValue.x, true) && (height = patternValue.y, true);
-	return I32.Mul.mul(width, height, panicSite5);
+	return I32.mul(width, height, panicSite5);
 }
 export function testTupleStructParams(color: Color): number {
 	let matched: boolean = false;
@@ -182,7 +185,7 @@ export function testTupleStructParams(color: Color): number {
 	let b!: number;
 	if (!matched && true && color.tag === "Rgb" && (r = color[0], true) && (g = color[1], true) && (b = color[2], true)) {
 		matched = true;
-		return U8.div(U8.Add.add(U8.Add.add(r, g, panicSite6), b, panicSite7), 3, panicSite7);
+		return U8.div(U8.add(U8.add(r, g, panicSite6), b, panicSite7), 3, panicSite7);
 	}
 	if (!matched && true) {
 		matched = true;
@@ -367,7 +370,7 @@ export function testMultipleTupleParams(parameter: [number, number], parameter2:
 	let d!: number;
 	const patternValue2 = parameter2;
 	true && (c = patternValue2[0], true) && (d = patternValue2[1], true);
-	return I32.Add.add(I32.Mul.mul(a, c, panicSite8), I32.Mul.mul(b, d, panicSite9), panicSite8);
+	return I32.add(I32.mul(a, c, panicSite8), I32.mul(b, d, panicSite9), panicSite8);
 }
 export function testMultipleStructParams(parameter: Point, parameter2: Point): number {
 	let x1!: number;
@@ -380,13 +383,13 @@ export function testMultipleStructParams(parameter: Point, parameter2: Point): n
 	true && (x2 = patternValue2.x, true) && (y2 = patternValue2.y, true);
 	const dx: number = I32.sub(x2, x1, panicSite10);
 	const dy: number = I32.sub(y2, y1, panicSite11);
-	return F64.sqrt(F64.Add.add(F64.Mul.mul(dx, dx), F64.Mul.mul(dy, dy)));
+	return F64.sqrt(dx * dx + dy * dy);
 }
 export function testPartialDestructuring(parameter: Point): number {
 	let x!: number;
 	const patternValue = parameter;
 	true && (x = patternValue.x, true);
-	return I32.Mul.mul(x, 2, panicSite12);
+	return I32.mul(x, 2, panicSite12);
 }
 export function testArrayDestructuring(parameter: number[]): number {
 	let first!: number;
@@ -394,7 +397,7 @@ export function testArrayDestructuring(parameter: number[]): number {
 	let third!: number;
 	const patternValue = parameter;
 	true && patternValue.length === 3 && (first = Vec.index(patternValue, 0), true) && (second = Vec.index(patternValue, 1), true) && (third = Vec.index(patternValue, 2), true);
-	return I32.Add.add(I32.Add.add(first, second, panicSite13), third, panicSite13);
+	return I32.add(I32.add(first, second, panicSite13), third, panicSite13);
 }
 export function testSlicePatternDestructuring(slice: number[] | SliceMut<number>): number {
 	let matched: boolean = false;
@@ -416,19 +419,19 @@ export function testReferenceDestructuring(parameter: Point): number {
 	let y!: number;
 	const patternValue = parameter;
 	true && (x = patternValue.x, true) && (y = patternValue.y, true);
-	return I32.Add.add(x, y, panicSite15);
+	return I32.add(x, y, panicSite15);
 }
 export function testMutReferenceDestructuring(point: Point): number {
 	point.x = I32.add(point.x, 1, panicSite16);
 	point.y = I32.add(point.y, 1, panicSite17);
-	return I32.Add.add(point.x, point.y, panicSite18);
+	return I32.add(point.x, point.y, panicSite18);
 }
 export function testOptionDestructuring(option: Option<number>): number {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && option !== null && (value = option, true)) {
 		matched = true;
-		return I32.Mul.mul(value, 2, panicSite19);
+		return I32.mul(value, 2, panicSite19);
 	}
 	if (!matched && true && option === null) {
 		matched = true;
@@ -720,7 +723,7 @@ export function testClosureWithDestructuring(): number {
 		let y!: number;
 		const patternValue = parameter;
 		true && (x = patternValue[0], true) && (y = patternValue[1], true);
-		return I32.Add.add(x, y, panicSite20);
+		return I32.add(x, y, panicSite20);
 	}), I32);
 }
 export function testGenericDestructuring<T>(option: Option<T>, drop0?: (value: T) => void): Option<T> {
@@ -754,7 +757,7 @@ export function testWhereClauseDestructuring<T>(parameter: Point, dictionary1: {
 	let y!: number;
 	const patternValue = parameter;
 	true && (x = patternValue.x, true) && (y = patternValue.y, true);
-	return dictionary1.from(I32.Add.add(x, y, panicSite21), panicSite22);
+	return dictionary1.from(I32.add(x, y, panicSite21), panicSite22);
 }
 export function main(): undefined {
 	let v!: Arguments;

@@ -1,0 +1,2061 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.crossed_iterators {
+    public enum composed {
+        public protocol Spends {
+            associatedtype Value
+
+            associatedtype G
+
+            static func spent(_ param0: Value, _ param1: G) throws(RydshiftMirror.Panic) -> Swift.Int32
+        }
+
+        public protocol Object_Spends<G>: RydshiftMirror.DynamicLayout {
+            associatedtype G
+
+            func Spends_spent(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Spends {
+            public struct Boxed<ObjectImplWitness: crate.crossed_iterators.composed.Spends>: Object_Spends {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias G = ObjectImplWitness.G
+
+                public func Spends_spent(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try ObjectImplWitness.spent(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.crossed_iterators.composed.Spends>: Object_Spends {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias G = ObjectImplWitness.G
+
+                public func Spends_spent(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try ObjectImplWitness.spent(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.crossed_iterators.composed.Spends>: Object_Spends {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias G = ObjectImplWitness.G
+
+                public func Spends_spent(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try ObjectImplWitness.spent(self.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0>: crate.crossed_iterators.composed.Spends {
+                public typealias Value = any crate.crossed_iterators.composed.Object_Spends<ObjectAssociated0>
+
+                public typealias G = ObjectAssociated0
+
+                public static func spent(_ param0: any crate.crossed_iterators.composed.Object_Spends<ObjectAssociated0>, _ param1: ObjectAssociated0) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try param0.Spends_spent(param1)
+                }
+            }
+        }
+
+        public enum impl0<I, Witness0: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>: crate.crossed_iterators.composed.Spends where Witness0.Value == I, Witness0.Item == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, DropI.Value == I {
+            public typealias Value = I
+
+            public typealias G = RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+
+            public static func spent(_ this: I, _ with: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                var live_with: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try function.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (15 as Swift.UInt32), column: (52 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    let value = RydshiftMirror.Elements(with.elements[...], .coercible).map(called_closure_0)
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
+                    }
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    }
+                    let held: Swift.Int32 = try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2)
+                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(RydshiftMirror.Integer<Swift.Int32>.tryFrom((try Witness0.sizeHint(this)).0).unwrapOr((-1 as Swift.Int32)), (1000 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (16 as Swift.UInt32), column: (9 as Swift.UInt32))), held, at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (16 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    if RydshiftMirror.Live.holds(live_with) {
+                        live_with = false
+                        let called_closure_3: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
+                            try element.drop()
+                        }
+                        try RydshiftMirror.Panics.dropAll(with.elements, called_closure_3)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_with) {
+                            let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
+                                try element.drop()
+                            }
+                            try RydshiftMirror.Panics.dropAll(with.elements, called_closure_0)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                    throw panic
+                }
+            }
+        }
+
+        public protocol Spenders {
+            associatedtype Value
+
+            associatedtype T
+
+            associatedtype E
+
+            static func spend<Witness4: crate.crossed_iterators.composed.Spends>(_ param0: Value, _ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E>
+        }
+
+        public protocol Object_Spenders<T, E>: RydshiftMirror.DynamicLayout {
+            associatedtype T
+
+            associatedtype E
+
+            func Spenders_spend<Witness4: crate.crossed_iterators.composed.Spends>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E>
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Spenders {
+            public struct Boxed<ObjectImplWitness: crate.crossed_iterators.composed.Spenders>: Object_Spenders {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias T = ObjectImplWitness.T
+
+                public typealias E = ObjectImplWitness.E
+
+                public func Spenders_spend<Witness4: crate.crossed_iterators.composed.Spends>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try ObjectImplWitness.spend(self.value.value, param1, param2, witness4)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.crossed_iterators.composed.Spenders>: Object_Spenders {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias T = ObjectImplWitness.T
+
+                public typealias E = ObjectImplWitness.E
+
+                public func Spenders_spend<Witness4: crate.crossed_iterators.composed.Spends>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try ObjectImplWitness.spend(self.value.value, param1, param2, witness4)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.crossed_iterators.composed.Spenders>: Object_Spenders {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias T = ObjectImplWitness.T
+
+                public typealias E = ObjectImplWitness.E
+
+                public func Spenders_spend<Witness4: crate.crossed_iterators.composed.Spends>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try ObjectImplWitness.spend(self.value, param1, param2, witness4)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociated1>: crate.crossed_iterators.composed.Spenders {
+                public typealias Value = any crate.crossed_iterators.composed.Object_Spenders<ObjectAssociated0, ObjectAssociated1>
+
+                public typealias T = ObjectAssociated0
+
+                public typealias E = ObjectAssociated1
+
+                public static func spend<Witness4: crate.crossed_iterators.composed.Spends>(_ param0: Value, _ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try param0.Spenders_spend(param1, param2, witness4)
+                }
+            }
+        }
+
+        public struct Spender {
+            public init() {
+            }
+        }
+
+        public enum impl1<T, E, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>: crate.crossed_iterators.composed.Spenders where DropT.Value == T, DropE.Value == E {
+            public typealias Value = crate.crossed_iterators.composed.Spender
+
+            public static func spend<Witness2: crate.crossed_iterators.composed.Spends>(_ this: crate.crossed_iterators.composed.Spender, _ with: T, _ other: RydshiftMirror.Vec<E>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness2.Value == T, Witness2.G == RydshiftMirror.Vec<E> {
+                var live_other: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: T = with
+                    live_other = false
+                    let result: Swift.Int32 = try Witness2.spent(value, other)
+                    if RydshiftMirror.Live.holds(live_other) {
+                        live_other = false
+                        let called_closure_0: (E) throws(RydshiftMirror.Panic) -> () = { (element: E) throws(RydshiftMirror.Panic) -> () in
+                            try DropE.drop(element)
+                        }
+                        try RydshiftMirror.Panics.dropAll(other.elements, called_closure_0)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_other) {
+                            let called_closure_0: (E) throws(RydshiftMirror.Panic) -> () = { (element: E) throws(RydshiftMirror.Panic) -> () in
+                                try DropE.drop(element)
+                            }
+                            try RydshiftMirror.Panics.dropAll(other.elements, called_closure_0)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                    throw panic
+                }
+            }
+        }
+
+        public protocol Spent {
+            associatedtype Value
+
+            associatedtype E
+
+            static func spender(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Spenders<Value, E>>
+        }
+
+        public protocol Object_Spent<E>: RydshiftMirror.DynamicLayout {
+            associatedtype E
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Spent {
+            public struct Boxed<ObjectImplWitness: crate.crossed_iterators.composed.Spent>: Object_Spent {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias E = ObjectImplWitness.E
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.crossed_iterators.composed.Spent>: Object_Spent {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias E = ObjectImplWitness.E
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.crossed_iterators.composed.Spent>: Object_Spent {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias E = ObjectImplWitness.E
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0>: crate.crossed_iterators.composed.Spent {
+                public typealias Value = any crate.crossed_iterators.composed.Object_Spent<ObjectAssociated0>
+
+                public typealias E = ObjectAssociated0
+
+                public static func spender(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Spenders<Value, E>> {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public enum impl2<Layout0: RydshiftMirror.TypeLayoutKind>: crate.crossed_iterators.composed.Spent {
+            public typealias Value = RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+
+            public typealias E = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
+
+            public static func spender(_ this: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Spenders<RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>> {
+                var value: RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Spenders<RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>
+                let value_1: RydshiftMirror.Box<crate.crossed_iterators.composed.Spender> = RydshiftMirror.Box<crate.crossed_iterators.composed.Spender>(crate.crossed_iterators.composed.Spender())
+                let value_2 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                value = RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Spenders<RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>((crate.crossed_iterators.composed.Dyn_Spenders.Boxed<crate.crossed_iterators.composed.impl1<RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, crate.crossed_iterators.composed.drop_glue_0<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.OwningGlue<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.OwningGlue<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>(value_1, crate.crossed_iterators.composed._Layout0.rust, value_2) as any crate.crossed_iterators.composed.Object_Spenders<RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>))
+                return value
+            }
+        }
+
+        public static func spent_of<I, Witness2: RydshiftMirror.IteratorWitness, Witness3: crate.crossed_iterators.composed.Spent, Witness4: crate.crossed_iterators.composed.Spends, DropI: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ items: I, _ first: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ second: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.Int32) where Witness2.Value == I, Witness2.Item == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness3.Value == I, Witness3.E == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness4.Value == I, Witness4.G == RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, DropI.Value == I {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var live_first: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    var live_second: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let spender: RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Spenders<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>> = try Witness3.spender(items)
+                        var live_spender: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            let value_1: any crate.crossed_iterators.composed.Object_Spenders<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = spender.value
+                            let value_2: I = items
+                            let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>(nil)
+                            live_first = false
+                            let operand: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = .`some`(first)
+                            live_second = false
+                            let value_5: Swift.Int32 = try crate.crossed_iterators.composed.Dyn_Spenders.Witness<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.spend(value_1, value_2, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(elements: [operand!, second], growth: RydshiftMirror.VecGrowth(Layout0.self)), Witness4.self)
+                            let provided: RydshiftMirror.MapIter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>
+                            if Witness2.owns(.map) {
+                                live_items = false
+                                let operand_6: Swift.Optional<I> = .`some`(items)
+                                let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function_1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                    var live_function_1: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        let result_1: Swift.Int32 = try function_1.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (55 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                                        if RydshiftMirror.Live.holds(live_function_1) {
+                                            live_function_1 = false
+                                            try function_1.drop()
+                                        }
+                                        return result_1
+                                    } catch let panic_1 {
+                                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_function_1) {
+                                                try function_1.drop()
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_1, called_closure_0)
+                                        throw panic_1
+                                    }
+                                }
+                                let value_3 = RydshiftMirror.Owning(called_closure_0, drop: nil)
+                                let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>) -> (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>) -> (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                    return { (argument: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                        return try adapted.call(argument)
+                                    }
+                                }
+                                provided = try Witness2.map(operand_6!, value_3.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (55 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                            } else {
+                                live_items = false
+                                let operand_4: Swift.Optional<I> = .`some`(items)
+                                let called_closure_2: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                                    try DropI.drop(dropped)
+                                }
+                                let called_closure_3: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
+                                    try dropped.drop()
+                                }
+                                let called_closure_4: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                    var live_function: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (55 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                                        if RydshiftMirror.Live.holds(live_function) {
+                                            live_function = false
+                                            try function.drop()
+                                        }
+                                        return result
+                                    } catch let panic {
+                                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_function) {
+                                                try function.drop()
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                                        throw panic
+                                    }
+                                }
+                                provided = RydshiftMirror.SteppedOwning<Witness2>(operand_4!, called_closure_2).dropping(called_closure_3).map(called_closure_4)
+                            }
+                            let value_4 = provided
+                            let called_closure_5: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try value_4.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
+                            }
+                            let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try value_4.drop()
+                            }
+                            let result_2: (Swift.Int32, Swift.Int32) = (value_5, try RydshiftMirror.Panics.withCleanup(called_closure_5, called_closure_6))
+                            if RydshiftMirror.Live.holds(live_spender) {
+                                live_spender = false
+                                try spender.value.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live_second) {
+                                live_second = false
+                                try second.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live_first) {
+                                live_first = false
+                                try first.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live_items) {
+                                live_items = false
+                                try DropI.drop(items)
+                            }
+                            return result_2
+                        } catch let panic_2 {
+                            let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_spender) {
+                                    try spender.value.drop()
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_7)
+                            throw panic_2
+                        }
+                    } catch let panic_3 {
+                        let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_second) {
+                                try second.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_8)
+                        throw panic_3
+                    }
+                } catch let panic_4 {
+                    let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_first) {
+                            try first.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_9)
+                    throw panic_4
+                }
+            } catch let panic_5 {
+                let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropI.drop(items)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_5, called_closure_10)
+                throw panic_5
+            }
+        }
+
+        public protocol Stores {
+            associatedtype Value
+
+            associatedtype G
+
+            static func stored(_ param0: Value, _ param1: G) throws(RydshiftMirror.Panic) -> Swift.Int32
+        }
+
+        public protocol Object_Stores<G>: RydshiftMirror.DynamicLayout {
+            associatedtype G
+
+            func Stores_stored(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Stores {
+            public struct Boxed<ObjectImplWitness: crate.crossed_iterators.composed.Stores>: Object_Stores {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias G = ObjectImplWitness.G
+
+                public func Stores_stored(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try ObjectImplWitness.stored(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.crossed_iterators.composed.Stores>: Object_Stores {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias G = ObjectImplWitness.G
+
+                public func Stores_stored(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try ObjectImplWitness.stored(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.crossed_iterators.composed.Stores>: Object_Stores {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias G = ObjectImplWitness.G
+
+                public func Stores_stored(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try ObjectImplWitness.stored(self.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0>: crate.crossed_iterators.composed.Stores {
+                public typealias Value = any crate.crossed_iterators.composed.Object_Stores<ObjectAssociated0>
+
+                public typealias G = ObjectAssociated0
+
+                public static func stored(_ param0: any crate.crossed_iterators.composed.Object_Stores<ObjectAssociated0>, _ param1: ObjectAssociated0) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                    return try param0.Stores_stored(param1)
+                }
+            }
+        }
+
+        public enum impl3: crate.crossed_iterators.composed.Stores {
+            public typealias Value = RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+
+            public typealias G = RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+
+            public static func stored(_ this: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ with: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                var live_with: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try function.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (65 as Swift.UInt32), column: (52 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    let value = RydshiftMirror.Elements(with.elements[...], .coercible).map(called_closure_0)
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
+                    }
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    }
+                    let held: Swift.Int32 = try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2)
+                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(RydshiftMirror.Integer<Swift.Int32>.tryFrom(try this.len()).unwrapOr((-1 as Swift.Int32)), (1000 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (66 as Swift.UInt32), column: (9 as Swift.UInt32))), held, at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (66 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    if RydshiftMirror.Live.holds(live_with) {
+                        live_with = false
+                        let called_closure_3: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
+                            try element.drop()
+                        }
+                        try RydshiftMirror.Panics.dropAll(with.elements, called_closure_3)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_with) {
+                            let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
+                                try element.drop()
+                            }
+                            try RydshiftMirror.Panics.dropAll(with.elements, called_closure_0)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                    throw panic
+                }
+            }
+        }
+
+        public protocol Storers {
+            associatedtype Value
+
+            associatedtype T
+
+            associatedtype E
+
+            static func store<Witness4: crate.crossed_iterators.composed.Stores>(_ param0: Value, _ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E>
+        }
+
+        public protocol Object_Storers<T, E>: RydshiftMirror.DynamicLayout {
+            associatedtype T
+
+            associatedtype E
+
+            func Storers_store<Witness4: crate.crossed_iterators.composed.Stores>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E>
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Storers {
+            public struct Boxed<ObjectImplWitness: crate.crossed_iterators.composed.Storers>: Object_Storers {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias T = ObjectImplWitness.T
+
+                public typealias E = ObjectImplWitness.E
+
+                public func Storers_store<Witness4: crate.crossed_iterators.composed.Stores>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try ObjectImplWitness.store(self.value.value, param1, param2, witness4)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.crossed_iterators.composed.Storers>: Object_Storers {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias T = ObjectImplWitness.T
+
+                public typealias E = ObjectImplWitness.E
+
+                public func Storers_store<Witness4: crate.crossed_iterators.composed.Stores>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try ObjectImplWitness.store(self.value.value, param1, param2, witness4)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.crossed_iterators.composed.Storers>: Object_Storers {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias T = ObjectImplWitness.T
+
+                public typealias E = ObjectImplWitness.E
+
+                public func Storers_store<Witness4: crate.crossed_iterators.composed.Stores>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try ObjectImplWitness.store(self.value, param1, param2, witness4)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociated1>: crate.crossed_iterators.composed.Storers {
+                public typealias Value = any crate.crossed_iterators.composed.Object_Storers<ObjectAssociated0, ObjectAssociated1>
+
+                public typealias T = ObjectAssociated0
+
+                public typealias E = ObjectAssociated1
+
+                public static func store<Witness4: crate.crossed_iterators.composed.Stores>(_ param0: Value, _ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                    return try param0.Storers_store(param1, param2, witness4)
+                }
+            }
+        }
+
+        public struct Storer {
+            public init() {
+            }
+        }
+
+        public enum impl4<T, E, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>: crate.crossed_iterators.composed.Storers where DropT.Value == T, DropE.Value == E {
+            public typealias Value = crate.crossed_iterators.composed.Storer
+
+            public static func store<Witness2: crate.crossed_iterators.composed.Stores>(_ this: crate.crossed_iterators.composed.Storer, _ with: T, _ other: RydshiftMirror.Vec<E>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness2.Value == T, Witness2.G == RydshiftMirror.Vec<E> {
+                var live_other: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: T = with
+                    live_other = false
+                    let result: Swift.Int32 = try Witness2.stored(value, other)
+                    if RydshiftMirror.Live.holds(live_other) {
+                        live_other = false
+                        let called_closure_0: (E) throws(RydshiftMirror.Panic) -> () = { (element: E) throws(RydshiftMirror.Panic) -> () in
+                            try DropE.drop(element)
+                        }
+                        try RydshiftMirror.Panics.dropAll(other.elements, called_closure_0)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_other) {
+                            let called_closure_0: (E) throws(RydshiftMirror.Panic) -> () = { (element: E) throws(RydshiftMirror.Panic) -> () in
+                                try DropE.drop(element)
+                            }
+                            try RydshiftMirror.Panics.dropAll(other.elements, called_closure_0)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                    throw panic
+                }
+            }
+        }
+
+        public protocol Stored {
+            associatedtype Value
+
+            associatedtype E
+
+            static func storer(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Storers<Value, E>>
+        }
+
+        public protocol Object_Stored<E>: RydshiftMirror.DynamicLayout {
+            associatedtype E
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Stored {
+            public struct Boxed<ObjectImplWitness: crate.crossed_iterators.composed.Stored>: Object_Stored {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias E = ObjectImplWitness.E
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.crossed_iterators.composed.Stored>: Object_Stored {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias E = ObjectImplWitness.E
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.crossed_iterators.composed.Stored>: Object_Stored {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias E = ObjectImplWitness.E
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0>: crate.crossed_iterators.composed.Stored {
+                public typealias Value = any crate.crossed_iterators.composed.Object_Stored<ObjectAssociated0>
+
+                public typealias E = ObjectAssociated0
+
+                public static func storer(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Storers<Value, E>> {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public enum impl5<I, Witness0: RydshiftMirror.IteratorWitness, Layout0: RydshiftMirror.TypeLayoutKind, Layout1: RydshiftMirror.TypeLayoutKind, DropI: RydshiftMirror.DropGlue>: crate.crossed_iterators.composed.Stored where Witness0.Value == I, Witness0.Item == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, DropI.Value == I {
+            public typealias Value = I
+
+            public typealias E = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
+
+            public static func storer(_ this: I) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Storers<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>> {
+                var value: RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Storers<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>
+                let value_1: RydshiftMirror.Box<crate.crossed_iterators.composed.Storer> = RydshiftMirror.Box<crate.crossed_iterators.composed.Storer>(crate.crossed_iterators.composed.Storer())
+                let value_2 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                value = RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Storers<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>((crate.crossed_iterators.composed.Dyn_Storers.Boxed<crate.crossed_iterators.composed.impl4<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, DropI, RydshiftMirror.OwningGlue<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>(value_1, crate.crossed_iterators.composed._Layout1.rust, value_2) as any crate.crossed_iterators.composed.Object_Storers<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>))
+                return value
+            }
+        }
+
+        public static func stored_of<I, Witness2: RydshiftMirror.IteratorWitness, Witness3: crate.crossed_iterators.composed.Stored, Witness4: crate.crossed_iterators.composed.Stores, DropI: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ items: I, _ first: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.Int32) where Witness2.Value == I, Witness2.Item == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness3.Value == I, Witness3.E == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness4.Value == I, Witness4.G == RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, DropI.Value == I {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var live_first: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let storer: RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Storers<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>> = try Witness3.storer(items)
+                    var live_storer: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let value_1: any crate.crossed_iterators.composed.Object_Storers<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = storer.value
+                        let value_2: I = items
+                        let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>(nil)
+                        live_first = false
+                        let value_5: Swift.Int32 = try crate.crossed_iterators.composed.Dyn_Storers.Witness<I, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.store(value_1, value_2, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(elements: [first], growth: RydshiftMirror.VecGrowth(Layout0.self)), Witness4.self)
+                        let provided: RydshiftMirror.MapIter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>
+                        if Witness2.owns(.map) {
+                            live_items = false
+                            let operand_5: Swift.Optional<I> = .`some`(items)
+                            let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function_1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                var live_function_1: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    let result_1: Swift.Int32 = try function_1.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                                    if RydshiftMirror.Live.holds(live_function_1) {
+                                        live_function_1 = false
+                                        try function_1.drop()
+                                    }
+                                    return result_1
+                                } catch let panic_1 {
+                                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_function_1) {
+                                            try function_1.drop()
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_0)
+                                    throw panic_1
+                                }
+                            }
+                            let value_3 = RydshiftMirror.Owning(called_closure_0, drop: nil)
+                            let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>) -> (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>) -> (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return { (argument: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                    return try adapted.call(argument)
+                                }
+                            }
+                            provided = try Witness2.map(operand_5!, value_3.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (105 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                        } else {
+                            live_items = false
+                            let operand_3: Swift.Optional<I> = .`some`(items)
+                            let called_closure_2: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                                try DropI.drop(dropped)
+                            }
+                            let called_closure_3: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
+                                try dropped.drop()
+                            }
+                            let called_closure_4: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                var live_function: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/composed.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                                    if RydshiftMirror.Live.holds(live_function) {
+                                        live_function = false
+                                        try function.drop()
+                                    }
+                                    return result
+                                } catch let panic {
+                                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_function) {
+                                            try function.drop()
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                                    throw panic
+                                }
+                            }
+                            provided = RydshiftMirror.SteppedOwning<Witness2>(operand_3!, called_closure_2).dropping(called_closure_3).map(called_closure_4)
+                        }
+                        let value_4 = provided
+                        let called_closure_5: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_4.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
+                        }
+                        let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            try value_4.drop()
+                        }
+                        let result_2: (Swift.Int32, Swift.Int32) = (value_5, try RydshiftMirror.Panics.withCleanup(called_closure_5, called_closure_6))
+                        if RydshiftMirror.Live.holds(live_storer) {
+                            live_storer = false
+                            try storer.value.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_first) {
+                            live_first = false
+                            try first.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_items) {
+                            live_items = false
+                            try DropI.drop(items)
+                        }
+                        return result_2
+                    } catch let panic_2 {
+                        let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_storer) {
+                                try storer.value.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_7)
+                        throw panic_2
+                    }
+                } catch let panic_3 {
+                    let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_first) {
+                            try first.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_8)
+                    throw panic_3
+                }
+            } catch let panic_4 {
+                let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropI.drop(items)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_4, called_closure_9)
+                throw panic_4
+            }
+        }
+
+        public static func composed_objects() throws(RydshiftMirror.Panic) -> () {
+            let base: Swift.Int32 = (170 as Swift.Int32)
+            do {
+                var value: RydshiftMirror.Arguments
+                var operand: Swift.Optional<RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>> = .`some`(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>(elements: [try crate.crossed_iterators.offset(base, (1 as Swift.Int32)), try crate.crossed_iterators.offset(base, (2 as Swift.Int32)), try crate.crossed_iterators.offset(base, (3 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential))
+                var value_1: () throws(RydshiftMirror.Panic) -> Swift.Int32
+                do throws(RydshiftMirror.Panic) {
+                    value_1 = try crate.crossed_iterators.offset(base, (4 as Swift.Int32))
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped) = operand {
+                            operand = nil
+                            try dropped.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+                let value_2: () throws(RydshiftMirror.Panic) -> Swift.Int32 = value_1
+                var value_3: () throws(RydshiftMirror.Panic) -> Swift.Int32
+                do throws(RydshiftMirror.Panic) {
+                    value_3 = try crate.crossed_iterators.offset(base, (5 as Swift.Int32))
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = operand {
+                            operand = nil
+                            try dropped_1.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+                let called_closure_2: (RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_1: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_4 = RydshiftMirror.Owning(crossing_1, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted.call()
+                            }
+                        }
+                        let crossed: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_4.adapted(called_closure_0)
+                        return crossed
+                    }
+                    let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_2: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_5 = crossing_2
+                        let crossed_1: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_5.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_1
+                    }
+                    let crossed_2: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing.crossedItems(called_closure_0, called_closure_1)
+                    return crossed_2
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_2)
+                let called_closure_3: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_3: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_6 = RydshiftMirror.Owning(crossing_3, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_1: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_1.call()
+                        }
+                    }
+                    let crossed_3: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_6.adapted(called_closure_0)
+                    return crossed_3
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_3)
+                let called_closure_4: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_4: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_7 = crossing_4
+                    let crossed_4: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_7.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_4
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_4)
+                let called_closure_5: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_5: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_8 = RydshiftMirror.Owning(crossing_5, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_2: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_2.call()
+                        }
+                    }
+                    let crossed_5: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_8.adapted(called_closure_0)
+                    return crossed_5
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_5)
+                let called_closure_6: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_6: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_9 = crossing_6
+                    let crossed_6: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_9.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_6
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_6)
+                let called_closure_7: (RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_7: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_8: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_10 = RydshiftMirror.Owning(crossing_8, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_3: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_3: RydshiftMirror.Location, trait_caller_3: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_3.call()
+                            }
+                        }
+                        let crossed_7: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_10.adapted(called_closure_0)
+                        return crossed_7
+                    }
+                    let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_9: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_11 = crossing_9
+                        let crossed_8: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_11.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_8
+                    }
+                    let crossed_9: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_7.crossed(called_closure_0, called_closure_1)
+                    return crossed_9
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_7)
+                let called_closure_8: (RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_10: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_11: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_12 = crossing_11
+                        let crossed_10: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_12.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_10
+                    }
+                    let called_closure_1: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_12: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_13 = RydshiftMirror.Owning(crossing_12, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_4: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_4: RydshiftMirror.Location, trait_caller_4: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_4.call()
+                            }
+                        }
+                        let crossed_11: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_13.adapted(called_closure_0)
+                        return crossed_11
+                    }
+                    let crossed_12: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_10.crossed(called_closure_0, called_closure_1)
+                    return crossed_12
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_8)
+                let called_closure_9: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_13: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_14 = RydshiftMirror.Owning(crossing_13, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_5: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_5: RydshiftMirror.Location, trait_caller_5: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_5.call()
+                        }
+                    }
+                    let crossed_13: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_14.adapted(called_closure_0)
+                    return crossed_13
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_9)
+                let called_closure_10: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_14: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_15 = crossing_14
+                    let crossed_14: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_15.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_14
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_10)
+                let called_closure_11: (RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_15: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_16: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_16 = RydshiftMirror.Owning(crossing_16, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_6: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_6: RydshiftMirror.Location, trait_caller_6: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_6.call()
+                            }
+                        }
+                        let crossed_15: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_16.adapted(called_closure_0)
+                        return crossed_15
+                    }
+                    let crossed_16: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_15.crossed(called_closure_0)
+                    return crossed_16
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_11)
+                let called_closure_12: (RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_17: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_18: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_17 = crossing_18
+                        let crossed_17: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_17.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_17
+                    }
+                    let crossed_18: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_17.crossed(called_closure_0)
+                    return crossed_18
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_12)
+                let called_closure_13: (RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_19: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let crossed_19: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_19.uncrossed(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self)
+                    return crossed_19
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_13)
+                let called_closure_14: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_20: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_18 = RydshiftMirror.Owning(crossing_20, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_7: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_7: RydshiftMirror.Location, trait_caller_7: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_7.call()
+                        }
+                    }
+                    let crossed_20: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_18.adapted(called_closure_0)
+                    return crossed_20
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_14)
+                let called_closure_15: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_21: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_19 = crossing_21
+                    let crossed_21: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_19.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_21
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_15)
+                let called_closure_16: (RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_22: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_23: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_20 = RydshiftMirror.Owning(crossing_23, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_8: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_8: RydshiftMirror.Location, trait_caller_8: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_8.call()
+                            }
+                        }
+                        let crossed_22: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_20.adapted(called_closure_0)
+                        return crossed_22
+                    }
+                    let crossed_23: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_22.crossed(called_closure_0)
+                    return crossed_23
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_16)
+                let called_closure_17: (RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_24: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_25: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_21 = crossing_25
+                        let crossed_24: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_21.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_24
+                    }
+                    let crossed_25: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_24.crossed(called_closure_0)
+                    return crossed_25
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_17)
+                let called_closure_18: (RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_26: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_27: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_22 = RydshiftMirror.Owning(crossing_27, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_9: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_9: RydshiftMirror.Location, trait_caller_9: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_9.call()
+                            }
+                        }
+                        let crossed_26: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_22.adapted(called_closure_0)
+                        return crossed_26
+                    }
+                    let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_28: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_23 = crossing_28
+                        let crossed_27: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_23.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_27
+                    }
+                    let crossed_28: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_26.crossedItems(called_closure_0, called_closure_1)
+                    return crossed_28
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_18)
+                let called_closure_19: (RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_29: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let crossed_29: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_29.uncrossed(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self)
+                    return crossed_29
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_19)
+                let called_closure_20: (RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_30: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_31: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_24 = RydshiftMirror.Owning(crossing_31, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_10: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_10: RydshiftMirror.Location, trait_caller_10: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_10.call()
+                            }
+                        }
+                        let crossed_30: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_24.adapted(called_closure_0)
+                        return crossed_30
+                    }
+                    let crossed_31: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_30.crossed(called_closure_0)
+                    return crossed_31
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_20)
+                let called_closure_21: (RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_32: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_33: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_25 = crossing_33
+                        let crossed_32: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_25.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_32
+                    }
+                    let crossed_33: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_32.crossed(called_closure_0)
+                    return crossed_33
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_21)
+                let value_28 = RydshiftMirror.Owning(value_2, drop: nil)
+                let value_29 = RydshiftMirror.Owning(value_3, drop: nil)
+                let called_closure_22: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_34: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_26 = RydshiftMirror.Owning(crossing_34, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_11: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_11: RydshiftMirror.Location, trait_caller_11: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_11.call()
+                        }
+                    }
+                    let crossed_34: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_26.adapted(called_closure_0)
+                    return crossed_34
+                }
+                let called_closure_23: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_35: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_27 = crossing_35
+                    let crossed_35: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_27.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_35
+                }
+                let called_closure_24: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_12: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    return { (caller_12: RydshiftMirror.Location, trait_caller_12: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try adapted_12.call()
+                    }
+                }
+                let called_closure_25: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_13: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    return { (caller_13: RydshiftMirror.Location, trait_caller_13: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try adapted_13.call()
+                    }
+                }
+                let args: RydshiftMirror.Tuple1<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Tuple1(try crate.crossed_iterators.composed.spent_of(operand!.crossedItems(called_closure_22, called_closure_23), value_28.adapted(called_closure_24), value_29.adapted(called_closure_25), RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>.self, crate.crossed_iterators.composed.ViewForwarded1<crate.crossed_iterators.composed.impl2<crate.crossed_iterators.composed._Layout2>, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, crate.crossed_iterators.composed.ViewForwarded0<crate.crossed_iterators.composed.impl0<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>>, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>>, crate.crossed_iterators.composed.ConvertedForwarded0<crate.crossed_iterators.composed.impl0<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>>, RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>>>.self, crate.crossed_iterators.composed.ViewForwarded0<crate.crossed_iterators.composed.impl0<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>>, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>>.self, RydshiftMirror.TableItems.Of<crate.crossed_iterators.composed._Layout2>.self, crate.crossed_iterators.composed.drop_glue_2<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>>.self))
+                let value_30: (Swift.Int32, Swift.Int32) = args._0
+                let called_closure_26: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_30, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_26)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_31: RydshiftMirror.Arguments
+                var operand_1: Swift.Optional<RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>> = .`some`(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>(elements: [try crate.crossed_iterators.offset(base, (6 as Swift.Int32)), try crate.crossed_iterators.offset(base, (7 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential))
+                var value_32: () throws(RydshiftMirror.Panic) -> Swift.Int32
+                do throws(RydshiftMirror.Panic) {
+                    value_32 = try crate.crossed_iterators.offset(base, (8 as Swift.Int32))
+                } catch let panic_2 {
+                    let called_closure_27: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_2) = operand_1 {
+                            operand_1 = nil
+                            try dropped_2.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_2, called_closure_27)
+                    throw panic_2
+                }
+                let called_closure_28: (RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_36: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_37: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_33 = RydshiftMirror.Owning(crossing_37, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_14: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_14: RydshiftMirror.Location, trait_caller_14: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_14.call()
+                            }
+                        }
+                        let crossed_36: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_33.adapted(called_closure_0)
+                        return crossed_36
+                    }
+                    let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_38: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_34 = crossing_38
+                        let crossed_37: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_34.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_37
+                    }
+                    let crossed_38: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_36.crossedItems(called_closure_0, called_closure_1)
+                    return crossed_38
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_28)
+                let called_closure_29: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_39: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_35 = RydshiftMirror.Owning(crossing_39, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_15: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_15: RydshiftMirror.Location, trait_caller_15: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_15.call()
+                        }
+                    }
+                    let crossed_39: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_35.adapted(called_closure_0)
+                    return crossed_39
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_29)
+                let called_closure_30: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_40: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_36 = crossing_40
+                    let crossed_40: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_36.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_40
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_30)
+                let called_closure_31: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_41: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_37 = RydshiftMirror.Owning(crossing_41, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_16: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_16: RydshiftMirror.Location, trait_caller_16: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_16.call()
+                        }
+                    }
+                    let crossed_41: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_37.adapted(called_closure_0)
+                    return crossed_41
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_31)
+                let called_closure_32: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_42: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_38 = crossing_42
+                    let crossed_42: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_38.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_42
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_32)
+                let called_closure_33: (RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_43: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_44: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_39 = RydshiftMirror.Owning(crossing_44, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_17: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_17: RydshiftMirror.Location, trait_caller_17: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_17.call()
+                            }
+                        }
+                        let crossed_43: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_39.adapted(called_closure_0)
+                        return crossed_43
+                    }
+                    let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_45: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_40 = crossing_45
+                        let crossed_44: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_40.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_44
+                    }
+                    let crossed_45: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_43.crossedItems(called_closure_0, called_closure_1)
+                    return crossed_45
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_33)
+                let called_closure_34: (RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_46: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let crossed_46: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_46.uncrossed(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self)
+                    return crossed_46
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_34)
+                let called_closure_35: (RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_47: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_48: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_41 = RydshiftMirror.Owning(crossing_48, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_18: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_18: RydshiftMirror.Location, trait_caller_18: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_18.call()
+                            }
+                        }
+                        let crossed_47: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_41.adapted(called_closure_0)
+                        return crossed_47
+                    }
+                    let crossed_48: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_47.crossed(called_closure_0)
+                    return crossed_48
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_35)
+                let called_closure_36: (RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_49: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_50: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_42 = crossing_50
+                        let crossed_49: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_42.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_49
+                    }
+                    let crossed_50: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_49.crossed(called_closure_0)
+                    return crossed_50
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_36)
+                let called_closure_37: (RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_51: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_52: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_43 = RydshiftMirror.Owning(crossing_52, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_19: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_19: RydshiftMirror.Location, trait_caller_19: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_19.call()
+                            }
+                        }
+                        let crossed_51: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_43.adapted(called_closure_0)
+                        return crossed_51
+                    }
+                    let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_53: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_44 = crossing_53
+                        let crossed_52: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_44.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_52
+                    }
+                    let crossed_53: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_51.crossed(called_closure_0, called_closure_1)
+                    return crossed_53
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_37)
+                let called_closure_38: (RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_54: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_55: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_45 = crossing_55
+                        let crossed_54: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_45.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_54
+                    }
+                    let called_closure_1: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_56: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_46 = RydshiftMirror.Owning(crossing_56, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_20: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_20: RydshiftMirror.Location, trait_caller_20: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_20.call()
+                            }
+                        }
+                        let crossed_55: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_46.adapted(called_closure_0)
+                        return crossed_55
+                    }
+                    let crossed_56: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_54.crossed(called_closure_0, called_closure_1)
+                    return crossed_56
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_38)
+                let called_closure_39: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_57: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_47 = RydshiftMirror.Owning(crossing_57, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_21: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_21: RydshiftMirror.Location, trait_caller_21: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_21.call()
+                        }
+                    }
+                    let crossed_57: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_47.adapted(called_closure_0)
+                    return crossed_57
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_39)
+                let called_closure_40: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_58: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_48 = crossing_58
+                    let crossed_58: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_48.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_58
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_40)
+                let called_closure_41: (RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_59: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_60: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_49 = RydshiftMirror.Owning(crossing_60, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_22: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_22: RydshiftMirror.Location, trait_caller_22: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_22.call()
+                            }
+                        }
+                        let crossed_59: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_49.adapted(called_closure_0)
+                        return crossed_59
+                    }
+                    let crossed_60: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_59.crossed(called_closure_0)
+                    return crossed_60
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_41)
+                let called_closure_42: (RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_61: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_62: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_50 = crossing_62
+                        let crossed_61: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_50.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_61
+                    }
+                    let crossed_62: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_61.crossed(called_closure_0)
+                    return crossed_62
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_42)
+                let called_closure_43: (RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_63: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_64: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_51 = RydshiftMirror.Owning(crossing_64, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_23: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_23: RydshiftMirror.Location, trait_caller_23: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_23.call()
+                            }
+                        }
+                        let crossed_63: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_51.adapted(called_closure_0)
+                        return crossed_63
+                    }
+                    let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_65: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_52 = crossing_65
+                        let crossed_64: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_52.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_64
+                    }
+                    let crossed_65: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_63.crossed(called_closure_0, called_closure_1)
+                    return crossed_65
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_43)
+                let called_closure_44: (RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_66: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_67: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_53 = crossing_67
+                        let crossed_66: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_53.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_66
+                    }
+                    let called_closure_1: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_68: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_54 = RydshiftMirror.Owning(crossing_68, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_24: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_24: RydshiftMirror.Location, trait_caller_24: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_24.call()
+                            }
+                        }
+                        let crossed_67: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_54.adapted(called_closure_0)
+                        return crossed_67
+                    }
+                    let crossed_68: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_66.crossed(called_closure_0, called_closure_1)
+                    return crossed_68
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_44)
+                let called_closure_45: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_69: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_55 = RydshiftMirror.Owning(crossing_69, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_25: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_25: RydshiftMirror.Location, trait_caller_25: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_25.call()
+                        }
+                    }
+                    let crossed_69: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_55.adapted(called_closure_0)
+                    return crossed_69
+                }
+                RydshiftMirror.CrossedViews.register((() throws(RydshiftMirror.Panic) -> Swift.Int32).self, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, called_closure_45)
+                let called_closure_46: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_70: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_56 = crossing_70
+                    let crossed_70: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_56.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_70
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, (() throws(RydshiftMirror.Panic) -> Swift.Int32).self, called_closure_46)
+                let called_closure_47: (RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_71: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
+                    let called_closure_0: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_72: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                        let value_57 = RydshiftMirror.Owning(crossing_72, drop: nil)
+                        let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_26: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return { (caller_26: RydshiftMirror.Location, trait_caller_26: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                return try adapted_26.call()
+                            }
+                        }
+                        let crossed_71: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_57.adapted(called_closure_0)
+                        return crossed_71
+                    }
+                    let crossed_72: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_71.crossed(called_closure_0)
+                    return crossed_72
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, called_closure_47)
+                let called_closure_48: (RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (crossing_73: RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
+                    let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_74: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        let value_58 = crossing_74
+                        let crossed_73: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try value_58.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        }
+                        return crossed_73
+                    }
+                    let crossed_74: RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_73.crossed(called_closure_0)
+                    return crossed_74
+                }
+                RydshiftMirror.CrossedViews.register(RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.self, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, called_closure_48)
+                let value_61 = RydshiftMirror.Owning(value_32, drop: nil)
+                let called_closure_49: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_75: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
+                    let value_59 = RydshiftMirror.Owning(crossing_75, drop: nil)
+                    let called_closure_0: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_27: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return { (caller_27: RydshiftMirror.Location, trait_caller_27: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted_27.call()
+                        }
+                    }
+                    let crossed_75: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_59.adapted(called_closure_0)
+                    return crossed_75
+                }
+                let called_closure_50: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 = { (crossing_76: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) -> () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    let value_60 = crossing_76
+                    let crossed_76: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try value_60.call(RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    }
+                    return crossed_76
+                }
+                let called_closure_51: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_28: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    return { (caller_28: RydshiftMirror.Location, trait_caller_28: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try adapted_28.call()
+                    }
+                }
+                let args_2: RydshiftMirror.Tuple1<(Swift.Int32, Swift.Int32)> = RydshiftMirror.Tuple1(try crate.crossed_iterators.composed.stored_of(operand_1!.crossedItems(called_closure_49, called_closure_50), value_61.adapted(called_closure_51), RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>.self, crate.crossed_iterators.composed.ViewForwarded3<crate.crossed_iterators.composed.impl5<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>, crate.crossed_iterators.composed._Layout3, crate.crossed_iterators.composed._Layout2, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>>, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, crate.crossed_iterators.composed.ViewForwarded2<crate.crossed_iterators.composed.impl3, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>>, crate.crossed_iterators.composed.ConvertedForwarded1<crate.crossed_iterators.composed.impl3, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>>>.self, crate.crossed_iterators.composed.ViewForwarded2<crate.crossed_iterators.composed.impl3, RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Vec<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Vec<() throws(RydshiftMirror.Panic) -> Swift.Int32>>.self, RydshiftMirror.TableItems.Of<crate.crossed_iterators.composed._Layout2>.self, crate.crossed_iterators.composed.drop_glue_3<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>>.self))
+                let value_62: (Swift.Int32, Swift.Int32) = args_2._0
+                let called_closure_52: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_62, formatter_1)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_52)]
+                value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_31)
+            }
+            return
+        }
+
+        public enum drop_glue_0<F, DropF: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropF.Value == F {
+            public typealias Value = RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+
+            public static func drop(_ value: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_2<I, DropI: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropI.Value == I {
+            public typealias Value = I
+
+            public static func drop(_ value: I) throws(RydshiftMirror.Panic) -> () {
+                try DropI.drop(value)
+            }
+        }
+
+        public enum drop_glue_3<I, DropI: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropI.Value == I {
+            public typealias Value = I
+
+            public static func drop(_ value: I) throws(RydshiftMirror.Panic) -> () {
+                try DropI.drop(value)
+            }
+        }
+
+        public enum ViewForwarded0<Impl: crate.crossed_iterators.composed.Spends, Source, SourceItem, HeldItem, Seen_G, Caller_G>: crate.crossed_iterators.composed.Spends {
+            public typealias Value = RydshiftMirror.Iter<HeldItem>
+
+            public typealias G = Seen_G
+
+            public static func spent(_ param0: Value, _ param1: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try Impl.spent(RydshiftMirror.CrossedViews.taken(param0, Source.self, as: Impl.Value.self), RydshiftMirror.CrossedViews.converted(param1, via: Caller_G.self, as: Impl.G.self))
+            }
+        }
+
+        public enum ViewForwarded1<Impl: crate.crossed_iterators.composed.Spent, Source, SourceItem, HeldItem, Seen_E, Caller_E, Slot0_Impl_0: crate.crossed_iterators.composed.Spends, Slot0_Generic_0: crate.crossed_iterators.composed.Spends>: crate.crossed_iterators.composed.Spent where Slot0_Impl_0.Value == RydshiftMirror.Iter<HeldItem>, Slot0_Impl_0.G == RydshiftMirror.Vec<Seen_E>, Slot0_Generic_0.Value == Impl.Value, Slot0_Generic_0.G == RydshiftMirror.Vec<Impl.E> {
+            public typealias Value = RydshiftMirror.Iter<HeldItem>
+
+            public typealias E = Seen_E
+
+            public static func spender(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Spenders<Value, E>> {
+                let called_closure_0: (Value) -> Impl.Value = { (part: Value) -> Impl.Value in
+                    return RydshiftMirror.CrossedViews.taken(part, Source.self, as: Impl.Value.self)
+                }
+                let called_closure_1: (RydshiftMirror.Vec<E>) -> RydshiftMirror.Vec<Impl.E> = { (part: RydshiftMirror.Vec<E>) -> RydshiftMirror.Vec<Impl.E> in
+                    let called_closure_0: (E) -> Impl.E = { (part: E) -> Impl.E in
+                        return RydshiftMirror.CrossedViews.converted(part, via: Caller_E.self, as: Impl.E.self)
+                    }
+                    return part.crossed(called_closure_0)
+                }
+                return RydshiftMirror.Box((crate.crossed_iterators.composed._CrossedObject0<Value, E, Impl.Value, Impl.E, Slot0_Generic_0>(original: (try Impl.spender(RydshiftMirror.CrossedViews.taken(param0, Source.self, as: Impl.Value.self))).value, Spenders_spend_param1: called_closure_0, Spenders_spend_param2: called_closure_1) as any crate.crossed_iterators.composed.Object_Spenders<Value, E>))
+            }
+        }
+
+        public enum ViewForwarded2<Impl: crate.crossed_iterators.composed.Stores, Source, SourceItem, HeldItem, Seen_G, Caller_G>: crate.crossed_iterators.composed.Stores {
+            public typealias Value = RydshiftMirror.Iter<HeldItem>
+
+            public typealias G = Seen_G
+
+            public static func stored(_ param0: Value, _ param1: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try Impl.stored(RydshiftMirror.CrossedViews.taken(param0, Source.self, as: Impl.Value.self), RydshiftMirror.CrossedViews.converted(param1, via: Caller_G.self, as: Impl.G.self))
+            }
+        }
+
+        public enum ViewForwarded3<Impl: crate.crossed_iterators.composed.Stored, Source, SourceItem, HeldItem, Seen_E, Caller_E, Slot0_Impl_0: crate.crossed_iterators.composed.Stores, Slot0_Generic_0: crate.crossed_iterators.composed.Stores>: crate.crossed_iterators.composed.Stored where Slot0_Impl_0.Value == RydshiftMirror.Iter<HeldItem>, Slot0_Impl_0.G == RydshiftMirror.Vec<Seen_E>, Slot0_Generic_0.Value == Impl.Value, Slot0_Generic_0.G == RydshiftMirror.Vec<Impl.E> {
+            public typealias Value = RydshiftMirror.Iter<HeldItem>
+
+            public typealias E = Seen_E
+
+            public static func storer(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.composed.Object_Storers<Value, E>> {
+                let called_closure_0: (Value) -> Impl.Value = { (part: Value) -> Impl.Value in
+                    return RydshiftMirror.CrossedViews.taken(part, Source.self, as: Impl.Value.self)
+                }
+                let called_closure_1: (RydshiftMirror.Vec<E>) -> RydshiftMirror.Vec<Impl.E> = { (part: RydshiftMirror.Vec<E>) -> RydshiftMirror.Vec<Impl.E> in
+                    let called_closure_0: (E) -> Impl.E = { (part: E) -> Impl.E in
+                        return RydshiftMirror.CrossedViews.converted(part, via: Caller_E.self, as: Impl.E.self)
+                    }
+                    return part.crossed(called_closure_0)
+                }
+                return RydshiftMirror.Box((crate.crossed_iterators.composed._CrossedObject1<Value, E, Impl.Value, Impl.E, Slot0_Generic_0>(original: (try Impl.storer(RydshiftMirror.CrossedViews.taken(param0, Source.self, as: Impl.Value.self))).value, Storers_store_param1: called_closure_0, Storers_store_param2: called_closure_1) as any crate.crossed_iterators.composed.Object_Storers<Value, E>))
+            }
+        }
+
+        public enum ConvertedForwarded0<Impl: crate.crossed_iterators.composed.Spends, Form, FormItem, Caller, Form_G, Caller_G>: crate.crossed_iterators.composed.Spends {
+            public typealias Value = Form
+
+            public typealias G = Form_G
+
+            public static func spent(_ param0: Value, _ param1: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try Impl.spent(RydshiftMirror.CrossedViews.converted(param0, via: Caller.self, as: Impl.Value.self), RydshiftMirror.CrossedViews.converted(param1, via: Caller_G.self, as: Impl.G.self))
+            }
+        }
+
+        public enum ConvertedForwarded1<Impl: crate.crossed_iterators.composed.Stores, Form, FormItem, Caller, Form_G, Caller_G>: crate.crossed_iterators.composed.Stores {
+            public typealias Value = Form
+
+            public typealias G = Form_G
+
+            public static func stored(_ param0: Value, _ param1: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try Impl.stored(RydshiftMirror.CrossedViews.converted(param0, via: Caller.self, as: Impl.Value.self), RydshiftMirror.CrossedViews.converted(param1, via: Caller_G.self, as: Impl.G.self))
+            }
+        }
+
+        public struct _CrossedObject0<T, E, Original_T, Original_E, Original_Spenders_spend_Witness4: crate.crossed_iterators.composed.Spends>: crate.crossed_iterators.composed.Object_Spenders, RydshiftMirror.CrossedConformer where Original_Spenders_spend_Witness4.Value == Original_T, Original_Spenders_spend_Witness4.G == RydshiftMirror.Vec<Original_E> {
+            public var original: any crate.crossed_iterators.composed.Object_Spenders<Original_T, Original_E>
+
+            public var crossedOriginal: Any {
+                get {
+                    return self.original
+                }
+            }
+
+            public var Spenders_spend_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
+
+            public var Spenders_spend_param2: (RydshiftMirror.Vec<E>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Original_E>
+
+            public func Spenders_spend<Witness4: crate.crossed_iterators.composed.Spends>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                return try self.original.Spenders_spend(try self.Spenders_spend_param1(param1), try self.Spenders_spend_param2(param2), Original_Spenders_spend_Witness4.self)
+            }
+
+            public func drop() throws(RydshiftMirror.Panic) -> () {
+                return try self.original.drop()
+            }
+
+            public func rustLayout() -> RydshiftMirror.RustLayout {
+                return self.original.rustLayout()
+            }
+        }
+
+        public struct _CrossedObject1<T, E, Original_T, Original_E, Original_Storers_store_Witness4: crate.crossed_iterators.composed.Stores>: crate.crossed_iterators.composed.Object_Storers, RydshiftMirror.CrossedConformer where Original_Storers_store_Witness4.Value == Original_T, Original_Storers_store_Witness4.G == RydshiftMirror.Vec<Original_E> {
+            public var original: any crate.crossed_iterators.composed.Object_Storers<Original_T, Original_E>
+
+            public var crossedOriginal: Any {
+                get {
+                    return self.original
+                }
+            }
+
+            public var Storers_store_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
+
+            public var Storers_store_param2: (RydshiftMirror.Vec<E>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Original_E>
+
+            public func Storers_store<Witness4: crate.crossed_iterators.composed.Stores>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                return try self.original.Storers_store(try self.Storers_store_param1(param1), try self.Storers_store_param2(param2), Original_Storers_store_Witness4.self)
+            }
+
+            public func drop() throws(RydshiftMirror.Panic) -> () {
+                return try self.original.drop()
+            }
+
+            public func rustLayout() -> RydshiftMirror.RustLayout {
+                return self.original.rustLayout()
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (0 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::crossed_iterators::composed::Spender")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 4512075128639527593, high: 16160028407772310495)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (0 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::crossed_iterators::composed::Storer")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 8240815504616774835, high: 4102356342515657383)
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::crossed_iterators::offset::{{closure}}")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 14964904511656993405, high: 2198130216411247907)
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (32 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("alloc::vec::into_iter::IntoIter<testground::crossed_iterators::offset::{{closure}}>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 13998123956535400305, high: 10157062299060177879)
+            }
+        }
+    }
+}

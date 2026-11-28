@@ -1108,6 +1108,7 @@ function runtimeValues(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 0 } satisfies Counter,
 		layout: {
@@ -1143,6 +1144,7 @@ function runtimeValues(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
 			const s: number = dyn.vtable.step(dyn.data);
 			const dyn2: Dyn<{
@@ -1158,6 +1160,7 @@ function runtimeValues(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
 			const args: [number, number] = [s, dyn2.vtable.step(dyn2.data)] satisfies [number, number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -1207,6 +1210,7 @@ function runtimeValues(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: t,
 						layout: {
@@ -1237,6 +1241,7 @@ function runtimeValues(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(shared);
 					const s2: number = dyn3.vtable.peek(dyn3.data);
 					live = false;
@@ -1253,6 +1258,7 @@ function runtimeValues(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
 					const args3: [number, number] = [s2, dyn4.vtable.finish(dyn4.data)] satisfies [number, number];
 					const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
@@ -1333,7 +1339,7 @@ export function toOwned(self: Borrowed): Owned {
 }
 function borrowed<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(owned: Associated0, dictionary1: ({
 	readonly toOwned: (value: Value) => Associated0;
 } & {
@@ -1347,7 +1353,7 @@ function borrowed<
 }
 function made<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(value2: Value, dictionary1: ({
 	readonly toOwned: (value: Value) => Associated0;
 } & {
@@ -1603,7 +1609,7 @@ function ownedAndSelected(): undefined {
 	]);
 	print(v);
 	const vt = U8.Octal;
-	const octalObject: unknown = {
+	const octalObject: Dyn<unknown> = {
 		data: 10,
 		layout: {
 			size: 1,
@@ -1616,14 +1622,15 @@ function ownedAndSelected(): undefined {
 		},
 		vtable: {
 			...vt,
-			Octal: vt
+			Octal: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	{
 		let unwound6 = false;
 		try {
 			const vt2 = U8.LowerHex;
-			const lowerHexObject: unknown = {
+			const lowerHexObject: Dyn<unknown> = {
 				data: 26,
 				layout: {
 					size: 1,
@@ -1636,14 +1643,15 @@ function ownedAndSelected(): undefined {
 				},
 				vtable: {
 					...vt2,
-					LowerHex: vt2
+					LowerHex: vt2,
+					[Dyn.PLACED]: true
 				}
 			};
 			{
 				let unwound5 = false;
 				try {
 					const vt3 = U8.UpperHex;
-					const upperHexObject: unknown = {
+					const upperHexObject: Dyn<unknown> = {
 						data: 26,
 						layout: {
 							size: 1,
@@ -1656,14 +1664,15 @@ function ownedAndSelected(): undefined {
 						},
 						vtable: {
 							...vt3,
-							UpperHex: vt3
+							UpperHex: vt3,
+							[Dyn.PLACED]: true
 						}
 					};
 					{
 						let unwound4 = false;
 						try {
 							const vt4 = U8.Binary;
-							const binaryObject: unknown = {
+							const binaryObject: Dyn<unknown> = {
 								data: 10,
 								layout: {
 									size: 1,
@@ -1676,14 +1685,15 @@ function ownedAndSelected(): undefined {
 								},
 								vtable: {
 									...vt4,
-									Binary: vt4
+									Binary: vt4,
+									[Dyn.PLACED]: true
 								}
 							};
 							{
 								let unwound3 = false;
 								try {
 									const vt5 = F64.LowerExp;
-									const lowerExpObject: unknown = {
+									const lowerExpObject: Dyn<unknown> = {
 										data: 12.5,
 										layout: {
 											size: 8,
@@ -1696,14 +1706,15 @@ function ownedAndSelected(): undefined {
 										},
 										vtable: {
 											...vt5,
-											LowerExp: vt5
+											LowerExp: vt5,
+											[Dyn.PLACED]: true
 										}
 									};
 									{
 										let unwound2 = false;
 										try {
 											const vt6 = F64.UpperExp;
-											const upperExpObject: unknown = {
+											const upperExpObject: Dyn<unknown> = {
 												data: 12.5,
 												layout: {
 													size: 8,
@@ -1716,7 +1727,8 @@ function ownedAndSelected(): undefined {
 												},
 												vtable: {
 													...vt6,
-													UpperExp: vt6
+													UpperExp: vt6,
+													[Dyn.PLACED]: true
 												}
 											};
 											{
@@ -2166,8 +2178,8 @@ export function impl10<T>(dictionary0: {
 	return record5;
 }
 export const impl12 = {
-	step: (arg0: Counter) => {
-		return step(arg0);
+	step: (arg0: Counter | Ref<Counter>) => {
+		return step(deref(arg0));
 	},
 	peek: (arg0: Counter) => {
 		return peek(arg0);
@@ -2185,4 +2197,4 @@ export const impl14 = {
 	},
 	owned_0: impl13
 };
-Island.registerValue("[crate]:5893", Selected.incremented);
+Island.registerValue("[crate]:8094", Selected.incremented);

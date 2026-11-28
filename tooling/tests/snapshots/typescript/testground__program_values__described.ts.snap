@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U32, Str, Fmt, Closure, format, print, Vec, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Str, RustString, Fmt, Closure, print, Vec, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 import { impl1 as impl1_2, call } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
@@ -17,18 +17,18 @@ const panicSite5 = Location.at("tooling/testground/src/program_values/described.
 const panicSite6 = Location.at("tooling/testground/src/program_values/described.rs", 134, 19);
 export function labelled<
 	Self,
-	Associated0
+	Associated0 = unknown
 >(self: Self, dictionary1: {
 	"fmt"(value: Self, formatter: Formatter): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: DynBound<Self, {
-	"described"(arg0: Self): string;
+	"described"(arg0: Self): RustString;
 	"part"(arg0: Self): Associated0;
 	"bumped"(arg0: Self | Ref<Self>): undefined;
 	"doubled"(arg0: Self): Self;
 	"fresh"(): Self;
-	"labelled"(arg0: Self): string;
+	"labelled"(arg0: Self): RustString;
 	readonly KIND: () => string;
 	readonly Debug: {
 		"fmt"(value: Self, formatter: Formatter): unknown;
@@ -42,12 +42,12 @@ export function labelled<
 	};
 	readonly Part_drop?: ((value: Associated0) => void) | undefined;
 }, {
-	"described"(arg0: Self): string;
+	"described"(arg0: Self): RustString;
 	"part"(arg0: Self): Associated0;
 	"bumped"(arg0: Self | Ref<Self>): undefined;
 	"doubled"(arg0: Self): Self;
 	"fresh"(): Self;
-	"labelled"(arg0: Self): string;
+	"labelled"(arg0: Self): RustString;
 	readonly KIND: () => string;
 	readonly Debug: {
 		"fmt"(value: Self, formatter: Formatter): unknown;
@@ -60,8 +60,8 @@ export function labelled<
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}>, drop0?: (value: Self) => void): string {
-	let v!: string;
+}>, drop0?: (value: Self) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [string, Self] = [dictionary2.KIND(), self] satisfies [string, Self];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
@@ -90,11 +90,11 @@ export function labelled<
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export function described(self: Adder): string {
-	let v!: string;
+export function described(self: Adder): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number, number] = [self.step, self.calls] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -123,7 +123,7 @@ export function described(self: Adder): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function part(self: Adder): number {
@@ -155,7 +155,7 @@ export function KIND(): string {
 	}
 	return KINDCell.v;
 }
-type Counter = {
+export type Counter = {
 	count: number;
 };
 export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
@@ -445,14 +445,14 @@ function madeFresh<
 	F extends {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"],
-	Associated0
+	Associated0 = unknown
 >(dictionary2: {
-	"described"(arg0: F): string;
+	"described"(arg0: F): RustString;
 	"part"(arg0: F): Associated0;
 	"bumped"(arg0: F | Ref<F>): undefined;
 	"doubled"(arg0: F): F;
 	"fresh"(): F;
-	"labelled"(arg0: F): string;
+	"labelled"(arg0: F): RustString;
 	readonly KIND: () => string;
 	readonly Debug: {
 		"fmt"(value: F, formatter: Formatter): unknown;
@@ -498,14 +498,14 @@ function describedAndApplied<
 	F extends {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"],
-	Associated0
+	Associated0 = unknown
 >(function_: F, dictionary2: {
-	"described"(arg0: F): string;
+	"described"(arg0: F): RustString;
 	"part"(arg0: F): Associated0;
 	"bumped"(arg0: F | Ref<F>): undefined;
 	"doubled"(arg0: F): F;
 	"fresh"(): F;
-	"labelled"(arg0: F): string;
+	"labelled"(arg0: F): RustString;
 	readonly KIND: () => string;
 	readonly Debug: {
 		"fmt"(value: F, formatter: Formatter): unknown;
@@ -518,7 +518,7 @@ function describedAndApplied<
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void): [string, number, F] {
+}, drop0?: (value: F) => void): [RustString, number, F] {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -528,27 +528,27 @@ function describedAndApplied<
 			}, (value: F) => {
 				function_ = value;
 			}));
-			let v!: string;
+			let v!: RustString;
 			let tmp!: Associated0 | undefined;
 			{
 				let unwound = false;
 				try {
 					let v2!: Arguments;
 					const s: string = dictionary2.KIND();
-					const s2: string = dictionary2.described(function_);
+					const s2: RustString = dictionary2.described(function_);
 					const t: Associated0 = dictionary2.part(function_);
 					tmp = t;
-					const args: [string, string, Associated0, string] = [
+					const args: [string, RustString, Associated0, RustString] = [
 						s,
 						s2,
 						t,
 						dictionary2.labelled(function_)
-					] satisfies [string, string, Associated0, string];
+					] satisfies [string, RustString, Associated0, RustString];
 					const args2: Argument[] = [
 						Fmt.arg(args[0], Str.Display.fmt),
-						Fmt.arg(args[1], Str.Display.fmt),
+						Fmt.arg(args[1], RustString.Display.fmt),
 						Fmt.arg(args[2], dictionary2.part_0.fmt),
-						Fmt.arg(args[3], Str.Display.fmt)
+						Fmt.arg(args[3], RustString.Display.fmt)
 					] satisfies Argument[];
 					v2 = Fmt.compose([
 						"",
@@ -602,7 +602,7 @@ function describedAndApplied<
 							debugHex: null
 						}
 					]);
-					v = format(v2);
+					v = RustString.format(v2);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -623,16 +623,16 @@ function describedAndApplied<
 					}
 				}
 			}
-			const text: string = v;
+			const text: RustString = v;
 			const applied: number = function_(1, panicSite6, Location.stdAt(stdSite0));
-			const s3: string = text;
+			const s3: RustString = text;
 			const s4: number = applied;
 			live = false;
 			return [
 				s3,
 				s4,
 				dictionary2.doubled(function_)
-			] satisfies [string, number, F];
+			] satisfies [RustString, number, F];
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -662,25 +662,28 @@ export function boundByCrateTraits(): undefined {
 	const callable = Closure.callable((argument0: number) => {
 		return call(held, [argument0]);
 	}, held);
-	const given: [string, number, Adder] = (((describedAndApplied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldRecord(impl0(impl1_2), (value: unknown) => {
+	const given: [RustString, number, Adder] = (((describedAndApplied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldRecord(impl0(impl1_2), (value: unknown) => {
 		const held2: Adder = value as Adder;
 		const callable2 = Closure.callable((argument0: number) => {
 			return call(held2, [argument0]);
 		}, held2);
 		return callable2;
-	}, ["doubled", "fresh"]) as never) as unknown) as [string, number, Adder];
-	let text!: string;
+	}, {
+		doubled: "held",
+		fresh: "held"
+	}, {}, {}) as never) as unknown) as [RustString, number, Adder];
+	let text!: RustString;
 	let applied!: number;
 	let back!: Adder;
 	const patternValue = [
 		given[0],
 		given[1],
 		Closure.heldBy(given[2]) as Adder
-	] as [string, number, Adder];
+	] as [RustString, number, Adder];
 	true && (text = patternValue[0], true) && (applied = patternValue[1], true) && (back = patternValue[2], true);
 	let v!: Arguments;
-	const args: [string] = [text] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustString] = [text] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -752,7 +755,10 @@ export function boundByCrateTraits(): undefined {
 			return call(held3, [argument0]);
 		}, held3);
 		return callable3;
-	}, ["doubled", "fresh"]) as never) as unknown) as number] satisfies [number];
+	}, {
+		doubled: "held",
+		fresh: "held"
+	}, {}, {}) as never) as unknown) as number] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -773,13 +779,13 @@ export function boundByCrateTraits(): undefined {
 			return callMut(held4, void 0);
 		}, held4);
 		return callable4;
-	}, []) as never, Closure.heldRecord(impl2, (value4: unknown) => {
+	}, {}, {}, {}) as never, Closure.heldRecord(impl2, (value4: unknown) => {
 		const held5: Counter = value4 as Counter;
 		const callable5 = Closure.callable(() => {
 			return callMut(held5, void 0);
 		}, held5);
 		return callable5;
-	}, ["default"]) as never) as unknown) as [number, number[]]] satisfies [[number, number[]]];
+	}, { default: "held" }, {}, {}) as never) as unknown) as [number, number[]]] satisfies [[number, number[]]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number[]]>([U32.Debug, Vec.Debug(U32.Debug)]).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -816,7 +822,7 @@ export function boundByOperators(): undefined {
 			return call(held3, [argument0]);
 		}, held3);
 		return callable3;
-	}, ["add"]) as never) as unknown) as [number, Adder];
+	}, { add: "held" }, {}, {}) as never) as unknown) as [number, Adder];
 	let applied!: number;
 	let both!: Adder;
 	const patternValue = [given[0], Closure.heldBy(given[1]) as Adder] as [number, Adder];
@@ -864,7 +870,7 @@ export function boundByOperators(): undefined {
 			return call(held5, [argument0]);
 		}, held5);
 		return callable5;
-	}, []) as never) as unknown) as number] satisfies [number];
+	}, {}, {}, {}) as never) as unknown) as number] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -885,12 +891,12 @@ export function impl0(supertrait0: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): {
-	"described"(arg0: Adder): string;
+	"described"(arg0: Adder): RustString;
 	"part"(arg0: Adder): number;
 	"bumped"(arg0: Adder | Ref<Adder>): undefined;
 	"doubled"(arg0: Adder): Adder;
 	"fresh"(): Adder;
-	"labelled"(arg0: Adder): string;
+	"labelled"(arg0: Adder): RustString;
 	readonly KIND: () => string;
 	readonly Debug: {
 		"fmt"(value: Adder, formatter: Formatter): unknown;

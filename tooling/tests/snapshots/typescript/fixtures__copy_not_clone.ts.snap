@@ -8,6 +8,7 @@ const panicSite0 = Location.at("fixtures/src/copy_not_clone.rs", 15, 22);
 const panicSite1 = Location.at("fixtures/src/copy_not_clone.rs", 15, 31);
 const panicSite2 = Location.at("fixtures/src/copy_not_clone.rs", 23, 15);
 const panicSite3 = Location.at("fixtures/src/copy_not_clone.rs", 27, 10);
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const panicSite4 = Location.at("fixtures/src/copy_not_clone.rs", 42, 11);
 const panicSite5 = Location.at("fixtures/src/copy_not_clone.rs", 50, 12);
 const panicSite6 = Location.at("fixtures/src/copy_not_clone.rs", 50, 27);
@@ -34,7 +35,7 @@ export function clone<T>(self: Tally<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s = I32.Add.add(self[1], 100, panicSite1);
+			s = I32.add(self[1], 100, panicSite1);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -63,7 +64,7 @@ export function clone<T>(self: Tally<T>, dictionary1: {
 }
 export function bump(self: Tally<number>): Tally<number> {
 	return {
-		0: I32.Add.add(self[0], 1, panicSite2),
+		0: I32.add(self[0], 1, panicSite2),
 		1: self[1]
 	} satisfies Tally<number>;
 }
@@ -82,7 +83,7 @@ export function clone2<T>(self: Wrapper<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s = Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement).clone(self[1]);
+			s = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(self[1]);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -530,7 +531,7 @@ export function main(): undefined {
 	} satisfies Tally<number>, {
 		0: 9,
 		1: 9
-	} satisfies Tally<number>] satisfies Tally<number>[], Vec.Clone(impl2<number>(I32.Clone, I32.Clone)), Vec.Clone(impl1<number>(I32.Clone), void 0, Location.std().slices.arrayCloneElement))] satisfies [[Tally<number>[], Tally<number>[]]];
+	} satisfies Tally<number>] satisfies Tally<number>[], Vec.Clone(impl2<number>(I32.Clone, I32.Clone)), Vec.Clone(impl1<number>(I32.Clone), void 0, Location.stdAt(stdSite0)))] satisfies [[Tally<number>[], Tally<number>[]]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[Tally<number>[], Tally<number>[]]>([Vec.Debug(impl0<number>(I32.Debug)), Vec.Debug(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,

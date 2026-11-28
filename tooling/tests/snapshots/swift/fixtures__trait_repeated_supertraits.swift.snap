@@ -1,0 +1,548 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum trait_repeated_supertraits {
+        public protocol Parent {
+            associatedtype Value
+
+            static func value(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt8
+        }
+
+        public protocol Object_Parent: RydshiftMirror.DynamicLayout {
+            func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Parent {
+            public struct Boxed<ObjectImplWitness: crate.trait_repeated_supertraits.Parent>: Object_Parent {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_repeated_supertraits.Parent>: Object_Parent {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_repeated_supertraits.Parent>: Object_Parent {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.value(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_repeated_supertraits.Parent {
+                public typealias Value = any crate.trait_repeated_supertraits.Object_Parent
+
+                public static func value(_ param0: any crate.trait_repeated_supertraits.Object_Parent) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try param0.Parent_value()
+                }
+            }
+        }
+
+        public protocol Direct {
+            associatedtype Value
+
+            associatedtype Bound1: crate.trait_repeated_supertraits.Parent where Bound1.Value == Value
+
+            associatedtype Bound2: crate.trait_repeated_supertraits.Parent where Bound2.Value == Value
+        }
+
+        public protocol Object_Direct: crate.trait_repeated_supertraits.Object_Parent, RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Direct {
+            public struct Boxed<ObjectImplWitness: crate.trait_repeated_supertraits.Direct>: Object_Direct {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_repeated_supertraits.Direct>: Object_Direct {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_repeated_supertraits.Direct>: Object_Direct {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_repeated_supertraits.Direct {
+                public typealias Value = any crate.trait_repeated_supertraits.Object_Direct
+
+                public typealias Bound1 = Witness_crate_trait_repeated_supertraits_Parent
+
+                public typealias Bound2 = Witness_crate_trait_repeated_supertraits_Parent
+            }
+
+            public enum Witness_crate_trait_repeated_supertraits_Parent: crate.trait_repeated_supertraits.Parent {
+                public typealias Value = any crate.trait_repeated_supertraits.Object_Direct
+
+                public static func value(_ param0: any crate.trait_repeated_supertraits.Object_Direct) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try param0.Parent_value()
+                }
+            }
+        }
+
+        public protocol Where {
+            associatedtype Value
+
+            associatedtype Bound1: crate.trait_repeated_supertraits.Parent where Bound1.Value == Value
+
+            associatedtype Bound2: crate.trait_repeated_supertraits.Parent where Bound2.Value == Value
+        }
+
+        public protocol Object_Where: crate.trait_repeated_supertraits.Object_Parent, RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Where {
+            public struct Boxed<ObjectImplWitness: crate.trait_repeated_supertraits.Where>: Object_Where {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_repeated_supertraits.Where>: Object_Where {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_repeated_supertraits.Where>: Object_Where {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_repeated_supertraits.Where {
+                public typealias Value = any crate.trait_repeated_supertraits.Object_Where
+
+                public typealias Bound1 = Witness_crate_trait_repeated_supertraits_Parent
+
+                public typealias Bound2 = Witness_crate_trait_repeated_supertraits_Parent
+            }
+
+            public enum Witness_crate_trait_repeated_supertraits_Parent: crate.trait_repeated_supertraits.Parent {
+                public typealias Value = any crate.trait_repeated_supertraits.Object_Where
+
+                public static func value(_ param0: any crate.trait_repeated_supertraits.Object_Where) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try param0.Parent_value()
+                }
+            }
+        }
+
+        public protocol Split {
+            associatedtype Value
+
+            associatedtype Bound1: crate.trait_repeated_supertraits.Parent where Bound1.Value == Value
+
+            associatedtype Bound2: crate.trait_repeated_supertraits.Parent where Bound2.Value == Value
+        }
+
+        public protocol Object_Split: crate.trait_repeated_supertraits.Object_Parent, RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Split {
+            public struct Boxed<ObjectImplWitness: crate.trait_repeated_supertraits.Split>: Object_Split {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_repeated_supertraits.Split>: Object_Split {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_repeated_supertraits.Split>: Object_Split {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Parent_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try ObjectImplWitness.Bound1.value(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_repeated_supertraits.Split {
+                public typealias Value = any crate.trait_repeated_supertraits.Object_Split
+
+                public typealias Bound1 = Witness_crate_trait_repeated_supertraits_Parent
+
+                public typealias Bound2 = Witness_crate_trait_repeated_supertraits_Parent
+            }
+
+            public enum Witness_crate_trait_repeated_supertraits_Parent: crate.trait_repeated_supertraits.Parent {
+                public typealias Value = any crate.trait_repeated_supertraits.Object_Split
+
+                public static func value(_ param0: any crate.trait_repeated_supertraits.Object_Split) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                    return try param0.Parent_value()
+                }
+            }
+        }
+
+        public struct Value {
+            public init() {
+            }
+        }
+
+        public enum impl0: crate.trait_repeated_supertraits.Parent {
+            public typealias Value = crate.trait_repeated_supertraits.Value
+
+            public static func value(_ this: crate.trait_repeated_supertraits.Value) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                return (7 as Swift.UInt8)
+            }
+        }
+
+        public enum impl1: crate.trait_repeated_supertraits.Direct {
+            public typealias Value = crate.trait_repeated_supertraits.Value
+
+            public typealias Bound1 = crate.trait_repeated_supertraits.impl0
+
+            public typealias Bound2 = crate.trait_repeated_supertraits.impl0
+        }
+
+        public enum impl2: crate.trait_repeated_supertraits.Where {
+            public typealias Value = crate.trait_repeated_supertraits.Value
+
+            public typealias Bound1 = crate.trait_repeated_supertraits.impl0
+
+            public typealias Bound2 = crate.trait_repeated_supertraits.impl0
+        }
+
+        public enum impl3: crate.trait_repeated_supertraits.Split {
+            public typealias Value = crate.trait_repeated_supertraits.Value
+
+            public typealias Bound1 = crate.trait_repeated_supertraits.impl0
+
+            public typealias Bound2 = crate.trait_repeated_supertraits.impl0
+        }
+
+        public static func through_parent<Value_0, Witness1: crate.trait_repeated_supertraits.Parent, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            return try Witness1.value(value)
+        }
+
+        public static func direct<Value_0, Witness1: crate.trait_repeated_supertraits.Direct, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            return try crate.trait_repeated_supertraits.through_parent(value, Witness1.Bound1.self, DropValue_0.self)
+        }
+
+        public static func where_bound<Value_0, Witness1: crate.trait_repeated_supertraits.Where, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            return try crate.trait_repeated_supertraits.through_parent(value, Witness1.Bound1.self, DropValue_0.self)
+        }
+
+        public static func split<Value_0, Witness1: crate.trait_repeated_supertraits.Split, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            return try crate.trait_repeated_supertraits.through_parent(value, Witness1.Bound1.self, DropValue_0.self)
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.trait_repeated_supertraits.direct(crate.trait_repeated_supertraits.Value(), crate.trait_repeated_supertraits.impl1.self, RydshiftMirror.NoGlue<crate.trait_repeated_supertraits.Value>.self))
+                let value_1: Swift.UInt8 = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.trait_repeated_supertraits.where_bound(crate.trait_repeated_supertraits.Value(), crate.trait_repeated_supertraits.impl2.self, RydshiftMirror.NoGlue<crate.trait_repeated_supertraits.Value>.self))
+                let value_3: Swift.UInt8 = args_2._0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_3, formatter_1)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.trait_repeated_supertraits.split(crate.trait_repeated_supertraits.Value(), crate.trait_repeated_supertraits.impl3.self, RydshiftMirror.NoGlue<crate.trait_repeated_supertraits.Value>.self))
+                let value_5: Swift.UInt8 = args_4._0
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_5, formatter_2)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            return
+        }
+    }
+}

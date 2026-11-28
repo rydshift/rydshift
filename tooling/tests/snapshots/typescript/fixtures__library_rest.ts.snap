@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Discriminant, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, err, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Discriminant, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/library_rest.rs", 33, 25);
 const panicSite1 = Location.at("fixtures/src/library_rest.rs", 45, 13);
@@ -843,12 +843,9 @@ function optionsAndResults(): undefined {
 	const err2: Result<number, RustString> = err(RustString.from("no"));
 	let v6!: Arguments;
 	const args9: [boolean, boolean] = [Result.isOkAnd(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), (value2: number): boolean => {
-		return Cmp.gt(U8.PartialOrd, value2, 2);
+		return value2 > 2;
 	}), Result.isErrAnd(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error: RustString): boolean => {
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(IntegerCrossing.wideHybrid(RustString.len(error)), 2);
+		return IntegerCrossing.wideHybrid(RustString.len(error)) === 2;
 	})] satisfies [boolean, boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
@@ -879,9 +876,9 @@ function optionsAndResults(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args11: [number, number] = [Result.mapOr(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), 0, (value3: number): number => {
-		return U8.Mul.mul(value3, 2, panicSite5);
+		return U8.mul(value3, 2, panicSite5);
 	}), Result.mapOr(Result.Clone(U8.Clone, RustString.Clone).clone(err2), 0, (value4: number): number => {
-		return U8.Mul.mul(value4, 2, panicSite6);
+		return U8.mul(value4, 2, panicSite6);
 	})] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt), Fmt.arg(args11[1], U8.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
@@ -917,9 +914,9 @@ function optionsAndResults(): undefined {
 	};
 	let v8!: Arguments;
 	const args13: [number, number] = [Result.mapOrElse(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), length, (value5: number): number => {
-		return U8.Add.add(value5, 1, panicSite7);
+		return U8.add(value5, 1, panicSite7);
 	}), Result.mapOrElse(Result.Clone(U8.Clone, RustString.Clone).clone(err2), length, (value6: number): number => {
-		return U8.Add.add(value6, 1, panicSite8);
+		return U8.add(value6, 1, panicSite8);
 	})] satisfies [number, number];
 	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
@@ -2815,10 +2812,7 @@ function dropping(): undefined {
 																			const slice: Loud[] = louds;
 																			Vec.fillWith(Vec.sliceMut(slice, 0, Vec.len(slice)), (): Loud => {
 																				made = I32.add(made, 1, panicSite14);
-																				if ({
-																					...I32.PartialEq,
-																					isEq: true
-																				}.eq(made, 1)) {
+																				if (made === 1) {
 																					return { 0: "p" } satisfies Loud;
 																				} else {
 																					return { 0: "q" } satisfies Loud;
@@ -3879,10 +3873,7 @@ export function panicCaseSliceFillWithPanics(): undefined {
 			const slice: MaybePanics[] = values;
 			Vec.fillWith(Vec.sliceMut(slice, 0, Vec.len(slice)), (): MaybePanics => {
 				made = U8.saturatingAdd(made, 1);
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(made, 2)) {
+				if (made === 2) {
 					panicArguments(Fmt.compose(["fill maker panics"], [], []), panicSite17);
 				}
 				return MaybePanics.quiet("fill new first");

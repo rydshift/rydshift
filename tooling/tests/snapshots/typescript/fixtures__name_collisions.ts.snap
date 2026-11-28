@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ParseIntError, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./name_collisions/helpers.ts";
 const panicSite0 = Location.at("fixtures/src/name_collisions.rs", 23, 9);
@@ -32,13 +32,7 @@ export function clone(self: Range): Range {
 	} satisfies Range;
 }
 export function eq(self: Range, other: Range): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.low, other.low) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.high, other.high);
+	return self.low === other.low && self.high === other.high;
 }
 function format(value: number): RustString {
 	let v!: RustString;
@@ -74,7 +68,7 @@ function runtimeNamesAsLocals(input: string): Result<number, RustString> {
 		return err(try_.error);
 	}
 	const parsed: number = try_.value;
-	const total: number = I32.Add.add(I32.Add.add(parsed, panic, panicSite1), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0), panicSite1);
+	const total: number = I32.add(I32.add(parsed, panic, panicSite1), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0), panicSite1);
 	return ok(total);
 }
 function firstUse(): number {
@@ -83,13 +77,13 @@ function firstUse(): number {
 function localBesideAnImport(): number {
 	const helper2: number = 100;
 	const scale: number = 2;
-	return I32.Add.add(I32.Add.add(helper2, helper(), panicSite2), scale2(scale), panicSite2);
+	return I32.add(I32.add(helper2, helper(), panicSite2), scale2(scale), panicSite2);
 }
 function compilerShapedNames(): number {
 	const dictionary0_: number = 1;
 	const argument: number = 2;
-	const argument_2: number = I32.Add.add(argument, 3, panicSite3);
-	const argument_3: number = I32.Mul.mul(argument_2, 2, panicSite4);
+	const argument_2: number = I32.add(argument, 3, panicSite3);
+	const argument_3: number = I32.mul(argument_2, 2, panicSite4);
 	const ordering: number = 4;
 	const matched: number = 5;
 	const value: number = Iter.sum(Iter.map(Vec.iter([
@@ -108,7 +102,7 @@ function compilerShapedNames(): number {
 	}
 	if (!matched2 && (false || true && patternValue === Ordering.Equal || true && patternValue === Ordering.Greater)) {
 		matched2 = true;
-		return I32.Add.add(value, ordering, panicSite6);
+		return I32.add(value, ordering, panicSite6);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -139,7 +133,7 @@ function repeated(value: number, N_: number | bigint): [number[], number | bigin
 	const repeat: number = value;
 	return [Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
 		return repeat;
-	}), Usize.Mul.mul(N_, 2, panicSite7)] satisfies [number[], number | bigint];
+	}), Usize.mul(N_, 2, panicSite7)] satisfies [number[], number | bigint];
 }
 function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
 	readonly clone: (value: Parameter0, at?: Location) => Parameter0;
@@ -154,16 +148,13 @@ function labels(): number {
 		const row: number = item;
 		loop2: for (const item2 of MirrorRange.new<number>(0, 4)) {
 			const column: number = item2;
-			if (Cmp.gt(I32.PartialOrd, column, row)) {
+			if (column > row) {
 				continue loop;
 			}
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(row, 3)) {
+			if (row === 3) {
 				break loop;
 			}
-			total = I32.add(total, I32.Add.add(I32.Mul.mul(row, 10, panicSite8), column, panicSite8), panicSite9);
+			total = I32.add(total, I32.add(I32.mul(row, 10, panicSite8), column, panicSite8), panicSite9);
 		}
 	}
 	return total;

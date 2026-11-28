@@ -22,9 +22,10 @@ extension crate {
 
             public static func fmt(_ this: crate.iterator_debug.Holder<I>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
                 let value: I = this.items
-                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Holder"), [(RydshiftMirror.Str("items"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try Witness1.fmt(value, formatter)
-                }))])
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Holder"), [(RydshiftMirror.Str("items"), RydshiftMirror.DynDebug(called_closure_0))])
             }
         }
 
@@ -33,13 +34,15 @@ extension crate {
                 var value_1: RydshiftMirror.Arguments
                 let args: (RydshiftMirror.Str, I) = (name, value)
                 let value_2: RydshiftMirror.Str = args.0
-                let value_4 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
-                })
+                }
+                let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
                 let value_3: I = args.1
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try Witness1.fmt(value_3, formatter_1)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1)]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value_1)
             }
@@ -47,13 +50,15 @@ extension crate {
                 var value_5: RydshiftMirror.Arguments
                 let args_2: (RydshiftMirror.Str, I) = (name, value)
                 let value_6: RydshiftMirror.Str = args_2.0
-                let value_8 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_6, formatter_2)
-                })
+                }
+                let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                 let value_7: I = args_2.1
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try Witness1.fmt(value_7, formatter_3)
-                })]
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument(called_closure_3)]
                 value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" pretty: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_5)
             }
@@ -63,173 +68,764 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let values: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)]
             let iter: RydshiftMirror.Elements<Swift.Int32> = RydshiftMirror.Elements(values[...], .coercible)
-            try crate.iterator_debug.show(RydshiftMirror.Str("slice"), iter, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
+            try crate.iterator_debug.show(RydshiftMirror.Str("slice"), iter, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
             _ = try iter.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("slice stepped"), iter, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
+            try crate.iterator_debug.show(RydshiftMirror.Str("slice stepped"), iter, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
             var mutable_values: Swift.Array<Swift.Int32> = [(4 as Swift.Int32), (5 as Swift.Int32)]
-            let mutable: RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>> = RydshiftMirror.Elements(RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: { () -> Swift.Array<Swift.Int32> in
+            let called_closure_0: () -> Swift.Array<Swift.Int32> = { () -> Swift.Array<Swift.Int32> in
                 return mutable_values
-            }, set: { (written: Swift.Array<Swift.Int32>) -> () in
+            }
+            let called_closure_1: (Swift.Array<Swift.Int32>) -> () = { (written: Swift.Array<Swift.Int32>) -> () in
                 mutable_values = written
-            })).places(), .coercible)
-            try crate.iterator_debug.show(RydshiftMirror.Str("slice mut"), mutable, RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>.SliceIterMutDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>>.self)
+            }
+            let mutable: RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>> = RydshiftMirror.Elements(RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).places(), .coercible)
+            try crate.iterator_debug.show(RydshiftMirror.Str("slice mut"), mutable, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>.SliceIterMutDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>>.self)
             _ = try mutable.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("slice mut stepped"), mutable, RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>.SliceIterMutDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>>.self)
+            try crate.iterator_debug.show(RydshiftMirror.Str("slice mut stepped"), mutable, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>.SliceIterMutDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.Int32>>>.self)
             let owned: RydshiftMirror.Elements<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("one"), RydshiftMirror.Str("two")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.positional)
-            _ = try owned.next()
-            do {
-                var value: RydshiftMirror.Arguments
-                let temporary: crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>> = crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>(items: owned)
-                let args: RydshiftMirror.Tuple1<crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>> = RydshiftMirror.Tuple1(temporary)
-                let value_1: crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>> = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try crate.iterator_debug.impl0<RydshiftMirror.Elements<RydshiftMirror.Str>, RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>, RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>, RydshiftMirror.NoGlue<RydshiftMirror.Elements<RydshiftMirror.Str>>>.fmt(value_1, formatter)
-                })]
-                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                try RydshiftMirror.Io.print(value)
+            var live_owned: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                _ = try owned.next()
+                do {
+                    var temporary: Swift.Optional<crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value: RydshiftMirror.Arguments
+                        live_owned = false
+                        temporary = .`some`(crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>(items: owned))
+                        let args: RydshiftMirror.Tuple1<crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>> = RydshiftMirror.Tuple1(temporary!)
+                        let value_1: crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>> = args._0
+                        let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.iterator_debug.impl0<RydshiftMirror.Elements<RydshiftMirror.Str>, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>>, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>>, crate.iterator_debug.drop_glue_0>.fmt(value_1, formatter)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    } catch let panic {
+                        let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
+                                try crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>._drop(dropped, crate.iterator_debug.drop_glue_0.self)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>._drop(dropped, crate.iterator_debug.drop_glue_0.self)
+                    }
+                }
+                let pretty_owned: RydshiftMirror.Elements<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("one"), RydshiftMirror.Str("two")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.positional)
+                var live_pretty_owned: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    _ = try pretty_owned.next()
+                    do {
+                        var temporary_1: Swift.Optional<crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>> = nil
+                        do throws(RydshiftMirror.Panic) {
+                            var value_2: RydshiftMirror.Arguments
+                            live_pretty_owned = false
+                            temporary_1 = .`some`(crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>(items: pretty_owned))
+                            let args_2: RydshiftMirror.Tuple1<crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>> = RydshiftMirror.Tuple1(temporary_1!)
+                            let value_3: crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>> = args_2._0
+                            let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try crate.iterator_debug.impl0<RydshiftMirror.Elements<RydshiftMirror.Str>, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>>, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>>, crate.iterator_debug.drop_glue_0>.fmt(value_3, formatter_1)
+                            }
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
+                            value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                            try RydshiftMirror.Io.print(value_2)
+                        } catch let panic_1 {
+                            let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped_1) = temporary_1 {
+                                    temporary_1 = nil
+                                    try crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>._drop(dropped_1, crate.iterator_debug.drop_glue_0.self)
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
+                            throw panic_1
+                        }
+                        if case .`some`(let dropped_1) = temporary_1 {
+                            temporary_1 = nil
+                            try crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>._drop(dropped_1, crate.iterator_debug.drop_glue_0.self)
+                        }
+                    }
+                    let called_closure_6: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_4: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try RydshiftMirror.Integer<Swift.Int32>.mul(value_4, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (42 as Swift.UInt32), column: (51 as Swift.UInt32)))
+                    }
+                    let mapped: RydshiftMirror.MapIter<Swift.Int32, Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).map(called_closure_6)
+                    var live_mapped: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        try crate.iterator_debug.show(RydshiftMirror.Str("map"), mapped, RydshiftMirror.TrustedDebug<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_1.self)
+                        _ = try mapped.next()
+                        try crate.iterator_debug.show(RydshiftMirror.Str("map stepped"), mapped, RydshiftMirror.TrustedDebug<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_1.self)
+                        let called_closure_7: (Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar = { (character: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar in
+                            return character
+                        }
+                        try crate.iterator_debug.show(RydshiftMirror.Str("map chars"), RydshiftMirror.Chars(RydshiftMirror.Str("ab")).map(called_closure_7), RydshiftMirror.MapIter<Swift.Unicode.Scalar, Swift.Unicode.Scalar>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>>.self, crate.iterator_debug.drop_glue_2.self)
+                        let called_closure_8: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_5: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            return value_5 > (1 as Swift.Int32)
+                        }
+                        let filtered: RydshiftMirror.FilterIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).filter(called_closure_8)
+                        var live_filtered: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.iterator_debug.show(RydshiftMirror.Str("filter"), filtered, RydshiftMirror.FilterIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_3.self)
+                            _ = try filtered.next()
+                            try crate.iterator_debug.show(RydshiftMirror.Str("filter stepped"), filtered, RydshiftMirror.FilterIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_3.self)
+                            let called_closure_9: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> = { (value_6: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
+                                return ((try RydshiftMirror.Integer<Swift.Int32>.rem(value_6, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (55 as Swift.UInt32), column: (30 as Swift.UInt32)))) == (0 as Swift.Int32)).thenSome(value_6)
+                            }
+                            let filtered_map: RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).filterMap(called_closure_9)
+                            var live_filtered_map: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.iterator_debug.show(RydshiftMirror.Str("filter_map"), filtered_map, RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_4.self)
+                                _ = try filtered_map.next()
+                                try crate.iterator_debug.show(RydshiftMirror.Str("filter_map stepped"), filtered_map, RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_4.self)
+                                let chars: RydshiftMirror.Chars = RydshiftMirror.Chars(RydshiftMirror.Str("a\u{e9}"))
+                                try crate.iterator_debug.show(RydshiftMirror.Str("chars"), chars, RydshiftMirror.Chars.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Chars>.self)
+                                _ = try chars.next()
+                                try crate.iterator_debug.show(RydshiftMirror.Str("chars stepped"), chars, RydshiftMirror.Chars.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Chars>.self)
+                                let bytes: RydshiftMirror.Elements<Swift.UInt8> = RydshiftMirror.Elements(RydshiftMirror.Str("a\u{e9}").bytes, .coercible)
+                                try crate.iterator_debug.show(RydshiftMirror.Str("bytes"), bytes, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.BytesDebug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.UInt8>>.self)
+                                _ = try bytes.next()
+                                try crate.iterator_debug.show(RydshiftMirror.Str("bytes stepped"), bytes, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.BytesDebug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.UInt8>>.self)
+                                let indices: RydshiftMirror.CharIndices = RydshiftMirror.CharIndices(RydshiftMirror.Str("a\u{e9}"))
+                                try crate.iterator_debug.show(RydshiftMirror.Str("indices"), indices, RydshiftMirror.CharIndices.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.CharIndices>.self)
+                                _ = try indices.next()
+                                try crate.iterator_debug.show(RydshiftMirror.Str("indices stepped"), indices, RydshiftMirror.CharIndices.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.CharIndices>.self)
+                                let enumerated: RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar> = RydshiftMirror.Chars(RydshiftMirror.Str("ab")).enumerate()
+                                var live_enumerated: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    try crate.iterator_debug.show(RydshiftMirror.Str("enumerate"), enumerated, RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>>.self, crate.iterator_debug.drop_glue_5.self)
+                                    _ = try enumerated.next()
+                                    try crate.iterator_debug.show(RydshiftMirror.Str("enumerate stepped"), enumerated, RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>>.self, crate.iterator_debug.drop_glue_5.self)
+                                    let called_closure_10: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_7: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                        return try RydshiftMirror.Integer<Swift.Int32>.mul(value_7, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (81 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                                    }
+                                    try crate.iterator_debug.show(RydshiftMirror.Str("enumerate map"), RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).map(called_closure_10).enumerate(), RydshiftMirror.TrustedDebug<RydshiftMirror.EnumerateIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>>>>.self, crate.iterator_debug.drop_glue_6.self)
+                                    do {
+                                        var temporary_2: Swift.Optional<RydshiftMirror.Elements<Swift.Int32>> = nil
+                                        do throws(RydshiftMirror.Panic) {
+                                            let value_8: RydshiftMirror.Str = RydshiftMirror.Str("array")
+                                            temporary_2 = .`some`(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)], .positional))
+                                            try crate.iterator_debug.show(value_8, temporary_2!, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.ArrayIntoIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.self, crate.iterator_debug.drop_glue_7.self)
+                                        } catch let panic_2 {
+                                            let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                if case .`some`(let dropped_2) = temporary_2 {
+                                                    temporary_2 = nil
+                                                    try dropped_2.drop()
+                                                }
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_11)
+                                            throw panic_2
+                                        }
+                                        if case .`some`(let dropped_2) = temporary_2 {
+                                            temporary_2 = nil
+                                            try dropped_2.drop()
+                                        }
+                                    }
+                                    try crate.iterator_debug.show(RydshiftMirror.Str("option"), RydshiftMirror.Elements(optional: Swift.Optional<Swift.Int32>.`some`((4 as Swift.Int32))), RydshiftMirror.Elements<Swift.Int32>.OptionIntoIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_8.self)
+                                    try crate.iterator_debug.show(RydshiftMirror.Str("option iter"), RydshiftMirror.Elements(optional: Swift.Optional<Swift.Int32>.`some`((4 as Swift.Int32))), RydshiftMirror.Elements<Swift.Int32>.OptionIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
+                                    try crate.iterator_debug.show(RydshiftMirror.Str("once"), RydshiftMirror.Iter<Swift.Int32>.once((5 as Swift.Int32)), RydshiftMirror.Elements<Swift.Int32>.OnceDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_9.self)
+                                    try crate.iterator_debug.show(RydshiftMirror.Str("empty"), RydshiftMirror.Iter<Swift.Int32>.empty(), RydshiftMirror.Elements<Swift.Int32>.EmptyDebug.self, crate.iterator_debug.drop_glue_10.self)
+                                    let taken: RydshiftMirror.TakeIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).take((2 as Swift.UInt))
+                                    var live_taken: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        try crate.iterator_debug.show(RydshiftMirror.Str("take"), taken, RydshiftMirror.TakeIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_11.self)
+                                        _ = try taken.next()
+                                        try crate.iterator_debug.show(RydshiftMirror.Str("take stepped"), taken, RydshiftMirror.TakeIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_11.self)
+                                        let skipped: RydshiftMirror.SkipIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).skip((2 as Swift.UInt))
+                                        var live_skipped: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            try crate.iterator_debug.show(RydshiftMirror.Str("skip"), skipped, RydshiftMirror.TrustedDebug<RydshiftMirror.SkipIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_12.self)
+                                            _ = try skipped.next()
+                                            try crate.iterator_debug.show(RydshiftMirror.Str("skip stepped"), skipped, RydshiftMirror.TrustedDebug<RydshiftMirror.SkipIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_12.self)
+                                            let called_closure_12: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_9: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                                return value_9 < (2 as Swift.Int32)
+                                            }
+                                            let take_while: RydshiftMirror.TakeWhileIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).takeWhile(called_closure_12)
+                                            var live_take_while: Swift.Bool = true
+                                            do throws(RydshiftMirror.Panic) {
+                                                try crate.iterator_debug.show(RydshiftMirror.Str("take_while"), take_while, RydshiftMirror.TakeWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_13.self)
+                                                _ = try take_while.next()
+                                                _ = try take_while.next()
+                                                try crate.iterator_debug.show(RydshiftMirror.Str("take_while stopped"), take_while, RydshiftMirror.TakeWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_13.self)
+                                                let called_closure_13: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_10: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                                    return value_10 < (2 as Swift.Int32)
+                                                }
+                                                let skip_while: RydshiftMirror.SkipWhileIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).skipWhile(called_closure_13)
+                                                var live_skip_while: Swift.Bool = true
+                                                do throws(RydshiftMirror.Panic) {
+                                                    try crate.iterator_debug.show(RydshiftMirror.Str("skip_while"), skip_while, RydshiftMirror.SkipWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_14.self)
+                                                    _ = try skip_while.next()
+                                                    try crate.iterator_debug.show(RydshiftMirror.Str("skip_while stepped"), skip_while, RydshiftMirror.SkipWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_14.self)
+                                                    let reversed: RydshiftMirror.RevIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).rev()
+                                                    var live_reversed: Swift.Bool = true
+                                                    do throws(RydshiftMirror.Panic) {
+                                                        try crate.iterator_debug.show(RydshiftMirror.Str("rev"), reversed, RydshiftMirror.RevIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_15.self)
+                                                        _ = try reversed.next()
+                                                        try crate.iterator_debug.show(RydshiftMirror.Str("rev stepped"), reversed, RydshiftMirror.RevIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_15.self)
+                                                        let step_by: RydshiftMirror.StepByIter<Swift.Int32> = try RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32)][...], .coercible).stepBy((2 as Swift.UInt))
+                                                        var live_step_by: Swift.Bool = true
+                                                        do throws(RydshiftMirror.Panic) {
+                                                            try crate.iterator_debug.show(RydshiftMirror.Str("step_by"), step_by, RydshiftMirror.StepByIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_16.self)
+                                                            _ = try step_by.next()
+                                                            try crate.iterator_debug.show(RydshiftMirror.Str("step_by stepped"), step_by, RydshiftMirror.StepByIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_16.self)
+                                                            try crate.iterator_debug.show(RydshiftMirror.Str("repeat"), RydshiftMirror.Iter<Swift.Int32>.`repeat`((8 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.Clone.self), RydshiftMirror.Repeat<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_17.self)
+                                                            let repeat_n: RydshiftMirror.RepeatN<Swift.Int32> = RydshiftMirror.Iter<Swift.Int32>.repeatN((9 as Swift.Int32), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.Int32>.Clone.self)
+                                                            var live_repeat_n: Swift.Bool = true
+                                                            do throws(RydshiftMirror.Panic) {
+                                                                try crate.iterator_debug.show(RydshiftMirror.Str("repeat_n"), repeat_n, RydshiftMirror.RepeatN<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_18.self)
+                                                                _ = try repeat_n.next()
+                                                                try crate.iterator_debug.show(RydshiftMirror.Str("repeat_n stepped"), repeat_n, RydshiftMirror.RepeatN<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_18.self)
+                                                                let called_closure_14: (Swift.Int32) throws(RydshiftMirror.Panic) -> () = { (ignored: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
+                                                                    return
+                                                                }
+                                                                try crate.iterator_debug.show(RydshiftMirror.Str("inspect"), RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).inspect(called_closure_14), RydshiftMirror.InspectIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_19.self)
+                                                                let zipped: RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32> = try RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).zip(RydshiftMirror.Elements([(3 as Swift.Int32), (4 as Swift.Int32)][...], .coercible))
+                                                                var live_zipped: Swift.Bool = true
+                                                                do throws(RydshiftMirror.Panic) {
+                                                                    try crate.iterator_debug.show(RydshiftMirror.Str("zip"), zipped, RydshiftMirror.TrustedDebug<RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.OpaqueDebug>.self, crate.iterator_debug.drop_glue_20.self)
+                                                                    _ = try zipped.next()
+                                                                    try crate.iterator_debug.show(RydshiftMirror.Str("zip stepped"), zipped, RydshiftMirror.TrustedDebug<RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.OpaqueDebug>.self, crate.iterator_debug.drop_glue_20.self)
+                                                                    let zipped_chars: RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32> = try RydshiftMirror.Chars(RydshiftMirror.Str("ab")).zip(RydshiftMirror.Elements([(3 as Swift.Int32), (4 as Swift.Int32)][...], .coercible))
+                                                                    var live_zipped_chars: Swift.Bool = true
+                                                                    do throws(RydshiftMirror.Panic) {
+                                                                        try crate.iterator_debug.show(RydshiftMirror.Str("zip of chars"), zipped_chars, RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_21.self)
+                                                                        _ = try zipped_chars.next()
+                                                                        try crate.iterator_debug.show(RydshiftMirror.Str("zip of chars stepped"), zipped_chars, RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_21.self)
+                                                                        do {
+                                                                            let value_12: RydshiftMirror.Str = RydshiftMirror.Str("zip of maps")
+                                                                            let called_closure_15: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_11: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                                                                return try RydshiftMirror.Integer<Swift.Int32>.add(value_11, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (139 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                                                                            }
+                                                                            let operand_3: Swift.Optional<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>> = .`some`(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).map(called_closure_15))
+                                                                            try crate.iterator_debug.show(value_12, try operand_3!.zip(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (2 as Swift.Int32))), RydshiftMirror.TrustedDebug<RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.OpaqueDebug>.self, crate.iterator_debug.drop_glue_22.self)
+                                                                        }
+                                                                        let chained: RydshiftMirror.ChainIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32)][...], .coercible).chain(RydshiftMirror.Elements([(2 as Swift.Int32)][...], .coercible))
+                                                                        var live_chained: Swift.Bool = true
+                                                                        do throws(RydshiftMirror.Panic) {
+                                                                            try crate.iterator_debug.show(RydshiftMirror.Str("chain"), chained, RydshiftMirror.ChainIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_23.self)
+                                                                            _ = try chained.next()
+                                                                            try crate.iterator_debug.show(RydshiftMirror.Str("chain first ended"), chained, RydshiftMirror.ChainIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_23.self)
+                                                                            _ = try chained.next()
+                                                                            _ = try chained.next()
+                                                                            try crate.iterator_debug.show(RydshiftMirror.Str("chain ended"), chained, RydshiftMirror.ChainIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>.self, crate.iterator_debug.drop_glue_23.self)
+                                                                            let peekable: RydshiftMirror.Peekable<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32)][...], .coercible).peekable()
+                                                                            var live_peekable: Swift.Bool = true
+                                                                            do throws(RydshiftMirror.Panic) {
+                                                                                try crate.iterator_debug.show(RydshiftMirror.Str("peekable"), peekable, RydshiftMirror.Peekable<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>, RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_24.self)
+                                                                                _ = try peekable.peek()
+                                                                                try crate.iterator_debug.show(RydshiftMirror.Str("peekable peeked"), peekable, RydshiftMirror.Peekable<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>, RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_24.self)
+                                                                                _ = try peekable.next()
+                                                                                _ = try peekable.next()
+                                                                                try crate.iterator_debug.show(RydshiftMirror.Str("peekable ended"), peekable, RydshiftMirror.Peekable<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>, RydshiftMirror.Integer<Swift.Int32>.Debug>.self, crate.iterator_debug.drop_glue_24.self)
+                                                                                let fused: RydshiftMirror.FuseIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32)][...], .coercible).fuseFused()
+                                                                                var live_fused: Swift.Bool = true
+                                                                                do throws(RydshiftMirror.Panic) {
+                                                                                    try crate.iterator_debug.show(RydshiftMirror.Str("fuse"), fused, RydshiftMirror.TrustedDebug<RydshiftMirror.FuseIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_25.self)
+                                                                                    _ = try fused.next()
+                                                                                    _ = try fused.next()
+                                                                                    try crate.iterator_debug.show(RydshiftMirror.Str("fuse ended"), fused, RydshiftMirror.TrustedDebug<RydshiftMirror.FuseIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_25.self)
+                                                                                    let copied: RydshiftMirror.CopiedIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).copied()
+                                                                                    var live_copied: Swift.Bool = true
+                                                                                    do throws(RydshiftMirror.Panic) {
+                                                                                        try crate.iterator_debug.show(RydshiftMirror.Str("copied"), copied, RydshiftMirror.TrustedDebug<RydshiftMirror.CopiedIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_26.self)
+                                                                                        _ = try copied.next()
+                                                                                        try crate.iterator_debug.show(RydshiftMirror.Str("copied stepped"), copied, RydshiftMirror.TrustedDebug<RydshiftMirror.CopiedIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, crate.iterator_debug.drop_glue_26.self)
+                                                                                        let strings: Swift.Array<RydshiftMirror.RustString> = [RydshiftMirror.RustString(RydshiftMirror.Str("one")), RydshiftMirror.RustString(RydshiftMirror.Str("two"))]
+                                                                                        let cloned: RydshiftMirror.ClonedIter<RydshiftMirror.RustString> = RydshiftMirror.Elements(strings[...], .coercible).cloned(RydshiftMirror.RustString.Clone.self)
+                                                                                        var live_cloned: Swift.Bool = true
+                                                                                        do throws(RydshiftMirror.Panic) {
+                                                                                            try crate.iterator_debug.show(RydshiftMirror.Str("cloned"), cloned, RydshiftMirror.TrustedDebug<RydshiftMirror.ClonedIter<RydshiftMirror.RustString>.Debug<RydshiftMirror.IterDebug<RydshiftMirror.RustString, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.RustString>.SliceIterDebug<RydshiftMirror.RustString.Debug>>>>>.self, crate.iterator_debug.drop_glue_27.self)
+                                                                                            do {
+                                                                                                let temporary_3: Swift.Optional<RydshiftMirror.RustString> = try cloned.next()
+                                                                                                _ = temporary_3
+                                                                                            }
+                                                                                            try crate.iterator_debug.show(RydshiftMirror.Str("cloned stepped"), cloned, RydshiftMirror.TrustedDebug<RydshiftMirror.ClonedIter<RydshiftMirror.RustString>.Debug<RydshiftMirror.IterDebug<RydshiftMirror.RustString, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.RustString>.SliceIterDebug<RydshiftMirror.RustString.Debug>>>>>.self, crate.iterator_debug.drop_glue_27.self)
+                                                                                            if RydshiftMirror.Live.holds(live_cloned) {
+                                                                                                live_cloned = false
+                                                                                                try cloned.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_copied) {
+                                                                                                live_copied = false
+                                                                                                try copied.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_fused) {
+                                                                                                live_fused = false
+                                                                                                try fused.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_peekable) {
+                                                                                                live_peekable = false
+                                                                                                try peekable.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_chained) {
+                                                                                                live_chained = false
+                                                                                                try chained.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_zipped_chars) {
+                                                                                                live_zipped_chars = false
+                                                                                                try zipped_chars.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_zipped) {
+                                                                                                live_zipped = false
+                                                                                                try zipped.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_repeat_n) {
+                                                                                                live_repeat_n = false
+                                                                                                try repeat_n.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_step_by) {
+                                                                                                live_step_by = false
+                                                                                                try step_by.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_reversed) {
+                                                                                                live_reversed = false
+                                                                                                try reversed.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_skip_while) {
+                                                                                                live_skip_while = false
+                                                                                                try skip_while.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_take_while) {
+                                                                                                live_take_while = false
+                                                                                                try take_while.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_skipped) {
+                                                                                                live_skipped = false
+                                                                                                try skipped.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_taken) {
+                                                                                                live_taken = false
+                                                                                                try taken.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_enumerated) {
+                                                                                                live_enumerated = false
+                                                                                                try enumerated.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_filtered_map) {
+                                                                                                live_filtered_map = false
+                                                                                                try filtered_map.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_filtered) {
+                                                                                                live_filtered = false
+                                                                                                try filtered.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_mapped) {
+                                                                                                live_mapped = false
+                                                                                                try mapped.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_pretty_owned) {
+                                                                                                live_pretty_owned = false
+                                                                                                try pretty_owned.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_owned) {
+                                                                                                live_owned = false
+                                                                                                try owned.drop()
+                                                                                            }
+                                                                                            return
+                                                                                        } catch let panic_3 {
+                                                                                            let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                                if RydshiftMirror.Live.holds(live_cloned) {
+                                                                                                    try cloned.drop()
+                                                                                                }
+                                                                                            }
+                                                                                            RydshiftMirror.Panics.unwinding(panic_3, called_closure_16)
+                                                                                            throw panic_3
+                                                                                        }
+                                                                                    } catch let panic_4 {
+                                                                                        let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                            if RydshiftMirror.Live.holds(live_copied) {
+                                                                                                try copied.drop()
+                                                                                            }
+                                                                                        }
+                                                                                        RydshiftMirror.Panics.unwinding(panic_4, called_closure_17)
+                                                                                        throw panic_4
+                                                                                    }
+                                                                                } catch let panic_5 {
+                                                                                    let called_closure_18: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                        if RydshiftMirror.Live.holds(live_fused) {
+                                                                                            try fused.drop()
+                                                                                        }
+                                                                                    }
+                                                                                    RydshiftMirror.Panics.unwinding(panic_5, called_closure_18)
+                                                                                    throw panic_5
+                                                                                }
+                                                                            } catch let panic_6 {
+                                                                                let called_closure_19: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                    if RydshiftMirror.Live.holds(live_peekable) {
+                                                                                        try peekable.drop()
+                                                                                    }
+                                                                                }
+                                                                                RydshiftMirror.Panics.unwinding(panic_6, called_closure_19)
+                                                                                throw panic_6
+                                                                            }
+                                                                        } catch let panic_7 {
+                                                                            let called_closure_20: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                if RydshiftMirror.Live.holds(live_chained) {
+                                                                                    try chained.drop()
+                                                                                }
+                                                                            }
+                                                                            RydshiftMirror.Panics.unwinding(panic_7, called_closure_20)
+                                                                            throw panic_7
+                                                                        }
+                                                                    } catch let panic_8 {
+                                                                        let called_closure_21: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                            if RydshiftMirror.Live.holds(live_zipped_chars) {
+                                                                                try zipped_chars.drop()
+                                                                            }
+                                                                        }
+                                                                        RydshiftMirror.Panics.unwinding(panic_8, called_closure_21)
+                                                                        throw panic_8
+                                                                    }
+                                                                } catch let panic_9 {
+                                                                    let called_closure_22: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                        if RydshiftMirror.Live.holds(live_zipped) {
+                                                                            try zipped.drop()
+                                                                        }
+                                                                    }
+                                                                    RydshiftMirror.Panics.unwinding(panic_9, called_closure_22)
+                                                                    throw panic_9
+                                                                }
+                                                            } catch let panic_10 {
+                                                                let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                    if RydshiftMirror.Live.holds(live_repeat_n) {
+                                                                        try repeat_n.drop()
+                                                                    }
+                                                                }
+                                                                RydshiftMirror.Panics.unwinding(panic_10, called_closure_23)
+                                                                throw panic_10
+                                                            }
+                                                        } catch let panic_11 {
+                                                            let called_closure_24: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                if RydshiftMirror.Live.holds(live_step_by) {
+                                                                    try step_by.drop()
+                                                                }
+                                                            }
+                                                            RydshiftMirror.Panics.unwinding(panic_11, called_closure_24)
+                                                            throw panic_11
+                                                        }
+                                                    } catch let panic_12 {
+                                                        let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                            if RydshiftMirror.Live.holds(live_reversed) {
+                                                                try reversed.drop()
+                                                            }
+                                                        }
+                                                        RydshiftMirror.Panics.unwinding(panic_12, called_closure_25)
+                                                        throw panic_12
+                                                    }
+                                                } catch let panic_13 {
+                                                    let called_closure_26: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                        if RydshiftMirror.Live.holds(live_skip_while) {
+                                                            try skip_while.drop()
+                                                        }
+                                                    }
+                                                    RydshiftMirror.Panics.unwinding(panic_13, called_closure_26)
+                                                    throw panic_13
+                                                }
+                                            } catch let panic_14 {
+                                                let called_closure_27: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                    if RydshiftMirror.Live.holds(live_take_while) {
+                                                        try take_while.drop()
+                                                    }
+                                                }
+                                                RydshiftMirror.Panics.unwinding(panic_14, called_closure_27)
+                                                throw panic_14
+                                            }
+                                        } catch let panic_15 {
+                                            let called_closure_28: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live_skipped) {
+                                                    try skipped.drop()
+                                                }
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_15, called_closure_28)
+                                            throw panic_15
+                                        }
+                                    } catch let panic_16 {
+                                        let called_closure_29: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_taken) {
+                                                try taken.drop()
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_16, called_closure_29)
+                                        throw panic_16
+                                    }
+                                } catch let panic_17 {
+                                    let called_closure_30: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_enumerated) {
+                                            try enumerated.drop()
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_17, called_closure_30)
+                                    throw panic_17
+                                }
+                            } catch let panic_18 {
+                                let called_closure_31: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_filtered_map) {
+                                        try filtered_map.drop()
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_18, called_closure_31)
+                                throw panic_18
+                            }
+                        } catch let panic_19 {
+                            let called_closure_32: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_filtered) {
+                                    try filtered.drop()
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_19, called_closure_32)
+                            throw panic_19
+                        }
+                    } catch let panic_20 {
+                        let called_closure_33: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_mapped) {
+                                try mapped.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_20, called_closure_33)
+                        throw panic_20
+                    }
+                } catch let panic_21 {
+                    let called_closure_34: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_pretty_owned) {
+                            try pretty_owned.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_21, called_closure_34)
+                    throw panic_21
+                }
+            } catch let panic_22 {
+                let called_closure_35: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_owned) {
+                        try owned.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_22, called_closure_35)
+                throw panic_22
             }
-            let pretty_owned: RydshiftMirror.Elements<RydshiftMirror.Str> = RydshiftMirror.Vec<RydshiftMirror.Str>(elements: [RydshiftMirror.Str("one"), RydshiftMirror.Str("two")], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.positional)
-            _ = try pretty_owned.next()
-            do {
-                var value_2: RydshiftMirror.Arguments
-                let temporary_1: crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>> = crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>(items: pretty_owned)
-                let args_2: RydshiftMirror.Tuple1<crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>>> = RydshiftMirror.Tuple1(temporary_1)
-                let value_3: crate.iterator_debug.Holder<RydshiftMirror.Elements<RydshiftMirror.Str>> = args_2._0
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try crate.iterator_debug.impl0<RydshiftMirror.Elements<RydshiftMirror.Str>, RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>, RydshiftMirror.Elements<RydshiftMirror.Str>.VecIntoIterDebug<RydshiftMirror.Str.Debug>, RydshiftMirror.NoGlue<RydshiftMirror.Elements<RydshiftMirror.Str>>>.fmt(value_3, formatter_1)
-                })]
-                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
-                try RydshiftMirror.Io.print(value_2)
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<RydshiftMirror.Str>
+
+            public static func drop(_ value: RydshiftMirror.Elements<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
             }
-            let mapped: RydshiftMirror.MapIter<Swift.Int32, Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).map({ (value_4: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(value_4, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (42 as Swift.UInt32), column: (51 as Swift.UInt32)))
-            })
-            try crate.iterator_debug.show(RydshiftMirror.Str("map"), mapped, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>>.self)
-            _ = try mapped.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("map stepped"), mapped, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("map chars"), RydshiftMirror.Chars(RydshiftMirror.Str("ab")).map({ (character: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar in
-                return character
-            }), RydshiftMirror.MapIter<Swift.Unicode.Scalar, Swift.Unicode.Scalar>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MapIter<Swift.Unicode.Scalar, Swift.Unicode.Scalar>>.self)
-            let filtered: RydshiftMirror.FilterIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).filter({ (value_5: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return value_5 > (1 as Swift.Int32)
-            })
-            try crate.iterator_debug.show(RydshiftMirror.Str("filter"), filtered, RydshiftMirror.FilterIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FilterIter<Swift.Int32>>.self)
-            _ = try filtered.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("filter stepped"), filtered, RydshiftMirror.FilterIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FilterIter<Swift.Int32>>.self)
-            let filtered_map: RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).filterMap({ (value_6: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
-                return ((try RydshiftMirror.Integer<Swift.Int32>.rem(value_6, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (55 as Swift.UInt32), column: (30 as Swift.UInt32)))) == (0 as Swift.Int32)).thenSome(value_6)
-            })
-            try crate.iterator_debug.show(RydshiftMirror.Str("filter_map"), filtered_map, RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>>.self)
-            _ = try filtered_map.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("filter_map stepped"), filtered_map, RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>>.self)
-            let chars: RydshiftMirror.Chars = RydshiftMirror.Chars(RydshiftMirror.Str("a\u{e9}"))
-            try crate.iterator_debug.show(RydshiftMirror.Str("chars"), chars, RydshiftMirror.Chars.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Chars>.self)
-            _ = try chars.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("chars stepped"), chars, RydshiftMirror.Chars.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Chars>.self)
-            let bytes: RydshiftMirror.Elements<Swift.UInt8> = RydshiftMirror.Elements(RydshiftMirror.Str("a\u{e9}").bytes, .coercible)
-            try crate.iterator_debug.show(RydshiftMirror.Str("bytes"), bytes, RydshiftMirror.Elements<Swift.UInt8>.BytesDebug.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.UInt8>>.self)
-            _ = try bytes.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("bytes stepped"), bytes, RydshiftMirror.Elements<Swift.UInt8>.BytesDebug.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.UInt8>>.self)
-            let indices: RydshiftMirror.CharIndices = RydshiftMirror.CharIndices(RydshiftMirror.Str("a\u{e9}"))
-            try crate.iterator_debug.show(RydshiftMirror.Str("indices"), indices, RydshiftMirror.CharIndices.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.CharIndices>.self)
-            _ = try indices.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("indices stepped"), indices, RydshiftMirror.CharIndices.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.CharIndices>.self)
-            let enumerated: RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar> = RydshiftMirror.Chars(RydshiftMirror.Str("ab")).enumerate()
-            try crate.iterator_debug.show(RydshiftMirror.Str("enumerate"), enumerated, RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>>.self)
-            _ = try enumerated.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("enumerate stepped"), enumerated, RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>>.self, RydshiftMirror.NoGlue<RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("enumerate map"), RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).map({ (value_7: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(value_7, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (81 as Swift.UInt32), column: (36 as Swift.UInt32)))
-            }).enumerate(), RydshiftMirror.EnumerateIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.EnumerateIter<Swift.Int32>>.self)
-            do {
-                let value_8 = RydshiftMirror.Str("array")
-                let temporary_2: RydshiftMirror.Elements<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)], .positional)
-                try crate.iterator_debug.show(value_8, temporary_2, RydshiftMirror.Elements<Swift.Int32>.ArrayIntoIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
             }
-            try crate.iterator_debug.show(RydshiftMirror.Str("option"), RydshiftMirror.Elements(optional: Swift.Optional<Swift.Int32>.`some`((4 as Swift.Int32))), RydshiftMirror.Elements<Swift.Int32>.OptionIntoIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("option iter"), RydshiftMirror.Elements(optional: Swift.Optional<Swift.Int32>.`some`((4 as Swift.Int32))), RydshiftMirror.Elements<Swift.Int32>.OptionIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("once"), RydshiftMirror.Iter<Swift.Int32>.once((5 as Swift.Int32)), RydshiftMirror.Elements<Swift.Int32>.OnceDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("empty"), RydshiftMirror.Iter<Swift.Int32>.empty(), RydshiftMirror.Elements<Swift.Int32>.EmptyDebug.self, RydshiftMirror.NoGlue<RydshiftMirror.Elements<Swift.Int32>>.self)
-            let taken: RydshiftMirror.TakeIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).take((2 as Swift.UInt))
-            try crate.iterator_debug.show(RydshiftMirror.Str("take"), taken, RydshiftMirror.TakeIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.TakeIter<Swift.Int32>>.self)
-            _ = try taken.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("take stepped"), taken, RydshiftMirror.TakeIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.TakeIter<Swift.Int32>>.self)
-            let skipped: RydshiftMirror.SkipIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).skip((2 as Swift.UInt))
-            try crate.iterator_debug.show(RydshiftMirror.Str("skip"), skipped, RydshiftMirror.SkipIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.SkipIter<Swift.Int32>>.self)
-            _ = try skipped.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("skip stepped"), skipped, RydshiftMirror.SkipIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.SkipIter<Swift.Int32>>.self)
-            let take_while: RydshiftMirror.TakeWhileIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).takeWhile({ (value_9: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return value_9 < (2 as Swift.Int32)
-            })
-            try crate.iterator_debug.show(RydshiftMirror.Str("take_while"), take_while, RydshiftMirror.TakeWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.TakeWhileIter<Swift.Int32>>.self)
-            _ = try take_while.next()
-            _ = try take_while.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("take_while stopped"), take_while, RydshiftMirror.TakeWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.TakeWhileIter<Swift.Int32>>.self)
-            let skip_while: RydshiftMirror.SkipWhileIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).skipWhile({ (value_10: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return value_10 < (2 as Swift.Int32)
-            })
-            try crate.iterator_debug.show(RydshiftMirror.Str("skip_while"), skip_while, RydshiftMirror.SkipWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.SkipWhileIter<Swift.Int32>>.self)
-            _ = try skip_while.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("skip_while stepped"), skip_while, RydshiftMirror.SkipWhileIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.SkipWhileIter<Swift.Int32>>.self)
-            let reversed: RydshiftMirror.RevIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], .coercible).rev()
-            try crate.iterator_debug.show(RydshiftMirror.Str("rev"), reversed, RydshiftMirror.RevIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RevIter<Swift.Int32>>.self)
-            _ = try reversed.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("rev stepped"), reversed, RydshiftMirror.RevIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RevIter<Swift.Int32>>.self)
-            let step_by: RydshiftMirror.StepByIter<Swift.Int32> = try RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32)][...], .coercible).stepBy((2 as Swift.UInt))
-            try crate.iterator_debug.show(RydshiftMirror.Str("step_by"), step_by, RydshiftMirror.StepByIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.StepByIter<Swift.Int32>>.self)
-            _ = try step_by.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("step_by stepped"), step_by, RydshiftMirror.StepByIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.StepByIter<Swift.Int32>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("repeat"), RydshiftMirror.Iter<Swift.Int32>.`repeat`((8 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.Clone.self), RydshiftMirror.Repeat<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Repeat<Swift.Int32>>.self)
-            let repeat_n: RydshiftMirror.RepeatN<Swift.Int32> = RydshiftMirror.Iter<Swift.Int32>.repeatN((9 as Swift.Int32), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.Int32>.Clone.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("repeat_n"), repeat_n, RydshiftMirror.RepeatN<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.RepeatN<Swift.Int32>>.self)
-            _ = try repeat_n.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("repeat_n stepped"), repeat_n, RydshiftMirror.RepeatN<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.RepeatN<Swift.Int32>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("inspect"), RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).inspect({ (_: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
-                return
-            }), RydshiftMirror.InspectIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.InspectIter<Swift.Int32>>.self)
-            let zipped: RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32> = try RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).zip(RydshiftMirror.Elements([(3 as Swift.Int32), (4 as Swift.Int32)][...], .coercible))
-            try crate.iterator_debug.show(RydshiftMirror.Str("zip"), zipped, RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.OpaqueDebug.self, RydshiftMirror.NoGlue<RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>>.self)
-            _ = try zipped.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("zip stepped"), zipped, RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.OpaqueDebug.self, RydshiftMirror.NoGlue<RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>>.self)
-            let zipped_chars: RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32> = try RydshiftMirror.Chars(RydshiftMirror.Str("ab")).zip(RydshiftMirror.Elements([(3 as Swift.Int32), (4 as Swift.Int32)][...], .coercible))
-            try crate.iterator_debug.show(RydshiftMirror.Str("zip of chars"), zipped_chars, RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>>.self)
-            _ = try zipped_chars.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("zip of chars stepped"), zipped_chars, RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.Chars.Debug>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>>.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("zip of maps"), try RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).map({ (value_11: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(value_11, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_debug.rs", line: (139 as Swift.UInt32), column: (36 as Swift.UInt32)))
-            }).zip(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (2 as Swift.Int32))), RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.OpaqueDebug.self, RydshiftMirror.NoGlue<RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>>.self)
-            let chained: RydshiftMirror.ChainIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32)][...], .coercible).chain(RydshiftMirror.Elements([(2 as Swift.Int32)][...], .coercible))
-            try crate.iterator_debug.show(RydshiftMirror.Str("chain"), chained, RydshiftMirror.ChainIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ChainIter<Swift.Int32>>.self)
-            _ = try chained.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("chain first ended"), chained, RydshiftMirror.ChainIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ChainIter<Swift.Int32>>.self)
-            _ = try chained.next()
-            _ = try chained.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("chain ended"), chained, RydshiftMirror.ChainIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>, RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ChainIter<Swift.Int32>>.self)
-            let peekable: RydshiftMirror.Peekable<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32)][...], .coercible).peekable()
-            try crate.iterator_debug.show(RydshiftMirror.Str("peekable"), peekable, RydshiftMirror.Peekable<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>, RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Peekable<Swift.Int32>>.self)
-            _ = try peekable.peek()
-            try crate.iterator_debug.show(RydshiftMirror.Str("peekable peeked"), peekable, RydshiftMirror.Peekable<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>, RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Peekable<Swift.Int32>>.self)
-            _ = try peekable.next()
-            _ = try peekable.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("peekable ended"), peekable, RydshiftMirror.Peekable<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>, RydshiftMirror.Integer<Swift.Int32>.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Peekable<Swift.Int32>>.self)
-            let fused: RydshiftMirror.FuseIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32)][...], .coercible).fuseFused()
-            try crate.iterator_debug.show(RydshiftMirror.Str("fuse"), fused, RydshiftMirror.FuseIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FuseIter<Swift.Int32>>.self)
-            _ = try fused.next()
-            _ = try fused.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("fuse ended"), fused, RydshiftMirror.FuseIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FuseIter<Swift.Int32>>.self)
-            let copied: RydshiftMirror.CopiedIter<Swift.Int32> = RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).copied()
-            try crate.iterator_debug.show(RydshiftMirror.Str("copied"), copied, RydshiftMirror.CopiedIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.CopiedIter<Swift.Int32>>.self)
-            _ = try copied.next()
-            try crate.iterator_debug.show(RydshiftMirror.Str("copied stepped"), copied, RydshiftMirror.CopiedIter<Swift.Int32>.Debug<RydshiftMirror.IterDebug<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.SliceIterDebug<RydshiftMirror.Integer<Swift.Int32>.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.CopiedIter<Swift.Int32>>.self)
-            let strings: Swift.Array<RydshiftMirror.RustString> = [RydshiftMirror.RustString(RydshiftMirror.Str("one")), RydshiftMirror.RustString(RydshiftMirror.Str("two"))]
-            let cloned: RydshiftMirror.ClonedIter<RydshiftMirror.RustString> = RydshiftMirror.Elements(strings[...], .coercible).cloned(RydshiftMirror.RustString.Clone.self)
-            try crate.iterator_debug.show(RydshiftMirror.Str("cloned"), cloned, RydshiftMirror.ClonedIter<RydshiftMirror.RustString>.Debug<RydshiftMirror.IterDebug<RydshiftMirror.RustString, RydshiftMirror.Elements<RydshiftMirror.RustString>.SliceIterDebug<RydshiftMirror.RustString.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ClonedIter<RydshiftMirror.RustString>>.self)
-            do {
-                let temporary_3: Swift.Optional<RydshiftMirror.RustString> = try cloned.next()
-                _ = temporary_3
+        }
+
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.MapIter<Swift.Unicode.Scalar, Swift.Unicode.Scalar>
+
+            public static func drop(_ value: RydshiftMirror.MapIter<Swift.Unicode.Scalar, Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
             }
-            try crate.iterator_debug.show(RydshiftMirror.Str("cloned stepped"), cloned, RydshiftMirror.ClonedIter<RydshiftMirror.RustString>.Debug<RydshiftMirror.IterDebug<RydshiftMirror.RustString, RydshiftMirror.Elements<RydshiftMirror.RustString>.SliceIterDebug<RydshiftMirror.RustString.Debug>>>.self, RydshiftMirror.NoGlue<RydshiftMirror.ClonedIter<RydshiftMirror.RustString>>.self)
-            return
+        }
+
+        public enum drop_glue_3: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.FilterIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.FilterIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_4: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.FilterMapIter<Swift.Int32, Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_5: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>
+
+            public static func drop(_ value: RydshiftMirror.EnumerateIter<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_6: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.EnumerateIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.EnumerateIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_7: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Elements<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_8: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Elements<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_9: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Elements<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_10: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Elements<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_11: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.TakeIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.TakeIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_12: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.SkipIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.SkipIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_13: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.TakeWhileIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.TakeWhileIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_14: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.SkipWhileIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.SkipWhileIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_15: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.RevIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.RevIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_16: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.StepByIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.StepByIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_17: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Repeat<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Repeat<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_18: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.RepeatN<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.RepeatN<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_19: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.InspectIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.InspectIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_20: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_21: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.ZipIter<Swift.Unicode.Scalar, Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_22: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_23: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.ChainIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.ChainIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_24: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Peekable<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.Peekable<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_25: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.FuseIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.FuseIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_26: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.CopiedIter<Swift.Int32>
+
+            public static func drop(_ value: RydshiftMirror.CopiedIter<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_27: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.ClonedIter<RydshiftMirror.RustString>
+
+            public static func drop(_ value: RydshiftMirror.ClonedIter<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
         }
     }
 }

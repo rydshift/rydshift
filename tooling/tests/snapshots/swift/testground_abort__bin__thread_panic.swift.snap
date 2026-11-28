@@ -25,9 +25,10 @@ public enum crate {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
                 let value_1: RydshiftMirror.Str = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                     return RydshiftMirror.Str.Display.fmt(value_1, formatter)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 RydshiftMirror.Io.print(value)
             }
@@ -40,9 +41,10 @@ public enum crate {
         var live__guard: Swift.Bool = true
         do {
             RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("starting\n")))
-            let worker: RydshiftMirror.JoinHandle<Swift.UInt32> = RydshiftMirror.Threads.spawn({ () -> Swift.UInt32 in
+            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
                 RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the worker gave up")), at: RydshiftMirror.Location(file: "src/bin/thread_panic.rs", line: (17 as Swift.UInt32), column: (49 as Swift.UInt32)))
-            }, drop: nil)
+            }
+            let worker: RydshiftMirror.JoinHandle<Swift.UInt32> = RydshiftMirror.Threads.spawn(called_closure_0, drop: nil)
             var live_worker: Swift.Bool = true
             do {
                 do {
@@ -55,9 +57,10 @@ public enum crate {
                     }
                     let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(value_1.unwrapOr((7 as Swift.UInt32)))
                     let value_2: Swift.UInt32 = args._0
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                    let called_closure_1: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                         return RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
-                    })]
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("never printed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     RydshiftMirror.Io.print(value)
                 }
@@ -82,8 +85,9 @@ enum RydshiftMain {
     public static func main() -> () {
         RydshiftMirror.StdLocations.set(crate._stdLocations)
         RydshiftMirror.Panics.abortOnPanic()
-        RydshiftMirror.Process.runReporting({ () -> () in
+        let called_closure_0: () -> () = { () -> () in
             return crate.main()
-        }, RydshiftMirror.Process.reportUnit)
+        }
+        RydshiftMirror.Process.runReporting(called_closure_0, RydshiftMirror.Process.reportUnit)
     }
 }

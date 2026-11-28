@@ -57,7 +57,7 @@ export function grown(circle: Circle, by: number): Circle {
 		}
 	}).encode(call, circle);
 	Island.u32.encode(call, by);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:216", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:225", call);
 	const value4 = Island.of<Circle>({
 		encode: (writer4, value5) => {
 			Island.of<Point>({
@@ -131,7 +131,7 @@ export function radius(circle: Circle): number {
 			};
 		}
 	}).encode(call, circle);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:217", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:226", call);
 	const value4 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value4;

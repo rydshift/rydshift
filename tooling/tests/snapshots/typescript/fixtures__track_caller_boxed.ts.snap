@@ -4,6 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Fmt, Closure, print, unwinding, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 function boxedOf<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): {
@@ -24,7 +25,7 @@ function boxedOf<F extends {
 			{
 				let unwound = false;
 				try {
-					boxed(1, Location.std().library.fnCall, Location.std().library.fnCall);
+					boxed(1, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 					live2 = false;
 					v = boxed;
 				} catch (thrown) {
@@ -71,7 +72,7 @@ function calledThrough<F extends {
 	const object_: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"] = function_;
-	object_(2, Location.std().library.fnCall, Location.std().library.fnCall);
+	object_(2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 	return;
 }
 export function main(): undefined {
@@ -115,7 +116,7 @@ export function main(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			boxed(3, Location.std().library.fnCall, Location.std().library.fnCall);
+			boxed(3, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 			let tmp!: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"] | undefined;
@@ -136,7 +137,7 @@ export function main(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					tmp = t;
-					t(4, Location.std().library.fnCall, Location.std().library.fnCall);
+					t(4, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -190,7 +191,7 @@ export function main(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					tmp2 = t2;
-					t2(5, Location.std().library.fnCall, Location.std().library.fnCall);
+					t2(5, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I32, Isize, U8, U16, U128, Str, RustString, Fmt, Formatter, print, Cmp, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, ParseIntError, Location } from "@rydshift/mirror";
+import { I8, I32, U8, U16, U128, Str, RustString, Fmt, Formatter, print, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, ParseIntError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/try_operator.rs", 20, 8);
 const panicSite1 = Location.at("fixtures/src/try_operator.rs", 25, 8);
@@ -36,10 +36,7 @@ export function eq(self: MyError, other: MyError): boolean {
 	const enum_: MyError = self;
 	const s: number | bigint = enum_ === "Parse" ? 0 : 1;
 	const enum_2: MyError = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Parse" ? 0 : 1);
+	return s === (enum_2 === "Parse" ? 0 : 1);
 }
 export function from(_error: ParseIntError): MyError {
 	return ("Parse" satisfies MyError) as MyError;
@@ -52,7 +49,7 @@ export function parsePlusOne(source: string): Result<number, ParseIntError> {
 	if (!try_.ok) {
 		return err(try_.error);
 	}
-	return ok(I32.Add.add(try_.value, 1, panicSite0));
+	return ok(I32.add(try_.value, 1, panicSite0));
 }
 export function parseInLet(source: string): Result<number, ParseIntError> {
 	const try_: Result<number, ParseIntError> = I32.fromStr(source);
@@ -60,13 +57,13 @@ export function parseInLet(source: string): Result<number, ParseIntError> {
 		return err(try_.error);
 	}
 	const value: number = try_.value;
-	return ok(I32.Mul.mul(value, 2, panicSite1));
+	return ok(I32.mul(value, 2, panicSite1));
 }
 export type Number_ = {
 	0: number;
 };
 export const Number_ = { doubled: function(self: Number_): number {
-	return I32.Mul.mul(self[0], 2, panicSite2);
+	return I32.mul(self[0], 2, panicSite2);
 } };
 export function fmt2(self: Number_, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Number", [self[0]], [I32.Debug]);
@@ -86,7 +83,7 @@ export function chained(source: string): Result<number, ParseIntError> {
 	return ok(Number_.doubled(try_.value));
 }
 export function check(value: number): Result<undefined, string> {
-	if (Cmp.ge(I32.PartialOrd, value, 0)) {
+	if (value >= 0) {
 		return ok(void 0);
 	} else {
 		return err("negative");
@@ -98,7 +95,7 @@ export function statementTry(value: number): Result<number, string> {
 		return err(try_.error);
 	}
 	try_.value;
-	return ok(I32.Add.add(value, 10, panicSite3));
+	return ok(I32.add(value, 10, panicSite3));
 }
 export function optionHalf(value: Option<number>): Option<number> {
 	const try_: Option<number> = value;
@@ -158,7 +155,7 @@ export function converted(source: string): Result<number, MyError> {
 		return err(impl3.from(try_.error));
 	}
 	const value: number = try_.value;
-	if (Cmp.lt(I32.PartialOrd, value, 0)) {
+	if (value < 0) {
 		return err(("Negative" satisfies MyError) as MyError);
 	} else {
 		return ok(value);
@@ -221,7 +218,7 @@ export function twoMapped(left: string, right: string): Result<number, RustStrin
 		return err(try_2.error);
 	}
 	const second: number = try_2.value;
-	return ok(I32.Add.add(first, second, panicSite7));
+	return ok(I32.add(first, second, panicSite7));
 }
 export function nestedExpression(source: string): Result<number, ParseIntError> {
 	let v!: number;
@@ -230,8 +227,8 @@ export function nestedExpression(source: string): Result<number, ParseIntError> 
 		return err(try_.error);
 	}
 	const parsed: number = try_.value;
-	v = I32.Add.add(parsed, 1, panicSite8);
-	return ok(I32.Mul.mul(3, v, panicSite9));
+	v = I32.add(parsed, 1, panicSite8);
+	return ok(I32.mul(3, v, panicSite9));
 }
 export function main(): undefined {
 	loop: for (const item of [

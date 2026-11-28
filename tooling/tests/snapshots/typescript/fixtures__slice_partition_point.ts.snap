@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, Discriminant } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export function main(): undefined {
 	const values: number[] = [
@@ -24,7 +24,7 @@ export function main(): undefined {
 	}) satisfies number[];
 	const point: number | bigint = IntegerCrossing.wideHybrid(Vec.partitionPoint(values, (value: number): boolean => {
 		Vec.push(compared, value);
-		return Cmp.lt(I32.PartialOrd, value, 4);
+		return value < 4;
 	}));
 	let v!: Arguments;
 	const args: [number | bigint, number[]] = [point, compared] satisfies [number | bigint, number[]];

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, unwinding, Result, Tuple, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Bool, RustString, Fmt, print, Vec, unwinding, Result, Tuple, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/operand_order_places.rs", 11, 16);
 const panicSite1 = Location.at("fixtures/src/operand_order_places.rs", 16, 29);
@@ -146,7 +146,7 @@ type Pair = {
 	second: number;
 };
 function sum3(first: number, second: number, third: number): number {
-	return U32.Add.add(U32.Add.add(first, second, panicSite4), third, panicSite4);
+	return U32.add(U32.add(first, second, panicSite4), third, panicSite4);
 }
 export function main(): undefined {
 	const log: Log = { 0: RefCell.new(Vec.made(Vec.new(), {
@@ -262,7 +262,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const total: number = I32.Add.add(Log.note<number>(log, "left", 1), I32.Mul.mul(Log.note<number>(log, "right", 2), Log.note<number>(log, "factor", 3), panicSite8), panicSite9);
+	const total: number = I32.add(Log.note<number>(log, "left", 1), I32.mul(Log.note<number>(log, "right", 2), Log.note<number>(log, "factor", 3), panicSite8), panicSite9);
 	let v4!: Arguments;
 	const args7: [RustString, number] = [Log.take(log), total] satisfies [RustString, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
@@ -447,7 +447,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const compared: boolean = Cmp.lt(I32.PartialOrd, Log.note<number>(log, "lhs", 2), Log.note<number>(log, "rhs", 3)) && Log.note<boolean>(log, "and", true);
+	const compared: boolean = Log.note<number>(log, "lhs", 2) < Log.note<number>(log, "rhs", 3) && Log.note<boolean>(log, "and", true);
 	let v9!: Arguments;
 	const args17: [RustString, boolean] = [Log.take(log), compared] satisfies [RustString, boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];

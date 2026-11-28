@@ -53,8 +53,37 @@ function dropGlue0<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue1<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue2<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -95,8 +124,8 @@ export function eqBy<
 	F extends {
 		"call"(arg0: number, arg1: Associated1, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"],
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Reached, other: I, eq2: F, dictionary2: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -262,8 +291,8 @@ export function partialCmpBy<
 	F extends {
 		"call"(arg0: number, arg1: Associated1, caller0?: Location, traitCaller?: Location): Option<OrderingType>;
 	}["call"],
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Reached, other: I, partialCmp: F, dictionary2: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -354,14 +383,14 @@ export function partialCmpBy<
 									unwound2 = true;
 									unwinding(thrown2, () => {
 										if (live3) {
-											dropGlue0(held, dictionary2.Item_drop);
+											dropGlue1(held, dictionary2.Item_drop);
 										}
 									});
 									throw thrown2;
 								} finally {
 									if (!unwound2) {
 										if (live3) {
-											dropGlue0(held, dictionary2.Item_drop);
+											dropGlue1(held, dictionary2.Item_drop);
 										}
 									}
 								}
@@ -429,8 +458,8 @@ export function cmpBy<
 	F extends {
 		"call"(arg0: number, arg1: Associated1, caller0?: Location, traitCaller?: Location): OrderingType;
 	}["call"],
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Reached, other: I, cmp: F, dictionary2: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -524,14 +553,14 @@ export function cmpBy<
 									unwound2 = true;
 									unwinding(thrown2, () => {
 										if (live3) {
-											dropGlue0(held, dictionary2.Item_drop);
+											dropGlue2(held, dictionary2.Item_drop);
 										}
 									});
 									throw thrown2;
 								} finally {
 									if (!unwound2) {
 										if (live3) {
-											dropGlue0(held, dictionary2.Item_drop);
+											dropGlue2(held, dictionary2.Item_drop);
 										}
 									}
 								}
@@ -709,7 +738,7 @@ export function reachedBack<
 		"call"(caller0?: Location, traitCaller?: Location): I;
 	}["call"]
 >(make: Parameter1, dictionary2: {
-	readonly nextBack: (iterator: I) => Option<number>;
+	"nextBack"(iterator: I): Option<number>;
 }, dictionary3: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -867,8 +896,8 @@ export function advanceBy2(self: Tracked, n: number | bigint, caller0: Location)
 }
 export function eq<
 	I,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Tracked, _other: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -974,7 +1003,7 @@ export function advanceBackBy2(self: Tracked, n: number | bigint, caller0: Locat
 }
 export function advanced<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1020,9 +1049,9 @@ export function advanced<
 }
 export function advancedBack<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<Associated0>;
+	"nextBack"(iterator: I): Option<Associated0>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -3388,8 +3417,8 @@ export const impl0 = {
 		F extends {
 			"call"(arg0: number, arg1: Associated1, caller0?: Location, traitCaller?: Location): boolean;
 		}["call"],
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Reached, arg1: I, arg2: F, dictionary3: {
 		readonly intoIter: (value: I) => Associated0;
 		readonly intoIter_0: {
@@ -3425,8 +3454,8 @@ export const impl0 = {
 		F extends {
 			"call"(arg0: number, arg1: Associated1, caller0?: Location, traitCaller?: Location): Option<OrderingType>;
 		}["call"],
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Reached, arg1: I, arg2: F, dictionary3: {
 		readonly intoIter: (value: I) => Associated0;
 		readonly intoIter_0: {
@@ -3462,8 +3491,8 @@ export const impl0 = {
 		F extends {
 			"call"(arg0: number, arg1: Associated1, caller0?: Location, traitCaller?: Location): OrderingType;
 		}["call"],
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Reached, arg1: I, arg2: F, dictionary3: {
 		readonly intoIter: (value: I) => Associated0;
 		readonly intoIter_0: {
@@ -3522,8 +3551,8 @@ export const impl2 = {
 	},
 	eq: <
 		I,
-		Associated0,
-		Associated1
+		Associated0 = unknown,
+		Associated1 = unknown
 	>(arg0: Tracked, arg1: I, dictionary1: {
 		readonly intoIter: (value: I) => Associated0;
 		readonly intoIter_0: {

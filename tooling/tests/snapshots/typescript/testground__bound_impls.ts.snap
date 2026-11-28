@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Result, Tuple, Unit, Range, ref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, TryFromSliceError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
+import { Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, ok, panicLiteral, unwinding, Option, Result, Tuple, Unit, Range, ref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Never, TryFromSliceError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, RandomState, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/bound_impls.rs", 14, 5);
 const panicSite1 = Location.at("tooling/testground/src/bound_impls.rs", 18, 12);
@@ -18,9 +18,10 @@ const panicSite8 = Location.at("tooling/testground/src/bound_impls.rs", 88, 17);
 const panicSite9 = Location.at("tooling/testground/src/bound_impls.rs", 94, 53);
 const panicSite10 = Location.at("tooling/testground/src/bound_impls.rs", 95, 63);
 const panicSite11 = Location.at("tooling/testground/src/bound_impls.rs", 96, 54);
-const panicSite12 = Location.at("tooling/testground/src/bound_impls.rs", 118, 56);
-const panicSite13 = Location.at("tooling/testground/src/bound_impls.rs", 166, 20);
-const panicSite14 = Location.at("tooling/testground/src/bound_impls.rs", 174, 46);
+const stdSite2 = Location.librarySite("library/core/src/convert/mod.rs", 822, 12);
+const panicSite12 = Location.at("tooling/testground/src/bound_impls.rs", 137, 56);
+const panicSite13 = Location.at("tooling/testground/src/bound_impls.rs", 185, 20);
+const panicSite14 = Location.at("tooling/testground/src/bound_impls.rs", 193, 46);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -129,7 +130,7 @@ function converted<
 function tried<
 	S,
 	T,
-	Associated0
+	Associated0 = unknown
 >(source: S, dictionary2: {
 	readonly tryFrom: (value: S, at?: Location) => Result<T, Associated0>;
 }, drop0?: (value: S) => void, drop1?: (value: T) => void): Result<T, Associated0> {
@@ -163,7 +164,7 @@ function tried<
 function sorted<
 	T,
 	Parameter1,
-	Associated0
+	Associated0 = unknown
 >(values: Parameter1, dictionary2: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary3: {
@@ -1510,6 +1511,107 @@ function boundConversions(): undefined {
 		}
 	}
 }
+function triedByInto(): undefined {
+	const text: Result<RustString, never> = { tryFrom: (value: string) => {
+		return ok({ into: (value: string, at?: Location) => {
+			return RustString.from(value);
+		} }.into(value, Location.stdAt(stdSite2)));
+	} }.tryFrom("tried");
+	const itself: Result<number[], never> = ok({ into: (value: number[], at?: Location) => {
+		return value;
+	} }.into(Vec.made([1, 2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Location.stdAt(stdSite2)));
+	const boxedText: Result<string, never> = { tryFrom: (value: RustString) => {
+		return ok({ into: (value: RustString, at?: Location) => {
+			return value.text;
+		} }.into(value, Location.stdAt(stdSite2)));
+	} }.tryFrom(RustString.from("boxed"));
+	const iterator: Result<ArrayIter<number>, never> = ok({ into: (value: ArrayIter<number>, at?: Location) => {
+		return value;
+	} }.into(Vec.intoIter<number>(Vec.made([3, 4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), Location.stdAt(stdSite2)));
+	let v!: Arguments;
+	const args: [Result<number, never>, Result<RustString, never>, Result<number[], never>, Result<string, never>] = [
+		Result.map(iterator, pointed$[crate]_28827),
+		text,
+		itself,
+		boxedText
+	] satisfies [Result<number, never>, Result<RustString, never>, Result<number[], never>, Result<string, never>];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], Result.Debug(RustString.Debug, Never.Debug).fmt),
+		Fmt.arg(args[2], Result.Debug(Vec.Debug(U8.Debug), Never.Debug).fmt),
+		Fmt.arg(args[3], Result.Debug(Str.Debug, Never.Debug).fmt),
+		Fmt.arg(args[0], Result.Debug(U8.Debug, Never.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
 function gathered<
 	C,
 	A
@@ -2387,7 +2489,7 @@ function gatheredWrappers(): undefined {
 }
 function shown<
 	D,
-	Associated0
+	Associated0 = unknown
 >(value: D, dictionary1: {
 	"deref"(value: D): Associated0;
 } & {
@@ -2765,7 +2867,14 @@ function boundViews(): undefined {
 }
 export function main(): undefined {
 	boundConversions();
+	triedByInto();
 	gatheredWrappers();
 	boundViews();
 	return;
 }
+const pointed$[crate]_28827: {
+	"call"(arg0: ArrayIter<number>, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0_: ArrayIter<number>): number => {
+	return Iter.sum(argument0_, U8);
+};
+Island.registerValue("[crate]:28827", pointed$[crate]_28827);

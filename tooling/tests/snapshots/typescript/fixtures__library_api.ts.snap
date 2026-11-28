@@ -8,9 +8,11 @@ const panicSite0 = Location.at("fixtures/src/library_api.rs", 22, 9);
 const panicSite1 = Location.at("fixtures/src/library_api.rs", 43, 39);
 const panicSite2 = Location.at("fixtures/src/library_api.rs", 50, 41);
 const panicSite3 = Location.at("fixtures/src/library_api.rs", 51, 36);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite4 = Location.at("fixtures/src/library_api.rs", 87, 10);
 const panicSite5 = Location.at("fixtures/src/library_api.rs", 88, 5);
 const panicSite6 = Location.at("fixtures/src/library_api.rs", 103, 14);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite7 = Location.at("fixtures/src/library_api.rs", 103, 5);
 const panicSite8 = Location.at("fixtures/src/library_api.rs", 117, 13);
 const panicSite9 = Location.at("fixtures/src/library_api.rs", 131, 42);
@@ -58,7 +60,7 @@ export const Point = {
 		} satisfies Point;
 	},
 	manhattan: function(self: Point): number {
-		return I32.Add.add(I32.abs(self.x), I32.abs(self.y), panicSite0);
+		return I32.add(I32.abs(self.x), I32.abs(self.y), panicSite0);
 	}
 };
 export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
@@ -71,13 +73,7 @@ export function clone(self: Point): Point {
 	} satisfies Point;
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 export function fmt2(self: Point, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -156,10 +152,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Circle" ? 0 : enum_.tag === "Square" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Circle" ? 0 : enum_2.tag === "Square" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Circle" ? 0 : enum_2.tag === "Square" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -246,9 +239,9 @@ export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:188495:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
-			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
@@ -376,14 +369,14 @@ export function visit(): number {
 }
 export function produceAll<
 	T,
-	Associated0
+	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: {
 	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:188592:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
-			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
+			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
@@ -395,7 +388,7 @@ export function applyTwice<F extends {
 	{
 		let unwound = false;
 		try {
-			return function_(function_(value, panicSite6, Location.std().library.fnCall), panicSite7, Location.std().library.fnCall);
+			return function_(function_(value, panicSite6, Location.stdAt(stdSite1)), panicSite7, Location.stdAt(stdSite1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -417,10 +410,7 @@ export type Countdown = {
 	from: number;
 };
 export function next(self: Countdown): Option<number> {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.from, 0)) {
+	if (self.from === 0) {
 		return null;
 	} else {
 		self.from = U32.sub(self.from, 1, panicSite8);
@@ -558,7 +548,7 @@ export function main(): undefined {
 			const args9: [number] = [applyTwice<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"]>((value: number): number => {
-				return U32.Mul.mul(value, 3, panicSite10);
+				return U32.mul(value, 3, panicSite10);
 			}, 2)] satisfies [number];
 			const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 			v5 = Fmt.compose(["", "\n"], args10, [{
@@ -662,9 +652,9 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:188495:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
-			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
@@ -697,28 +687,28 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 		}
 	], Isize.Debug, Isize.Hash)
 });
-Island.registerMaker("values:[crate]:3828", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+Island.registerMaker("values:[crate]:5509", function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"area"(arg0: T, caller0?: Location): number;
 	"describe"(arg0: T, caller0?: Location): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:148109:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:188495:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
-			return dictionary1.area(argument0, Location.std().library.fnMutCallMut);
+			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
 	}["call"]];
 } as never);
-Island.registerMaker("values:[crate]:3839", function<
+Island.registerMaker("values:[crate]:5520", function<
 	T,
-	Associated0
+	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: {
 	"produce"(arg0: T, caller0?: Location): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:148206:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:188592:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
-			return dictionary1.produce(argument0, Location.std().library.fnMutCallMut);
+			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;

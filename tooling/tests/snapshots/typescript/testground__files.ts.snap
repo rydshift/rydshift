@@ -1909,7 +1909,7 @@ function buffered(base2: number[]): undefined {
 			}
 			live = false;
 			dropGlue3(writer);
-			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$[crate]_62127), void 0, {
+			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$[crate]_99168), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2067,9 +2067,9 @@ export function main(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_62127: {
+const pointed$[crate]_99168: {
 	"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Result<RustString, IoError>, caller0: Location, traitCaller: Location): RustString => {
 	return Result.unwrap(argument0_, Io.Debug, Location.stdAt(stdSite0));
 };
-Island.registerValue("[crate]:62127", pointed$[crate]_62127);
+Island.registerValue("[crate]:99168", pointed$[crate]_99168);

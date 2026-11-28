@@ -1,0 +1,233 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum track_caller_closures {
+        public static func through_fn(_ function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, ()>) throws(RydshiftMirror.Panic) -> () {
+            var live_function: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, ()>> = .`some`(function)
+                    try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_closures.rs", line: (8 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                }
+                if RydshiftMirror.Live.holds(live_function) {
+                    live_function = false
+                    try function.drop()
+                }
+                return
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_function) {
+                        try function.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func through_fn_mut(_ function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, ()>) throws(RydshiftMirror.Panic) -> () {
+            var live_function: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, ()>> = .`some`(function)
+                    try operand!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_closures.rs", line: (12 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                }
+                if RydshiftMirror.Live.holds(live_function) {
+                    live_function = false
+                    try function.drop()
+                }
+                return
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_function) {
+                        try function.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func answered() throws(RydshiftMirror.Panic) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+            return { (value: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                do {
+                    var value_1: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Location, Swift.UInt8) = (caller, value)
+                    let value_2: Swift.UInt8 = args.1
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                    }
+                    let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_3: RydshiftMirror.Location = args.0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Location.Display>.fmt(value_3, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1)]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("answered "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_1)
+                }
+                return
+            }
+        }
+
+        public struct Holder<F> {
+            public var held: F
+
+            public init(held: F) {
+                self.held = held
+            }
+
+            public static func _drop<DropF: RydshiftMirror.DropGlue>(_ value: Self, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> () where DropF.Value == F {
+                try DropF.drop(value.held)
+            }
+        }
+
+        public enum Held<F> {
+            case Function(F)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Function = self {
+                        return (0 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Function = self {
+                        return (0 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Function_0: F {
+                get {
+                    if case .Function(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Function(_) = self {
+                        self = .Function(newValue)
+                    }
+                }
+            }
+
+            public static func _drop<DropF: RydshiftMirror.DropGlue>(_ value: Self, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> () where DropF.Value == F {
+                if case .Function(let field0) = value {
+                    try DropF.drop(field0)
+                }
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let tracked: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (value: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                do {
+                    var value_1: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Location, Swift.UInt8) = (caller, value)
+                    let value_2: Swift.UInt8 = args.1
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter)
+                    }
+                    let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_3: RydshiftMirror.Location = args.0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Location.Display>.fmt(value_3, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1)]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("tracked "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_1)
+                }
+                return
+            }
+            try crate.track_caller_closures.through_fn(RydshiftMirror.Owning(tracked, drop: nil))
+            try crate.track_caller_closures.through_fn_mut(RydshiftMirror.Owning(tracked, drop: nil))
+            let value_5 = RydshiftMirror.Owning(tracked, drop: nil)
+            let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> () = { (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> () in
+                return try value_5.call(argument, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+            }
+            let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                try value_5.drop()
+            }
+            let boxed: RydshiftMirror.Owning<Swift.UInt8, ()> = RydshiftMirror.Owning(called_closure_0, drop: called_closure_1)
+            var live_boxed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, ()>> = .`some`(boxed)
+                    try operand!.call((3 as Swift.UInt8))
+                }
+                do {
+                    let temporary: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = try crate.track_caller_closures.answered()
+                    let value_6 = temporary
+                    try value_6((4 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_closures.rs", line: (35 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                }
+                let holder: crate.track_caller_closures.Holder<(Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> ()> = crate.track_caller_closures.Holder<(Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> ()>(held: tracked)
+                do {
+                    let value_7 = holder.held
+                    try value_7((5 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_closures.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                }
+                let value_8: crate.track_caller_closures.Held<(Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> ()> = crate.track_caller_closures.Held<(Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> ()>.Function(tracked)
+                let function: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = value_8._Function_0
+                do {
+                    let value_9 = function
+                    try value_9((6 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_closures.rs", line: (39 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                }
+                if RydshiftMirror.Live.holds(live_boxed) {
+                    live_boxed = false
+                    try boxed.drop()
+                }
+                return
+            } catch let panic {
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_boxed) {
+                        try boxed.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                throw panic
+            }
+        }
+
+        public static func panic_case_track_caller_map() throws(RydshiftMirror.Panic) -> () {
+            let tracked: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (value: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                if value == (1 as Swift.UInt8) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tracked map")), at: caller)
+                }
+                return value
+            }
+            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt8>>
+            var temporary: Swift.Optional<RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt8>> = nil
+            do throws(RydshiftMirror.Panic) {
+                operand = .`some`(RydshiftMirror.Elements([(1 as Swift.UInt8)], .positional))
+                let value_1 = operand!
+                let value_2 = tracked
+                let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                    return try value_2(argument, RydshiftMirror.StdLocations.current.iterators.mapClosureCall, RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                }
+                temporary = .`some`(value_1.map(called_closure_0))
+                _ = try temporary!.next()
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try dropped.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+            if case .`some`(let dropped) = temporary {
+                temporary = nil
+                try dropped.drop()
+            }
+            return
+        }
+    }
+}

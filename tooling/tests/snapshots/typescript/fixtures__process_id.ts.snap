@@ -2,28 +2,19 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Bool, Fmt, print, Process, Island, Cmp } from "@rydshift/mirror";
+import { Bool, Fmt, print, Process, Island } from "@rydshift/mirror";
 import type { Arguments, Argument, Location } from "@rydshift/mirror";
 export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_188881;
+	}["call"] = pointed$[crate]_237685;
 	const indirect: number = Process.id();
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
-		Cmp.ne({
-			...U32.PartialEq,
-			isEq: true
-		}, direct, 0),
-		Cmp.ne({
-			...U32.PartialEq,
-			isEq: true
-		}, indirect, 0),
-		{
-			...U32.PartialEq,
-			isEq: true
-		}.eq(direct, indirect)
+		direct !== 0,
+		indirect !== 0,
+		direct === indirect
 	] satisfies [boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
@@ -73,9 +64,9 @@ export function main(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_188881: {
+const pointed$[crate]_237685: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): number => {
 	return Process.id();
 };
-Island.registerValue("[crate]:188881", pointed$[crate]_188881);
+Island.registerValue("[crate]:237685", pointed$[crate]_237685);

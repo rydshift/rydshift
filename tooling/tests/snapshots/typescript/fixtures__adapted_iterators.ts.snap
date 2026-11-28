@@ -2,14 +2,14 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, cell, RefRecord, deref, FmtError, Discriminant, BTreeMap, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, RefRecord, deref, FmtError, Discriminant, BTreeMap, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, WriteRecord, ArrayIter, FilterIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/adapted_iterators.rs", 22, 13);
 const panicSite1 = Location.at("fixtures/src/adapted_iterators.rs", 34, 33);
 const panicSite2 = Location.at("fixtures/src/adapted_iterators.rs", 49, 12);
 const panicSite3 = Location.at("fixtures/src/adapted_iterators.rs", 53, 27);
-const panicSite4 = Location.at("fixtures/src/adapted_iterators.rs", 130, 16);
-const panicSite5 = Location.at("fixtures/src/adapted_iterators.rs", 131, 17);
+const panicSite4 = Location.at("fixtures/src/adapted_iterators.rs", 132, 16);
+const panicSite5 = Location.at("fixtures/src/adapted_iterators.rs", 133, 17);
 function dropGlue0(value: Dyn<{
 	"poll"(value: unknown, right: Context): Poll<number>;
 } & {
@@ -19,6 +19,7 @@ function dropGlue0(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -28,10 +29,7 @@ type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): Option<number> {
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		return null;
 	} else {
 		self[0] = U8.sub(self[0], 1, panicSite0);
@@ -43,33 +41,33 @@ export function sizeHint(self: Countdown): [number | bigint, Option<number | big
 }
 export function nextBack(self: Countdown): Option<number> {
 	return Option.map(next(self), (value: number): number => {
-		return U8.Add.add(value, 100, panicSite1);
+		return U8.add(value, 100, panicSite1);
 	});
 }
 function back<
 	I,
-	Associated0
+	Associated0 = unknown
 >(iterator: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<Associated0>;
+	"nextBack"(iterator: I): Option<Associated0>;
 }, dictionary2: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): Option<Associated0> {
@@ -99,28 +97,30 @@ function back<
 }
 function length<
 	I,
-	Associated0
+	Associated0 = unknown
 >(iterator: I, dictionary1: {
-	readonly len?: ((iterator: I) => number | bigint) | undefined;
+	readonly len?: {
+		"len"(iterator: I): number | bigint;
+	}["len"] | undefined;
 }, dictionary2: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): number | bigint {
@@ -150,7 +150,7 @@ function length<
 }
 function polled<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F | Ref<F>, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -167,6 +167,7 @@ function boxed(value: number): Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }> {
 	let v!: Dyn<{
 		"poll"(value: unknown, right: Context): Poll<number>;
@@ -177,6 +178,7 @@ function boxed(value: number): Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const value2: number = value;
 	const vt = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
@@ -184,7 +186,7 @@ function boxed(value: number): Dyn<{
 	} };
 	v = {
 		data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
-			return U8.Add.add(value2, 1, panicSite3);
+			return U8.add(value2, 1, panicSite3);
 		}),
 		layout: {
 			size: 2,
@@ -197,7 +199,8 @@ function boxed(value: number): Dyn<{
 		},
 		vtable: {
 			...vt,
-			Future: vt
+			Future: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	return v;
@@ -221,7 +224,7 @@ function held(threshold: number): Held<{
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), void 0, "positional"), closureOf$[crate]_7571(threshold)) } satisfies Held<{
+	}), void 0, "positional"), closureOf$[crate]_10233(threshold)) } satisfies Held<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"]>;
 }
@@ -393,7 +396,7 @@ export function main(): undefined {
 					});
 				});
 			}
-		})),
+		}, true)),
 		back<Countdown, number>({ 0: 2 } satisfies Countdown, impl1, Iter.boxedRecord({
 			next: (iterator: Countdown) => {
 				return next(iterator);
@@ -401,7 +404,7 @@ export function main(): undefined {
 			sizeHint: (iterator: Countdown) => {
 				return sizeHint(iterator);
 			}
-		})),
+		}, true)),
 		back<Countdown, number>(countdown, impl1, Iter.mutRefRecord({
 			next: (iterator: Countdown) => {
 				return next(iterator);
@@ -409,7 +412,7 @@ export function main(): undefined {
 			sizeHint: (iterator: Countdown) => {
 				return sizeHint(iterator);
 			}
-		})),
+		}, true)),
 		length(Vec.iter(values), { len: (iterator: ArrayIter<number>) => {
 			return IntegerCrossing.wideHybrid(Iter.len(iterator));
 		} }, Iter.boxedRecord({
@@ -425,7 +428,7 @@ export function main(): undefined {
 					});
 				});
 			}
-		})),
+		}, true)),
 		length({ 0: 4 } satisfies Countdown, impl2, Iter.mutRefRecord({
 			next: (iterator: Countdown) => {
 				return next(iterator);
@@ -433,7 +436,7 @@ export function main(): undefined {
 			sizeHint: (iterator: Countdown) => {
 				return sizeHint(iterator);
 			}
-		})),
+		}, true)),
 		IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(countdown, {
 			...{
 				next: (iterator: Countdown) => {
@@ -541,6 +544,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = boxed(1);
 	{
 		let unwound4 = false;
@@ -555,6 +559,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = boxed(2);
 			let s3!: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<number>;
@@ -565,6 +570,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live = true;
 			{
@@ -588,7 +594,8 @@ export function main(): undefined {
 						},
 						vtable: {
 							...vt,
-							Future: vt
+							Future: vt,
+							[Dyn.PLACED]: true
 						}
 					};
 					live = false;
@@ -617,6 +624,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = Vec.made([held2, s3] satisfies Dyn<{
 				"poll"(value: unknown, right: Context): Poll<number>;
 			} & {
@@ -626,6 +634,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -653,6 +662,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>): Poll<number> => {
 						return polled<Dyn<{
 							"poll"(value: unknown, right: Context): Poll<number>;
@@ -663,6 +673,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>, number>(future, { poll: (value: Dyn<{
 							"poll"(value: unknown, right: Context): Poll<number>;
 						} & {
@@ -672,6 +683,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> | Ref<Dyn<{
 							"poll"(value: unknown, right: Context): Poll<number>;
 						} & {
@@ -681,6 +693,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>>, right: Context) => {
 							const object_ = deref(value);
 							return object_.vtable.poll(object_.data, right);
@@ -693,6 +706,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>): void => {
 							Dyn.drop(value);
 						});
@@ -727,6 +741,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>, number>(first, { poll: (value: Dyn<{
 						"poll"(value: unknown, right: Context): Poll<number>;
 					} & {
@@ -736,6 +751,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> | Ref<Dyn<{
 						"poll"(value: unknown, right: Context): Poll<number>;
 					} & {
@@ -745,6 +761,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>>, right: Context) => {
 						const object_2 = deref(value);
 						return object_2.vtable.poll(object_2.data, right);
@@ -757,6 +774,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>): void => {
 						Dyn.drop(value);
 					}), polls] satisfies [Poll<number>, Poll<number>[]];
@@ -1068,15 +1086,16 @@ export function main(): undefined {
 						return unit;
 					}, (value: undefined) => {
 						unit = value;
-					}), Iter.collectUnit(Iter.from([void 0, void 0] satisfies undefined[]));
+					}), Iter.extendUnit(Iter.from([void 0, void 0] satisfies undefined[]));
 					const vt2 = RustString.FmtWrite;
 					let written: Dyn<{
 						readonly FmtWrite: WriteRecord<unknown>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
-						data: cell(RustString.new()),
+						data: RustString.new(),
 						layout: {
 							size: 24,
 							align: 8,
@@ -1094,7 +1113,8 @@ export function main(): undefined {
 						},
 						vtable: {
 							...vt2,
-							FmtWrite: vt2
+							FmtWrite: vt2,
+							[Dyn.PLACED]: true
 						}
 					};
 					{
@@ -1105,6 +1125,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = written;
 							let v7!: Arguments;
 							const args13: [undefined] = [unit] satisfies [undefined];
@@ -1126,24 +1147,27 @@ export function main(): undefined {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}>, operand: string) => {
-									return writer.vtable.FmtWrite.writeStr(writer.data, operand);
+									return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
 								},
 								writeChar: (writer: Dyn<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}>, operand: string) => {
-									return writer.vtable.FmtWrite.writeChar(writer.data, operand);
+									return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
 								},
 								writeFmt: (writer: Dyn<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}>, operand: Arguments) => {
-									return writer.vtable.FmtWrite.writeFmt(writer.data, operand);
+									return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
 								}
 							}.writeFmt(s15, v7);
 							let v8!: Arguments;
@@ -1203,7 +1227,7 @@ export const impl0 = {
 	next: (arg0: Countdown | Ref<Countdown>) => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Countdown) => {
+	sizeHint: (arg0: Countdown, caller0?: Location) => {
 		return sizeHint(arg0);
 	}
 };
@@ -1211,19 +1235,19 @@ export const impl1 = { nextBack: (arg0: Countdown | Ref<Countdown>) => {
 	return nextBack(deref(arg0));
 } };
 export const impl2 = {};
-const closureOf$[crate]_7571 = (threshold2: number): {
+const closureOf$[crate]_10233 = (threshold2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
 	const threshold3: number = threshold2;
-	return Island.closureMade("[crate]:7571", [threshold2], (value: number): boolean => {
-		return Cmp.gt(U32.PartialOrd, value, threshold3);
+	return Island.closureMade("[crate]:10233", [threshold2], (value: number): boolean => {
+		return value > threshold3;
 	});
 };
-Island.registerClosure("[crate]:7571", Island.of<[number]>({
+Island.registerClosure("[crate]:10233", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$[crate]_7571);
+}), closureOf$[crate]_10233);

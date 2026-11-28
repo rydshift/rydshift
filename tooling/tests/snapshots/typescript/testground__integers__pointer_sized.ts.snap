@@ -1,0 +1,199 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U64, Usize, IntegerCrossing, Atomic, AtomicOrdering, Str, RustString, Fmt, print, Result, Range, ref, TryFromIntError, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ParseIntError, AtomicType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 19, 16);
+const panicSite1 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 23, 34);
+const panicSite2 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 24, 18);
+const panicSite3 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 24, 30);
+const panicSite4 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 29, 19);
+const panicSite5 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 29, 10);
+const panicSite6 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 30, 35);
+function hash(text: string): number | bigint {
+	let value: number | bigint = 0;
+	loop: for (const item of Str.bytes(text)) {
+		const byte: number = item;
+		value = Usize.bitXor(Usize.rotateLeft(value, 5), Usize.cast(byte, "u8"));
+		value = Usize.wrappingMul(value, 5871781006564002453n);
+	}
+	return value;
+}
+export function pointerSized(): undefined {
+	loop: for (const item of [
+		"",
+		"a",
+		"rydshift",
+		"FxHash-style"
+	] satisfies string[]) {
+		const text: string = item;
+		let v!: Arguments;
+		const args: [number | bigint, string] = [hash(text), text] satisfies [number | bigint, string];
+		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			": ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	const safe: number | bigint = Usize.shl(1, 53, panicSite0);
+	let parsed!: number | bigint;
+	let patternValue: Result<number | bigint, ParseIntError> = Usize.fromStr("9007199254740995");
+	if (!(true && patternValue.ok && (parsed = patternValue.value, true))) {
+		return;
+	}
+	let v2!: Arguments;
+	const args3: [number | bigint, Result<bigint, TryFromIntError>, number | bigint] = [
+		Usize.add(safe, 17, panicSite1),
+		U64.tryCast(parsed, "usize"),
+		parsed
+	] satisfies [number | bigint, Result<bigint, TryFromIntError>, number | bigint];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Usize.Display.fmt),
+		Fmt.arg(args3[2], Usize.Display.fmt),
+		Fmt.arg(args3[1], Result.Debug(U64.Debug, TryFromIntError.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite2), Usize.add(safe, 2, panicSite3))) {
+		const value: number | bigint = item2;
+		let v3!: Arguments;
+		const args5: [number | bigint] = [value] satisfies [number | bigint];
+		const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["", " "], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	print(Fmt.compose(["\n"], [], []));
+	let text2: RustString = RustString.from("exact");
+	const string_: Ref<RustString> = ref(() => {
+		return text2;
+	}, (value2: RustString) => {
+		text2 = value2;
+	});
+	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.add(safe, 1, panicSite4)), panicSite5);
+	const atomic: AtomicType<number | bigint> = Atomic.new(Usize.add(safe, 1, panicSite6), Usize);
+	let v4!: Arguments;
+	const args7: [number | bigint, number | bigint, RustString] = [
+		Atomic.fetchAdd(atomic, 2, AtomicOrdering.Relaxed),
+		Atomic.load(atomic, AtomicOrdering.Relaxed),
+		text2
+	] satisfies [number | bigint, number | bigint, RustString];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], RustString.Display.fmt),
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	return;
+}

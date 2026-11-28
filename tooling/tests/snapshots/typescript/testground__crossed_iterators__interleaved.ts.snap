@@ -1,0 +1,732 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I32, U8, IntegerCrossing, Fmt, Dyn, print, Island, Vec, some, unwinding, Option, Tuple, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
+import { offset } from "../crossed_iterators.ts";
+const panicSite0 = Location.at("tooling/testground/src/crossed_iterators/interleaved.rs", 24, 29);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite1 = Location.at("tooling/testground/src/crossed_iterators/interleaved.rs", 24, 14);
+const panicSite2 = Location.at("tooling/testground/src/crossed_iterators/interleaved.rs", 61, 18);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+type Loud = {
+	0: number;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function consumed<
+	I,
+	F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(self: I, dictionary0: {
+	readonly next: (iterator: I, caller0?: Location) => Option<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: F) => void) | undefined;
+}, drop0?: (value: I) => void, drop1?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			const impl = dictionary0;
+			let provided!: MapIter<F, number>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: I = self;
+				let s2!: {
+					"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound4 = false;
+					try {
+						s2 = (function_2: F): number => {
+							{
+								let unwound3 = false;
+								try {
+									return function_2(panicSite0, Location.stdAt(stdSite0));
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (drop1 !== void 0) {
+											drop1(function_2);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (drop1 !== void 0) {
+											drop1(function_2);
+										}
+									}
+								}
+							}
+						};
+						live3 = false;
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (live3) {
+								if (drop0 !== void 0) {
+									drop0(held2);
+								}
+							}
+						}
+					}
+				}
+				provided = own(held2, s2, panicSite1);
+			} else {
+				live = false;
+				const held: I = self;
+				let s!: {
+					"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound2 = false;
+					try {
+						s = (function_: F): number => {
+							{
+								let unwound = false;
+								try {
+									return function_(panicSite0, Location.stdAt(stdSite0));
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (drop1 !== void 0) {
+											drop1(function_);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (drop1 !== void 0) {
+											drop1(function_);
+										}
+									}
+								}
+							}
+						};
+						live2 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary0, drop0), s);
+			}
+			return Iter.sum(provided, I32);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			}
+		}
+	}
+}
+type Consumer = {};
+export function consume<T>(self: Consumer, with_: T, dictionary1: {
+	"consumed"(arg0: T): number;
+}, drop0?: (value: T) => void): number {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.consumed(with_);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			}
+		}
+	}
+}
+export function consumer<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"consume"(arg0: unknown, arg1: ArrayIter<F>, dictionary3: {
+		"consumed"(arg0: ArrayIter<F>): number;
+	}): number;
+} & {
+	readonly Consumers: {
+		"consume"(arg0: unknown, arg1: ArrayIter<F>, dictionary3: {
+			"consumed"(arg0: ArrayIter<F>): number;
+		}): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: Dyn<{
+		"consume"(arg0: unknown, arg1: ArrayIter<F>, dictionary3: {
+			"consumed"(arg0: ArrayIter<F>): number;
+		}): number;
+	} & {
+		readonly Consumers: {
+			"consume"(arg0: unknown, arg1: ArrayIter<F>, dictionary3: {
+				"consumed"(arg0: ArrayIter<F>): number;
+			}): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = impl2<ArrayIter<F>>((value: ArrayIter<F>): void => {
+		Iter.drop(value);
+	});
+	v = {
+		data: {} satisfies Consumer,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_iterators::interleaved::Consumer",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Consumers: vt
+		}
+	};
+	return v;
+}
+function consumedOf<
+	I,
+	F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(items: I, first: F, dictionary2: {
+	readonly next: (iterator: I, caller0?: Location) => Option<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: F) => void) | undefined;
+}, dictionary3: {
+	"consumer"(arg0: I): Dyn<{
+		"consume"(arg0: unknown, arg1: I, dictionary3: {
+			"consumed"(arg0: I): number;
+		}): number;
+	} & {
+		readonly Consumers: {
+			"consume"(arg0: unknown, arg1: I, dictionary3: {
+				"consumed"(arg0: I): number;
+			}): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+}, dictionary4: {
+	"consumed"(arg0: I): number;
+}, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number] {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					const consumer2: Dyn<{
+						"consume"(arg0: unknown, arg1: I, dictionary3: {
+							"consumed"(arg0: I): number;
+						}): number;
+					} & {
+						readonly Consumers: {
+							"consume"(arg0: unknown, arg1: I, dictionary3: {
+								"consumed"(arg0: I): number;
+							}): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = dictionary3.consumer(items);
+					{
+						let unwound = false;
+						try {
+							const called: number = first(panicSite2, Location.stdAt(stdSite0));
+							const s2: number = called;
+							const s: Dyn<{
+								"consume"(arg0: unknown, arg1: I, dictionary3: {
+									"consumed"(arg0: I): number;
+								}): number;
+							} & {
+								readonly Consumers: {
+									"consume"(arg0: unknown, arg1: I, dictionary3: {
+										"consumed"(arg0: I): number;
+									}): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = consumer2;
+							live = false;
+							const dyn: Dyn<{
+								"consume"(arg0: unknown, arg1: I, dictionary3: {
+									"consumed"(arg0: I): number;
+								}): number;
+							} & {
+								readonly Consumers: {
+									"consume"(arg0: unknown, arg1: I, dictionary3: {
+										"consumed"(arg0: I): number;
+									}): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(s);
+							return [s2, dyn.vtable.consume(dyn.data, items, dictionary4)] satisfies [number, number];
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Dyn.drop(consumer2);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Dyn.drop(consumer2);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (drop1 !== void 0) {
+							drop1(first);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (drop1 !== void 0) {
+							drop1(first);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+function loud(value: number, nested: Option<number>): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	const held: Loud = { 0: value } satisfies Loud;
+	{
+		let unwound = false;
+		try {
+			return closureOf$[crate]_73614(nested, held[0]);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(held);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(held);
+			}
+		}
+	}
+}
+export function interleavedCrossings(): undefined {
+	let v!: Arguments;
+	const args: [[number, number]] = [consumedOf<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Vec.intoIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Vec.made([loud(180, null), loud(181, null)] satisfies {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 12,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_iterators::interleaved::loud::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), loud(182, some(190)), {
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, impl3<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		size: 12,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_iterators::interleaved::loud::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl1({
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}))] satisfies [[number, number]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function impl1<
+	I,
+	F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]
+>(dictionary0: {
+	readonly next: (iterator: I, caller0?: Location) => Option<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: F) => void) | undefined;
+}, drop0?: (value: I) => void, drop1?: (value: F) => void): {
+	"consumed"(arg0: I): number;
+} {
+	const record = { consumed: (arg0: I) => {
+		return consumed(arg0, dictionary0, drop0, drop1);
+	} };
+	return record;
+}
+export function impl2<T>(drop0?: (value: T) => void): {
+	"consume"(arg0: Consumer, arg1: T, dictionary3: {
+		"consumed"(arg0: T): number;
+	}): number;
+} {
+	const record2 = { consume: (arg0: Consumer, arg1: T, dictionary1: {
+		"consumed"(arg0: T): number;
+	}) => {
+		return consume<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record2;
+}
+export function impl3<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(layout0: SortLayout, drop0?: (value: F) => void): {
+	"consumer"(arg0: ArrayIter<F>): Dyn<{
+		"consume"(arg0: unknown, arg1: ArrayIter<F>, dictionary3: {
+			"consumed"(arg0: ArrayIter<F>): number;
+		}): number;
+	} & {
+		readonly Consumers: {
+			"consume"(arg0: unknown, arg1: ArrayIter<F>, dictionary3: {
+				"consumed"(arg0: ArrayIter<F>): number;
+			}): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+} {
+	const record3 = { consumer: (arg0: ArrayIter<F>) => {
+		return consumer<F>(arg0, layout0, drop0);
+	} };
+	return record3;
+}
+const closureOf$[crate]_73614 = (nested2: Option<number>, held2: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const nested3: Option<number> = nested2;
+	const held3: number = held2;
+	return Island.closureMade("[crate]:73614", [nested2, held2], (): number => {
+		let base!: number;
+		if (true && nested3 !== null && (base = nested3, true)) {
+			let called!: number;
+			let consumed2!: number;
+			let patternValue: [number, number] = consumedOf<ArrayIter<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>, {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(Vec.intoIter<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(Vec.made([offset(base, 1), offset(base, 2)] satisfies {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"][], {
+				size: 8,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "testground::crossed_iterators::offset::{{closure}}",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			})), offset(base, 3), {
+				next: (iterator: ArrayIter<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+				}
+			}, impl3<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>({
+				size: 8,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "testground::crossed_iterators::offset::{{closure}}",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), impl1({
+				next: (iterator: ArrayIter<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+						return IntegerCrossing.wideHybrid(crossed4);
+					}, (crossed5) => {
+						return Option.map(crossed5, (crossed6) => {
+							return IntegerCrossing.wideHybrid(crossed6);
+						});
+					});
+				}
+			}));
+			true && (called = patternValue[0], true) && (consumed2 = patternValue[1], true);
+			let v!: Arguments;
+			const args: [number, number] = [called, consumed2] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"nested ",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		}
+		return held3;
+	});
+};
+Island.registerClosure("[crate]:73614", Island.of<[Option<number>, number]>({
+	encode: (writer, value2) => {
+		Island.option(Island.i32).encode(writer, value2[0]);
+		Island.i32.encode(writer, value2[1]);
+	},
+	decode: (reader) => {
+		return [Island.option(Island.i32).decode(reader), Island.i32.decode(reader)];
+	}
+}), closureOf$[crate]_73614);

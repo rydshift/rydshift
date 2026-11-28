@@ -29,19 +29,20 @@ function generic<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): 
 	return [
 		layout0.size,
 		layout0.align,
-		layout0.size,
-		layout0.align
+		Dyn.layoutOfValue(layout0, value).size,
+		Dyn.layoutOfValue(layout0, value).align
 	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 }
 function dynamic(value: Dyn<{
-	"marker"(arg0: unknown): number;
+	"marker"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Marker: {
-		"marker"(arg0: unknown): number;
+		"marker"(arg0: unknown, caller0?: Location): number;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): [number | bigint, number | bigint] {
 	return [Dyn.layout(value).size, Dyn.layout(value).align] satisfies [number | bigint, number | bigint];
 }
@@ -470,7 +471,8 @@ export function main(): undefined {
 		},
 		vtable: {
 			...vt,
-			Marker: vt
+			Marker: vt,
+			[Dyn.PLACED]: true
 		}
 	})] satisfies [[number | bigint, number | bigint]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt)] satisfies Argument[];

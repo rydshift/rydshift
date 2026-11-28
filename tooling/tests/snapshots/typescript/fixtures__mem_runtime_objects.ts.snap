@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Str, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, print, Vec, Mem, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, asRef, Discriminant, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
+import { I32, U8, Str, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, Mem, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, asRef, Discriminant, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/mem_runtime_objects.rs", 104, 9);
 const panicSite1 = Location.at("fixtures/src/mem_runtime_objects.rs", 105, 9);
@@ -66,7 +66,8 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	}));
 	if (!try_.ok) {
@@ -90,7 +91,8 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	}));
 	if (!try_2.ok) {
@@ -114,7 +116,8 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt3,
-			Debug: vt3
+			Debug: vt3,
+			[Dyn.PLACED]: true
 		}
 	}));
 	if (!try_3.ok) {
@@ -138,7 +141,8 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt4,
-			Debug: vt4
+			Debug: vt4,
+			[Dyn.PLACED]: true
 		}
 	}));
 	if (!try_4.ok) {
@@ -169,7 +173,8 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt5,
-			Debug: vt5
+			Debug: vt5,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt6 = I32.Debug;
@@ -186,7 +191,8 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt6,
-			Debug: vt6
+			Debug: vt6,
+			[Dyn.PLACED]: true
 		}
 	}));
 	if (!try_5.ok) {

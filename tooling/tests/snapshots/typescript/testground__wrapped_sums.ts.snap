@@ -17,8 +17,11 @@ function dropGlue1(value: Loud): void {
 }
 function dropGlue2<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }

@@ -58,8 +58,11 @@ const panicSite47 = Location.at("tooling/testground/src/callables.rs", 308, 57);
 const panicSite48 = Location.at("tooling/testground/src/callables.rs", 321, 42);
 function dropGlue1<F>(value: Option<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as F);
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -120,6 +123,7 @@ function dropGlue12(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -138,6 +142,7 @@ function dropGlue11(value: Option<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>>): void {
 	if (value !== null) {
 		dropGlue12(value);
@@ -155,6 +160,7 @@ function dropGlue15(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -171,6 +177,7 @@ function dropGlue14(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue15({
@@ -189,6 +196,7 @@ function dropGlue17(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -205,6 +213,7 @@ function dropGlue16(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue17({
@@ -339,7 +348,7 @@ function twice<F extends {
 			}["call"] => {
 				const step3: F = step2;
 				let owned = true;
-				return Island.closureMade("[crate]:21926:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
+				return Island.closureMade("[crate]:46354:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 					return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 				}, (): void => {
 					if (owned) {
@@ -398,7 +407,7 @@ function compose<
 						const first3: F = first2;
 						let owned = true;
 						let owned2 = true;
-						return Island.closureMade("[crate]:21941:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+						return Island.closureMade("[crate]:46369:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 							return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 						}, (): void => {
 							if (owned) {
@@ -586,8 +595,11 @@ function sumAll<F extends {
 					let failure2!: unknown;
 					try {
 						if (!moved2) {
-							if (drop0 !== void 0) {
-								drop0(Vec.index(steps, 1));
+							{
+								const dropped = Vec.index(steps, 1);
+								if (drop0 !== void 0) {
+									drop0(dropped);
+								}
 							}
 						}
 					} catch (error3) {
@@ -595,8 +607,11 @@ function sumAll<F extends {
 					}
 					try {
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(Vec.index(steps, 0));
+							{
+								const dropped2 = Vec.index(steps, 0);
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
 					} catch (error4) {
@@ -614,8 +629,11 @@ function sumAll<F extends {
 					let failure2!: unknown;
 					try {
 						if (!moved2) {
-							if (drop0 !== void 0) {
-								drop0(Vec.index(steps, 1));
+							{
+								const dropped = Vec.index(steps, 1);
+								if (drop0 !== void 0) {
+									drop0(dropped);
+								}
 							}
 						}
 					} catch (error3) {
@@ -623,8 +641,11 @@ function sumAll<F extends {
 					}
 					try {
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(Vec.index(steps, 0));
+							{
+								const dropped2 = Vec.index(steps, 0);
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
 					} catch (error4) {
@@ -683,8 +704,11 @@ function maybeCall<F extends {
 			unwinding(thrown2, () => {
 				if (step[0] !== null) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(unwrapSome<F>(step[0]));
+						{
+							const dropped2 = unwrapSome<F>(step[0]);
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
@@ -696,8 +720,11 @@ function maybeCall<F extends {
 			if (!unwound2) {
 				if (step[0] !== null) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(unwrapSome<F>(step[0]));
+						{
+							const dropped2 = unwrapSome<F>(step[0]);
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
@@ -979,7 +1006,7 @@ function crossings(): undefined {
 	let v4!: Arguments;
 	const s: number = sumAll<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>([pointed$[crate]_22205, pointed$[crate]_22212] satisfies {
+	}["call"]>([pointed$[crate]_46633, pointed$[crate]_46640] satisfies {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"][], 10);
 	const repeat: {
@@ -2975,6 +3002,7 @@ function polled(future: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	{
 		let unwound = false;
@@ -2993,6 +3021,7 @@ function polled(future: Dyn<{
 				} & {
 					[Dyn.DROP_GLUE]?(value: never): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = future;
 				let patternValue: Poll<string> = dyn.vtable.poll(dyn.data, context);
 				if (true && patternValue.tag === "Ready" && (said = patternValue[0], true)) {
@@ -3069,6 +3098,7 @@ function futures(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<unknown>> = {
 		data: Rc.new({ 0: 1 } satisfies Countdown),
 		layout: {
@@ -3097,6 +3127,7 @@ function futures(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = counted;
 			const other: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<string>;
@@ -3107,6 +3138,7 @@ function futures(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -3125,6 +3157,7 @@ function futures(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = other;
 					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat2.data))] satisfies [number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -3160,6 +3193,7 @@ function futures(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Weak<unknown>> = {
 										data: weakConcrete,
 										layout: {
@@ -3188,6 +3222,7 @@ function futures(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<unknown>>> | undefined;
 											{
 												let unwound = false;
@@ -3202,6 +3237,7 @@ function futures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Weak<unknown>> = weak;
 													const t: Option<Dyn<{
 														"poll"(value: unknown, right: Context): Poll<string>;
@@ -3212,6 +3248,7 @@ function futures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<unknown>>> = Option.map(Weak.upgrade(fat3.data), (data) => {
 														return {
 															data,
@@ -3260,6 +3297,7 @@ function futures(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<RefCell<unknown>>> = {
 												data: Rc.new(RefCell.new({ 0: 0 } satisfies Countdown)),
 												layout: {
@@ -3290,6 +3328,7 @@ function futures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, BorrowRefMut<unknown>> | undefined;
 													{
 														let unwound2 = false;
@@ -3303,6 +3342,7 @@ function futures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<RefCell<unknown>>> = cell2;
 															const fat5: Dyn<{
 																"poll"(value: unknown, right: Context): Poll<string>;
@@ -3313,6 +3353,7 @@ function futures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, RefCell<unknown>> = {
 																data: fat4.data.value,
 																layout: fat4.layout,
@@ -3327,6 +3368,7 @@ function futures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, BorrowRefMut<unknown>> = {
 																data: RefCell.borrowMut(fat5.data, panicSite46),
 																layout: fat5.layout,
@@ -3342,6 +3384,7 @@ function futures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, BorrowRefMut<unknown>> = deref(t2);
 															const dyn: Dyn<{
 																"poll"(value: unknown, right: Context): Poll<string>;
@@ -3352,6 +3395,7 @@ function futures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}> = {
 																data: fat6.data.v,
 																layout: fat6.layout,
@@ -3402,6 +3446,7 @@ function futures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<RefCell<unknown>>> = {
 														data: Rc.new(RefCell.new(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 															return 4;
@@ -3417,7 +3462,8 @@ function futures(): undefined {
 														},
 														vtable: {
 															...vt5,
-															Future: vt5
+															Future: vt5,
+															[Dyn.PLACED]: true
 														}
 													};
 													{
@@ -3433,6 +3479,7 @@ function futures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<RefCell<unknown>>> = block;
 															const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat7.data))] satisfies [number | bigint];
 															const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
@@ -3468,6 +3515,7 @@ function futures(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: never): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}, Rc<unknown>> = {
 																		data: Rc.new(Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, string, Context> {
 																			{
@@ -3526,7 +3574,8 @@ function futures(): undefined {
 																			Future: vt6,
 																			[Dyn.DROP_GLUE]: (value: Future<string>): void => {
 																				Future.drop(value);
-																			}
+																			},
+																			[Dyn.PLACED]: true
 																		}
 																	};
 																	let live3 = true;
@@ -3542,6 +3591,7 @@ function futures(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}, Rc<unknown>> = block2;
 																			const shared: Dyn<{
 																				"poll"(value: unknown, right: Context): Poll<string>;
@@ -3552,6 +3602,7 @@ function futures(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}, Rc<unknown>> = {
 																				data: Rc.Clone<unknown>().clone(fat8.data),
 																				layout: fat8.layout,
@@ -3571,6 +3622,7 @@ function futures(): undefined {
 																					} & {
 																						[Dyn.DROP_GLUE]?(value: never): void;
 																						readonly [Dyn.COPY_KEY]?: string;
+																						readonly [Dyn.PLACED]?: boolean;
 																					}, Rc<unknown>> = block2;
 																					const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat9.data))] satisfies [number | bigint];
 																					const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
@@ -3972,8 +4024,8 @@ export function impl4<F>(dictionary1: {
 	} };
 	return record4;
 }
-export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl5 = { poll: (arg0: Countdown | Ref<Countdown>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };
 (function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -3983,7 +4035,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21926:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:46354:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -3993,7 +4045,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21926:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:46354:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4024,7 +4076,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21926:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:46354:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4034,7 +4086,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21926:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:46354:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4065,7 +4117,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21926:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:46354:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4075,7 +4127,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21926:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:46354:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4098,7 +4150,7 @@ export const impl5 = { poll: (arg0: Countdown, arg1: Context) => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("[crate]:21926", function<F extends {
+Island.registerMaker("[crate]:46354", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
 	const closureOf = (step2: F): {
@@ -4106,7 +4158,7 @@ Island.registerMaker("[crate]:21926", function<F extends {
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:21926:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:46354:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4116,7 +4168,7 @@ Island.registerMaker("[crate]:21926", function<F extends {
 			}
 		}));
 	};
-	return ["[crate]:21926:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:46354:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
 (function<
 	F extends {
@@ -4133,7 +4185,7 @@ Island.registerMaker("[crate]:21926", function<F extends {
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:21941:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:46369:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4148,7 +4200,7 @@ Island.registerMaker("[crate]:21926", function<F extends {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:21941:" + Browser.instanceKey(["[identity]", "[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:46369:" + Browser.instanceKey(["[identity]", "[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"], {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -4186,7 +4238,7 @@ Island.registerMaker("[crate]:21926", function<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("[crate]:21941", function<
+Island.registerMaker("[crate]:46369", function<
 	F extends {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"],
@@ -4201,7 +4253,7 @@ Island.registerMaker("[crate]:21941", function<
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:21941:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:46369:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4216,17 +4268,17 @@ Island.registerMaker("[crate]:21941", function<
 			}
 		}));
 	};
-	return ["[crate]:21941:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
+	return ["[crate]:46369:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
 } as never);
-const pointed$[crate]_22205: {
+const pointed$[crate]_46633: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value9: number): number => {
 	return I32.add(value9, 1, panicSite20);
 };
-Island.registerValue("[crate]:22205", pointed$[crate]_22205);
-const pointed$[crate]_22212: {
+Island.registerValue("[crate]:46633", pointed$[crate]_46633);
+const pointed$[crate]_46640: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value10: number): number => {
 	return I32.add(value10, 2, panicSite21);
 };
-Island.registerValue("[crate]:22212", pointed$[crate]_22212);
+Island.registerValue("[crate]:46640", pointed$[crate]_46640);

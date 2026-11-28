@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Fmt, Dyn, print, unwinding, deref, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/pinned_object_receivers.rs", 23, 9);
 const panicSite1 = Location.at("fixtures/src/pinned_object_receivers.rs", 28, 9);
 const panicSite2 = Location.at("fixtures/src/pinned_object_receivers.rs", 33, 9);
@@ -36,7 +36,7 @@ export function step(self: Counter): number {
 	return self[0];
 }
 export function peek(self: Counter): number {
-	return U32.Mul.mul(self[0], 10, panicSite1);
+	return U32.mul(self[0], 10, panicSite1);
 }
 export function finish(self: Counter): number {
 	{
@@ -57,7 +57,7 @@ export function finish(self: Counter): number {
 				debugHex: null
 			}]);
 			print(v);
-			return U32.Add.add(self[0], 100, panicSite2);
+			return U32.add(self[0], 100, panicSite2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -86,6 +86,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 0 } satisfies Counter,
 		layout: {
@@ -121,6 +122,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
 			const args: [number] = [dyn.vtable.step(dyn.data)] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -150,6 +152,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
 			const args3: [number] = [dyn2.vtable.step(dyn2.data)] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
@@ -185,6 +188,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: t,
 						layout: {
@@ -215,6 +219,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(shared);
 					const args5: [number] = [dyn3.vtable.peek(dyn3.data)] satisfies [number];
 					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
@@ -245,6 +250,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
 					const args7: [number] = [dyn4.vtable.finish(dyn4.data)] satisfies [number];
 					const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
@@ -296,8 +302,8 @@ export function main(): undefined {
 	}
 }
 export const impl1 = {
-	step: (arg0: Counter) => {
-		return step(arg0);
+	step: (arg0: Counter | Ref<Counter>) => {
+		return step(deref(arg0));
 	},
 	peek: (arg0: Counter) => {
 		return peek(arg0);

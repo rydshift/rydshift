@@ -23,9 +23,14 @@ const panicSite11 = Location.at("tooling/testground/src/owned_containers.rs", 21
 function dropGlue0(value: Loud): void {
 	drop_3(value);
 }
-function dropGlue1<Call>(value: Holder<Call>, drop0?: (value: Call) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+function dropGlue1<Call extends {
+	"call"(caller0?: Location, traitCaller?: Location): undefined;
+}["call"]>(value: Holder<Call>, drop0?: (value: Call) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue2(value: RefCell<Loud>): void {
@@ -132,6 +137,7 @@ function dropGlue16(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -220,6 +226,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }> {
 	let v!: Dyn<{
 		"area"(arg0: unknown): number;
@@ -232,6 +239,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const c: boolean = loud;
 	let v4!: Dyn<{
@@ -245,6 +253,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
 		let v5!: Dyn<{
@@ -258,6 +267,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>;
 		const vt3 = impl2;
 		v5 = {
@@ -317,6 +327,7 @@ function describe(shape: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	let v!: Arguments;
 	const dyn: Dyn<{
@@ -330,6 +341,7 @@ function describe(shape: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	const s: string = dyn.vtable.name(dyn.data);
 	const dyn2: Dyn<{
@@ -343,6 +355,7 @@ function describe(shape: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	const args: [string, number] = [s, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -383,6 +396,7 @@ function describe(shape: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	return dyn3.vtable.area(dyn3.data);
 }
@@ -424,8 +438,11 @@ const Holder = {
 				unwound2 = true;
 				unwinding(thrown2, () => {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0]);
+						{
+							const dropped2 = self[0];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				});
@@ -433,8 +450,11 @@ const Holder = {
 			} finally {
 				if (!unwound2) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0]);
+						{
+							const dropped2 = self[0];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				}
@@ -1471,6 +1491,7 @@ function objects(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = boxed(true, "first object");
 	{
 		let unwound7 = false;
@@ -1486,6 +1507,7 @@ function objects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = boxed(false, "second object");
 			{
 				let unwound6 = false;
@@ -1557,6 +1579,7 @@ function objects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = boxed(true, "consumed object");
 							let live = true;
 							{
@@ -1574,6 +1597,7 @@ function objects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(consumed);
 									const s: string = dyn.vtable.name(dyn.data);
 									const dyn2: Dyn<{
@@ -1587,6 +1611,7 @@ function objects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(consumed);
 									const args5: [string, number] = [s, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
 									const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
@@ -1629,6 +1654,7 @@ function objects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = boxed(true, "object in array");
 									let s2!: Dyn<{
 										"area"(arg0: unknown): number;
@@ -1641,6 +1667,7 @@ function objects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>;
 									let live2 = true;
 									{
@@ -1675,6 +1702,7 @@ function objects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>[] = [held, s2] satisfies Dyn<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
@@ -1686,6 +1714,7 @@ function objects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>[];
 									{
 										let unwound3 = false;
@@ -1716,6 +1745,7 @@ function objects(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = boxed(true, "old object");
 											{
 												let unwound2 = false;
@@ -1732,6 +1762,7 @@ function objects(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(slot);
 													const args9: [string] = [dyn3.vtable.name(dyn3.data)] satisfies [string];
 													const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
@@ -1758,6 +1789,7 @@ function objects(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}> = slot;
 													slot = boxed(true, "new object");
 													Dyn.drop(old);
@@ -1773,6 +1805,7 @@ function objects(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(slot);
 													const args11: [string] = [dyn4.vtable.name(dyn4.data)] satisfies [string];
 													const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];

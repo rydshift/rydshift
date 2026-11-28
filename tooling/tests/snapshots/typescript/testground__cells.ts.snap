@@ -3190,6 +3190,7 @@ function unsafeCells(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: { 0: "boxed" } satisfies Loud,
 				layout: {
@@ -3226,6 +3227,7 @@ function unsafeCells(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ref(() => {
 						return named;
 					}, (value3: Dyn<{
@@ -3237,6 +3239,7 @@ function unsafeCells(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
 						named = value3;
 					}));
@@ -3314,9 +3317,9 @@ export const impl2 = { default: () => {
 export const impl3 = { name: (arg0: Loud) => {
 	return name(arg0);
 } };
-Island.registerValue("[crate]:596", TALLY());
-Island.registerValue("[crate]:597", PRESET());
-Island.registerValue("[crate]:598", DEPTH());
-Island.registerValue("[crate]:599", NAMES());
-Island.registerValue("[crate]:600", TOTAL());
-Island.registerValue("[crate]:601", GUARDED());
+Island.registerValue("[crate]:1565", TALLY());
+Island.registerValue("[crate]:1566", PRESET());
+Island.registerValue("[crate]:1567", DEPTH());
+Island.registerValue("[crate]:1568", NAMES());
+Island.registerValue("[crate]:1569", TOTAL());
+Island.registerValue("[crate]:1570", GUARDED());

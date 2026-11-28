@@ -1,0 +1,2619 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, deref, Rc, Weak, Cell, RefCell, OnceCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, HashMap, BTreeMap, LinkedList, Reverse, AssertUnwindSafe, RangeTo, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import type { Arguments, Argument, ErasedIteratorRecord, Ref, SliceMut, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/held_standards.rs", 25, 13);
+const panicSite1 = Location.at("tooling/testground/src/held_standards.rs", 34, 6);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite2 = Location.at("tooling/testground/src/held_standards.rs", 42, 24);
+const panicSite3 = Location.at("tooling/testground/src/held_standards.rs", 42, 18);
+const panicSite4 = Location.at("tooling/testground/src/held_standards.rs", 43, 11);
+const panicSite5 = Location.at("tooling/testground/src/held_standards.rs", 44, 5);
+const panicSite6 = Location.at("tooling/testground/src/held_standards.rs", 48, 35);
+const panicSite7 = Location.at("tooling/testground/src/held_standards.rs", 52, 5);
+const panicSite8 = Location.at("tooling/testground/src/held_standards.rs", 56, 5);
+const panicSite9 = Location.at("tooling/testground/src/held_standards.rs", 64, 20);
+const panicSite10 = Location.at("tooling/testground/src/held_standards.rs", 68, 23);
+const panicSite11 = Location.at("tooling/testground/src/held_standards.rs", 71, 26);
+const panicSite12 = Location.at("tooling/testground/src/held_standards.rs", 71, 20);
+const panicSite13 = Location.at("tooling/testground/src/held_standards.rs", 78, 58);
+const panicSite14 = Location.at("tooling/testground/src/held_standards.rs", 85, 33);
+const panicSite15 = Location.at("tooling/testground/src/held_standards.rs", 86, 18);
+const panicSite16 = Location.at("tooling/testground/src/held_standards.rs", 92, 30);
+const panicSite17 = Location.at("tooling/testground/src/held_standards.rs", 92, 17);
+const panicSite18 = Location.at("tooling/testground/src/held_standards.rs", 93, 32);
+const panicSite19 = Location.at("tooling/testground/src/held_standards.rs", 93, 13);
+const panicSite20 = Location.at("tooling/testground/src/held_standards.rs", 93, 5);
+const panicSite21 = Location.at("tooling/testground/src/held_standards.rs", 97, 5);
+const panicSite22 = Location.at("tooling/testground/src/held_standards.rs", 101, 5);
+const panicSite23 = Location.at("tooling/testground/src/held_standards.rs", 105, 5);
+const panicSite24 = Location.at("tooling/testground/src/held_standards.rs", 109, 5);
+const panicSite25 = Location.at("tooling/testground/src/held_standards.rs", 116, 33);
+const panicSite26 = Location.at("tooling/testground/src/held_standards.rs", 116, 20);
+const panicSite27 = Location.at("tooling/testground/src/held_standards.rs", 129, 37);
+const panicSite28 = Location.at("tooling/testground/src/held_standards.rs", 133, 19);
+const panicSite29 = Location.at("tooling/testground/src/held_standards.rs", 137, 5);
+const panicSite30 = Location.at("tooling/testground/src/held_standards.rs", 142, 25);
+const panicSite31 = Location.at("tooling/testground/src/held_standards.rs", 152, 5);
+const panicSite32 = Location.at("tooling/testground/src/held_standards.rs", 152, 29);
+const panicSite33 = Location.at("tooling/testground/src/held_standards.rs", 156, 5);
+const panicSite34 = Location.at("tooling/testground/src/held_standards.rs", 160, 37);
+const panicSite35 = Location.at("tooling/testground/src/held_standards.rs", 164, 34);
+const panicSite36 = Location.at("tooling/testground/src/held_standards.rs", 168, 45);
+const panicSite37 = Location.at("tooling/testground/src/held_standards.rs", 180, 36);
+const panicSite38 = Location.at("tooling/testground/src/held_standards.rs", 189, 43);
+const panicSite39 = Location.at("tooling/testground/src/held_standards.rs", 190, 45);
+const panicSite40 = Location.at("tooling/testground/src/held_standards.rs", 203, 43);
+const panicSite41 = Location.at("tooling/testground/src/held_standards.rs", 210, 30);
+const panicSite42 = Location.at("tooling/testground/src/held_standards.rs", 214, 44);
+const panicSite43 = Location.at("tooling/testground/src/held_standards.rs", 222, 33);
+const panicSite44 = Location.at("tooling/testground/src/held_standards.rs", 235, 34);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1<F>(value: Rc<F>, drop0?: (value: F) => void): void {
+	if (Dyn.isWrappedRc(value)) {
+		Dyn.dropWrappedRc(value);
+	} else if (Rc.drop(value)) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue2<F>(value: Rc<F>, drop0?: (value: F) => void): void {
+	if (Dyn.isWrappedRc(value)) {
+		Dyn.dropWrappedRc(value);
+	} else if (Rc.drop(value)) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue3<F>(value: Option<Rc<F>>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		dropGlue2(value, drop0);
+	}
+}
+function dropGlue4(value: Rc<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>): void {
+	Rc.drop(value);
+}
+function dropGlue5(value: Rc<RefCell<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>>): void {
+	Rc.drop(value);
+}
+function dropGlue6<F>(value: PoisonError<MutexGuard<F>>, drop0?: (value: F) => void): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue7<F>(value: PoisonError<RwLockReadGuard<F>>, drop0?: (value: F) => void): void {
+	RwLockReadGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue8<F>(value: PoisonError<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = PoisonError.intoInner(value);
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue9<F>(value: RwLock<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped2 = RwLock.readValue(value);
+		if (drop0 !== void 0) {
+			drop0(dropped2);
+		}
+	}
+}
+function dropGlue10<F>(value: PoisonError<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = PoisonError.intoInner(value);
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue11(value: PoisonError<MutexGuard<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue12<F>(value: F[] | SliceMut<F>, drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue13<F>(value: Result<F, RustString>, drop0?: (value: F) => void): void {
+	if (value.ok) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} else {}
+}
+function dropGlue14<F>(value: Range<F>, drop0?: (value: F) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value.start;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value.end;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue15<F>(value: RangeTo<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = value.end;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue16<F>(value: LinkedList<F>, drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue17<F>(value: [number, F], drop0?: (value: F) => void): void {
+	{
+		const dropped = value[1];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue18<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function offset(base: number, by: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	return closureOf$[crate]_128935(base, by);
+}
+function noisy(label: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	const held: Noisy = { 0: label } satisfies Noisy;
+	{
+		let unwound = false;
+		try {
+			return closureOf$[crate]_128945(held[0]);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(held);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(held);
+			}
+		}
+	}
+}
+function sharedCall<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(shared: Rc<F>, drop0?: (value: F) => void): [number, number | bigint] {
+	{
+		let unwound = false;
+		try {
+			return [shared.value(panicSite1, Location.stdAt(stdSite0)), IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number, number | bigint];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(shared, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(shared, drop0);
+			}
+		}
+	}
+}
+function sharedBack<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): Rc<F> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return Rc.new(function_);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function replacedInCell<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(cell2: Rc<RefCell<F>>, with_: F, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let v!: number;
+			let tmp!: BorrowRef<F> | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: BorrowRef<F> = RefCell.borrow(cell2.value, panicSite2);
+					tmp = t;
+					v = t.v(panicSite3, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							BorrowRef.drop(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							BorrowRef.drop(tmp);
+						}
+					}
+				}
+			}
+			const before: number = v;
+			let tmp2!: BorrowRefMut<F> | undefined;
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							const t2: BorrowRefMut<F> = RefCell.borrowMut(cell2.value, panicSite4);
+							tmp2 = t2;
+							live2 = false;
+							const old: F = Mem.replaceThrough(t2, with_);
+							if (drop0 !== void 0) {
+								drop0(old);
+							}
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(with_);
+									}
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(with_);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp2 !== void 0) {
+							BorrowRefMut.drop(tmp2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp2 !== void 0) {
+							BorrowRefMut.drop(tmp2);
+						}
+					}
+				}
+			}
+			return I32.add(before, I32.cast(IntegerCrossing.wideHybrid(Rc.strongCount(cell2)), "usize"), panicSite5);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			}
+		}
+	}
+}
+function upgraded<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(weak: Weak<F>, drop0?: (value: F) => void): Option<number> {
+	const held: Option<Rc<F>> = Weak.upgrade(weak);
+	let s!: {
+		"call"(arg0: Rc<F>, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (function_: Rc<F>): number => {
+				{
+					let unwound = false;
+					try {
+						return function_.value(panicSite6, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue2(function_, drop0);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue2(function_, drop0);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue3(held, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue3(held, drop0);
+				}
+			}
+		}
+	}
+	return Option.map(held, s);
+}
+function swapped<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(cell2: Cell<F>, with_: F, dictionary2: {
+	readonly clone: (value: F) => F;
+}, dictionary3: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}): number {
+	return Cell.replace(cell2, dictionary2.clone(with_))(panicSite7, Location.stdAt(stdSite0));
+}
+function initialized<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(cell2: OnceCell<F>, function_: F, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: OnceCell<F> = cell2;
+			live = false;
+			const function_2: F = function_;
+			let owned = true;
+			const closure: {
+				"call"(caller0?: Location, traitCaller?: Location): F;
+			}["call"] = Closure.owning((): F => {
+				owned = false;
+				return function_2;
+			}, (): void => {
+				if (owned) {
+					if (drop0 !== void 0) {
+						drop0(function_2);
+					}
+				}
+			});
+			let v!: F;
+			{
+				let unwound = false;
+				try {
+					v = OnceCell.getOrInit(s, closure, drop0, (value: {
+						"call"(caller0?: Location, traitCaller?: Location): F;
+					}["call"]): void => {
+						Closure.drop(value);
+					});
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			return v(panicSite8, Location.stdAt(stdSite0));
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function pointers(): undefined {
+	const base: number = 10;
+	const shared: Rc<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = Rc.new(noisy(1));
+	let live = true;
+	{
+		let unwound8 = false;
+		try {
+			const other: Rc<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = Rc.Clone<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>().clone(shared);
+			let live2 = true;
+			{
+				let unwound7 = false;
+				try {
+					let v!: Arguments;
+					live = false;
+					const args: [[number, number | bigint]] = [sharedCall<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(shared)] satisfies [[number, number | bigint]];
+					const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number | bigint]>([I32.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+					v = Fmt.compose(["", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					let v2!: Arguments;
+					const args3: [number] = [other.value(panicSite9, Location.stdAt(stdSite0))] satisfies [number];
+					const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live2 = false;
+					dropGlue4(other);
+					const back: Rc<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]> = sharedBack<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(offset(base, 2));
+					{
+						let unwound6 = false;
+						try {
+							const again: Rc<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]> = Rc.Clone<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>().clone(back);
+							{
+								let unwound5 = false;
+								try {
+									let v3!: Arguments;
+									const args5: [number, number | bigint] = [back.value(panicSite10, Location.stdAt(stdSite0)), IntegerCrossing.wideHybrid(Rc.strongCount(again))] satisfies [number, number | bigint];
+									const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									const cell2: Rc<RefCell<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>> = Rc.new(RefCell.new(offset(base, 3)));
+									{
+										let unwound4 = false;
+										try {
+											let v4!: Arguments;
+											const args7: [number] = [replacedInCell<{
+												"call"(caller0?: Location, traitCaller?: Location): number;
+											}["call"]>(cell2, offset(base, 4))] satisfies [number];
+											const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+											v4 = Fmt.compose(["", "\n"], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v4);
+											let tmp!: BorrowRef<{
+												"call"(caller0?: Location, traitCaller?: Location): number;
+											}["call"]> | undefined;
+											{
+												let unwound = false;
+												try {
+													let v5!: Arguments;
+													const t: BorrowRef<{
+														"call"(caller0?: Location, traitCaller?: Location): number;
+													}["call"]> = RefCell.borrow(cell2.value, panicSite11);
+													tmp = t;
+													const args9: [number] = [t.v(panicSite12, Location.stdAt(stdSite0))] satisfies [number];
+													const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+													v5 = Fmt.compose(["", "\n"], args10, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v5);
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														if (tmp !== void 0) {
+															BorrowRef.drop(tmp);
+														}
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														if (tmp !== void 0) {
+															BorrowRef.drop(tmp);
+														}
+													}
+												}
+											}
+											const strong: Rc<{
+												"call"(caller0?: Location, traitCaller?: Location): number;
+											}["call"]> = Rc.new(offset(base, 5));
+											let live3 = true;
+											{
+												let unwound3 = false;
+												try {
+													const weak: Weak<{
+														"call"(caller0?: Location, traitCaller?: Location): number;
+													}["call"]> = Rc.downgrade(strong);
+													{
+														let unwound2 = false;
+														try {
+															let v6!: Arguments;
+															const args11: [Option<number>] = [upgraded<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(weak)] satisfies [Option<number>];
+															const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+															v6 = Fmt.compose(["", "\n"], args12, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v6);
+															live3 = false;
+															dropGlue4(strong);
+															let v7!: Arguments;
+															const args13: [Option<number>] = [upgraded<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(weak)] satisfies [Option<number>];
+															const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+															v7 = Fmt.compose(["", "\n"], args14, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v7);
+															const copied: Cell<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]> = Cell.new(offset(base, 6));
+															let v8!: Arguments;
+															const args15: [number, number] = [swapped<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(copied, offset(base, 7), Closure.cloneShared<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(), Closure.cloneShared<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>()), Cell.get(copied)(panicSite13, Location.stdAt(stdSite0))] satisfies [number, number];
+															const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], I32.Display.fmt)] satisfies Argument[];
+															v8 = Fmt.compose([
+																"",
+																" ",
+																"\n"
+															], args16, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}, {
+																arg: 1,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v8);
+															const once: OnceCell<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]> = OnceCell.new() satisfies OnceCell<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>;
+															let v9!: Arguments;
+															const args17: [number] = [initialized<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(once, offset(base, 8))] satisfies [number];
+															const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
+															v9 = Fmt.compose(["", "\n"], args18, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v9);
+															let v10!: Arguments;
+															const args19: [number] = [initialized<{
+																"call"(caller0?: Location, traitCaller?: Location): number;
+															}["call"]>(once, offset(base, 9))] satisfies [number];
+															const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
+															v10 = Fmt.compose(["", "\n"], args20, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v10);
+															return;
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																Weak.drop(weak);
+															});
+															throw thrown2;
+														} finally {
+															if (!unwound2) {
+																Weak.drop(weak);
+															}
+														}
+													}
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live3) {
+															dropGlue4(strong);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live3) {
+															dropGlue4(strong);
+														}
+													}
+												}
+											}
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												dropGlue5(cell2);
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												dropGlue5(cell2);
+											}
+										}
+									}
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										dropGlue4(again);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										dropGlue4(again);
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								dropGlue4(back);
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								dropGlue4(back);
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live2) {
+							dropGlue4(other);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (live2) {
+							dropGlue4(other);
+						}
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (live) {
+					dropGlue4(shared);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (live) {
+					dropGlue4(shared);
+				}
+			}
+		}
+	}
+}
+function locked<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(lock: Mutex<F>, with_: F, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const operand: Result<MutexGuard<F>, PoisonError<MutexGuard<F>>> = Mutex.lock(lock);
+			let v!: MutexGuard<F>;
+			{
+				let unwound = false;
+				try {
+					v = Result.unwrap(operand, PoisonError.Debug, panicSite14);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue6(operand.error, drop0);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue6(operand.error, drop0);
+						}
+					}
+				}
+			}
+			let guard: MutexGuard<F> = v;
+			{
+				let unwound2 = false;
+				try {
+					const before: number = guard.v(panicSite15, Location.stdAt(stdSite0));
+					live = false;
+					const old: F = Mem.replaceThrough(guard, with_);
+					if (drop0 !== void 0) {
+						drop0(old);
+					}
+					return before;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						MutexGuard.drop(guard);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						MutexGuard.drop(guard);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			}
+		}
+	}
+}
+function readBoth<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(lock: RwLock<F>, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			let v2!: number;
+			let tmp!: RwLockReadGuard<F> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const operand: Result<RwLockReadGuard<F>, PoisonError<RwLockReadGuard<F>>> = RwLock.read(lock);
+					let v!: RwLockReadGuard<F>;
+					{
+						let unwound = false;
+						try {
+							v = Result.unwrap(operand, PoisonError.Debug, panicSite16);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (!operand.ok) {
+									dropGlue7(operand.error, drop0);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (!operand.ok) {
+									dropGlue7(operand.error, drop0);
+								}
+							}
+						}
+					}
+					const t: RwLockReadGuard<F> = v;
+					tmp = t;
+					v2 = t.v(panicSite17, Location.stdAt(stdSite0));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							RwLockReadGuard.drop(tmp);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							RwLockReadGuard.drop(tmp);
+						}
+					}
+				}
+			}
+			const first: number = v2;
+			let tmp2!: F | undefined;
+			{
+				let unwound4 = false;
+				try {
+					const s: number = first;
+					live = false;
+					const operand2: Result<F, PoisonError<F>> = RwLock.intoInner(lock);
+					let v3!: F;
+					{
+						let unwound3 = false;
+						try {
+							v3 = Result.unwrap(operand2, PoisonError.Debug, panicSite18);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (!operand2.ok) {
+									dropGlue8(operand2.error, drop0);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (!operand2.ok) {
+									dropGlue8(operand2.error, drop0);
+								}
+							}
+						}
+					}
+					const t2: F = v3;
+					tmp2 = t2;
+					return I32.add(s, t2(panicSite19, Location.stdAt(stdSite0)), panicSite20);
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (tmp2 !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp2);
+							}
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (tmp2 !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp2);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue9(lock, drop0);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue9(lock, drop0);
+				}
+			}
+		}
+	}
+}
+function poisoned<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(error: PoisonError<F>, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let tmp!: F | undefined;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const t: F = PoisonError.intoInner(error);
+					tmp = t;
+					return t(panicSite21, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue10(error, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue10(error, drop0);
+				}
+			}
+		}
+	}
+}
+function keptManually<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(held: F, drop0?: (value: F) => void): number {
+	return held(panicSite22, Location.stdAt(stdSite0));
+}
+function asserted<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(held: AssertUnwindSafe<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return held[0](panicSite23, Location.stdAt(stdSite0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					const dropped = held[0];
+					if (drop0 !== void 0) {
+						drop0(dropped);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					const dropped = held[0];
+					if (drop0 !== void 0) {
+						drop0(dropped);
+					}
+				}
+			}
+		}
+	}
+}
+function reversed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(held: Reverse<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return held[0](panicSite24, Location.stdAt(stdSite0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					const dropped = held[0];
+					if (drop0 !== void 0) {
+						drop0(dropped);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					const dropped = held[0];
+					if (drop0 !== void 0) {
+						drop0(dropped);
+					}
+				}
+			}
+		}
+	}
+}
+function locks(): undefined {
+	const base: number = 20;
+	const lock: Mutex<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = Mutex.new(offset(base, 1));
+	let v!: Arguments;
+	const args: [number] = [locked<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(lock, offset(base, 2))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let tmp!: MutexGuard<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const operand: Result<MutexGuard<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>, PoisonError<MutexGuard<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>>> = Mutex.lock(lock);
+			let v3!: MutexGuard<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>;
+			{
+				let unwound = false;
+				try {
+					v3 = Result.unwrap(operand, PoisonError.Debug, panicSite25);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							dropGlue11(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							dropGlue11(operand.error);
+						}
+					}
+				}
+			}
+			const t: MutexGuard<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]> = v3;
+			tmp = t;
+			const args3: [number] = [t.v(panicSite26, Location.stdAt(stdSite0))] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp !== void 0) {
+					MutexGuard.drop(tmp);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp !== void 0) {
+					MutexGuard.drop(tmp);
+				}
+			}
+		}
+	}
+	let v4!: Arguments;
+	const args5: [number] = [readBoth<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(RwLock.new(offset(base, 3)))] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args7: [number] = [poisoned<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(PoisonError.new(offset(base, 4)))] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args9: [number] = [keptManually<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(noisy(5))] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args11: [number] = [asserted<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(AssertUnwindSafe.new(noisy(6)))] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args13: [number] = [reversed<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Reverse.new(offset(base, 7)))] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+function boxedSlice<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: F[], drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return Iter.sum(Iter.map(Vec.iter(functions), (function_: F): number => {
+				return function_(panicSite27, Location.stdAt(stdSite0));
+			}), I32);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue12(functions, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue12(functions, drop0);
+			}
+		}
+	}
+}
+function boxedBack<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: F) => void): F[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s2: unknown = Vec.new() satisfies unknown;
+			const s: F = dictionary2.clone(function_, panicSite28);
+			live = false;
+			return Vec.made([s, function_] satisfies F[], layout0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function pinned<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return function_(panicSite29, Location.stdAt(stdSite0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(function_);
+				}
+			}
+		}
+	}
+}
+function resultCall<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(result: Result<F, RustString>, drop0?: (value: F) => void): number {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			let matched: boolean = false;
+			let function_!: F;
+			if (!matched && true && result.ok && (function_ = result.value, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						return function_(panicSite30, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						}
+					}
+				}
+			}
+			let message!: RustString;
+			if (!matched && true && !result.ok && (message = result.error, true)) {
+				matched = true;
+				return I32.cast(IntegerCrossing.wideHybrid(RustString.len(message)), "usize");
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (result.ok) {
+					if (!moved) {
+						{
+							const dropped2 = result.value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				} else {
+					dropGlue13(result, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (result.ok) {
+					if (!moved) {
+						{
+							const dropped2 = result.value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				} else {
+					dropGlue13(result, drop0);
+				}
+			}
+		}
+	}
+}
+function resultBack<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, ok2: boolean, drop0?: (value: F) => void): Result<F, F> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			if (ok2) {
+				live = false;
+				return ok(function_);
+			} else {
+				live = false;
+				return err(function_);
+			}
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function rangeBoth<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(range: Range<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return I32.add(I32.mul(range.start(panicSite31, Location.stdAt(stdSite0)), 100, panicSite31), range.end(panicSite32, Location.stdAt(stdSite0)), panicSite31);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue14(range, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue14(range, drop0);
+			}
+		}
+	}
+}
+function rangeEnd<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(range: RangeTo<F>, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return range.end(panicSite33, Location.stdAt(stdSite0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue15(range, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue15(range, drop0);
+			}
+		}
+	}
+}
+function listed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: LinkedList<F>, drop0?: (value: F) => void): number[] {
+	{
+		let unwound = false;
+		try {
+			return Iter.collectVec(Iter.map(LinkedList.iter(functions), (function_: F): number => {
+				return function_(panicSite34, Location.stdAt(stdSite0));
+			}), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				name: "i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue16(functions, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue16(functions, drop0);
+			}
+		}
+	}
+}
+function mappedBack<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, layout0: SortLayout, drop0?: (value: F) => void): BTreeMap<number, F> {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: [number, F] = [2, dictionary2.clone(function_, panicSite35)] satisfies [number, F];
+			let s!: [number, F];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					s = [1, function_] satisfies [number, F];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							dropGlue17(held, drop0);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							dropGlue17(held, drop0);
+						}
+					}
+				}
+			}
+			return BTreeMap.from([held, s] satisfies [number, F][], U8.Ord, {
+				...U8.PartialEq,
+				isEq: true
+			}, Layouts.tuple([{
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, layout0]), { value: drop0 });
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function hashed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: HashMap<number, F, RandomState>, drop0?: (value: F) => void): number {
+	return Option.mapOr(HashMap.getBorrowed(functions, 1, { borrow: (value: number) => {
+		return value;
+	} }, U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher), -1, (function_: F): number => {
+		return function_(panicSite36, Location.stdAt(stdSite0));
+	});
+}
+function holders(): undefined {
+	const base: number = 30;
+	let v!: Arguments;
+	const args: [number] = [boxedSlice<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Vec.made([offset(base, 1), offset(base, 2)] satisfies {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::held_standards::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const back: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"][] = boxedBack<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(offset(base, 3), Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::held_standards::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(back), (function_: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]): number => {
+		return function_(panicSite37, Location.stdAt(stdSite0));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [pinned<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(noisy(4))] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, number] = [resultCall<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(ok(offset(base, 5))), resultCall<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(err(RustString.from("four")))] satisfies [number, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let patternValue: Result<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"], {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = resultBack<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(offset(base, 6), false);
+	let matched: boolean = false;
+	let function_2!: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	if (!matched && true && patternValue.ok && (function_2 = patternValue.value, true)) {
+		matched = true;
+		let v5!: Arguments;
+		const args9: [number] = [function_2(panicSite38, Location.stdAt(stdSite0))] satisfies [number];
+		const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["ok ", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	let function_3!: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	if (!matched && true && !patternValue.ok && (function_3 = patternValue.error, true)) {
+		matched = true;
+		let v6!: Arguments;
+		const args11: [number] = [function_3(panicSite39, Location.stdAt(stdSite0))] satisfies [number];
+		const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["err ", "\n"], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let v7!: Arguments;
+	const args13: [number] = [rangeBoth<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Range.bounds<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(offset(base, 7), offset(base, 8)))] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number] = [rangeEnd<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(RangeTo.new(offset(base, 9)))] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number[]] = [listed<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(LinkedList.from([offset(base, 1), offset(base, 2)] satisfies {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"][]))] satisfies [number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const ordered: BTreeMap<number, {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = mappedBack<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(offset(base, 3), Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::held_standards::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v10!: Arguments;
+	const args19: [[number, number][]] = [Iter.collectVec(Iter.map(BTreeMap.iter(ordered), (parameter: [number, {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]]): [number, number] => {
+		let key!: number;
+		let function_4!: {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"];
+		const patternValue2 = parameter;
+		true && (key = patternValue2[0], true) && (function_4 = patternValue2[1], true);
+		return [key, function_4(panicSite40, Location.stdAt(stdSite0))] satisfies [number, number];
+	}), void 0, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u8, i32)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[number, number][]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[number, number]>([U8.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number] = [hashed<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(HashMap.from([[1, offset(base, 4)] satisfies [number, {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]]] satisfies [number, {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]][], U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 12,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "(u8, testground::held_standards::offset::{{closure}})",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE))] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], I32.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+function boxedIterator<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+	readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+				readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = functions;
+			let s!: {
+				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s = (function_: F): number => {
+						{
+							let unwound = false;
+							try {
+								return function_(panicSite41, Location.stdAt(stdSite0));
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(function_);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(function_);
+									}
+								}
+							}
+						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							Dyn.drop(held);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							Dyn.drop(held);
+						}
+					}
+				}
+			}
+			const dyn: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+				readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(held);
+			return Iter.sum(Iter.map(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)), s), I32);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					Dyn.drop(functions);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					Dyn.drop(functions);
+				}
+			}
+		}
+	}
+}
+function steppedObject<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(functions: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+	readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, drop0?: (value: F) => void): number {
+	const dyn: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(functions);
+	const held: Option<F> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)));
+	let s!: number;
+	let s2!: {
+		"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = -1;
+			s2 = (function_: F): number => {
+				{
+					let unwound = false;
+					try {
+						return function_(panicSite42, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue18(held, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue18(held, drop0);
+				}
+			}
+		}
+	}
+	return Option.mapOr(held, s, s2);
+}
+function fed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(sink: {
+	"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+}["call"], function_: F, drop0?: (value: F) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					return sink(function_, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.drop(sink);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.drop(sink);
+			}
+		}
+	}
+}
+function sinkOf<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(scale: number, layout0: SortLayout, drop0?: (value: F) => void): {
+	"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	let v!: {
+		"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	const scale2: number = scale;
+	v = (function_: F): number => {
+		{
+			let unwound = false;
+			try {
+				return I32.mul(function_(panicSite43, Location.stdAt(stdSite0)), scale2, panicSite43);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	};
+	return v;
+}
+function objects(): undefined {
+	const base: number = 40;
+	let v!: Arguments;
+	const vt = {
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	};
+	const args: [number] = [boxedIterator<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: Vec.intoIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(Vec.made([offset(base, 1), offset(base, 2)] satisfies {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"][], {
+			size: 8,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "testground::held_standards::offset::{{closure}}",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::into_iter::IntoIter<testground::held_standards::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Iterator: vt
+		}
+	})] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let functions: ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = Vec.intoIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(Vec.made([
+		noisy(3),
+		noisy(4),
+		noisy(5)
+	] satisfies {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::held_standards::noisy::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let v2!: Arguments;
+	const vt2 = {
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	};
+	const args3: [number] = [steppedObject<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: functions,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::into_iter::IntoIter<testground::held_standards::noisy::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Iterator: vt2
+		}
+	})] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[]] = [Iter.collectVec(Iter.map(functions, (function_: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]): number => {
+		return function_(panicSite44, Location.stdAt(stdSite0));
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const held: {
+		"call"(arg0: {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"] = sinkOf<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(10, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::held_standards::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let s!: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = offset(base, 6);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Closure.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Closure.drop(held);
+				}
+			}
+		}
+	}
+	const args7: [number] = [fed<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(held, s)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const made: {
+		"call"(arg0: {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"], caller0?: Location, traitCaller?: Location): number;
+	}["call"] = sinkOf<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(3, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::held_standards::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			let v5!: Arguments;
+			const args9: [number] = [made(offset(base, 7), Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number];
+			const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.drop(made);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.drop(made);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	pointers();
+	locks();
+	holders();
+	objects();
+	print(Fmt.compose(["end\n"], [], []));
+	return;
+}
+const closureOf$[crate]_128935 = (base2: number, by2: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const base3: number = base2;
+	const by3: number = by2;
+	return Island.closureMade("[crate]:128935", [base2, by2], (): number => {
+		return I32.add(base3, by3, panicSite0);
+	});
+};
+Island.registerClosure("[crate]:128935", Island.of<[number, number]>({
+	encode: (writer, value) => {
+		Island.i32.encode(writer, value[0]);
+		Island.i32.encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [Island.i32.decode(reader), Island.i32.decode(reader)];
+	}
+}), closureOf$[crate]_128935);
+const closureOf$[crate]_128945 = (held2: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const held3: number = held2;
+	return Island.closureMade("[crate]:128945", [held2], (): number => {
+		return held3;
+	});
+};
+Island.registerClosure("[crate]:128945", Island.of<[number]>({
+	encode: (writer, value) => {
+		Island.i32.encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.i32.decode(reader)];
+	}
+}), closureOf$[crate]_128945);

@@ -4,6 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, Closure, print, Vec, Mem, some, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, Rc, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Entry, BTreeEntry, Hasher, RandomState, ArrayIter, SpliceIter, FilterIter, TakeIter, SkipIter, Remade } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -351,7 +352,7 @@ export function main(): undefined {
 										}), (): Remade<{
 											"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 										}["call"]> => {
-											const made: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture2]);
+											const made: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
 											return make(made[0]);
 										});
 									};
@@ -439,7 +440,7 @@ export function main(): undefined {
 														}), (): Remade<{
 															"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 														}["call"]> => {
-															const made2: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture4]);
+															const made2: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture4]);
 															return make2(made2[0]);
 														});
 													};
@@ -635,7 +636,7 @@ export function main(): undefined {
 																				}), (): Remade<{
 																					"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): string;
 																				}["call"]> => {
-																					const made3: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture6]);
+																					const made3: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture6]);
 																					return make3(made3[0]);
 																				});
 																			};
@@ -765,7 +766,7 @@ export function main(): undefined {
 																								}), (): Remade<{
 																									"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 																								}["call"]> => {
-																									const made4: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture8]);
+																									const made4: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture8]);
 																									return make4(made4[0]);
 																								});
 																							};
@@ -899,7 +900,7 @@ export function main(): undefined {
 																														}), (): Remade<{
 																															"call"(caller0?: Location, traitCaller?: Location): Noisy;
 																														}["call"]> => {
-																															const made5: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture10]);
+																															const made5: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture10]);
 																															return make5(made5[0]);
 																														});
 																													};
@@ -1284,7 +1285,7 @@ export function main(): undefined {
 																																						}), (): Remade<{
 																																							"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 																																						}["call"]> => {
-																																							const made6: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture12]);
+																																							const made6: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture12]);
 																																							return make6(made6[0]);
 																																						});
 																																					};
@@ -1579,7 +1580,7 @@ export function main(): undefined {
 																																												}), (): Remade<{
 																																													"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 																																												}["call"]> => {
-																																													const made7: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture14]);
+																																													const made7: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture14]);
 																																													return make7(made7[0]);
 																																												});
 																																											};
@@ -1637,7 +1638,7 @@ export function main(): undefined {
 																																																}), (): Remade<{
 																																																	"call"(caller0?: Location, traitCaller?: Location): Noisy;
 																																																}["call"]> => {
-																																																	const made8: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture16]);
+																																																	const made8: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture16]);
 																																																	return make8(made8[0]);
 																																																});
 																																															};
@@ -1711,7 +1712,7 @@ export function main(): undefined {
 																																																		}), (): Remade<{
 																																																			"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
 																																																		}["call"]> => {
-																																																			const made9: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture18]);
+																																																			const made9: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture18]);
 																																																			return make9(made9[0]);
 																																																		});
 																																																	};
@@ -1879,7 +1880,7 @@ export function main(): undefined {
 																																																				}), (): Remade<{
 																																																					"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 																																																				}["call"]> => {
-																																																					const made10: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture20]);
+																																																					const made10: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture20]);
 																																																					return make10(made10[0]);
 																																																				});
 																																																			};
@@ -1935,7 +1936,7 @@ export function main(): undefined {
 																																																								}), (): Remade<{
 																																																									"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
 																																																								}["call"]> => {
-																																																									const made11: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture22]);
+																																																									const made11: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture22]);
 																																																									return make11(made11[0]);
 																																																								});
 																																																							};
@@ -2146,7 +2147,7 @@ export function main(): undefined {
 																																																																}), (): Remade<{
 																																																																	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 																																																																}["call"]> => {
-																																																																	const made12: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture24]);
+																																																																	const made12: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture24]);
 																																																																	return make12(made12[0]);
 																																																																});
 																																																															};
@@ -2227,7 +2228,7 @@ export function main(): undefined {
 																																																																				}), (): Remade<{
 																																																																					"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 																																																																				}["call"]> => {
-																																																																					const made13: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture26]);
+																																																																					const made13: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture26]);
 																																																																					return make13(made13[0]);
 																																																																				});
 																																																																			};
@@ -2360,7 +2361,7 @@ export function main(): undefined {
 																																																																												}), (): Remade<{
 																																																																													"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 																																																																												}["call"]> => {
-																																																																													const made14: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.std().library.closureCloneCapture).clone([capture28]);
+																																																																													const made14: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture28]);
 																																																																													return make14(made14[0]);
 																																																																												});
 																																																																											};

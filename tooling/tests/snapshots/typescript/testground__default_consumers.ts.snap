@@ -53,8 +53,11 @@ function dropGlue2<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -396,7 +399,7 @@ export function drop_5(self: Fragiles): undefined {
 }
 function counted<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -448,7 +451,7 @@ function counted<
 }
 function lasted<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -500,7 +503,7 @@ function lasted<
 }
 function nthOf<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, index: number | bigint, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -569,8 +572,8 @@ function nthOf<
 }
 function countedAll<
 	J,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(items: J, dictionary1: {
 	readonly intoIter: (value: J) => Associated0;
 	readonly intoIter_0: {
@@ -628,8 +631,8 @@ function countedAll<
 }
 function lastedAll<
 	J,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(items: J, dictionary1: {
 	readonly intoIter: (value: J) => Associated0;
 	readonly intoIter_0: {
@@ -1880,7 +1883,7 @@ function ownConsumers(): undefined {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [number | bigint] = [counted(numbers(3), impl0, dropGlue5)] satisfies [number | bigint];
+	const args: [number | bigint] = [counted<Numbers, Tick>(numbers(3), impl0, dropGlue5)] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["counted ", "\n"], args2, [{
 		arg: 0,
@@ -2094,7 +2097,7 @@ export function main(): undefined {
 											live4 = false;
 											dropGlue5(direct);
 											let v9!: Arguments;
-											const args17: [number | bigint, number | bigint] = [count({ left: 2 } satisfies Tally), counted({ left: 3 } satisfies Tally, impl2, dropGlue0)] satisfies [number | bigint, number | bigint];
+											const args17: [number | bigint, number | bigint] = [count({ left: 2 } satisfies Tally), counted<Tally, Tick>({ left: 3 } satisfies Tally, impl2, dropGlue0)] satisfies [number | bigint, number | bigint];
 											const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
 											v9 = Fmt.compose([
 												"counted ",
@@ -2618,7 +2621,7 @@ export function main(): undefined {
 }
 export function panicCaseItemDropInGenericCount(): undefined {
 	let v!: Arguments;
-	const args: [number | bigint] = [counted({ given: 0 } satisfies Fragiles, impl7, dropGlue7)] satisfies [number | bigint];
+	const args: [number | bigint] = [counted<Fragiles, Fragile>({ given: 0 } satisfies Fragiles, impl7, dropGlue7)] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["counted ", "\n"], args2, [{
 		arg: 0,

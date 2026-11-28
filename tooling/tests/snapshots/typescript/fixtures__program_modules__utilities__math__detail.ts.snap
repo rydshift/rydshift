@@ -11,7 +11,7 @@ export function fmt(self: Label, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [RustString.Debug]);
 }
 export function fmt2(self: Label, formatter: Formatter): Result<undefined, FmtError> {
-	return RustString.Display.fmt(self[0], formatter);
+	return Fmt.outcome(RustString.Display.fmt(self[0], formatter));
 }
 export const impl0 = { fmt: (arg0: Label, arg1: Formatter) => {
 	return fmt(arg0, arg1);

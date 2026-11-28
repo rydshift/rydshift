@@ -25,9 +25,10 @@ public enum crate {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
                 let value_1: RydshiftMirror.Str = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                     return RydshiftMirror.Str.Display.fmt(value_1, formatter)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 RydshiftMirror.Io.print(value)
             }
@@ -43,11 +44,13 @@ public enum crate {
                 let value: RydshiftMirror.Box<Swift.UInt8> = RydshiftMirror.Box<Swift.UInt8>((7 as Swift.UInt8))
                 let value_1 = { () -> () in
                 }
-                RydshiftMirror.Panics.resumeUnwind(RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt8, crate.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: { () -> Swift.UInt8 in
+                let called_closure_0: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                     return value.value
-                }, set: { (written: Swift.UInt8) -> () in
+                }
+                let called_closure_1: (Swift.UInt8) -> () = { (written: Swift.UInt8) -> () in
                     value.value = written
-                }), value_1)))
+                }
+                RydshiftMirror.Panics.resumeUnwind(RydshiftMirror.Box<RydshiftMirror.DynAny>(RydshiftMirror.DynAny(RydshiftMirror.Identified<Swift.UInt8, crate.type_identity_0>.typeId(), place: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), value_1, crate._Layout0.rust)))
             }
         }
     }
@@ -88,8 +91,9 @@ enum RydshiftMain {
     public static func main() -> () {
         RydshiftMirror.StdLocations.set(crate._stdLocations)
         RydshiftMirror.Panics.abortOnPanic()
-        RydshiftMirror.Process.runReporting({ () -> () in
+        let called_closure_0: () -> () = { () -> () in
             return crate.main()
-        }, RydshiftMirror.Process.reportUnit)
+        }
+        RydshiftMirror.Process.runReporting(called_closure_0, RydshiftMirror.Process.reportUnit)
     }
 }

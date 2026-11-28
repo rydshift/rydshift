@@ -60,10 +60,7 @@ function drainStack(stack: [number, number][]): number {
 		}, (value2: number) => {
 			return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
 		}), true)) {
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(remaining.v, 0)) {
+			if (remaining.v === 0) {
 				Vec.pop(stack);
 				continue loop;
 			}

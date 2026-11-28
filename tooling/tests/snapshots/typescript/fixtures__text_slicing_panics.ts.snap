@@ -157,7 +157,7 @@ export function panicCaseInsideACharacter(): undefined {
 }
 export function panicCasePastTheEnd(): undefined {
 	const text: string = "abc";
-	const end: number | bigint = Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(text)), 1, panicSite5);
+	const end: number | bigint = Usize.add(IntegerCrossing.wideHybrid(Str.len(text)), 1, panicSite5);
 	let v!: Arguments;
 	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(RangeTo.new(end)), panicSite6)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];

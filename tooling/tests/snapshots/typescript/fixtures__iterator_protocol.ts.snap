@@ -10,10 +10,7 @@ type Countdown = {
 	from: number;
 };
 export function next(self: Countdown): Option<number> {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.from, 0)) {
+	if (self.from === 0) {
 		return null;
 	} else {
 		self.from = U32.sub(self.from, 1, panicSite0);
@@ -46,12 +43,9 @@ export function main(): undefined {
 	const iterator2: Countdown = manual;
 	loop2: for (const item2 of Iter.fromRecordHybrid(iterator2, Iter.mutRefRecord({ next: (iterator: Countdown) => {
 		return next(iterator);
-	} }))) {
+	} }, true))) {
 		const value: number = item2;
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value, 3)) {
+		if (value === 3) {
 			break loop2;
 		}
 		let v2!: Arguments;
@@ -88,7 +82,7 @@ export function main(): undefined {
 	const doubled: number[] = Iter.collectVec(Iter.map(Iter.fromRecordHybrid({ from: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} }), (value2: number): number => {
-		return U32.Mul.mul(value2, 2, panicSite1);
+		return U32.mul(value2, 2, panicSite1);
 	}), void 0, {
 		size: 4,
 		align: 4,

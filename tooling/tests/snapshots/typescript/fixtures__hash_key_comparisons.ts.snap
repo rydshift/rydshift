@@ -39,10 +39,7 @@ export function eq(self: Key, other: Key): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.value, other.value);
+	return self.value === other.value;
 }
 export function hash<H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	U8.Hash.hash(self.value, state);

@@ -1,0 +1,44 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum never_patterns {
+        public static func value(_ result: RydshiftMirror.RustResult<Swift.UInt8, Swift.Never>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+            let value: RydshiftMirror.RustResult<Swift.UInt8, Swift.Never> = result
+            block: do {
+                block_1: do {
+                    if !value.isOk {
+                        break block_1
+                    }
+                    let value_1: Swift.UInt8 = value.okValue
+                    return value_1
+                }
+                block_2: do {
+                    if !((!value.isOk) && false) {
+                        break block_2
+                    }
+                    block_3: while true {
+                    }
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.never_patterns.value(RydshiftMirror.RustResult<Swift.UInt8, Swift.Never>.ok((7 as Swift.UInt8))))
+                let value_1: Swift.UInt8 = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

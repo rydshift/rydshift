@@ -8,6 +8,7 @@ const panicSite0 = Location.at("fixtures/src/generic_references.rs", 22, 9);
 const panicSite1 = Location.at("fixtures/src/generic_references.rs", 32, 9);
 const panicSite2 = Location.at("fixtures/src/generic_references.rs", 79, 23);
 const panicSite3 = Location.at("fixtures/src/generic_references.rs", 94, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite4 = Location.at("fixtures/src/generic_references.rs", 95, 5);
 const panicSite5 = Location.at("fixtures/src/generic_references.rs", 126, 9);
 const panicSite6 = Location.at("fixtures/src/generic_references.rs", 151, 5);
@@ -48,10 +49,7 @@ export function default_(): Counter {
 	} satisfies Counter;
 }
 export function eq(self: Counter, other: Counter): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.count, other.count) && {
+	return self.count === other.count && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.label, other.label);
@@ -289,12 +287,12 @@ function twice<
 				return change2;
 			}, (value3: Parameter1) => {
 				change2 = value3;
-			}))(value2, panicSite3, Location.std().library.fnMutCallMut);
+			}))(value2, panicSite3, Location.stdAt(stdSite0));
 			deref(ref(() => {
 				return change2;
 			}, (value4: Parameter1) => {
 				change2 = value4;
-			}))(value2, panicSite4, Location.std().library.fnMutCallMut);
+			}))(value2, panicSite4, Location.stdAt(stdSite0));
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -1085,7 +1083,7 @@ export function main(): undefined {
 	});
 	twice<Counter, {
 		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"]>(held2, pointed$[crate]_89491);
+	}["call"]>(held2, pointed$[crate]_119515);
 	let v28!: Arguments;
 	const args55: [Counter] = [held2] satisfies [Counter];
 	const args56: Argument[] = [Fmt.arg(args55[0], impl1.fmt)] satisfies Argument[];
@@ -1220,9 +1218,9 @@ export const impl8 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<num
 export const impl9 = { value: (arg0: SliceArray | Ref<SliceArray>) => {
 	return value(deref(arg0));
 } };
-const pointed$[crate]_89491: {
+const pointed$[crate]_119515: {
 	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Counter): undefined => {
 	return impl5.bump(argument0);
 };
-Island.registerValue("[crate]:89491", pointed$[crate]_89491);
+Island.registerValue("[crate]:119515", pointed$[crate]_119515);

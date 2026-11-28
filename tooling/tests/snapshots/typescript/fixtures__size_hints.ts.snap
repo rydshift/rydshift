@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/size_hints.rs", 24, 54);
 const panicSite1 = Location.at("fixtures/src/size_hints.rs", 28, 29);
@@ -15,26 +15,26 @@ const panicSite7 = Location.at("fixtures/src/size_hints.rs", 86, 43);
 const panicSite8 = Location.at("fixtures/src/size_hints.rs", 89, 43);
 function show<
 	I,
-	Associated0
+	Associated0 = unknown
 >(label: string, iterator: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): undefined {
@@ -756,7 +756,7 @@ function adapters(): undefined {
 		}
 	});
 	show("filter", Iter.filter(Vec.iter(values), (value2: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value2, 2);
+		return value2 > 2;
 	}), {
 		next: (iterator: FilterIter<number>) => {
 			return Iter.next(iterator);
@@ -801,7 +801,7 @@ function adapters(): undefined {
 			});
 		}
 	});
-	show("take past", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite7))), {
+	show("take past", Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite7))), {
 		next: (iterator: TakeIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -843,7 +843,7 @@ function adapters(): undefined {
 			});
 		}
 	});
-	show("skip past", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.Mul.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite8))), {
+	show("skip past", Iter.skip(Vec.iter(values), IntegerCrossing.narrowHybrid(Usize.mul(IntegerCrossing.wideHybrid(Vec.len(values)), 4, panicSite8))), {
 		next: (iterator: SkipIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -946,7 +946,7 @@ function adapters(): undefined {
 		}
 	});
 	show("take while", Iter.takeWhile(Vec.iter(values), (value4: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value4, 4);
+		return value4 < 4;
 	}), {
 		next: (iterator: TakeWhileIter<number>) => {
 			return Iter.next(iterator);
@@ -962,7 +962,7 @@ function adapters(): undefined {
 		}
 	});
 	show("skip while", Iter.skipWhile(Vec.iter(values), (value5: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value5, 4);
+		return value5 < 4;
 	}), {
 		next: (iterator: SkipWhileIter<number>) => {
 			return Iter.next(iterator);
@@ -1207,7 +1207,7 @@ function adapters(): undefined {
 		}
 	});
 	let taken: TakeWhileIter<number> = Iter.takeWhile(Vec.iter(values), (value9: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value9, 2);
+		return value9 < 2;
 	});
 	Iter.next(taken);
 	Iter.next(taken);

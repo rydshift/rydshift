@@ -1,0 +1,2557 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U8, U32, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, unwinding, Tuple, deref, Discriminant, HashMap, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, SliceMut, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 33, 9);
+const panicSite1 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 39, 39);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite2 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 37, 9);
+const panicSite3 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 71, 13);
+const panicSite4 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 79, 13);
+const panicSite5 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 90, 25);
+const panicSite6 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 121, 61);
+const panicSite7 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 134, 47);
+const panicSite8 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 156, 9);
+const panicSite9 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 164, 21);
+const panicSite10 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 166, 13);
+const panicSite11 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 180, 31);
+const panicSite12 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 197, 13);
+const panicSite13 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 240, 21);
+function dropGlue1<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue0<F>(value: Counter<F>, drop0?: (value: F) => void): void {
+	dropGlue1(value.functions, drop0);
+}
+function dropGlue2<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue3<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue4<F>(value: Counter<F>, drop0?: (value: F) => void): void {
+	dropGlue3(value.functions, drop0);
+}
+function dropGlue5<F>(value: Shelf<F>, drop0?: (value: F) => void): void {
+	dropGlue3(value.items, drop0);
+}
+function dropGlue6<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue7(value: Dyn<{
+	"add"(arg0: unknown, arg1: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]): undefined;
+	"total"(arg0: unknown, arg1: number): number;
+} & {
+	readonly Tally: {
+		"add"(arg0: unknown, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function step(by: number): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	return closureOf$[crate]_80906(by);
+}
+type Shelf<F> = {
+	label: number;
+	items: F[];
+};
+type Counter<F> = {
+	functions: F[];
+	added: number;
+};
+export function add<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Counter<F>, function_: F, drop0?: (value: F) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: F[] = self.functions;
+			live = false;
+			Vec.push(s, function_);
+			self.added = U32.add(self.added, 100, panicSite0);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+export function total<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Counter<F>, value: number, drop0?: (value: F) => void): number {
+	return U32.add(Iter.sum(Iter.map(Vec.iter(self.functions), (function_: F): number => {
+		return U32.cast(function_(value, panicSite1, Location.stdAt(stdSite0)), "u8");
+	}), U32), self.added, panicSite2);
+}
+function counter<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"add"(arg0: unknown, arg1: F): undefined;
+	"total"(arg0: unknown, arg1: number): number;
+} & {
+	readonly Tally: {
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v!: Dyn<{
+				"add"(arg0: unknown, arg1: F): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Tally: {
+					"add"(arg0: unknown, arg1: F): undefined;
+					"total"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			const s: unknown = Vec.new() satisfies unknown;
+			live = false;
+			const vt = impl0<F>(drop0);
+			v = {
+				data: {
+					functions: Vec.made([function_] satisfies F[], layout0),
+					added: 0
+				} satisfies Counter<F>,
+				layout: Layouts.laid({
+					size: 32,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					}
+				}, false, true, [
+					"testground::crossed_objects::placed_shelves::Counter<",
+					layout0,
+					">"
+				]),
+				vtable: {
+					...vt,
+					Tally: vt,
+					[Dyn.DROP_GLUE]: (value: Counter<F>): void => {
+						dropGlue0(value, drop0);
+					}
+				}
+			};
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+type Plain = {
+	0: number;
+};
+export function stock<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Plain, shelves: Shelf<F>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					let first2!: Shelf<F>;
+					let patternValue: Option<Shelf<F>> = Vec.first(shelves);
+					if (true && patternValue !== null && (first2 = patternValue, true)) {
+						const s: F[] = first2.items;
+						live = false;
+						Vec.push(s, function_);
+						const value: number = self[0];
+						first2.label = U8.add(first2.label, value, panicSite3);
+					}
+					Vec.push(shelves, {
+						label: self[0],
+						items: Vec.made(Vec.new(), layout0) satisfies F[]
+					} satisfies Shelf<F>);
+					let last!: Shelf<F>;
+					let patternValue2: Option<Shelf<F>> = Vec.last(shelves);
+					if (true && patternValue2 !== null && (last = patternValue2, true)) {
+						const s2: F[] = last.items;
+						live2 = false;
+						Vec.push(s2, more);
+						last.label = U8.add(last.label, 1, panicSite4);
+						return;
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+export function chart<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Plain, charts: HashMap<number, F, RandomState>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound5 = false;
+		try {
+			{
+				let unwound4 = false;
+				try {
+					let first2!: HashMap<number, F, RandomState>;
+					let patternValue: Option<HashMap<number, F, RandomState>> = Vec.first(charts);
+					if (true && patternValue !== null && (first2 = patternValue, true)) {
+						let tmp!: Option<F> | undefined;
+						{
+							let unwound = false;
+							try {
+								const s: HashMap<number, F, RandomState> = first2;
+								const s2: number = self[0];
+								live = false;
+								const t: Option<F> = HashMap.insert(s, s2, function_, { value: drop0 });
+								tmp = t;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (tmp !== void 0) {
+										dropGlue2(tmp, drop0);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (tmp !== void 0) {
+										dropGlue2(tmp, drop0);
+									}
+								}
+							}
+						}
+						let tmp2!: Option<F> | undefined;
+						{
+							let unwound2 = false;
+							try {
+								const t2: Option<F> = HashMap.removeBorrowed(first2, 0, { borrow: (value: number) => {
+									return value;
+								} }, U8.Hash, {
+									...U8.PartialEq,
+									isEq: true
+								}, RandomState.BuildHasher, { value: drop0 });
+								tmp2 = t2;
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									if (tmp2 !== void 0) {
+										dropGlue2(tmp2, drop0);
+									}
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									if (tmp2 !== void 0) {
+										dropGlue2(tmp2, drop0);
+									}
+								}
+							}
+						}
+					}
+					Vec.push(charts, HashMap.new(U8.Hash, {
+						...U8.PartialEq,
+						isEq: true
+					}, Layouts.tuple([{
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, layout0]), HashMap.WIDE) satisfies HashMap<number, F, RandomState>);
+					let last!: HashMap<number, F, RandomState>;
+					let patternValue2: Option<HashMap<number, F, RandomState>> = Vec.last(charts);
+					if (true && patternValue2 !== null && (last = patternValue2, true)) {
+						let tmp3!: Option<F> | undefined;
+						{
+							let unwound3 = false;
+							try {
+								const s3: HashMap<number, F, RandomState> = last;
+								const s4: number = U8.add(self[0], 1, panicSite5);
+								live2 = false;
+								const t3: Option<F> = HashMap.insert(s3, s4, more, { value: drop0 });
+								tmp3 = t3;
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									if (tmp3 !== void 0) {
+										dropGlue2(tmp3, drop0);
+									}
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									if (tmp3 !== void 0) {
+										dropGlue2(tmp3, drop0);
+									}
+								}
+							}
+						}
+						return;
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+export function tally<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Plain, tallies: Dyn<{
+	"add"(arg0: unknown, arg1: F): undefined;
+	"total"(arg0: unknown, arg1: number): number;
+} & {
+	readonly Tally: {
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[], function_: F, more: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					let first2!: Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let patternValue: Option<Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = Vec.first(tallies);
+					if (true && patternValue !== null && (first2 = patternValue, true)) {
+						const s: Dyn<{
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: F): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = first2;
+						live = false;
+						const dyn: Dyn<{
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: F): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = deref(s);
+						dyn.vtable.add(Dyn.place(dyn), function_);
+					}
+					const s3: Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>[] = tallies;
+					const held: F[] = Vec.made(Vec.new(), layout0) satisfies F[];
+					let s2!: number;
+					let live3 = true;
+					{
+						let unwound = false;
+						try {
+							s2 = U32.cast(self[0], "u8");
+							live3 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									dropGlue3(held, drop0);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									dropGlue3(held, drop0);
+								}
+							}
+						}
+					}
+					const vt = impl0<F>(drop0);
+					Vec.push(s3, {
+						data: {
+							functions: held,
+							added: s2
+						} satisfies Counter<F>,
+						layout: Layouts.laid({
+							size: 32,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							}
+						}, false, true, [
+							"testground::crossed_objects::placed_shelves::Counter<",
+							layout0,
+							">"
+						]),
+						vtable: {
+							...vt,
+							Tally: vt,
+							[Dyn.DROP_GLUE]: (value: Counter<F>): void => {
+								dropGlue4(value, drop0);
+							}
+						}
+					});
+					let last!: Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let patternValue2: Option<Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = Vec.last(tallies);
+					if (true && patternValue2 !== null && (last = patternValue2, true)) {
+						const s4: Dyn<{
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: F): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = last;
+						live2 = false;
+						const dyn2: Dyn<{
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: F): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = deref(s4);
+						dyn2.vtable.add(Dyn.place(dyn2), more);
+						return;
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+export function first<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Plain, shelves: Shelf<F>[], drop0?: (value: F) => void): Option<Shelf<F>> {
+	Vec.retain(shelves, (shelf: Shelf<F>): boolean => {
+		return !Vec.isEmpty(shelf.items);
+	}, (value: Shelf<F>): void => {
+		dropGlue5(value, drop0);
+	});
+	return Vec.first(shelves);
+}
+function shelved<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(shelves: Shelf<F>[] | SliceMut<Shelf<F>>, drop0?: (value: F) => void): [number, number[]][] {
+	return Iter.collectVec(Iter.map(Vec.iter(shelves), (shelf: Shelf<F>): [number, number[]] => {
+		const applied: number[] = Iter.collectVec(Iter.map(Vec.iter(shelf.items), (function_: F): number => {
+			return function_(1, panicSite6, Location.stdAt(stdSite0));
+		}), void 0, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		return [shelf.label, applied] satisfies [number, number[]];
+	}), void 0, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(u8, alloc::vec::Vec<u8>)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function charted<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(charts: HashMap<number, F, RandomState>[] | SliceMut<HashMap<number, F, RandomState>>, drop0?: (value: F) => void): [number, number][][] {
+	return Iter.collectVec(Iter.map(Vec.iter(charts), (chart2: HashMap<number, F, RandomState>): [number, number][] => {
+		let pairs: [number, number][] = Iter.collectVec(Iter.map(HashMap.iter(chart2), (parameter: [number, F]): [number, number] => {
+			let key!: number;
+			let function_!: F;
+			const patternValue = parameter;
+			true && (key = patternValue[0], true) && (function_ = patternValue[1], true);
+			return [key, function_(2, panicSite7, Location.stdAt(stdSite0))] satisfies [number, number];
+		}), void 0, {
+			size: 2,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "(u8, u8)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		Vec.sortUnstable(pairs, Tuple.PartialOrd<[number, number]>([U8.PartialOrd, U8.PartialOrd]), {
+			size: 2,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "(u8, u8)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		return pairs;
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<(u8, u8)>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function tallied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(tallies: Dyn<{
+	"add"(arg0: unknown, arg1: F): undefined;
+	"total"(arg0: unknown, arg1: number): number;
+} & {
+	readonly Tally: {
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[] | SliceMut<Dyn<{
+	"add"(arg0: unknown, arg1: F): undefined;
+	"total"(arg0: unknown, arg1: number): number;
+} & {
+	readonly Tally: {
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>, drop0?: (value: F) => void): number[] {
+	return Iter.collectVec(Iter.map(Vec.iter(tallies), (tally2: Dyn<{
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): number => {
+		const dyn: Dyn<{
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		} & {
+			readonly Tally: {
+				"add"(arg0: unknown, arg1: F): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> = deref(tally2);
+		return dyn.vtable.total(dyn.data, 3);
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+function stocked<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(stocker: Dyn<{
+	"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+	"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+	"tally"(arg0: unknown, arg1: Dyn<{
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], arg2: F, arg3: F): undefined;
+	"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+} & {
+	readonly Stocker: {
+		"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+		"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+		"tally"(arg0: unknown, arg1: Dyn<{
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		} & {
+			readonly Tally: {
+				"add"(arg0: unknown, arg1: F): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>[], arg2: F, arg3: F): undefined;
+		"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, shelves: Shelf<F>[], function_: F, more: F, last: F, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					{
+						let unwound = false;
+						try {
+							const s: Dyn<{
+								"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+								"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+								"tally"(arg0: unknown, arg1: Dyn<{
+									"add"(arg0: unknown, arg1: F): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								} & {
+									readonly Tally: {
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>[], arg2: F, arg3: F): undefined;
+								"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+							} & {
+								readonly Stocker: {
+									"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+									"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+									"tally"(arg0: unknown, arg1: Dyn<{
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									} & {
+										readonly Tally: {
+											"add"(arg0: unknown, arg1: F): undefined;
+											"total"(arg0: unknown, arg1: number): number;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>[], arg2: F, arg3: F): undefined;
+									"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = stocker;
+							const s2: Shelf<F>[] = shelves;
+							live = false;
+							const s3: Dyn<{
+								"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+								"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+								"tally"(arg0: unknown, arg1: Dyn<{
+									"add"(arg0: unknown, arg1: F): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								} & {
+									readonly Tally: {
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>[], arg2: F, arg3: F): undefined;
+								"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+							} & {
+								readonly Stocker: {
+									"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+									"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+									"tally"(arg0: unknown, arg1: Dyn<{
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									} & {
+										readonly Tally: {
+											"add"(arg0: unknown, arg1: F): undefined;
+											"total"(arg0: unknown, arg1: number): number;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>[], arg2: F, arg3: F): undefined;
+									"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = s;
+							const s4: Shelf<F>[] = s2;
+							const s5: F = function_;
+							live2 = false;
+							const dyn: Dyn<{
+								"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+								"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+								"tally"(arg0: unknown, arg1: Dyn<{
+									"add"(arg0: unknown, arg1: F): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								} & {
+									readonly Tally: {
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>[], arg2: F, arg3: F): undefined;
+								"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+							} & {
+								readonly Stocker: {
+									"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+									"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+									"tally"(arg0: unknown, arg1: Dyn<{
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									} & {
+										readonly Tally: {
+											"add"(arg0: unknown, arg1: F): undefined;
+											"total"(arg0: unknown, arg1: number): number;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>[], arg2: F, arg3: F): undefined;
+									"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(s3);
+							dyn.vtable.stock(dyn.data, s4, s5, more);
+							let first2!: Shelf<F>;
+							const dyn2: Dyn<{
+								"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+								"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+								"tally"(arg0: unknown, arg1: Dyn<{
+									"add"(arg0: unknown, arg1: F): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								} & {
+									readonly Tally: {
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									};
+								} & {
+									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>[], arg2: F, arg3: F): undefined;
+								"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+							} & {
+								readonly Stocker: {
+									"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+									"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+									"tally"(arg0: unknown, arg1: Dyn<{
+										"add"(arg0: unknown, arg1: F): undefined;
+										"total"(arg0: unknown, arg1: number): number;
+									} & {
+										readonly Tally: {
+											"add"(arg0: unknown, arg1: F): undefined;
+											"total"(arg0: unknown, arg1: number): number;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>[], arg2: F, arg3: F): undefined;
+									"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(stocker);
+							let patternValue: Option<Shelf<F>> = dyn2.vtable.first(dyn2.data, shelves);
+							if (true && patternValue !== null && (first2 = patternValue, true)) {
+								const s6: F[] = first2.items;
+								live3 = false;
+								Vec.push(s6, last);
+								first2.label = U8.add(first2.label, 100, panicSite8);
+							}
+							let v!: Arguments;
+							const args: [[number, number[]][]] = [shelved<F>(shelves, drop0)] satisfies [[number, number[]][]];
+							const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, number[]]>([U8.Debug, Vec.Debug(U8.Debug)])).fmt)] satisfies Argument[];
+							v = Fmt.compose(["", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live3) {
+									if (drop0 !== void 0) {
+										drop0(last);
+									}
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live3) {
+									if (drop0 !== void 0) {
+										drop0(last);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function restocked<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(shelves: Shelf<F>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					let first2!: Shelf<F>;
+					let patternValue: Option<Shelf<F>> = Vec.first(shelves);
+					if (true && patternValue !== null && (first2 = patternValue, true)) {
+						const s: F[] = first2.items;
+						const s2 = IntegerCrossing.narrowHybrid(0);
+						live = false;
+						Vec.insert(s, s2, function_, panicSite9);
+					}
+					Vec.insert(shelves, IntegerCrossing.narrowHybrid(0), {
+						label: 50,
+						items: Vec.made(Vec.new(), layout0) satisfies F[]
+					} satisfies Shelf<F>, panicSite10);
+					let first3!: Shelf<F>;
+					let patternValue2: Option<Shelf<F>> = Vec.first(shelves);
+					if (true && patternValue2 !== null && (first3 = patternValue2, true)) {
+						const s3: F[] = first3.items;
+						live2 = false;
+						Vec.push(s3, more);
+						return;
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function recharted<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(charts: HashMap<number, F, RandomState>[], function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			loop: for (const item of Vec.iterMutObjects(charts)) {
+				const chart2: HashMap<number, F, RandomState> = item;
+				HashMap.retain(chart2, (key: number, _: F | Ref<F>): boolean => {
+					return U8.rem(key, 2, panicSite11) === 1;
+				}, { value: drop0 });
+			}
+			Vec.push(charts, HashMap.new(U8.Hash, {
+				...U8.PartialEq,
+				isEq: true
+			}, Layouts.tuple([{
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, layout0]), HashMap.WIDE) satisfies HashMap<number, F, RandomState>);
+			let last!: HashMap<number, F, RandomState>;
+			let patternValue: Option<HashMap<number, F, RandomState>> = Vec.last(charts);
+			if (true && patternValue !== null && (last = patternValue, true)) {
+				let tmp!: Option<F> | undefined;
+				{
+					let unwound = false;
+					try {
+						const s: HashMap<number, F, RandomState> = last;
+						live = false;
+						const t: Option<F> = HashMap.insert(s, 41, function_, { value: drop0 });
+						tmp = t;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (tmp !== void 0) {
+								dropGlue6(tmp, drop0);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (tmp !== void 0) {
+								dropGlue6(tmp, drop0);
+							}
+						}
+					}
+				}
+				return;
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function retallied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(tallies: Dyn<{
+	"add"(arg0: unknown, arg1: F): undefined;
+	"total"(arg0: unknown, arg1: number): number;
+} & {
+	readonly Tally: {
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[], function_: F, more: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					let first2!: Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let patternValue: Option<Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = Vec.first(tallies);
+					if (true && patternValue !== null && (first2 = patternValue, true)) {
+						const s: Dyn<{
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: F): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = first2;
+						live = false;
+						const dyn: Dyn<{
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: F): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = deref(s);
+						dyn.vtable.add(Dyn.place(dyn), function_);
+					}
+					const s2: Dyn<{
+						"add"(arg0: unknown, arg1: F): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: F): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>[] = tallies;
+					live2 = false;
+					Vec.push(s2, counter<F>(more, layout0, drop0));
+					Vec.swap(tallies, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite12);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function madeStocker<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(by: number, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+	"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+	"tally"(arg0: unknown, arg1: Dyn<{
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], arg2: F, arg3: F): undefined;
+	"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+} & {
+	readonly Stocker: {
+		"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+		"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+		"tally"(arg0: unknown, arg1: Dyn<{
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		} & {
+			readonly Tally: {
+				"add"(arg0: unknown, arg1: F): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>[], arg2: F, arg3: F): undefined;
+		"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: Dyn<{
+		"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+		"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+		"tally"(arg0: unknown, arg1: Dyn<{
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		} & {
+			readonly Tally: {
+				"add"(arg0: unknown, arg1: F): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>[], arg2: F, arg3: F): undefined;
+		"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+	} & {
+		readonly Stocker: {
+			"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+			"chart"(arg0: unknown, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+			"tally"(arg0: unknown, arg1: Dyn<{
+				"add"(arg0: unknown, arg1: F): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Tally: {
+					"add"(arg0: unknown, arg1: F): undefined;
+					"total"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>[], arg2: F, arg3: F): undefined;
+			"first"(arg0: unknown, arg1: Shelf<F>[]): Option<Shelf<F>>;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = impl1<F>(layout0, drop0);
+	v = {
+		data: { 0: by } satisfies Plain,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_objects::placed_shelves::Plain",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Stocker: vt
+		}
+	};
+	return v;
+}
+export function placedShelves(): undefined {
+	const plain: Plain = { 0: 3 } satisfies Plain;
+	let shelves: Shelf<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>[] = Vec.made([{
+		label: 1,
+		items: Vec.made([step(1)] satisfies {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"][], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	} satisfies Shelf<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>] satisfies Shelf<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>[], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "testground::crossed_objects::placed_shelves::Shelf<testground::crossed_objects::placed_shelves::step::{{closure}}>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const vt = impl1<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	stocked<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: plain,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_objects::placed_shelves::Plain",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Stocker: vt
+		}
+	}, shelves, step(2), step(3), step(4));
+	let v!: Arguments;
+	const args: [[number, number[]][]] = [shelved<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(shelves)] satisfies [[number, number[]][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[number, number[]]>([U8.Debug, Vec.Debug(U8.Debug)])).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	restocked<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(shelves, step(5), step(6), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let second!: Shelf<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let patternValue: Option<Shelf<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = Vec.get(shelves, IntegerCrossing.narrowHybrid(1));
+	if (true && patternValue !== null && (second = patternValue, true)) {
+		Vec.push(second.items, step(7));
+	}
+	let v2!: Arguments;
+	const args3: [[number, number[]][]] = [shelved<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(shelves)] satisfies [[number, number[]][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[number, number[]]>([U8.Debug, Vec.Debug(U8.Debug)])).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let charts: HashMap<number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], RandomState>[] = Vec.made([HashMap.from([[0, step(10)] satisfies [number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]], [5, step(11)] satisfies [number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]]] satisfies [number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]][], U8.Hash, {
+		...U8.PartialEq,
+		isEq: true
+	}, {
+		size: 2,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "(u8, testground::crossed_objects::placed_shelves::step::{{closure}})",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE)] satisfies HashMap<number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], RandomState>[], {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "std::collections::hash::map::HashMap<u8, testground::crossed_objects::placed_shelves::step::{{closure}}>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	chart<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(plain, charts, step(12), step(13), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [[number, number][][]] = [charted<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(charts)] satisfies [[number, number][][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Vec.Debug(Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]))).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	recharted<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(charts, step(14), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let chart2!: HashMap<number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], RandomState>;
+	let patternValue2: Option<HashMap<number, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"], RandomState>> = Vec.first(charts);
+	if (true && patternValue2 !== null && (chart2 = patternValue2, true)) {
+		HashMap.insert(chart2, 7, step(15));
+	}
+	let v4!: Arguments;
+	const args7: [[number, number][][]] = [charted<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(charts)] satisfies [[number, number][][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Vec.Debug(Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]))).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let tallies: Dyn<{
+		"add"(arg0: unknown, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[] = Vec.made([counter<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(step(20), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies Dyn<{
+		"add"(arg0: unknown, arg1: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn testground::crossed_objects::placed_shelves::Tally<testground::crossed_objects::placed_shelves::step::{{closure}}>>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			tally<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(plain, tallies, step(21), step(22), {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v5!: Arguments;
+			const args9: [number[]] = [tallied<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(tallies)] satisfies [number[]];
+			const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			retallied<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(tallies, step(23), step(24), {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let last!: Dyn<{
+				"add"(arg0: unknown, arg1: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Tally: {
+					"add"(arg0: unknown, arg1: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): undefined;
+					"total"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let patternValue3: Option<Dyn<{
+				"add"(arg0: unknown, arg1: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Tally: {
+					"add"(arg0: unknown, arg1: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): undefined;
+					"total"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = Vec.last(tallies);
+			if (true && patternValue3 !== null && (last = patternValue3, true)) {
+				const dyn: Dyn<{
+					"add"(arg0: unknown, arg1: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): undefined;
+					"total"(arg0: unknown, arg1: number): number;
+				} & {
+					readonly Tally: {
+						"add"(arg0: unknown, arg1: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = deref(last);
+				dyn.vtable.add(Dyn.place(dyn), step(25));
+			}
+			let v6!: Arguments;
+			const args11: [number[]] = [tallied<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(tallies)] satisfies [number[]];
+			const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			const made: Dyn<{
+				"stock"(arg0: unknown, arg1: Shelf<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>[], arg2: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"], arg3: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]): undefined;
+				"chart"(arg0: unknown, arg1: HashMap<number, {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"], RandomState>[], arg2: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"], arg3: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]): undefined;
+				"tally"(arg0: unknown, arg1: Dyn<{
+					"add"(arg0: unknown, arg1: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): undefined;
+					"total"(arg0: unknown, arg1: number): number;
+				} & {
+					readonly Tally: {
+						"add"(arg0: unknown, arg1: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>[], arg2: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"], arg3: {
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]): undefined;
+				"first"(arg0: unknown, arg1: Shelf<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>[]): Option<Shelf<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>>;
+			} & {
+				readonly Stocker: {
+					"stock"(arg0: unknown, arg1: Shelf<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>[], arg2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"], arg3: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): undefined;
+					"chart"(arg0: unknown, arg1: HashMap<number, {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"], RandomState>[], arg2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"], arg3: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): undefined;
+					"tally"(arg0: unknown, arg1: Dyn<{
+						"add"(arg0: unknown, arg1: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"total"(arg0: unknown, arg1: number): number;
+					} & {
+						readonly Tally: {
+							"add"(arg0: unknown, arg1: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>[], arg2: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"], arg3: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): undefined;
+					"first"(arg0: unknown, arg1: Shelf<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>[]): Option<Shelf<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>>;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = madeStocker<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(8, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound = false;
+				try {
+					const dyn2: Dyn<{
+						"stock"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"chart"(arg0: unknown, arg1: HashMap<number, {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], RandomState>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"tally"(arg0: unknown, arg1: Dyn<{
+							"add"(arg0: unknown, arg1: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"first"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[]): Option<Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>>;
+					} & {
+						readonly Stocker: {
+							"stock"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"chart"(arg0: unknown, arg1: HashMap<number, {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], RandomState>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"tally"(arg0: unknown, arg1: Dyn<{
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							} & {
+								readonly Tally: {
+									"add"(arg0: unknown, arg1: {
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									}["call"]): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"first"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[]): Option<Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(made);
+					dyn2.vtable.stock(dyn2.data, shelves, step(30), step(31));
+					let first2!: Shelf<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>;
+					const dyn3: Dyn<{
+						"stock"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"chart"(arg0: unknown, arg1: HashMap<number, {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], RandomState>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"tally"(arg0: unknown, arg1: Dyn<{
+							"add"(arg0: unknown, arg1: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"first"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[]): Option<Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>>;
+					} & {
+						readonly Stocker: {
+							"stock"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"chart"(arg0: unknown, arg1: HashMap<number, {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], RandomState>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"tally"(arg0: unknown, arg1: Dyn<{
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							} & {
+								readonly Tally: {
+									"add"(arg0: unknown, arg1: {
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									}["call"]): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"first"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[]): Option<Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(made);
+					let patternValue4: Option<Shelf<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>> = dyn3.vtable.first(dyn3.data, shelves);
+					if (true && patternValue4 !== null && (first2 = patternValue4, true)) {
+						Vec.push(first2.items, step(32));
+						Vec.swap(first2.items, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite13);
+					}
+					let v7!: Arguments;
+					const args13: [[number, number[]][]] = [shelved<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(shelves)] satisfies [[number, number[]][]];
+					const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[number, number[]]>([U8.Debug, Vec.Debug(U8.Debug)])).fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					const dyn4: Dyn<{
+						"stock"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"chart"(arg0: unknown, arg1: HashMap<number, {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], RandomState>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"tally"(arg0: unknown, arg1: Dyn<{
+							"add"(arg0: unknown, arg1: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"first"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[]): Option<Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>>;
+					} & {
+						readonly Stocker: {
+							"stock"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"chart"(arg0: unknown, arg1: HashMap<number, {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], RandomState>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"tally"(arg0: unknown, arg1: Dyn<{
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							} & {
+								readonly Tally: {
+									"add"(arg0: unknown, arg1: {
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									}["call"]): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"first"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[]): Option<Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(made);
+					dyn4.vtable.chart(dyn4.data, charts, step(33), step(34));
+					let v8!: Arguments;
+					const args15: [[number, number][][]] = [charted<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(charts)] satisfies [[number, number][][]];
+					const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Vec.Debug(Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]))).fmt)] satisfies Argument[];
+					v8 = Fmt.compose(["", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					const dyn5: Dyn<{
+						"stock"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"chart"(arg0: unknown, arg1: HashMap<number, {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], RandomState>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"tally"(arg0: unknown, arg1: Dyn<{
+							"add"(arg0: unknown, arg1: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"total"(arg0: unknown, arg1: number): number;
+						} & {
+							readonly Tally: {
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							};
+						} & {
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>[], arg2: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"], arg3: {
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]): undefined;
+						"first"(arg0: unknown, arg1: Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>[]): Option<Shelf<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						}["call"]>>;
+					} & {
+						readonly Stocker: {
+							"stock"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"chart"(arg0: unknown, arg1: HashMap<number, {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], RandomState>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"tally"(arg0: unknown, arg1: Dyn<{
+								"add"(arg0: unknown, arg1: {
+									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								}["call"]): undefined;
+								"total"(arg0: unknown, arg1: number): number;
+							} & {
+								readonly Tally: {
+									"add"(arg0: unknown, arg1: {
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									}["call"]): undefined;
+									"total"(arg0: unknown, arg1: number): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>[], arg2: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"], arg3: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): undefined;
+							"first"(arg0: unknown, arg1: Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>[]): Option<Shelf<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(made);
+					dyn5.vtable.tally(dyn5.data, tallies, step(35), step(36));
+					let v9!: Arguments;
+					const args17: [number[]] = [tallied<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(tallies)] satisfies [number[]];
+					const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v9 = Fmt.compose(["", "\n"], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Dyn.drop(made);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Dyn.drop(made);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue7(tallies);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue7(tallies);
+			}
+		}
+	}
+}
+export function impl0<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	"add"(arg0: Counter<F> | Ref<Counter<F>>, arg1: F): undefined;
+	"total"(arg0: Counter<F>, arg1: number): number;
+} {
+	const record = {
+		add: (arg0: Counter<F> | Ref<Counter<F>>, arg1: F) => {
+			return add<F>(deref(arg0), arg1, drop0);
+		},
+		total: (arg0: Counter<F>, arg1: number) => {
+			return total<F>(arg0, arg1, drop0);
+		}
+	};
+	return record;
+}
+export function impl1<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(layout0: SortLayout, drop0?: (value: F) => void): {
+	"stock"(arg0: Plain, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+	"chart"(arg0: Plain, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F): undefined;
+	"tally"(arg0: Plain, arg1: Dyn<{
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], arg2: F, arg3: F): undefined;
+	"first"(arg0: Plain, arg1: Shelf<F>[]): Option<Shelf<F>>;
+} {
+	const record2 = {
+		stock: (arg0: Plain, arg1: Shelf<F>[], arg2: F, arg3: F) => {
+			return stock<F>(arg0, arg1, arg2, arg3, layout0, drop0);
+		},
+		chart: (arg0: Plain, arg1: HashMap<number, F, RandomState>[], arg2: F, arg3: F) => {
+			return chart<F>(arg0, arg1, arg2, arg3, layout0, drop0);
+		},
+		tally: (arg0: Plain, arg1: Dyn<{
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		} & {
+			readonly Tally: {
+				"add"(arg0: unknown, arg1: F): undefined;
+				"total"(arg0: unknown, arg1: number): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>[], arg2: F, arg3: F) => {
+			return tally<F>(arg0, arg1, arg2, arg3, layout0, drop0);
+		},
+		first: (arg0: Plain, arg1: Shelf<F>[]) => {
+			return first<F>(arg0, arg1, drop0);
+		}
+	};
+	return record2;
+}
+const closureOf$[crate]_80906 = (by2: number): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const by3: number = by2;
+	return Island.closureMade("[crate]:80906", [by2], (value: number): number => {
+		return U8.wrappingAdd(value, by3);
+	});
+};
+Island.registerClosure("[crate]:80906", Island.of<[number]>({
+	encode: (writer, value2) => {
+		Island.u8.encode(writer, value2[0]);
+	},
+	decode: (reader) => {
+		return [Island.u8.decode(reader)];
+	}
+}), closureOf$[crate]_80906);

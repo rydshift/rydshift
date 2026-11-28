@@ -5,9 +5,11 @@ import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, unwinding, Option, Tuple, deref, Discriminant, HashMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_containers.rs", 17, 41);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("fixtures/src/closure_containers.rs", 23, 5);
 const panicSite2 = Location.at("fixtures/src/closure_containers.rs", 27, 39);
 const panicSite3 = Location.at("fixtures/src/closure_containers.rs", 31, 41);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite4 = Location.at("fixtures/src/closure_containers.rs", 41, 28);
 const panicSite5 = Location.at("fixtures/src/closure_containers.rs", 50, 13);
 function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
@@ -19,8 +21,11 @@ function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 }
 function dropGlue1<F>(value: HashMap<number, F, RandomState>, drop0?: (value: F) => void): void {
 	for (const entry of value) {
-		if (drop0 !== void 0) {
-			drop0(entry[1]);
+		{
+			const dropped = entry[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -62,7 +67,7 @@ function each<F extends {
 		let unwound = false;
 		try {
 			return [Iter.sum(Iter.map(Vec.iter(functions), (function_: F): number => {
-				return function_(panicSite0, Location.std().library.fnCall);
+				return function_(panicSite0, Location.stdAt(stdSite0));
 			}), U8), IntegerCrossing.wideHybrid(Vec.capacity(functions))] satisfies [number, number | bigint];
 		} catch (thrown) {
 			unwound = true;
@@ -83,7 +88,7 @@ function boxed<F extends {
 	{
 		let unwound = false;
 		try {
-			return function_(panicSite1, Location.std().library.fnCall);
+			return function_(panicSite1, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -108,7 +113,7 @@ function keyed<F extends {
 		let unwound = false;
 		try {
 			return Iter.sum(Iter.map(HashMap.values(functions), (function_: F): number => {
-				return function_(panicSite2, Location.std().library.fnCall);
+				return function_(panicSite2, Location.stdAt(stdSite0));
 			}), U8);
 		} catch (thrown) {
 			unwound = true;
@@ -130,7 +135,7 @@ function queued<F extends {
 		let unwound = false;
 		try {
 			return Iter.sum(Iter.map(VecDeque.iterMut(functions), (function_: F | Ref<F>): number => {
-				return deref(function_)(panicSite3, Location.std().library.fnMutCallMut);
+				return deref(function_)(panicSite3, Location.stdAt(stdSite1));
 			}), U8);
 		} catch (thrown) {
 			unwound = true;
@@ -197,7 +202,7 @@ export function main(): undefined {
 			}["call"][] = functions;
 			const owned2: number = owned[0];
 			Vec.push(s, (): number => {
-				return U8.Add.add(owned2, 1, panicSite4);
+				return U8.add(owned2, 1, panicSite4);
 			});
 			let v!: Arguments;
 			const args: [[number, number | bigint]] = [each<{

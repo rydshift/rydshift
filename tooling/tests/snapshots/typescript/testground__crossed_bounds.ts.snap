@@ -1,0 +1,3419 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, RustString, Fmt, Dyn, Closure, print, Island, Vec, unwinding, Tuple, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SortLayout, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/crossed_bounds.rs", 6, 13);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite1 = Location.at("tooling/testground/src/crossed_bounds.rs", 44, 29);
+const panicSite2 = Location.at("tooling/testground/src/crossed_bounds.rs", 45, 31);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite3 = Location.at("tooling/testground/src/crossed_bounds.rs", 52, 27);
+const panicSite4 = Location.at("tooling/testground/src/crossed_bounds.rs", 53, 9);
+const panicSite5 = Location.at("tooling/testground/src/crossed_bounds.rs", 53, 19);
+const panicSite6 = Location.at("tooling/testground/src/crossed_bounds.rs", 53, 29);
+const panicSite7 = Location.at("tooling/testground/src/crossed_bounds.rs", 60, 16);
+const panicSite8 = Location.at("tooling/testground/src/crossed_bounds.rs", 68, 9);
+const panicSite9 = Location.at("tooling/testground/src/crossed_bounds.rs", 81, 9);
+const panicSite10 = Location.at("tooling/testground/src/crossed_bounds.rs", 87, 21);
+const panicSite11 = Location.at("tooling/testground/src/crossed_bounds.rs", 120, 9);
+function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function offset(base: number, by: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	return closureOf$[crate]_71286(base, by);
+}
+function summing(values: number[]): Remade<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]> {
+	return closureOf$[crate]_71293(values);
+}
+function seven(): number {
+	return 7;
+}
+function nine(): number {
+	return 9;
+}
+type Holder<F> = {
+	0: F;
+	1: number;
+};
+export function show<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): RustString {
+	const cloned2: F = dictionary2.clone(self[0], panicSite1);
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [number, number] = [cloned2(panicSite2, Location.stdAt(stdSite2)), self[1]] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"show ",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(cloned2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(cloned2);
+				}
+			}
+		}
+	}
+}
+export function paired<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, other: F, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): number {
+	{
+		let unwound2 = false;
+		try {
+			const again: F = dictionary2.clone(other, panicSite3);
+			{
+				let unwound = false;
+				try {
+					return I32.add(I32.add(other(panicSite4, Location.stdAt(stdSite2)), again(panicSite5, Location.stdAt(stdSite2)), panicSite4), self[0](panicSite6, Location.stdAt(stdSite2)), panicSite4);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(again);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(again);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(other);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(other);
+				}
+			}
+		}
+	}
+}
+export function cloned<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): F {
+	return dictionary2.clone(self[0], panicSite7);
+}
+export function copied<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, dictionary2: {
+	readonly clone: (value: F) => F;
+}, dictionary3: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): number {
+	const copy: F = dictionary2.clone(self[0]);
+	{
+		let unwound = false;
+		try {
+			return I32.mul(copy(panicSite8, Location.stdAt(stdSite2)), 2, panicSite8);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(copy);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(copy);
+				}
+			}
+		}
+	}
+}
+export function label<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, drop0?: (value: F) => void): number {
+	return self[1];
+}
+function shown<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(object_: Dyn<{
+	"show"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): RustString;
+	"paired"(arg0: unknown, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"cloned"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): F;
+	"copied"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"label"(arg0: unknown): number;
+} & {
+	readonly Shown: {
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, other: F, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): RustString {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: RustString;
+			let tmp!: F | undefined;
+			{
+				let unwound = false;
+				try {
+					let v2!: Arguments;
+					const dyn: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: F, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): F;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F) => F;
+						}, dictionary5: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: F, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): F;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F) => F;
+							}, dictionary5: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(object_);
+					const s2: RustString = dyn.vtable.show(dyn.data, dictionary2);
+					const s: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: F, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): F;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F) => F;
+						}, dictionary5: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: F, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): F;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F) => F;
+							}, dictionary5: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = object_;
+					live = false;
+					const dyn2: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: F, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): F;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F) => F;
+						}, dictionary5: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: F, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): F;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F) => F;
+							}, dictionary5: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(s);
+					const s3: RustString = s2;
+					const s4: number = dyn2.vtable.paired(dyn2.data, other, dictionary2);
+					const dyn3: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: F, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): F;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F) => F;
+						}, dictionary5: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: F, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): F;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F) => F;
+							}, dictionary5: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(object_);
+					const t: F = dyn3.vtable.cloned(dyn3.data, dictionary2);
+					tmp = t;
+					const s5: RustString = s3;
+					const s6: number = s4;
+					const s7: number = t(panicSite9, Location.stdAt(stdSite2));
+					const dyn4: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: F, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): F;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F) => F;
+						}, dictionary5: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: F, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): F;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F) => F;
+							}, dictionary5: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(object_);
+					const args: [RustString, number, number, number] = [
+						s5,
+						s6,
+						s7,
+						dyn4.vtable.label(dyn4.data)
+					] satisfies [RustString, number, number, number];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], RustString.Display.fmt),
+						Fmt.arg(args[1], I32.Display.fmt),
+						Fmt.arg(args[2], I32.Display.fmt),
+						Fmt.arg(args[3], I32.Display.fmt)
+					] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						""
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					v = RustString.format(v2);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp);
+							}
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			}
+		}
+	}
+}
+function boxedShown<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(object_: Dyn<{
+	"show"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): RustString;
+	"paired"(arg0: unknown, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"cloned"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): F;
+	"copied"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"label"(arg0: unknown): number;
+} & {
+	readonly Shown: {
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): [RustString, number] {
+	{
+		let unwound2 = false;
+		try {
+			let tmp!: F | undefined;
+			{
+				let unwound = false;
+				try {
+					const dyn: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: F, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): F;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F) => F;
+						}, dictionary5: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: F, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): F;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F) => F;
+							}, dictionary5: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(object_);
+					const s: RustString = dyn.vtable.show(dyn.data, dictionary2);
+					const dyn2: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: F, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): F;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: F) => F;
+						}, dictionary5: {
+							readonly clone: (value: F, at?: Location) => F;
+						} & {
+							"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: F, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): F;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: F) => F;
+							}, dictionary5: {
+								readonly clone: (value: F, at?: Location) => F;
+							} & {
+								"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(object_);
+					const t: F = dyn2.vtable.cloned(dyn2.data, dictionary2);
+					tmp = t;
+					return [s, t(panicSite10, Location.stdAt(stdSite2))] satisfies [RustString, number];
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							if (drop0 !== void 0) {
+								drop0(tmp);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Dyn.drop(object_);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Dyn.drop(object_);
+			}
+		}
+	}
+}
+function copied2<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(object_: Dyn<{
+	"show"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): RustString;
+	"paired"(arg0: unknown, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"cloned"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): F;
+	"copied"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"label"(arg0: unknown): number;
+} & {
+	readonly Shown: {
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, other: F, dictionary2: {
+	readonly clone: (value: F) => F;
+}, dictionary3: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}): [number, number, RustString] {
+	const dyn: Dyn<{
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Shown: {
+			"show"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): RustString;
+			"paired"(arg0: unknown, arg1: F, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"cloned"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): F;
+			"copied"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F) => F;
+			}, dictionary5: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"label"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	const s: number = dyn.vtable.copied(dyn.data, dictionary2, dictionary3);
+	const dyn2: Dyn<{
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Shown: {
+			"show"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): RustString;
+			"paired"(arg0: unknown, arg1: F, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"cloned"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): F;
+			"copied"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F) => F;
+			}, dictionary5: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"label"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	const s2: number = s;
+	const s3: number = dyn2.vtable.paired(dyn2.data, dictionary2.clone(other), dictionary3);
+	const dyn3: Dyn<{
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Shown: {
+			"show"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): RustString;
+			"paired"(arg0: unknown, arg1: F, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"cloned"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): F;
+			"copied"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F) => F;
+			}, dictionary5: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"label"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	return [
+		s2,
+		s3,
+		dyn3.vtable.show(dyn3.data, dictionary3)
+	] satisfies [number, number, RustString];
+}
+function labelled<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(object_: Dyn<{
+	"show"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): RustString;
+	"paired"(arg0: unknown, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"cloned"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): F;
+	"copied"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"label"(arg0: unknown): number;
+} & {
+	readonly Shown: {
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, drop0?: (value: F) => void): number {
+	const dyn: Dyn<{
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Shown: {
+			"show"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): RustString;
+			"paired"(arg0: unknown, arg1: F, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"cloned"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): F;
+			"copied"(arg0: unknown, dictionary4: {
+				readonly clone: (value: F) => F;
+			}, dictionary5: {
+				readonly clone: (value: F, at?: Location) => F;
+			} & {
+				"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+			}): number;
+			"label"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	return dyn.vtable.label(dyn.data);
+}
+function made<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, label2: number, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"show"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): RustString;
+	"paired"(arg0: unknown, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"cloned"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): F;
+	"copied"(arg0: unknown, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"label"(arg0: unknown): number;
+} & {
+	readonly Shown: {
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: F, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): F;
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: F) => F;
+		}, dictionary5: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v!: Dyn<{
+				"show"(arg0: unknown, dictionary4: {
+					readonly clone: (value: F, at?: Location) => F;
+				} & {
+					"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+				}): RustString;
+				"paired"(arg0: unknown, arg1: F, dictionary4: {
+					readonly clone: (value: F, at?: Location) => F;
+				} & {
+					"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+				}): number;
+				"cloned"(arg0: unknown, dictionary4: {
+					readonly clone: (value: F, at?: Location) => F;
+				} & {
+					"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+				}): F;
+				"copied"(arg0: unknown, dictionary4: {
+					readonly clone: (value: F) => F;
+				}, dictionary5: {
+					readonly clone: (value: F, at?: Location) => F;
+				} & {
+					"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+				}): number;
+				"label"(arg0: unknown): number;
+			} & {
+				readonly Shown: {
+					"show"(arg0: unknown, dictionary4: {
+						readonly clone: (value: F, at?: Location) => F;
+					} & {
+						"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+					}): RustString;
+					"paired"(arg0: unknown, arg1: F, dictionary4: {
+						readonly clone: (value: F, at?: Location) => F;
+					} & {
+						"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+					}): number;
+					"cloned"(arg0: unknown, dictionary4: {
+						readonly clone: (value: F, at?: Location) => F;
+					} & {
+						"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+					}): F;
+					"copied"(arg0: unknown, dictionary4: {
+						readonly clone: (value: F) => F;
+					}, dictionary5: {
+						readonly clone: (value: F, at?: Location) => F;
+					} & {
+						"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+					}): number;
+					"label"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			live = false;
+			const vt = impl0<F>(drop0);
+			v = {
+				data: {
+					0: function_,
+					1: label2
+				} satisfies Holder<F>,
+				layout: Layouts.structure([layout0, {
+					size: 4,
+					align: 4,
+					copy: true,
+					freeze: true,
+					name: "i32",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}], false, {
+					repr: {},
+					hidesNiche: false,
+					copy: false,
+					freeze: [layout0],
+					name: [
+						"testground::crossed_bounds::Holder<",
+						layout0,
+						">"
+					]
+				}),
+				vtable: {
+					...vt,
+					Shown: vt,
+					[Dyn.DROP_GLUE]: (value: Holder<F>): void => {
+						dropGlue0(value, drop0);
+					}
+				}
+			};
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	const base: number = 10;
+	const holder: Holder<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = {
+		0: offset(base, 1),
+		1: 2
+	} satisfies Holder<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let v!: Arguments;
+	const vt = impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const args: [RustString] = [shown<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: holder,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_bounds::Holder<testground::crossed_bounds::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shown: vt
+		}
+	}, offset(base, 3), Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const vt2 = impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const args3: [[RustString, number]] = [boxedShown<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: {
+			0: offset(base, 4),
+			1: 5
+		} satisfies Holder<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_bounds::Holder<testground::crossed_bounds::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Shown: vt2
+		}
+	}, Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())] satisfies [[RustString, number]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[RustString, number]>([RustString.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const vt3 = impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const args5: [number] = [labelled<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: holder,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_bounds::Holder<testground::crossed_bounds::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Shown: vt3
+		}
+	})] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const pointer: Holder<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = {
+		0: seven,
+		1: 6
+	} satisfies Holder<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let v4!: Arguments;
+	const vt4 = impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const args7: [RustString] = [shown<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: pointer,
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_bounds::Holder<fn() -> i32>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt4,
+			Shown: vt4
+		}
+	}, nine, Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())] satisfies [RustString];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const vt5 = impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const args9: [[number, number, RustString]] = [copied2<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: pointer,
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_bounds::Holder<fn() -> i32>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt5,
+			Shown: vt5
+		}
+	}, nine, Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())] satisfies [[number, number, RustString]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number, number, RustString]>([
+		I32.Debug,
+		I32.Debug,
+		RustString.Debug
+	]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const vt6 = impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const args11: [[RustString, number]] = [boxedShown<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: {
+			0: nine,
+			1: 8
+		} satisfies Holder<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>,
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "testground::crossed_bounds::Holder<fn() -> i32>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt6,
+			Shown: vt6
+		}
+	}, Closure.cloneShared<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>())] satisfies [[RustString, number]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[RustString, number]>([RustString.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const given: Dyn<{
+		"show"(arg0: unknown, dictionary4: {
+			readonly clone: (value: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location) => {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		} & {
+			"cloneFrom"?(target: Ref<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>, source: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location): undefined;
+		}): RustString;
+		"paired"(arg0: unknown, arg1: {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"], dictionary4: {
+			readonly clone: (value: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location) => {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		} & {
+			"cloneFrom"?(target: Ref<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>, source: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location): undefined;
+		}): number;
+		"cloned"(arg0: unknown, dictionary4: {
+			readonly clone: (value: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location) => {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		} & {
+			"cloneFrom"?(target: Ref<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>, source: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location): undefined;
+		}): {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"];
+		"copied"(arg0: unknown, dictionary4: {
+			readonly clone: (value: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]) => {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		}, dictionary5: {
+			readonly clone: (value: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location) => {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		} & {
+			"cloneFrom"?(target: Ref<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>, source: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location): undefined;
+		}): number;
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Shown: {
+			"show"(arg0: unknown, dictionary4: {
+				readonly clone: (value: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location) => {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			} & {
+				"cloneFrom"?(target: Ref<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>, source: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): undefined;
+			}): RustString;
+			"paired"(arg0: unknown, arg1: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], dictionary4: {
+				readonly clone: (value: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location) => {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			} & {
+				"cloneFrom"?(target: Ref<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>, source: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): undefined;
+			}): number;
+			"cloned"(arg0: unknown, dictionary4: {
+				readonly clone: (value: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location) => {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			} & {
+				"cloneFrom"?(target: Ref<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>, source: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): undefined;
+			}): {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+			"copied"(arg0: unknown, dictionary4: {
+				readonly clone: (value: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]) => {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			}, dictionary5: {
+				readonly clone: (value: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location) => {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			} & {
+				"cloneFrom"?(target: Ref<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>, source: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): undefined;
+			}): number;
+			"label"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = made<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(offset(base, 5), 9, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_bounds::offset::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound3 = false;
+		try {
+			let v7!: Arguments;
+			const dyn: Dyn<{
+				"show"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): RustString;
+				"paired"(arg0: unknown, arg1: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"cloned"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				"copied"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				}, dictionary5: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"label"(arg0: unknown): number;
+			} & {
+				readonly Shown: {
+					"show"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): RustString;
+					"paired"(arg0: unknown, arg1: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"cloned"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					"copied"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					}, dictionary5: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"label"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(given);
+			const s: RustString = dyn.vtable.show(dyn.data, Closure.cloneShared<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>());
+			const dyn2: Dyn<{
+				"show"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): RustString;
+				"paired"(arg0: unknown, arg1: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"cloned"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				"copied"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				}, dictionary5: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"label"(arg0: unknown): number;
+			} & {
+				readonly Shown: {
+					"show"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): RustString;
+					"paired"(arg0: unknown, arg1: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"cloned"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					"copied"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					}, dictionary5: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"label"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(given);
+			const s2: RustString = s;
+			const s3: number = dyn2.vtable.paired(dyn2.data, offset(base, 6), Closure.cloneShared<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>());
+			const dyn3: Dyn<{
+				"show"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): RustString;
+				"paired"(arg0: unknown, arg1: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"cloned"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				"copied"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				}, dictionary5: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"label"(arg0: unknown): number;
+			} & {
+				readonly Shown: {
+					"show"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): RustString;
+					"paired"(arg0: unknown, arg1: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"cloned"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					"copied"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					}, dictionary5: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"label"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(given);
+			const args13: [RustString, number, number] = [
+				s2,
+				s3,
+				dyn3.vtable.cloned(dyn3.data, Closure.cloneShared<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>())(panicSite11, Location.stdAt(stdSite2))
+			] satisfies [RustString, number, number];
+			const args14: Argument[] = [
+				Fmt.arg(args13[0], RustString.Display.fmt),
+				Fmt.arg(args13[1], I32.Display.fmt),
+				Fmt.arg(args13[2], I32.Display.fmt)
+			] satisfies Argument[];
+			v7 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args14, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v7);
+			const copy: Dyn<{
+				"show"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): RustString;
+				"paired"(arg0: unknown, arg1: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"cloned"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				"copied"(arg0: unknown, dictionary4: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				}, dictionary5: {
+					readonly clone: (value: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location) => {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+				} & {
+					"cloneFrom"?(target: Ref<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>, source: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], at?: Location): undefined;
+				}): number;
+				"label"(arg0: unknown): number;
+			} & {
+				readonly Shown: {
+					"show"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): RustString;
+					"paired"(arg0: unknown, arg1: {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"], dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"cloned"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): {
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"];
+					"copied"(arg0: unknown, dictionary4: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					}, dictionary5: {
+						readonly clone: (value: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location) => {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					} & {
+						"cloneFrom"?(target: Ref<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, source: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): undefined;
+					}): number;
+					"label"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = made<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(seven, 11, {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "fn() -> i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound2 = false;
+				try {
+					let v8!: Arguments;
+					const dyn4: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						}, dictionary5: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							}, dictionary5: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(copy);
+					const s4: number = dyn4.vtable.copied(dyn4.data, Closure.cloneShared<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(), Closure.cloneShared<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>());
+					const dyn5: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						}, dictionary5: {
+							readonly clone: (value: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location) => {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+						} & {
+							"cloneFrom"?(target: Ref<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, source: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"], dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): {
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"];
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							}, dictionary5: {
+								readonly clone: (value: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location) => {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"];
+							} & {
+								"cloneFrom"?(target: Ref<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, source: {
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"], at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(copy);
+					const args15: [number, RustString] = [s4, dyn5.vtable.show(dyn5.data, Closure.cloneShared<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>())] satisfies [number, RustString];
+					const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], RustString.Display.fmt)] satisfies Argument[];
+					v8 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					const summed: Holder<Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>> = {
+						0: summing(Vec.made([
+							1,
+							2,
+							3
+						] satisfies number[], {
+							size: 4,
+							align: 4,
+							copy: true,
+							freeze: true,
+							name: "i32",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						})),
+						1: 12
+					} satisfies Holder<Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>>;
+					let v9!: Arguments;
+					const vt7 = impl0<Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>>();
+					const args17: [RustString] = [shown<Remade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>>({
+						data: summed,
+						layout: {
+							size: 32,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "testground::crossed_bounds::Holder<testground::crossed_bounds::summing::{{closure}}>",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt7,
+							Shown: vt7
+						}
+					}, summing(Vec.made([4] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						name: "i32",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})), Closure.cloneRemade<{
+						"call"(caller0?: Location, traitCaller?: Location): number;
+					}["call"]>())] satisfies [RustString];
+					const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
+					v9 = Fmt.compose(["", "\n"], args18, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					let tmp!: Dyn<{
+						"show"(arg0: unknown, dictionary4: {
+							readonly clone: (value: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location) => Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>;
+						} & {
+							"cloneFrom"?(target: Ref<Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>, source: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location): undefined;
+						}): RustString;
+						"paired"(arg0: unknown, arg1: Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>, dictionary4: {
+							readonly clone: (value: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location) => Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>;
+						} & {
+							"cloneFrom"?(target: Ref<Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>, source: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location): undefined;
+						}): number;
+						"cloned"(arg0: unknown, dictionary4: {
+							readonly clone: (value: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location) => Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>;
+						} & {
+							"cloneFrom"?(target: Ref<Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>, source: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location): undefined;
+						}): Remade<{
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"]>;
+						"copied"(arg0: unknown, dictionary4: {
+							readonly clone: (value: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>) => Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>;
+						}, dictionary5: {
+							readonly clone: (value: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location) => Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>;
+						} & {
+							"cloneFrom"?(target: Ref<Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>, source: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, at?: Location): undefined;
+						}): number;
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Shown: {
+							"show"(arg0: unknown, dictionary4: {
+								readonly clone: (value: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location) => Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>;
+							} & {
+								"cloneFrom"?(target: Ref<Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>>, source: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location): undefined;
+							}): RustString;
+							"paired"(arg0: unknown, arg1: Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>, dictionary4: {
+								readonly clone: (value: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location) => Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>;
+							} & {
+								"cloneFrom"?(target: Ref<Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>>, source: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location): undefined;
+							}): number;
+							"cloned"(arg0: unknown, dictionary4: {
+								readonly clone: (value: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location) => Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>;
+							} & {
+								"cloneFrom"?(target: Ref<Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>>, source: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location): undefined;
+							}): Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>;
+							"copied"(arg0: unknown, dictionary4: {
+								readonly clone: (value: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>) => Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>;
+							}, dictionary5: {
+								readonly clone: (value: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location) => Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>;
+							} & {
+								"cloneFrom"?(target: Ref<Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>>, source: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, at?: Location): undefined;
+							}): number;
+							"label"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> | undefined;
+					{
+						let unwound = false;
+						try {
+							let v10!: Arguments;
+							const t: Dyn<{
+								"show"(arg0: unknown, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): RustString;
+								"paired"(arg0: unknown, arg1: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): number;
+								"cloned"(arg0: unknown, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>;
+								"copied"(arg0: unknown, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								}, dictionary5: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): number;
+								"label"(arg0: unknown): number;
+							} & {
+								readonly Shown: {
+									"show"(arg0: unknown, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): RustString;
+									"paired"(arg0: unknown, arg1: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): number;
+									"cloned"(arg0: unknown, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+									"copied"(arg0: unknown, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									}, dictionary5: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): number;
+									"label"(arg0: unknown): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = made<Remade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>>(summing(Vec.made([5, 6] satisfies number[], {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "i32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							})), 13, {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "testground::crossed_bounds::summing::{{closure}}",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							tmp = t;
+							const dyn6: Dyn<{
+								"show"(arg0: unknown, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): RustString;
+								"paired"(arg0: unknown, arg1: Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): number;
+								"cloned"(arg0: unknown, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): Remade<{
+									"call"(caller0?: Location, traitCaller?: Location): number;
+								}["call"]>;
+								"copied"(arg0: unknown, dictionary4: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								}, dictionary5: {
+									readonly clone: (value: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location) => Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+								} & {
+									"cloneFrom"?(target: Ref<Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>>, source: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, at?: Location): undefined;
+								}): number;
+								"label"(arg0: unknown): number;
+							} & {
+								readonly Shown: {
+									"show"(arg0: unknown, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): RustString;
+									"paired"(arg0: unknown, arg1: Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): number;
+									"cloned"(arg0: unknown, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): Remade<{
+										"call"(caller0?: Location, traitCaller?: Location): number;
+									}["call"]>;
+									"copied"(arg0: unknown, dictionary4: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									}, dictionary5: {
+										readonly clone: (value: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location) => Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>;
+									} & {
+										"cloneFrom"?(target: Ref<Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>>, source: Remade<{
+											"call"(caller0?: Location, traitCaller?: Location): number;
+										}["call"]>, at?: Location): undefined;
+									}): number;
+									"label"(arg0: unknown): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(t);
+							const args19: [RustString] = [dyn6.vtable.show(dyn6.data, Closure.cloneRemade<{
+								"call"(caller0?: Location, traitCaller?: Location): number;
+							}["call"]>())] satisfies [RustString];
+							const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
+							v10 = Fmt.compose(["", "\n"], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v10);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									Dyn.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									Dyn.drop(tmp);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Dyn.drop(copy);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						Dyn.drop(copy);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Dyn.drop(given);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Dyn.drop(given);
+			}
+		}
+	}
+}
+export function impl0<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	"show"(arg0: Holder<F>, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): RustString;
+	"paired"(arg0: Holder<F>, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"cloned"(arg0: Holder<F>, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): F;
+	"copied"(arg0: Holder<F>, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"label"(arg0: Holder<F>): number;
+} {
+	const record = {
+		show: (arg0: Holder<F>, dictionary2: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}) => {
+			return show<F>(arg0, dictionary2, drop0);
+		},
+		paired: (arg0: Holder<F>, arg1: F, dictionary2: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}) => {
+			return paired<F>(arg0, arg1, dictionary2, drop0);
+		},
+		cloned: (arg0: Holder<F>, dictionary2: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}) => {
+			return cloned<F>(arg0, dictionary2, drop0);
+		},
+		copied: (arg0: Holder<F>, dictionary2: {
+			readonly clone: (value: F) => F;
+		}, dictionary3: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}) => {
+			return copied<F>(arg0, dictionary2, dictionary3, drop0);
+		},
+		label: (arg0: Holder<F>) => {
+			return label<F>(arg0, drop0);
+		}
+	};
+	return record;
+}
+Island.registerValue("[crate]:2015", seven);
+Island.registerValue("[crate]:2016", nine);
+const closureOf$[crate]_71286 = (base2: number, by2: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const base3: number = base2;
+	const by3: number = by2;
+	return Island.closureMade("[crate]:71286", [base2, by2], (): number => {
+		return I32.add(base3, by3, panicSite0);
+	});
+};
+Island.registerClosure("[crate]:71286", Island.of<[number, number]>({
+	encode: (writer, value) => {
+		Island.i32.encode(writer, value[0]);
+		Island.i32.encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [Island.i32.decode(reader), Island.i32.decode(reader)];
+	}
+}), closureOf$[crate]_71286);
+const closureOf$[crate]_71293 = (values2: number[]): Remade<{
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]> => {
+	const make = (values3: number[]): Remade<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> => {
+		return Closure.remade((): number => {
+			return Iter.sum(Vec.iter(values3), I32);
+		}, (): Remade<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]> => {
+			const made2: [number[]] = Tuple.Clone<[number[]]>([Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))], [void 0], Location.stdAt(stdSite1)).clone([values3]);
+			return closureOf$[crate]_71293(made2[0]);
+		});
+	};
+	return Island.closureMade("[crate]:71293", [values2], make(values2));
+};
+Island.registerClosure("[crate]:71293", Island.of<[number[]]>({
+	encode: (writer, value) => {
+		Island.ownedVec(Island.i32).encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return [Island.ownedVec(Island.i32).decode(reader)];
+	}
+}), closureOf$[crate]_71293);

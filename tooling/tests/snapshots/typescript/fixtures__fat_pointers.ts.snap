@@ -23,6 +23,7 @@ function dropGlue2(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -41,6 +42,7 @@ function dropGlue1(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue2({
@@ -70,6 +72,7 @@ function dropGlue7(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -88,6 +91,7 @@ function dropGlue6(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue7(element);
@@ -219,6 +223,7 @@ function notify(observers: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>[] | SliceMut<Dyn<{
 	"seen"(arg0: unknown, arg1: number): undefined;
 } & {
@@ -228,6 +233,7 @@ function notify(observers: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>>, value: number): undefined {
 	loop: for (const item of observers) {
 		const observer: Dyn<{
@@ -239,6 +245,7 @@ function notify(observers: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}, Rc<unknown>> = item;
 		const fat: Dyn<{
 			"seen"(arg0: unknown, arg1: number): undefined;
@@ -249,6 +256,7 @@ function notify(observers: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}, Rc<unknown>> = observer;
 		const dyn: Dyn<{
 			"seen"(arg0: unknown, arg1: number): undefined;
@@ -259,6 +267,7 @@ function notify(observers: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = deref({
 			data: fat.data.value,
 			layout: fat.layout,
@@ -289,6 +298,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<RefCell<unknown>>> = {
 				data: Rc.Clone<RefCell<Step>>().clone(concrete),
 				layout: {
@@ -321,6 +331,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMut<unknown>> | undefined;
 					{
 						let unwound = false;
@@ -337,6 +348,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<RefCell<unknown>>> = shared;
 							const fat2: Dyn<{
 								"bump"(arg0: unknown): number;
@@ -349,6 +361,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RefCell<unknown>> = {
 								data: fat.data.value,
 								layout: fat.layout,
@@ -365,6 +378,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRefMut<unknown>> = {
 								data: RefCell.borrowMut(fat2.data, panicSite1),
 								layout: fat2.layout,
@@ -382,6 +396,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRefMut<unknown>> = deref(t);
 							const dyn: Dyn<{
 								"bump"(arg0: unknown): number;
@@ -394,12 +409,13 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
 								data: fat3.data.v,
 								layout: fat3.layout,
 								vtable: fat3.vtable
 							});
-							const args: [number] = [dyn.vtable.bump(dyn.data)] satisfies [number];
+							const args: [number] = [dyn.vtable.bump(Dyn.place(dyn))] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 							v = Fmt.compose(["", "\n"], args2, [{
 								arg: 0,
@@ -440,6 +456,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMut<unknown>> | undefined;
 					{
 						let unwound2 = false;
@@ -456,6 +473,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<RefCell<unknown>>> = shared;
 							const fat5: Dyn<{
 								"bump"(arg0: unknown): number;
@@ -468,6 +486,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RefCell<unknown>> = {
 								data: fat4.data.value,
 								layout: fat4.layout,
@@ -484,6 +503,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRefMut<unknown>> = {
 								data: RefCell.borrowMut(fat5.data, panicSite2),
 								layout: fat5.layout,
@@ -501,6 +521,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRefMut<unknown>> = deref(t2);
 							const dyn2: Dyn<{
 								"bump"(arg0: unknown): number;
@@ -513,12 +534,13 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
 								data: fat6.data.v,
 								layout: fat6.layout,
 								vtable: fat6.vtable
 							});
-							const args3: [number] = [dyn2.vtable.bump(dyn2.data)] satisfies [number];
+							const args3: [number] = [dyn2.vtable.bump(Dyn.place(dyn2))] satisfies [number];
 							const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
 							v2 = Fmt.compose(["", "\n"], args4, [{
 								arg: 0,
@@ -559,6 +581,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRef<unknown>> | undefined;
 					let tmp4!: BorrowRef<Step> | undefined;
 					{
@@ -576,6 +599,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<RefCell<unknown>>> = shared;
 							const fat8: Dyn<{
 								"bump"(arg0: unknown): number;
@@ -588,6 +612,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RefCell<unknown>> = {
 								data: fat7.data.value,
 								layout: fat7.layout,
@@ -604,6 +629,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRef<unknown>> = {
 								data: RefCell.borrow(fat8.data, panicSite3),
 								layout: fat8.layout,
@@ -621,6 +647,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRef<unknown>> = t3;
 							const dyn3: Dyn<{
 								"bump"(arg0: unknown): number;
@@ -633,6 +660,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
 								data: fat9.data.v,
 								layout: fat9.layout,
@@ -727,6 +755,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RefCell<unknown>>> = shared;
 					const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat10.data))] satisfies [number | bigint];
 					const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
@@ -753,6 +782,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RefCell<unknown>>> = shared;
 					const again: Dyn<{
 						"bump"(arg0: unknown): number;
@@ -765,6 +795,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RefCell<unknown>>> = {
 						data: Rc.Clone<RefCell<unknown>>().clone(fat11.data),
 						layout: fat11.layout,
@@ -805,6 +836,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<RefCell<unknown>>> = shared;
 							const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat12.data))] satisfies [number | bigint];
 							const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
@@ -838,6 +870,7 @@ export function main(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<unknown>>[] = Vec.made([{
 										data: Rc.Clone<Log>().clone(log),
 										layout: {
@@ -869,6 +902,7 @@ export function main(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<unknown>>[], {
 										size: 16,
 										align: 8,
@@ -897,6 +931,7 @@ export function main(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<unknown>>[] = observers;
 											const vt3 = impl2;
 											Vec.push(s3, {

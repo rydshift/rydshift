@@ -1,0 +1,2308 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, deref, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/associated_refixed_objects.rs", 10, 17);
+const panicSite1 = Location.at("fixtures/src/associated_refixed_objects.rs", 10, 24);
+const panicSite2 = Location.at("fixtures/src/associated_refixed_objects.rs", 31, 15);
+const panicSite3 = Location.at("fixtures/src/associated_refixed_objects.rs", 31, 29);
+const panicSite4 = Location.at("fixtures/src/associated_refixed_objects.rs", 52, 25);
+const panicSite5 = Location.at("fixtures/src/associated_refixed_objects.rs", 53, 38);
+const panicSite6 = Location.at("fixtures/src/associated_refixed_objects.rs", 90, 17);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+function dropGlue0<V>(value: V[], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<P>(value: Wrapped<P>, drop0?: (value: P) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue3<V>(value: [V, number], drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue2<V>(value: [V, number][], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element, drop0);
+	});
+}
+type Wrapped<P> = {
+	0: P;
+	1: number;
+};
+export function fmt<P>(self: Wrapped<P>, f: Formatter, dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Wrapped", [self[0], self[1]], [dictionary1, U8.Debug]);
+}
+export function clone<P>(self: Wrapped<P>, dictionary1: {
+	readonly clone: (value: P, at?: Location) => P;
+} & {
+	"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+}, drop0?: (value: P) => void): Wrapped<P> {
+	const held: P = dictionary1.clone(self[0], panicSite0);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = U8.Clone.clone(self[1]);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		0: held,
+		1: s
+	} satisfies Wrapped<P>;
+}
+export function eq<P>(self: Wrapped<P>, other: Wrapped<P>, dictionary1: {
+	readonly eq: (left: P, right: P, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: P) => void): boolean {
+	return self[1] === other[1] && dictionary1.eq(self[0], other[0], panicSite1);
+}
+export function counted<V>(self: V[], dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number | bigint, Option<V>] = [IntegerCrossing.wideHybrid(Vec.len(self)), Vec.last(self)] satisfies [number | bigint, Option<V>];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Option.Debug(dictionary1).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" counted, last ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function doubled<V>(self: V[], dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V[], at?: Location) => V[];
+} & {
+	"cloneFrom"?(target: V[], source: V[], at?: Location): undefined;
+}, drop0?: (value: V) => void): [V[], V[]] {
+	let v!: Arguments;
+	const args: [V[]] = [self] satisfies [V[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(dictionary1).fmt)] satisfies Argument[];
+	v = Fmt.compose(["doubled ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const held: V[] = dictionary2.clone(self, panicSite2);
+	let s!: V[];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = dictionary2.clone(self, panicSite3);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held, drop0);
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [V[], V[]];
+}
+type Plain = {};
+export function wrapped<P>(self: Plain, part2: Wrapped<P>, dictionary1: {
+	readonly clone: (value: Wrapped<P>, at?: Location) => Wrapped<P>;
+} & {
+	"cloneFrom"?(target: Wrapped<P>, source: Wrapped<P>, at?: Location): undefined;
+}, dictionary2: {
+	"fmt"(value: Wrapped<P>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	readonly eq: (left: Wrapped<P>, right: Wrapped<P>, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: P) => void): RustString {
+	{
+		let unwound2 = false;
+		try {
+			const copy: Wrapped<P> = dictionary1.clone(part2, panicSite4);
+			{
+				let unwound = false;
+				try {
+					let v!: RustString;
+					let v2!: Arguments;
+					const args: [boolean, Wrapped<P>] = [dictionary3.eq(copy, part2, panicSite5), copy] satisfies [boolean, Wrapped<P>];
+					const args2: Argument[] = [Fmt.arg(args[1], dictionary2.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"plain ",
+						" ",
+						""
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					v = RustString.format(v2);
+					return v;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue1(copy, drop0);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue1(copy, drop0);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(part2, drop0);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(part2, drop0);
+			}
+		}
+	}
+}
+export function twice<P>(self: Plain, part2: P, dictionary1: {
+	"counted"(arg0: P): RustString;
+	"doubled"(arg0: P, dictionary3: {
+		readonly clone: (value: P, at?: Location) => P;
+	} & {
+		"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+	}): [P, P];
+}, dictionary2: {
+	readonly clone: (value: P, at?: Location) => P;
+} & {
+	"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+}, drop0?: (value: P) => void): RustString {
+	let left!: P;
+	let right!: P;
+	const patternValue = dictionary1.doubled(part2, dictionary2);
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const args: [RustString, RustString] = [dictionary1.counted(left), dictionary1.counted(right)] satisfies [RustString, RustString];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"plain ",
+				" / ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				let failure!: unknown;
+				try {
+					if (drop0 !== void 0) {
+						drop0(right);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				let failure!: unknown;
+				try {
+					if (drop0 !== void 0) {
+						drop0(right);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (drop0 !== void 0) {
+						drop0(left);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+}
+type Holder<V> = {
+	0: V;
+	1: number;
+};
+export function fmt2<V>(self: Holder<V>, f: Formatter, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Holder", [self[0], self[1]], [dictionary1, U8.Debug]);
+}
+export function part<V>(self: Holder<V>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, dictionary3: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): [V, number] {
+	const held: V = dictionary2.clone(self[0], panicSite6);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = self[1];
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [V, number];
+}
+export function kept<V>(self: Holder<V>, keeper2: Dyn<{
+	"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+		readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+	} & {
+		"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+	}, dictionary4: {
+		"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary5: {
+		readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}): RustString;
+	"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+		"counted"(arg0: [V, number][]): RustString;
+		"doubled"(arg0: [V, number][], dictionary3: {
+			readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+		} & {
+			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+		}): [[V, number][], [V, number][]];
+	}, dictionary4: {
+		readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+	} & {
+		"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+	}): RustString;
+} & {
+	readonly Keeper: {
+		"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+			readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+		} & {
+			"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+		}, dictionary4: {
+			"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}, dictionary5: {
+			readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}): RustString;
+		"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+			"counted"(arg0: [V, number][]): RustString;
+			"doubled"(arg0: [V, number][], dictionary3: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): [[V, number][], [V, number][]];
+		}, dictionary4: {
+			readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+		} & {
+			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+		}): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, dictionary3: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): RustString {
+	let v!: RustString;
+	let tmp!: [V, number][] | undefined;
+	{
+		let unwound3 = false;
+		try {
+			let v2!: Arguments;
+			const s2: Dyn<{
+				"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+					readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+					"counted"(arg0: [V, number][]): RustString;
+					"doubled"(arg0: [V, number][], dictionary3: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): [[V, number][], [V, number][]];
+				}, dictionary4: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): RustString;
+			} & {
+				readonly Keeper: {
+					"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+						readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+					} & {
+						"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+					}, dictionary4: {
+						"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}, dictionary5: {
+						readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					}): RustString;
+					"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+						"counted"(arg0: [V, number][]): RustString;
+						"doubled"(arg0: [V, number][], dictionary3: {
+							readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+						} & {
+							"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+						}): [[V, number][], [V, number][]];
+					}, dictionary4: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = keeper2;
+			const held: [V, number][] = Vec.made([part<V>(self, dictionary1, dictionary2, dictionary3, drop0)] satisfies [V, number][], Layouts.tuple([layout0, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}]));
+			let s!: number;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = self[1];
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue2(held, drop0);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue2(held, drop0);
+						}
+					}
+				}
+			}
+			const dyn: Dyn<{
+				"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+					readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+					"counted"(arg0: [V, number][]): RustString;
+					"doubled"(arg0: [V, number][], dictionary3: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): [[V, number][], [V, number][]];
+				}, dictionary4: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): RustString;
+			} & {
+				readonly Keeper: {
+					"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+						readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+					} & {
+						"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+					}, dictionary4: {
+						"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}, dictionary5: {
+						readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					}): RustString;
+					"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+						"counted"(arg0: [V, number][]): RustString;
+						"doubled"(arg0: [V, number][], dictionary3: {
+							readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+						} & {
+							"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+						}): [[V, number][], [V, number][]];
+					}, dictionary4: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(s2);
+			const s6: RustString = dyn.vtable.wrapped(dyn.data, {
+				0: held,
+				1: s
+			} satisfies Wrapped<[V, number][]>, impl1<[V, number][]>(Vec.Clone(Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]), (value: [V, number]): void => {
+				dropGlue3(value, drop0);
+			}, Location.stdAt(stdSite0)), (value: [V, number][]): void => {
+				dropGlue2(value, drop0);
+			}), impl0<[V, number][]>(Vec.Debug(Tuple.Debug<[V, number]>([dictionary1, U8.Debug])), (value: [V, number][]): void => {
+				dropGlue2(value, drop0);
+			}), impl3<[V, number][]>(Vec.PartialEq(Tuple.PartialEq<[V, number]>([dictionary3, {
+				...U8.PartialEq,
+				isEq: true
+			}]), Location.stdAt(stdSite1)), (value: [V, number][]): void => {
+				dropGlue2(value, drop0);
+			}));
+			const s5: Dyn<{
+				"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+					readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+					"counted"(arg0: [V, number][]): RustString;
+					"doubled"(arg0: [V, number][], dictionary3: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): [[V, number][], [V, number][]];
+				}, dictionary4: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): RustString;
+			} & {
+				readonly Keeper: {
+					"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+						readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+					} & {
+						"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+					}, dictionary4: {
+						"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}, dictionary5: {
+						readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					}): RustString;
+					"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+						"counted"(arg0: [V, number][]): RustString;
+						"doubled"(arg0: [V, number][], dictionary3: {
+							readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+						} & {
+							"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+						}): [[V, number][], [V, number][]];
+					}, dictionary4: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = keeper2;
+			const s4: unknown = Vec.new() satisfies unknown;
+			const held2: [V, number] = part<V>(self, dictionary1, dictionary2, dictionary3, drop0);
+			let s3!: [V, number];
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					s3 = part<V>(self, dictionary1, dictionary2, dictionary3, drop0);
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue3(held2, drop0);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue3(held2, drop0);
+						}
+					}
+				}
+			}
+			const t: [V, number][] = Vec.made([held2, s3] satisfies [V, number][], Layouts.tuple([layout0, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}]));
+			tmp = t;
+			const dyn2: Dyn<{
+				"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+					readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+					"counted"(arg0: [V, number][]): RustString;
+					"doubled"(arg0: [V, number][], dictionary3: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): [[V, number][], [V, number][]];
+				}, dictionary4: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): RustString;
+			} & {
+				readonly Keeper: {
+					"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+						readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+					} & {
+						"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+					}, dictionary4: {
+						"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}, dictionary5: {
+						readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					}): RustString;
+					"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+						"counted"(arg0: [V, number][]): RustString;
+						"doubled"(arg0: [V, number][], dictionary3: {
+							readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+						} & {
+							"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+						}): [[V, number][], [V, number][]];
+					}, dictionary4: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(s5);
+			const args: [RustString, RustString] = [s6, dyn2.vtable.twice(dyn2.data, t, impl4<[V, number]>(Tuple.Debug<[V, number]>([dictionary1, U8.Debug]), (value: [V, number]): void => {
+				dropGlue3(value, drop0);
+			}), Vec.Clone(Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]), (value: [V, number]): void => {
+				dropGlue3(value, drop0);
+			}, Location.stdAt(stdSite0)))] satisfies [RustString, RustString];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"[",
+				" | ",
+				"]"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp !== void 0) {
+					dropGlue2(tmp, drop0);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp !== void 0) {
+					dropGlue2(tmp, drop0);
+				}
+			}
+		}
+	}
+	return v;
+}
+export function keeper<V>(self: Holder<V>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, dictionary3: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): Dyn<{
+	"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+		readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+	} & {
+		"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+	}, dictionary4: {
+		"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary5: {
+		readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}): RustString;
+	"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+		"counted"(arg0: [V, number][]): RustString;
+		"doubled"(arg0: [V, number][], dictionary3: {
+			readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+		} & {
+			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+		}): [[V, number][], [V, number][]];
+	}, dictionary4: {
+		readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+	} & {
+		"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+	}): RustString;
+} & {
+	readonly Keeper: {
+		"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+			readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+		} & {
+			"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+		}, dictionary4: {
+			"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}, dictionary5: {
+			readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}): RustString;
+		"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+			"counted"(arg0: [V, number][]): RustString;
+			"doubled"(arg0: [V, number][], dictionary3: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): [[V, number][], [V, number][]];
+		}, dictionary4: {
+			readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+		} & {
+			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+		}): RustString;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: Dyn<{
+		"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+			readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+		} & {
+			"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+		}, dictionary4: {
+			"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}, dictionary5: {
+			readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}): RustString;
+		"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+			"counted"(arg0: [V, number][]): RustString;
+			"doubled"(arg0: [V, number][], dictionary3: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): [[V, number][], [V, number][]];
+		}, dictionary4: {
+			readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+		} & {
+			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+		}): RustString;
+	} & {
+		readonly Keeper: {
+			"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+				readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+				"counted"(arg0: [V, number][]): RustString;
+				"doubled"(arg0: [V, number][], dictionary3: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): [[V, number][], [V, number][]];
+			}, dictionary4: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = impl5<[V, number][]>((value: [V, number][]): void => {
+		dropGlue2(value, drop0);
+	});
+	v = {
+		data: {} satisfies Plain,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::associated_refixed_objects::Plain",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Keeper: vt
+		}
+	};
+	return v;
+}
+type Holding = {
+	0: number;
+};
+export function hold<V>(self: Holding, value: V, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, dictionary3: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): Holder<V> {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: V = value;
+			let s!: number;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = self[0];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return {
+				0: held,
+				1: s
+			} satisfies Holder<V>;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function refixed<
+	R,
+	Associated0 extends TypeLambda = TypeLambda,
+	Associated1 extends TypeLambda = TypeLambda
+>(refixer: R, dictionary1: {
+	"hold"<V>(arg0: R, arg1: V, dictionary3: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary4: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, dictionary5: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, drop1?: (value: V) => void): Applied<Associated1, [V]>;
+	readonly held_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, dictionary3: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, {
+		"part"(arg0: Applied<Associated1, [V]>): Applied<Associated0, [V]>;
+		"kept"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+				readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+				"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+				"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+			}, dictionary4: {
+				readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+			} & {
+				"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+			}): RustString;
+		} & {
+			readonly Keeper: {
+				"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+					readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+					"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+					"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+						readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+					}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+				}, dictionary4: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): RustString;
+		"keeper"(arg0: Applied<Associated1, [V]>): Dyn<{
+			"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+				readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+				"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+				"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+			}, dictionary4: {
+				readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+			} & {
+				"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+			}): RustString;
+		} & {
+			readonly Keeper: {
+				"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+					readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+					"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+					"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+						readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+					}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+				}, dictionary4: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+		} & {
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+		};
+		readonly part_2: {
+			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	}, {
+		"part"(arg0: Applied<Associated1, [V]>): Applied<Associated0, [V]>;
+		"kept"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
+			"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+				readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+				"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+				"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+			}, dictionary4: {
+				readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+			} & {
+				"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+			}): RustString;
+		} & {
+			readonly Keeper: {
+				"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+					readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+					"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+					"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+						readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+					}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+				}, dictionary4: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): RustString;
+		"keeper"(arg0: Applied<Associated1, [V]>): Dyn<{
+			"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+				readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+				"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+				"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+			}, dictionary4: {
+				readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+			} & {
+				"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+			}): RustString;
+		} & {
+			readonly Keeper: {
+				"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [V]>[]>, dictionary3: {
+					readonly clone: (value: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => Wrapped<Applied<Associated0, [V]>[]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<Applied<Associated0, [V]>[]>, source: Wrapped<Applied<Associated0, [V]>[]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<Applied<Associated0, [V]>[]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<Applied<Associated0, [V]>[]>, right: Wrapped<Applied<Associated0, [V]>[]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: Applied<Associated0, [V]>[], dictionary3: {
+					"counted"(arg0: Applied<Associated0, [V]>[]): RustString;
+					"doubled"(arg0: Applied<Associated0, [V]>[], dictionary3: {
+						readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+					}): [Applied<Associated0, [V]>[], Applied<Associated0, [V]>[]];
+				}, dictionary4: {
+					readonly clone: (value: Applied<Associated0, [V]>[], at?: Location) => Applied<Associated0, [V]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [V]>[], source: Applied<Associated0, [V]>[], at?: Location): undefined;
+				}): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+		} & {
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+		};
+		readonly part_2: {
+			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	}>;
+}, layout0: SortLayout | undefined, drop0?: (value: R) => void): RustString {
+	const held: Applied<Associated1, [string]> = dictionary1.hold(refixer, "tile", Str.Debug, RefRecord.cloneShared<string>(), {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	});
+	const s: Applied<Associated1, [string]> = held;
+	const vt = impl5<Applied<Associated0, [string]>[]>();
+	const kept2: RustString = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).kept(s, {
+		data: {} satisfies Plain,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			name: "fixtures::associated_refixed_objects::Plain",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Keeper: vt
+		}
+	});
+	const keeper2: Dyn<{
+		"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [string]>[]>, dictionary3: {
+			readonly clone: (value: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => Wrapped<Applied<Associated0, [string]>[]>;
+		} & {
+			"cloneFrom"?(target: Wrapped<Applied<Associated0, [string]>[]>, source: Wrapped<Applied<Associated0, [string]>[]>, at?: Location): undefined;
+		}, dictionary4: {
+			"fmt"(value: Wrapped<Applied<Associated0, [string]>[]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}, dictionary5: {
+			readonly eq: (left: Wrapped<Applied<Associated0, [string]>[]>, right: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}): RustString;
+		"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>[], dictionary3: {
+			"counted"(arg0: Applied<Associated0, [string]>[]): RustString;
+			"doubled"(arg0: Applied<Associated0, [string]>[], dictionary3: {
+				readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+			} & {
+				"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+			}): [Applied<Associated0, [string]>[], Applied<Associated0, [string]>[]];
+		}, dictionary4: {
+			readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+		} & {
+			"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+		}): RustString;
+	} & {
+		readonly Keeper: {
+			"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [string]>[]>, dictionary3: {
+				readonly clone: (value: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => Wrapped<Applied<Associated0, [string]>[]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<Applied<Associated0, [string]>[]>, source: Wrapped<Applied<Associated0, [string]>[]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<Applied<Associated0, [string]>[]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<Applied<Associated0, [string]>[]>, right: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>[], dictionary3: {
+				"counted"(arg0: Applied<Associated0, [string]>[]): RustString;
+				"doubled"(arg0: Applied<Associated0, [string]>[], dictionary3: {
+					readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+				}): [Applied<Associated0, [string]>[], Applied<Associated0, [string]>[]];
+			}, dictionary4: {
+				readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+			} & {
+				"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+			}): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).keeper(held);
+	{
+		let unwound = false;
+		try {
+			let v!: RustString;
+			let v2!: Arguments;
+			const dyn: Dyn<{
+				"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [string]>[]>, dictionary3: {
+					readonly clone: (value: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => Wrapped<Applied<Associated0, [string]>[]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<Applied<Associated0, [string]>[]>, source: Wrapped<Applied<Associated0, [string]>[]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<Applied<Associated0, [string]>[]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<Applied<Associated0, [string]>[]>, right: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>[], dictionary3: {
+					"counted"(arg0: Applied<Associated0, [string]>[]): RustString;
+					"doubled"(arg0: Applied<Associated0, [string]>[], dictionary3: {
+						readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+					}): [Applied<Associated0, [string]>[], Applied<Associated0, [string]>[]];
+				}, dictionary4: {
+					readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+				}): RustString;
+			} & {
+				readonly Keeper: {
+					"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [string]>[]>, dictionary3: {
+						readonly clone: (value: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => Wrapped<Applied<Associated0, [string]>[]>;
+					} & {
+						"cloneFrom"?(target: Wrapped<Applied<Associated0, [string]>[]>, source: Wrapped<Applied<Associated0, [string]>[]>, at?: Location): undefined;
+					}, dictionary4: {
+						"fmt"(value: Wrapped<Applied<Associated0, [string]>[]>, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}, dictionary5: {
+						readonly eq: (left: Wrapped<Applied<Associated0, [string]>[]>, right: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					}): RustString;
+					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>[], dictionary3: {
+						"counted"(arg0: Applied<Associated0, [string]>[]): RustString;
+						"doubled"(arg0: Applied<Associated0, [string]>[], dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+						}): [Applied<Associated0, [string]>[], Applied<Associated0, [string]>[]];
+					}, dictionary4: {
+						readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+					}): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(keeper2);
+			const s2: RustString = dyn.vtable.wrapped(dyn.data, {
+				0: Vec.made([dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+					...RefRecord.sharedPartialEq({
+						...Str.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).part(held)] satisfies Applied<Associated0, [string]>[], layout0),
+				1: 8
+			} satisfies Wrapped<Applied<Associated0, [string]>[]>, impl1<Applied<Associated0, [string]>[]>(Vec.Clone(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				...RefRecord.sharedPartialEq({
+					...Str.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_1, void 0, Location.stdAt(stdSite0))), impl0<Applied<Associated0, [string]>[]>(Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				...RefRecord.sharedPartialEq({
+					...Str.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_0)), impl3<Applied<Associated0, [string]>[]>(Vec.PartialEq(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+				...RefRecord.sharedPartialEq({
+					...Str.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_2, Location.stdAt(stdSite1))));
+			const dyn2: Dyn<{
+				"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [string]>[]>, dictionary3: {
+					readonly clone: (value: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => Wrapped<Applied<Associated0, [string]>[]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<Applied<Associated0, [string]>[]>, source: Wrapped<Applied<Associated0, [string]>[]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<Applied<Associated0, [string]>[]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<Applied<Associated0, [string]>[]>, right: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>[], dictionary3: {
+					"counted"(arg0: Applied<Associated0, [string]>[]): RustString;
+					"doubled"(arg0: Applied<Associated0, [string]>[], dictionary3: {
+						readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+					}): [Applied<Associated0, [string]>[], Applied<Associated0, [string]>[]];
+				}, dictionary4: {
+					readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+				}): RustString;
+			} & {
+				readonly Keeper: {
+					"wrapped"(arg0: unknown, arg1: Wrapped<Applied<Associated0, [string]>[]>, dictionary3: {
+						readonly clone: (value: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => Wrapped<Applied<Associated0, [string]>[]>;
+					} & {
+						"cloneFrom"?(target: Wrapped<Applied<Associated0, [string]>[]>, source: Wrapped<Applied<Associated0, [string]>[]>, at?: Location): undefined;
+					}, dictionary4: {
+						"fmt"(value: Wrapped<Applied<Associated0, [string]>[]>, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}, dictionary5: {
+						readonly eq: (left: Wrapped<Applied<Associated0, [string]>[]>, right: Wrapped<Applied<Associated0, [string]>[]>, at?: Location) => boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					}): RustString;
+					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>[], dictionary3: {
+						"counted"(arg0: Applied<Associated0, [string]>[]): RustString;
+						"doubled"(arg0: Applied<Associated0, [string]>[], dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+						}): [Applied<Associated0, [string]>[], Applied<Associated0, [string]>[]];
+					}, dictionary4: {
+						readonly clone: (value: Applied<Associated0, [string]>[], at?: Location) => Applied<Associated0, [string]>[];
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: Location): undefined;
+					}): RustString;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(keeper2);
+			const args: [RustString, RustString, RustString] = [
+				s2,
+				dyn2.vtable.twice(dyn2.data, Vec.made([dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+					...RefRecord.sharedPartialEq({
+						...Str.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).part(held)] satisfies Applied<Associated0, [string]>[], layout0), impl4<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+					...RefRecord.sharedPartialEq({
+						...Str.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).part_0), Vec.Clone(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+					...RefRecord.sharedPartialEq({
+						...Str.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).part_1, void 0, Location.stdAt(stdSite0))),
+				kept2
+			] satisfies [RustString, RustString, RustString];
+			const args2: Argument[] = [
+				Fmt.arg(args[2], RustString.Display.fmt),
+				Fmt.arg(args[0], RustString.Display.fmt),
+				Fmt.arg(args[1], RustString.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" | ",
+				" | ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(keeper2);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(keeper2);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustString] = [refixed<Holding, impl8_Held_Part, impl8_Held>({ 0: 4 } satisfies Holding, impl8, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "(&str, u8)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function impl0<P>(dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): {
+	"fmt"(value: Wrapped<P>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Wrapped<P>, arg1: Formatter) => {
+		return fmt<P>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl1<P>(dictionary1: {
+	readonly clone: (value: P, at?: Location) => P;
+} & {
+	"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+}, drop0?: (value: P) => void): {
+	readonly clone: (value: Wrapped<P>, at?: Location) => Wrapped<P>;
+} & {
+	"cloneFrom"?(target: Wrapped<P>, source: Wrapped<P>, at?: Location): undefined;
+} {
+	const record2 = { clone: (arg0: Wrapped<P>, _at?: Location) => {
+		return clone<P>(arg0, dictionary1, drop0);
+	} };
+	return record2;
+}
+export function impl3<P>(dictionary1: {
+	readonly eq: (left: P, right: P, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: P) => void): {
+	readonly eq: (left: Wrapped<P>, right: Wrapped<P>, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+} {
+	const record3 = { eq: (arg0: Wrapped<P>, arg1: Wrapped<P>, _at?: Location) => {
+		return eq<P>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
+}
+export function impl4<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	"counted"(arg0: V[]): RustString;
+	"doubled"(arg0: V[], dictionary3: {
+		readonly clone: (value: V[], at?: Location) => V[];
+	} & {
+		"cloneFrom"?(target: V[], source: V[], at?: Location): undefined;
+	}): [V[], V[]];
+} {
+	const record4 = {
+		counted: (arg0: V[]) => {
+			return counted<V>(arg0, dictionary1, drop0);
+		},
+		doubled: (arg0: V[], dictionary3: {
+			readonly clone: (value: V[], at?: Location) => V[];
+		} & {
+			"cloneFrom"?(target: V[], source: V[], at?: Location): undefined;
+		}) => {
+			return doubled<V>(arg0, dictionary1, dictionary3, drop0);
+		}
+	};
+	return record4;
+}
+export function impl5<P>(drop0?: (value: P) => void): {
+	"wrapped"(arg0: Plain, arg1: Wrapped<P>, dictionary3: {
+		readonly clone: (value: Wrapped<P>, at?: Location) => Wrapped<P>;
+	} & {
+		"cloneFrom"?(target: Wrapped<P>, source: Wrapped<P>, at?: Location): undefined;
+	}, dictionary4: {
+		"fmt"(value: Wrapped<P>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary5: {
+		readonly eq: (left: Wrapped<P>, right: Wrapped<P>, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}): RustString;
+	"twice"(arg0: Plain, arg1: P, dictionary3: {
+		"counted"(arg0: P): RustString;
+		"doubled"(arg0: P, dictionary3: {
+			readonly clone: (value: P, at?: Location) => P;
+		} & {
+			"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+		}): [P, P];
+	}, dictionary4: {
+		readonly clone: (value: P, at?: Location) => P;
+	} & {
+		"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+	}): RustString;
+} {
+	const record5 = {
+		wrapped: (arg0: Plain, arg1: Wrapped<P>, dictionary1: {
+			readonly clone: (value: Wrapped<P>, at?: Location) => Wrapped<P>;
+		} & {
+			"cloneFrom"?(target: Wrapped<P>, source: Wrapped<P>, at?: Location): undefined;
+		}, dictionary2: {
+			"fmt"(value: Wrapped<P>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}, dictionary3: {
+			readonly eq: (left: Wrapped<P>, right: Wrapped<P>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}) => {
+			return wrapped<P>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
+		},
+		twice: (arg0: Plain, arg1: P, dictionary1: {
+			"counted"(arg0: P): RustString;
+			"doubled"(arg0: P, dictionary3: {
+				readonly clone: (value: P, at?: Location) => P;
+			} & {
+				"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+			}): [P, P];
+		}, dictionary2: {
+			readonly clone: (value: P, at?: Location) => P;
+		} & {
+			"cloneFrom"?(target: P | Ref<P>, source: P, at?: Location): undefined;
+		}) => {
+			return twice<P>(arg0, arg1, dictionary1, dictionary2, drop0);
+		}
+	};
+	return record5;
+}
+export function impl6<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	"fmt"(value: Holder<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record6 = { fmt: (arg0: Holder<V>, arg1: Formatter) => {
+		return fmt2<V>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record6;
+}
+export function impl7<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, dictionary3: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, supertrait0: {
+	"fmt"(value: Holder<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: V) => void): {
+	"part"(arg0: Holder<V>): [V, number];
+	"kept"(arg0: Holder<V>, arg1: Dyn<{
+		"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+			readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+		} & {
+			"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+		}, dictionary4: {
+			"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}, dictionary5: {
+			readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}): RustString;
+		"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+			"counted"(arg0: [V, number][]): RustString;
+			"doubled"(arg0: [V, number][], dictionary3: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): [[V, number][], [V, number][]];
+		}, dictionary4: {
+			readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+		} & {
+			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+		}): RustString;
+	} & {
+		readonly Keeper: {
+			"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+				readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+				"counted"(arg0: [V, number][]): RustString;
+				"doubled"(arg0: [V, number][], dictionary3: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): [[V, number][], [V, number][]];
+			}, dictionary4: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): RustString;
+	"keeper"(arg0: Holder<V>): Dyn<{
+		"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+			readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+		} & {
+			"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+		}, dictionary4: {
+			"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}, dictionary5: {
+			readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}): RustString;
+		"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+			"counted"(arg0: [V, number][]): RustString;
+			"doubled"(arg0: [V, number][], dictionary3: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): [[V, number][], [V, number][]];
+		}, dictionary4: {
+			readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+		} & {
+			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+		}): RustString;
+	} & {
+		readonly Keeper: {
+			"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+				readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+				"counted"(arg0: [V, number][]): RustString;
+				"doubled"(arg0: [V, number][], dictionary3: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): [[V, number][], [V, number][]];
+			}, dictionary4: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): RustString;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	readonly Debug: {
+		"fmt"(value: Holder<V>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: [V, number], formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_1: {
+		readonly clone: (value: [V, number], at?: Location) => [V, number];
+	} & {
+		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: Location): undefined;
+	};
+	readonly part_2: {
+		readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+	readonly Part_drop?: ((value: [V, number]) => void) | undefined;
+} {
+	const record7 = {
+		part: (arg0: Holder<V>) => {
+			return part<V>(arg0, dictionary1, dictionary2, dictionary3, drop0);
+		},
+		kept: (arg0: Holder<V>, arg1: Dyn<{
+			"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+				readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+			} & {
+				"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+			}, dictionary4: {
+				"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, dictionary5: {
+				readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): RustString;
+			"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+				"counted"(arg0: [V, number][]): RustString;
+				"doubled"(arg0: [V, number][], dictionary3: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): [[V, number][], [V, number][]];
+			}, dictionary4: {
+				readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+			} & {
+				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+			}): RustString;
+		} & {
+			readonly Keeper: {
+				"wrapped"(arg0: unknown, arg1: Wrapped<[V, number][]>, dictionary3: {
+					readonly clone: (value: Wrapped<[V, number][]>, at?: Location) => Wrapped<[V, number][]>;
+				} & {
+					"cloneFrom"?(target: Wrapped<[V, number][]>, source: Wrapped<[V, number][]>, at?: Location): undefined;
+				}, dictionary4: {
+					"fmt"(value: Wrapped<[V, number][]>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}, dictionary5: {
+					readonly eq: (left: Wrapped<[V, number][]>, right: Wrapped<[V, number][]>, at?: Location) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): RustString;
+				"twice"(arg0: unknown, arg1: [V, number][], dictionary3: {
+					"counted"(arg0: [V, number][]): RustString;
+					"doubled"(arg0: [V, number][], dictionary3: {
+						readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+					} & {
+						"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+					}): [[V, number][], [V, number][]];
+				}, dictionary4: {
+					readonly clone: (value: [V, number][], at?: Location) => [V, number][];
+				} & {
+					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: Location): undefined;
+				}): RustString;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return kept<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, layout0, drop0);
+		},
+		keeper: (arg0: Holder<V>) => {
+			return keeper<V>(arg0, dictionary1, dictionary2, dictionary3, layout0, drop0);
+		},
+		Part_drop: (value: [V, number]): void => {
+			dropGlue3(value, drop0);
+		},
+		part_0: Tuple.Debug<[V, number]>([dictionary1, U8.Debug]),
+		part_1: Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]),
+		part_2: Tuple.PartialEq<[V, number]>([dictionary3, {
+			...U8.PartialEq,
+			isEq: true
+		}]),
+		Debug: supertrait0
+	};
+	return record7;
+}
+export interface impl8_Held extends TypeLambda {
+	readonly target: Holder<this["arguments"][0]>;
+}
+export interface impl8_Held_Part extends TypeLambda {
+	readonly target: [this["arguments"][0], number];
+}
+export const impl8 = {
+	hold: <V>(arg0: Holding, arg1: V, dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, dictionary3: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, drop0?: (value: V) => void): Holder<V> => {
+		return hold(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
+	},
+	held_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, dictionary3: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, required0: SortLayout) => {
+		return {
+			...impl7<V>(dictionary1, dictionary2, dictionary3, impl6<V>(dictionary1), required0),
+			Debug: impl6<V>(dictionary1)
+		};
+	}
+};

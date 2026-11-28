@@ -2,9 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Bool, RustString, Fmt, print, Process, ok, err, panicArguments, unwinding, ExitCode, Location } from "@rydshift/mirror";
+import { Bool, RustString, Fmt, print, Process, ok, err, panicArguments, unwinding, Never, ExitCode, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/terminations.rs", 38, 5);
+const panicSite0 = Location.at("fixtures/src/terminations.rs", 41, 5);
 type Outcome = {
 	failed: boolean;
 };
@@ -173,6 +173,7 @@ export function panicCaseReportedError(): undefined {
 	}]);
 	print(v);
 	panicArguments(Fmt.compose(["reported"], [], []), panicSite0);
+	return Never.unreachable();
 }
 export const impl0 = { report: (arg0: Outcome) => {
 	return report(arg0);

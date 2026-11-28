@@ -332,7 +332,7 @@ function errors(): undefined {
 		print(v5);
 	}
 	let v6!: Arguments;
-	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_67826)] satisfies [Option<number[]>];
+	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_94985)] satisfies [Option<number[]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -561,16 +561,13 @@ function iterators(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [boolean] = [{
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(IntegerCrossing.pair(Iter.sizeHint(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1))), (crossed) => {
+	const args: [boolean] = [IntegerCrossing.pair(Iter.sizeHint(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1))), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	})[0], IntegerCrossing.wideHybrid(Vec.len(rest)))] satisfies [boolean];
+	})[0] === IntegerCrossing.wideHybrid(Vec.len(rest))] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -600,10 +597,7 @@ function iterators(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
-	const args3: [boolean] = [{
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(IntegerCrossing.wideHybrid(Vec.len(restOs)), IntegerCrossing.wideHybrid(Vec.len(rest)))] satisfies [boolean];
+	const args3: [boolean] = [IntegerCrossing.wideHybrid(Vec.len(restOs)) === IntegerCrossing.wideHybrid(Vec.len(rest))] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -654,9 +648,9 @@ export function panicCaseSetVarValueWithNul(): undefined {
 	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("a\0b"));
 	return;
 }
-const pointed$[crate]_67826: {
+const pointed$[crate]_94985: {
 	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: number[]): number[] => {
 	return argument0_;
 };
-Island.registerValue("[crate]:67826", pointed$[crate]_67826);
+Island.registerValue("[crate]:94985", pointed$[crate]_94985);

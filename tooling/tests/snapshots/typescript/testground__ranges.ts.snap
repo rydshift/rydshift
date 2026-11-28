@@ -21,22 +21,31 @@ const panicSite13 = Location.at("tooling/testground/src/ranges.rs", 383, 21);
 const panicSite14 = Location.at("tooling/testground/src/ranges.rs", 389, 22);
 const panicSite15 = Location.at("tooling/testground/src/ranges.rs", 393, 22);
 function dropGlue0<T>(value: RangeFrom<T>, drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.start);
+	{
+		const dropped = value.start;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue1<T>(value: RangeInclusive<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.start);
+		{
+			const dropped2 = value.start;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.end);
+		{
+			const dropped3 = value.end;
+			if (drop0 !== void 0) {
+				drop0(dropped3);
+			}
 		}
 	} catch (error2) {
 		failure = continued(failure, error2);
@@ -48,15 +57,21 @@ function dropGlue1<T>(value: RangeInclusive<T>, drop0?: (value: T) => void): voi
 function dropGlue2<T>(value: Range<T>, drop0?: (value: T) => void): void {
 	let failure2!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.start);
+		{
+			const dropped4 = value.start;
+			if (drop0 !== void 0) {
+				drop0(dropped4);
+			}
 		}
 	} catch (error3) {
 		failure2 = continued(failure2, error3);
 	}
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.end);
+		{
+			const dropped5 = value.end;
+			if (drop0 !== void 0) {
+				drop0(dropped5);
+			}
 		}
 	} catch (error4) {
 		failure2 = continued(failure2, error4);
@@ -770,7 +785,7 @@ function valuesAndFields(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_192147), I64);
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_238113), I64);
 	let v9!: Arguments;
 	const args17: [bigint[], bigint[], bigint] = [
 		Iter.collectVec(RangeInclusive.new<bigint>(U64.sub(18446744073709551615n, 1n, panicSite4), 18446744073709551615n, U64), void 0, {
@@ -3166,9 +3181,9 @@ export const impl9 = {
 		return endBound3(arg0);
 	}
 };
-const pointed$[crate]_192147: {
+const pointed$[crate]_238113: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return I64.cast(argument0_, "i32");
 };
-Island.registerValue("[crate]:192147", pointed$[crate]_192147);
+Island.registerValue("[crate]:238113", pointed$[crate]_238113);

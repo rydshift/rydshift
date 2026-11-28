@@ -1,0 +1,412 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum defaulted_iterators {
+        public static func made<T, Witness1: RydshiftMirror.DefaultWitness, DropT: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
+            return try Witness1.`default`()
+        }
+
+        public static func stepped<I, Witness1: RydshiftMirror.IteratorWitness, Witness2: RydshiftMirror.DefaultWitness, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.DebugWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ name: RydshiftMirror.Str, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == I, Witness2.Value == I, Witness3.Value == I, Witness4.Value == Witness1.Item, DropI.Value == I, DropItem1.Value == Witness1.Item {
+            var iterator: I = try crate.defaulted_iterators.made(Witness2.self, DropI.self)
+            var live_iterator: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let hint: (Swift.UInt, Swift.Optional<Swift.UInt>) = try Witness1.sizeHint(iterator)
+                let called_closure_0: () -> I = { () -> I in
+                    return iterator
+                }
+                let called_closure_1: (I) -> () = { (written: I) -> () in
+                    iterator = written
+                }
+                let first: Swift.Optional<Witness1.Item> = try Witness1.next(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
+                var live_first: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: (RydshiftMirror.Str, (Swift.UInt, Swift.Optional<Swift.UInt>), Swift.Optional<Witness1.Item>, I) = (name, hint, first, iterator)
+                        let value_1: RydshiftMirror.Str = args.0
+                        let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                        }
+                        let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                        let value_2: (Swift.UInt, Swift.Optional<Swift.UInt>) = args.1
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Option<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>>.fmt(value_2, formatter_1)
+                        }
+                        let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_3)
+                        let value_4: Swift.Optional<Witness1.Item> = args.2
+                        let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Option<Witness1.Item>.Debug<Witness4>.fmt(value_4, formatter_2)
+                        }
+                        let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                        let value_6: I = args.3
+                        let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness3.fmt(value_6, formatter_3)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, value_7, RydshiftMirror.Argument(called_closure_5)]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    }
+                    if RydshiftMirror.Live.holds(live_first) {
+                        live_first = false
+                        if case .`some`(let payload) = first {
+                            try DropItem1.drop(payload)
+                        }
+                    }
+                    if RydshiftMirror.Live.holds(live_iterator) {
+                        live_iterator = false
+                        try DropI.drop(iterator)
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_first) {
+                            if case .`some`(let payload) = first {
+                                try DropItem1.drop(payload)
+                            }
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_6)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_iterator) {
+                        try DropI.drop(iterator)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_7)
+                throw panic_1
+            }
+        }
+
+        public static func counted<I, Witness1: RydshiftMirror.IteratorWitness, Witness2: RydshiftMirror.DefaultWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ name: RydshiftMirror.Str, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == I, Witness2.Value == I, DropI.Value == I, DropItem1.Value == Witness1.Item {
+            do {
+                var value: RydshiftMirror.Arguments
+                let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                    try DropI.drop(dropped)
+                }
+                let called_closure_1: (Witness1.Item) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
+                    try DropItem1.drop(dropped)
+                }
+                let value_1 = RydshiftMirror.SteppedOwning<Witness1>(try crate.defaulted_iterators.made(Witness2.self, DropI.self), called_closure_0).dropping(called_closure_1)
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                    return try value_1.count(at: RydshiftMirror.Location(file: "tooling/testground/src/defaulted_iterators.rs", line: (31 as Swift.UInt32), column: (40 as Swift.UInt32)))
+                }
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    try value_1.drop()
+                }
+                let args: (Swift.UInt, RydshiftMirror.Str) = (try RydshiftMirror.Panics.withCleanup(called_closure_2, called_closure_3), name)
+                let value_2: RydshiftMirror.Str = args.1
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
+                }
+                let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                let value_3: Swift.UInt = args.0
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_3, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_5)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("chain"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.ChainIter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Chain<RydshiftMirror.Elements<Swift.UInt8>.Default, RydshiftMirror.Elements<Swift.UInt8>.Default>.self, RydshiftMirror.ChainIter<Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.VecIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.VecIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_0.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("rev"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.RevIter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Rev<RydshiftMirror.Elements<Swift.UInt8>.Default>.self, RydshiftMirror.RevIter<Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.VecIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_1.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("fuse"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.FuseIter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.FuseFused<RydshiftMirror.Elements<Swift.UInt8>.Default>.self, RydshiftMirror.TrustedDebug<RydshiftMirror.FuseIter<Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.VecIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_2.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("fuse of a chain"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.FuseIter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.FuseFused<RydshiftMirror.IterDefault<Swift.UInt8>.Chain<RydshiftMirror.Elements<Swift.UInt8>.Default, RydshiftMirror.Elements<Swift.UInt8>.Default>>.self, RydshiftMirror.FuseIter<Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.ChainIter<Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.VecIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.EmptyDebug>>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_3.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("enumerate"), RydshiftMirror.IteratingAs<(Swift.UInt, Swift.UInt8), RydshiftMirror.EnumerateIter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Enumerate<RydshiftMirror.Elements<Swift.UInt8>.Default>.self, RydshiftMirror.TrustedDebug<RydshiftMirror.EnumerateIter<Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.SliceIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>>.self, RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, crate.defaulted_iterators.drop_glue_4.self, RydshiftMirror.NoGlue<(Swift.UInt, Swift.UInt8)>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("copied"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.CopiedIter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Copied<RydshiftMirror.Elements<Swift.UInt8>.Default>.self, RydshiftMirror.TrustedDebug<RydshiftMirror.CopiedIter<Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.SliceIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_5.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("cloned"), RydshiftMirror.IteratingAs<RydshiftMirror.RustString, RydshiftMirror.ClonedIter<RydshiftMirror.RustString>>.self, RydshiftMirror.IterDefault<RydshiftMirror.RustString>.Cloned<RydshiftMirror.Elements<RydshiftMirror.RustString>.Default, RydshiftMirror.RustString.Clone>.self, RydshiftMirror.TrustedDebug<RydshiftMirror.ClonedIter<RydshiftMirror.RustString>.Debug<RydshiftMirror.IterDebug<RydshiftMirror.RustString, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.RustString>.SliceIterDebug<RydshiftMirror.RustString.Debug>>>>>.self, RydshiftMirror.RustString.Debug.self, crate.defaulted_iterators.drop_glue_6.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("flatten"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.FlattenFused<RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Elements<RydshiftMirror.Vec<Swift.UInt8>>.Default, RydshiftMirror.Vec<Swift.UInt8>.IntoIteratorCopy>.self, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.FlattenIter<RydshiftMirror.Vec<Swift.UInt8>, Swift.UInt8>.Debug<RydshiftMirror.IterDebug<RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Elements<RydshiftMirror.Vec<Swift.UInt8>>.VecIntoIterDebug<RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.VecIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_7.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("flatten of options"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.FlattenFused<Swift.Optional<Swift.UInt8>, RydshiftMirror.Elements<Swift.Optional<Swift.UInt8>>.Default, RydshiftMirror.Option<Swift.UInt8>.IntoIterator>.self, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.FlattenIter<Swift.Optional<Swift.UInt8>, Swift.UInt8>.Debug<RydshiftMirror.IterDebug<Swift.Optional<Swift.UInt8>, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.Optional<Swift.UInt8>>.VecIntoIterDebug<RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.OptionIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_8.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("repeat_n"), RydshiftMirror.IteratingAs<RydshiftMirror.RustString, RydshiftMirror.RepeatN<RydshiftMirror.RustString>>.self, RydshiftMirror.IterDefault<RydshiftMirror.RustString>.RepeatN.self, RydshiftMirror.RepeatN<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.self, RydshiftMirror.RustString.Debug.self, crate.defaulted_iterators.drop_glue_9.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("array"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>.self, RydshiftMirror.Elements<Swift.UInt8>.Default.self, RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<Swift.UInt8>.ArrayIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_10.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("deque"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Deque.self, RydshiftMirror.TrustedDebug<RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.DequeIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_11.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("deque mut"), RydshiftMirror.IteratingAs<RydshiftMirror.MutRef<Swift.UInt8>, RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.UInt8>>>.self, RydshiftMirror.IterDefault<RydshiftMirror.MutRef<Swift.UInt8>>.Deque.self, RydshiftMirror.TrustedDebug<RydshiftMirror.IterDebug<RydshiftMirror.MutRef<Swift.UInt8>, RydshiftMirror.Elements<RydshiftMirror.MutRef<Swift.UInt8>>.DequeIterMutDebug<RydshiftMirror.MutRef<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>>.self, RydshiftMirror.MutRef<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, crate.defaulted_iterators.drop_glue_12.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<Swift.UInt8>>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("list"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Sequential.self, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.ListIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_13.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("list into"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>.self, RydshiftMirror.Elements<Swift.UInt8>.Default.self, RydshiftMirror.Elements<Swift.UInt8>.ListIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_14.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("heap"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Lent.self, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.SliceIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_15.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("heap into"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Sequential.self, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.VecIntoIterDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_16.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree"), RydshiftMirror.IteratingAs<(Swift.UInt8, Swift.Unicode.Scalar), RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, Swift.Unicode.Scalar)>.Listing.self, RydshiftMirror.EntriesDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Char.Debug>.self, RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Char.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.NoGlue<(Swift.UInt8, Swift.Unicode.Scalar)>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree range"), RydshiftMirror.IteratingAs<(Swift.UInt8, Swift.Unicode.Scalar), RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, Swift.Unicode.Scalar)>.Ranging.self, RydshiftMirror.EntriesDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Char.Debug>.self, RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Char.Debug>.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.NoGlue<(Swift.UInt8, Swift.Unicode.Scalar)>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree into"), RydshiftMirror.IteratingAs<(Swift.UInt8, Swift.Unicode.Scalar), RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, Swift.Unicode.Scalar)>.Listing.self, RydshiftMirror.EntriesDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Char.Debug>.self, RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Char.Debug>.self, crate.defaulted_iterators.drop_glue_17.self, RydshiftMirror.NoGlue<(Swift.UInt8, Swift.Unicode.Scalar)>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree keys"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Listing.self, RydshiftMirror.ListedDebug<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree values"), RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.IterDefault<Swift.Unicode.Scalar>.Listing.self, RydshiftMirror.ListedDebug<Swift.Unicode.Scalar, RydshiftMirror.Char.Debug>.self, RydshiftMirror.Char.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree into keys"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.IntoKeys<Swift.Unicode.Scalar>.self, RydshiftMirror.IterDebug<Swift.UInt8, RydshiftMirror.MapHalf<Swift.UInt8, Swift.Unicode.Scalar, Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_18.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree into values"), RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.IterDefault<Swift.Unicode.Scalar>.IntoValues<Swift.UInt8>.self, RydshiftMirror.IterDebug<Swift.Unicode.Scalar, RydshiftMirror.MapHalf<Swift.UInt8, Swift.Unicode.Scalar, Swift.Unicode.Scalar>.Debug<RydshiftMirror.Char.Debug>>.self, RydshiftMirror.Char.Debug.self, crate.defaulted_iterators.drop_glue_19.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree set"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Listing.self, RydshiftMirror.TupleListedDebug<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_20.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree set range"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Ranging.self, RydshiftMirror.SetRangeDebug<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_21.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.stepped(RydshiftMirror.Str("tree set into"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Tree.self, RydshiftMirror.SetIntoIterDebug<Swift.UInt8, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.defaulted_iterators.drop_glue_22.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("tree mut"), RydshiftMirror.IteratingAs<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>), RydshiftMirror.Iter<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>.Listing.self, crate.defaulted_iterators.drop_glue_23.self, RydshiftMirror.NoGlue<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("tree values mut"), RydshiftMirror.IteratingAs<RydshiftMirror.MutRef<Swift.Unicode.Scalar>, RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>>.self, RydshiftMirror.IterDefault<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>.Listing.self, crate.defaulted_iterators.drop_glue_24.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("tree range mut"), RydshiftMirror.IteratingAs<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>), RydshiftMirror.Iter<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>.Ranging.self, crate.defaulted_iterators.drop_glue_25.self, RydshiftMirror.NoGlue<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash"), RydshiftMirror.IteratingAs<(Swift.UInt8, Swift.Unicode.Scalar), RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, Swift.Unicode.Scalar)>.Listing.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.NoGlue<(Swift.UInt8, Swift.Unicode.Scalar)>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash mut"), RydshiftMirror.IteratingAs<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>), RydshiftMirror.Iter<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>.Listing.self, crate.defaulted_iterators.drop_glue_23.self, RydshiftMirror.NoGlue<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash into"), RydshiftMirror.IteratingAs<(Swift.UInt8, Swift.Unicode.Scalar), RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>>.self, RydshiftMirror.IterDefault<(Swift.UInt8, Swift.Unicode.Scalar)>.Listing.self, crate.defaulted_iterators.drop_glue_17.self, RydshiftMirror.NoGlue<(Swift.UInt8, Swift.Unicode.Scalar)>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash keys"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Listing.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash values"), RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.IterDefault<Swift.Unicode.Scalar>.Listing.self, RydshiftMirror.NoGlue<RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash values mut"), RydshiftMirror.IteratingAs<RydshiftMirror.MutRef<Swift.Unicode.Scalar>, RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>>.self, RydshiftMirror.IterDefault<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>.Listing.self, crate.defaulted_iterators.drop_glue_24.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash into keys"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.IntoKeys<Swift.Unicode.Scalar>.self, crate.defaulted_iterators.drop_glue_18.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash into values"), RydshiftMirror.IteratingAs<Swift.Unicode.Scalar, RydshiftMirror.Iter<Swift.Unicode.Scalar>>.self, RydshiftMirror.IterDefault<Swift.Unicode.Scalar>.IntoValues<Swift.UInt8>.self, crate.defaulted_iterators.drop_glue_19.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash set"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Listing.self, crate.defaulted_iterators.drop_glue_26.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("hash set into"), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Iter<Swift.UInt8>>.self, RydshiftMirror.IterDefault<Swift.UInt8>.Listing.self, crate.defaulted_iterators.drop_glue_27.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try crate.defaulted_iterators.counted(RydshiftMirror.Str("list mut"), RydshiftMirror.IteratingAs<RydshiftMirror.MutRef<Swift.UInt8>, RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.UInt8>>>.self, RydshiftMirror.IterDefault<RydshiftMirror.MutRef<Swift.UInt8>>.Sequential.self, crate.defaulted_iterators.drop_glue_28.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<Swift.UInt8>>.self)
+            let text: RydshiftMirror.Box<RydshiftMirror.Vec<Swift.UInt8>> = try crate.defaulted_iterators.made(RydshiftMirror.Box<RydshiftMirror.Vec<Swift.UInt8>>.Default<RydshiftMirror.OsStrs.Default>.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<RydshiftMirror.Vec<Swift.UInt8>>>.self)
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (Swift.Bool, RydshiftMirror.Box<RydshiftMirror.Vec<Swift.UInt8>>) = (RydshiftMirror.OsStrs.isEmpty(text.value), text)
+                let value_1: RydshiftMirror.Box<RydshiftMirror.Vec<Swift.UInt8>> = args.1
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Box<RydshiftMirror.Vec<Swift.UInt8>>.Debug<RydshiftMirror.OsStrs.Debug>.fmt(value_1, formatter)
+                }
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_2: Swift.Bool = args.0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_2, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.ChainIter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.ChainIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.RevIter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.RevIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.FuseIter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.FuseIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_3: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.FuseIter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.FuseIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_4: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.EnumerateIter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.EnumerateIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_5: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.CopiedIter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.CopiedIter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_6: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.ClonedIter<RydshiftMirror.RustString>
+
+            public static func drop(_ value: RydshiftMirror.ClonedIter<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_7: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_8: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_9: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.RepeatN<RydshiftMirror.RustString>
+
+            public static func drop(_ value: RydshiftMirror.RepeatN<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_10: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Elements<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_11: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_12: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.UInt8>>
+
+            public static func drop(_ value: RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_13: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_14: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Elements<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Elements<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_15: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_16: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_17: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>
+
+            public static func drop(_ value: RydshiftMirror.Iter<(Swift.UInt8, Swift.Unicode.Scalar)>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_18: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_19: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.Unicode.Scalar>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_20: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_21: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_22: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_23: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>
+
+            public static func drop(_ value: RydshiftMirror.Iter<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_24: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>
+
+            public static func drop(_ value: RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.Unicode.Scalar>>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_25: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>
+
+            public static func drop(_ value: RydshiftMirror.Iter<(Swift.UInt8, RydshiftMirror.MutRef<Swift.Unicode.Scalar>)>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_26: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_27: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<Swift.UInt8>
+
+            public static func drop(_ value: RydshiftMirror.Iter<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_28: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.UInt8>>
+
+            public static func drop(_ value: RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+    }
+}

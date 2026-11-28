@@ -7,10 +7,11 @@ import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/assignment_order.rs", 7, 13);
 const panicSite1 = Location.at("fixtures/src/assignment_order.rs", 15, 5);
 const panicSite2 = Location.at("fixtures/src/assignment_order.rs", 17, 5);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite3 = Location.at("fixtures/src/assignment_order.rs", 20, 9);
 const panicSite4 = Location.at("fixtures/src/assignment_order.rs", 20, 31);
 function step(log: Cell<number>, name: string, value: number | bigint): number | bigint {
-	Cell.set(log, U32.Add.add(U32.Mul.mul(Cell.get(log), 10, panicSite0), U32.cast(value, "usize"), panicSite0));
+	Cell.set(log, U32.add(U32.mul(Cell.get(log), 10, panicSite0), U32.cast(value, "usize"), panicSite0));
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -105,7 +106,7 @@ export function main(): undefined {
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(Usize.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(Usize.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {

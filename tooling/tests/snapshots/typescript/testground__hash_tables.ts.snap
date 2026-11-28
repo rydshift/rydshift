@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, BuildHasher, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, HasherRecord, BuildHasher, SortLayout, ArrayIter } from "@rydshift/mirror";
 import { Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/hash_tables.rs", 28, 20);
 const panicSite1 = Location.at("tooling/testground/src/hash_tables.rs", 34, 9);
@@ -417,7 +417,13 @@ function returned<H>(hasher: Hasher, drop0?: (value: Hasher) => void): Hasher {
 		}
 	}
 }
-function hashDynamically(hasher: unknown): bigint {
+function hashDynamically(hasher: Dyn<HasherRecord<unknown> & {
+	readonly Hasher: HasherRecord<unknown>;
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>): bigint {
 	Hasher.writeU64(Hasher.dynamicHybrid(hasher), 73n);
 	return Hasher.finish(Hasher.dynamicHybrid(hasher));
 }

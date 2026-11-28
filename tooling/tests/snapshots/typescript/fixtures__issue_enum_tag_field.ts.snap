@@ -66,10 +66,7 @@ export function eq(self: Event, other: Event): boolean {
 	const enum_: Event = self;
 	const s: number | bigint = enum_.tag === "Click" ? 0 : enum_.tag === "Key" ? 1 : 2;
 	const enum_2: Event = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Click" ? 0 : enum_2.tag === "Key" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Click" ? 0 : enum_2.tag === "Key" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __self1!: number;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, F64, Bool, Fmt, print, Cmp, Location } from "@rydshift/mirror";
+import { I32, U32, F64, Bool, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/mathematical_operations.rs", 2, 5);
 const panicSite1 = Location.at("fixtures/src/mathematical_operations.rs", 10, 5);
@@ -12,90 +12,84 @@ const panicSite4 = Location.at("fixtures/src/mathematical_operations.rs", 87, 9)
 const panicSite5 = Location.at("fixtures/src/mathematical_operations.rs", 94, 42);
 const panicSite6 = Location.at("fixtures/src/mathematical_operations.rs", 94, 28);
 export function add(a: number, b: number): number {
-	return I32.Add.add(a, b, panicSite0);
+	return I32.add(a, b, panicSite0);
 }
 export function subtract(x: number, y: number): number {
 	return x - y;
 }
 export function multiply(num1: number, num2: number): number {
-	return I32.Mul.mul(num1, num2, panicSite1);
+	return I32.mul(num1, num2, panicSite1);
 }
 export function divide(dividend: number, divisor: number): number {
-	if (Cmp.ne({
-		...F64.PartialEq,
-		isEq: false
-	}, divisor, 0)) {
+	if (divisor !== 0) {
 		return dividend / divisor;
 	} else {
 		return 0;
 	}
 }
 export function calculateArea(width: number, height: number): number {
-	return F64.Mul.mul(width, height);
+	return width * height;
 }
 export function calculatePerimeter(width: number, height: number): number {
-	return F64.Mul.mul(2, F64.Add.add(width, height));
+	return 2 * (width + height);
 }
 export function isEven(number_: number): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(I32.rem(number_, 2, panicSite2), 0);
+	return I32.rem(number_, 2, panicSite2) === 0;
 }
 export function isPositive(value: number): boolean {
-	return Cmp.gt(F64.PartialOrd, value, 0);
+	return value > 0;
 }
 export function absoluteValue(number_: number): number {
-	if (Cmp.lt(F64.PartialOrd, number_, 0)) {
+	if (number_ < 0) {
 		return -number_;
 	} else {
 		return number_;
 	}
 }
 export function maxOfTwo(a: number, b: number): number {
-	if (Cmp.gt(I32.PartialOrd, a, b)) {
+	if (a > b) {
 		return a;
 	} else {
 		return b;
 	}
 }
 export function minOfTwo(x: number, y: number): number {
-	if (Cmp.lt(F64.PartialOrd, x, y)) {
+	if (x < y) {
 		return x;
 	} else {
 		return y;
 	}
 }
 export function square(number_: number): number {
-	return F64.Mul.mul(number_, number_);
+	return number_ * number_;
 }
 export function cube(value: number): number {
-	return F64.Mul.mul(F64.Mul.mul(value, value), value);
+	return value * value * value;
 }
 export function calculateCompoundInterest(principal: number, rate: number, time: number): number {
-	const base: number = F64.Add.add(1, rate);
-	const amount: number = F64.Mul.mul(principal, F64.powf(base, time));
+	const base: number = 1 + rate;
+	const amount: number = principal * F64.powf(base, time);
 	return amount - principal;
 }
 export function celsiusToFahrenheit(celsius: number): number {
-	return F64.Add.add(F64.Mul.mul(celsius, 9) / 5, 32);
+	return celsius * 9 / 5 + 32;
 }
 export function fahrenheitToCelsius(fahrenheit: number): number {
-	return F64.Mul.mul(fahrenheit - 32, 5) / 9;
+	return (fahrenheit - 32) * 5 / 9;
 }
 export function calculateBmi(weightKg: number, heightM: number): number {
-	return weightKg / F64.Mul.mul(heightM, heightM);
+	return weightKg / (heightM * heightM);
 }
 export function calculateDistance(x1: number, y1: number, x2: number, y2: number): number {
 	const dx: number = x2 - x1;
 	const dy: number = y2 - y1;
-	return F64.sqrt(F64.Add.add(F64.Mul.mul(dx, dx), F64.Mul.mul(dy, dy)));
+	return F64.sqrt(dx * dx + dy * dy);
 }
 export function sumOfRange(start: number, end: number): number {
 	let total: number = 0;
 	let current: number = start;
 	loop: while (true) {
-		if (Cmp.le(I32.PartialOrd, current, end)) {
+		if (current <= end) {
 			total = I32.add(total, current, panicSite3);
 			current = I32.add(current, 1, panicSite4);
 		} else {
@@ -105,10 +99,10 @@ export function sumOfRange(start: number, end: number): number {
 	return total;
 }
 export function factorial(n: number): number {
-	if (Cmp.le(U32.PartialOrd, n, 1)) {
+	if (n <= 1) {
 		return 1;
 	} else {
-		return U32.Mul.mul(n, factorial(U32.sub(n, 1, panicSite5)), panicSite6);
+		return U32.mul(n, factorial(U32.sub(n, 1, panicSite5)), panicSite6);
 	}
 }
 export function main(): undefined {

@@ -2,11 +2,12 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Bool, RustString, Fmt, print, Vec, Cmp, some, proceed, unwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Bool, RustString, Fmt, print, Vec, some, proceed, unwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ControlFlow, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_try_fold.rs", 15, 9);
 const panicSite1 = Location.at("fixtures/src/iterator_try_fold.rs", 77, 27);
-const panicSite2 = Location.at("fixtures/src/iterator_try_fold.rs", 93, 71);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite2 = Location.at("fixtures/src/iterator_try_fold.rs", 95, 60);
 type Values = {
 	0: number;
 };
@@ -26,10 +27,7 @@ export function next(self: Values): Option<number> {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		return null;
 	}
 	const value: number = self[0];
@@ -114,14 +112,11 @@ export function main(): undefined {
 		tryFold: <
 			Accumulated,
 			Stop
-		>(iterator: Values, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>, foldCodecs?: unknown): ControlFlow<Stop, Accumulated> => {
+		>(iterator: Values, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>, foldCodecs?: unknown, at?: Location): ControlFlow<Stop, Accumulated> => {
 			return tryFold(iterator, initial, folder);
 		}
 	}), (value: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value, 2);
+		return value === 2;
 	})] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["any ", "\n"], args2, [{
@@ -160,14 +155,11 @@ export function main(): undefined {
 		tryFold: <
 			Accumulated,
 			Stop
-		>(iterator: Values, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>, foldCodecs?: unknown): ControlFlow<Stop, Accumulated> => {
+		>(iterator: Values, initial: Accumulated, folder: (accumulated: Accumulated, value: number) => ControlFlow<Stop, Accumulated>, foldCodecs?: unknown, at?: Location): ControlFlow<Stop, Accumulated> => {
 			return tryFold(iterator, initial, folder);
 		}
 	}), (value2: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value2, 2);
+		return value2 === 2;
 	})] satisfies [Option<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["find ", "\n"], args6, [{
@@ -205,14 +197,14 @@ type Ends = {
 	back: number;
 };
 export function next2(self: Ends): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.front, self.back), (): number => {
+	return Option.boolThen(self.front < self.back, (): number => {
 		const value: number = U32.saturatingAdd(self.front, 1);
 		self.front = value;
 		return self.front;
 	});
 }
 export function nextBack(self: Ends): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.front, self.back), (): number => {
+	return Option.boolThen(self.front < self.back, (): number => {
 		const back: number = self.back;
 		const value: number = U32.saturatingSub(self.back, 1);
 		self.back = value;
@@ -250,7 +242,7 @@ export function rfold<
 										return f;
 									}, (value2: F) => {
 										f = value2;
-									}))(accumulated, value, panicSite1, Location.std().library.fnMutCallMut);
+									}))(accumulated, value, panicSite1, Location.stdAt(stdSite0));
 									live2 = true;
 									if (was) {
 										if (drop0 !== void 0) {
@@ -396,7 +388,7 @@ function fromTheBack(): undefined {
 		front: 0,
 		back: 4
 	} satisfies Ends, 0, (total: number, value: number): number => {
-		return U32.Add.add(U32.Mul.mul(total, 10, panicSite2), value, panicSite2);
+		return U32.add(U32.mul(total, 10, panicSite2), value, panicSite2);
 	})] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -453,10 +445,7 @@ function fromTheBack(): undefined {
 		} },
 		...impl2
 	}), (value2: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value2, 3);
+		return value2 === 3;
 	}), nextBack(ends)] satisfies [Option<number>, Option<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
@@ -522,7 +511,7 @@ export const impl0 = {
 			"call"(arg0: Accumulated, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<Parameter2, Accumulated>;
 		}["call"],
 		Parameter2
-	>(arg0: Values | Ref<Values>, arg1: Accumulated, arg2: Folder, foldCodecs?: unknown, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void, drop2?: (value: ControlFlow<Parameter2, Accumulated>) => void): ControlFlow<Parameter2, Accumulated> => {
+	>(arg0: Values | Ref<Values>, arg1: Accumulated, arg2: Folder, foldCodecs?: unknown, caller0?: Location, drop0?: (value: Accumulated) => void, drop1?: (value: Folder) => void, drop2?: (value: ControlFlow<Parameter2, Accumulated>) => void): ControlFlow<Parameter2, Accumulated> => {
 		return tryFold(deref(arg0), arg1, arg2, drop0, drop1, drop2);
 	}
 };
@@ -538,7 +527,7 @@ export const impl2 = {
 		F extends {
 			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): B;
 		}["call"]
-	>(arg0: Ends, arg1: B, arg2: F, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
+	>(arg0: Ends, arg1: B, arg2: F, caller0?: Location, drop0?: (value: B) => void, drop1?: (value: F) => void): B => {
 		return rfold(arg0, arg1, arg2, drop0, drop1);
 	},
 	tryRfold: <
@@ -547,7 +536,7 @@ export const impl2 = {
 			"call"(arg0: B, arg1: number, caller0?: Location, traitCaller?: Location): ControlFlow<R, B>;
 		}["call"],
 		R
-	>(arg0: Ends | Ref<Ends>, arg1: B, arg2: F, drop0?: (value: B) => void, drop1?: (value: F) => void, drop2?: (value: ControlFlow<R, B>) => void): ControlFlow<R, B> => {
+	>(arg0: Ends | Ref<Ends>, arg1: B, arg2: F, caller0?: Location, drop0?: (value: B) => void, drop1?: (value: F) => void, drop2?: (value: ControlFlow<R, B>) => void): ControlFlow<R, B> => {
 		return tryRfold(deref(arg0), arg1, arg2, drop0, drop1, drop2);
 	}
 };

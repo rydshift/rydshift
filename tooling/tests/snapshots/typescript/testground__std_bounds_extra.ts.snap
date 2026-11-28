@@ -31,8 +31,11 @@ const panicSite23 = Location.at("tooling/testground/src/std_bounds_extra.rs", 30
 const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -135,7 +138,7 @@ function bump<T>(target: T | Ref<T>, dictionary1: {
 }
 function touchDeref<
 	T,
-	Associated0
+	Associated0 = unknown
 >(target: T | Ref<T>, dictionary1: {
 	"derefMut"(value: T | Ref<T>): Associated0 | Ref<Associated0>;
 }, dictionary2: {
@@ -187,7 +190,7 @@ function appended<C>(values: C | Ref<C>, at: number | bigint, dictionary1: {
 }
 function touchIndex<
 	C,
-	Associated0
+	Associated0 = unknown
 >(values: C | Ref<C>, at: number | bigint, dictionary1: {
 	"indexMut"(left: C | Ref<C>, right: number | bigint, at?: Location): Associated0 | Ref<Associated0>;
 }, dictionary2: {
@@ -241,7 +244,7 @@ function mapValue<C>(values: C, key: string, dictionary1: {
 }
 function narrowed<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: bigint, dictionary1: {
 	readonly tryFrom: (value: bigint, at?: Location) => Result<T, Associated0>;
 }, drop0?: (value: T) => void): Result<T, Associated0> {
@@ -249,7 +252,7 @@ function narrowed<
 }
 function widened<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: T, dictionary1: {
 	readonly tryInto: (value: T, at?: Location) => Result<number, Associated0>;
 }, drop0?: (value: T) => void): Option<number> {
@@ -543,7 +546,7 @@ export function default_(): Tally {
 }
 export function fromIter<
 	I,
-	Associated0
+	Associated0 = unknown
 >(iterable: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -579,7 +582,7 @@ export function fromIter<
 			let tally: Tally = impl4.default();
 			const s: Tally = tally;
 			live = false;
-			extend(s, iterable, dictionary1, drop0);
+			extend<I, Associated0>(s, iterable, dictionary1, drop0);
 			return tally;
 		} catch (thrown) {
 			unwound = true;
@@ -604,7 +607,7 @@ export function fromIter<
 }
 export function extend<
 	I,
-	Associated0
+	Associated0 = unknown
 >(self: Tally, iterable: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -697,7 +700,7 @@ export function default_2(): Letters {
 }
 export function extend2<
 	I,
-	Associated0
+	Associated0 = unknown
 >(self: Letters, iterable: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -1070,7 +1073,7 @@ function derefs(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Counter;
-	touchDeref(counter, impl2, impl1);
+	touchDeref<Counter, number[]>(counter, impl2, impl1);
 	let v4!: Arguments;
 	const args7: [number | bigint, number[]] = [bump<Counter>(counter, impl2, impl1), counter.hits] satisfies [number | bigint, number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -2545,7 +2548,7 @@ function errors(): undefined {
 	const args: [RustString[], RustString[], Option<RustString>] = [
 		chain<Failure>(chained, impl12, impl11, impl10),
 		chain<Plain>({} satisfies Plain, impl15, impl14, impl13),
-		Option.map(source(chained), pointed$[crate]_203599)
+		Option.map(source(chained), pointed$[crate]_252625)
 	] satisfies [RustString[], RustString[], Option<RustString>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt),
@@ -2663,7 +2666,7 @@ function errors(): undefined {
 	let v3!: Arguments;
 	const args5: [Option<RustString>] = [Option.map({ source: (value: Failure) => {
 		return impl12.source(value);
-	} }.source(boxedSource), pointed$[crate]_203685)] satisfies [Option<RustString>];
+	} }.source(boxedSource), pointed$[crate]_252711)] satisfies [Option<RustString>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["forwarded ", "\n"], args6, [{
 		arg: 0,
@@ -2704,7 +2707,7 @@ function errors(): undefined {
 				return { source: (value: Dyn<ErrorVtable>) => {
 					return value.vtable.Error.source(value.data);
 				} }.source(Dyn.unwrapRc(value));
-			} }.source(sharedSource), pointed$[crate]_203723)] satisfies [Option<RustString>];
+			} }.source(sharedSource), pointed$[crate]_252749)] satisfies [Option<RustString>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["shared ", "\n"], args8, [{
 				arg: 0,
@@ -2780,27 +2783,20 @@ function errors(): undefined {
 					...vt4,
 					Error: vt4,
 					Debug: ParseIntError.Debug,
-					Display: ParseIntError.Display
+					Display: ParseIntError.Display,
+					[Dyn.PLACED]: true
 				}
 			};
 			const dyn = error;
-			const debug: unknown = {
-				data: dyn.data,
-				layout: dyn.layout,
-				vtable: {
-					...dyn.vtable,
-					...dyn.vtable.Debug
-				}
-			};
+			const debug: unknown = Dyn.viewed(dyn, {
+				...dyn.vtable,
+				...dyn.vtable.Debug
+			});
 			const dyn2 = error;
-			const display: unknown = {
-				data: dyn2.data,
-				layout: dyn2.layout,
-				vtable: {
-					...dyn2.vtable,
-					...dyn2.vtable.Display
-				}
-			};
+			const display: unknown = Dyn.viewed(dyn2, {
+				...dyn2.vtable,
+				...dyn2.vtable.Display
+			});
 			let v6!: Arguments;
 			const args11: [unknown, unknown] = [debug, display] satisfies [unknown, unknown];
 			const args12: Argument[] = [Fmt.arg(args11[0], (Dyn.Debug as {
@@ -2863,7 +2859,8 @@ function errors(): undefined {
 						...vt5,
 						Error: vt5,
 						Debug: ParseIntError.Debug,
-						Display: ParseIntError.Display
+						Display: ParseIntError.Display,
+						[Dyn.PLACED]: true
 					}
 				};
 				let live = true;
@@ -2872,19 +2869,15 @@ function errors(): undefined {
 					try {
 						live = false;
 						const dyn3 = ownedError;
-						const ownedDebug: unknown = {
-							data: dyn3.data,
-							layout: dyn3.layout,
-							vtable: {
-								...dyn3.vtable,
-								...dyn3.vtable.Debug
-							}
-						};
+						const ownedDebug: Dyn<unknown> = Dyn.viewed(dyn3, {
+							...dyn3.vtable,
+							...dyn3.vtable.Debug
+						});
 						{
 							let unwound = false;
 							try {
 								let v7!: Arguments;
-								const args13: [unknown] = [ownedDebug] satisfies [unknown];
+								const args13: [Dyn<unknown>] = [ownedDebug] satisfies [Dyn<unknown>];
 								const args14: Argument[] = [Fmt.arg(args13[0], (Dyn.Debug as {
 									"fmt"(value: unknown, formatter: Formatter): unknown;
 								} & {
@@ -3031,7 +3024,21 @@ function errors(): undefined {
 					{
 						let unwound5 = false;
 						try {
-							const text: Dyn<ErrorVtable> = Dyn.textError("broken");
+							const text: Dyn<ErrorVtable> = Dyn.textError("broken", {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								name: "alloc::string::String",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
 							{
 								let unwound4 = false;
 								try {
@@ -3213,7 +3220,7 @@ export const impl4 = { default: () => {
 } };
 export const impl5 = { fromIter: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -3246,7 +3253,7 @@ export const impl5 = { fromIter: <
 } };
 export const impl6 = { extend: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: Tally | Ref<Tally>, arg1: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -3285,7 +3292,7 @@ export const impl8 = { default: () => {
 } };
 export const impl9 = { extend: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: Letters | Ref<Letters>, arg1: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -3334,27 +3341,42 @@ export const impl14 = { fmt: (arg0: Plain, arg1: Formatter) => {
 export const impl15 = { source: (value: Plain) => {
 	return null;
 } };
-const pointed$[crate]_203599: {
+const pointed$[crate]_252625: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:203599", pointed$[crate]_203599);
-const pointed$[crate]_203685: {
+Island.registerValue("[crate]:252625", pointed$[crate]_252625);
+const pointed$[crate]_252711: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:203685", pointed$[crate]_203685);
-const pointed$[crate]_203723: {
+Island.registerValue("[crate]:252711", pointed$[crate]_252711);
+const pointed$[crate]_252749: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_3, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:203723", pointed$[crate]_203723);
+Island.registerValue("[crate]:252749", pointed$[crate]_252749);
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

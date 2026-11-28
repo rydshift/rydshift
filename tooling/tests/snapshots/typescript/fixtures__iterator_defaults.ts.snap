@@ -1,0 +1,889 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwrapSome, unwinding, Option, Tuple, RefRecord, Iter, IterDebug, Location, OsStr } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, ArrayIter, UncountedIter, RepeatNIter, MapIter, ChainIter, RevIter, FlattenIter, FuseIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/iterator_defaults.rs", 29, 40);
+function dropGlue0<
+	I,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function made<T>(dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): T {
+	return dictionary1.default();
+}
+function stepped<
+	I,
+	Associated0 = unknown
+>(name: string, dictionary1: {
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly default: () => I;
+}, dictionary3: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary4: {
+	"fmt"(value: Associated0, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: I) => void): undefined {
+	let iterator: I = made<I>(dictionary2, drop0);
+	{
+		let unwound2 = false;
+		try {
+			const hint: [number | bigint, Option<number | bigint>] = IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(iterator, dictionary1)), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+			const first: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			{
+				let unwound = false;
+				try {
+					let v!: Arguments;
+					const args: [string, [number | bigint, Option<number | bigint>], Option<Associated0>, I] = [
+						name,
+						hint,
+						first,
+						iterator
+					] satisfies [string, [number | bigint, Option<number | bigint>], Option<Associated0>, I];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], Str.Display.fmt),
+						Fmt.arg(args[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+						Fmt.arg(args[2], Option.Debug(dictionary4).fmt),
+						Fmt.arg(args[3], dictionary3.fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"",
+						": ",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(first, dictionary1.Item_drop);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(first, dictionary1.Item_drop);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			}
+		}
+	}
+}
+function counted<
+	I,
+	Associated0 = unknown
+>(name: string, dictionary1: {
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly default: () => I;
+}, drop0?: (value: I) => void): undefined {
+	let v!: Arguments;
+	const args: [number | bigint, string] = [IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(made<I>(dictionary2, drop0), dictionary1, drop0), dictionary1.Item_drop, panicSite0)), name] satisfies [number | bigint, string];
+	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Owned = ArrayIter<number>;
+type Lent = ArrayIter<number>;
+export function main(): undefined {
+	stepped("chain", {
+		next: (iterator: ChainIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ChainIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, Iter.defaultChain<number>(Iter.Default<number>(), Iter.Default<number>()), IterDebug.chain({
+		...IterDebug.vecIntoIter<number>(U8.Debug),
+		trustedRandomAccess: true
+	}, {
+		...IterDebug.vecIntoIter<number>(U8.Debug),
+		trustedRandomAccess: true
+	}), U8.Debug);
+	stepped("rev", {
+		next: (iterator: RevIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RevIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}, Iter.defaultRev<number>(Iter.Default<number>()), IterDebug.rev({
+		...IterDebug.vecIntoIter<number>(U8.Debug),
+		trustedRandomAccess: true
+	}), U8.Debug);
+	stepped("fuse", {
+		next: (iterator: FuseIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FuseIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		}
+	}, Iter.defaultFuseFused<number>(Iter.Default<number>()), {
+		...IterDebug.fuse({
+			...IterDebug.vecIntoIter<number>(U8.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	}, U8.Debug);
+	stepped("fuse of a chain", {
+		next: (iterator: FuseIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FuseIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
+		}
+	}, Iter.defaultFuseFused<number>(Iter.defaultChain<number>(Iter.Default<number>(), Iter.Default<number>())), IterDebug.fuse(IterDebug.chain({
+		...IterDebug.vecIntoIter<number>(U8.Debug),
+		trustedRandomAccess: true
+	}, IterDebug.empty)), U8.Debug);
+	stepped("enumerate", {
+		next: (iterator: MapIter<[number, number], [number | bigint, number]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<[number, number], [number | bigint, number]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
+		}
+	}, Iter.defaultCrossedEnumerate<number>(Iter.Default<number>()), {
+		...IterDebug.crossed(IterDebug.enumerate({
+			...IterDebug.sliceIter<number>(U8.Debug),
+			trustedRandomAccess: true
+		})),
+		trustedRandomAccess: true
+	}, Tuple.Debug<[number | bigint, number]>([Usize.Debug, U8.Debug]));
+	stepped("copied", {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
+		}
+	}, Iter.defaultCopied<number>(Iter.Default<number>()), {
+		...IterDebug.copied({
+			...IterDebug.sliceIter<number>(U8.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	}, U8.Debug);
+	stepped("cloned", {
+		next: (iterator: MapIter<RustString, RustString>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<RustString, RustString>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+				return IntegerCrossing.wideHybrid(crossed19);
+			}, (crossed20) => {
+				return Option.map(crossed20, (crossed21) => {
+					return IntegerCrossing.wideHybrid(crossed21);
+				});
+			});
+		}
+	}, Iter.defaultCloned<RustString>(Iter.Default<RustString>(), RustString.Clone), {
+		...IterDebug.cloned({
+			...IterDebug.sliceIter<RustString>(RustString.Debug),
+			trustedRandomAccess: true
+		}),
+		trustedRandomAccess: true
+	}, RustString.Debug);
+	stepped("flatten", {
+		next: (iterator: FlattenIter<number[], number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlattenIter<number[], number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+				return IntegerCrossing.wideHybrid(crossed22);
+			}, (crossed23) => {
+				return Option.map(crossed23, (crossed24) => {
+					return IntegerCrossing.wideHybrid(crossed24);
+				});
+			});
+		}
+	}, Iter.defaultFlatten<number[], number>(Iter.Default<number[]>(), "keeps"), IterDebug.flatten<number[], number>(IterDebug.vecIntoIter<number[]>(Vec.Debug(U8.Debug)), {
+		...IterDebug.vecIntoIter<number>(U8.Debug),
+		trustedRandomAccess: true
+	}), U8.Debug);
+	stepped("flatten of options", {
+		next: (iterator: FlattenIter<Option<number>, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: FlattenIter<Option<number>, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+				return IntegerCrossing.wideHybrid(crossed25);
+			}, (crossed26) => {
+				return Option.map(crossed26, (crossed27) => {
+					return IntegerCrossing.wideHybrid(crossed27);
+				});
+			});
+		}
+	}, Iter.defaultFlattenInto<Option<number>, number>(Iter.Default<Option<number>>(), "keeps", Option.iter, { kind: "atMostOne" }), IterDebug.flatten<Option<number>, number>({
+		...IterDebug.vecIntoIter<Option<number>>(Option.Debug(U8.Debug)),
+		trustedRandomAccess: true
+	}, IterDebug.optionIntoIter<number>(U8.Debug)), U8.Debug);
+	stepped("repeat_n", {
+		next: (iterator: RepeatNIter<RustString>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RepeatNIter<RustString>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+				return IntegerCrossing.wideHybrid(crossed28);
+			}, (crossed29) => {
+				return Option.map(crossed29, (crossed30) => {
+					return IntegerCrossing.wideHybrid(crossed30);
+				});
+			});
+		}
+	}, Iter.defaultRepeatN<RustString>(), IterDebug.repeatN<RustString>(RustString.Debug), RustString.Debug);
+	stepped("array", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed31) => {
+				return IntegerCrossing.wideHybrid(crossed31);
+			}, (crossed32) => {
+				return Option.map(crossed32, (crossed33) => {
+					return IntegerCrossing.wideHybrid(crossed33);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>(), {
+		...IterDebug.arrayIntoIter<number>(U8.Debug),
+		trustedRandomAccess: true
+	}, U8.Debug);
+	stepped("deque", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed34) => {
+				return IntegerCrossing.wideHybrid(crossed34);
+			}, (crossed35) => {
+				return Option.map(crossed35, (crossed36) => {
+					return IntegerCrossing.wideHybrid(crossed36);
+				});
+			});
+		}
+	}, Iter.defaultDeque<number>("Iter"), {
+		...IterDebug.dequeIter(U8.Debug),
+		trustedRandomAccess: true
+	}, U8.Debug);
+	stepped("deque mut", {
+		next: (iterator: ArrayIter<Ref<number>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Ref<number>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed37) => {
+				return IntegerCrossing.wideHybrid(crossed37);
+			}, (crossed38) => {
+				return Option.map(crossed38, (crossed39) => {
+					return IntegerCrossing.wideHybrid(crossed39);
+				});
+			});
+		}
+	}, Iter.defaultDeque<Ref<number>>("IterMut"), {
+		...IterDebug.dequeIterMut(U8.Debug),
+		trustedRandomAccess: true
+	}, RefRecord.fmt(U8.Debug));
+	stepped("list", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed40) => {
+				return IntegerCrossing.wideHybrid(crossed40);
+			}, (crossed41) => {
+				return Option.map(crossed41, (crossed42) => {
+					return IntegerCrossing.wideHybrid(crossed42);
+				});
+			});
+		}
+	}, Iter.defaultList<number>("Iter"), IterDebug.listIter(U8.Debug), U8.Debug);
+	stepped("list into", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed43) => {
+				return IntegerCrossing.wideHybrid(crossed43);
+			}, (crossed44) => {
+				return Option.map(crossed44, (crossed45) => {
+					return IntegerCrossing.wideHybrid(crossed45);
+				});
+			});
+		}
+	}, Iter.defaultList<number>("IntoIter"), IterDebug.listIter(U8.Debug), U8.Debug);
+	stepped("heap", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed46) => {
+				return IntegerCrossing.wideHybrid(crossed46);
+			}, (crossed47) => {
+				return Option.map(crossed47, (crossed48) => {
+					return IntegerCrossing.wideHybrid(crossed48);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>(), IterDebug.sliceIter<number>(U8.Debug), U8.Debug);
+	stepped("heap into", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed49) => {
+				return IntegerCrossing.wideHybrid(crossed49);
+			}, (crossed50) => {
+				return Option.map(crossed50, (crossed51) => {
+					return IntegerCrossing.wideHybrid(crossed51);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>(), IterDebug.vecIntoIter<number>(U8.Debug), U8.Debug);
+	stepped("tree", {
+		next: (iterator: ArrayIter<[number, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed52) => {
+				return IntegerCrossing.wideHybrid(crossed52);
+			}, (crossed53) => {
+				return Option.map(crossed53, (crossed54) => {
+					return IntegerCrossing.wideHybrid(crossed54);
+				});
+			});
+		}
+	}, Iter.defaultListed<[number, string]>(), IterDebug.entries(U8.Debug, Char.Debug), Tuple.Debug<[number, string]>([U8.Debug, Char.Debug]));
+	stepped("tree range", {
+		next: (iterator: UncountedIter<[number, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<[number, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed55) => {
+				return IntegerCrossing.wideHybrid(crossed55);
+			}, (crossed56) => {
+				return Option.map(crossed56, (crossed57) => {
+					return IntegerCrossing.wideHybrid(crossed57);
+				});
+			});
+		}
+	}, Iter.defaultRanged<[number, string]>(), IterDebug.entries(U8.Debug, Char.Debug), Tuple.Debug<[number, string]>([U8.Debug, Char.Debug]));
+	stepped("tree into", {
+		next: (iterator: ArrayIter<[number, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed58) => {
+				return IntegerCrossing.wideHybrid(crossed58);
+			}, (crossed59) => {
+				return Option.map(crossed59, (crossed60) => {
+					return IntegerCrossing.wideHybrid(crossed60);
+				});
+			});
+		}
+	}, Iter.defaultListed<[number, string]>(), IterDebug.entries(U8.Debug, Char.Debug), Tuple.Debug<[number, string]>([U8.Debug, Char.Debug]));
+	stepped("tree keys", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed61) => {
+				return IntegerCrossing.wideHybrid(crossed61);
+			}, (crossed62) => {
+				return Option.map(crossed62, (crossed63) => {
+					return IntegerCrossing.wideHybrid(crossed63);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>(), IterDebug.listed(U8.Debug), U8.Debug);
+	stepped("tree values", {
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed64) => {
+				return IntegerCrossing.wideHybrid(crossed64);
+			}, (crossed65) => {
+				return Option.map(crossed65, (crossed66) => {
+					return IntegerCrossing.wideHybrid(crossed66);
+				});
+			});
+		}
+	}, Iter.defaultListed<string>(), IterDebug.listed(Char.Debug), Char.Debug);
+	stepped("tree into keys", {
+		next: (iterator: Iter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed67) => {
+				return IntegerCrossing.wideHybrid(crossed67);
+			}, (crossed68) => {
+				return Option.map(crossed68, (crossed69) => {
+					return IntegerCrossing.wideHybrid(crossed69);
+				});
+			});
+		}
+	}, Iter.defaultIntoKeys<number, string>(), IterDebug.halfListed(U8.Debug), U8.Debug);
+	stepped("tree into values", {
+		next: (iterator: Iter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed70) => {
+				return IntegerCrossing.wideHybrid(crossed70);
+			}, (crossed71) => {
+				return Option.map(crossed71, (crossed72) => {
+					return IntegerCrossing.wideHybrid(crossed72);
+				});
+			});
+		}
+	}, Iter.defaultIntoValues<number, string>(), IterDebug.halfListed(Char.Debug), Char.Debug);
+	stepped("tree set", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed73) => {
+				return IntegerCrossing.wideHybrid(crossed73);
+			}, (crossed74) => {
+				return Option.map(crossed74, (crossed75) => {
+					return IntegerCrossing.wideHybrid(crossed75);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>(), IterDebug.sliceIter<number>(U8.Debug), U8.Debug);
+	stepped("tree set range", {
+		next: (iterator: UncountedIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: UncountedIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed76) => {
+				return IntegerCrossing.wideHybrid(crossed76);
+			}, (crossed77) => {
+				return Option.map(crossed77, (crossed78) => {
+					return IntegerCrossing.wideHybrid(crossed78);
+				});
+			});
+		}
+	}, Iter.defaultRanged<number>(), IterDebug.setRange(U8.Debug), U8.Debug);
+	stepped("tree set into", {
+		next: (iterator: Iter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed79) => {
+				return IntegerCrossing.wideHybrid(crossed79);
+			}, (crossed80) => {
+				return Option.map(crossed80, (crossed81) => {
+					return IntegerCrossing.wideHybrid(crossed81);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>(), IterDebug.setIntoIter(U8.Debug), U8.Debug);
+	counted("tree mut", {
+		next: (iterator: ArrayIter<[number, Ref<string>]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, Ref<string>]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed82) => {
+				return IntegerCrossing.wideHybrid(crossed82);
+			}, (crossed83) => {
+				return Option.map(crossed83, (crossed84) => {
+					return IntegerCrossing.wideHybrid(crossed84);
+				});
+			});
+		}
+	}, Iter.defaultListed<[number, Ref<string>]>());
+	counted("tree values mut", {
+		next: (iterator: ArrayIter<Ref<string>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Ref<string>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed85) => {
+				return IntegerCrossing.wideHybrid(crossed85);
+			}, (crossed86) => {
+				return Option.map(crossed86, (crossed87) => {
+					return IntegerCrossing.wideHybrid(crossed87);
+				});
+			});
+		}
+	}, Iter.defaultListed<Ref<string>>());
+	counted("tree range mut", {
+		next: (iterator: ArrayIter<[number, Ref<string>]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, Ref<string>]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed88) => {
+				return IntegerCrossing.wideHybrid(crossed88);
+			}, (crossed89) => {
+				return Option.map(crossed89, (crossed90) => {
+					return IntegerCrossing.wideHybrid(crossed90);
+				});
+			});
+		}
+	}, Iter.defaultRanged<[number, Ref<string>]>());
+	counted("hash", {
+		next: (iterator: ArrayIter<[number, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed91) => {
+				return IntegerCrossing.wideHybrid(crossed91);
+			}, (crossed92) => {
+				return Option.map(crossed92, (crossed93) => {
+					return IntegerCrossing.wideHybrid(crossed93);
+				});
+			});
+		}
+	}, Iter.defaultListed<[number, string]>());
+	counted("hash mut", {
+		next: (iterator: ArrayIter<[number, Ref<string>]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, Ref<string>]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed94) => {
+				return IntegerCrossing.wideHybrid(crossed94);
+			}, (crossed95) => {
+				return Option.map(crossed95, (crossed96) => {
+					return IntegerCrossing.wideHybrid(crossed96);
+				});
+			});
+		}
+	}, Iter.defaultListed<[number, Ref<string>]>());
+	counted("hash into", {
+		next: (iterator: ArrayIter<[number, string]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<[number, string]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed97) => {
+				return IntegerCrossing.wideHybrid(crossed97);
+			}, (crossed98) => {
+				return Option.map(crossed98, (crossed99) => {
+					return IntegerCrossing.wideHybrid(crossed99);
+				});
+			});
+		}
+	}, Iter.defaultListed<[number, string]>());
+	counted("hash keys", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed100) => {
+				return IntegerCrossing.wideHybrid(crossed100);
+			}, (crossed101) => {
+				return Option.map(crossed101, (crossed102) => {
+					return IntegerCrossing.wideHybrid(crossed102);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>());
+	counted("hash values", {
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed103) => {
+				return IntegerCrossing.wideHybrid(crossed103);
+			}, (crossed104) => {
+				return Option.map(crossed104, (crossed105) => {
+					return IntegerCrossing.wideHybrid(crossed105);
+				});
+			});
+		}
+	}, Iter.defaultListed<string>());
+	counted("hash values mut", {
+		next: (iterator: ArrayIter<Ref<string>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Ref<string>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed106) => {
+				return IntegerCrossing.wideHybrid(crossed106);
+			}, (crossed107) => {
+				return Option.map(crossed107, (crossed108) => {
+					return IntegerCrossing.wideHybrid(crossed108);
+				});
+			});
+		}
+	}, Iter.defaultListed<Ref<string>>());
+	counted("hash into keys", {
+		next: (iterator: Iter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed109) => {
+				return IntegerCrossing.wideHybrid(crossed109);
+			}, (crossed110) => {
+				return Option.map(crossed110, (crossed111) => {
+					return IntegerCrossing.wideHybrid(crossed111);
+				});
+			});
+		}
+	}, Iter.defaultIntoKeys<number, string>());
+	counted("hash into values", {
+		next: (iterator: Iter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed112) => {
+				return IntegerCrossing.wideHybrid(crossed112);
+			}, (crossed113) => {
+				return Option.map(crossed113, (crossed114) => {
+					return IntegerCrossing.wideHybrid(crossed114);
+				});
+			});
+		}
+	}, Iter.defaultIntoValues<number, string>());
+	counted("hash set", {
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed115) => {
+				return IntegerCrossing.wideHybrid(crossed115);
+			}, (crossed116) => {
+				return Option.map(crossed116, (crossed117) => {
+					return IntegerCrossing.wideHybrid(crossed117);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>());
+	counted("hash set into", {
+		next: (iterator: Iter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: Iter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed118) => {
+				return IntegerCrossing.wideHybrid(crossed118);
+			}, (crossed119) => {
+				return Option.map(crossed119, (crossed120) => {
+					return IntegerCrossing.wideHybrid(crossed120);
+				});
+			});
+		}
+	}, Iter.defaultListed<number>());
+	counted("list mut", {
+		next: (iterator: ArrayIter<Ref<number>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Ref<number>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed121) => {
+				return IntegerCrossing.wideHybrid(crossed121);
+			}, (crossed122) => {
+				return Option.map(crossed122, (crossed123) => {
+					return IntegerCrossing.wideHybrid(crossed123);
+				});
+			});
+		}
+	}, Iter.defaultList<Ref<number>>("IterMut"));
+	const text: number[] = made<number[]>(OsStr.Default);
+	let v!: Arguments;
+	const args: [boolean, number[]] = [OsStr.isEmpty(text), text] satisfies [boolean, number[]];
+	const args2: Argument[] = [Fmt.arg(args[1], OsStr.Debug.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

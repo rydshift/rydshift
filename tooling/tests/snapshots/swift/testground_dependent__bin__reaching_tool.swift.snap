@@ -12,9 +12,10 @@ public enum crate {
             var value: RydshiftMirror.Arguments
             let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try fixtures_dependency_base_0_1_0_[crate].crate.Counter.bump(&counter))
             let value_1: Swift.UInt32 = args._0
-            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
-            })]
+            }
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("binary "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
             try RydshiftMirror.Io.print(value)
         }
@@ -28,8 +29,9 @@ public enum crate {
 enum RydshiftMain {
     public static func main() -> () {
         RydshiftMirror.StdLocations.set(crate._stdLocations)
-        RydshiftMirror.Process.runReporting({ () throws(RydshiftMirror.Panic) -> () in
+        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
             return try crate.main()
-        }, RydshiftMirror.Process.reportUnit)
+        }
+        RydshiftMirror.Process.runReporting(called_closure_0, RydshiftMirror.Process.reportUnit)
     }
 }

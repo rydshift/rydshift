@@ -4,7 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout, Remade } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite0 = Location.at("fixtures/src/closure_captures.rs", 32, 51);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 function dropGlue0(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
 }
@@ -87,7 +90,7 @@ const Bus = {
 			const listener: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"] = item;
-			listener(value, Location.std().library.fnCall, Location.std().library.fnCall);
+			listener(value, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 		}
 		return;
 	}
@@ -130,7 +133,7 @@ export function main(): undefined {
 							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((value: number): undefined => {
-									return Cell.set(listenerTotal2.value, I32.Add.add(Cell.get(listenerTotal2.value), value, panicSite0));
+									return Cell.set(listenerTotal2.value, I32.add(Cell.get(listenerTotal2.value), value, panicSite0));
 								}, (): void => {
 									if (owned) {
 										dropGlue0(listenerTotal2);
@@ -138,7 +141,7 @@ export function main(): undefined {
 								}), (): Remade<{
 									"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 								}["call"]> => {
-									const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([listenerTotal2]);
+									const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0], Location.stdAt(stdSite1)).clone([listenerTotal2]);
 									return make(made[0]);
 								});
 							};
@@ -501,7 +504,7 @@ export function main(): undefined {
 																									{
 																										let unwound5 = false;
 																										try {
-																											v10 = once5(Location.std().library.fnOnceCallOnce, Location.std().library.fnOnceCallOnce);
+																											v10 = once5(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 																										} catch (thrown5) {
 																											unwound5 = true;
 																											unwinding(thrown5, () => {

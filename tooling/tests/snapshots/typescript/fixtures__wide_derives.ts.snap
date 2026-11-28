@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, Isize, U8, U16, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
+import { I8, I16, I32, Isize, U8, U16, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
 export type Celsius = {
 	0: number;
@@ -64,7 +64,8 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = U8.Debug;
@@ -82,7 +83,8 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = impl0;
@@ -121,7 +123,8 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt4,
-			Debug: vt4
+			Debug: vt4,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt5 = Vec.Debug(U16.Debug);
@@ -176,7 +179,8 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt6,
-			Debug: vt6
+			Debug: vt6,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt7 = Bool.Debug;
@@ -206,7 +210,8 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt7,
-				Debug: vt7
+				Debug: vt7,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];
@@ -235,7 +240,8 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = I16.Debug;
@@ -253,7 +259,8 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = Char.Debug;
@@ -278,7 +285,8 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt3,
-			Debug: vt3
+			Debug: vt3,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt4 = Str.Debug;
@@ -304,7 +312,8 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt4,
-			Debug: vt4
+			Debug: vt4,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt5 = Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]);
@@ -325,7 +334,8 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt5,
-			Debug: vt5
+			Debug: vt5,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt6 = Vec.Debug(U8.Debug);
@@ -354,7 +364,8 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt6,
-				Debug: vt6
+				Debug: vt6,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];
@@ -421,7 +432,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt,
-				Debug: vt
+				Debug: vt,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt2 = U8.Debug;
@@ -439,7 +451,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt2,
-				Debug: vt2
+				Debug: vt2,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt3 = U16.Debug;
@@ -458,7 +471,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt3,
-				Debug: vt3
+				Debug: vt3,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt4 = F32.Debug;
@@ -478,7 +492,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt4,
-				Debug: vt4
+				Debug: vt4,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt5 = Vec.Debug(I8.Debug);
@@ -534,7 +549,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				},
 				vtable: {
 					...vt6,
-					Debug: vt6
+					Debug: vt6,
+					[Dyn.PLACED]: true
 				}
 			}
 		] satisfies unknown[];
@@ -562,7 +578,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt7,
-				Debug: vt7
+				Debug: vt7,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt8 = U8.Debug;
@@ -580,7 +597,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt8,
-				Debug: vt8
+				Debug: vt8,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt9 = U8.Debug;
@@ -599,7 +617,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt9,
-				Debug: vt9
+				Debug: vt9,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt10 = U8.Debug;
@@ -619,7 +638,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt10,
-				Debug: vt10
+				Debug: vt10,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt11 = U8.Debug;
@@ -640,7 +660,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt11,
-				Debug: vt11
+				Debug: vt11,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt12 = impl0;
@@ -669,7 +690,8 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				},
 				vtable: {
 					...vt12,
-					Debug: vt12
+					Debug: vt12,
+					[Dyn.PLACED]: true
 				}
 			}
 		] satisfies unknown[];
@@ -704,7 +726,8 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		layout: layout0,
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = dictionary1;
@@ -714,7 +737,8 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		layout: layout0,
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = Option.Debug(dictionary1);
@@ -735,7 +759,8 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		}),
 		vtable: {
 			...vt3,
-			Debug: vt3
+			Debug: vt3,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt4 = Vec.Debug(dictionary1);
@@ -781,7 +806,8 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		}]),
 		vtable: {
 			...vt5,
-			Debug: vt5
+			Debug: vt5,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt6 = U8.Debug;
@@ -810,7 +836,8 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 			},
 			vtable: {
 				...vt6,
-				Debug: vt6
+				Debug: vt6,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];

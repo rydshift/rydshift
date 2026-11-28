@@ -10,8 +10,11 @@ const panicSite2 = Location.at("fixtures/src/type_id_traits.rs", 130, 47);
 const panicSite3 = Location.at("fixtures/src/type_id_traits.rs", 131, 49);
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -24,6 +27,7 @@ function dropGlue1(value: Option<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value !== null) {
 		Dyn.drop(value);
@@ -35,6 +39,7 @@ export type Wrapped<T> = {
 };
 function identityOf<T>(_value: T, dictionary1: {
 	readonly typeId: string;
+	readonly typeIdOf?: ((value: T) => string) | undefined;
 }, drop0?: (value: T) => void): string {
 	return dictionary1.typeId;
 }
@@ -123,6 +128,7 @@ function holdsBoxed<T>(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, layout0: SortLayout, drop0?: (value: T) => void): boolean {
 	const object_: Dyn<{
 		readonly typeId: string;
@@ -133,6 +139,7 @@ function holdsBoxed<T>(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = value;
 	const identity = Layouts.identityOf(Layouts.identified(Layouts.laid({
 		size: 8,
@@ -368,6 +375,7 @@ function generic(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: 3,
 		layout: {
@@ -387,7 +395,8 @@ function generic(): undefined {
 		},
 		vtable: {
 			...vt,
-			Any: vt
+			Any: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	{
@@ -804,11 +813,42 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>> = Result.err(Unwind.catchUnwind((): never => {
 		panicArguments(Fmt.compose(["plain"], [], []), panicSite2);
 	}, {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	}));
 	let live = true;
 	{
@@ -823,11 +863,42 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>> = Result.err(Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite3);
 			}, {
 				literal: "[identity]",
-				formatted: "[identity]"
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
 			}));
 			let live2 = true;
 			{
@@ -843,6 +914,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>> = literal;
 					live2 = false;
 					const iterator: FlattenIter<Option<Dyn<{
@@ -854,6 +926,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>>, Dyn<{
 						readonly typeId: string;
 					} & {
@@ -863,6 +936,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>> = Iter.flattenInto<Option<Dyn<{
 						readonly typeId: string;
 					} & {
@@ -872,6 +946,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>>, Dyn<{
 						readonly typeId: string;
 					} & {
@@ -881,6 +956,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>>(Vec.intoIter<Option<Dyn<{
 						readonly typeId: string;
 					} & {
@@ -890,6 +966,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>>>([s, formatted] satisfies Option<Dyn<{
 						readonly typeId: string;
 					} & {
@@ -899,6 +976,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>>[], dropGlue1), "keeps", Option.iter, { kind: "atMostOne" });
 					{
 						let unwound2 = false;
@@ -913,6 +991,7 @@ export function main(): undefined {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}> = item6;
 								{
 									let unwound = false;

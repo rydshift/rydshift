@@ -20,6 +20,7 @@ function dropGlue0(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -38,6 +39,7 @@ function dropGlue1(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -137,7 +139,7 @@ type Table = {
 export function get(self: Table, key: number): RustString {
 	let v!: RustString;
 	let v2!: Arguments;
-	const args: [number] = [U32.Add.add(key, self.offset, panicSite0)] satisfies [number];
+	const args: [number] = [U32.add(key, self.offset, panicSite0)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["row ", ""], args2, [{
 		arg: 0,
@@ -166,6 +168,7 @@ function wide(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): bigint {
 	const dyn: Dyn<{
 		"convert"(arg0: unknown): bigint;
@@ -180,6 +183,7 @@ function wide(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
 	return dyn.vtable.convert(dyn.data);
 }
@@ -196,6 +200,7 @@ function narrow(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	{
 		let unwound = false;
@@ -213,6 +218,7 @@ function narrow(value: Dyn<{
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(value);
 			return dyn.vtable.convert(dyn.data);
 		} catch (thrown) {
@@ -237,12 +243,12 @@ function through<C>(value: C, dictionary1: DynBound<C, {
 	"name"(arg0: C): RustString;
 	"pair"(arg0: C): [bigint, bigint];
 }>, drop0?: (value: C) => void): bigint {
-	return U64.Add.add(dictionary1.convert(value), 1n, panicSite1);
+	return U64.add(dictionary1.convert(value), 1n, panicSite1);
 }
 function lookup<
 	K,
 	T,
-	Associated0
+	Associated0 = unknown
 >(table: T, key: K, dictionary2: {
 	readonly clone: (value: K) => K;
 }, dictionary3: {
@@ -337,6 +343,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {} satisfies Seven,
 		layout: {
@@ -366,6 +373,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -418,6 +426,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"convert"(arg0: unknown): bigint;
 		"name"(arg0: unknown): RustString;
@@ -431,6 +440,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -463,6 +473,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = item;
 				let v3!: Arguments;
 				const dyn: Dyn<{
@@ -478,6 +489,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
 				const s3: RustString = dyn.vtable.name(dyn.data);
 				const dyn2: Dyn<{
@@ -493,6 +505,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
 				const s4: RustString = s3;
 				const s5: bigint = dyn2.vtable.convert(dyn2.data);
@@ -509,6 +522,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
 				const args5: [RustString, bigint, [bigint, bigint]] = [
 					s4,
@@ -576,6 +590,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: seven,
 				layout: {
@@ -606,6 +621,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
 			const s6: RustString = dyn4.vtable.name(dyn4.data);
 			const dyn5: Dyn<{
@@ -621,6 +637,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
 			const s7: RustString = s6;
 			const s8: number = dyn5.vtable.convert(dyn5.data);
@@ -637,6 +654,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
 			const args7: [RustString, number, [number, number]] = [
 				s7,
@@ -703,6 +721,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>>(Vec.index(objects, 0, panicSite2), {
 				convert: (arg0: Dyn<{
 					"convert"(arg0: unknown): bigint;
@@ -717,6 +736,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>): bigint => {
 					return arg0.vtable.convert(arg0.data);
 				},
@@ -733,6 +753,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>): RustString => {
 					return arg0.vtable.name(arg0.data);
 				},
@@ -749,6 +770,7 @@ export function main(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>): [bigint, bigint] => {
 					return arg0.vtable.pair(arg0.data);
 				}
@@ -765,6 +787,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
 			})] satisfies [bigint];
@@ -796,6 +819,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: { 0: "a" } satisfies Label,
 				layout: {
@@ -831,6 +855,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live2 = true;
 			{
@@ -889,6 +914,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = Vec.made([held2, s9] satisfies Dyn<{
 				"convert"(arg0: unknown): RustString;
 				"name"(arg0: unknown): RustString;
@@ -902,6 +928,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -934,6 +961,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = item3;
 						const dyn7: Dyn<{
 							"convert"(arg0: unknown): RustString;
@@ -948,6 +976,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(label);
 						let first!: RustString;
 						let second!: RustString;
@@ -967,6 +996,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(label);
 						const args11: [RustString, RustString, RustString] = [
 							dyn8.vtable.convert(dyn8.data),
@@ -1030,6 +1060,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: { offset: 10 } satisfies Table,
 						layout: {
@@ -1059,6 +1090,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(table);
 							const args13: [RustString] = [dyn9.vtable.get(dyn9.data, 1)] satisfies [RustString];
 							const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1084,6 +1116,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, RustString>(table, 5, U32.Clone, U32.Clone, { get: (arg0: Dyn<{
 								"get"(arg0: unknown, arg1: number): RustString;
 							} & {
@@ -1093,6 +1126,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, arg1: number): RustString => {
 								return arg0.vtable.get(arg0.data, arg1);
 							} }, (value: Dyn<{
@@ -1104,6 +1138,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>): void => {
 								Dyn.drop(value);
 							})] satisfies [RustString];

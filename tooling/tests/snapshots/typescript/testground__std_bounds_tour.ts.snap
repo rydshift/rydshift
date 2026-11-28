@@ -75,6 +75,7 @@ function shared<T>(value: T, dictionary3: {
 }
 function named<T>(value: T, dictionary1: {
 	readonly typeId: string;
+	readonly typeIdOf?: ((value: T) => string) | undefined;
 }, dictionary2: {
 	"fmt"(value: T, formatter: Formatter): unknown;
 }, drop0?: (value: T) => void): RustString {
@@ -492,7 +493,7 @@ function text<T>(value: T, dictionary1: {
 }
 function owned<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: T, dictionary1: ({
 	readonly toOwned: (value: T) => Associated0;
 } & {
@@ -654,8 +655,52 @@ export function default_(): DefaultBomb {
 	if (index === 2) {
 		Unwind.panicAny("default failed", "[identity]", {
 			literal: "[identity]",
-			formatted: "[identity]"
-		}, panicSite5);
+			formatted: "[identity]",
+			literalLayout: {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			formattedLayout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}
+		}, panicSite5, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
 	}
 	return { 0: index } satisfies DefaultBomb;
 }
@@ -2293,7 +2338,7 @@ function owners(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_205952), void 0, {
+	const args9: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_254978), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2434,9 +2479,9 @@ export const impl24 = {
 export const impl25 = { asRef: (arg0: Name) => {
 	return asRef(arg0);
 } };
-const pointed$[crate]_205952: {
+const pointed$[crate]_254978: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: string): RustString => {
 	return RustString.toString(argument0_, Str.Display);
 };
-Island.registerValue("[crate]:205952", pointed$[crate]_205952);
+Island.registerValue("[crate]:254978", pointed$[crate]_254978);

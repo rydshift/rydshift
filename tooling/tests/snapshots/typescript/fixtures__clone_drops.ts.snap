@@ -7,6 +7,7 @@ import type { Arguments, Argument, Ref, ArrayIter, StepByIter } from "@rydshift/
 const panicSite0 = Location.at("fixtures/src/clone_drops.rs", 15, 13);
 const panicSite1 = Location.at("fixtures/src/clone_drops.rs", 18, 15);
 const panicSite2 = Location.at("fixtures/src/clone_drops.rs", 23, 11);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite3 = Location.at("fixtures/src/clone_drops.rs", 65, 36);
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -43,10 +44,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 export function clone(self: Noisy): Noisy {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		panicArguments(Fmt.compose(["no clone of 0"], [], []), panicSite0);
 	}
 	let v!: Arguments;
@@ -64,7 +62,7 @@ export function clone(self: Noisy): Noisy {
 		debugHex: null
 	}]);
 	print(v);
-	return { 0: U32.Add.add(self[0], 100, panicSite1) } satisfies Noisy;
+	return { 0: U32.add(self[0], 100, panicSite1) } satisfies Noisy;
 }
 function duplicate<Value>(value: Value, dictionary1: {
 	readonly clone: (value: Value, at?: Location) => Value;
@@ -112,7 +110,7 @@ export function main(): undefined {
 	{
 		let unwound10 = false;
 		try {
-			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0, Location.std().collections.vecCloneElement).clone(original);
+			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)).clone(original);
 			let live3 = true;
 			{
 				let unwound9 = false;
@@ -132,7 +130,7 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					const generic: Noisy[] = duplicate<Noisy[]>(original, Vec.Clone(impl1, dropGlue0, Location.std().collections.vecCloneElement), dropGlue1);
+					const generic: Noisy[] = duplicate<Noisy[]>(original, Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)), dropGlue1);
 					let live4 = true;
 					{
 						let unwound8 = false;
@@ -480,7 +478,7 @@ export function panicCaseVecClone(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0, Location.std().collections.vecCloneElement).clone(original);
+			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)).clone(original);
 			{
 				let unwound3 = false;
 				try {
@@ -593,7 +591,7 @@ export function panicCaseGenericVecClone(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			const _copied: Noisy[] = duplicate<Noisy[]>(original, Vec.Clone(impl1, dropGlue0, Location.std().collections.vecCloneElement), dropGlue1);
+			const _copied: Noisy[] = duplicate<Noisy[]>(original, Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)), dropGlue1);
 			{
 				let unwound3 = false;
 				try {

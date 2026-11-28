@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Range, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/temporary_scopes.rs", 19, 14);
 const panicSite1 = Location.at("fixtures/src/temporary_scopes.rs", 20, 15);
@@ -116,7 +116,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 			try {
 				const t3: BorrowRef<number[]> = RefCell.borrow(items, panicSite2);
 				tmp3 = t3;
-				v2 = Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t3.v)), 3);
+				v2 = IntegerCrossing.wideHybrid(Vec.len(t3.v)) < 3;
 			} catch (thrown3) {
 				unwound3 = true;
 				unwinding(thrown3, () => {
@@ -141,7 +141,7 @@ function conditionThenMutate(items: RefCell<number[]>): undefined {
 				try {
 					const t4: BorrowRef<number[]> = RefCell.borrow(items, panicSite3);
 					tmp4 = t4;
-					v3 = I32.Add.add(I32.cast(IntegerCrossing.wideHybrid(Vec.len(t4.v)), "usize"), 1, panicSite4);
+					v3 = I32.add(I32.cast(IntegerCrossing.wideHybrid(Vec.len(t4.v)), "usize"), 1, panicSite4);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -283,7 +283,7 @@ function earlyReturn(cache: RefCell<HashMap<RustString, number, RandomState>>, k
 				debugHex: null
 			}]);
 			v2 = RustString.format(v3);
-			HashMap.insert(s, v2, I32.Add.add(found, 1, panicSite9));
+			HashMap.insert(s, v2, I32.add(found, 1, panicSite9));
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -572,7 +572,7 @@ function dropOrder(): number {
 				try {
 					const t: Noisy = { 0: "temporary" } satisfies Noisy;
 					tmp = t;
-					v = I32.Add.add(Noisy.value(t), Noisy.value(kept), panicSite18);
+					v = I32.add(Noisy.value(t), Noisy.value(kept), panicSite18);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -598,7 +598,7 @@ function dropOrder(): number {
 				try {
 					const t2: Noisy = { 0: "condition" } satisfies Noisy;
 					tmp2 = t2;
-					v2 = Cmp.gt(I32.PartialOrd, Noisy.value(t2), 3);
+					v2 = Noisy.value(t2) > 3;
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -648,10 +648,10 @@ function dropOrder(): number {
 			{
 				let unwound4 = false;
 				try {
-					const s: number = I32.Add.add(total, tail, panicSite19);
+					const s: number = I32.add(total, tail, panicSite19);
 					const t4: Noisy = { 0: "returned" } satisfies Noisy;
 					tmp4 = t4;
-					return I32.Add.add(s, Noisy.value(t4), panicSite19);
+					return I32.add(s, Noisy.value(t4), panicSite19);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -692,7 +692,7 @@ function breakWithTemporary(items: RefCell<number[]>): number | bigint {
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(items, panicSite21);
 				tmp = t;
-				v = Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t.v)), 4);
+				v = IntegerCrossing.wideHybrid(Vec.len(t.v)) > 4;
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -709,7 +709,7 @@ function breakWithTemporary(items: RefCell<number[]>): number | bigint {
 				}
 			}
 		}
-		if (v || Cmp.gt(Usize.PartialOrd, rounds, 10)) {
+		if (v || rounds > 10) {
 			break loop;
 		}
 		let tmp2!: BorrowRefMut<number[]> | undefined;

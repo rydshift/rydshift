@@ -2,16 +2,20 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, I128, Isize, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, eprint, Island, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, Discriminant, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, I64, I128, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, eprint, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, Never, Discriminant, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, ParseIntError, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/hyper_complex.rs", 33, 15);
 const panicSite1 = Location.at("fixtures/src/hyper_complex.rs", 37, 10);
 const panicSite2 = Location.at("fixtures/src/hyper_complex.rs", 37, 24);
 const panicSite3 = Location.at("fixtures/src/hyper_complex.rs", 59, 14);
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+const stdSite2 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite4 = Location.at("fixtures/src/hyper_complex.rs", 188, 10);
 const panicSite5 = Location.at("fixtures/src/hyper_complex.rs", 196, 9);
 const panicSite6 = Location.at("fixtures/src/hyper_complex.rs", 204, 26);
 const panicSite7 = Location.at("fixtures/src/hyper_complex.rs", 205, 23);
+const stdSite3 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite8 = Location.at("fixtures/src/hyper_complex.rs", 250, 35);
 const panicSite9 = Location.at("fixtures/src/hyper_complex.rs", 256, 9);
 const panicSite10 = Location.at("fixtures/src/hyper_complex.rs", 256, 5);
@@ -79,10 +83,7 @@ export function clone(self: Cents): Cents {
 	return { 0: copy[0] } satisfies Cents;
 }
 export function eq(self: Cents, other: Cents): boolean {
-	return {
-		...U64.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Cents): undefined {
 	return;
@@ -103,7 +104,7 @@ export function default_(): Cents {
 	return { 0: U64.Default.default() } satisfies Cents;
 }
 export function add(self: Cents, rhs: Cents): Cents {
-	return { 0: U64.Add.add(self[0], rhs[0], panicSite0) } satisfies Cents;
+	return { 0: U64.add(self[0], rhs[0], panicSite0) } satisfies Cents;
 }
 export type Tagged<T> = {
 	0: T;
@@ -271,9 +272,9 @@ export function clone3<T>(self: Matrix<T>, R: number | bigint, C: number | bigin
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Matrix<T> {
-	return { 0: Vec.Clone(Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement), (value: T[]): void => {
+	return { 0: Vec.Clone(Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)), (value: T[]): void => {
 		dropGlue0(value, drop0);
-	}, Location.std().slices.arrayCloneElement).clone(self[0]) } satisfies Matrix<T>;
+	}, Location.stdAt(stdSite0)).clone(self[0]) } satisfies Matrix<T>;
 }
 export function fmt3<T>(self: Matrix<T>, f: Formatter, R: number | bigint, C: number | bigint, dictionary1: {
 	"fmt"(value: T, formatter: Formatter): unknown;
@@ -287,7 +288,7 @@ export function eq3<T>(self: Matrix<T>, other: Matrix<T>, R: number | bigint, C:
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
-	return Vec.PartialEq(Vec.PartialEq(dictionary1, Location.std().slices.sliceNeElement), Location.std().slices.sliceNeElement).eq(self[0], other[0]);
+	return Vec.PartialEq(Vec.PartialEq(dictionary1, Location.stdAt(stdSite1)), Location.stdAt(stdSite1)).eq(self[0], other[0]);
 }
 export function index<T>(self: Matrix<T>, idx: [number | bigint, number | bigint], R: number | bigint, C: number | bigint, caller0: Location, drop0?: (value: T) => void): T {
 	return Vec.index(Vec.index(self[0], IntegerCrossing.narrowHybrid(idx[0]), caller0), IntegerCrossing.narrowHybrid(idx[1]), caller0);
@@ -311,7 +312,7 @@ export function clone4(self: User): User {
 		name: RustString.Clone.clone(self.name),
 		age: U32.Clone.clone(self.age),
 		balance: impl1.clone(self.balance),
-		tags: Vec.Clone(RustString.Clone, void 0, Location.std().collections.vecCloneElement).clone(self.tags),
+		tags: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite2)).clone(self.tags),
 		prefs: BTreeMap.Clone(RustString.Clone, RustString.Clone).clone(self.prefs)
 	} satisfies User;
 }
@@ -338,7 +339,8 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = RustString.Debug;
@@ -362,7 +364,8 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = U32.Debug;
@@ -381,7 +384,8 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt3,
-			Debug: vt3
+			Debug: vt3,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt4 = impl9;
@@ -457,27 +461,22 @@ export function fmt4(self: User, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt6,
-				Debug: vt6
+				Debug: vt6,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];
 	return Formatter.debugStructFieldsFinish(f, "User", names, values);
 }
 export function eq4(self: User, other: User): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.age, other.age) && {
-		...U128.PartialEq,
-		isEq: true
-	}.eq(self.id, other.id) && {
+	return self.age === other.age && self.id === other.id && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.name, other.name) && eq(self.balance, other.balance) && {
 		...Vec.PartialEq({
 			...RustString.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite1)),
 		isEq: true
 	}.eq(self.tags, other.tags) && {
 		...BTreeMap.PartialEq({
@@ -528,13 +527,7 @@ export function fmt5(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Point", [self[0], self[1]], [F64.Debug, F64.Debug]);
 }
 export function eq5(self: Point, other: Point): boolean {
-	return {
-		...F64.PartialEq,
-		isEq: false
-	}.eq(self[0], other[0]) && {
-		...F64.PartialEq,
-		isEq: false
-	}.eq(self[1], other[1]);
+	return self[0] === other[0] && self[1] === other[1];
 }
 export type Unit = {};
 export function clone6(self: Unit): Unit {
@@ -625,10 +618,7 @@ export function eq7(self: Status, other: Status): boolean {
 	const enum_: Status = self;
 	const s: number | bigint = enum_ === "Active" ? 0 : 1;
 	const enum_2: Status = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Active" ? 0 : 1);
+	return s === (enum_2 === "Active" ? 0 : 1);
 }
 export type Message = {
 	readonly tag: "Quit";
@@ -721,10 +711,7 @@ export function eq8(self: Message, other: Message): boolean {
 	const enum_: Message = self;
 	const s: number | bigint = enum_.tag === "Quit" ? 0 : enum_.tag === "Move" ? 1 : enum_.tag === "Write" ? 2 : 3;
 	const enum_2: Message = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Quit" ? 0 : enum_2.tag === "Move" ? 1 : enum_2.tag === "Write" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "Quit" ? 0 : enum_2.tag === "Move" ? 1 : enum_2.tag === "Write" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __self1!: number;
@@ -859,10 +846,7 @@ export function eq9(self: AppError, other: AppError): boolean {
 	const enum_: AppError = self;
 	const s: number | bigint = enum_.tag === "NotFound" ? 0 : enum_.tag === "Invalid" ? 1 : 2;
 	const enum_2: AppError = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "NotFound" ? 0 : enum_2.tag === "Invalid" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "NotFound" ? 0 : enum_2.tag === "Invalid" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: RustString;
 	let __arg10!: RustString;
@@ -989,7 +973,7 @@ export function eq10(self: RefHolder, other: RefHolder): boolean {
 	}.eq(self.s, other.s);
 }
 export function longest(x: string, y: string): string {
-	if (Cmp.ge(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(x)), IntegerCrossing.wideHybrid(Str.len(y)))) {
+	if (IntegerCrossing.wideHybrid(Str.len(x)) >= IntegerCrossing.wideHybrid(Str.len(y))) {
 		return x;
 	} else {
 		return y;
@@ -1057,15 +1041,12 @@ export function transformNumbers(nums: bigint[] | SliceMut<bigint>): bigint[] {
 		let i!: number | bigint;
 		const patternValue = parameter;
 		true && (i = patternValue[0], true) && true;
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(Usize.rem(i, 2, panicSite6), 0);
+		return Usize.rem(i, 2, panicSite6) === 0;
 	}), (parameter2: [number | bigint, bigint]): bigint => {
 		let n!: bigint;
 		const patternValue2 = parameter2;
 		true && true && (n = patternValue2[1], true);
-		return I128.Mul.mul(I128.cast(n, "i64"), 2n, panicSite7);
+		return I128.mul(I128.cast(n, "i64"), 2n, panicSite7);
 	}), IntegerCrossing.narrowHybrid(10)), void 0, {
 		size: 16,
 		align: 16,
@@ -1085,7 +1066,7 @@ export function clone10<T>(self: Boxed<T>, dictionary1: {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, drop0?: (value: T) => void): Boxed<T> {
 	return { 0: { clone: (value: T) => {
-		return dictionary1.clone(value, Location.std().library.boxCloneValue);
+		return dictionary1.clone(value, Location.stdAt(stdSite3));
 	} }.clone(self[0]) } satisfies Boxed<T>;
 }
 export function fmt12<T>(self: Boxed<T>, f: Formatter, dictionary1: {
@@ -1134,13 +1115,7 @@ export function handleMessage(msg: Message): RustString {
 	let x!: number;
 	let y!: number;
 	if (!matched && true && msg.tag === "Move" && (x = msg.x, true) && (y = msg.y, true)) {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(x, 0) && {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(y, 0)) {
+		if (x === 0 && y === 0) {
 			matched = true;
 			return RustString.from("origin");
 		}
@@ -1213,16 +1188,7 @@ export function handleMessage(msg: Message): RustString {
 	let g!: number;
 	let b!: number;
 	if (!matched && true && msg.tag === "ChangeColor" && (r = msg[0], true) && (g = msg[1], true) && (b = msg[2], true)) {
-		if ({
-			...U8.PartialEq,
-			isEq: true
-		}.eq(r, 0) && {
-			...U8.PartialEq,
-			isEq: true
-		}.eq(g, 0) && {
-			...U8.PartialEq,
-			isEq: true
-		}.eq(b, 0)) {
+		if (r === 0 && g === 0 && b === 0) {
 			matched = true;
 			return RustString.from("black");
 		}
@@ -1302,10 +1268,7 @@ export function parsePositive(s: string): Result<number, AppError> {
 		return err(try_.error);
 	}
 	const n: number = try_.value;
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(n, 0)) {
+	if (n === 0) {
 		return err(({
 			tag: "Invalid",
 			0: RustString.from("zero")
@@ -1315,14 +1278,11 @@ export function parsePositive(s: string): Result<number, AppError> {
 }
 export function firstEven(nums: number[] | SliceMut<number>): Option<number> {
 	return Iter.find(Iter.cloned(Vec.iter(nums), I32.Clone), (n: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(n, 2, panicSite8), 0);
+		return I32.rem(n, 2, panicSite8) === 0;
 	});
 }
 export function tri(n: number | bigint): number | bigint {
-	return Usize.div(Usize.Mul.mul(n, Usize.Add.add(n, 1, panicSite9), panicSite10), 2, panicSite10);
+	return Usize.div(Usize.mul(n, Usize.add(n, 1, panicSite9), panicSite10), 2, panicSite10);
 }
 export type Id<T> = {
 	raw: bigint;
@@ -1620,7 +1580,7 @@ export function main(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	} satisfies User;
-	if (!Cmp.gt(U32.PartialOrd, u.age, 18)) {
+	if (!(u.age > 18)) {
 		panicArguments(Fmt.compose(["must be adult"], [], []), panicSite13);
 	}
 	let v3!: Arguments;
@@ -2242,7 +2202,7 @@ export function main(): undefined {
 			}, HashMap.WIDE) satisfies HashMap<bigint, User, RandomState>;
 			HashMap.insert(usersById, Vec.index(users, 0, panicSite14).id, impl25.clone(Vec.index(users, 0, panicSite15)));
 			let v26!: Arguments;
-			const args49: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 7n), pointed$[crate]_101792)] satisfies [Result<RustString, AppError>];
+			const args49: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 7n), pointed$[crate]_132668)] satisfies [Result<RustString, AppError>];
 			const args50: Argument[] = [Fmt.arg(args49[0], Result.Debug(RustString.Debug, impl52).fmt)] satisfies Argument[];
 			v26 = Fmt.compose(["lookup_user(existing) = ", "\n"], args50, [{
 				arg: 0,
@@ -2257,7 +2217,7 @@ export function main(): undefined {
 			}]);
 			print(v26);
 			let v27!: Arguments;
-			const args51: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 8n), pointed$[crate]_101822)] satisfies [Result<RustString, AppError>];
+			const args51: [Result<RustString, AppError>] = [Result.map(lookupUser(usersById, 8n), pointed$[crate]_132698)] satisfies [Result<RustString, AppError>];
 			const args52: Argument[] = [Fmt.arg(args51[0], Result.Debug(RustString.Debug, impl52).fmt)] satisfies Argument[];
 			v27 = Fmt.compose(["lookup_user(missing) = ", "\n"], args52, [{
 				arg: 0,
@@ -2317,7 +2277,7 @@ export function main(): undefined {
 			}]);
 			print(v30);
 			let v31!: Arguments;
-			const args59: [boolean] = [Cmp.gt(I32.PartialOrd, sum, 0)] satisfies [boolean];
+			const args59: [boolean] = [sum > 0] satisfies [boolean];
 			const args60: Argument[] = [Fmt.arg(args59[0], Bool.Debug.fmt)] satisfies Argument[];
 			v31 = Fmt.compose(["sum.is_positive() = ", "\n"], args60, [{
 				arg: 0,
@@ -2373,7 +2333,7 @@ export function main(): undefined {
 }
 function first<
 	C,
-	Associated0
+	Associated0 = unknown
 >(c: C, dictionary1: {
 	"len"(arg0: C, caller0?: Location): number | bigint;
 	"isEmpty"(arg0: C, caller0?: Location): boolean;
@@ -2384,6 +2344,7 @@ function first<
 }
 export function panicCaseUnreachableSanity(): undefined {
 	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), panicSite17);
+	return Never.unreachable();
 }
 export const impl1 = { clone: (arg0: Cents, _at?: Location) => {
 	return clone(arg0);
@@ -2689,15 +2650,15 @@ export function impl63<T>(dictionary1: {
 	} };
 	return record14;
 }
-const pointed$[crate]_101792: {
+const pointed$[crate]_132668: {
 	"call"(arg0: User, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0: User): RustString => {
 	return impl40.summary(argument0, void 0);
 };
-Island.registerValue("[crate]:101792", pointed$[crate]_101792);
-const pointed$[crate]_101822: {
+Island.registerValue("[crate]:132668", pointed$[crate]_132668);
+const pointed$[crate]_132698: {
 	"call"(arg0: User, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0: User): RustString => {
 	return impl40.summary(argument0, void 0);
 };
-Island.registerValue("[crate]:101822", pointed$[crate]_101822);
+Island.registerValue("[crate]:132698", pointed$[crate]_132698);

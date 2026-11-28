@@ -1661,7 +1661,7 @@ function tree(): BTreeMap<Loud, Loud> {
 }
 function firstOf<
 	Items,
-	Associated0
+	Associated0 = unknown
 >(items: Items, dictionary1: {
 	readonly next: (iterator: Items, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Items, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;

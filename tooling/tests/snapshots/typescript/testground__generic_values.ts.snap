@@ -35,40 +35,144 @@ const panicSite25 = Location.at("tooling/testground/src/generic_values.rs", 361,
 const panicSite26 = Location.at("tooling/testground/src/generic_values.rs", 365, 35);
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
-function dropGlue1<T>(value: Option<Option<T>>, drop0?: (value: T) => void): void {
+function dropGlue1<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		dropGlue0(unwrapSome(value) as Option<T>, drop0);
-	}
-}
-function dropGlue2<Left>(value: Option<Left>, drop0?: (value: Left) => void): void {
-	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Left);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
-function dropGlue3<Right>(value: Option<Right>, drop0?: (value: Right) => void): void {
+function dropGlue2<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Right);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
-function dropGlue4<T>(value: T[], drop0?: (value: T) => void): void {
+function dropGlue3<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue4<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue5<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue6<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue7<T>(value: Option<Option<T>>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		dropGlue6(unwrapSome(value) as Option<T>, drop0);
+	}
+}
+function dropGlue9<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue8<T>(value: Option<Option<T>>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		dropGlue9(unwrapSome(value) as Option<T>, drop0);
+	}
+}
+function dropGlue10<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue11<Left>(value: Option<Left>, drop0?: (value: Left) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Left;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue12<Right>(value: Option<Right>, drop0?: (value: Right) => void): void {
+	if (value !== null) {
+		{
+			const dropped2 = unwrapSome(value) as Right;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	}
+}
+function dropGlue13<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue14<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue5<T>(value: Option<T[]>, drop0?: (value: T) => void): void {
+function dropGlue15<T>(value: Option<T[]>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		dropGlue4(value, drop0);
+		dropGlue14(value, drop0);
 	}
 }
 function unwrapIt<T>(value: Option<T>, drop0?: (value: T) => void): T {
@@ -106,14 +210,14 @@ function expectIt<T>(value: Option<T>, drop0?: (value: T) => void): T {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue1(value, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue1(value, drop0);
 				}
 			}
 		}
@@ -184,14 +288,14 @@ function orFallback<T>(value: Option<T>, fallback: T, drop0?: (value: T) => void
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue2(value, drop0);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue2(value, drop0);
 				}
 			}
 		}
@@ -224,14 +328,14 @@ function orComputed<T>(value: Option<T>, fallback: T, dictionary1: {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue0(held, drop0);
+							dropGlue3(held, drop0);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live2) {
-							dropGlue0(held, drop0);
+							dropGlue3(held, drop0);
 						}
 					}
 				}
@@ -241,14 +345,14 @@ function orComputed<T>(value: Option<T>, fallback: T, dictionary1: {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue3(value, drop0);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue3(value, drop0);
 				}
 			}
 		}
@@ -267,14 +371,14 @@ function orDefault<T>(value: Option<T>, dictionary1: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue4(value, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue4(value, drop0);
 				}
 			}
 		}
@@ -442,12 +546,15 @@ function byMatch<T>(value: Option<T>, fallback: T, drop0?: (value: T) => void): 
 			unwinding(thrown3, () => {
 				if (value !== null) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(unwrapSome<T>(value));
+						{
+							const dropped2 = unwrapSome<T>(value);
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
-					dropGlue0(value, drop0);
+					dropGlue5(value, drop0);
 				}
 			});
 			throw thrown3;
@@ -455,12 +562,15 @@ function byMatch<T>(value: Option<T>, fallback: T, drop0?: (value: T) => void): 
 			if (!unwound3) {
 				if (value !== null) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(unwrapSome<T>(value));
+						{
+							const dropped2 = unwrapSome<T>(value);
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
-					dropGlue0(value, drop0);
+					dropGlue5(value, drop0);
 				}
 			}
 		}
@@ -488,12 +598,12 @@ function innerIsNone<T>(value: Option<Option<T>>, drop0?: (value: T) => void): b
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
-									dropGlue0(inner, drop0);
+									dropGlue6(inner, drop0);
 								});
 								throw thrown;
 							} finally {
 								if (!unwound) {
-									dropGlue0(inner, drop0);
+									dropGlue6(inner, drop0);
 								}
 							}
 						}
@@ -503,14 +613,14 @@ function innerIsNone<T>(value: Option<Option<T>>, drop0?: (value: T) => void): b
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live2) {
-							dropGlue1(held, drop0);
+							dropGlue7(held, drop0);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live2) {
-							dropGlue1(held, drop0);
+							dropGlue7(held, drop0);
 						}
 					}
 				}
@@ -520,14 +630,14 @@ function innerIsNone<T>(value: Option<Option<T>>, drop0?: (value: T) => void): b
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live) {
-					dropGlue1(value, drop0);
+					dropGlue7(value, drop0);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live) {
-					dropGlue1(value, drop0);
+					dropGlue7(value, drop0);
 				}
 			}
 		}
@@ -544,14 +654,14 @@ function flat<T>(value: Option<Option<T>>, drop0?: (value: T) => void): Option<T
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue1(value, drop0);
+					dropGlue8(value, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue1(value, drop0);
+					dropGlue8(value, drop0);
 				}
 			}
 		}
@@ -572,12 +682,12 @@ function count<T>(value: Option<T>, drop0?: (value: T) => void): number | bigint
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue0(value, drop0);
+				dropGlue10(value, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue0(value, drop0);
+				dropGlue10(value, drop0);
 			}
 		}
 	}
@@ -605,16 +715,16 @@ function paired<
 						{
 							let unwound = false;
 							try {
-								dropGlue2(operand, drop0);
+								dropGlue11(operand, drop0);
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
-									dropGlue3(operand2, drop1);
+									dropGlue12(operand2, drop1);
 								});
 								throw thrown;
 							} finally {
 								if (!unwound) {
-									dropGlue3(operand2, drop1);
+									dropGlue12(operand2, drop1);
 								}
 							}
 						}
@@ -624,14 +734,14 @@ function paired<
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live2) {
-							dropGlue3(right, drop1);
+							dropGlue12(right, drop1);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live2) {
-							dropGlue3(right, drop1);
+							dropGlue12(right, drop1);
 						}
 					}
 				}
@@ -640,14 +750,14 @@ function paired<
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live) {
-					dropGlue2(left, drop0);
+					dropGlue11(left, drop0);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live) {
-					dropGlue2(left, drop0);
+					dropGlue11(left, drop0);
 				}
 			}
 		}
@@ -671,14 +781,14 @@ function orError<T>(value: Option<T>, message: string, drop0?: (value: T) => voi
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue0(held, drop0);
+							dropGlue13(held, drop0);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live2) {
-							dropGlue0(held, drop0);
+							dropGlue13(held, drop0);
 						}
 					}
 				}
@@ -688,14 +798,14 @@ function orError<T>(value: Option<T>, message: string, drop0?: (value: T) => voi
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue13(value, drop0);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live) {
-					dropGlue0(value, drop0);
+					dropGlue13(value, drop0);
 				}
 			}
 		}
@@ -725,12 +835,12 @@ function lengthOr<T>(value: Option<T[]>, fallback: number | bigint, drop0?: (val
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
-									dropGlue4(items2, drop0);
+									dropGlue14(items2, drop0);
 								});
 								throw thrown;
 							} finally {
 								if (!unwound) {
-									dropGlue4(items2, drop0);
+									dropGlue14(items2, drop0);
 								}
 							}
 						}
@@ -740,14 +850,14 @@ function lengthOr<T>(value: Option<T[]>, fallback: number | bigint, drop0?: (val
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live2) {
-							dropGlue5(held, drop0);
+							dropGlue15(held, drop0);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live2) {
-							dropGlue5(held, drop0);
+							dropGlue15(held, drop0);
 						}
 					}
 				}
@@ -757,14 +867,14 @@ function lengthOr<T>(value: Option<T[]>, fallback: number | bigint, drop0?: (val
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live) {
-					dropGlue5(value, drop0);
+					dropGlue15(value, drop0);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live) {
-					dropGlue5(value, drop0);
+					dropGlue15(value, drop0);
 				}
 			}
 		}
@@ -2088,7 +2198,7 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 				{
 					let unwound2 = false;
 					try {
-						s2 = (Island.instanceValue("[crate]:79642:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						s2 = (Island.instanceValue("[crate]:116683:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 							return (argument0_2: number): number => {
 								return U32.cast(argument0_2, "u8");
 							};
@@ -2127,7 +2237,7 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 				{
 					let unwound = false;
 					try {
-						s = (Island.instanceValue("[crate]:79642:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						s = (Island.instanceValue("[crate]:116683:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 							return (argument0_: number): number => {
 								return U32.cast(argument0_, "u8");
 							};
@@ -2502,30 +2612,32 @@ function scaledBy<T>(value: T, by: number, F: number, dictionary1: {
 	return v;
 }
 function objectSize(value: Dyn<{
-	"size"(arg0: unknown): number | bigint;
-	"doubled"(arg0: unknown): number | bigint;
+	"size"(arg0: unknown, caller0?: Location): number | bigint;
+	"doubled"(arg0: unknown, caller0?: Location): number | bigint;
 } & {
 	readonly Sized2: {
-		"size"(arg0: unknown): number | bigint;
-		"doubled"(arg0: unknown): number | bigint;
+		"size"(arg0: unknown, caller0?: Location): number | bigint;
+		"doubled"(arg0: unknown, caller0?: Location): number | bigint;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number | bigint {
 	const dyn: Dyn<{
-		"size"(arg0: unknown): number | bigint;
-		"doubled"(arg0: unknown): number | bigint;
+		"size"(arg0: unknown, caller0?: Location): number | bigint;
+		"doubled"(arg0: unknown, caller0?: Location): number | bigint;
 	} & {
 		readonly Sized2: {
-			"size"(arg0: unknown): number | bigint;
-			"doubled"(arg0: unknown): number | bigint;
+			"size"(arg0: unknown, caller0?: Location): number | bigint;
+			"doubled"(arg0: unknown, caller0?: Location): number | bigint;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
-	return dyn.vtable.size(dyn.data);
+	return dyn.vtable.size(dyn.data, void 0);
 }
 function items(): undefined {
 	const crab: Crab = { legs: 8 } satisfies Crab;
@@ -2735,7 +2847,8 @@ function items(): undefined {
 		},
 		vtable: {
 			...vt,
-			Display: vt
+			Display: vt,
+			[Dyn.PLACED]: true
 		}
 	});
 	const vt2 = impl4;
@@ -3409,7 +3522,7 @@ export function impl15(F: number, supertrait0: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
-	return [(Island.instanceValue("[crate]:79642:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:116683:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -3444,7 +3557,7 @@ export function impl15(F: number, supertrait0: {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:1804", function<Parameter0>(bytes: Parameter0, dictionary2: {
+Island.registerMaker("values:[crate]:3402", function<Parameter0>(bytes: Parameter0, dictionary2: {
 	readonly next: (iterator: Parameter0, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: Parameter0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
 	readonly count?: ((iterator: Parameter0, caller0?: Location) => number | bigint) | undefined;
@@ -3466,7 +3579,7 @@ Island.registerMaker("values:[crate]:1804", function<Parameter0>(bytes: Paramete
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: Parameter0) => void): unknown {
-	return [(Island.instanceValue("[crate]:79642:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:116683:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};

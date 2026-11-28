@@ -20,10 +20,7 @@ export function clone(self: Meters): Meters {
 	return { 0: copy[0] } satisfies Meters;
 }
 export function eq(self: Meters, other: Meters): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Meters): undefined {
 	return;
@@ -41,10 +38,10 @@ export function deref(self: Meters): number {
 	return self[0];
 }
 export function add(self: Meters, other: Meters): Meters {
-	return { 0: I32.Add.add(self[0], other[0], panicSite0) } satisfies Meters;
+	return { 0: I32.add(self[0], other[0], panicSite0) } satisfies Meters;
 }
 export function mul(self: Meters, factor: number): Meters {
-	return { 0: I32.Mul.mul(self[0], factor, panicSite1) } satisfies Meters;
+	return { 0: I32.mul(self[0], factor, panicSite1) } satisfies Meters;
 }
 export function fmt2(self: Meters, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -68,7 +65,7 @@ export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
 }
 export function tryFrom(value: bigint): Result<Meters, string> {
-	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_213201), (_: TryFromIntError): string => {
+	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_266078), (_: TryFromIntError): string => {
 		return "distance out of range";
 	});
 }
@@ -80,7 +77,7 @@ export function fromStr(text: string): Result<Meters, RustString> {
 		return err(try_.error);
 	}
 	const number_: string = try_.value;
-	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_213229), (error: ParseIntError): RustString => {
+	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_266106), (error: ParseIntError): RustString => {
 		return RustString.toString(error, ParseIntError.Display);
 	});
 }
@@ -179,13 +176,7 @@ export function fmt3(self: Config, f: Formatter): Result<undefined, FmtError> {
 	]);
 }
 export function eq2(self: Config, other: Config): boolean {
-	return {
-		...U16.PartialEq,
-		isEq: true
-	}.eq(self.port, other.port) && {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.retries, other.retries) && {
+	return self.port === other.port && self.retries === other.retries && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.host, other.host);
@@ -278,16 +269,7 @@ export function clone2(self: Version): Version {
 	} satisfies Version;
 }
 export function eq3(self: Version, other: Version): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.major, other.major) && {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.minor, other.minor) && {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.patch, other.patch);
+	return self.major === other.major && self.minor === other.minor && self.patch === other.patch;
 }
 export function assertFieldsAreEq2(self: Version): undefined {
 	return;
@@ -354,10 +336,7 @@ export function eq4(self: Stability, other: Stability): boolean {
 	const enum_: Stability = self;
 	const s: number | bigint = enum_ === "Experimental" ? 0 : enum_ === "Stable" ? 1 : 2;
 	const enum_2: Stability = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
+	return s === (enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
 }
 export function partialCmp3(self: Stability, other: Stability): Option<OrderingType> {
 	return some(cmp3(self, other));
@@ -382,10 +361,7 @@ export function clone4(self: UserKey): UserKey {
 	} satisfies UserKey;
 }
 export function eq5(self: UserKey, other: UserKey): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.id, other.id) && {
+	return self.id === other.id && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.tenant, other.tenant);
@@ -425,16 +401,10 @@ export function clone5(self: Settings): Settings {
 	} satisfies Settings;
 }
 export function eq6(self: Settings, other: Settings): boolean {
-	return {
-		...Bool.PartialEq,
-		isEq: true
-	}.eq(self.alerts, other.alerts) && {
+	return self.alerts === other.alerts && {
 		...RustString.PartialEq,
 		isEq: true
-	}.eq(self.theme, other.theme) && {
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(self.pageSize, other.pageSize);
+	}.eq(self.theme, other.theme) && self.pageSize === other.pageSize;
 }
 export function assertFieldsAreEq4(self: Settings): undefined {
 	return;
@@ -965,7 +935,7 @@ export function main(): undefined {
 	const args21: [Point, Point, number] = [
 		point,
 		copied,
-		I32.Add.add(point.y, copied.y, panicSite3)
+		I32.add(point.y, copied.y, panicSite3)
 	] satisfies [Point, Point, number];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], impl57.fmt),
@@ -1312,15 +1282,15 @@ export function impl66<T>(dictionary1: {
 	} };
 	return record2;
 }
-const pointed$[crate]_213201: {
+const pointed$[crate]_266078: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:213201", pointed$[crate]_213201);
-const pointed$[crate]_213229: {
+Island.registerValue("[crate]:266078", pointed$[crate]_266078);
+const pointed$[crate]_266106: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:213229", pointed$[crate]_213229);
+Island.registerValue("[crate]:266106", pointed$[crate]_266106);

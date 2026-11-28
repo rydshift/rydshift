@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter, TakeIter, SkipIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/loop_drops.rs", 13, 35);
 const panicSite1 = Location.at("fixtures/src/loop_drops.rs", 29, 12);
@@ -38,7 +38,7 @@ export function drop(self: Noisy): undefined {
 }
 function noisy(base: number, count: number): Noisy[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (offset: number): Noisy => {
-		return { 0: U32.Add.add(base, offset, panicSite0) } satisfies Noisy;
+		return { 0: U32.add(base, offset, panicSite0) } satisfies Noisy;
 	}), dropGlue0, {
 		size: 4,
 		align: 4,
@@ -66,7 +66,7 @@ function firstOver(values: Noisy[], limit: number): Option<number> {
 						{
 							let unwound = false;
 							try {
-								if (Cmp.gt(U32.PartialOrd, value[0], limit)) {
+								if (value[0] > limit) {
 									return some(value[0]);
 								}
 								let v!: Arguments;
@@ -162,10 +162,7 @@ function keepOdd(values: Noisy[]): Noisy[] {
 								{
 									let unwound = false;
 									try {
-										if ({
-											...U32.PartialEq,
-											isEq: true
-										}.eq(U32.rem(value[0], 2, panicSite1), 1)) {
+										if (U32.rem(value[0], 2, panicSite1) === 1) {
 											const s: Noisy[] = kept;
 											live3 = false;
 											Vec.push(s, value);
@@ -323,10 +320,7 @@ export function main(): undefined {
 				{
 					let unwound3 = false;
 					try {
-						if ({
-							...U32.PartialEq,
-							isEq: true
-						}.eq(value2[0], 11)) {
+						if (value2[0] === 11) {
 							break loop2;
 						}
 						let v2!: Arguments;
@@ -601,10 +595,7 @@ export function main(): undefined {
 						{
 							let unwound12 = false;
 							try {
-								if ({
-									...U32.PartialEq,
-									isEq: true
-								}.eq(value5[0], 61)) {
+								if (value5[0] === 61) {
 									break loop5;
 								}
 							} catch (thrown12) {
@@ -660,10 +651,7 @@ export function main(): undefined {
 													{
 														let unwound13 = false;
 														try {
-															if ({
-																...U32.PartialEq,
-																isEq: true
-															}.eq(inner[0], 81)) {
+															if (inner[0] === 81) {
 																continue loop6;
 															}
 															let v8!: Arguments;
@@ -800,10 +788,7 @@ export function panicCaseBodyPanics(): undefined {
 				{
 					let unwound = false;
 					try {
-						if ({
-							...U32.PartialEq,
-							isEq: true
-						}.eq(value[0], 91)) {
+						if (value[0] === 91) {
 							let v!: Arguments;
 							const args: [number] = [value[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];

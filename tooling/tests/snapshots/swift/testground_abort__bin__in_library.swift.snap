@@ -25,9 +25,10 @@ public enum crate {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
                 let value_1: RydshiftMirror.Str = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                     return RydshiftMirror.Str.Display.fmt(value_1, formatter)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 RydshiftMirror.Io.print(value)
             }
@@ -40,7 +41,7 @@ public enum crate {
         var live__guard: Swift.Bool = true
         do {
             let values: Swift.Array<Swift.UInt32> = [(10 as Swift.UInt32), (20 as Swift.UInt32), (30 as Swift.UInt32)]
-            let doubled: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Elements(values[...], .coercible).map({ (value: Swift.UInt32) -> Swift.UInt32 in
+            let called_closure_0: (Swift.UInt32) -> Swift.UInt32 = { (value: Swift.UInt32) -> Swift.UInt32 in
                 let _held: crate.Guard = crate.Guard(RydshiftMirror.Str("a guard of the closure"))
                 var live__held: Swift.Bool = true
                 do {
@@ -51,18 +52,20 @@ public enum crate {
                     }
                     return result
                 }
-            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            }
+            let doubled: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Elements(values[...], .coercible).map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(doubled)
                 let value_2: RydshiftMirror.Vec<Swift.UInt32> = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                     return RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_2, formatter)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 RydshiftMirror.Io.print(value_1)
             }
-            let picked: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Elements([(1 as Swift.UInt), (2 as Swift.UInt), (3 as Swift.UInt)][...], .coercible).map({ (index: Swift.UInt) -> Swift.UInt32 in
+            let called_closure_2: (Swift.UInt) -> Swift.UInt32 = { (index: Swift.UInt) -> Swift.UInt32 in
                 let _held_1: crate.Guard = crate.Guard(RydshiftMirror.Str("a guard of the closure"))
                 var live__held_1: Swift.Bool = true
                 do {
@@ -75,14 +78,16 @@ public enum crate {
                     }
                     return result_1
                 }
-            }).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            }
+            let picked: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Elements([(1 as Swift.UInt), (2 as Swift.UInt), (3 as Swift.UInt)][...], .coercible).map(called_closure_2).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_5: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(picked)
                 let value_6: RydshiftMirror.Vec<Swift.UInt32> = args_2._0
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                     return RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_6, formatter_1)
-                })]
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
                 value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("never printed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 RydshiftMirror.Io.print(value_5)
             }
@@ -102,8 +107,9 @@ enum RydshiftMain {
     public static func main() -> () {
         RydshiftMirror.StdLocations.set(crate._stdLocations)
         RydshiftMirror.Panics.abortOnPanic()
-        RydshiftMirror.Process.runReporting({ () -> () in
+        let called_closure_0: () -> () = { () -> () in
             return crate.main()
-        }, RydshiftMirror.Process.reportUnit)
+        }
+        RydshiftMirror.Process.runReporting(called_closure_0, RydshiftMirror.Process.reportUnit)
     }
 }

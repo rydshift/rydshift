@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, Closure, print, Io, BufReader, BufWriter, LineWriter, Island, Vec, ok, unwinding, continued, continueUnwinding, Result, RangeInclusive, Range, RangeFrom, deref, Discriminant, RangeTo, RangeToInclusive, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { IoError, ReadCursor, Option, Arguments, Argument, Ref, SliceMut, IoWriteRecord, IoReadRecord, BufReadRecord, Cursor, IoTake, IoChain, SortLayout } from "@rydshift/mirror";
+import type { IoError, ReadCursor, Option, Arguments, Argument, Ref, SliceMut, RustString, IoWriteRecord, IoReadRecord, BufReadRecord, Cursor, IoTake, IoChain, SortLayout } from "@rydshift/mirror";
 import { call as call3 } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/io.rs", 43, 17);
@@ -27,15 +27,21 @@ const panicSite16 = Location.at("tooling/testground/src/program_values/io.rs", 2
 function dropGlue0<F>(value: Range<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.start);
+		{
+			const dropped = value.start;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.end);
+		{
+			const dropped2 = value.end;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
 		}
 	} catch (error2) {
 		failure = continued(failure, error2);
@@ -45,34 +51,52 @@ function dropGlue0<F>(value: Range<F>, drop0?: (value: F) => void): void {
 	}
 }
 function dropGlue1<F>(value: RangeToInclusive<F>, drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.end);
+	{
+		const dropped = value.end;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue2<F>(value: RangeTo<F>, drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.end);
+	{
+		const dropped2 = value.end;
+		if (drop0 !== void 0) {
+			drop0(dropped2);
+		}
 	}
 }
 function dropGlue3<F>(value: RangeFrom<F>, drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.start);
+	{
+		const dropped3 = value.start;
+		if (drop0 !== void 0) {
+			drop0(dropped3);
+		}
 	}
 }
 function dropGlue4<F>(value: Cursor<F>, drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.inner);
+	{
+		const dropped = value.inner;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue5<F>(value: IoTake<F>, drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.inner);
+	{
+		const dropped = value.inner;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue6<F>(value: LineWriter<F>, drop0?: (value: F) => void): void {
 	LineWriter.flushOnDrop(value);
-	if (drop0 !== void 0) {
-		drop0(value.inner.inner);
+	{
+		const dropped = value.inner.inner;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue7(value: BufWriter<Pipe>): void {
@@ -961,7 +985,7 @@ function countedBytes<F extends {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:4889:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:217966:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: Result<number, IoError>): Option<number> => {
 							return Result.ok(argument0_);
 						};
@@ -1005,26 +1029,28 @@ function countedBytes<F extends {
 }
 function countedLines<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
+}["call"]>(lines: Iter<Result<RustString, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint> & {
+	readonly IoRead: IoReadRecord<F | Ref<F>, number | bigint>;
+}, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			live = false;
-			const held: Iter<Result<string, IoError>> = lines;
+			const held: Iter<Result<RustString, IoError>> = lines;
 			let s!: {
-				"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+				"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 			}["call"];
 			let live2 = true;
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:4899:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-						return (argument0_: Result<string, IoError>): Option<string> => {
+					s = (Island.instanceValue("[crate]:217976:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0_: Result<RustString, IoError>): Option<RustString> => {
 							return Result.ok(argument0_);
 						};
 					}) as unknown) as {
-						"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+						"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 					}["call"];
 					live2 = false;
 				} catch (thrown) {
@@ -1063,7 +1089,9 @@ function countedLines<F extends {
 }
 function countedPieces<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
+}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint> & {
+	readonly IoRead: IoReadRecord<F | Ref<F>, number | bigint>;
+}, layout0: SortLayout, drop0?: (value: F) => void): number | bigint {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -1077,7 +1105,7 @@ function countedPieces<F extends {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:4909:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:217986:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: Result<number[], IoError>): Option<number[]> => {
 							return Result.ok(argument0_);
 						};
@@ -1154,7 +1182,7 @@ export function heldInWriters(): undefined {
 							return call2(held3, [argument0]);
 						}, held3);
 						return callable2;
-					}, []) as never) as unknown) as number;
+					}, {}, {}, {}) as never) as unknown) as number;
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1236,7 +1264,7 @@ export function heldInWriters(): undefined {
 									return call2(held6, [argument0]);
 								}, held6);
 								return callable4;
-							}, []) as never) as unknown) as number;
+							}, {}, {}, {}) as never) as unknown) as number;
 						} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
@@ -1288,7 +1316,7 @@ export function heldInWriters(): undefined {
 							return call2(held8, [argument0]);
 						}, held8);
 						return callable6;
-					}, []) as never) as unknown) as BufWriter<Pipe>;
+					}, {}, {}, {}) as never) as unknown) as BufWriter<Pipe>;
 					Closure.mapWriter(held9, (element5) => {
 						return Closure.heldBy(element5) as Pipe;
 					});
@@ -1335,7 +1363,7 @@ export function heldInWriters(): undefined {
 									return call2(held11, [argument0]);
 								}, held11);
 								return callable7;
-							}, []) as never, {
+							}, {}, {}, {}) as never, {
 								size: 32,
 								align: 8,
 								niche: {
@@ -1363,7 +1391,7 @@ export function heldInWriters(): undefined {
 								debugHex: null
 							}]);
 							print(v5);
-							const lines: Iter<Result<string, IoError>> = Io.lines({
+							const lines: Iter<Result<RustString, IoError>> = Io.lines({
 								step: 5,
 								held: Vec.made(Vec.toVec([
 									97,
@@ -1379,16 +1407,16 @@ export function heldInWriters(): undefined {
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 								})
-							} satisfies Pipe, impl6, Io.heldReach, Io.PLAIN_TEXT);
+							} satisfies Pipe, impl6, Io.heldReach, Io.TEXT_OBJECTS);
 							let v6!: Arguments;
-							const held12: Iter<Result<string, IoError>> = lines;
+							const held12: Iter<Result<RustString, IoError>> = lines;
 							const args11: [number | bigint] = [(((countedLines as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(held12, Closure.heldRecord(impl6, (value5: unknown) => {
 								const held13: Pipe = value5 as Pipe;
 								const callable8 = Closure.callable((argument0: number) => {
 									return call2(held13, [argument0]);
 								}, held13);
 								return callable8;
-							}, []) as never, {
+							}, {}, {}, {}) as never, {
 								size: 32,
 								align: 8,
 								niche: {
@@ -1442,7 +1470,7 @@ export function heldInWriters(): undefined {
 									return call2(held15, [argument0]);
 								}, held15);
 								return callable9;
-							}, []) as never, {
+							}, {}, {}, {}) as never, {
 								size: 32,
 								align: 8,
 								niche: {
@@ -1528,7 +1556,7 @@ export const impl0 = {
 	readToEnd: (reader: Spring, buf: number[]) => {
 		return Io.defaultReadToEnd(impl0, reader, buf);
 	},
-	readToString: (reader: Spring, buf: Ref<string>) => {
+	readToString: (reader: Spring, buf: Ref<RustString>) => {
 		return Io.defaultReadToString(impl0, reader, buf);
 	},
 	isReadVectored: (reader: Spring) => {
@@ -1574,7 +1602,7 @@ export const impl5 = {
 	readToEnd: (reader: Pipe, buf: number[]) => {
 		return Io.defaultReadToEnd(impl5, reader, buf);
 	},
-	readToString: (reader: Pipe, buf: Ref<string>) => {
+	readToString: (reader: Pipe, buf: Ref<RustString>) => {
 		return Io.defaultReadToString(impl5, reader, buf);
 	},
 	isReadVectored: (reader: Pipe) => {
@@ -1594,14 +1622,14 @@ export const impl6 = {
 	skipUntil: (reader: Pipe, byte: number) => {
 		return Io.defaultSkipUntil(impl6, reader, byte);
 	},
-	readLine: (reader: Pipe, buf: Ref<string>) => {
+	readLine: (reader: Pipe, buf: Ref<RustString>) => {
 		return Io.defaultReadLine(impl6, reader, buf);
 	}
 };
 (function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(bytes: Iter<Result<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:4889:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:217966:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number, IoError>): Option<number> => {
 			return Result.ok(argument0_);
 		};
@@ -1614,7 +1642,7 @@ export const impl6 = {
 		return call2(held, [argument0]);
 	}, held);
 	return callable;
-}, []) as never, {
+}, {}, {}, {}) as never, {
 	size: 32,
 	align: 8,
 	niche: {
@@ -1629,10 +1657,10 @@ export const impl6 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:190", function<F extends {
+Island.registerMaker("values:[crate]:6142", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(bytes: Iter<Result<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:4889:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:217966:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number, IoError>): Option<number> => {
 			return Result.ok(argument0_);
 		};
@@ -1642,13 +1670,15 @@ Island.registerMaker("values:[crate]:190", function<F extends {
 } as never);
 (function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:4899:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: Result<string, IoError>): Option<string> => {
+}["call"]>(lines: Iter<Result<RustString, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint> & {
+	readonly IoRead: IoReadRecord<F | Ref<F>, number | bigint>;
+}, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:217976:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<RustString, IoError>): Option<RustString> => {
 			return Result.ok(argument0_);
 		};
 	}) as unknown) as {
-		"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+		"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 	}["call"]];
 })(void 0 as never, Closure.heldRecord(impl6, (value: unknown) => {
 	const held: Pipe = value as Pipe;
@@ -1656,7 +1686,7 @@ Island.registerMaker("values:[crate]:190", function<F extends {
 		return call2(held, [argument0]);
 	}, held);
 	return callable;
-}, []) as never, {
+}, {}, {}, {}) as never, {
 	size: 32,
 	align: 8,
 	niche: {
@@ -1671,21 +1701,25 @@ Island.registerMaker("values:[crate]:190", function<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:191", function<F extends {
+Island.registerMaker("values:[crate]:6143", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lines: Iter<Result<string, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:4899:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: Result<string, IoError>): Option<string> => {
+}["call"]>(lines: Iter<Result<RustString, IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint> & {
+	readonly IoRead: IoReadRecord<F | Ref<F>, number | bigint>;
+}, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:217976:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0_: Result<RustString, IoError>): Option<RustString> => {
 			return Result.ok(argument0_);
 		};
 	}) as unknown) as {
-		"call"(arg0: Result<string, IoError>, caller0?: Location, traitCaller?: Location): Option<string>;
+		"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): Option<RustString>;
 	}["call"]];
 } as never);
 (function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:4909:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint> & {
+	readonly IoRead: IoReadRecord<F | Ref<F>, number | bigint>;
+}, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:217986:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number[], IoError>): Option<number[]> => {
 			return Result.ok(argument0_);
 		};
@@ -1698,7 +1732,7 @@ Island.registerMaker("values:[crate]:191", function<F extends {
 		return call2(held, [argument0]);
 	}, held);
 	return callable;
-}, []) as never, {
+}, {}, {}, {}) as never, {
 	size: 32,
 	align: 8,
 	niche: {
@@ -1713,10 +1747,12 @@ Island.registerMaker("values:[crate]:191", function<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:192", function<F extends {
+Island.registerMaker("values:[crate]:6144", function<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:4909:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+}["call"]>(pieces: Iter<Result<number[], IoError>>, dictionary2: BufReadRecord<F | Ref<F>, number | bigint> & {
+	readonly IoRead: IoReadRecord<F | Ref<F>, number | bigint>;
+}, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:217986:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Result<number[], IoError>): Option<number[]> => {
 			return Result.ok(argument0_);
 		};

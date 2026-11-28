@@ -24,13 +24,7 @@ export function clone(self: Point): Point {
 	} satisfies Point;
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 export type Light = {
 	readonly tag: "Red";
@@ -70,10 +64,7 @@ export function eq2(self: Light, other: Light): boolean {
 	const enum_: Light = self;
 	const s: number | bigint = enum_.tag === "Red" ? 0 : enum_.tag === "Green" ? 1 : 2;
 	const enum_2: Light = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Red" ? 0 : enum_2.tag === "Green" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Red" ? 0 : enum_2.tag === "Green" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -669,10 +660,7 @@ export function eq3(self: Slot, other: Slot): boolean {
 	const enum_: Slot = self;
 	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Holding" ? 1 : 2;
 	const enum_2: Slot = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Holding" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Empty" ? 0 : enum_2.tag === "Holding" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: Option<Point>;
 	let __arg10!: Option<Point>;

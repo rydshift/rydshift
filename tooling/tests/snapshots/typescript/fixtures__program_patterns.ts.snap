@@ -2,9 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Bool, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, fieldRef, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_patterns.rs", 23, 14);
+const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite1 = Location.at("fixtures/src/program_patterns.rs", 93, 75);
 const panicSite2 = Location.at("fixtures/src/program_patterns.rs", 103, 75);
 const panicSite3 = Location.at("fixtures/src/program_patterns.rs", 108, 49);
@@ -135,7 +136,7 @@ function describe(envelope: Envelope): RustString {
 	let x2!: number;
 	let y2!: number;
 	if (!matched && true && (id2 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Point" && (x2 = envelope.payload.value.x, true) && (y2 = envelope.payload.value.y, true)) {
-		if (Cmp.gt(I32.PartialOrd, I32.Add.add(I32.abs(x2), I32.abs(y2), panicSite0), 10)) {
+		if (I32.add(I32.abs(x2), I32.abs(y2), panicSite0) > 10) {
 			matched = true;
 			let v3!: RustString;
 			let v4!: Arguments;
@@ -492,7 +493,7 @@ function sliceDescription(values: number[] | SliceMut<number>): RustString {
 function firstPositive(values: number[] | SliceMut<number>): Result<number, RustString> {
 	let value!: number;
 	let patternValue: Option<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value3, 0);
+		return value3 > 0;
 	});
 	if (!(true && patternValue !== null && (value = patternValue, true))) {
 		return err(RustString.from("no positive value"));
@@ -502,7 +503,7 @@ function firstPositive(values: number[] | SliceMut<number>): Result<number, Rust
 function classify(value: Option<Result<number, string>>): string {
 	let number_!: number;
 	if (true && value !== null && true && value.ok && (number_ = value.value, true)) {
-		if (Cmp.gt(I32.PartialOrd, number_, 0)) {
+		if (number_ > 0) {
 			return "positive";
 		} else {
 			return "non-positive";
@@ -573,10 +574,10 @@ export function clone3(self: Expr): Expr {
 		return ({
 			tag: "Add",
 			0: { clone: (value: Expr) => {
-				return impl5.clone(value, Location.std().library.boxCloneValue);
+				return impl5.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self0_2),
 			1: { clone: (value: Expr) => {
-				return impl5.clone(value, Location.std().library.boxCloneValue);
+				return impl5.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self1)
 		} satisfies Expr) as Expr;
 	}
@@ -587,10 +588,10 @@ export function clone3(self: Expr): Expr {
 		return ({
 			tag: "Mul",
 			0: { clone: (value: Expr) => {
-				return impl5.clone(value, Location.std().library.boxCloneValue);
+				return impl5.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self0_3),
 			1: { clone: (value: Expr) => {
-				return impl5.clone(value, Location.std().library.boxCloneValue);
+				return impl5.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self1_2)
 		} satisfies Expr) as Expr;
 	}
@@ -600,7 +601,7 @@ export function clone3(self: Expr): Expr {
 		return ({
 			tag: "Neg",
 			0: { clone: (value: Expr) => {
-				return impl5.clone(value, Location.std().library.boxCloneValue);
+				return impl5.clone(value, Location.stdAt(stdSite0));
 			} }.clone(__self0_4)
 		} satisfies Expr) as Expr;
 	}
@@ -610,10 +611,7 @@ export function eq(self: Expr, other: Expr): boolean {
 	const enum_: Expr = self;
 	const s: number | bigint = enum_.tag === "Number" ? 0 : enum_.tag === "Add" ? 1 : enum_.tag === "Mul" ? 2 : 3;
 	const enum_2: Expr = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Number" ? 0 : enum_2.tag === "Add" ? 1 : enum_2.tag === "Mul" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "Number" ? 0 : enum_2.tag === "Add" ? 1 : enum_2.tag === "Mul" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -729,7 +727,7 @@ function simplify(expression: Expr): Expr {
 			matched2 = true;
 			return ({
 				tag: "Number",
-				0: I32.Add.add(left3, right3, panicSite1)
+				0: I32.add(left3, right3, panicSite1)
 			} satisfies Expr) as Expr;
 		}
 		let left4!: Expr;
@@ -771,7 +769,7 @@ function simplify(expression: Expr): Expr {
 			matched3 = true;
 			return ({
 				tag: "Number",
-				0: I32.Mul.mul(left7, right7, panicSite2)
+				0: I32.mul(left7, right7, panicSite2)
 			} satisfies Expr) as Expr;
 		}
 		let left8!: Expr;
@@ -1217,10 +1215,7 @@ export function main(): undefined {
 		let matched: boolean = false;
 		let value3!: number;
 		if (!matched && true && candidate !== null && true && candidate.ok && (value3 = candidate.value, true)) {
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(value3, 2, panicSite10), 0)) {
+			if (I32.rem(value3, 2, panicSite10) === 0) {
 				matched = true;
 				v10 = true;
 			}

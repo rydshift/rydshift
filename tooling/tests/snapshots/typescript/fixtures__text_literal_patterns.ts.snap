@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, IntegerCrossing, Str, RustString, Fmt, print, Cmp, some, panicLiteral } from "@rydshift/mirror";
+import { IntegerCrossing, Str, RustString, Fmt, print, some, panicLiteral } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 function classify(word: string): string {
 	let matched: boolean = false;
@@ -31,7 +31,7 @@ function classify(word: string): string {
 	}
 	let other2!: string;
 	if (!matched && (other2 = word, true)) {
-		if (Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(other2)), 5)) {
+		if (IntegerCrossing.wideHybrid(Str.len(other2)) > 5) {
 			matched = true;
 			return "long";
 		}

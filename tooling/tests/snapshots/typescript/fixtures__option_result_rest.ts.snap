@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, ok, Option, Result, Tuple, ref, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, Option, Result, Tuple, ref, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/option_result_rest.rs", 19, 42);
 const panicSite1 = Location.at("fixtures/src/option_result_rest.rs", 29, 32);
@@ -106,10 +106,10 @@ export function main(): undefined {
 	let v2!: Arguments;
 	const args3: [Option<number>, Option<number>] = [Option.orElse(none, (): Option<number> => {
 		return Option.map(some2, (value: number): number => {
-			return I32.Add.add(value, 7, panicSite0);
+			return I32.add(value, 7, panicSite0);
 		});
 	}), Option.filter(some2, (value2: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value2, 5);
+		return value2 > 5;
 	})] satisfies [Option<number>, Option<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -171,11 +171,11 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [number, number] = [Option.mapOr(some2, 0, (value3: number): number => {
-		return I32.Mul.mul(value3, 3, panicSite1);
+		return I32.mul(value3, 3, panicSite1);
 	}), Option.mapOrElse(none, (): number => {
 		return -1;
 	}, (value4: number): number => {
-		return I32.Mul.mul(value4, 3, panicSite2);
+		return I32.mul(value4, 3, panicSite2);
 	})] satisfies [number, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
@@ -206,8 +206,8 @@ export function main(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [Option<number>] = [Option.andThen(some2, (value5: number): Option<number> => {
-		if (Cmp.gt(I32.PartialOrd, value5, 1)) {
-			return some(I32.Mul.mul(value5, 10, panicSite3));
+		if (value5 > 1) {
+			return some(I32.mul(value5, 10, panicSite3));
 		} else {
 			return null;
 		}
@@ -231,7 +231,7 @@ export function main(): undefined {
 	}, (value6: Option<number>) => {
 		slot = value6;
 	}), (): number => {
-		return I32.Mul.mul(Option.unwrapOr(some2, 0), 2, panicSite4);
+		return I32.mul(Option.unwrapOr(some2, 0), 2, panicSite4);
 	}, true);
 	place.v = I32.add(place.v, 1, panicSite5);
 	const before: Option<number> = slot;
@@ -430,7 +430,7 @@ export function main(): undefined {
 	print(v9);
 	let v10!: Arguments;
 	const args19: [Result<number, RustString>] = [Result.andThen(Result.Clone(I32.Clone, RustString.Clone).clone(good), (value10: number): Result<number, RustString> => {
-		return parse(RustString.toString(I32.Mul.mul(value10, 2, panicSite6), I32.Display).text);
+		return parse(RustString.toString(I32.mul(value10, 2, panicSite6), I32.Display).text);
 	})] satisfies [Result<number, RustString>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{

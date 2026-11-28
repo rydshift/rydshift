@@ -1,0 +1,199 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum associated_name_collision {
+        public protocol HasItem {
+            associatedtype Value
+
+            associatedtype _Associated610_Item
+
+            static func _drop_Associated610_Item(_ param0: _Associated610_Item) throws(RydshiftMirror.Panic) -> ()
+
+            static func item(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated610_Item
+        }
+
+        public enum HasItem__Associated610_Item_Glue<Witness: HasItem>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated610_Item
+
+            public static func drop(_ value: Witness._Associated610_Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated610_Item(value)
+            }
+        }
+
+        public protocol Object_HasItem<_Associated610_Item>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated610_Item
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_HasItem {
+            public struct Boxed<ObjectImplWitness: crate.associated_name_collision.HasItem>: Object_HasItem {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated610_Item = ObjectImplWitness._Associated610_Item
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.associated_name_collision.HasItem>: Object_HasItem {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated610_Item = ObjectImplWitness._Associated610_Item
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.associated_name_collision.HasItem>: Object_HasItem {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated610_Item = ObjectImplWitness._Associated610_Item
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.associated_name_collision.HasItem where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.associated_name_collision.Object_HasItem<ObjectAssociated0>
+
+                public typealias _Associated610_Item = ObjectAssociated0
+
+                public static func _drop_Associated610_Item(_ param0: _Associated610_Item) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public static func item(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated610_Item {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public struct Holder<Item> {
+            public var _0: Item
+
+            public init(_ _0: Item) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropItem: RydshiftMirror.DropGlue>(_ value: Self, _ dropItem: DropItem.Type) throws(RydshiftMirror.Panic) -> () where DropItem.Value == Item {
+                try DropItem.drop(value._0)
+            }
+        }
+
+        public enum impl0<Item, DropItem: RydshiftMirror.DropGlue>: crate.associated_name_collision.HasItem where DropItem.Value == Item {
+            public typealias Value = crate.associated_name_collision.Holder<Item>
+
+            public typealias _Associated610_Item = Swift.UInt8
+
+            public static func _drop_Associated610_Item(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func item(_ this: crate.associated_name_collision.Holder<Item>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                var live_this: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let result: Swift.UInt8 = (7 as Swift.UInt8)
+                    if RydshiftMirror.Live.holds(live_this) {
+                        live_this = false
+                        try crate.associated_name_collision.Holder<Item>._drop(this, DropItem.self)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_this) {
+                            try crate.associated_name_collision.Holder<Item>._drop(this, DropItem.self)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public static func read<Value_0, Witness1: crate.associated_name_collision.HasItem, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated610_Item where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_value = false
+                let result: Witness1._Associated610_Item = try Witness1.item(value)
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try DropValue_0.drop(value)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropValue_0.drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.associated_name_collision.read(crate.associated_name_collision.Holder<RydshiftMirror.RustString>(RydshiftMirror.RustString(RydshiftMirror.Str("held"))), crate.associated_name_collision.impl0<RydshiftMirror.RustString, RydshiftMirror.NoGlue<RydshiftMirror.RustString>>.self, RydshiftMirror.NoGlue<crate.associated_name_collision.Holder<RydshiftMirror.RustString>>.self))
+                let value_1: Swift.UInt8 = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

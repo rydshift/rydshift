@@ -1,0 +1,1575 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.associated_records {
+    public enum crated {
+        public protocol Labeller {
+            associatedtype Value
+
+            associatedtype P
+
+            static func label(_ param0: Value, _ param1: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+        }
+
+        public protocol Object_Labeller<P>: RydshiftMirror.DynamicLayout {
+            associatedtype P
+
+            func Labeller_label(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Labeller {
+            public struct Boxed<ObjectImplWitness: crate.associated_records.crated.Labeller>: Object_Labeller {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias P = ObjectImplWitness.P
+
+                public func Labeller_label(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.label(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.associated_records.crated.Labeller>: Object_Labeller {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias P = ObjectImplWitness.P
+
+                public func Labeller_label(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.label(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.associated_records.crated.Labeller>: Object_Labeller {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias P = ObjectImplWitness.P
+
+                public func Labeller_label(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.label(self.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0>: crate.associated_records.crated.Labeller {
+                public typealias Value = any crate.associated_records.crated.Object_Labeller<ObjectAssociated0>
+
+                public typealias P = ObjectAssociated0
+
+                public static func label(_ param0: any crate.associated_records.crated.Object_Labeller<ObjectAssociated0>, _ param1: ObjectAssociated0) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.Labeller_label(param1)
+                }
+            }
+        }
+
+        public struct Brackets {
+            public init() {
+            }
+        }
+
+        public enum impl0<P, Witness1: RydshiftMirror.DebugWitness, DropP: RydshiftMirror.DropGlue>: crate.associated_records.crated.Labeller where Witness1.Value == P, DropP.Value == P {
+            public typealias Value = crate.associated_records.crated.Brackets
+
+            public static func label(_ this: crate.associated_records.crated.Brackets, _ part: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                var value: RydshiftMirror.RustString
+                var value_1: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<P> = RydshiftMirror.Tuple1(part)
+                let value_2: P = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try Witness1.fmt(value_2, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("]")], args_1)
+                value = try RydshiftMirror.RustString.format(value_1)
+                return value
+            }
+        }
+
+        public struct Wrapped<P> {
+            public var part: P
+
+            public var count: Swift.UInt8
+
+            public init(part: P, count: Swift.UInt8) {
+                self.part = part
+                self.count = count
+            }
+
+            public static func _drop<DropP: RydshiftMirror.DropGlue>(_ value: Self, _ dropP: DropP.Type) throws(RydshiftMirror.Panic) -> () where DropP.Value == P {
+                try DropP.drop(value.part)
+            }
+        }
+
+        public enum impl1<P, Witness1: RydshiftMirror.DebugWitness, DropP: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == P, DropP.Value == P {
+            public typealias Value = crate.associated_records.crated.Wrapped<P>
+
+            public static func fmt(_ this: crate.associated_records.crated.Wrapped<P>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: P = this.part
+                let value_1: Swift.UInt8 = this.count
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try Witness1.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Wrapped"), [(RydshiftMirror.Str("part"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("count"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum Either<P> {
+            case Left(P)
+            case Right(Swift.UInt8)
+            case Neither
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Left = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Right = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Neither = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Left = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Right = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Neither = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Left_0: P {
+                get {
+                    if case .Left(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Left(_) = self {
+                        self = .Left(newValue)
+                    }
+                }
+            }
+
+            public var _Right_0: Swift.UInt8 {
+                get {
+                    if case .Right(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Right(_) = self {
+                        self = .Right(newValue)
+                    }
+                }
+            }
+
+            public static func _drop<DropP: RydshiftMirror.DropGlue>(_ value: Self, _ dropP: DropP.Type) throws(RydshiftMirror.Panic) -> () where DropP.Value == P {
+                if case .Left(let field0) = value {
+                    try DropP.drop(field0)
+                }
+            }
+        }
+
+        public enum impl2<P, Witness1: RydshiftMirror.DebugWitness, DropP: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == P, DropP.Value == P {
+            public typealias Value = crate.associated_records.crated.Either<P>
+
+            public static func fmt(_ this: crate.associated_records.crated.Either<P>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.associated_records.crated.Either<P> = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        let __self_0: P = value._Left_0
+                        let value_1: P = __self_0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness1.fmt(value_1, formatter)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Left"), [RydshiftMirror.DynDebug(called_closure_0)])
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let __self_0_1: Swift.UInt8 = value._Right_0
+                        let value_2: Swift.UInt8 = __self_0_1
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_2, formatter_1)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Right"), [RydshiftMirror.DynDebug(called_closure_1)])
+                    }
+                    block_3: do {
+                        if !(value._variant == (2 as Swift.Int)) {
+                            break block_3
+                        }
+                        return try f.writeStr(RydshiftMirror.Str("Neither"))
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public enum Chain<P> {
+            case Link(P, RydshiftMirror.Box<crate.associated_records.crated.Chain<P>>)
+            case End
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Link = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .End = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Link = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .End = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Link_0: P {
+                get {
+                    if case .Link(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Link(_, let field1) = self {
+                        self = .Link(newValue, field1)
+                    }
+                }
+            }
+
+            public var _Link_1: RydshiftMirror.Box<crate.associated_records.crated.Chain<P>> {
+                get {
+                    if case .Link(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Link(let field0, _) = self {
+                        self = .Link(field0, newValue)
+                    }
+                }
+            }
+
+            public static func _drop<DropP: RydshiftMirror.DropGlue>(_ value: Self, _ dropP: DropP.Type) throws(RydshiftMirror.Panic) -> () where DropP.Value == P {
+                if case .Link(let field0, let field1) = value {
+                    do throws(RydshiftMirror.Panic) {
+                        try DropP.drop(field0)
+                    } catch let dropping {
+                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            try crate.associated_records.crated.Chain<P>._drop(field1.value, DropP.self)
+                        }
+                        RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                        throw dropping
+                    }
+                    try crate.associated_records.crated.Chain<P>._drop(field1.value, DropP.self)
+                }
+            }
+        }
+
+        public enum impl3<P, Witness1: RydshiftMirror.DebugWitness, DropP: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == P, DropP.Value == P {
+            public typealias Value = crate.associated_records.crated.Chain<P>
+
+            public static func fmt(_ this: crate.associated_records.crated.Chain<P>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.associated_records.crated.Chain<P> = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        let __self_0: P = value._Link_0
+                        let __self_1: RydshiftMirror.Box<crate.associated_records.crated.Chain<P>> = value._Link_1
+                        let value_1: P = __self_0
+                        let value_2: RydshiftMirror.Box<crate.associated_records.crated.Chain<P>> = __self_1
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness1.fmt(value_1, formatter)
+                        }
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Box<crate.associated_records.crated.Chain<P>>.Debug<crate.associated_records.crated.impl3<P, Witness1, DropP>>.fmt(value_2, formatter_1)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Link"), [RydshiftMirror.DynDebug(called_closure_0), RydshiftMirror.DynDebug(called_closure_1)])
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        return try f.writeStr(RydshiftMirror.Str("End"))
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public protocol Piece {
+            associatedtype Value
+
+            associatedtype _Associated362_Part
+
+            associatedtype _Associated362_PartBound0: RydshiftMirror.DebugWitness where _Associated362_PartBound0.Value == Self._Associated362_Part
+
+            associatedtype _Associated362_PartBound1: RydshiftMirror.PartialEqWitness where _Associated362_PartBound1.Value == Self._Associated362_Part, _Associated362_PartBound1.Other == Self._Associated362_Part
+
+            associatedtype _Associated362_PartBound2: RydshiftMirror.CloneWitness where _Associated362_PartBound2.Value == Self._Associated362_Part
+
+            associatedtype Bound1: RydshiftMirror.DebugWitness where Bound1.Value == Value
+
+            static func _drop_Associated362_Part(_ param0: _Associated362_Part) throws(RydshiftMirror.Panic) -> ()
+
+            static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated362_Part
+
+            static func matches<U, Witness4: RydshiftMirror.PartialEqWitness, DropU: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: U, _ witness4: Witness4.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness4.Value == U, Witness4.Other == Self._Associated362_Part, DropU.Value == U
+
+            static func copied<Witness3: RydshiftMirror.CloneWitness>(_ param0: Value, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Self._Associated362_Part where Witness3.Value == Self._Associated362_Part
+
+            static func labelled<L, Witness4: crate.associated_records.crated.Labeller, DropL: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: L, _ witness4: Witness4.Type, _ dropL: DropL.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == L, Witness4.P == Self._Associated362_Part, DropL.Value == L
+
+            static func wrapped(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<Self._Associated362_Part>
+
+            static func chosen(_ param0: Value, _ param1: crate.associated_records.crated.Either<Self._Associated362_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+
+            static func chained(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<Self._Associated362_Part>
+
+            static func length(_ param0: Value, _ param1: crate.associated_records.crated.Chain<Self._Associated362_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt
+        }
+
+        public enum Piece__Associated362_Part_Glue<Witness: Piece>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated362_Part
+
+            public static func drop(_ value: Witness._Associated362_Part) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated362_Part(value)
+            }
+        }
+
+        public protocol Object_Piece<_Associated362_Part>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated362_Part
+
+            associatedtype _Associated362_PartBound0: RydshiftMirror.DebugWitness where _Associated362_PartBound0.Value == _Associated362_Part
+
+            associatedtype _Associated362_PartBound1: RydshiftMirror.PartialEqWitness where _Associated362_PartBound1.Value == _Associated362_Part, _Associated362_PartBound1.Other == _Associated362_Part
+
+            associatedtype _Associated362_PartBound2: RydshiftMirror.CloneWitness where _Associated362_PartBound2.Value == _Associated362_Part
+
+            func Piece_part() throws(RydshiftMirror.Panic) -> _Associated362_Part
+
+            func Piece_wrapped(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<_Associated362_Part>
+
+            func Piece_chosen(_ param0: crate.associated_records.crated.Either<_Associated362_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+
+            func Piece_chained(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<_Associated362_Part>
+
+            func Piece_length(_ param0: crate.associated_records.crated.Chain<_Associated362_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt
+
+            func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Piece {
+            public struct Boxed<ObjectImplWitness: crate.associated_records.crated.Piece>: Object_Piece {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated362_Part = ObjectImplWitness._Associated362_Part
+
+                public typealias _Associated362_PartBound0 = ObjectImplWitness._Associated362_PartBound0
+
+                public typealias _Associated362_PartBound1 = ObjectImplWitness._Associated362_PartBound1
+
+                public typealias _Associated362_PartBound2 = ObjectImplWitness._Associated362_PartBound2
+
+                public func Piece_part() throws(RydshiftMirror.Panic) -> _Associated362_Part {
+                    return try ObjectImplWitness.part(self.value.value)
+                }
+
+                public func Piece_wrapped(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<_Associated362_Part> {
+                    return try ObjectImplWitness.wrapped(self.value.value, param0)
+                }
+
+                public func Piece_chosen(_ param0: crate.associated_records.crated.Either<_Associated362_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.chosen(self.value.value, param0)
+                }
+
+                public func Piece_chained(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<_Associated362_Part> {
+                    return try ObjectImplWitness.chained(self.value.value, param0)
+                }
+
+                public func Piece_length(_ param0: crate.associated_records.crated.Chain<_Associated362_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                    return try ObjectImplWitness.length(self.value.value, param0)
+                }
+
+                public func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                    return try ObjectImplWitness.Bound1.fmt(self.value.value, formatter)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.associated_records.crated.Piece>: Object_Piece {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated362_Part = ObjectImplWitness._Associated362_Part
+
+                public typealias _Associated362_PartBound0 = ObjectImplWitness._Associated362_PartBound0
+
+                public typealias _Associated362_PartBound1 = ObjectImplWitness._Associated362_PartBound1
+
+                public typealias _Associated362_PartBound2 = ObjectImplWitness._Associated362_PartBound2
+
+                public func Piece_part() throws(RydshiftMirror.Panic) -> _Associated362_Part {
+                    return try ObjectImplWitness.part(self.value.value)
+                }
+
+                public func Piece_wrapped(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<_Associated362_Part> {
+                    return try ObjectImplWitness.wrapped(self.value.value, param0)
+                }
+
+                public func Piece_chosen(_ param0: crate.associated_records.crated.Either<_Associated362_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.chosen(self.value.value, param0)
+                }
+
+                public func Piece_chained(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<_Associated362_Part> {
+                    return try ObjectImplWitness.chained(self.value.value, param0)
+                }
+
+                public func Piece_length(_ param0: crate.associated_records.crated.Chain<_Associated362_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                    return try ObjectImplWitness.length(self.value.value, param0)
+                }
+
+                public func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                    return try ObjectImplWitness.Bound1.fmt(self.value.value, formatter)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.associated_records.crated.Piece>: Object_Piece {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated362_Part = ObjectImplWitness._Associated362_Part
+
+                public typealias _Associated362_PartBound0 = ObjectImplWitness._Associated362_PartBound0
+
+                public typealias _Associated362_PartBound1 = ObjectImplWitness._Associated362_PartBound1
+
+                public typealias _Associated362_PartBound2 = ObjectImplWitness._Associated362_PartBound2
+
+                public func Piece_part() throws(RydshiftMirror.Panic) -> _Associated362_Part {
+                    return try ObjectImplWitness.part(self.value)
+                }
+
+                public func Piece_wrapped(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<_Associated362_Part> {
+                    return try ObjectImplWitness.wrapped(self.value, param0)
+                }
+
+                public func Piece_chosen(_ param0: crate.associated_records.crated.Either<_Associated362_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.chosen(self.value, param0)
+                }
+
+                public func Piece_chained(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<_Associated362_Part> {
+                    return try ObjectImplWitness.chained(self.value, param0)
+                }
+
+                public func Piece_length(_ param0: crate.associated_records.crated.Chain<_Associated362_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                    return try ObjectImplWitness.length(self.value, param0)
+                }
+
+                public func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                    return try ObjectImplWitness.Bound1.fmt(self.value, formatter)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness, ObjectAssociatedBound0_1: RydshiftMirror.PartialEqWitness, ObjectAssociatedBound0_2: RydshiftMirror.CloneWitness>: crate.associated_records.crated.Piece where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Other == ObjectAssociated0, ObjectAssociatedBound0_2.Value == ObjectAssociated0 {
+                public typealias Value = any crate.associated_records.crated.Object_Piece<ObjectAssociated0>
+
+                public typealias _Associated362_Part = ObjectAssociated0
+
+                public static func _drop_Associated362_Part(_ param0: _Associated362_Part) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public typealias _Associated362_PartBound0 = ObjectAssociatedBound0_0
+
+                public typealias _Associated362_PartBound1 = ObjectAssociatedBound0_1
+
+                public typealias _Associated362_PartBound2 = ObjectAssociatedBound0_2
+
+                public typealias Bound1 = Debug<ObjectAssociated0>
+
+                public static func part(_ param0: any crate.associated_records.crated.Object_Piece<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
+                    return try param0.Piece_part()
+                }
+
+                public static func wrapped(_ param0: any crate.associated_records.crated.Object_Piece<ObjectAssociated0>, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<ObjectAssociated0> {
+                    return try param0.Piece_wrapped(param1)
+                }
+
+                public static func chosen(_ param0: any crate.associated_records.crated.Object_Piece<ObjectAssociated0>, _ param1: crate.associated_records.crated.Either<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.Piece_chosen(param1)
+                }
+
+                public static func chained(_ param0: any crate.associated_records.crated.Object_Piece<ObjectAssociated0>, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<ObjectAssociated0> {
+                    return try param0.Piece_chained(param1)
+                }
+
+                public static func length(_ param0: any crate.associated_records.crated.Object_Piece<ObjectAssociated0>, _ param1: crate.associated_records.crated.Chain<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                    return try param0.Piece_length(param1)
+                }
+
+                public static func matches<U, Witness4: RydshiftMirror.PartialEqWitness, DropU: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: U, _ witness4: Witness4.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness4.Value == U, Witness4.Other == Self._Associated362_Part, DropU.Value == U {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func copied<Witness3: RydshiftMirror.CloneWitness>(_ param0: Value, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Self._Associated362_Part where Witness3.Value == Self._Associated362_Part {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func labelled<L, Witness4: crate.associated_records.crated.Labeller, DropL: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: L, _ witness4: Witness4.Type, _ dropL: DropL.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == L, Witness4.P == Self._Associated362_Part, DropL.Value == L {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+
+            public enum Debug<_Associated362_Part>: RydshiftMirror.DebugWitness {
+                public typealias Value = any crate.associated_records.crated.Object_Piece<_Associated362_Part>
+
+                public static func fmt(_ value: any crate.associated_records.crated.Object_Piece<_Associated362_Part>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                    return try value.Debug_fmt(formatter)
+                }
+            }
+        }
+
+        public protocol Maker {
+            associatedtype Value
+
+            static func __Associated372_Made_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+
+            static func __Associated372_Made_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type) -> any crate.associated_records.crated.Piece.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0, Witness3.Value == _Own0, Witness3.Other == _Own0
+
+            static func make<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.PartialEqWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V, Witness5.Other == V, DropV.Value == V
+        }
+
+        public enum Maker__Associated372_Made_Glue<Witness4: Maker, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+            public static var erased: any RydshiftMirror.DropGlue.Type {
+                    return Witness4.__Associated372_Made_glue(Drop_Own0.self)
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0<Witness4: Maker, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness>: crate.associated_records.crated.Piece where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0, Witness3.Value == _Own0, Witness3.Other == _Own0 {
+            public typealias Value = Any
+
+            public typealias _Associated362_Part = Any
+
+            public typealias _Associated362_PartBound0 = Maker__Associated372_Made_Bound0__Associated362_PartBound0<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>
+
+            public typealias _Associated362_PartBound1 = Maker__Associated372_Made_Bound0__Associated362_PartBound1<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>
+
+            public typealias _Associated362_PartBound2 = Maker__Associated372_Made_Bound0__Associated362_PartBound2<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>
+
+            public typealias Bound1 = Maker__Associated372_Made_Bound0_Bound1<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>
+
+            public static func _drop_Associated362_Part(_ param0: _Associated362_Part) throws(RydshiftMirror.Panic) -> () {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> () {
+                    return try Opened._drop_Associated362_Part((param0 as? Opened._Associated362_Part)!)
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated362_Part {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Self._Associated362_Part {
+                    let given: Opened._Associated362_Part = try Opened.part((param0 as? Opened.Value)!)
+                    return given
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func matches<U, Witness4Own: RydshiftMirror.PartialEqWitness, DropU: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: U, _ witness4: Witness4Own.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness4Own.Value == U, Witness4Own.Other == Self._Associated362_Part, DropU.Value == U {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                    return try Opened.matches((param0 as? Opened.Value)!, param1, Maker__Associated372_Made_Bound0_8_Witness4Own<Witness4Own, Opened._Associated362_Part>.self, dropU)
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func copied<Witness3Own: RydshiftMirror.CloneWitness>(_ param0: Value, _ witness3: Witness3Own.Type) throws(RydshiftMirror.Panic) -> Self._Associated362_Part where Witness3Own.Value == Self._Associated362_Part {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Self._Associated362_Part {
+                    let given: Opened._Associated362_Part = try Opened.copied((param0 as? Opened.Value)!, Maker__Associated372_Made_Bound0_9_Witness3Own<Witness3Own, Opened._Associated362_Part>.self)
+                    return given
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func labelled<L, Witness4Own: crate.associated_records.crated.Labeller, DropL: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: L, _ witness4: Witness4Own.Type, _ dropL: DropL.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4Own.Value == L, Witness4Own.P == Self._Associated362_Part, DropL.Value == L {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try Opened.labelled((param0 as? Opened.Value)!, param1, Maker__Associated372_Made_Bound0_10_Witness4Own<Witness4Own, Opened._Associated362_Part>.self, dropL)
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func wrapped(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<Self._Associated362_Part> {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<Self._Associated362_Part> {
+                    let given: crate.associated_records.crated.Wrapped<Opened._Associated362_Part> = try Opened.wrapped((param0 as? Opened.Value)!, param1)
+                    let called_closure_0: (Opened._Associated362_Part) -> Any = { (part: Opened._Associated362_Part) -> Any in
+                        return part
+                    }
+                    return Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Wrapped(given, called_closure_0)
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func chosen(_ param0: Value, _ param1: crate.associated_records.crated.Either<Self._Associated362_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    let called_closure_0: (Any) -> Opened._Associated362_Part = { (part: Any) -> Opened._Associated362_Part in
+                        return (part as? Opened._Associated362_Part)!
+                    }
+                    return try Opened.chosen((param0 as? Opened.Value)!, Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Either(param1, called_closure_0))
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func chained(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<Self._Associated362_Part> {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<Self._Associated362_Part> {
+                    let given: crate.associated_records.crated.Chain<Opened._Associated362_Part> = try Opened.chained((param0 as? Opened.Value)!, param1)
+                    let called_closure_0: (Opened._Associated362_Part) -> Any = { (part: Opened._Associated362_Part) -> Any in
+                        return part
+                    }
+                    return Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Chain(given, called_closure_0)
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static func length(_ param0: Value, _ param1: crate.associated_records.crated.Chain<Self._Associated362_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                    let called_closure_0: (Any) -> Opened._Associated362_Part = { (part: Any) -> Opened._Associated362_Part in
+                        return (part as? Opened._Associated362_Part)!
+                    }
+                    return try Opened.length((param0 as? Opened.Value)!, Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Chain(param1, called_closure_0))
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static var _erasedImpl: any crate.associated_records.crated.Piece.Type {
+                    return Witness4.__Associated372_Made_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Witness3.self)
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0__Associated362_PartBound0<Witness4: Maker, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0, Witness3.Value == _Own0, Witness3.Other == _Own0 {
+            public typealias Value = Any
+
+            public static var erased: any RydshiftMirror.DebugWitness.Type {
+                    func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
+                        return Opened._Associated362_PartBound0.self
+                    }
+                    return opened(Maker__Associated372_Made_Bound0<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>._erasedImpl)
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0__Associated362_PartBound1<Witness4: Maker, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness>: RydshiftMirror.ErasedPartialEq where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0, Witness3.Value == _Own0, Witness3.Other == _Own0 {
+            public typealias Value = Any
+
+            public typealias Other = Any
+
+            public static var erased: any RydshiftMirror.PartialEqWitness.Type {
+                    func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) -> any RydshiftMirror.PartialEqWitness.Type {
+                        return Opened._Associated362_PartBound1.self
+                    }
+                    return opened(Maker__Associated372_Made_Bound0<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>._erasedImpl)
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0__Associated362_PartBound2<Witness4: Maker, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0, Witness3.Value == _Own0, Witness3.Other == _Own0 {
+            public typealias Value = Any
+
+            public static var erased: any RydshiftMirror.CloneWitness.Type {
+                    func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) -> any RydshiftMirror.CloneWitness.Type {
+                        return Opened._Associated362_PartBound2.self
+                    }
+                    return opened(Maker__Associated372_Made_Bound0<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>._erasedImpl)
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0_Bound1<Witness4: Maker, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0, Witness3.Value == _Own0, Witness3.Other == _Own0 {
+            public typealias Value = Any
+
+            public static var erased: any RydshiftMirror.DebugWitness.Type {
+                    func opened<Opened: crate.associated_records.crated.Piece>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
+                        return Opened.Bound1.self
+                    }
+                    return opened(Maker__Associated372_Made_Bound0<Witness4, _Own0, Drop_Own0, Witness1, Witness2, Witness3>._erasedImpl)
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0_8_Witness4Own<Handed: RydshiftMirror.PartialEqWitness, Fixed_Other>: RydshiftMirror.ErasedPartialEq {
+            public typealias Value = Handed.Value
+
+            public typealias Other = Fixed_Other
+
+            public static var erased: any RydshiftMirror.PartialEqWitness.Type {
+                    return Handed.self
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0_9_Witness3Own<Handed: RydshiftMirror.CloneWitness, Fixed_Value>: RydshiftMirror.ErasedClone {
+            public typealias Value = Fixed_Value
+
+            public static var erased: any RydshiftMirror.CloneWitness.Type {
+                    return Handed.self
+            }
+        }
+
+        public enum Maker__Associated372_Made_Bound0_10_Witness4Own<Handed: crate.associated_records.crated.Labeller, Fixed_P>: crate.associated_records.crated.Labeller {
+            public typealias Value = Handed.Value
+
+            public typealias P = Fixed_P
+
+            public static func label(_ param0: Value, _ param1: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                func opened<Opened: crate.associated_records.crated.Labeller>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try Opened.label((param0 as? Opened.Value)!, (param1 as? Opened.P)!)
+                }
+                return try opened(Self._erasedImpl)
+            }
+
+            public static var _erasedImpl: any crate.associated_records.crated.Labeller.Type {
+                    return Handed.self
+            }
+        }
+
+        public static func Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Wrapped<From0, To0>(_ held: crate.associated_records.crated.Wrapped<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.crated.Wrapped<To0> {
+            return crate.associated_records.crated.Wrapped<To0>(part: part0(held.part), count: held.count)
+        }
+
+        public static func Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Either<From0, To0>(_ held: crate.associated_records.crated.Either<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.crated.Either<To0> {
+            switch held._variant {
+                case 0:
+                    return crate.associated_records.crated.Either<To0>.Left(part0(held._Left_0))
+                case 1:
+                    return crate.associated_records.crated.Either<To0>.Right(held._Right_0)
+                default:
+                    return crate.associated_records.crated.Either<To0>.Neither
+            }
+        }
+
+        public static func Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Chain<From0, To0>(_ held: crate.associated_records.crated.Chain<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.crated.Chain<To0> {
+            switch held._variant {
+                case 0:
+                    let called_closure_0: (crate.associated_records.crated.Chain<From0>) -> crate.associated_records.crated.Chain<To0> = { (part: crate.associated_records.crated.Chain<From0>) -> crate.associated_records.crated.Chain<To0> in
+                        let called_closure_0: (From0) -> To0 = { (part: From0) -> To0 in
+                            return part0(part)
+                        }
+                        return Maker__Associated372_Made_Bound0_recast_crate_associated_records_crated_Chain(part, called_closure_0)
+                    }
+                    return crate.associated_records.crated.Chain<To0>.Link(part0(held._Link_0), held._Link_1.crossed(called_closure_0))
+                default:
+                    return crate.associated_records.crated.Chain<To0>.End
+            }
+        }
+
+        public struct Tile<V> {
+            public var _0: V
+
+            public var _1: Swift.UInt8
+
+            public init(_ _0: V, _ _1: Swift.UInt8) {
+                self._0 = _0
+                self._1 = _1
+            }
+
+            public static func _drop<DropV: RydshiftMirror.DropGlue>(_ value: Self, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where DropV.Value == V {
+                try DropV.drop(value._0)
+            }
+        }
+
+        public enum impl4<V, Witness1: RydshiftMirror.DebugWitness, DropV: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == V, DropV.Value == V {
+            public typealias Value = crate.associated_records.crated.Tile<V>
+
+            public static func fmt(_ this: crate.associated_records.crated.Tile<V>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: V = this._0
+                let value_1: Swift.UInt8 = this._1
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try Witness1.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Tile"), [RydshiftMirror.DynDebug(called_closure_0), RydshiftMirror.DynDebug(called_closure_1)])
+            }
+        }
+
+        public enum impl5<V, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness, DropV: RydshiftMirror.DropGlue>: crate.associated_records.crated.Piece where Witness1.Value == V, Witness2.Value == V, Witness3.Value == V, Witness3.Other == V, DropV.Value == V {
+            public typealias Value = crate.associated_records.crated.Tile<V>
+
+            public typealias _Associated362_Part = (V, Swift.UInt8)
+
+            public typealias _Associated362_PartBound0 = RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>
+
+            public typealias _Associated362_PartBound1 = RydshiftMirror.TuplePartialEq<Witness3, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>
+
+            public typealias _Associated362_PartBound2 = RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>
+
+            public static func _drop_Associated362_Part(_ dropped: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
+                try DropV.drop(dropped.0)
+            }
+
+            public typealias Bound1 = crate.associated_records.crated.impl4<V, Witness1, DropV>
+
+            public static func part(_ this: crate.associated_records.crated.Tile<V>) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/crated.rs", line: (79 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return (operand!, this._1)
+            }
+
+            public static func matches<U, Witness5: RydshiftMirror.PartialEqWitness, DropU: RydshiftMirror.DropGlue>(_ this: crate.associated_records.crated.Tile<V>, _ other: U, _ witness5: Witness5.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness5.Value == U, Witness5.Other == (V, Swift.UInt8), DropU.Value == U {
+                var live_other: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    var temporary: Swift.Optional<(V, Swift.UInt8)> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        let value: U = other
+                        temporary = .`some`(try crate.associated_records.crated.impl5<V, Witness1, Witness2, Witness3, DropV>.part(this))
+                        let result: Swift.Bool = try Witness5.eq(value, temporary!, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/crated.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        if case .`some`(let dropped) = temporary {
+                            temporary = nil
+                            try DropV.drop(dropped.0)
+                        }
+                        if RydshiftMirror.Live.holds(live_other) {
+                            live_other = false
+                            try DropU.drop(other)
+                        }
+                        return result
+                    } catch let panic {
+                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_1) = temporary {
+                                temporary = nil
+                                try DropV.drop(dropped_1.0)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_other) {
+                            try DropU.drop(other)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+            }
+
+            public static func copied<Witness4: RydshiftMirror.CloneWitness>(_ this: crate.associated_records.crated.Tile<V>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) where Witness4.Value == (V, Swift.UInt8) {
+                let part: (V, Swift.UInt8) = try crate.associated_records.crated.impl5<V, Witness1, Witness2, Witness3, DropV>.part(this)
+                var live_part: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let operand: Swift.Optional<V> = .`some`(try Witness2.clone(part.0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/crated.rs", line: (91 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                    let result: (V, Swift.UInt8) = (operand!, RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd(part.1, (10 as Swift.UInt8)))
+                    if RydshiftMirror.Live.holds(live_part) {
+                        live_part = false
+                        try DropV.drop(part.0)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_part) {
+                            try DropV.drop(part.0)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+
+            public static func labelled<L, Witness5: crate.associated_records.crated.Labeller, DropL: RydshiftMirror.DropGlue>(_ this: crate.associated_records.crated.Tile<V>, _ labeller: L, _ witness5: Witness5.Type, _ dropL: DropL.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness5.Value == L, Witness5.P == (V, Swift.UInt8), DropL.Value == L {
+                var temporary: Swift.Optional<(V, Swift.UInt8)> = nil
+                do throws(RydshiftMirror.Panic) {
+                    let value: L = labeller
+                    temporary = .`some`(try crate.associated_records.crated.impl5<V, Witness1, Witness2, Witness3, DropV>.part(this))
+                    let result: RydshiftMirror.RustString = try Witness5.label(value, temporary!)
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try DropV.drop(dropped.0)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = temporary {
+                            temporary = nil
+                            try DropV.drop(dropped_1.0)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+
+            public static func wrapped(_ this: crate.associated_records.crated.Tile<V>, _ count: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Wrapped<(V, Swift.UInt8)> {
+                let operand: Swift.Optional<(V, Swift.UInt8)> = .`some`(try crate.associated_records.crated.impl5<V, Witness1, Witness2, Witness3, DropV>.part(this))
+                return crate.associated_records.crated.Wrapped<(V, Swift.UInt8)>(part: operand!, count: count)
+            }
+
+            public static func chosen(_ this: crate.associated_records.crated.Tile<V>, _ either: crate.associated_records.crated.Either<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                var holds_part: Swift.Bool = true
+                var live_either: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: crate.associated_records.crated.Either<(V, Swift.UInt8)> = either
+                    block: do {
+                        block_1: do {
+                            if !(value._variant == (0 as Swift.Int)) {
+                                break block_1
+                            }
+                            let part: (V, Swift.UInt8) = value._Left_0
+                            var live_part: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                holds_part = false
+                                var value_1: RydshiftMirror.RustString
+                                var value_2: RydshiftMirror.Arguments
+                                let args: (V, (V, Swift.UInt8)) = (this._0, part)
+                                let value_3: (V, Swift.UInt8) = args.1
+                                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_3, formatter)
+                                }
+                                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                                let value_4: V = args.0
+                                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try Witness1.fmt(value_4, formatter_1)
+                                }
+                                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument(called_closure_1)]
+                                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("left "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                                value_1 = try RydshiftMirror.RustString.format(value_2)
+                                let result: RydshiftMirror.RustString = value_1
+                                if RydshiftMirror.Live.holds(live_part) {
+                                    live_part = false
+                                    try DropV.drop(part.0)
+                                }
+                                if RydshiftMirror.Live.holds(live_either) {
+                                    live_either = false
+                                    if case .Left(let part0_0_0) = either {
+                                        if RydshiftMirror.Live.holds(holds_part) {
+                                            try DropV.drop(part0_0_0.0)
+                                        }
+                                    }
+                                }
+                                return result
+                            } catch let panic {
+                                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_part) {
+                                        try DropV.drop(part.0)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                                throw panic
+                            }
+                        }
+                        block_2: do {
+                            if !(value._variant == (1 as Swift.Int)) {
+                                break block_2
+                            }
+                            let count: Swift.UInt8 = value._Right_0
+                            var value_6: RydshiftMirror.RustString
+                            var value_7: RydshiftMirror.Arguments
+                            let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(count)
+                            let value_8: Swift.UInt8 = args_2._0
+                            let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_8, formatter_2)
+                            }
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                            value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("right "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
+                            value_6 = try RydshiftMirror.RustString.format(value_7)
+                            let result_1: RydshiftMirror.RustString = value_6
+                            if RydshiftMirror.Live.holds(live_either) {
+                                live_either = false
+                                if case .Left(let part0_0_0) = either {
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try DropV.drop(part0_0_0.0)
+                                    }
+                                }
+                            }
+                            return result_1
+                        }
+                        block_3: do {
+                            if !(value._variant == (2 as Swift.Int)) {
+                                break block_3
+                            }
+                            let result_2: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("neither"))
+                            if RydshiftMirror.Live.holds(live_either) {
+                                live_either = false
+                                if case .Left(let part0_0_0) = either {
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try DropV.drop(part0_0_0.0)
+                                    }
+                                }
+                            }
+                            return result_2
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                } catch let panic_1 {
+                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_either) {
+                            if case .Left(let part0_0_0) = either {
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try DropV.drop(part0_0_0.0)
+                                }
+                            }
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_4)
+                    throw panic_1
+                }
+            }
+
+            public static func chained(_ this: crate.associated_records.crated.Tile<V>, _ links: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<(V, Swift.UInt8)> {
+                let value: RydshiftMirror.RustRange<Swift.UInt8> = RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), links)
+                let operand: Swift.Optional<crate.associated_records.crated.Chain<(V, Swift.UInt8)>> = .`some`(crate.associated_records.crated.Chain<(V, Swift.UInt8)>.End)
+                let `self`: crate.associated_records.crated.Tile<V> = this
+                let value_1 = { (chain: crate.associated_records.crated.Chain<(V, Swift.UInt8)>, link: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Chain<(V, Swift.UInt8)> in
+                    var live_chain: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let operand_1: Swift.Optional<V> = .`some`(try Witness2.clone(`self`._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/crated.rs", line: (115 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                        let operand_2: Swift.Optional<(V, Swift.UInt8)> = .`some`((operand_1!, link))
+                        live_chain = false
+                        let result: crate.associated_records.crated.Chain<(V, Swift.UInt8)> = crate.associated_records.crated.Chain<(V, Swift.UInt8)>.Link(operand_2!, RydshiftMirror.Box<crate.associated_records.crated.Chain<(V, Swift.UInt8)>>(chain))
+                        if RydshiftMirror.Live.holds(live_chain) {
+                            live_chain = false
+                            try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(chain, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                        }
+                        return result
+                    } catch let panic {
+                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_chain) {
+                                try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(chain, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                        throw panic
+                    }
+                }
+                return try value.fold(operand!, value_1)
+            }
+
+            public static func length(_ this: crate.associated_records.crated.Tile<V>, _ chain: crate.associated_records.crated.Chain<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                var holds_part: Swift.Bool = true
+                var live_chain: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: crate.associated_records.crated.Chain<(V, Swift.UInt8)> = chain
+                    block: do {
+                        block_1: do {
+                            if !(value._variant == (0 as Swift.Int)) {
+                                break block_1
+                            }
+                            let rest: RydshiftMirror.Box<crate.associated_records.crated.Chain<(V, Swift.UInt8)>> = value._Link_1
+                            var live_rest: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                holds_part = false
+                                let value_1: crate.associated_records.crated.Tile<V> = this
+                                live_rest = false
+                                let result: Swift.UInt = RydshiftMirror.Integer<Swift.UInt>.wrappingAdd(try crate.associated_records.crated.impl5<V, Witness1, Witness2, Witness3, DropV>.length(value_1, rest.value), (1 as Swift.UInt))
+                                if RydshiftMirror.Live.holds(live_rest) {
+                                    live_rest = false
+                                    try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(rest.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                }
+                                if RydshiftMirror.Live.holds(live_chain) {
+                                    live_chain = false
+                                    if case .Link(let part0_0_0, let part0_0_1) = chain {
+                                        do throws(RydshiftMirror.Panic) {
+                                            try DropV.drop(part0_0_0.0)
+                                        } catch let dropping {
+                                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(holds_part) {
+                                                    try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(part0_0_1.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                                }
+                                            }
+                                            RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                                            throw dropping
+                                        }
+                                        if RydshiftMirror.Live.holds(holds_part) {
+                                            try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(part0_0_1.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                        }
+                                    }
+                                }
+                                return result
+                            } catch let panic {
+                                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_rest) {
+                                        try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(rest.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                                throw panic
+                            }
+                        }
+                        block_2: do {
+                            if !(value._variant == (1 as Swift.Int)) {
+                                break block_2
+                            }
+                            let result_1: Swift.UInt = (0 as Swift.UInt)
+                            if RydshiftMirror.Live.holds(live_chain) {
+                                live_chain = false
+                                if case .Link(let part0_0_0, let part0_0_1) = chain {
+                                    do throws(RydshiftMirror.Panic) {
+                                        try DropV.drop(part0_0_0.0)
+                                    } catch let dropping {
+                                        let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(holds_part) {
+                                                try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(part0_0_1.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(dropping, called_closure_2)
+                                        throw dropping
+                                    }
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(part0_0_1.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                    }
+                                }
+                            }
+                            return result_1
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                } catch let panic_1 {
+                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_chain) {
+                            if case .Link(let part0_0_0, let part0_0_1) = chain {
+                                do throws(RydshiftMirror.Panic) {
+                                    try DropV.drop(part0_0_0.0)
+                                } catch let dropping {
+                                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(holds_part) {
+                                            try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(part0_0_1.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                                    throw dropping
+                                }
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try crate.associated_records.crated.Chain<(V, Swift.UInt8)>._drop(part0_0_1.value, crate.associated_records.crated.drop_glue_0<V, DropV>.self)
+                                }
+                            }
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                    throw panic_1
+                }
+            }
+        }
+
+        public struct Workshop {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl6: crate.associated_records.crated.Maker {
+            public typealias Value = crate.associated_records.crated.Workshop
+
+            public static func __Associated372_Made_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+                return crate.associated_records.crated.drop_glue_1<_Own0, Drop_Own0>.self
+            }
+
+            public static func __Associated372_Made_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type) -> any crate.associated_records.crated.Piece.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0, Witness3.Value == _Own0, Witness3.Other == _Own0 {
+                return crate.associated_records.crated.impl5<_Own0, Witness1, Witness2, Witness3, Drop_Own0>.self
+            }
+
+            public static func make<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.PartialEqWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V, Witness5.Other == V, DropV.Value == V {
+                let given: crate.associated_records.crated.Tile<V> = try Self.make(param0, param1, witness3, witness4, witness5, dropV)
+                return given
+            }
+
+            public static func make<V, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.PartialEqWitness, DropV: RydshiftMirror.DropGlue>(_ this: crate.associated_records.crated.Workshop, _ value: V, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.crated.Tile<V> where Witness1.Value == V, Witness2.Value == V, Witness3.Value == V, Witness3.Other == V, DropV.Value == V {
+                var live_value: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_value = false
+                    let operand: Swift.Optional<V> = .`some`(value)
+                    let result: crate.associated_records.crated.Tile<V> = crate.associated_records.crated.Tile<V>(operand!, this._0)
+                    if RydshiftMirror.Live.holds(live_value) {
+                        live_value = false
+                        try DropV.drop(value)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_value) {
+                            try DropV.drop(value)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public static func pieces<M, Witness1: crate.associated_records.crated.Maker, DropM: RydshiftMirror.DropGlue>(_ maker: M, _ witness1: Witness1.Type, _ dropM: DropM.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == M, DropM.Value == M {
+            let piece: Any = try Witness1.make(maker, (7 as Swift.UInt16), RydshiftMirror.Integer<Swift.UInt16>.Debug.self, RydshiftMirror.Integer<Swift.UInt16>.Clone.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt16>.self)
+            var live_piece: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let part: Any = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.part(piece)
+                var live_part: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    var value: RydshiftMirror.RustString
+                    var value_1: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Any> = RydshiftMirror.Tuple1(part)
+                    let value_2: Any = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound0.fmt(value_2, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value = try RydshiftMirror.RustString.format(value_1)
+                    let shown: RydshiftMirror.RustString = value
+                    let same: Swift.Bool = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.matches(piece, try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.part(piece), crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound1.self, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>.self)
+                    let value_3: Any
+                    let equal: Swift.Bool
+                    var temporary: Swift.Optional<Any> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        value_3 = part
+                        temporary = .`some`(try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.copied(piece, crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound2.self))
+                        equal = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound1.eq(value_3, temporary!, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/crated.rs", line: (145 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    } catch let panic {
+                        let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
+                                try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._drop_Associated362_Part(dropped)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._drop_Associated362_Part(dropped)
+                    }
+                    let copied: Any = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.copied(piece, crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound2.self)
+                    var live_copied: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let labelled: RydshiftMirror.RustString = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.labelled(piece, crate.associated_records.crated.Brackets(), crate.associated_records.crated.impl0<Any, crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound0, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>>.self, RydshiftMirror.NoGlue<crate.associated_records.crated.Brackets>.self)
+                        let wrapped: crate.associated_records.crated.Wrapped<Any> = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.wrapped(piece, (3 as Swift.UInt8))
+                        var live_wrapped: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            let unwrapped: (Swift.Bool, Swift.UInt8) = (try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound1.eq(wrapped.part, part, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/crated.rs", line: (149 as Swift.UInt32), column: (22 as Swift.UInt32))), wrapped.count)
+                            let chosen: Swift.Array<RydshiftMirror.RustString> = [try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chosen(piece, crate.associated_records.crated.Either<Any>.Left(try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.part(piece))), try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chosen(piece, crate.associated_records.crated.Either<Any>.Right((4 as Swift.UInt8))), try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chosen(piece, crate.associated_records.crated.Either<Any>.Neither)]
+                            let chain: crate.associated_records.crated.Chain<Any> = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chained(piece, (3 as Swift.UInt8))
+                            var live_chain: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                var value_4: RydshiftMirror.RustString
+                                var value_5: RydshiftMirror.Arguments
+                                let args_2: RydshiftMirror.Tuple1<crate.associated_records.crated.Chain<Any>> = RydshiftMirror.Tuple1(chain)
+                                let value_6: crate.associated_records.crated.Chain<Any> = args_2._0
+                                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try crate.associated_records.crated.impl3<Any, crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound0, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>>.fmt(value_6, formatter_1)
+                                }
+                                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                                value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
+                                value_4 = try RydshiftMirror.RustString.format(value_5)
+                                let shown_chain: RydshiftMirror.RustString = value_4
+                                let value_7: Any = piece
+                                live_chain = false
+                                let length: Swift.UInt = try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.length(value_7, chain)
+                                var value_8: RydshiftMirror.RustString
+                                var value_9: RydshiftMirror.Arguments
+                                let args_4: (RydshiftMirror.RustString, Swift.Bool, Swift.Bool, Any, RydshiftMirror.RustString, crate.associated_records.crated.Wrapped<Any>, (Swift.Bool, Swift.UInt8), Swift.Array<RydshiftMirror.RustString>, Any, RydshiftMirror.RustString, Swift.UInt) = (shown, same, equal, copied, labelled, wrapped, unwrapped, chosen, piece, shown_chain, length)
+                                let value_10: RydshiftMirror.RustString = args_4.0
+                                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.RustString.Display.fmt(value_10, formatter_2)
+                                }
+                                let value_12: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_3)
+                                let value_11: Swift.Bool = args_4.1
+                                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Boolean.Display.fmt(value_11, formatter_3)
+                                }
+                                let value_14: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                                let value_13: Swift.Bool = args_4.2
+                                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Boolean.Display.fmt(value_13, formatter_4)
+                                }
+                                let value_16: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_5)
+                                let value_15: Any = args_4.3
+                                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound0.fmt(value_15, formatter_5)
+                                }
+                                let value_18: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_6)
+                                let value_17: RydshiftMirror.RustString = args_4.4
+                                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.RustString.Display.fmt(value_17, formatter_6)
+                                }
+                                let value_20: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_7)
+                                let value_19: crate.associated_records.crated.Wrapped<Any> = args_4.5
+                                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try crate.associated_records.crated.impl1<Any, crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated362_PartBound0, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>>.fmt(value_19, formatter_7)
+                                }
+                                let value_22: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
+                                let value_21: (Swift.Bool, Swift.UInt8) = args_4.6
+                                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Boolean.Debug, RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_21, formatter_8)
+                                }
+                                let value_24: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_9)
+                                let value_23: Swift.Array<RydshiftMirror.RustString> = args_4.7
+                                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Arrays<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_23, formatter_9)
+                                }
+                                let value_26: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_10)
+                                let value_25: Any = args_4.8
+                                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.Bound1.fmt(value_25, formatter_10)
+                                }
+                                let value_28: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_11)
+                                let value_27: RydshiftMirror.RustString = args_4.9
+                                let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.RustString.Display.fmt(value_27, formatter_11)
+                                }
+                                let value_30: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_12)
+                                let value_29: Swift.UInt = args_4.10
+                                let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_29, formatter_12)
+                                }
+                                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_12, value_14, value_16, value_18, value_20, value_22, value_24, value_26, value_28, value_30, RydshiftMirror.Argument(called_closure_13)]
+                                value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (4 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (5 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (6 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (7 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (8 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (9 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (10 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_5)
+                                value_8 = try RydshiftMirror.RustString.format(value_9)
+                                let result: RydshiftMirror.RustString = value_8
+                                if RydshiftMirror.Live.holds(live_chain) {
+                                    live_chain = false
+                                    try crate.associated_records.crated.Chain<Any>._drop(chain, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>.self)
+                                }
+                                if RydshiftMirror.Live.holds(live_wrapped) {
+                                    live_wrapped = false
+                                    try crate.associated_records.crated.Wrapped<Any>._drop(wrapped, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>.self)
+                                }
+                                if RydshiftMirror.Live.holds(live_copied) {
+                                    live_copied = false
+                                    try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._drop_Associated362_Part(copied)
+                                }
+                                if RydshiftMirror.Live.holds(live_part) {
+                                    live_part = false
+                                    try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._drop_Associated362_Part(part)
+                                }
+                                if RydshiftMirror.Live.holds(live_piece) {
+                                    live_piece = false
+                                    try crate.associated_records.crated.Maker__Associated372_Made_Glue<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>>.drop(piece)
+                                }
+                                return result
+                            } catch let panic_1 {
+                                let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_chain) {
+                                        try crate.associated_records.crated.Chain<Any>._drop(chain, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>.self)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_14)
+                                throw panic_1
+                            }
+                        } catch let panic_2 {
+                            let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_wrapped) {
+                                    try crate.associated_records.crated.Wrapped<Any>._drop(wrapped, crate.associated_records.crated.Piece__Associated362_Part_Glue<crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>>.self)
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_15)
+                            throw panic_2
+                        }
+                    } catch let panic_3 {
+                        let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_copied) {
+                                try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._drop_Associated362_Part(copied)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_16)
+                        throw panic_3
+                    }
+                } catch let panic_4 {
+                    let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_part) {
+                            try crate.associated_records.crated.Maker__Associated372_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._drop_Associated362_Part(part)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_17)
+                    throw panic_4
+                }
+            } catch let panic_5 {
+                let called_closure_18: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_piece) {
+                        try crate.associated_records.crated.Maker__Associated372_Made_Glue<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>>.drop(piece)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_5, called_closure_18)
+                throw panic_5
+            }
+        }
+
+        public static func crate_bounds() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustString = try crate.associated_records.crated.pieces(crate.associated_records.crated.Workshop((2 as Swift.UInt8)), crate.associated_records.crated.impl6.self, RydshiftMirror.NoGlue<crate.associated_records.crated.Workshop>.self)
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_1: RydshiftMirror.RustString = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.RustString = try crate.associated_records.crated.pieces(crate.associated_records.crated.Workshop((5 as Swift.UInt8)), crate.associated_records.crated.impl6.self, RydshiftMirror.NoGlue<crate.associated_records.crated.Workshop>.self)
+                let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
+                let value_3: RydshiftMirror.RustString = args_2._0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            return
+        }
+
+        public enum drop_glue_0<V, DropV: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropV.Value == V {
+            public typealias Value = (V, Swift.UInt8)
+
+            public static func drop(_ value: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
+                try DropV.drop(value.0)
+            }
+        }
+
+        public enum drop_glue_1<_Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where Drop_Own0.Value == _Own0 {
+            public typealias Value = crate.associated_records.crated.Tile<_Own0>
+
+            public static func drop(_ value: crate.associated_records.crated.Tile<_Own0>) throws(RydshiftMirror.Panic) -> () {
+                try crate.associated_records.crated.Tile<_Own0>._drop(value, Drop_Own0.self)
+            }
+        }
+    }
+}

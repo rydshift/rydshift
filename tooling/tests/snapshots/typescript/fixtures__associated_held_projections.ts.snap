@@ -1,0 +1,469 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, unwrapSome, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, TypeLambda, Applied, ArrayIter, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/associated_held_projections.rs", 33, 48);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite1 = Location.at("fixtures/src/associated_held_projections.rs", 38, 13);
+function dropGlue0<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		{
+			const dropped2 = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	}
+}
+type Boxy = {};
+type Packed<
+	I,
+	S,
+	Associated0
+> = {
+	0: I;
+	1: S;
+	2: Associated0;
+};
+export function advance<
+	I,
+	F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"],
+	S,
+	Associated0 extends TypeLambda = TypeLambda
+>(self: Packed<I, S, Applied<Associated0, [number]>>, dictionary1: {
+	readonly next: (iterator: I, caller0?: Location) => Option<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: F) => void) | undefined;
+}, dictionary5: {
+	readonly shape_0: <U>(dictionary1: {
+		"fmt"(value: U, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"fmt"(value: Applied<Associated0, [U]>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+}, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: S) => void): Option<RustString> {
+	const held: Option<F> = Iter.next(Iter.fromRecordHybrid(self[0], dictionary1));
+	let s!: Remade<{
+		"call"(arg0: F, caller0?: Location, traitCaller?: Location): RustString;
+	}["call"]>;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const self2: Applied<Associated0, [number]> = self[2];
+			const make = (): Remade<{
+				"call"(arg0: F, caller0?: Location, traitCaller?: Location): RustString;
+			}["call"]> => {
+				return Closure.remade((function_: F): RustString => {
+					{
+						let unwound = false;
+						try {
+							let v!: RustString;
+							let v2!: Arguments;
+							const args: [number, Applied<Associated0, [number]>] = [function_(panicSite0, Location.stdAt(stdSite0)), self2] satisfies [number, Applied<Associated0, [number]>];
+							const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], dictionary5.shape_0(U8.Debug).fmt)] satisfies Argument[];
+							v2 = Fmt.compose([
+								"",
+								" ",
+								""
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							v = RustString.format(v2);
+							return v;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop1 !== void 0) {
+									drop1(function_);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop1 !== void 0) {
+									drop1(function_);
+								}
+							}
+						}
+					}
+				}, (): Remade<{
+					"call"(arg0: F, caller0?: Location, traitCaller?: Location): RustString;
+				}["call"]> => {
+					const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
+					return make();
+				});
+			};
+			s = make();
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(held, drop1);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(held, drop1);
+				}
+			}
+		}
+	}
+	return Option.map(held, s);
+}
+function offset(base: number, by: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	return closureOf$[crate]_19598(base, by);
+}
+function advanced<T>(value: T | Ref<T>, dictionary1: {
+	"advance"(arg0: T | Ref<T>): Option<RustString>;
+}, drop0?: (value: T) => void): Option<RustString> {
+	return dictionary1.advance(value);
+}
+function dropped<T>(value: T, dictionary1: {
+	"advance"(arg0: T | Ref<T>): Option<RustString>;
+}, drop0?: (value: T) => void): Option<RustString> {
+	{
+		let unwound = false;
+		try {
+			return dictionary1.advance(ref(() => {
+				return value;
+			}, (value2: T) => {
+				value = value2;
+			}));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let packed: Packed<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Boxy, [RustString, number[]]> = {
+		0: Vec.intoIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(Vec.made([offset(10, 1), offset(10, 2)] satisfies {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"][], {
+			size: 8,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "fixtures::associated_held_projections::offset::{{closure}}",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		1: {} satisfies Boxy,
+		2: [RustString.from("held"), Vec.made([3, 4] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})] satisfies [RustString, number[]]
+	} satisfies Packed<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Boxy, [RustString, number[]]>;
+	let v!: Arguments;
+	const args: [Option<RustString>] = [advanced<Packed<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Boxy, [RustString, number[]]>>(packed, impl1({
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, impl0))] satisfies [Option<RustString>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Option<RustString>, Option<RustString>] = [advanced<Packed<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Boxy, [RustString, number[]]>>(packed, impl1({
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}, impl0)), advance<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"], Boxy, impl0_Shape>(packed, {
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		}
+	}, impl0)] satisfies [Option<RustString>, Option<RustString>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args3[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const moved: Packed<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Boxy, [RustString, number[]]> = {
+		0: Vec.intoIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(Vec.made([offset(20, 3)] satisfies {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"][], {
+			size: 8,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "fixtures::associated_held_projections::offset::{{closure}}",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		1: {} satisfies Boxy,
+		2: [RustString.from("moved"), Vec.made([5] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})] satisfies [RustString, number[]]
+	} satisfies Packed<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Boxy, [RustString, number[]]>;
+	let v3!: Arguments;
+	const args5: [Option<RustString>] = [dropped<Packed<ArrayIter<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, Boxy, [RustString, number[]]>>(moved, impl1({
+		next: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+				return IntegerCrossing.wideHybrid(crossed10);
+			}, (crossed11) => {
+				return Option.map(crossed11, (crossed12) => {
+					return IntegerCrossing.wideHybrid(crossed12);
+				});
+			});
+		}
+	}, impl0))] satisfies [Option<RustString>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export interface impl0_Shape extends TypeLambda {
+	readonly target: [RustString, this["arguments"][0][]];
+}
+export const impl0 = { shape_0: <U>(dictionary1: {
+	"fmt"(value: U, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}) => {
+	return Tuple.Debug<[RustString, U[]]>([RustString.Debug, Vec.Debug(dictionary1)]);
+} };
+export function impl1<
+	I,
+	F extends {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"],
+	S,
+	Associated0 extends TypeLambda = TypeLambda
+>(dictionary1: {
+	readonly next: (iterator: I, caller0?: Location) => Option<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: F) => void) | undefined;
+}, dictionary5: {
+	readonly shape_0: <U>(dictionary1: {
+		"fmt"(value: U, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"fmt"(value: Applied<Associated0, [U]>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+}, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: S) => void): {
+	"advance"(arg0: Packed<I, S, Applied<Associated0, [number]>> | Ref<Packed<I, S, Applied<Associated0, [number]>>>): Option<RustString>;
+} {
+	const record = { advance: (arg0: Packed<I, S, Applied<Associated0, [number]>> | Ref<Packed<I, S, Applied<Associated0, [number]>>>) => {
+		return advance(deref(arg0), dictionary1, dictionary5, drop0, drop1, drop2);
+	} };
+	return record;
+}
+const closureOf$[crate]_19598 = (base2: number, by2: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const base3: number = base2;
+	const by3: number = by2;
+	return Island.closureMade("[crate]:19598", [base2, by2], (): number => {
+		return I32.add(base3, by3, panicSite1);
+	});
+};
+Island.registerClosure("[crate]:19598", Island.of<[number, number]>({
+	encode: (writer, value) => {
+		Island.i32.encode(writer, value[0]);
+		Island.i32.encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [Island.i32.decode(reader), Island.i32.decode(reader)];
+	}
+}), closureOf$[crate]_19598);

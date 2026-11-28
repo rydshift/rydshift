@@ -5,9 +5,12 @@ import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwinding, Option, Tuple, ref, Rc, RefCell, BorrowRefMut, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/cloned_conversions.rs", 17, 15);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite1 = Location.at("fixtures/src/cloned_conversions.rs", 25, 5);
 const panicSite2 = Location.at("fixtures/src/cloned_conversions.rs", 36, 55);
 const panicSite3 = Location.at("fixtures/src/cloned_conversions.rs", 49, 66);
+const stdSite1 = Location.librarySite("library/core/src/clone/uninit.rs", 45, 43);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite4 = Location.at("fixtures/src/cloned_conversions.rs", 88, 49);
 const panicSite5 = Location.at("fixtures/src/cloned_conversions.rs", 92, 48);
 const panicSite6 = Location.at("fixtures/src/cloned_conversions.rs", 112, 9);
@@ -53,11 +56,11 @@ export function clone(self: Noisy): Noisy {
 		debugHex: null
 	}]);
 	print(v);
-	return { 0: I32.Add.add(self[0], 10, panicSite0) } satisfies Noisy;
+	return { 0: I32.add(self[0], 10, panicSite0) } satisfies Noisy;
 }
 function vectors(): undefined {
 	let array: number[] = [1, 2] satisfies number[];
-	let copied: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.std().collections.vecCloneElement), {
+	let copied: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.stdAt(stdSite0)), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -120,7 +123,7 @@ function vectors(): undefined {
 		}
 	]);
 	print(v);
-	const fromMutArray: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.std().collections.vecCloneElement), {
+	const fromMutArray: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.stdAt(stdSite0)), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -168,7 +171,7 @@ function vectors(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const slice: Noisy[] | SliceMut<Noisy> = source;
-	const fromSlice: Noisy[] = Vec.made(Vec.toVec(slice, impl1, void 0, Location.std().collections.vecCloneElement), {
+	const fromSlice: Noisy[] = Vec.made(Vec.toVec(slice, impl1, void 0, Location.stdAt(stdSite0)), {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -229,7 +232,7 @@ function vectors(): undefined {
 		}
 	]);
 	print(v3);
-	const into: Noisy[] = Vec.made(Vec.toVec(slice, impl1, void 0, Location.std().collections.vecCloneElement), {
+	const into: Noisy[] = Vec.made(Vec.toVec(slice, impl1, void 0, Location.stdAt(stdSite0)), {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -254,7 +257,7 @@ function vectors(): undefined {
 	}]);
 	print(v4);
 	let buffer: number[] = [5, 6] satisfies number[];
-	let fromMut: number[] = Vec.made(Vec.toVec(Vec.indexMutRange(buffer, RangeFull.new(), panicSite2), I32.Clone, void 0, Location.std().collections.vecCloneElement), {
+	let fromMut: number[] = Vec.made(Vec.toVec(Vec.indexMutRange(buffer, RangeFull.new(), panicSite2), I32.Clone, void 0, Location.stdAt(stdSite0)), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -403,7 +406,7 @@ function cows(): undefined {
 		tag: "Borrowed",
 		0: Vec.indexRange([{ 0: 4 } satisfies Noisy] satisfies Noisy[], RangeFull.new(), panicSite3)
 	};
-	const boxed: Noisy[] = Cow.intoElements(variant3, impl1, void 0, Location.std().library.boxFromSliceElement);
+	const boxed: Noisy[] = Cow.intoElements(variant3, impl1, void 0, Location.stdAt(stdSite1));
 	const variant4: Cow<number[] | SliceMut<number>, number[]> = {
 		tag: "Owned",
 		0: Vec.made([5, 6] satisfies number[], {
@@ -416,7 +419,7 @@ function cows(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	};
-	const shared: Rc<number[]> = Rc.new(Cow.intoElements(variant4, I32.Clone, void 0, Location.std().collections.clonedIteratorElement));
+	const shared: Rc<number[]> = Rc.new(Cow.intoElements(variant4, I32.Clone, void 0, Location.stdAt(stdSite2)));
 	{
 		let unwound = false;
 		try {
@@ -814,7 +817,7 @@ function sharedSlices(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			const borrowed: Rc<Noisy[]> = Rc.new(Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite4), impl1, void 0, Location.std().collections.clonedIteratorElement));
+			const borrowed: Rc<Noisy[]> = Rc.new(Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite4), impl1, void 0, Location.stdAt(stdSite2)));
 			{
 				let unwound4 = false;
 				try {
@@ -830,7 +833,7 @@ function sharedSlices(): undefined {
 									{
 										let unwound = false;
 										try {
-											const boxed: Noisy[] = Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite5), impl1, void 0, Location.std().library.boxFromSliceElement);
+											const boxed: Noisy[] = Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite5), impl1, void 0, Location.stdAt(stdSite1));
 											let v!: Arguments;
 											const args: [Rc<number[]>, Rc<Noisy[]>, Rc<number[]>, Rc<number[]>, Rc<number[]>, Noisy[]] = [
 												fromVector,
@@ -1176,7 +1179,7 @@ export function panicCaseBoxedSliceClone(): undefined {
 	{
 		let unwound = false;
 		try {
-			const _boxed: RefCell<number>[] = Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite9), RefCell.Clone(I32.Clone), void 0, Location.std().library.boxFromSliceElement);
+			const _boxed: RefCell<number>[] = Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite9), RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite1));
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -1198,7 +1201,7 @@ export function panicCaseSharedSliceClone(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const _shared: Rc<RefCell<number>[]> = Rc.new(Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite12), RefCell.Clone(I32.Clone), void 0, Location.std().collections.clonedIteratorElement));
+			const _shared: Rc<RefCell<number>[]> = Rc.new(Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite12), RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite2)));
 			{
 				let unwound = false;
 				try {
@@ -1235,7 +1238,7 @@ export function panicCaseVectorClone(): undefined {
 	{
 		let unwound = false;
 		try {
-			const _vector: RefCell<number>[] = Vec.made(Vec.toVec(cells, RefCell.Clone(I32.Clone), void 0, Location.std().collections.vecCloneElement), {
+			const _vector: RefCell<number>[] = Vec.made(Vec.toVec(cells, RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite0)), {
 				size: 16,
 				align: 8,
 				copy: false,

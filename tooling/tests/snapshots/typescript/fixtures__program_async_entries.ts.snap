@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, Fmt, print, Cmp, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_async_entries.rs", 27, 9);
 const panicSite1 = Location.at("fixtures/src/program_async_entries.rs", 31, 13);
@@ -40,10 +40,7 @@ type Later = {
 };
 export function poll(self: Later, context: Context): Poll<number> {
 	self.polls = U8.add(self.polls, 1, panicSite0);
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.remaining, 0)) {
+	if (self.remaining === 0) {
 		const variant: Poll<number> = {
 			tag: "Ready",
 			0: self.polls
@@ -118,7 +115,7 @@ function doubled(value: number): Future<number> {
 					debugHex: null
 				}]);
 				print(v2);
-				return U8.Mul.mul(value3, 2, panicSite2);
+				return U8.mul(value3, 2, panicSite2);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -397,7 +394,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 				}
 				const polls: number = v;
 				const limit: number = Result.unwrapOr(U8.fromStr("1"), 0);
-				if (!Cmp.le(U8.PartialOrd, polls, limit)) {
+				if (!(polls <= limit)) {
 					let v2!: Arguments;
 					const args: [number] = [polls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -432,6 +429,6 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 export function panicCaseAfterAnAwait(): Promise<undefined> {
 	return Future.promise(panicCaseAfterAnAwaitFuture());
 }
-export const impl1 = { poll: (arg0: Later, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl1 = { poll: (arg0: Later | Ref<Later>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };

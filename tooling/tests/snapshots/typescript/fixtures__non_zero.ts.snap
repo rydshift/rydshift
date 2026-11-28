@@ -49,6 +49,8 @@ const panicSite41 = Location.at("fixtures/src/non_zero.rs", 255, 35);
 const panicSite42 = Location.at("fixtures/src/non_zero.rs", 286, 42);
 const panicSite43 = Location.at("fixtures/src/non_zero.rs", 287, 39);
 const panicSite44 = Location.at("fixtures/src/non_zero.rs", 292, 30);
+const stdSite0 = Location.librarySite("library/core/src/num/nonzero.rs", 2785, 1);
+const stdSite1 = Location.librarySite("library/core/src/num/nonzero.rs", 2761, 1);
 const panicSite45 = Location.at("fixtures/src/non_zero.rs", 305, 37);
 const panicSite46 = Location.at("fixtures/src/non_zero.rs", 314, 33);
 const panicSite47 = Location.at("fixtures/src/non_zero.rs", 316, 33);
@@ -82,11 +84,19 @@ function dropGlue0<
 	Associated0
 >(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	} else if (drop1 !== void 0) {
-		drop1(value.error);
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
 	}
 }
 function dropGlue1<
@@ -94,11 +104,19 @@ function dropGlue1<
 	Associated0
 >(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	} else if (drop1 !== void 0) {
-		drop1(value.error);
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
 	}
 }
 type Ticket = {
@@ -116,10 +134,7 @@ export function clone(self: Ticket): Ticket {
 	} satisfies Ticket;
 }
 export function eq(self: Ticket, other: Ticket): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.seat, other.seat) && {
+	return self.seat === other.seat && {
 		...U32.PartialEq,
 		isEq: true
 	}.eq(self.id, other.id);
@@ -295,7 +310,7 @@ function intoWide<T>(value: T, dictionary1: {
 }
 function checkedBy<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: number, dictionary1: {
 	readonly tryFrom: (value: number, at?: Location) => Result<T, Associated0>;
 }, dictionary2: {
@@ -349,7 +364,7 @@ function checkedBy<
 }
 function narrowedBy<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: number, dictionary1: {
 	readonly tryFrom: (value: number, at?: Location) => Result<T, Associated0>;
 }, dictionary2: {
@@ -403,7 +418,7 @@ function narrowedBy<
 }
 function parsedBy<
 	T,
-	Associated0
+	Associated0 = unknown
 >(text: string, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -419,8 +434,11 @@ function parsedBy<
 			unwound = true;
 			unwinding(thrown, () => {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			});
@@ -428,8 +446,11 @@ function parsedBy<
 		} finally {
 			if (!unwound) {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			}
@@ -2105,10 +2126,7 @@ function hashes(): undefined {
 		return value === 0 ? null : value;
 	})(5), panicSite37);
 	let v!: Arguments;
-	const args: [boolean] = [{
-		...U64.PartialEq,
-		isEq: true
-	}.eq(hashed<number>(five, U8.Hash), hashed<number>(5, U8.Hash))] satisfies [boolean];
+	const args: [boolean] = [hashed<number>(five, U8.Hash) === hashed<number>(5, U8.Hash)] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -2402,7 +2420,7 @@ function options(): undefined {
 	] satisfies number[], void 0, "positional"), (value4: number): Option<number> => {
 		return ((value: number): Option<number> => {
 			return value === 0 ? null : value;
-		})(U8.Mul.mul(value4, 2, panicSite41));
+		})(U8.mul(value4, 2, panicSite41));
 	}), void 0, {
 		size: 1,
 		align: 1,
@@ -2766,9 +2784,9 @@ function absolute(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number, number, number] = [
-		I32.neg(negative, Location.std().library.nonZeroNegI32Overflow),
-		I8.neg(positive, Location.std().library.nonZeroNegI8Overflow),
-		I8.neg(127, Location.std().library.nonZeroNegI8Overflow)
+		I32.neg(negative, Location.stdAt(stdSite0)),
+		I8.neg(positive, Location.stdAt(stdSite1)),
+		I8.neg(127, Location.stdAt(stdSite1))
 	] satisfies [number, number, number];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], RustString.unspecialized(I32.Display).fmt),
@@ -3889,7 +3907,7 @@ export function panicCaseAbsOfMin(): undefined {
 export function panicCaseNegOfMin(): undefined {
 	const lowest: number = -2147483648;
 	let v!: Arguments;
-	const args: [number] = [I32.neg(lowest, Location.std().library.nonZeroNegI32Overflow)] satisfies [number];
+	const args: [number] = [I32.neg(lowest, Location.stdAt(stdSite0))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

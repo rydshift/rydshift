@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./binary_cleanup_abort.std-locations.ts";
-import { U32, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import { U32, Fmt, print, Process, panicArguments, unwinding, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 10, 13);
 const panicSite1 = Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 19, 5);
@@ -28,10 +28,7 @@ export function drop(self: Bomb): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 2)) {
+	if (self[0] === 2) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
@@ -99,5 +96,6 @@ function main(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 Process.run(main);

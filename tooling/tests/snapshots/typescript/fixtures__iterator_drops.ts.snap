@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter, MapIter, SkipIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_drops.rs", 18, 24);
 const panicSite1 = Location.at("fixtures/src/iterator_drops.rs", 30, 28);
@@ -58,7 +58,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function noisy(range: Range<number>): Noisy[] {
-	return Iter.collectVec(Iter.map(range, pointed$[crate]_142142), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_179634), dropGlue0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -79,10 +79,7 @@ export function main(): undefined {
 		let unwound = false;
 		try {
 			s = (item: Noisy): boolean => {
-				return {
-					...I32.PartialEq,
-					isEq: true
-				}.eq(I32.rem(item[0], 2, panicSite0), 0);
+				return I32.rem(item[0], 2, panicSite0) === 0;
 			};
 			live = false;
 		} catch (thrown) {
@@ -315,10 +312,7 @@ export function main(): undefined {
 													const t2: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(50, 55)), dropGlue0);
 													tmp2 = t2;
 													v7 = Iter.find(t2, (item4: Noisy): boolean => {
-														return {
-															...I32.PartialEq,
-															isEq: true
-														}.eq(item4[0], 52);
+														return item4[0] === 52;
 													}, dropGlue0);
 												} catch (thrown5) {
 													unwound5 = true;
@@ -414,11 +408,8 @@ export function main(): undefined {
 															live11 = false;
 															dropGlue2(largest);
 															print(Fmt.compose(["map then filter\n"], [], []));
-															const mapped: Noisy[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$[crate]_142476), (item8: Noisy): boolean => {
-																return Cmp.ne({
-																	...I32.PartialEq,
-																	isEq: true
-																}, item8[0], 1);
+															const mapped: Noisy[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$[crate]_179968), (item8: Noisy): boolean => {
+																return item8[0] !== 1;
 															}, dropGlue0), dropGlue0, {
 																size: 4,
 																align: 4,
@@ -462,7 +453,7 @@ export function main(): undefined {
 																				{
 																					let unwound7 = false;
 																					try {
-																						return { 0: I32.Add.add(item9[0], 100, panicSite4) } satisfies Noisy;
+																						return { 0: I32.add(item9[0], 100, panicSite4) } satisfies Noisy;
 																					} catch (thrown7) {
 																						unwound7 = true;
 																						unwinding(thrown7, () => {
@@ -590,7 +581,7 @@ export function main(): undefined {
 																								let unwound10 = false;
 																								try {
 																									s7 = (item11: Noisy): boolean => {
-																										return Cmp.lt(I32.PartialOrd, item11[0], 92);
+																										return item11[0] < 92;
 																									};
 																									live18 = false;
 																								} catch (thrown10) {
@@ -1043,15 +1034,15 @@ export function main(): undefined {
 		}
 	}
 }
-const pointed$[crate]_142142: {
+const pointed$[crate]_179634: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:142142", pointed$[crate]_142142);
-const pointed$[crate]_142476: {
+Island.registerValue("[crate]:179634", pointed$[crate]_179634);
+const pointed$[crate]_179968: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:142476", pointed$[crate]_142476);
+Island.registerValue("[crate]:179968", pointed$[crate]_179968);

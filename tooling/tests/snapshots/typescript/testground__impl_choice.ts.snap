@@ -27,21 +27,34 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue1<
+function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<
 	First,
 	Second
 >(value: [First, Second], drop0?: (value: First) => void, drop1?: (value: Second) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value[0]);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		if (drop1 !== void 0) {
-			drop1(value[1]);
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
 		}
 	} catch (error2) {
 		failure = continued(failure, error2);
@@ -446,7 +459,7 @@ export function first2(self: Wrapper<string>): RustString {
 }
 function firstTwice<
 	C,
-	Associated0
+	Associated0 = unknown
 >(container: C, dictionary1: {
 	"first"(arg0: C): Associated0;
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
@@ -525,7 +538,7 @@ export function weight2<T>(self: T[], dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("[crate]:90760:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("[crate]:131487:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -733,7 +746,7 @@ function makeAll<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustString {
-	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("[crate]:90988:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("[crate]:131715:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1373,7 +1386,7 @@ export function main(): undefined {
 	}["call"] = Selected.add;
 	const length: {
 		"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
-	}["call"] = pointed$[crate]_91565;
+	}["call"] = pointed$[crate]_132292;
 	let selected: Selected<number> = { 0: 4 } satisfies Selected<number>;
 	let v11!: Arguments;
 	const args21: [number, number, number | bigint] = [
@@ -1587,7 +1600,7 @@ export function impl19<T>(dictionary1: {
 		},
 		doubled: (arg0: T[]) => {
 			return doubled<T[]>(arg0, record7, (value: T[]): void => {
-				dropGlue0(value, drop0);
+				dropGlue1(value, drop0);
 			});
 		}
 	};
@@ -1646,7 +1659,7 @@ export function impl22<
 		},
 		doubled: (arg0: [First, Second]) => {
 			return doubled<[First, Second]>(arg0, record10, (value: [First, Second]): void => {
-				dropGlue1(value, drop0, drop1);
+				dropGlue2(value, drop0, drop1);
 			});
 		}
 	};
@@ -1680,7 +1693,7 @@ export const impl30 = {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:90760:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:131487:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -1712,7 +1725,7 @@ export const impl30 = {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:90760:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:131487:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -1728,11 +1741,11 @@ export const impl30 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:2281", function<T>(self: T[], dictionary1: {
+Island.registerMaker("values:[crate]:4003", function<T>(self: T[], dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:90760:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:131487:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -1754,7 +1767,7 @@ Island.registerMaker("values:[crate]:2281", function<T>(self: T[], dictionary1: 
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:90988:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:131715:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1773,7 +1786,7 @@ Island.registerMaker("values:[crate]:2281", function<T>(self: T[], dictionary1: 
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:2314", function<T>(dictionary1: {
+Island.registerMaker("values:[crate]:4036", function<T>(dictionary1: {
 	"make"(arg0: number): T;
 	readonly LIMIT: () => number;
 }, dictionary2: {
@@ -1787,7 +1800,7 @@ Island.registerMaker("values:[crate]:2314", function<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:90988:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:131715:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1795,9 +1808,9 @@ Island.registerMaker("values:[crate]:2314", function<T>(dictionary1: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): T;
 	}["call"]];
 } as never);
-const pointed$[crate]_91565: {
+const pointed$[crate]_132292: {
 	"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0: Selected<number[]>): number | bigint => {
 	return Selected.length<number>(argument0);
 };
-Island.registerValue("[crate]:91565", pointed$[crate]_91565);
+Island.registerValue("[crate]:132292", pointed$[crate]_132292);

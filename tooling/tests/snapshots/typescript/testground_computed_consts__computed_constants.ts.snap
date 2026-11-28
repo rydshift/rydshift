@@ -1,0 +1,316 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground_computed_consts.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, panicLiteral, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 6, 5);
+const panicSite1 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 36, 17);
+const panicSite2 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 37, 5);
+const panicSite3 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 52, 5);
+const panicSite4 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 74, 17);
+const panicSite5 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 93, 34);
+const panicSite6 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 93, 5);
+function dbl(value: number | bigint): number | bigint {
+	return Usize.mul(value, 2, panicSite0);
+}
+type Counted = {};
+const Counted = { count: function(self: Counted, N: number | bigint): number | bigint {
+	return N;
+} };
+function doubled(N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = dbl(N);
+	return Counted.count({} satisfies Counted, v);
+}
+function choose(value: number | bigint): number | bigint {
+	if (value > 2) {
+		return value;
+	} else {
+		return 2;
+	}
+}
+function chosen(N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = choose(N);
+	return Counted.count({} satisfies Counted, v);
+}
+function block(value: number | bigint): number | bigint {
+	const twice: number | bigint = Usize.mul(value, 2, panicSite1);
+	return Usize.add(twice, 1, panicSite2);
+}
+function blocked(N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = block(N);
+	return Counted.count({} satisfies Counted, v);
+}
+function powered(N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = Usize.pow(N, 2);
+	const s: number | bigint = Counted.count({} satisfies Counted, v);
+	let v2!: number | bigint;
+	v2 = Usize.saturatingSub(N, 1);
+	return Usize.add(s, Counted.count({} satisfies Counted, v2), panicSite3);
+}
+function pick(value: number | bigint): number | bigint {
+	let matched2: boolean = false;
+	if (!matched2 && value === 0) {
+		matched2 = true;
+		return 10;
+	}
+	if (!matched2 && (false || value === 1 || value === 2)) {
+		matched2 = true;
+		return 20;
+	}
+	if (!matched2 && true) {
+		matched2 = true;
+		return value;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function matched(N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = pick(N);
+	return Counted.count({} satisfies Counted, v);
+}
+function nested(N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = Usize.add(dbl(N), 1, panicSite4);
+	return Counted.count({} satisfies Counted, v);
+}
+function sized<T>(layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	let v!: number | bigint;
+	v = layout0.size;
+	return Counted.count({} satisfies Counted, v);
+}
+function buffer(N: number | bigint): number[] {
+	const repeat: number = 7;
+	return Array.from({ length: IntegerCrossing.narrowHybrid(dbl(N)) }, () => {
+		return repeat;
+	});
+}
+function outer(M: number | bigint): number | bigint {
+	const s: number | bigint = doubled(M);
+	let v!: number | bigint;
+	v = Usize.add(M, 1, panicSite5);
+	return Usize.add(s, Counted.count({} satisfies Counted, v), panicSite6);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [doubled(3)] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number | bigint, number | bigint] = [chosen(1), chosen(5)] satisfies [number | bigint, number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number | bigint] = [blocked(4)] satisfies [number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number | bigint] = [powered(3)] satisfies [number | bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [number | bigint, number | bigint, number | bigint] = [
+		matched(0),
+		matched(2),
+		matched(9)
+	] satisfies [number | bigint, number | bigint, number | bigint];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Usize.Display.fmt),
+		Fmt.arg(args9[1], Usize.Display.fmt),
+		Fmt.arg(args9[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number | bigint, number | bigint] = [sized<number>({
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), sized<[number, bigint]>({
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "(u8, u64)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number | bigint, number | bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number[]] = [buffer(2)] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number | bigint] = [nested(4)] satisfies [number | bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [number | bigint] = [outer(5)] satisfies [number | bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}

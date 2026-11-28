@@ -8,6 +8,7 @@ const panicSite0 = Location.at("fixtures/src/issue_formatting.rs", 48, 5);
 const panicSite1 = Location.at("fixtures/src/issue_formatting.rs", 53, 5);
 const panicSite2 = Location.at("fixtures/src/issue_formatting.rs", 103, 39);
 const panicSite3 = Location.at("fixtures/src/issue_formatting.rs", 104, 43);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite4 = Location.at("fixtures/src/issue_formatting.rs", 115, 5);
 const panicSite5 = Location.at("fixtures/src/issue_formatting.rs", 116, 5);
 type Child = {
@@ -117,10 +118,7 @@ export function panicCaseAssertEqMessage(): undefined {
 	let rightVal!: number;
 	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched = true;
-		if (!{
-			...I32.PartialEq,
-			isEq: true
-		}.eq(leftVal, rightVal)) {
+		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug, panicSite0);
 		}
@@ -138,10 +136,7 @@ export function panicCaseAssertNeMessage(): undefined {
 	let rightVal!: number;
 	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched = true;
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(leftVal, rightVal)) {
+		if (leftVal === rightVal) {
 			const kind: "Eq" | "Ne" | "Match" = "Ne";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug, panicSite1);
 		}
@@ -822,7 +817,7 @@ export function main(): undefined {
 			...Vec.PartialEq({
 				...I32.PartialEq,
 				isEq: true
-			}, Location.std().slices.sliceNeElement),
+			}, Location.stdAt(stdSite0)),
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
@@ -858,7 +853,7 @@ export function main(): undefined {
 			...Vec.PartialEq({
 				...I32.PartialEq,
 				isEq: true
-			}, Location.std().slices.sliceNeElement),
+			}, Location.stdAt(stdSite0)),
 			isEq: true
 		}.eq(leftVal2, rightVal2)) {
 			const kind2: "Eq" | "Ne" | "Match" = "Ne";

@@ -2,26 +2,30 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Island, ToLowercase, Vec, Cmp, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Island, ToLowercase, Vec, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Peekable, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_clones.rs", 19, 14);
 const panicSite1 = Location.at("fixtures/src/iterator_clones.rs", 51, 25);
-const panicSite2 = Location.at("fixtures/src/iterator_clones.rs", 61, 13);
-const panicSite3 = Location.at("fixtures/src/iterator_clones.rs", 70, 13);
-const panicSite4 = Location.at("fixtures/src/iterator_clones.rs", 71, 13);
-const panicSite5 = Location.at("fixtures/src/iterator_clones.rs", 100, 22);
-const panicSite6 = Location.at("fixtures/src/iterator_clones.rs", 101, 25);
-const panicSite7 = Location.at("fixtures/src/iterator_clones.rs", 113, 48);
-const panicSite8 = Location.at("fixtures/src/iterator_clones.rs", 117, 56);
-const panicSite9 = Location.at("fixtures/src/iterator_clones.rs", 160, 89);
-const panicSite10 = Location.at("fixtures/src/iterator_clones.rs", 181, 38);
-const panicSite11 = Location.at("fixtures/src/iterator_clones.rs", 190, 37);
-const panicSite12 = Location.at("fixtures/src/iterator_clones.rs", 190, 52);
-const panicSite13 = Location.at("fixtures/src/iterator_clones.rs", 205, 33);
-const panicSite14 = Location.at("fixtures/src/iterator_clones.rs", 212, 10);
-const panicSite15 = Location.at("fixtures/src/iterator_clones.rs", 225, 11);
-const panicSite16 = Location.at("fixtures/src/iterator_clones.rs", 257, 77);
-const panicSite17 = Location.at("fixtures/src/iterator_clones.rs", 277, 29);
+const panicSite2 = Location.at("fixtures/src/iterator_clones.rs", 52, 15);
+const panicSite3 = Location.at("fixtures/src/iterator_clones.rs", 52, 31);
+const panicSite4 = Location.at("fixtures/src/iterator_clones.rs", 61, 13);
+const panicSite5 = Location.at("fixtures/src/iterator_clones.rs", 70, 13);
+const panicSite6 = Location.at("fixtures/src/iterator_clones.rs", 71, 13);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite7 = Location.at("fixtures/src/iterator_clones.rs", 100, 22);
+const panicSite8 = Location.at("fixtures/src/iterator_clones.rs", 101, 25);
+const panicSite9 = Location.at("fixtures/src/iterator_clones.rs", 113, 48);
+const panicSite10 = Location.at("fixtures/src/iterator_clones.rs", 117, 56);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const panicSite11 = Location.at("fixtures/src/iterator_clones.rs", 160, 89);
+const panicSite12 = Location.at("fixtures/src/iterator_clones.rs", 181, 38);
+const panicSite13 = Location.at("fixtures/src/iterator_clones.rs", 190, 37);
+const panicSite14 = Location.at("fixtures/src/iterator_clones.rs", 190, 52);
+const panicSite15 = Location.at("fixtures/src/iterator_clones.rs", 205, 33);
+const panicSite16 = Location.at("fixtures/src/iterator_clones.rs", 212, 10);
+const panicSite17 = Location.at("fixtures/src/iterator_clones.rs", 225, 11);
+const panicSite18 = Location.at("fixtures/src/iterator_clones.rs", 257, 77);
+const panicSite19 = Location.at("fixtures/src/iterator_clones.rs", 277, 29);
 function dropGlue0(value: Countdown): void {
 	drop_2(value);
 }
@@ -44,10 +48,7 @@ export function clone(self: Point): Point {
 	return { x: copy.x } satisfies Point;
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x);
+	return self.x === other.x;
 }
 type Loud = {
 	0: number;
@@ -71,7 +72,7 @@ export function clone2(self: Loud): Loud {
 		debugHex: null
 	}]);
 	print(v);
-	return { 0: U32.Add.add(self[0], 100, panicSite0) } satisfies Loud;
+	return { 0: U32.add(self[0], 100, panicSite0) } satisfies Loud;
 }
 export function drop(self: Loud): undefined {
 	let v!: Arguments;
@@ -143,24 +144,24 @@ export function drop_2(self: Countdown): undefined {
 	return;
 }
 function halves<I>(iterator: I, dictionary1: {
-	readonly next: (iterator: I) => Option<number>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<number>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<number>;
-	"rfind"?(iterator: I, value: unknown): Option<number>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<number>;
-	"maxBy"?(iterator: I, value: unknown): Option<number>;
-	"minBy"?(iterator: I, value: unknown): Option<number>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<number>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, dictionary2: {
@@ -177,26 +178,120 @@ function halves<I>(iterator: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					live = false;
-					const s: number[] = Iter.collectVec(Iter.fromRecordHybrid(iterator, dictionary1, drop0), dictionary1.Item_drop, {
-						size: 4,
-						align: 4,
-						copy: true,
-						freeze: true,
-						name: "i32",
-						identity: "[identity]",
-						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					});
-					live2 = false;
-					return [s, Iter.collectVec(Iter.fromRecordHybrid(copy, dictionary1, drop0), dictionary1.Item_drop, {
-						size: 4,
-						align: 4,
-						copy: true,
-						freeze: true,
-						name: "i32",
-						identity: "[identity]",
-						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					})] satisfies [number[], number[]];
+					const impl = dictionary1;
+					let provided!: number[];
+					const own = Reflect.get(impl, "collect");
+					if (own !== void 0) {
+						live = false;
+						provided = own(iterator, { fromIter: <
+							Taken,
+							Made
+						>(iterator: Taken, takenRecord: {
+							readonly intoIter: (value: Taken) => Made;
+							readonly intoIter_0: {
+								readonly next: (iterator: Made, caller0?: Location) => Option<number>;
+								readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+								readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
+								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+								"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+								"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+								"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+								"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+								"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+								"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+								"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
+								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+								readonly Item_drop?: ((value: number) => void) | undefined;
+							};
+							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+							readonly Item_drop?: ((value: number) => void) | undefined;
+						}, dropTaken?: (value: Taken) => void): number[] => {
+							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "i32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+						} }, panicSite2);
+					} else {
+						live = false;
+						provided = Iter.collectVec(Iter.fromRecordHybrid(iterator, dictionary1, drop0), dictionary1.Item_drop, {
+							size: 4,
+							align: 4,
+							copy: true,
+							freeze: true,
+							name: "i32",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+					}
+					const s: number[] = provided;
+					const impl12 = dictionary1;
+					let provided2!: number[];
+					const own2 = Reflect.get(impl12, "collect");
+					if (own2 !== void 0) {
+						live2 = false;
+						provided2 = own2(copy, { fromIter: <
+							Taken,
+							Made
+						>(iterator: Taken, takenRecord: {
+							readonly intoIter: (value: Taken) => Made;
+							readonly intoIter_0: {
+								readonly next: (iterator: Made, caller0?: Location) => Option<number>;
+								readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+								readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
+								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+								"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+								"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+								"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+								"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+								"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+								"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+								"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
+								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+								readonly Item_drop?: ((value: number) => void) | undefined;
+							};
+							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+							readonly Item_drop?: ((value: number) => void) | undefined;
+						}, dropTaken?: (value: Taken) => void): number[] => {
+							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								name: "i32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+						} }, panicSite3);
+					} else {
+						live2 = false;
+						provided2 = Iter.collectVec(Iter.fromRecordHybrid(copy, dictionary1, drop0), dictionary1.Item_drop, {
+							size: 4,
+							align: 4,
+							copy: true,
+							freeze: true,
+							name: "i32",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+					}
+					return [s, provided2] satisfies [number[], number[]];
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -260,7 +355,7 @@ function cycles(): undefined {
 			debugHex: null
 		}]);
 		print(v);
-		return I32.mul(value, 2, panicSite2);
+		return I32.mul(value, 2, panicSite4);
 	}), Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>())), IntegerCrossing.narrowHybrid(5)), void 0, {
@@ -293,12 +388,12 @@ function cycles(): undefined {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]> => {
 		return Closure.remade((value2: number): number => {
-			count2 = I32.add(count2, 1, panicSite3);
-			return I32.Add.add(I32.Mul.mul(value2, 10, panicSite4), count2, panicSite4);
+			count2 = I32.add(count2, 1, panicSite5);
+			return I32.add(I32.mul(value2, 10, panicSite6), count2, panicSite6);
 		}, (): Remade<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count2]);
 			return make(made[0]);
 		});
 	};
@@ -533,12 +628,9 @@ function clones(): undefined {
 		6
 	] satisfies number[];
 	let iterator: FilterIter<number> = Iter.filter(Iter.map(Vec.iter(values), (value: number): number => {
-		return I32.mul(value, 3, panicSite5);
+		return I32.mul(value, 3, panicSite7);
 	}), (value2: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value2, 2, panicSite6), 0);
+		return I32.rem(value2, 2, panicSite8) === 0;
 	});
 	Iter.next(iterator);
 	const copy: FilterIter<number> = Iter.cloneFilter<number>(Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<{
@@ -603,7 +695,7 @@ function clones(): undefined {
 		let value3!: number;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (value3 = patternValue[1], true);
-		return I32.add(I32.Mul.mul(I32.cast(index, "usize"), 100, panicSite7), value3, panicSite7);
+		return I32.add(I32.mul(I32.cast(index, "usize"), 100, panicSite9), value3, panicSite9);
 	}), {
 		next: (iterator: MapIter<[number | bigint, number], number>) => {
 			return Iter.next(iterator);
@@ -641,7 +733,7 @@ function clones(): undefined {
 		let right!: number;
 		const patternValue2 = parameter2;
 		true && (left = patternValue2[0], true) && (right = patternValue2[1], true);
-		return I32.mul(left, right, panicSite8);
+		return I32.mul(left, right, panicSite10);
 	}), {
 		next: (iterator: MapIter<[number, number], number>) => {
 			return Iter.next(iterator);
@@ -798,7 +890,7 @@ function clones(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let flat: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter<number[]>(Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), void 0, Location.std().collections.vecCloneElement).clone(nested)), "keeps");
+	let flat: FlattenIter<number[], number> = Iter.flatten<number[], number>(Vec.intoIter<number[]>(Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite1)), void 0, Location.stdAt(stdSite1)).clone(nested)), "keeps");
 	Iter.next(flat);
 	let v6!: Arguments;
 	const args11: [[number[], number[]]] = [halves<FlattenIter<number[], number>>(flat, {
@@ -814,7 +906,7 @@ function clones(): undefined {
 				});
 			});
 		}
-	}, Iter.cloneFlatten<number[], number>(Iter.cloneVecArray<number[]>(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), Iter.cloneVecArray<number>(I32.Clone)))] satisfies [[number[], number[]]];
+	}, Iter.cloneFlatten<number[], number>(Iter.cloneVecArray<number[]>(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite1))), Iter.cloneVecArray<number>(I32.Clone)))] satisfies [[number[], number[]]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -901,9 +993,9 @@ function clones(): undefined {
 	}]);
 	print(v8);
 	let taken: SkipWhileIter<number> = Iter.skipWhile(Iter.takeWhile(Iter.copied(Vec.iter(values)), (value7: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value7, 5);
+		return value7 < 5;
 	}), (value8: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value8, 2);
+		return value8 < 2;
 	});
 	Iter.next(taken);
 	let v9!: Arguments;
@@ -988,7 +1080,7 @@ function clones(): undefined {
 	}]);
 	print(v11);
 	let successors: SuccessorsIter<number> = Iter.successors(some(1), (value11: number): Option<number> => {
-		return Cmp.lt(I32.PartialOrd, value11, 50) ? some(I32.mul(value11, 3, panicSite9)) : null;
+		return value11 < 50 ? some(I32.mul(value11, 3, panicSite11)) : null;
 	});
 	Iter.next(successors);
 	let v12!: Arguments;
@@ -1122,7 +1214,7 @@ function sources(): undefined {
 	});
 	Iter.nextBack(indices);
 	let v2!: Arguments;
-	const args3: [Option<[number | bigint, string]>] = [Iter.last(Iter.cloneCrossedText<[number, string], [number | bigint, string]>().clone(indices), void 0, panicSite10)] satisfies [Option<[number | bigint, string]>];
+	const args3: [Option<[number | bigint, string]>] = [Iter.last(Iter.cloneCrossedText<[number, string], [number | bigint, string]>().clone(indices), void 0, panicSite12)] satisfies [Option<[number | bigint, string]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1197,7 +1289,7 @@ function sources(): undefined {
 	print(v3);
 	const lower: ToLowercase = Char.toLowercase("İ");
 	let v4!: Arguments;
-	const args7: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(ToLowercase.Clone.clone(lower), void 0, panicSite11)), IntegerCrossing.wideHybrid(Iter.count(lower, void 0, panicSite12))] satisfies [number | bigint, number | bigint];
+	const args7: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(ToLowercase.Clone.clone(lower), void 0, panicSite13)), IntegerCrossing.wideHybrid(Iter.count(lower, void 0, panicSite14))] satisfies [number | bigint, number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1327,7 +1419,7 @@ function sources(): undefined {
 		let value!: number;
 		const patternValue = parameter;
 		true && (key = patternValue[0], true) && (value = patternValue[1], true);
-		return U32.add(key, value, panicSite13);
+		return U32.add(key, value, panicSite15);
 	}), U32)] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], U32.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
@@ -1370,7 +1462,7 @@ function sources(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.index(first, 0, panicSite14).x = 9;
+	Vec.index(first, 0, panicSite16).x = 9;
 	let v7!: Arguments;
 	const args13: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt), Fmt.arg(args13[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -1480,7 +1572,7 @@ function copiesAndFuses(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.index(copied, 0, panicSite15).x = 9;
+	Vec.index(copied, 0, panicSite17).x = 9;
 	let v!: Arguments;
 	const args: [Point[], Point[]] = [points, copied] satisfies [Point[], Point[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl0).fmt), Fmt.arg(args[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -1745,7 +1837,7 @@ function copiesAndFuses(): undefined {
 						let unwound2 = false;
 						try {
 							s2 = (loud: Loud): Option<Loud> => {
-								return some({ 0: U32.Add.add(loud[0], 1, panicSite16) } satisfies Loud);
+								return some({ 0: U32.add(loud[0], 1, panicSite18) } satisfies Loud);
 							};
 							live4 = false;
 						} catch (thrown2) {
@@ -1928,7 +2020,7 @@ function remainingSources(): undefined {
 		4,
 		5
 	] satisfies number[];
-	let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite17);
+	let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite19);
 	Iter.next(chunks);
 	let v3!: Arguments;
 	const args5: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Iter.cloneArray<number[] | SliceMut<number>>().clone(chunks), void 0, {
@@ -1959,7 +2051,7 @@ function remainingSources(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_137457, "predicate"), (crossed) => {
+	let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_171002, "predicate"), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
@@ -2295,9 +2387,9 @@ export const impl9 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl10 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_137457: {
+const pointed$[crate]_171002: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:137457", pointed$[crate]_137457);
+Island.registerValue("[crate]:171002", pointed$[crate]_171002);

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, Cmp, panicArguments, panicLiteral, unwinding, Option, ref, RefRecord, deref, Discriminant, Unwind, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, Cmp, panicArguments, panicLiteral, unwinding, Option, ref, RefRecord, deref, Never, Discriminant, Unwind, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, Peekable, Poll, RepeatIter, PanicHookInfo } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/locations.rs", 17, 5);
 const panicSite1 = Location.at("fixtures/src/locations.rs", 21, 5);
@@ -18,6 +18,7 @@ const panicSite10 = Location.at("fixtures/src/locations.rs", 101, 5);
 const panicSite11 = Location.at("fixtures/src/locations.rs", 106, 22);
 const panicSite12 = Location.at("fixtures/src/locations.rs", 111, 5);
 const panicSite13 = Location.at("fixtures/src/locations.rs", 117, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite14 = Location.at("fixtures/src/locations.rs", 130, 31);
 const panicSite15 = Location.at("fixtures/src/locations.rs", 133, 43);
 const panicSite16 = Location.at("fixtures/src/locations.rs", 134, 9);
@@ -25,6 +26,7 @@ const panicSite17 = Location.at("fixtures/src/locations.rs", 161, 5);
 const panicSite18 = Location.at("fixtures/src/locations.rs", 161, 21);
 const panicSite19 = Location.at("fixtures/src/locations.rs", 171, 35);
 const panicSite20 = Location.at("fixtures/src/locations.rs", 175, 31);
+const stdSite1 = Location.librarySite("library/core/src/future/future.rs", 133, 9);
 const panicSite21 = Location.at("fixtures/src/locations.rs", 185, 31);
 const panicSite22 = Location.at("fixtures/src/locations.rs", 187, 33);
 const panicSite23 = Location.at("fixtures/src/locations.rs", 189, 35);
@@ -43,6 +45,7 @@ const panicSite35 = Location.at("fixtures/src/locations.rs", 345, 27);
 const panicSite36 = Location.at("fixtures/src/locations.rs", 349, 67);
 const panicSite37 = Location.at("fixtures/src/locations.rs", 353, 66);
 const panicSite38 = Location.at("fixtures/src/locations.rs", 358, 52);
+const stdSite2 = Location.librarySite("library/alloc/src/boxed/iter.rs", 57, 17);
 const panicSite39 = Location.at("fixtures/src/locations.rs", 366, 18);
 const panicSite40 = Location.at("fixtures/src/locations.rs", 382, 47);
 const panicSite41 = Location.at("fixtures/src/locations.rs", 94, 5);
@@ -60,6 +63,7 @@ function dropGlue0(value: Result<never, Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -71,9 +75,11 @@ function one(): number {
 export function panicCaseTabAndWideBeforePanic(): undefined {
 	const _wide: string = "界";
 	panicArguments(Fmt.compose(["tab and wide character"], [], []), panicSite0);
+	return Never.unreachable();
 }
 export function panicCaseInsideMacro(): undefined {
 	panicArguments(Fmt.compose(["panic from macro"], [], []), panicSite1);
+	return Never.unreachable();
 }
 export function panicCaseMethodCallSpreadOverLines(): undefined {
 	const _found: number = Option.expect(Iter.find(Iter.copied(Vec.iter([
@@ -81,7 +87,7 @@ export function panicCaseMethodCallSpreadOverLines(): undefined {
 		2,
 		3
 	] satisfies number[])), (value2: number): boolean => {
-		return Cmp.gt(U8.PartialOrd, value2, 5);
+		return value2 > 5;
 	}), "method call spread over lines", panicSite2);
 	return;
 }
@@ -187,6 +193,7 @@ function trackedLeaf(caller0: Location): undefined {
 	]);
 	print(v);
 	panicArguments(Fmt.compose(["tracked leaf"], [], []), caller0);
+	return Never.unreachable();
 }
 function trackedMiddle(caller0: Location): undefined {
 	trackedLeaf(caller0);
@@ -208,7 +215,7 @@ export function panicCaseTrackCallerFunctionPointer(): undefined {
 export function panicCaseTrackCallerHeldFunction(): undefined {
 	const called: {
 		"call"(caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$[crate]_151688;
+	}["call"] = pointed$[crate]_192074;
 	trackedLeaf(panicSite9);
 	return;
 }
@@ -220,7 +227,7 @@ export function trackedValue(self: TrackedValue, caller0: Location): undefined {
 export function panicCaseTrackCallerTraitMethodValue(): undefined {
 	const called: {
 		"call"(arg0: TrackedValue, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$[crate]_151697;
+	}["call"] = pointed$[crate]_192083;
 	trackedValue({} satisfies TrackedValue, panicSite10);
 	return;
 }
@@ -243,7 +250,7 @@ export function panicCaseTrackCallerClosure(): undefined {
 	}["call"] = (caller0: Location, traitCaller: Location): never => {
 		panicArguments(Fmt.compose(["tracked closure"], [], []), caller0);
 	};
-	tracked(panicSite13, Location.std().library.fnCall);
+	tracked(panicSite13, Location.stdAt(stdSite0));
 	return;
 }
 function trackedAsync(caller0: Location): Future<undefined> {
@@ -351,7 +358,7 @@ export function panicCaseTrackCallerAsyncThroughPin(): undefined {
 	let context: Context = Context.fromWaker(Waker.noop());
 	const _polled: Poll<undefined> = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
 		return Future.Future.poll(value, deref(right), at);
-	} }.poll(future, context, Location.std().library.futurePinPoll);
+	} }.poll(future, context, Location.stdAt(stdSite1));
 	return;
 }
 export function panicCaseTrackCallerAsyncResumed(): undefined {
@@ -391,6 +398,7 @@ export function panicCaseTrackCallerAsyncResumed(): undefined {
 type TrackedImpl = {};
 export function call(self: TrackedImpl, caller0: Location): undefined {
 	panicArguments(Fmt.compose(["tracked impl method"], [], []), caller0);
+	return Never.unreachable();
 }
 function callTrackedImplThroughWitness<T>(value: T, dictionary1: {
 	"call"(arg0: T, caller0?: Location): undefined;
@@ -409,14 +417,15 @@ export function panicCaseTrackCallerImplWitness(): undefined {
 export function panicCaseTrackCallerImplTraitObject(): undefined {
 	const vt = impl2;
 	const value: Dyn<{
-		"call"(arg0: unknown): undefined;
+		"call"(arg0: unknown, caller0?: Location): undefined;
 	} & {
 		readonly TrackedImplMethod: {
-			"call"(arg0: unknown): undefined;
+			"call"(arg0: unknown, caller0?: Location): undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {} satisfies TrackedImpl,
 		layout: {
@@ -434,27 +443,31 @@ export function panicCaseTrackCallerImplTraitObject(): undefined {
 		}
 	};
 	const dyn: Dyn<{
-		"call"(arg0: unknown): undefined;
+		"call"(arg0: unknown, caller0?: Location): undefined;
 	} & {
 		readonly TrackedImplMethod: {
-			"call"(arg0: unknown): undefined;
+			"call"(arg0: unknown, caller0?: Location): undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
-	dyn.vtable.call(dyn.data);
+	dyn.vtable.call(dyn.data, void 0);
 	return;
 }
 type TrackedStd = {};
 export function clone(self: TrackedStd, caller0: Location): TrackedStd {
 	panicArguments(Fmt.compose(["tracked clone"], [], []), caller0);
+	return Never.unreachable();
 }
 export function eq(self: TrackedStd, _other: TrackedStd, caller0: Location): boolean {
 	panicArguments(Fmt.compose(["tracked eq"], [], []), caller0);
+	return Never.unreachable();
 }
 export function partialCmp(self: TrackedStd, _other: TrackedStd, caller0: Location): Option<OrderingType> {
 	panicArguments(Fmt.compose(["tracked partial_cmp"], [], []), caller0);
+	return Never.unreachable();
 }
 function cloneThroughBound<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
@@ -511,6 +524,7 @@ export function panicCaseTrackCallerStdLessThroughBound(): undefined {
 type TrackedFrom = {};
 export function from(_value: number, caller0: Location): TrackedFrom {
 	panicArguments(Fmt.compose(["tracked from"], [], []), caller0);
+	return Never.unreachable();
 }
 function fromThroughBound<T>(value: number, dictionary1: {
 	readonly from: (value: number, at?: Location) => T;
@@ -527,26 +541,26 @@ export function panicCaseTrackCallerUntrackedStdRequirementBound(): undefined {
 }
 function countThroughBound<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): number | bigint {
@@ -579,26 +593,26 @@ function countThroughBound<
 }
 function lastThroughBound<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): Option<Associated0> {
@@ -699,7 +713,7 @@ export function panicCaseRepeatCountCopied(): undefined {
 	return;
 }
 export function panicCaseRepeatLastBoxed(): undefined {
-	const _last: Option<number> = Iter.last(Iter.repeat(1, U8.Clone), void 0, Location.std().iterators.boxLastSource);
+	const _last: Option<number> = Iter.last(Iter.repeat(1, U8.Clone), void 0, Location.stdAt(stdSite2));
 	return;
 }
 export function main(): undefined {
@@ -836,11 +850,42 @@ export function panicCaseHookInfoLocation(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>> = Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["caught by the fixture"], [], []), panicSite40);
 			}, {
 				literal: "[identity]",
-				formatted: "[identity]"
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
 			});
 			{
 				let unwound = false;
@@ -884,8 +929,8 @@ export function panicCaseSumOverflow(): undefined {
 export const impl0 = { trackedValue: (arg0: TrackedValue, caller0?: Location) => {
 	return trackedValue(arg0, caller0 ?? panicSite41);
 } };
-export const impl1 = { poll: (arg0: YieldOnce, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl1 = { poll: (arg0: YieldOnce | Ref<YieldOnce>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };
 export const impl2 = { call: (arg0: TrackedImpl, caller0?: Location) => {
 	return call(arg0, caller0 ?? panicSite42);
@@ -902,16 +947,16 @@ export const impl5 = { partialCmp: (arg0: TrackedStd, arg1: TrackedStd, caller0?
 export const impl6 = { from: (arg0: number, caller0?: Location) => {
 	return from(arg0, caller0 ?? panicSite46);
 } };
-Island.registerValue("[crate]:3902", trackedLeaf);
-const pointed$[crate]_151688: {
+Island.registerValue("[crate]:5583", trackedLeaf);
+const pointed$[crate]_192074: {
 	"call"(caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (callSite: Location, caller0: Location): undefined => {
 	return trackedLeaf(caller0);
 };
-Island.registerValue("[crate]:151688", pointed$[crate]_151688);
-const pointed$[crate]_151697: {
+Island.registerValue("[crate]:192074", pointed$[crate]_192074);
+const pointed$[crate]_192083: {
 	"call"(arg0: TrackedValue, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: TrackedValue, callSite: Location, caller0: Location): undefined => {
 	return impl0.trackedValue(argument0, caller0);
 };
-Island.registerValue("[crate]:151697", pointed$[crate]_151697);
+Island.registerValue("[crate]:192083", pointed$[crate]_192083);

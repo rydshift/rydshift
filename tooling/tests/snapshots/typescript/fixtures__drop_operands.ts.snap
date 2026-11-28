@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, Result, Unit, ref, deref, Location, Future } from "@rydshift/mirror";
+import { U32, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, Result, Unit, ref, deref, Never, Location, Future } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_operands.rs", 31, 5);
 const panicSite1 = Location.at("fixtures/src/drop_operands.rs", 36, 5);
@@ -66,10 +66,12 @@ function make(name: string): Noisy {
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
 	panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
+	return Never.unreachable();
 }
 function failing(): Noisy {
 	print(Fmt.compose(["failing\n"], [], []));
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite1);
+	return Never.unreachable();
 }
 function count(value: number): number {
 	let v!: Arguments;

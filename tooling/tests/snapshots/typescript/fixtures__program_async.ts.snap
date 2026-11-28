@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_async.rs", 30, 13);
 const panicSite1 = Location.at("fixtures/src/program_async.rs", 61, 17);
@@ -19,6 +19,7 @@ const panicSite11 = Location.at("fixtures/src/program_async.rs", 97, 34);
 const panicSite12 = Location.at("fixtures/src/program_async.rs", 100, 9);
 const panicSite13 = Location.at("fixtures/src/program_async.rs", 116, 25);
 const panicSite14 = Location.at("fixtures/src/program_async.rs", 121, 25);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite15 = Location.at("fixtures/src/program_async.rs", 136, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -36,6 +37,7 @@ function dropGlue1<T>(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -50,6 +52,7 @@ function dropGlue2(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -64,6 +67,7 @@ function dropGlue3(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -78,6 +82,7 @@ type BoxFuture<T> = Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>;
 type Countdown = {
 	name: string;
@@ -92,10 +97,7 @@ const Countdown = { make: function(name: string, remaining: number | bigint, val
 	} satisfies Countdown;
 } };
 export function poll(self: Countdown, context: Context): Poll<RustString> {
-	if ({
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(self.remaining, 0)) {
+	if (self.remaining === 0) {
 		let v!: RustString;
 		let v2!: Arguments;
 		const args: [string, number] = [self.name, self.value] satisfies [string, number];
@@ -207,7 +209,7 @@ function doubled(value: number): Future<number> {
 		if (!matched) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		return I32.Mul.mul(value3, 2, panicSite2);
+		return I32.mul(value3, 2, panicSite2);
 	});
 }
 function pipeline(value: number): Future<RustString> {
@@ -265,7 +267,7 @@ function pipeline(value: number): Future<RustString> {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let v2!: number;
-		let patternValue3: Future<number> = doubled(I32.Add.add(first, 1, panicSite5));
+		let patternValue3: Future<number> = doubled(I32.add(first, 1, panicSite5));
 		let matched3: boolean = false;
 		let __awaitee3!: Future<number>;
 		if (!matched3 && (__awaitee3 = patternValue3, true)) {
@@ -312,8 +314,8 @@ function pipeline(value: number): Future<RustString> {
 function join<
 	A,
 	B,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(left: A, right: B, dictionary2: {
 	readonly poll: (value: A | (A | Ref<A>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -649,6 +651,7 @@ function runAll<T>(futures: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[], layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	{
 		let unwound4 = false;
@@ -665,7 +668,7 @@ function runAll<T>(futures: Dyn<{
 							let index: number | bigint = 0;
 							let madeProgress: boolean = false;
 							loop2: while (true) {
-								if (Cmp.lt(Usize.PartialOrd, index, IntegerCrossing.wideHybrid(Vec.len(futures)))) {
+								if (index < IntegerCrossing.wideHybrid(Vec.len(futures))) {
 									const dyn: Dyn<{
 										"poll"(value: unknown, right: Context): Poll<T>;
 									} & {
@@ -675,6 +678,7 @@ function runAll<T>(futures: Dyn<{
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = Vec.index(futures, index, panicSite9);
 									let patternValue: Poll<T> = dyn.vtable.poll(dyn.data, context);
 									let matched: boolean = false;
@@ -694,6 +698,7 @@ function runAll<T>(futures: Dyn<{
 												} & {
 													[Dyn.DROP_GLUE]?(value: never): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}> = Vec.remove(futures, IntegerCrossing.narrowHybrid(index), panicSite10);
 												let live3 = true;
 												{
@@ -803,6 +808,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: Countdown.make("slow", 3, 30),
 		layout: {
@@ -834,6 +840,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let s3!: Dyn<{
 		"poll"(value: unknown, right: Context): Poll<RustString>;
@@ -844,6 +851,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live2 = true;
 	{
@@ -859,6 +867,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: Countdown.make("fast", 0, 10),
 				layout: {
@@ -890,6 +899,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live = true;
 			{
@@ -963,6 +973,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([
 		held2,
 		s2,
@@ -976,6 +987,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1038,6 +1050,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: pipeline(3),
 				layout: {
@@ -1051,7 +1064,8 @@ export function main(): undefined {
 				},
 				vtable: {
 					...vt4,
-					Future: vt4
+					Future: vt4,
+					[Dyn.PLACED]: true
 				}
 			};
 			let s6!: Dyn<{
@@ -1063,6 +1077,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let s7!: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<RustString>;
@@ -1073,6 +1088,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live5 = true;
 			{
@@ -1090,6 +1106,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, RustString, Context> {
 							let patternValue: Future<undefined> = yieldNow();
@@ -1129,7 +1146,8 @@ export function main(): undefined {
 						},
 						vtable: {
 							...vt5,
-							Future: vt5
+							Future: vt5,
+							[Dyn.PLACED]: true
 						}
 					};
 					let s5!: Dyn<{
@@ -1141,6 +1159,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>;
 					let live4 = true;
 					{
@@ -1205,7 +1224,8 @@ export function main(): undefined {
 								},
 								vtable: {
 									...vt6,
-									Future: vt6
+									Future: vt6,
+									[Dyn.PLACED]: true
 								}
 							};
 							live4 = false;
@@ -1253,6 +1273,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = Vec.made([
 				held4,
 				s6,
@@ -1266,6 +1287,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -1328,6 +1350,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: join(doubled(4), doubled(7), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 							return Future.Future.poll(value, deref(right), at);
@@ -1345,7 +1368,8 @@ export function main(): undefined {
 						},
 						vtable: {
 							...vt7,
-							Future: vt7
+							Future: vt7,
+							[Dyn.PLACED]: true
 						}
 					};
 					let s9!: Dyn<{
@@ -1357,6 +1381,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>;
 					let live7 = true;
 					{
@@ -1386,7 +1411,8 @@ export function main(): undefined {
 								},
 								vtable: {
 									...vt8,
-									Future: vt8
+									Future: vt8,
+									[Dyn.PLACED]: true
 								}
 							};
 							live7 = false;
@@ -1415,6 +1441,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>[] = Vec.made([held5, s9] satisfies Dyn<{
 						"poll"(value: unknown, right: Context): Poll<[number, number]>;
 					} & {
@@ -1424,6 +1451,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>[], {
 						size: 16,
 						align: 8,
@@ -1550,6 +1578,7 @@ export function panicCaseAsyncAssertion(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1589,7 +1618,7 @@ export function panicCaseAsyncAssertion(): undefined {
 			...Vec.PartialEq({
 				...RustString.PartialEqStr,
 				isEq: true
-			}, Location.std().slices.sliceNeElement),
+			}, Location.stdAt(stdSite0)),
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
@@ -1601,12 +1630,12 @@ export function panicCaseAsyncAssertion(): undefined {
 	}
 	return;
 }
-export const impl1 = { poll: (arg0: Countdown, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl1 = { poll: (arg0: Countdown | Ref<Countdown>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };
 export const impl2 = { default: () => {
 	return default_();
 } };
-export const impl3 = { poll: (arg0: YieldNow, arg1: Context) => {
-	return poll2(arg0, arg1);
+export const impl3 = { poll: (arg0: YieldNow | Ref<YieldNow>, arg1: Context) => {
+	return poll2(deref(arg0), arg1);
 } };

@@ -1,0 +1,654 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, Str, RustString, Fmt, Dyn, Closure, print, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/callable_objects.rs", 37, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite1 = Location.at("tooling/testground/src/callable_objects.rs", 41, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite2 = Location.at("tooling/testground/src/callable_objects.rs", 41, 19);
+const panicSite3 = Location.at("tooling/testground/src/callable_objects.rs", 46, 41);
+const panicSite4 = Location.at("tooling/testground/src/callable_objects.rs", 50, 51);
+const panicSite5 = Location.at("tooling/testground/src/callable_objects.rs", 58, 9);
+const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const stdSite3 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+export function name<Self extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Self, dictionary2: DynBound<Self, {
+	"name"(arg0: Self): string;
+}, {
+	"name"(arg0: Self): string;
+}>, drop0?: (value: Self) => void): string {
+	return "named";
+}
+function applied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
+	return function_(value, panicSite0, Location.stdAt(stdSite0));
+}
+function counted<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F | Ref<F>, drop0?: (value: F) => void): number {
+	return U8.add(deref(function_)(1, panicSite1, Location.stdAt(stdSite1)), deref(function_)(2, panicSite2, Location.stdAt(stdSite1)), panicSite1);
+}
+export function main(): undefined {
+	const offset: number = 3;
+	const offset2: number = offset;
+	const vt = impl0<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const op: Dyn<{} & {
+		readonly Op: {};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] | Ref<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = {
+		data: (value: number): number => {
+			return U8.add(value, offset2, panicSite3);
+		},
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "testground::callable_objects::main::{{closure}}",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Op: vt,
+			[Dyn.PLACED]: true
+		}
+	};
+	let v!: Arguments;
+	const args: [number, number] = [deref(op.data)(4, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), applied<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(deref(op.data), 5, (value: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]): void => {
+		Closure.drop(value);
+	})] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const function_: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = deref(op.data);
+	let v2!: Arguments;
+	const args3: [number] = [function_(6, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const vt2 = impl0<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const boxed: Dyn<{} & {
+		readonly Op: {};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] | Ref<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>> = {
+		data: (value2: number): number => {
+			return U8.mul(value2, 2, panicSite4);
+		},
+		layout: {
+			size: 0,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "testground::callable_objects::main::{{closure}}",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Op: vt2,
+			[Dyn.PLACED]: true
+		}
+	};
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let v3!: Arguments;
+			const args5: [number] = [deref(boxed.data)(7, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			live = false;
+			const boxedFunction: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"] = deref(boxed.data);
+			{
+				let unwound3 = false;
+				try {
+					let v4!: Arguments;
+					const args7: [number] = [boxedFunction(8, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number];
+					const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const vt3 = impl1<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>();
+					const named: Dyn<{
+						"name"(arg0: unknown): string;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}, {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] | Ref<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>> = {
+						data: (value3: number): number => {
+							return U8.bitXor(value3, 1);
+						},
+						layout: {
+							size: 0,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "testground::callable_objects::main::{{closure}}",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt3,
+							Named: vt3,
+							[Dyn.PLACED]: true
+						}
+					};
+					let v5!: Arguments;
+					const dyn: Dyn<{
+						"name"(arg0: unknown): string;
+					} & {
+						readonly Named: {
+							"name"(arg0: unknown): string;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}, {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] | Ref<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>> = deref(named);
+					const args9: [string, number] = [dyn.vtable.name(dyn.data), deref(named.data)(2, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [string, number];
+					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], U8.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					let total: number = 0;
+					let adding: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] = (value4: number): number => {
+						total = U8.add(total, value4, panicSite5);
+						return total;
+					};
+					const vt4 = impl2<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>();
+					const counter: Dyn<{} & {
+						readonly Counter: {};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}, {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"] | Ref<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>> = Dyn.lent(ref(() => {
+						return adding;
+					}, (value5: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]) => {
+						adding = value5;
+					}), {
+						size: 8,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						name: "testground::callable_objects::main::{{closure}}",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, {
+						...vt4,
+						Counter: vt4,
+						[Dyn.PLACED]: true
+					});
+					let v6!: Arguments;
+					const args11: [number] = [deref(counter.data)(5, Location.stdAt(stdSite1), Location.stdAt(stdSite1))] satisfies [number];
+					const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["", "\n"], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					let v7!: Arguments;
+					const args13: [number] = [counted<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>(deref(counter.data), (value: {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]): void => {
+						Closure.drop(value);
+					})] satisfies [number];
+					const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					let v8!: Arguments;
+					const args15: [number] = [total] satisfies [number];
+					const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt)] satisfies Argument[];
+					v8 = Fmt.compose(["", "\n"], args16, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v8);
+					const label: RustString = RustString.from("once");
+					const make = (label2: RustString): Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+					}["call"]> => {
+						return Closure.remade((value6: number): RustString => {
+							let v9!: RustString;
+							let v10!: Arguments;
+							const args17: [RustString, number] = [label2, value6] satisfies [RustString, number];
+							const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], U8.Display.fmt)] satisfies Argument[];
+							v10 = Fmt.compose([
+								"",
+								" ",
+								""
+							], args18, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							v9 = RustString.format(v10);
+							return v9;
+						}, (): Remade<{
+							"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+						}["call"]> => {
+							const made: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.stdAt(stdSite2)).clone([label2]);
+							return make(made[0]);
+						});
+					};
+					const vt5 = impl3<Remade<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+					}["call"]>>();
+					const once: Dyn<{} & {
+						readonly Once: {};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}, {
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+					}["call"] | Ref<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+					}["call"]>> = {
+						data: make(label),
+						layout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "testground::callable_objects::main::{{closure}}",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt5,
+							Once: vt5,
+							[Dyn.PLACED]: true
+						}
+					};
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							let v11!: Arguments;
+							live2 = false;
+							const once2: Dyn<{} & {
+								readonly Once: {};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}, {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+							}["call"] | Ref<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+							}["call"]>> = once;
+							let v12!: RustString;
+							{
+								let unwound = false;
+								try {
+									v12 = deref(once2.data)(9, Location.stdAt(stdSite3), Location.stdAt(stdSite3));
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										Dyn.drop(once2);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										Dyn.drop(once2);
+									}
+								}
+							}
+							const args19: [RustString] = [v12] satisfies [RustString];
+							const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
+							v11 = Fmt.compose(["", "\n"], args20, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v11);
+							const vt6 = impl4<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>(impl0<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>());
+							const layer: Dyn<{} & {
+								readonly Layer: {};
+								readonly Op: {};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}, {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"] | Ref<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>> = {
+								data: (value7: number): number => {
+									return U8.wrappingSub(value7, 1);
+								},
+								layout: {
+									size: 0,
+									align: 1,
+									copy: true,
+									freeze: true,
+									name: "testground::callable_objects::main::{{closure}}",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt6,
+									Layer: vt6,
+									Op: impl0<{
+										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									}["call"]>(),
+									[Dyn.PLACED]: true
+								}
+							};
+							let v13!: Arguments;
+							const args21: [number, number] = [deref(layer.data)(0, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), applied<{
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]>(deref(layer.data), 10, (value: {
+								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}["call"]): void => {
+								Closure.drop(value);
+							})] satisfies [number, number];
+							const args22: Argument[] = [Fmt.arg(args21[0], U8.Display.fmt), Fmt.arg(args21[1], U8.Display.fmt)] satisfies Argument[];
+							v13 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args22, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v13);
+							return;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									Dyn.drop(once);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									Dyn.drop(once);
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						Closure.drop(boxedFunction);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						Closure.drop(boxedFunction);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			}
+		}
+	}
+}
+export function impl0<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {} {
+	const record = {};
+	return record;
+}
+export function impl1<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	"name"(arg0: F): string;
+} {
+	const record2 = { name: (arg0: F) => {
+		return name<F>(arg0, record2, drop0);
+	} };
+	return record2;
+}
+export function impl2<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {} {
+	const record3 = {};
+	return record3;
+}
+export function impl3<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+}["call"]>(drop0?: (value: F) => void): {} {
+	const record4 = {};
+	return record4;
+}
+export function impl4<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(supertrait0: {}, drop0?: (value: F) => void): {
+	readonly op: {};
+} {
+	const record5 = { op: supertrait0 };
+	return record5;
+}

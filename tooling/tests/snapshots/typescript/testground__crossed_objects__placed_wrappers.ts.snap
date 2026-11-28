@@ -1,0 +1,1130 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { Isize, U8, IntegerCrossing, Fmt, Closure, print, Island, Vec, some, unwrapSome, unwinding, Option, Tuple, ref, RangeFull, Discriminant, LinkedList, BinaryHeap, Reverse, Iter, Layouts, Location, Cow } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, OrderingType, SliceMut, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/crossed_objects/placed_wrappers.rs", 84, 38);
+const panicSite1 = Location.at("tooling/testground/src/crossed_objects/placed_wrappers.rs", 105, 30);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite2 = Location.at("tooling/testground/src/crossed_objects/placed_wrappers.rs", 105, 15);
+const panicSite3 = Location.at("tooling/testground/src/crossed_objects/placed_wrappers.rs", 123, 45);
+const panicSite4 = Location.at("tooling/testground/src/crossed_objects/placed_wrappers.rs", 138, 45);
+function dropGlue0<F>(value: Ranked<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = value.run;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue1<F>(value: Option<Ranked<F>>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		dropGlue0(value, drop0);
+	}
+}
+function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function step(by: number): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	return closureOf$[crate]_81981(by);
+}
+type Ranked<F> = {
+	rank: number;
+	run: F;
+};
+export function eq<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): boolean {
+	return self.rank === other.rank;
+}
+export function partialCmp<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): Option<OrderingType> {
+	return some(cmp<F>(self, other, drop0));
+}
+export function cmp<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): OrderingType {
+	return U8.Ord.cmp(self.rank, other.rank);
+}
+function listed<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(lists: LinkedList<F>[], function_: F, more: F, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					let first!: LinkedList<F>;
+					let patternValue: Option<LinkedList<F>> = Vec.first(lists);
+					if (true && patternValue !== null && (first = patternValue, true)) {
+						const s: LinkedList<F> = first;
+						live = false;
+						LinkedList.pushFront(s, function_);
+					}
+					Vec.push(lists, LinkedList.new() satisfies LinkedList<F>);
+					let last!: LinkedList<F>;
+					let patternValue2: Option<LinkedList<F>> = Vec.last(lists);
+					if (true && patternValue2 !== null && (last = patternValue2, true)) {
+						const s2: LinkedList<F> = last;
+						live2 = false;
+						LinkedList.pushBack(s2, more);
+						return;
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function heaped<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(heaps: BinaryHeap<Ranked<F>>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					let first!: BinaryHeap<Ranked<F>>;
+					let patternValue: Option<BinaryHeap<Ranked<F>>> = Vec.first(heaps);
+					if (true && patternValue !== null && (first = patternValue, true)) {
+						const s: BinaryHeap<Ranked<F>> = first;
+						live = false;
+						BinaryHeap.push(s, {
+							rank: 9,
+							run: function_
+						} satisfies Ranked<F>);
+						let tmp!: Option<Ranked<F>> | undefined;
+						{
+							let unwound = false;
+							try {
+								const t: Option<Ranked<F>> = BinaryHeap.pop(first, (value: Ranked<F>): void => {
+									dropGlue0(value, drop0);
+								});
+								tmp = t;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (tmp !== void 0) {
+										dropGlue1(tmp, drop0);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (tmp !== void 0) {
+										dropGlue1(tmp, drop0);
+									}
+								}
+							}
+						}
+					}
+					Vec.push(heaps, BinaryHeap.new(impl2<F>(drop0), Layouts.structure([{
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, layout0], false, {
+						repr: {},
+						hidesNiche: false,
+						copy: false,
+						freeze: [layout0],
+						name: [
+							"testground::crossed_objects::placed_wrappers::Ranked<",
+							layout0,
+							">"
+						]
+					})) satisfies BinaryHeap<Ranked<F>>);
+					let last!: BinaryHeap<Ranked<F>>;
+					let patternValue2: Option<BinaryHeap<Ranked<F>>> = Vec.last(heaps);
+					if (true && patternValue2 !== null && (last = patternValue2, true)) {
+						const s2: BinaryHeap<Ranked<F>> = last;
+						live2 = false;
+						BinaryHeap.push(s2, {
+							rank: 1,
+							run: more
+						} satisfies Ranked<F>);
+						return;
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function wrapped<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(pairs: [Reverse<F[]>, F[]][], function_: F, more: F, drop0?: (value: F) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					let reversed!: Ref<Reverse<F[]>>;
+					let pinned!: F[];
+					let patternValue: Option<Ref<[Reverse<F[]>, F[]]>> = Vec.firstMut(pairs);
+					if (true && patternValue !== null && true && (reversed = ref(() => {
+						return unwrapSome<Ref<[Reverse<F[]>, F[]]>>(patternValue).v[0];
+					}, (value: Reverse<F[]>) => {
+						return unwrapSome<Ref<[Reverse<F[]>, F[]]>>(patternValue).v[0] = value;
+					}), true) && (pinned = patternValue.v[1], true)) {
+						const s: F[] = reversed.v[0];
+						live = false;
+						Vec.push(s, function_);
+						const s2: F[] = pinned;
+						live2 = false;
+						Vec.push(s2, more);
+						return;
+					}
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(more);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function owned<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(cows: Cow<F[] | SliceMut<F>, F[]>[], function_: F, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let first!: Cow<F[] | SliceMut<F>, F[]>;
+			let patternValue: Option<Cow<F[] | SliceMut<F>, F[]>> = Vec.first(cows);
+			if (true && patternValue !== null && (first = patternValue, true)) {
+				Vec.push(Cow.toMut(first, {
+					toOwned: (value: F[] | SliceMut<F>) => {
+						return Vec.toVec(value, dictionary2, drop0);
+					},
+					Owned_drop: (value: F[]): void => {
+						dropGlue2(value, drop0);
+					},
+					owned_0: { borrow: (value: F[]) => {
+						return value;
+					} }
+				}), dictionary2.clone(function_, panicSite0));
+			}
+			const s: Cow<F[] | SliceMut<F>, F[]>[] = cows;
+			const variant: Cow<F[] | SliceMut<F>, F[]> = {
+				tag: "Owned",
+				0: Vec.made(Vec.new(), layout0) satisfies F[]
+			};
+			Vec.push(s, variant);
+			let last!: Cow<F[] | SliceMut<F>, F[]>;
+			let patternValue2: Option<Cow<F[] | SliceMut<F>, F[]>> = Vec.last(cows);
+			if (true && patternValue2 !== null && (last = patternValue2, true)) {
+				const s2: F[] = Cow.toMut(last, {
+					toOwned: (value: F[] | SliceMut<F>) => {
+						return Vec.toVec(value, dictionary2, drop0);
+					},
+					Owned_drop: (value: F[]): void => {
+						dropGlue2(value, drop0);
+					},
+					owned_0: { borrow: (value: F[]) => {
+						return value;
+					} }
+				});
+				live = false;
+				Vec.push(s2, function_);
+				return;
+			}
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function optional<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(options: Option<F[]>[], function_: F, drop0?: (value: F) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let first!: F[];
+			let patternValue: Option<Ref<Option<F[]>>> = Vec.firstMut(options);
+			if (true && patternValue !== null && true && unwrapSome<Ref<Option<F[]>>>(patternValue).v !== null && (first = unwrapSome<F[]>(unwrapSome<Ref<Option<F[]>>>(patternValue).v), true)) {
+				const s: F[] = first;
+				live = false;
+				Vec.push(s, function_);
+				return;
+			}
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function applied<
+	F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"],
+	Parameter2
+>(functions: Parameter2, dictionary3: {
+	readonly next: (iterator: Parameter2, caller0?: Location) => Option<F>;
+	readonly sizeHint?: ((iterator: Parameter2, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter2, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter2, caller0?: Location) => Option<F>) | undefined;
+	readonly nth?: ((iterator: Parameter2, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	"fold"?<Folded>(iterator: Parameter2, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
+	"any"?(iterator: Parameter2, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: Parameter2, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
+	"rfind"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
+	"position"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: Parameter2, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
+	"maxBy"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
+	"minBy"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
+	"nthBack"?(iterator: Parameter2, index: number | bigint, caller0?: Location): Option<F>;
+	"findMap"?<Mapped>(iterator: Parameter2, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: F) => void) | undefined;
+}, drop0?: (value: F) => void, drop1?: (value: Parameter2) => void): number[] {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const impl = dictionary3;
+			let provided!: MapIter<F, number>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: Parameter2 = functions;
+				let s2!: {
+					"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound2 = false;
+					try {
+						s2 = (function_2: F): number => {
+							return function_2(1, panicSite1, Location.stdAt(stdSite0));
+						};
+						live3 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live3) {
+								if (drop1 !== void 0) {
+									drop1(held2);
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live3) {
+								if (drop1 !== void 0) {
+									drop1(held2);
+								}
+							}
+						}
+					}
+				}
+				provided = own(held2, s2, panicSite2);
+			} else {
+				live = false;
+				const held: Parameter2 = functions;
+				let s!: {
+					"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						s = (function_: F): number => {
+							return function_(1, panicSite1, Location.stdAt(stdSite0));
+						};
+						live2 = false;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (drop1 !== void 0) {
+									drop1(held);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (drop1 !== void 0) {
+									drop1(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s);
+			}
+			return Iter.collectVec(provided, void 0, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(functions);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(functions);
+					}
+				}
+			}
+		}
+	}
+}
+export function placedWrappers(): undefined {
+	let lists: LinkedList<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>[] = Vec.made([LinkedList.from([step(1)] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][])] satisfies LinkedList<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>[], {
+		size: 24,
+		align: 8,
+		copy: false,
+		freeze: true,
+		name: "alloc::collections::linked_list::LinkedList<testground::crossed_objects::placed_wrappers::step::{{closure}}>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	listed<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(lists, step(2), step(3));
+	const lists2: number[][] = Iter.collectVec(Iter.map(Vec.iter(lists), (list: LinkedList<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>): number[] => {
+		return applied<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], ArrayIter<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>(LinkedList.iter(list), {
+			next: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		});
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [number[][]] = [lists2] satisfies [number[][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let heaps: BinaryHeap<Ranked<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>[] = Vec.made([BinaryHeap.from([{
+		rank: 5,
+		run: step(10)
+	} satisfies Ranked<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>] satisfies Ranked<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>[], impl2<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		size: 2,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "testground::crossed_objects::placed_wrappers::Ranked<testground::crossed_objects::placed_wrappers::step::{{closure}}>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies BinaryHeap<Ranked<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::collections::binary_heap::BinaryHeap<testground::crossed_objects::placed_wrappers::Ranked<testground::crossed_objects::placed_wrappers::step::{{closure}}>>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	heaped<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(heaps, step(11), step(12), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const heaps2: [number, number][][] = Iter.collectVec(Iter.map(Vec.iter(heaps), (heap: BinaryHeap<Ranked<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>>): [number, number][] => {
+		return Iter.collectVec(Iter.map(BinaryHeap.iter(heap), (ranked: Ranked<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>): [number, number] => {
+			return [ranked.rank, ranked.run(1, panicSite3, Location.stdAt(stdSite0))] satisfies [number, number];
+		}), void 0, {
+			size: 2,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "(u8, u8)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<(u8, u8)>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [[number, number][][]] = [heaps2] satisfies [[number, number][][]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Vec.Debug(Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]))).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let pairs: [Reverse<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]][] = Vec.made([[Reverse.new(Vec.made([step(20)] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), Vec.made([step(21)] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [Reverse<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]]] satisfies [Reverse<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]][], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(core::cmp::Reverse<alloc::vec::Vec<testground::crossed_objects::placed_wrappers::step::{{closure}}>>, core::pin::Pin<alloc::boxed::Box<alloc::vec::Vec<testground::crossed_objects::placed_wrappers::step::{{closure}}>>>)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	wrapped<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(pairs, step(22), step(23));
+	const pairs2: [number[], number[]][] = Iter.collectVec(Iter.map(Vec.iter(pairs), (parameter: [Reverse<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]]): [number[], number[]] => {
+		let reversed!: Reverse<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"][]>;
+		let pinned!: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"][];
+		const patternValue = parameter;
+		true && (reversed = patternValue[0], true) && (pinned = patternValue[1], true);
+		return [applied<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], ArrayIter<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>(Vec.iter(reversed[0]), {
+			next: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		}), applied<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], ArrayIter<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>(Vec.iter(pinned), {
+			next: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+					return IntegerCrossing.wideHybrid(crossed7);
+				}, (crossed8) => {
+					return Option.map(crossed8, (crossed9) => {
+						return IntegerCrossing.wideHybrid(crossed9);
+					});
+				});
+			}
+		})] satisfies [number[], number[]];
+	}), void 0, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "(alloc::vec::Vec<u8>, alloc::vec::Vec<u8>)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [[number[], number[]][]] = [pairs2] satisfies [[number[], number[]][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)])).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const first: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][] = [step(30)] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][];
+	const s: unknown = Vec.new() satisfies unknown;
+	const variant: Cow<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][] | SliceMut<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]> = {
+		tag: "Borrowed",
+		0: Vec.indexRange(first, RangeFull.new(), panicSite4)
+	};
+	let cows: Cow<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][] | SliceMut<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>[] = Vec.made([variant] satisfies Cow<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][] | SliceMut<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::borrow::Cow<'_, [testground::crossed_objects::placed_wrappers::step::{{closure}}]>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([{
+			name: "Borrowed",
+			value: 0
+		}, {
+			name: "Owned",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	owned<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(cows, step(31), Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const cows2: number[][] = Iter.collectVec(Iter.map(Vec.iter(cows), (cow: Cow<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][] | SliceMut<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>, {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>): number[] => {
+		return applied<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"], ArrayIter<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>(Vec.iter(Cow.deref(cow, {
+			toOwned: (value: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"][] | SliceMut<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return Vec.toVec(value, Closure.cloneShared<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>());
+			},
+			owned_0: { borrow: (value: {
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"][]) => {
+				return value;
+			} }
+		})), {
+			next: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+					return IntegerCrossing.wideHybrid(crossed10);
+				}, (crossed11) => {
+					return Option.map(crossed11, (crossed12) => {
+						return IntegerCrossing.wideHybrid(crossed12);
+					});
+				});
+			}
+		});
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [number[][]] = [cows2] satisfies [number[][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let options: Option<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>[] = Vec.made([some(Vec.made([step(40)] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), null] satisfies Option<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::option::Option<alloc::vec::Vec<testground::crossed_objects::placed_wrappers::step::{{closure}}>>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	optional<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(options, step(41));
+	const options2: Option<number[]>[] = Iter.collectVec(Iter.map(Vec.iter(options), (option: Option<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][]>): Option<number[]> => {
+		return Option.map(Option.asRef(option), (functions: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"][]): number[] => {
+			return applied<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"], ArrayIter<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>>(Vec.iter(functions), {
+				next: (iterator: ArrayIter<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<{
+					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				}["call"]>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+						return IntegerCrossing.wideHybrid(crossed13);
+					}, (crossed14) => {
+						return Option.map(crossed14, (crossed15) => {
+							return IntegerCrossing.wideHybrid(crossed15);
+						});
+					});
+				}
+			});
+		});
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "core::option::Option<alloc::vec::Vec<u8>>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+	let v5!: Arguments;
+	const args9: [Option<number[]>[]] = [options2] satisfies [Option<number[]>[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Option.Debug(Vec.Debug(U8.Debug))).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function impl0<F>(drop0?: (value: F) => void): {
+	readonly eq: (left: Ranked<F>, right: Ranked<F>, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+} {
+	const record = { eq: (arg0: Ranked<F>, arg1: Ranked<F>, _at?: Location) => {
+		return eq<F>(arg0, arg1, drop0);
+	} };
+	return record;
+}
+export function impl2<F>(drop0?: (value: F) => void): {
+	readonly partialCmp: (left: Ranked<F>, right: Ranked<F>, at?: Location) => Option<OrderingType>;
+} {
+	const record2 = { partialCmp: (arg0: Ranked<F>, arg1: Ranked<F>, _at?: Location) => {
+		return partialCmp<F>(arg0, arg1, drop0);
+	} };
+	return record2;
+}
+export function impl3<F>(drop0?: (value: F) => void): {
+	readonly cmp: (left: Ranked<F>, right: Ranked<F>) => OrderingType;
+} {
+	const record3 = { cmp: (arg0: Ranked<F>, arg1: Ranked<F>) => {
+		return cmp<F>(arg0, arg1, drop0);
+	} };
+	return record3;
+}
+const closureOf$[crate]_81981 = (by2: number): {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const by3: number = by2;
+	return Island.closureMade("[crate]:81981", [by2], (value: number): number => {
+		return U8.wrappingAdd(value, by3);
+	});
+};
+Island.registerClosure("[crate]:81981", Island.of<[number]>({
+	encode: (writer, value2) => {
+		Island.u8.encode(writer, value2[0]);
+	},
+	decode: (reader) => {
+		return [Island.u8.decode(reader)];
+	}
+}), closureOf$[crate]_81981);

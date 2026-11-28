@@ -6,7 +6,7 @@ import { U8, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_protocol_names.rs", 9, 9);
 export function next(value2: number): number {
-	return U8.Add.add(value2, 1, panicSite0);
+	return U8.add(value2, 1, panicSite0);
 }
 export function value(): number {
 	return 2;

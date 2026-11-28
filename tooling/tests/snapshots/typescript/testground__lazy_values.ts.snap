@@ -14,6 +14,7 @@ function dropGlue0(value: Result<number, Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -513,7 +514,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseLazyCellPoisoned(): undefined {
-	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_126080);
+	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_167599);
 	const first: Result<number, Dyn<{
 		readonly typeId: string;
 	} & {
@@ -523,11 +524,42 @@ export function panicCaseLazyCellPoisoned(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): number => {
 		return LazyCell.force(lazy);
 	})[0], {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	});
 	{
 		let unwound = false;
@@ -599,9 +631,9 @@ export function panicCaseOnceCellReentrantInit(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_126080: {
+const pointed$[crate]_167599: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): never => {
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
 };
-Island.registerValue("[crate]:126080", pointed$[crate]_126080);
+Island.registerValue("[crate]:167599", pointed$[crate]_167599);

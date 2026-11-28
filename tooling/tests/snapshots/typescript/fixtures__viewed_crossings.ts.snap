@@ -1,0 +1,1126 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Bool, RustString, Fmt, Formatter, Dyn, print, Island, unwinding, Tuple, RefRecord, deref, Discriminant, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/viewed_crossings.rs", 10, 13);
+const panicSite1 = Location.at("fixtures/src/viewed_crossings.rs", 27, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite2 = Location.at("fixtures/src/viewed_crossings.rs", 27, 20);
+const panicSite3 = Location.at("fixtures/src/viewed_crossings.rs", 45, 34);
+const panicSite4 = Location.at("fixtures/src/viewed_crossings.rs", 57, 6);
+const panicSite5 = Location.at("fixtures/src/viewed_crossings.rs", 78, 9);
+const panicSite6 = Location.at("fixtures/src/viewed_crossings.rs", 80, 9);
+const panicSite7 = Location.at("fixtures/src/viewed_crossings.rs", 81, 9);
+function offset(base: number, by: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] {
+	return closureOf$[crate]_345296(base, by);
+}
+type Holder<F> = {
+	0: F;
+	1: number;
+};
+export function asRef<F>(self: Holder<F>, drop0?: (value: F) => void): F {
+	return self[0];
+}
+export function eq<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, other: F, drop0?: (value: F) => void): boolean {
+	return other(panicSite1, Location.stdAt(stdSite0)) === self[0](panicSite2, Location.stdAt(stdSite0));
+}
+export function fmt<F>(self: Holder<F>, formatter: Formatter, drop0?: (value: F) => void): Result<undefined, FmtError> {
+	const s: Formatter = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[1]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["holder ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function label<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, drop0?: (value: F) => void): number {
+	return self[1];
+}
+function viewed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(object_: Dyn<{
+	"label"(arg0: unknown): number;
+} & {
+	readonly Viewing: {
+		"label"(arg0: unknown): number;
+	};
+	readonly AsRef: {
+		"asRef"(value: unknown): F;
+	};
+	readonly PartialEq: {
+		"eq"(left: unknown, right: F, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, other: F, drop0?: (value: F) => void): RustString {
+	const held: F = { asRef: (value: Dyn<{
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Viewing: {
+			"label"(arg0: unknown): number;
+		};
+		readonly AsRef: {
+			"asRef"(value: unknown): F;
+		};
+		readonly PartialEq: {
+			"eq"(left: unknown, right: F, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.AsRef.asRef(value.data);
+	} }.asRef(object_);
+	let v!: RustString;
+	let v2!: Arguments;
+	const s: number = held(panicSite3, Location.stdAt(stdSite0));
+	const s2: boolean = RefRecord.sharedPartialEq(Dyn.objectPartialEq((value: Dyn<{
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Viewing: {
+			"label"(arg0: unknown): number;
+		};
+		readonly AsRef: {
+			"asRef"(value: unknown): F;
+		};
+		readonly PartialEq: {
+			"eq"(left: unknown, right: F, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.PartialEq;
+	})).eq(object_, other);
+	const dyn: Dyn<{
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Viewing: {
+			"label"(arg0: unknown): number;
+		};
+		readonly AsRef: {
+			"asRef"(value: unknown): F;
+		};
+		readonly PartialEq: {
+			"eq"(left: unknown, right: F, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	const args: [number, boolean, number, Dyn<{
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Viewing: {
+			"label"(arg0: unknown): number;
+		};
+		readonly AsRef: {
+			"asRef"(value: unknown): F;
+		};
+		readonly PartialEq: {
+			"eq"(left: unknown, right: F, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>] = [
+		s,
+		s2,
+		dyn.vtable.label(dyn.data),
+		object_
+	] satisfies [number, boolean, number, Dyn<{
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Viewing: {
+			"label"(arg0: unknown): number;
+		};
+		readonly AsRef: {
+			"asRef"(value: unknown): F;
+		};
+		readonly PartialEq: {
+			"eq"(left: unknown, right: F, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], RustString.unspecialized(Dyn.Display as {
+			"fmt"(value: Dyn<{
+				"label"(arg0: unknown): number;
+			} & {
+				readonly Viewing: {
+					"label"(arg0: unknown): number;
+				};
+				readonly AsRef: {
+					"asRef"(value: unknown): F;
+				};
+				readonly PartialEq: {
+					"eq"(left: unknown, right: F, at?: Location): boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				};
+				readonly Display: {
+					"fmt"(value: unknown, formatter: Formatter): unknown;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, formatter: Formatter): unknown;
+		}).fmt),
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+function boxedViewed<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(object_: Dyn<{
+	"label"(arg0: unknown): number;
+} & {
+	readonly Viewing: {
+		"label"(arg0: unknown): number;
+	};
+	readonly AsRef: {
+		"asRef"(value: unknown): F;
+	};
+	readonly PartialEq: {
+		"eq"(left: unknown, right: F, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, other: F, drop0?: (value: F) => void): boolean {
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					return Dyn.objectPartialEq((value: Dyn<{
+						"label"(arg0: unknown): number;
+					} & {
+						readonly Viewing: {
+							"label"(arg0: unknown): number;
+						};
+						readonly AsRef: {
+							"asRef"(value: unknown): F;
+						};
+						readonly PartialEq: {
+							"eq"(left: unknown, right: F, at?: Location): boolean;
+						} & {
+							readonly isEq?: boolean | undefined;
+						};
+						readonly Display: {
+							"fmt"(value: unknown, formatter: Formatter): unknown;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>) => {
+						return value.vtable.PartialEq;
+					}).eq(object_, other);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(other);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(other);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Dyn.drop(object_);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Dyn.drop(object_);
+			}
+		}
+	}
+}
+function standard<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(view: Dyn<{
+	"asRef"(left: unknown): F;
+} & {
+	readonly AsRef: {
+		"asRef"(left: unknown): F;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, compared: Dyn<({
+	"eq"(left: unknown, right: F, at?: Location): boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}) & {
+	readonly PartialEq: {
+		"eq"(left: unknown, right: F, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, other: F, drop0?: (value: F) => void): [number, boolean] {
+	return [{ asRef: (value: Dyn<{
+		"asRef"(left: unknown): F;
+	} & {
+		readonly AsRef: {
+			"asRef"(left: unknown): F;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.asRef(value.data);
+	} }.asRef(view)(panicSite4, Location.stdAt(stdSite0)), RefRecord.sharedPartialEq(Dyn.objectPartialEq((value: Dyn<({
+		"eq"(left: unknown, right: F, at?: Location): boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}) & {
+		readonly PartialEq: {
+			"eq"(left: unknown, right: F, at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	})).eq(compared, other)] satisfies [number, boolean];
+}
+function through<
+	U,
+	T
+>(value: T, dictionary2: {
+	"asRef"(value: T): U;
+}, drop0?: (value: U) => void, drop1?: (value: T) => void): U {
+	return dictionary2.asRef(value);
+}
+export function main(): undefined {
+	const base: number = 7;
+	const holder: Holder<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = {
+		0: offset(base, 1),
+		1: 3
+	} satisfies Holder<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>;
+	let v!: Arguments;
+	const vt = impl3<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		...impl1<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(),
+		isEq: false
+	}, impl2<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	const args: [RustString] = [viewed<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: holder,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::viewed_crossings::Holder<fixtures::viewed_crossings::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Viewing: vt,
+			AsRef: impl0<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(),
+			PartialEq: {
+				...impl1<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>(),
+				isEq: false
+			},
+			Display: impl2<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>()
+		}
+	}, offset(base, 1))] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const vt2 = impl3<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		...impl1<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(),
+		isEq: false
+	}, impl2<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	const args3: [RustString] = [viewed<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>({
+		data: holder,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::viewed_crossings::Holder<fixtures::viewed_crossings::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Viewing: vt2,
+			AsRef: impl0<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(),
+			PartialEq: {
+				...impl1<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>(),
+				isEq: false
+			},
+			Display: impl2<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>()
+		}
+	}, offset(base, 2))] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const vt3 = impl3<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		...impl1<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(),
+		isEq: false
+	}, impl2<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	const held: Dyn<{
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Viewing: {
+			"label"(arg0: unknown): number;
+		};
+		readonly AsRef: {
+			"asRef"(value: unknown): {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		};
+		readonly PartialEq: {
+			"eq"(left: unknown, right: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: {
+			0: offset(base, 4),
+			1: 5
+		} satisfies Holder<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::viewed_crossings::Holder<fixtures::viewed_crossings::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Viewing: vt3,
+			AsRef: impl0<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(),
+			PartialEq: {
+				...impl1<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>(),
+				isEq: false
+			},
+			Display: impl2<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>()
+		}
+	};
+	let s!: {
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = offset(base, 4);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held);
+				}
+			}
+		}
+	}
+	const args5: [boolean] = [boxedViewed<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(held, s)] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const vt4 = impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>();
+	const s2: Dyn<{
+		"asRef"(left: unknown): {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"];
+	} & {
+		readonly AsRef: {
+			"asRef"(left: unknown): {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: holder,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::viewed_crossings::Holder<fixtures::viewed_crossings::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt4,
+			AsRef: vt4
+		}
+	};
+	const vt5 = {
+		...impl1<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(),
+		isEq: false
+	};
+	const args7: [[number, boolean]] = [standard<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(s2, {
+		data: holder,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::viewed_crossings::Holder<fixtures::viewed_crossings::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt5,
+			PartialEq: vt5
+		}
+	}, offset(base, 2))] satisfies [[number, boolean]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, boolean]>([I32.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const vt6 = impl3<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(impl0<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), {
+		...impl1<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(),
+		isEq: false
+	}, impl2<{
+		"call"(caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	const object_: Dyn<{
+		"label"(arg0: unknown): number;
+	} & {
+		readonly Viewing: {
+			"label"(arg0: unknown): number;
+		};
+		readonly AsRef: {
+			"asRef"(value: unknown): {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		};
+		readonly PartialEq: {
+			"eq"(left: unknown, right: {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"], at?: Location): boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Display: {
+			"fmt"(value: unknown, formatter: Formatter): unknown;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: holder,
+		layout: {
+			size: 12,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::viewed_crossings::Holder<fixtures::viewed_crossings::offset::{{closure}}>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt6,
+			Viewing: vt6,
+			AsRef: impl0<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>(),
+			PartialEq: {
+				...impl1<{
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"]>(),
+				isEq: false
+			},
+			Display: impl2<{
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"]>()
+		}
+	};
+	const dyn = object_;
+	const view: Dyn<{
+		"asRef"(left: unknown): {
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"];
+	} & {
+		readonly AsRef: {
+			"asRef"(left: unknown): {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn, {
+		...dyn.vtable,
+		...dyn.vtable.AsRef
+	});
+	let v5!: Arguments;
+	const args9: [number, boolean, number, number] = [
+		{ asRef: (value: Dyn<{
+			"label"(arg0: unknown): number;
+		} & {
+			readonly Viewing: {
+				"label"(arg0: unknown): number;
+			};
+			readonly AsRef: {
+				"asRef"(value: unknown): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+			readonly Display: {
+				"fmt"(value: unknown, formatter: Formatter): unknown;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return value.vtable.AsRef.asRef(value.data);
+		} }.asRef(object_)(panicSite5, Location.stdAt(stdSite0)),
+		{
+			...RefRecord.sharedPartialEq({
+				...Dyn.objectPartialEq((value: Dyn<{
+					"label"(arg0: unknown): number;
+				} & {
+					readonly Viewing: {
+						"label"(arg0: unknown): number;
+					};
+					readonly AsRef: {
+						"asRef"(value: unknown): {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"];
+					};
+					readonly PartialEq: {
+						"eq"(left: unknown, right: {
+							"call"(caller0?: Location, traitCaller?: Location): number;
+						}["call"], at?: Location): boolean;
+					} & {
+						readonly isEq?: boolean | undefined;
+					};
+					readonly Display: {
+						"fmt"(value: unknown, formatter: Formatter): unknown;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>) => {
+					return value.vtable.PartialEq;
+				}),
+				isEq: false
+			}),
+			isEq: false
+		}.eq(object_, offset(base, 2)),
+		{ asRef: (value: Dyn<{
+			"asRef"(left: unknown): {
+				"call"(caller0?: Location, traitCaller?: Location): number;
+			}["call"];
+		} & {
+			readonly AsRef: {
+				"asRef"(left: unknown): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return value.vtable.asRef(value.data);
+		} }.asRef(view)(panicSite6, Location.stdAt(stdSite0)),
+		through<{
+			"call"(caller0?: Location, traitCaller?: Location): number;
+		}["call"], Dyn<{
+			"label"(arg0: unknown): number;
+		} & {
+			readonly Viewing: {
+				"label"(arg0: unknown): number;
+			};
+			readonly AsRef: {
+				"asRef"(value: unknown): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+			readonly Display: {
+				"fmt"(value: unknown, formatter: Formatter): unknown;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(object_, { asRef: (value: Dyn<{
+			"label"(arg0: unknown): number;
+		} & {
+			readonly Viewing: {
+				"label"(arg0: unknown): number;
+			};
+			readonly AsRef: {
+				"asRef"(value: unknown): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+			readonly Display: {
+				"fmt"(value: unknown, formatter: Formatter): unknown;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return value.vtable.AsRef.asRef(value.data);
+		} }, void 0, (value: Dyn<{
+			"label"(arg0: unknown): number;
+		} & {
+			readonly Viewing: {
+				"label"(arg0: unknown): number;
+			};
+			readonly AsRef: {
+				"asRef"(value: unknown): {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"];
+			};
+			readonly PartialEq: {
+				"eq"(left: unknown, right: {
+					"call"(caller0?: Location, traitCaller?: Location): number;
+				}["call"], at?: Location): boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+			readonly Display: {
+				"fmt"(value: unknown, formatter: Formatter): unknown;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		})(panicSite7, Location.stdAt(stdSite0))
+	] satisfies [number, boolean, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], I32.Display.fmt),
+		Fmt.arg(args9[1], Bool.Display.fmt),
+		Fmt.arg(args9[2], I32.Display.fmt),
+		Fmt.arg(args9[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	return;
+}
+export function impl0<F>(drop0?: (value: F) => void): {
+	"asRef"(value: Holder<F>): F;
+} {
+	const record = { asRef: (arg0: Holder<F>) => {
+		return asRef<F>(arg0, drop0);
+	} };
+	return record;
+}
+export function impl1<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	readonly eq: (left: Holder<F>, right: F, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+} {
+	const record2 = { eq: (arg0: Holder<F>, arg1: F, _at?: Location) => {
+		return eq<F>(arg0, arg1, drop0);
+	} };
+	return record2;
+}
+export function impl2<F>(drop0?: (value: F) => void): {
+	"fmt"(value: Holder<F>, formatter: Formatter): unknown;
+} {
+	const record3 = { fmt: (arg0: Holder<F>, arg1: Formatter) => {
+		return fmt<F>(arg0, arg1, drop0);
+	} };
+	return record3;
+}
+export function impl3<F extends {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]>(supertrait0: {
+	"asRef"(value: Holder<F>): F;
+}, supertrait1: {
+	readonly eq: (left: Holder<F>, right: F, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, supertrait2: {
+	"fmt"(value: Holder<F>, formatter: Formatter): unknown;
+}, drop0?: (value: F) => void): {
+	"label"(arg0: Holder<F>): number;
+	readonly AsRef: {
+		"asRef"(value: Holder<F>): F;
+	};
+	readonly PartialEq: {
+		readonly eq: (left: Holder<F>, right: F, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: Holder<F>, formatter: Formatter): unknown;
+	};
+} {
+	const record4 = {
+		label: (arg0: Holder<F>) => {
+			return label<F>(arg0, drop0);
+		},
+		AsRef: supertrait0,
+		PartialEq: supertrait1,
+		Display: supertrait2
+	};
+	return record4;
+}
+const closureOf$[crate]_345296 = (base2: number, by2: number): {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"] => {
+	const base3: number = base2;
+	const by3: number = by2;
+	return Island.closureMade("[crate]:345296", [base2, by2], (): number => {
+		return I32.add(base3, by3, panicSite0);
+	});
+};
+Island.registerClosure("[crate]:345296", Island.of<[number, number]>({
+	encode: (writer, value) => {
+		Island.i32.encode(writer, value[0]);
+		Island.i32.encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return [Island.i32.decode(reader), Island.i32.decode(reader)];
+	}
+}), closureOf$[crate]_345296);

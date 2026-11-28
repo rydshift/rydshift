@@ -2,13 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, Closure, print, Island, panicArguments, panicLiteral, unwinding, Option, Result, fieldRef, deref, AssertUnwindSafe, Unwind, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U16, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, Closure, print, Island, panicArguments, panicLiteral, unwinding, Option, Result, fieldRef, deref, Discriminant, AssertUnwindSafe, Unwind, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/unwind_safety.rs", 34, 9);
 const panicSite1 = Location.at("fixtures/src/unwind_safety.rs", 39, 9);
 const panicSite2 = Location.at("fixtures/src/unwind_safety.rs", 68, 40);
 const panicSite3 = Location.at("fixtures/src/unwind_safety.rs", 80, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite4 = Location.at("fixtures/src/unwind_safety.rs", 88, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite5 = Location.at("fixtures/src/unwind_safety.rs", 92, 5);
 const panicSite6 = Location.at("fixtures/src/unwind_safety.rs", 96, 48);
 const panicSite7 = Location.at("fixtures/src/unwind_safety.rs", 99, 56);
@@ -25,6 +27,7 @@ function dropGlue0(value: Result<number, Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -39,6 +42,7 @@ function dropGlue1(value: Result<never, Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -113,12 +117,43 @@ function caughtWrite(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
 		place = 7;
 		panicArguments(Fmt.compose(["caught after write"], [], []), panicSite0);
 	})[0], {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	});
 	{
 		let unwound3 = false;
@@ -168,9 +203,40 @@ function caughtWrite(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>> = Unwind.catchUnwind(wrapped[0], {
 				literal: "[identity]",
-				formatted: "[identity]"
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
 			});
 			let live = true;
 			{
@@ -187,6 +253,7 @@ function caughtWrite(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>> = kept;
 					let v3!: Option<number>;
 					{
@@ -454,7 +521,7 @@ function callDeref<
 } & {
 	readonly Target_drop?: ((value: Callable) => void) | undefined;
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
-	return dictionary2.deref(wrapped)(input, panicSite3, Location.std().library.fnCall);
+	return dictionary2.deref(wrapped)(input, panicSite3, Location.stdAt(stdSite0));
 }
 function callDerefMut<
 	Wrapped,
@@ -468,16 +535,16 @@ function callDerefMut<
 } & {
 	readonly Target_drop?: ((value: Callable) => void) | undefined;
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
-	return deref(dictionary2.derefMut(wrapped))(input, panicSite4, Location.std().library.fnMutCallMut);
+	return deref(dictionary2.derefMut(wrapped))(input, panicSite4, Location.stdAt(stdSite1));
 }
 function increment(input: number): number {
-	return U8.Add.add(input, 1, panicSite5);
+	return U8.add(input, 1, panicSite5);
 }
 function wrappedFunctionsInGenericCode(): undefined {
 	const closure: AssertUnwindSafe<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]> = AssertUnwindSafe.new((input: number): number => {
-		return U8.Add.add(input, 2, panicSite6);
+		return U8.add(input, 2, panicSite6);
 	});
 	let v!: Arguments;
 	const args: [number] = [callDeref<AssertUnwindSafe<{
@@ -505,7 +572,7 @@ function wrappedFunctionsInGenericCode(): undefined {
 	let closureMut: AssertUnwindSafe<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]> = AssertUnwindSafe.new((input2: number): number => {
-		return U8.Add.add(input2, 3, panicSite7);
+		return U8.add(input2, 3, panicSite7);
 	});
 	let v2!: Arguments;
 	const args3: [number] = [callDerefMut<AssertUnwindSafe<{
@@ -597,10 +664,10 @@ function wrappedFunctionsInGenericCode(): undefined {
 	return;
 }
 function plusFour(input: number): number {
-	return U8.Add.add(input, 4, panicSite8);
+	return U8.add(input, 4, panicSite8);
 }
 function plusFive(input: number): number {
-	return U8.Add.add(input, 5, panicSite9);
+	return U8.add(input, 5, panicSite9);
 }
 function assertedCallableConsumers(): undefined {
 	const functionField: AssertUnwindSafe<{
@@ -627,7 +694,7 @@ function assertedCallableConsumers(): undefined {
 	const closureField: AssertUnwindSafe<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]> = AssertUnwindSafe.new((input: number): number => {
-		return U8.Add.add(input, 6, panicSite10);
+		return U8.add(input, 6, panicSite10);
 	});
 	const readClosure: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -754,9 +821,40 @@ function assertedCallableConsumers(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(caught[0], {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	});
 	let v8!: Option<number>;
 	{
@@ -819,7 +917,7 @@ function assertedCallableConsumers(): undefined {
 					debugHex: null
 				}]);
 				print(v9);
-				return U8.Add.add(input2, 7, panicSite11);
+				return U8.add(input2, 7, panicSite11);
 			}, (): void => {
 				if (owned) {
 					dropGlue2(marker2);
@@ -949,6 +1047,6 @@ export function main(): undefined {
 	assertedCallableConsumers();
 	return;
 }
-Island.registerValue("[crate]:7230", increment);
-Island.registerValue("[crate]:7232", plusFour);
-Island.registerValue("[crate]:7233", plusFive);
+Island.registerValue("[crate]:9831", increment);
+Island.registerValue("[crate]:9833", plusFour);
+Island.registerValue("[crate]:9834", plusFive);

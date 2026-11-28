@@ -28,6 +28,7 @@ function dropGlue1(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -136,6 +137,7 @@ export function describe(self: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): RustString {
 	let v!: RustString;
 	let v2!: Arguments;
@@ -160,6 +162,7 @@ export function describe(self: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>] = [self] satisfies [Dyn<{
 		"name"(arg0: unknown): RustString;
 		"sharedName"(arg0: unknown): RustString;
@@ -181,6 +184,7 @@ export function describe(self: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Dyn.Display as {
 		"fmt"(value: Dyn<{
@@ -204,6 +208,7 @@ export function describe(self: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>, formatter: Formatter): unknown;
 	}).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["named ", ""], args2, [{
@@ -324,6 +329,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<unknown>> = {
 		data: Rc.new({ 0: RustString.from("c") } satisfies Tag),
 		layout: {
@@ -373,6 +379,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: { 0: RustString.from("b") } satisfies Tag,
 				layout: {
@@ -423,6 +430,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: pinned2,
 						layout: {
@@ -469,6 +477,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = shared;
 					const args: [RustString, RustString, RustString] = [
 						genericName<Dyn<{
@@ -492,6 +501,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>>({
 							data: fat.data.value,
 							layout: fat.layout,
@@ -518,6 +528,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>): RustString => {
 								return arg0.vtable.name(arg0.data);
 							},
@@ -542,6 +553,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<unknown>>): RustString => {
 								return arg0.vtable.sharedName(arg0.data);
 							},
@@ -566,6 +578,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>): number | bigint => {
 								return arg0.vtable.pinned(arg0.data);
 							},
@@ -590,6 +603,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, formatter: Formatter) => {
 								return value.vtable.Debug.fmt(value.data, formatter);
 							} },
@@ -614,6 +628,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, formatter: Formatter) => {
 								return value.vtable.Display.fmt(value.data, formatter);
 							} }
@@ -638,6 +653,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>): void => {
 							Dyn.drop(value);
 						}),
@@ -662,6 +678,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>>(boxed, Dyn.Display as {
 							"fmt"(value: Dyn<{
 								"name"(arg0: unknown): RustString;
@@ -684,6 +701,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, formatter: Formatter): unknown;
 						}, (value: Dyn<{
 							"name"(arg0: unknown): RustString;
@@ -706,6 +724,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>): void => {
 							Dyn.drop(value);
 						}),
@@ -779,6 +798,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(pinnedDyn);
 					const s: number | bigint = dyn.vtable.pinned(dyn.data);
 					const fat2: Dyn<{
@@ -802,6 +822,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = shared;
 					const dyn2: Dyn<{
 						"name"(arg0: unknown): RustString;
@@ -824,6 +845,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = deref({
 						data: Rc.Clone<unknown>().clone(fat2.data),
 						layout: fat2.layout,
@@ -915,8 +937,8 @@ export function impl2(supertrait0: {
 		sharedName: (arg0: Rc<Tag>) => {
 			return sharedName(arg0);
 		},
-		pinned: (arg0: Tag) => {
-			return pinned(arg0);
+		pinned: (arg0: Tag | Ref<Tag>) => {
+			return pinned(deref(arg0));
 		},
 		Debug: supertrait0,
 		Display: supertrait1
@@ -944,6 +966,7 @@ export const impl3 = { describe: (arg0: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>) => {
 	return describe(arg0);
 } };

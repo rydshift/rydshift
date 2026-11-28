@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, print, Vec, some, ok, err, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, Iter } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, some, ok, err, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, Iter } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, WriteRecord, AtomicType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
 function dropGlue0(value: Entry): void {
 	drop(value);
@@ -595,7 +595,8 @@ export function fmt3(self: Point, formatter: Formatter): Result<undefined, FmtEr
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	});
 	const vt2 = F64.Debug;
@@ -612,7 +613,8 @@ export function fmt3(self: Point, formatter: Formatter): Result<undefined, FmtEr
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	}));
 }
@@ -636,7 +638,8 @@ export function fmt4(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	});
 	const vt2 = Str.Debug;
@@ -659,7 +662,8 @@ export function fmt4(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	}));
 }
@@ -706,7 +710,8 @@ export function fmt8(self: Secret, formatter: Formatter): Result<undefined, FmtE
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	}));
 }

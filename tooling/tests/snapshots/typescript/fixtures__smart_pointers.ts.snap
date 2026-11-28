@@ -90,13 +90,13 @@ export const Expression = { eval_: function(self: Expression): number {
 	let right!: Expression;
 	if (!matched && true && self.tag === "Add" && (left = self[0], true) && (right = self[1], true)) {
 		matched = true;
-		return I32.Add.add(Expression.eval_(left), Expression.eval_(right), panicSite1);
+		return I32.add(Expression.eval_(left), Expression.eval_(right), panicSite1);
 	}
 	let left2!: Expression;
 	let right2!: Expression;
 	if (!matched && true && self.tag === "Multiply" && (left2 = self[0], true) && (right2 = self[1], true)) {
 		matched = true;
-		return I32.Mul.mul(Expression.eval_(left2), Expression.eval_(right2), panicSite2);
+		return I32.mul(Expression.eval_(left2), Expression.eval_(right2), panicSite2);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };

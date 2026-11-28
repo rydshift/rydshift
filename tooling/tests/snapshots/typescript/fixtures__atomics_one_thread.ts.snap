@@ -352,7 +352,7 @@ export function main(): undefined {
 	let updated: AtomicType<number> = Atomic.new(4, I16);
 	let v9!: Arguments;
 	const args17: [Result<number, number>] = [Atomic.fetchUpdate(updated, AtomicOrdering.SeqCst, AtomicOrdering.Acquire, (value: number): Option<number> => {
-		return some(I16.Add.add(value, 2, panicSite0));
+		return some(I16.add(value, 2, panicSite0));
 	})] satisfies [Result<number, number>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(I16.Debug, I16.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -369,7 +369,7 @@ export function main(): undefined {
 	print(v9);
 	let v10!: Arguments;
 	const args19: [number] = [Atomic.update(updated, AtomicOrdering.Relaxed, AtomicOrdering.Relaxed, (value2: number): number => {
-		return I16.Mul.mul(value2, 2, panicSite1);
+		return I16.mul(value2, 2, panicSite1);
 	})] satisfies [number];
 	const args20: Argument[] = [Fmt.arg(args19[0], I16.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{

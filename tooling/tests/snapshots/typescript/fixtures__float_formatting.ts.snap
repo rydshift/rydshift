@@ -9,7 +9,7 @@ export function main(): undefined {
 		0,
 		-0,
 		1,
-		F64.Add.add(.1, .2),
+		.1 + .2,
 		0x38d7ea4c68000,
 		0x2386f26fc10000,
 		1e21,
@@ -616,7 +616,7 @@ export function main(): undefined {
 	let v13!: Arguments;
 	const args25: [Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean] = [
 		F64.fromStr("inf"),
-		Result.map(F64.fromStr("NaN"), pointed$[crate]_73368),
+		Result.map(F64.fromStr("NaN"), pointed$[crate]_101764),
 		Result.isErr(F64.fromStr("1_0"))
 	] satisfies [Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean];
 	const args26: Argument[] = [
@@ -667,9 +667,9 @@ export function main(): undefined {
 	print(v13);
 	return;
 }
-const pointed$[crate]_73368: {
+const pointed$[crate]_101764: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: number): boolean => {
 	return F64.isNan(argument0_);
 };
-Island.registerValue("[crate]:73368", pointed$[crate]_73368);
+Island.registerValue("[crate]:101764", pointed$[crate]_101764);

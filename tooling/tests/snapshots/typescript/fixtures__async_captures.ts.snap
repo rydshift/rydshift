@@ -31,7 +31,7 @@ export function drop(self: Noisy): undefined {
 }
 function blockOn<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {

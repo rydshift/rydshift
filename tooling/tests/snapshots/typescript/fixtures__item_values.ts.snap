@@ -4,6 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, Option, Tuple, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("fixtures/src/item_values.rs", 65, 1);
 const panicSite1 = Location.at("fixtures/src/item_values.rs", 66, 1);
 const panicSite2 = Location.at("fixtures/src/item_values.rs", 89, 5);
@@ -36,13 +37,7 @@ export function clone(self: Point): Point {
 	} satisfies Point;
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 type Frame = {
 	origin: Point;
@@ -108,7 +103,7 @@ export function fmt3(self: Profile, f: Formatter): Result<undefined, FmtError> {
 export function clone3(self: Profile): Profile {
 	return {
 		name: RustString.Clone.clone(self.name),
-		tags: Vec.Clone(RustString.Clone, void 0, Location.std().collections.vecCloneElement).clone(self.tags),
+		tags: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)).clone(self.tags),
 		frame: impl8.clone(self.frame),
 		level: U8.Clone.clone(self.level)
 	} satisfies Profile;
@@ -208,7 +203,7 @@ type Meters = {
 	0: number;
 };
 const Meters = { doubled: function(self: Meters): number {
-	return I32.Mul.mul(self[0], 2, panicSite0);
+	return I32.mul(self[0], 2, panicSite0);
 } };
 export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
@@ -217,7 +212,7 @@ type Seconds = {
 	0: number;
 };
 const Seconds = { doubled: function(self: Seconds): number {
-	return I32.Mul.mul(self[0], 2, panicSite1);
+	return I32.mul(self[0], 2, panicSite1);
 } };
 export function fmt5(self: Seconds, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Seconds", [self[0]], [I32.Debug]);
@@ -241,10 +236,7 @@ export function fmt6(self: Meters, formatter: Formatter): Result<undefined, FmtE
 	return Formatter.writeFmt(s, v);
 }
 export function eq2(self: Meters, other: Meters): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(I32.rem(self[0], 10, panicSite0), I32.rem(other[0], 10, panicSite0));
+	return I32.rem(self[0], 10, panicSite0) === I32.rem(other[0], 10, panicSite0);
 }
 export function fmt7(self: Seconds, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -265,10 +257,7 @@ export function fmt7(self: Seconds, formatter: Formatter): Result<undefined, Fmt
 	return Formatter.writeFmt(s, v);
 }
 export function eq3(self: Seconds, other: Seconds): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(I32.rem(self[0], 10, panicSite1), I32.rem(other[0], 10, panicSite1));
+	return I32.rem(self[0], 10, panicSite1) === I32.rem(other[0], 10, panicSite1);
 }
 type Palette = {};
 var BASECell: {
@@ -599,7 +588,7 @@ function structUpdate(): undefined {
 	const args15: [RustString, RustString, number] = [
 		second.name,
 		third.name,
-		U8.Add.add(second.level, third.level, panicSite6)
+		U8.add(second.level, third.level, panicSite6)
 	] satisfies [RustString, RustString, number];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], RustString.Display.fmt),
@@ -1072,7 +1061,7 @@ function macroImpls(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number, Meters] = [I32.Add.add(Meters.doubled(far), Seconds.doubled({ 0: 3 } satisfies Seconds), panicSite14), near] satisfies [number, Meters];
+	const args5: [number, Meters] = [I32.add(Meters.doubled(far), Seconds.doubled({ 0: 3 } satisfies Seconds), panicSite14), near] satisfies [number, Meters];
 	const args6: Argument[] = [Fmt.arg(args5[1], impl12.fmt), Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"debug = ",

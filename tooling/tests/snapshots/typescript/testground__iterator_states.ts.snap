@@ -13,8 +13,11 @@ function dropGlue0<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -99,7 +102,7 @@ function show<I>(name: string, value: I, dictionary1: {
 }
 function stepped<
 	I,
-	Associated0
+	Associated0 = unknown
 >(name: string, iterator: I, steps: number | bigint, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -194,7 +197,7 @@ export function main(): undefined {
 			});
 		}
 	}, {
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	});
 	let mutableValues: number[] = [4, 5] satisfies number[];
@@ -213,7 +216,7 @@ export function main(): undefined {
 			});
 		}
 	}, {
-		...IterDebug.sliceIterMut(I32.Debug),
+		...IterDebug.sliceIterMut<number>(I32.Debug),
 		trustedRandomAccess: true
 	});
 	let owned: ArrayIter<string> = Vec.intoIter<string>(Vec.made(["one", "two"] satisfies string[], {
@@ -236,10 +239,10 @@ export function main(): undefined {
 	let v!: Arguments;
 	const args: [Holder<ArrayIter<string>>] = [holder] satisfies [Holder<ArrayIter<string>>];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0<ArrayIter<string>>({
-		...IterDebug.vecIntoIter(Str.Debug),
+		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}, {
-		...IterDebug.vecIntoIter(Str.Debug),
+		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -257,10 +260,10 @@ export function main(): undefined {
 	let v2!: Arguments;
 	const args3: [Holder<ArrayIter<string>>] = [holder] satisfies [Holder<ArrayIter<string>>];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl0<ArrayIter<string>>({
-		...IterDebug.vecIntoIter(Str.Debug),
+		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}, {
-		...IterDebug.vecIntoIter(Str.Debug),
+		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -296,7 +299,7 @@ export function main(): undefined {
 		}
 	}, {
 		...IterDebug.map({
-			...IterDebug.sliceIter(I32.Debug),
+			...IterDebug.sliceIter<number>(I32.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
@@ -324,7 +327,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.filter({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("filter_map", Iter.filterMap(Vec.iter([
@@ -347,7 +350,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.filterMap({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("chars", Str.chars("aé"), 1, {
@@ -426,7 +429,7 @@ export function main(): undefined {
 	}), {
 		...IterDebug.crossed(IterDebug.enumerate({
 			...IterDebug.map({
-				...IterDebug.sliceIter(I32.Debug),
+				...IterDebug.sliceIter<number>(I32.Debug),
 				trustedRandomAccess: true
 			}),
 			trustedRandomAccess: true
@@ -434,12 +437,12 @@ export function main(): undefined {
 		trustedRandomAccess: true
 	});
 	show<ArrayIter<number>>("array", Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), {
-		...IterDebug.arrayIntoIter(I32.Debug),
+		...IterDebug.arrayIntoIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	});
-	show<ArrayIter<number>>("option", Option.intoIter<number>(some(4)), IterDebug.optionIntoIter(I32.Debug));
-	show<ArrayIter<number>>("option iter", Option.iter<number>(some(4)), IterDebug.optionIter(I32.Debug));
-	show<ArrayIter<number>>("once", Iter.once(5), IterDebug.once(I32.Debug));
+	show<ArrayIter<number>>("option", Option.intoIter<number>(some(4)), IterDebug.optionIntoIter<number>(I32.Debug));
+	show<ArrayIter<number>>("option iter", Option.iter<number>(some(4)), IterDebug.optionIter<number>(I32.Debug));
+	show<ArrayIter<number>>("once", Iter.once(5), IterDebug.once<number>(I32.Debug));
 	show<ArrayIter<number>>("empty", Iter.empty<number>() satisfies ArrayIter<number>, IterDebug.empty);
 	stepped("take", Iter.take(Vec.iter([
 		1,
@@ -459,7 +462,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.take({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("skip", Iter.skip(Vec.iter([
@@ -481,7 +484,7 @@ export function main(): undefined {
 		}
 	}, {
 		...IterDebug.skip({
-			...IterDebug.sliceIter(I32.Debug),
+			...IterDebug.sliceIter<number>(I32.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
@@ -506,7 +509,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.takeWhile({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("skip_while", Iter.skipWhile(Vec.iter([
@@ -529,7 +532,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.skipWhile({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("rev", Iter.rev(Vec.iter([
@@ -550,7 +553,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.rev({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("step_by", Iter.stepBy(Vec.iter([
@@ -572,10 +575,10 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.stepBy({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
-	show<RepeatIter<number>>("repeat", Iter.repeat(8, I32.Clone), IterDebug.repeat(I32.Debug));
+	show<RepeatIter<number>>("repeat", Iter.repeat(8, I32.Clone), IterDebug.repeat<number>(I32.Debug));
 	stepped("repeat_n", Iter.repeatN(9, IntegerCrossing.narrowHybrid(2), I32.Clone), 1, {
 		next: (iterator: RepeatNIter<number>) => {
 			return Iter.next(iterator);
@@ -589,11 +592,11 @@ export function main(): undefined {
 				});
 			});
 		}
-	}, IterDebug.repeatN(I32.Debug));
+	}, IterDebug.repeatN<number>(I32.Debug));
 	show<InspectIter<number>>("inspect", Iter.inspect(Vec.iter([1, 2] satisfies number[]), (_: number): undefined => {
 		return;
 	}), IterDebug.inspect({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("zip", Iter.zip(Vec.iter([1, 2] satisfies number[]), Vec.iter([3, 4] satisfies number[])), 1, {
@@ -627,7 +630,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.zip(IterDebug.chars, {
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	show<ZipIter<number, number>>("zip of maps", Iter.zip(Iter.map(Vec.iter([1, 2] satisfies number[]), (value7: number): number => {
@@ -650,10 +653,10 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.chain({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}, {
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	stepped("chain ended", Iter.chain(Vec.iter([1] satisfies number[]), Vec.iter([2] satisfies number[])), 3, {
@@ -670,16 +673,16 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.chain({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}, {
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}));
 	let peekable: Peekable<number> = Iter.peekable(Vec.iter([1] satisfies number[]));
 	Iter.peek(peekable);
 	show<Peekable<number>>("peekable peeked", peekable, IterDebug.peekable({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}, I32.Debug));
 	stepped("peekable ended", peekable, 2, {
@@ -696,7 +699,7 @@ export function main(): undefined {
 			});
 		}
 	}, IterDebug.peekable({
-		...IterDebug.sliceIter(I32.Debug),
+		...IterDebug.sliceIter<number>(I32.Debug),
 		trustedRandomAccess: true
 	}, I32.Debug));
 	stepped("fuse ended", Iter.fuseFused(Vec.iter([1] satisfies number[])), 2, {
@@ -714,7 +717,7 @@ export function main(): undefined {
 		}
 	}, {
 		...IterDebug.fuse({
-			...IterDebug.sliceIter(I32.Debug),
+			...IterDebug.sliceIter<number>(I32.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
@@ -734,7 +737,7 @@ export function main(): undefined {
 		}
 	}, {
 		...IterDebug.copied({
-			...IterDebug.sliceIter(I32.Debug),
+			...IterDebug.sliceIter<number>(I32.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
@@ -755,7 +758,7 @@ export function main(): undefined {
 		}
 	}, {
 		...IterDebug.cloned({
-			...IterDebug.sliceIter(RustString.Debug),
+			...IterDebug.sliceIter<RustString>(RustString.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true

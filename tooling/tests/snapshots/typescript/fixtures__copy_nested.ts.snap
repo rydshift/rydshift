@@ -5,6 +5,7 @@ import "./fixtures.std-locations.ts";
 import { I32, IntegerCrossing, Fmt, Formatter, print, Vec, ok, err, panicLiteral, unwinding, Result, Tuple, ref, fieldRef, deref, assignThrough, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/copy_nested.rs", 15, 15);
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const panicSite1 = Location.at("fixtures/src/copy_nested.rs", 22, 10);
 const panicSite2 = Location.at("fixtures/src/copy_nested.rs", 32, 20);
 const panicSite3 = Location.at("fixtures/src/copy_nested.rs", 32, 5);
@@ -14,8 +15,11 @@ const panicSite6 = Location.at("fixtures/src/copy_nested.rs", 51, 21);
 const panicSite7 = Location.at("fixtures/src/copy_nested.rs", 51, 5);
 const panicSite8 = Location.at("fixtures/src/copy_nested.rs", 65, 11);
 function dropGlue0<T>(value: [T, number], drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 type Count = {
@@ -29,13 +33,10 @@ export function fmt(self: Count, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Count", [self[0]], [I32.Debug]);
 }
 export function eq(self: Count, other: Count): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function bump(self: Count): Count {
-	return { 0: I32.Add.add(self[0], 1, panicSite0) } satisfies Count;
+	return { 0: I32.add(self[0], 1, panicSite0) } satisfies Count;
 }
 type Wrapper<T> = {
 	0: [T, number];
@@ -52,7 +53,7 @@ export function clone2<T>(self: Wrapper<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s = Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement).clone(self[1]);
+			s = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(self[1]);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -112,7 +113,7 @@ export function clone3<T>(self: Slot<T>, dictionary1: {
 		{
 			let unwound = false;
 			try {
-				s = Vec.Clone(dictionary1, drop0, Location.std().slices.arrayCloneElement).clone(__self1);
+				s = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(__self1);
 				live = false;
 			} catch (thrown) {
 				unwound = true;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, Cmp, some, panicArguments, unwinding, Option, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, Entry, BTreeEntry, Hasher, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_panic_drops.rs", 70, 33);
 const panicSite1 = Location.at("fixtures/src/closure_panic_drops.rs", 75, 33);
@@ -104,7 +104,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function noisy(range: Range<number>): Noisy[] {
-	return Iter.collectVec(Iter.map(range, pointed$[crate]_28766), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_54345), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -118,10 +118,7 @@ type Key = {
 	0: number;
 };
 export function eq(self: Key, other: Key): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
@@ -155,10 +152,7 @@ type Tagged = {
 	1: number;
 };
 export function eq2(self: Tagged, other: Tagged): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -533,10 +527,7 @@ export function panicCaseVecRetainPanics(): undefined {
 					const closure: {
 						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((noisy2: Noisy): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(noisy2[0], 3)) {
+						if (noisy2[0] === 3) {
 							let v!: Arguments;
 							const args: [number] = [noisy2[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -553,10 +544,7 @@ export function panicCaseVecRetainPanics(): undefined {
 							}]);
 							panicArguments(v, panicSite3);
 						}
-						return {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(U8.rem(noisy2[0], 2, panicSite4), 0);
+						return U8.rem(noisy2[0], 2, panicSite4) === 0;
 					}, (): void => {
 						if (owned) {
 							dropGlue0(capture2);
@@ -641,10 +629,7 @@ export function panicCaseVecRetainMutPanics(): undefined {
 					const closure: {
 						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((noisy2: Noisy): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(noisy2[0], 13)) {
+						if (noisy2[0] === 13) {
 							let v!: Arguments;
 							const args: [number] = [noisy2[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -661,10 +646,7 @@ export function panicCaseVecRetainMutPanics(): undefined {
 							}]);
 							panicArguments(v, panicSite5);
 						}
-						return {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(U8.rem(noisy2[0], 2, panicSite6), 0);
+						return U8.rem(noisy2[0], 2, panicSite6) === 0;
 					}, (): void => {
 						if (owned) {
 							dropGlue0(capture2);
@@ -871,13 +853,7 @@ export function panicCaseVecDedupByPanics(): undefined {
 					const closure: {
 						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((later: Noisy, earlier: Noisy): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(later[0], 21) && {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(earlier[0], 21)) {
+						if (later[0] === 21 && earlier[0] === 21) {
 							let v!: Arguments;
 							const args: [number, number] = [later[0], earlier[0]] satisfies [number, number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -908,10 +884,7 @@ export function panicCaseVecDedupByPanics(): undefined {
 							}]);
 							panicArguments(v, panicSite7);
 						}
-						return {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(later[0], earlier[0]);
+						return later[0] === earlier[0];
 					}, (): void => {
 						if (owned) {
 							dropGlue0(capture2);
@@ -996,10 +969,7 @@ export function panicCaseVecDedupByKeyPanics(): undefined {
 					const closure: {
 						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Key;
 					}["call"] = Closure.owning((noisy2: Noisy): Key => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(noisy2[0], 26)) {
+						if (noisy2[0] === 26) {
 							let v!: Arguments;
 							const args: [number] = [noisy2[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1116,10 +1086,7 @@ export function panicCaseVecResizeWithPanics(): undefined {
 						"call"(caller0?: Location, traitCaller?: Location): Noisy;
 					}["call"] = Closure.owning((): Noisy => {
 						made2 = U8.saturatingAdd(made2, 1);
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(made2, 2)) {
+						if (made2 === 2) {
 							panicArguments(Fmt.compose(["resize maker"], [], []), panicSite10);
 						}
 						return { 0: 105 } satisfies Noisy;
@@ -1215,10 +1182,7 @@ export function panicCaseDequeRetainPanics(): undefined {
 					const closure: {
 						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((noisy2: Noisy): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(noisy2[0], 33)) {
+						if (noisy2[0] === 33) {
 							let v!: Arguments;
 							const args: [number] = [noisy2[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1235,10 +1199,7 @@ export function panicCaseDequeRetainPanics(): undefined {
 							}]);
 							panicArguments(v, panicSite11);
 						}
-						return {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(U8.rem(noisy2[0], 2, panicSite12), 0);
+						return U8.rem(noisy2[0], 2, panicSite12) === 0;
 					}, (): void => {
 						if (owned) {
 							dropGlue0(capture2);
@@ -1336,10 +1297,7 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 					const closure: {
 						"call"(arg0: number, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((key2: number, _: Noisy): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(key2, 43)) {
+						if (key2 === 43) {
 							let v!: Arguments;
 							const args: [number] = [key2] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -1356,10 +1314,7 @@ export function panicCaseBtreeMapRetainPanics(): undefined {
 							}]);
 							panicArguments(v, panicSite13);
 						}
-						return {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(U8.rem(key2, 2, panicSite14), 0);
+						return U8.rem(key2, 2, panicSite14) === 0;
 					}, (): void => {
 						if (owned) {
 							dropGlue0(capture2);
@@ -1455,10 +1410,7 @@ export function panicCaseHashMapRetainPanics(): undefined {
 					const closure: {
 						"call"(arg0: number, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((key: number, _: Noisy): boolean => {
-						let b: boolean = Cmp.ne({
-							...U8.PartialEq,
-							isEq: true
-						}, key, 50);
+						let b: boolean = key !== 50;
 						let v!: Arguments;
 						if (!b) {
 							const args: [number] = [key] satisfies [number];
@@ -1577,10 +1529,7 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 					const closure: {
 						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((tagged: Tagged): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(tagged[0], 63)) {
+						if (tagged[0] === 63) {
 							let v!: Arguments;
 							const args: [number] = [tagged[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1597,10 +1546,7 @@ export function panicCaseBtreeSetRetainPanics(): undefined {
 							}]);
 							panicArguments(v, panicSite16);
 						}
-						return {
-							...U8.PartialEq,
-							isEq: true
-						}.eq(U8.rem(tagged[0], 2, panicSite17), 0);
+						return U8.rem(tagged[0], 2, panicSite17) === 0;
 					}, (): void => {
 						if (owned) {
 							dropGlue0(capture2);
@@ -1703,10 +1649,7 @@ export function panicCaseHashSetRetainPanics(): undefined {
 					const closure: {
 						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((tagged: Tagged): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(tagged[0], 67)) {
+						if (tagged[0] === 67) {
 							let v!: Arguments;
 							const args: [number] = [tagged[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -1821,10 +1764,7 @@ export function panicCaseHeapRetainPanics(): undefined {
 					const closure: {
 						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((tagged: Tagged): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(tagged[0], 72)) {
+						if (tagged[0] === 72) {
 							let v!: Arguments;
 							const args: [number] = [tagged[0]] satisfies [number];
 							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2114,10 +2054,7 @@ export function panicCaseMinByPanics(): undefined {
 		let unwound = false;
 		try {
 			s = (left: Noisy, right: Noisy): OrderingType => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(right[0], 72)) {
+				if (right[0] === 72) {
 					let v!: Arguments;
 					const args: [number, number] = [left[0], right[0]] satisfies [number, number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -2210,10 +2147,7 @@ export function panicCaseMinByKeyPanics(): undefined {
 		let unwound = false;
 		try {
 			s = (noisy2: Noisy): Key => {
-				if ({
-					...U8.PartialEq,
-					isEq: true
-				}.eq(noisy2[0], 82)) {
+				if (noisy2[0] === 82) {
 					let v!: Arguments;
 					const args: [number] = [noisy2[0]] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -2303,9 +2237,9 @@ export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
 export const impl11 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const pointed$[crate]_28766: {
+const pointed$[crate]_54345: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:28766", pointed$[crate]_28766);
+Island.registerValue("[crate]:54345", pointed$[crate]_54345);

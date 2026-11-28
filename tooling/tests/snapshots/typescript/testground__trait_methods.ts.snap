@@ -22,8 +22,11 @@ function dropGlue2<T>(value: RcValue<T>, drop0?: (value: T) => void): void {
 	if (Dyn.isWrappedRc(value)) {
 		Dyn.dropWrappedRc(value);
 	} else if (Rc.drop(value)) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -40,6 +43,7 @@ function dropGlue3(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -54,11 +58,19 @@ function dropGlue4<
 	Associated0
 >(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	} else if (drop1 !== void 0) {
-		drop1(value.error);
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
 	}
 }
 function dropGlue6(value: PoisonError<MutexGuard<number>>): void {
@@ -249,6 +261,7 @@ function receivers(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<unknown>> = {
 		data: Rc.new({ side: 3 } satisfies Square),
 		layout: {
@@ -283,6 +296,7 @@ function receivers(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = shape;
 			const other: Dyn<{
 				"area"(arg0: unknown): number;
@@ -297,6 +311,7 @@ function receivers(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -320,6 +335,7 @@ function receivers(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = shape;
 					const dyn: Dyn<{
 						"area"(arg0: unknown): number;
@@ -334,6 +350,7 @@ function receivers(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat2.data.value,
 						layout: fat2.layout,
@@ -354,6 +371,7 @@ function receivers(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = deref(shape);
 					const args: [number, number] = [s, dyn2.vtable.consume(dyn2.data)] satisfies [number, number];
 					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -397,6 +415,7 @@ function receivers(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = other;
 					const s2: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data));
 					live2 = false;
@@ -413,6 +432,7 @@ function receivers(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = deref(other);
 					const args3: [number | bigint, number] = [s2, dyn3.vtable.consume(dyn3.data)] satisfies [number | bigint, number];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
@@ -456,6 +476,7 @@ function receivers(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = {
 						data: Rc.new({ side: 4 } satisfies Square),
 						layout: {
@@ -491,6 +512,7 @@ function receivers(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<unknown>> = {
 								data: Rc.new({ side: 5 } satisfies Square),
 								layout: {
@@ -527,6 +549,7 @@ function receivers(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<unknown>> = deref(arc);
 									const s3: RustString = dyn4.vtable.shared(dyn4.data);
 									live4 = false;
@@ -543,6 +566,7 @@ function receivers(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>>(generic, {
 										area: (arg0: Dyn<{
 											"area"(arg0: unknown): number;
@@ -557,6 +581,7 @@ function receivers(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}>): number => {
 											return arg0.vtable.area(arg0.data);
 										},
@@ -573,6 +598,7 @@ function receivers(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}, Rc<unknown>>): number => {
 											return arg0.vtable.consume(arg0.data);
 										},
@@ -589,6 +615,7 @@ function receivers(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}, Rc<unknown>>): RustString => {
 											return arg0.vtable.shared(arg0.data);
 										}
@@ -605,6 +632,7 @@ function receivers(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>): void => {
 										Dyn.drop(value);
 									})] satisfies [RustString, number];
@@ -1747,7 +1775,7 @@ export function spoken4(self: Held2): RustString {
 function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustString[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:227929:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:278797:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -1827,7 +1855,7 @@ export function fromStr(text: string): Result<Point, RustString> {
 }
 function read<
 	T,
-	Associated0
+	Associated0 = unknown
 >(text: string, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -1843,8 +1871,11 @@ function read<
 			unwound = true;
 			unwinding(thrown, () => {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			});
@@ -1852,8 +1883,11 @@ function read<
 		} finally {
 			if (!unwound) {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			}
@@ -1863,7 +1897,7 @@ function read<
 }
 function readAll<
 	T,
-	Associated0
+	Associated0 = unknown
 >(texts: string[] | SliceMut<string>, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -1875,7 +1909,7 @@ function readAll<
 }
 function described<
 	T,
-	Associated0
+	Associated0 = unknown
 >(text: string, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -1947,8 +1981,11 @@ function described<
 				if (live) {
 					if (!temporary.ok) {
 						if (!moved) {
-							if (dictionary1.Err_drop !== void 0) {
-								dictionary1.Err_drop(temporary.error);
+							{
+								const dropped3 = temporary.error;
+								if (dictionary1.Err_drop !== void 0) {
+									dictionary1.Err_drop(dropped3);
+								}
 							}
 						}
 					} else {
@@ -1962,8 +1999,11 @@ function described<
 				if (live) {
 					if (!temporary.ok) {
 						if (!moved) {
-							if (dictionary1.Err_drop !== void 0) {
-								dictionary1.Err_drop(temporary.error);
+							{
+								const dropped3 = temporary.error;
+								if (dictionary1.Err_drop !== void 0) {
+									dictionary1.Err_drop(dropped3);
+								}
 							}
 						}
 					} else {
@@ -2193,7 +2233,7 @@ function namesAndParsing(): undefined {
 	const args7: [Option<string>, Option<RustString>, Option<Point>] = [
 		read("x", Char.FromStr),
 		read("text", RustString.FromStr),
-		read("1, 2", impl20)
+		read<Point, RustString>("1, 2", impl20)
 	] satisfies [Option<string>, Option<RustString>, Option<Point>];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Option.Debug(Char.Debug).fmt),
@@ -3350,7 +3390,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:227929:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:278797:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3369,7 +3409,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:227929:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:278797:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3385,10 +3425,10 @@ export const impl20 = { fromStr: (arg0: string) => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:5804", function<T>(items: T[] | SliceMut<T>, dictionary1: {
+Island.registerMaker("values:[crate]:8005", function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:227929:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:278797:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};

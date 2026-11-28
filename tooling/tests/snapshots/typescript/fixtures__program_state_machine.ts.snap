@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_state_machine.rs", 27, 9);
 const panicSite1 = Location.at("fixtures/src/program_state_machine.rs", 95, 22);
@@ -20,6 +20,7 @@ function dropGlue1(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -36,6 +37,7 @@ function dropGlue0(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue1({
@@ -54,6 +56,7 @@ function dropGlue3(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
@@ -151,6 +154,7 @@ type SharedObserver = Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>;
 type TrafficState = "Red" | "Green" | "Yellow" | "Flashing";
 export function fmt3(self: TrafficState, f: Formatter): Result<undefined, FmtError> {
@@ -188,10 +192,7 @@ export function eq(self: TrafficState, other: TrafficState): boolean {
 	const enum_: TrafficState = self;
 	const s: number | bigint = enum_ === "Red" ? 0 : enum_ === "Green" ? 1 : enum_ === "Yellow" ? 2 : 3;
 	const enum_2: TrafficState = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Red" ? 0 : enum_2 === "Green" ? 1 : enum_2 === "Yellow" ? 2 : 3);
+	return s === (enum_2 === "Red" ? 0 : enum_2 === "Green" ? 1 : enum_2 === "Yellow" ? 2 : 3);
 }
 export function fmt4(self: TrafficState, formatter: Formatter): Result<undefined, FmtError> {
 	let v!: string;
@@ -262,6 +263,7 @@ type TrafficLight = {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<RefCell<unknown>>>[];
 };
 const TrafficLight = {
@@ -274,6 +276,7 @@ const TrafficLight = {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<RefCell<unknown>>>): undefined {
 		let live = true;
 		{
@@ -288,6 +291,7 @@ const TrafficLight = {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}, Rc<RefCell<unknown>>>[] = self.observers;
 				live = false;
 				Vec.push(s, observer);
@@ -418,6 +422,7 @@ const TrafficLight = {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<RefCell<unknown>>> = item;
 			let tmp!: Dyn<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -428,6 +433,7 @@ const TrafficLight = {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, BorrowRefMut<unknown>> | undefined;
 			{
 				let unwound = false;
@@ -441,6 +447,7 @@ const TrafficLight = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RefCell<unknown>>> = observer;
 					const fat2: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -451,6 +458,7 @@ const TrafficLight = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, RefCell<unknown>> = {
 						data: fat.data.value,
 						layout: fat.layout,
@@ -465,6 +473,7 @@ const TrafficLight = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMut<unknown>> = {
 						data: RefCell.borrowMut(fat2.data, panicSite1),
 						layout: fat2.layout,
@@ -480,6 +489,7 @@ const TrafficLight = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMut<unknown>> = deref(t);
 					const dyn: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -490,12 +500,13 @@ const TrafficLight = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat3.data.v,
 						layout: fat3.layout,
 						vtable: fat3.vtable
 					});
-					dyn.vtable.update(dyn.data, "traffic", description.text);
+					dyn.vtable.update(Dyn.place(dyn), "traffic", description.text);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -558,6 +569,7 @@ export function default_4(): TrafficLight {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}, Rc<RefCell<unknown>>>>({
 			size: 16,
 			align: 8,
@@ -581,6 +593,7 @@ export function default_4(): TrafficLight {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}, Rc<RefCell<unknown>>>[]
 	} satisfies TrafficLight;
 }
@@ -656,10 +669,7 @@ export function eq2(self: VendingState, other: VendingState): boolean {
 	const enum_: VendingState = self;
 	const s: number | bigint = enum_.tag === "Idle" ? 0 : enum_.tag === "HasCredit" ? 1 : enum_.tag === "Dispensing" ? 2 : 3;
 	const enum_2: VendingState = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Idle" ? 0 : enum_2.tag === "HasCredit" ? 1 : enum_2.tag === "Dispensing" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "Idle" ? 0 : enum_2.tag === "HasCredit" ? 1 : enum_2.tag === "Dispensing" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -794,10 +804,7 @@ export function eq3(self: VendingError, other: VendingError): boolean {
 	const enum_: VendingError = self;
 	const s: number | bigint = enum_.tag === "InsertMoney" ? 0 : enum_.tag === "NotEnough" ? 1 : enum_.tag === "Busy" ? 2 : 3;
 	const enum_2: VendingError = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "InsertMoney" ? 0 : enum_2.tag === "NotEnough" ? 1 : enum_2.tag === "Busy" ? 2 : 3);
+	let b: boolean = s === (enum_2.tag === "InsertMoney" ? 0 : enum_2.tag === "NotEnough" ? 1 : enum_2.tag === "Busy" ? 2 : 3);
 	let v!: boolean;
 	let __self0!: number;
 	let __self1!: number;
@@ -848,6 +855,7 @@ type VendingMachine = {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<RefCell<unknown>>>[];
 };
 const VendingMachine = {
@@ -860,6 +868,7 @@ const VendingMachine = {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<RefCell<unknown>>>): undefined {
 		let live = true;
 		{
@@ -874,6 +883,7 @@ const VendingMachine = {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}, Rc<RefCell<unknown>>>[] = self.observers;
 				live = false;
 				Vec.push(s, observer);
@@ -925,7 +935,7 @@ const VendingMachine = {
 		let item!: RustString;
 		let price!: number;
 		if (!matched && true && true && patternValue[0].tag === "HasCredit" && (credit2 = patternValue[0][0], true) && true && patternValue[1].tag === "Select" && (item = patternValue[1].item, true) && (price = patternValue[1].price, true)) {
-			if (Cmp.ge(U32.PartialOrd, credit2, price)) {
+			if (credit2 >= price) {
 				matched = true;
 				Vec.push(self.sales, [RustString.Clone.clone(item), price] satisfies [RustString, number]);
 				v = [({
@@ -1020,6 +1030,7 @@ const VendingMachine = {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<RefCell<unknown>>> = item2;
 			let tmp!: Dyn<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1030,6 +1041,7 @@ const VendingMachine = {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, BorrowRefMut<unknown>> | undefined;
 			{
 				let unwound = false;
@@ -1043,6 +1055,7 @@ const VendingMachine = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RefCell<unknown>>> = observer;
 					const fat2: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1053,6 +1066,7 @@ const VendingMachine = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, RefCell<unknown>> = {
 						data: fat.data.value,
 						layout: fat.layout,
@@ -1067,6 +1081,7 @@ const VendingMachine = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMut<unknown>> = {
 						data: RefCell.borrowMut(fat2.data, panicSite4),
 						layout: fat2.layout,
@@ -1082,6 +1097,7 @@ const VendingMachine = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMut<unknown>> = deref(t);
 					const dyn: Dyn<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
@@ -1092,12 +1108,13 @@ const VendingMachine = {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat3.data.v,
 						layout: fat3.layout,
 						vtable: fat3.vtable
 					});
-					dyn.vtable.update(dyn.data, "vending", description.text);
+					dyn.vtable.update(Dyn.place(dyn), "vending", description.text);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1145,6 +1162,7 @@ export function default_6(): VendingMachine {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}, Rc<RefCell<unknown>>>>({
 			size: 16,
 			align: 8,
@@ -1168,6 +1186,7 @@ export function default_6(): VendingMachine {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}, Rc<RefCell<unknown>>>[]
 	} satisfies VendingMachine;
 }

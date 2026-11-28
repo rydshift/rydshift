@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, Location } from "@rydshift/mirror";
+import { I32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, some, unwrapSome, panicLiteral, Option, Tuple, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/option_types.rs", 64, 24);
 export function testBasicIfLetSome(maybeNumber: Option<number>): RustString {
@@ -69,14 +69,14 @@ export function testMatchOptionWithGuard(maybeAge: Option<number>): RustString {
 	let matched: boolean = false;
 	let age!: number;
 	if (!matched && true && maybeAge !== null && (age = maybeAge, true)) {
-		if (Cmp.ge(I32.PartialOrd, age, 18)) {
+		if (age >= 18) {
 			matched = true;
 			return RustString.toString("Adult", Str.Display);
 		}
 	}
 	let age2!: number;
 	if (!matched && true && maybeAge !== null && (age2 = maybeAge, true)) {
-		if (Cmp.lt(I32.PartialOrd, age2, 18)) {
+		if (age2 < 18) {
 			matched = true;
 			return RustString.toString("Minor", Str.Display);
 		}
@@ -249,7 +249,7 @@ export function testOptionParameterDestructuring(option: Option<number>): number
 	let value!: number;
 	if (!matched && true && option !== null && (value = option, true)) {
 		matched = true;
-		return I32.Mul.mul(value, 2, panicSite0);
+		return I32.mul(value, 2, panicSite0);
 	}
 	if (!matched && true && option === null) {
 		matched = true;
@@ -356,7 +356,7 @@ export function testOptionAndThenLike(maybeNum: Option<number>): Option<RustStri
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && maybeNum !== null && (n = maybeNum, true)) {
-		if (Cmp.gt(I32.PartialOrd, n, 0)) {
+		if (n > 0) {
 			matched = true;
 			let v!: RustString;
 			let v2!: Arguments;

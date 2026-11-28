@@ -1,0 +1,47 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum track_caller_map {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            return
+        }
+
+        public static func panic_case_track_caller_map() throws(RydshiftMirror.Panic) -> () {
+            let tracked: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (value: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                if value == (1 as Swift.UInt8) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tracked map")), at: caller)
+                }
+                return value
+            }
+            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt8>>
+            var temporary: Swift.Optional<RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt8>> = nil
+            do throws(RydshiftMirror.Panic) {
+                operand = .`some`(RydshiftMirror.Elements([(1 as Swift.UInt8)], .positional))
+                let value_1 = operand!
+                let value_2 = tracked
+                let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                    return try value_2(argument, RydshiftMirror.StdLocations.current.iterators.mapClosureCall, RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                }
+                temporary = .`some`(value_1.map(called_closure_0))
+                _ = try temporary!.next()
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try dropped.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+            if case .`some`(let dropped) = temporary {
+                temporary = nil
+                try dropped.drop()
+            }
+            return
+        }
+    }
+}

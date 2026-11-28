@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, Cmp, panicArguments, unwinding, ref, deref, Discriminant, HashMap, Location } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, panicArguments, unwinding, ref, deref, Discriminant, HashMap, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, SliceMut, RandomState } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/inout_places.rs", 21, 5);
 const panicSite1 = Location.at("fixtures/src/inout_places.rs", 29, 5);
@@ -14,6 +14,7 @@ const panicSite6 = Location.at("fixtures/src/inout_places.rs", 46, 5);
 const panicSite7 = Location.at("fixtures/src/inout_places.rs", 56, 5);
 const panicSite8 = Location.at("fixtures/src/inout_places.rs", 86, 9);
 const panicSite9 = Location.at("fixtures/src/inout_places.rs", 99, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite10 = Location.at("fixtures/src/inout_places.rs", 107, 5);
 const panicSite11 = Location.at("fixtures/src/inout_places.rs", 111, 5);
 const panicSite12 = Location.at("fixtures/src/inout_places.rs", 125, 5);
@@ -59,7 +60,7 @@ function swapValues(left: Ref<number>, right: Ref<number>): undefined {
 }
 function addThenPanic(value: Ref<number>, by: number): undefined {
 	value.v = I32.add(value.v, by, panicSite1);
-	if (Cmp.gt(I32.PartialOrd, by, 10)) {
+	if (by > 10) {
 		let v!: Arguments;
 		const args: [number] = [by] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -80,10 +81,7 @@ function addThenPanic(value: Ref<number>, by: number): undefined {
 	return;
 }
 function countDown(value: Ref<number>, steps: number): undefined {
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(steps, 0)) {
+	if (steps === 0) {
 		return;
 	}
 	value.v = I32.sub(value.v, 1, panicSite4);
@@ -141,7 +139,7 @@ function replaceGeneric<T>(value: T | Ref<T>, replacement: T, drop0?: (value: T)
 type NumberSlot = {};
 function replaceProjected<
 	S,
-	Associated0
+	Associated0 = unknown
 >(_: S, value: Associated0 | Ref<Associated0>, replacement: Associated0, dictionary1: {
 	readonly Value_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: S) => void): Associated0 {
@@ -194,6 +192,7 @@ function changeObject(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	const dyn: Dyn<{
 		"add"(arg0: unknown, arg1: number): undefined;
@@ -206,8 +205,9 @@ function changeObject(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
-	dyn.vtable.add(dyn.data, 4);
+	dyn.vtable.add(Dyn.place(dyn), 4);
 	return;
 }
 function changeSlice(values: number[] | SliceMut<number>): undefined {
@@ -218,13 +218,13 @@ function changeSlice(values: number[] | SliceMut<number>): undefined {
 function callClosure(callback: Ref<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>): number {
-	return callback.v(6, Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	return callback.v(6, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 }
 function plusOne(value: number): number {
-	return I32.Add.add(value, 1, panicSite10);
+	return I32.add(value, 1, panicSite10);
 }
 function plusTwo(value: number): number {
-	return I32.Add.add(value, 2, panicSite11);
+	return I32.add(value, 2, panicSite11);
 }
 function changeFunction(function_: Ref<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -671,7 +671,7 @@ export function main(): undefined {
 		oldElement,
 		Vec.index(holder.values, 0, panicSite25),
 		takenBox,
-		I32.Add.add(I32.Add.add(I32.Add.add(oldParameter, placeParameter, panicSite26), parameterResults[0], panicSite26), parameterResults[1], panicSite26)
+		I32.add(I32.add(I32.add(oldParameter, placeParameter, panicSite26), parameterResults[0], panicSite26), parameterResults[1], panicSite26)
 	] satisfies [number, number, number, number, number, number];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], I32.Display.fmt),
@@ -1114,6 +1114,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {} satisfies Doubling,
 		layout: {
@@ -1141,6 +1142,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
 	dyn.vtable.adjust(dyn.data, ref(() => {
 		return adjusted;
@@ -1256,5 +1258,5 @@ export const impl2 = {
 		return adjustTwice<Doubling>(arg0, arg1, impl2);
 	}
 };
-Island.registerValue("[crate]:3096", plusOne);
-Island.registerValue("[crate]:3097", plusTwo);
+Island.registerValue("[crate]:4295", plusOne);
+Island.registerValue("[crate]:4296", plusTwo);

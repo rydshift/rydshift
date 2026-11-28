@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, IntegerCrossing, Bool, Char, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Bool, Char, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, FmtError, Poll, MapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/collect_fallible.rs", 107, 34);
 const panicSite1 = Location.at("fixtures/src/collect_fallible.rs", 115, 29);
@@ -143,10 +143,7 @@ export function eq(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -183,7 +180,7 @@ export function cmp(self: Loud, other: Loud): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-function items(stop: number): MapIter<[number | bigint, number], Option<[number, Noisy]>> {
+function items(stop2: number): MapIter<[number | bigint, number], Option<[number, Noisy]>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<number>([
 		5,
 		2,
@@ -195,7 +192,7 @@ function items(stop: number): MapIter<[number | bigint, number], Option<[number,
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_32218(stop));
+	}), closureOf$[crate]_57797(stop2));
 }
 export function main(): undefined {
 	const found: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
@@ -975,7 +972,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 		if (!matched2) {
 			v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const args: [number] = [I32.Add.add(s, v3, panicSite3)] satisfies [number];
+		const args: [number] = [I32.add(s, v3, panicSite3)] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose(["", "\n"], args2, [{
 			arg: 0,
@@ -1053,29 +1050,26 @@ export const impl5 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
 export const impl6 = { cmp: (arg0: Loud, arg1: Loud) => {
 	return cmp(arg0, arg1);
 } };
-const closureOf$[crate]_32218 = (stop2: number): {
+const closureOf$[crate]_57797 = (stop3: number): {
 	"call"(arg0: [number | bigint, number], caller0?: Location, traitCaller?: Location): Option<[number, Noisy]>;
 }["call"] => {
-	const stop3: number = stop2;
-	return Island.closureMade("[crate]:32218", [stop2], (parameter: [number | bigint, number]): Option<[number, Noisy]> => {
+	const stop4: number = stop3;
+	return Island.closureMade("[crate]:57797", [stop3], (parameter: [number | bigint, number]): Option<[number, Noisy]> => {
 		let index!: number | bigint;
 		let key!: number;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (key = patternValue[1], true);
 		const value: number = Result.unwrapOr(U32.tryCast(index, "usize"), 0);
-		return Option.boolThen(Cmp.ne({
-			...U32.PartialEq,
-			isEq: true
-		}, value, stop3), (): [number, Noisy] => {
+		return Option.boolThen(value !== stop4, (): [number, Noisy] => {
 			return [key, { 0: value } satisfies Noisy] satisfies [number, Noisy];
 		});
 	});
 };
-Island.registerClosure("[crate]:32218", Island.of<[number]>({
+Island.registerClosure("[crate]:57797", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$[crate]_32218);
+}), closureOf$[crate]_57797);

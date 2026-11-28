@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Fmt, print, Cmp, unwinding, Range, Location } from "@rydshift/mirror";
+import { U32, Fmt, print, unwinding, Range, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_labelled_blocks.rs", 15, 28);
 const panicSite1 = Location.at("fixtures/src/drop_labelled_blocks.rs", 17, 30);
@@ -43,15 +43,12 @@ export function main(): undefined {
 			try {
 				loop: for (const item of Range.new<number>(0, 3)) {
 					const index: number = item;
-					const _b: Noisy = { 0: U32.Add.add(10, index, panicSite0) } satisfies Noisy;
+					const _b: Noisy = { 0: U32.add(10, index, panicSite0) } satisfies Noisy;
 					{
 						let unwound = false;
 						try {
-							if ({
-								...U32.PartialEq,
-								isEq: true
-							}.eq(index, 1)) {
-								v = U32.Mul.mul(index, 100, panicSite1);
+							if (index === 1) {
+								v = U32.mul(index, 100, panicSite1);
 								break block;
 							}
 						} catch (thrown) {
@@ -115,28 +112,22 @@ export function main(): undefined {
 	print(v2);
 	let count: number = 0;
 	loop2: while (true) {
-		const _d: Noisy = { 0: U32.Add.add(20, count, panicSite2) } satisfies Noisy;
+		const _d: Noisy = { 0: U32.add(20, count, panicSite2) } satisfies Noisy;
 		{
 			let unwound5 = false;
 			try {
 				count = U32.add(count, 1, panicSite3);
 				loop3: while (true) {
-					if (Cmp.lt(U32.PartialOrd, count, 5)) {
-						const _e: Noisy = { 0: U32.Add.add(30, count, panicSite4) } satisfies Noisy;
+					if (count < 5) {
+						const _e: Noisy = { 0: U32.add(30, count, panicSite4) } satisfies Noisy;
 						{
 							let unwound4 = false;
 							try {
 								count = U32.add(count, 1, panicSite5);
-								if ({
-									...U32.PartialEq,
-									isEq: true
-								}.eq(count, 3)) {
+								if (count === 3) {
 									continue loop2;
 								}
-								if ({
-									...U32.PartialEq,
-									isEq: true
-								}.eq(count, 5)) {
+								if (count === 5) {
 									break loop2;
 								}
 							} catch (thrown4) {

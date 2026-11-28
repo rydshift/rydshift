@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, F64, Char, Str, RustString, Fmt, print, Cmp, unwinding, RefRecord } from "@rydshift/mirror";
+import { I32, I64, U8, F64, Char, Str, RustString, Fmt, print, unwinding, RefRecord } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, Location } from "@rydshift/mirror";
 export function twice<
 	Self,
@@ -156,7 +156,7 @@ export function pick<T>(self: Cat, first: T, second: T, drop0?: (value: T) => vo
 			{
 				let unwound = false;
 				try {
-					if (Cmp.gt(U8.PartialOrd, self.lives, 5)) {
+					if (self.lives > 5) {
 						live = false;
 						return first;
 					} else {

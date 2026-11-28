@@ -1,0 +1,348 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwinding, Discriminant, Layouts } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, TypeLambda, Applied, SortLayout } from "@rydshift/mirror";
+function dropGlue0<V>(value: V[], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+type Same = {};
+type Paired = {};
+type Held<V> = {
+	0: undefined;
+};
+export function size<V>(self: Held<V>, layout0: SortLayout, drop0?: (value: V) => void): number | bigint {
+	return layout0.size;
+}
+export function grown<V>(self: Held<V>, layout0: SortLayout | undefined, drop0?: (value: V) => void): number | bigint {
+	let held: V[] = Vec.made(Vec.new(), layout0) satisfies V[];
+	{
+		let unwound = false;
+		try {
+			Vec.reserve(held, 1, layout0);
+			return IntegerCrossing.wideHybrid(Vec.capacity(held));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(held, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(held, drop0);
+			}
+		}
+	}
+}
+type Shaping<Shape> = {
+	0: undefined;
+};
+export function hold<
+	Shape,
+	V,
+	Associated0 extends TypeLambda = TypeLambda
+>(self: Shaping<Shape>, dictionary1: {}, drop0?: (value: Shape) => void, drop1?: (value: V) => void): Held<Applied<Associated0, [V]>> {
+	return { 0: void 0 } satisfies Held<Applied<Associated0, [V]>>;
+}
+function measured<
+	H,
+	Associated0 extends TypeLambda = TypeLambda
+>(holder: H, dictionary1: {
+	"hold"<V>(arg0: H, drop1?: (value: V) => void): Applied<Associated0, [V]>;
+	readonly holding_0: <V>(required0: SortLayout) => DynBound<Applied<Associated0, [V]>, {
+		"size"(arg0: Applied<Associated0, [V]>): number | bigint;
+		"grown"(arg0: Applied<Associated0, [V]>): number | bigint;
+	}, {
+		"size"(arg0: Applied<Associated0, [V]>): number | bigint;
+		"grown"(arg0: Applied<Associated0, [V]>): number | bigint;
+	}>;
+}, drop0?: (value: H) => void): RustString {
+	const small: Applied<Associated0, [number]> = dictionary1.hold(holder);
+	const large: Applied<Associated0, [number[]]> = dictionary1.hold(holder);
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number | bigint, number | bigint, number | bigint, number | bigint] = [
+		dictionary1.holding_0({
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).size(small),
+		dictionary1.holding_0({
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).grown(small),
+		dictionary1.holding_0({
+			size: 3,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "[u8; 3]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).size(large),
+		dictionary1.holding_0({
+			size: 3,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "[u8; 3]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}).grown(large)
+	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt),
+		Fmt.arg(args[2], Usize.Display.fmt),
+		Fmt.arg(args[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+function measuredAt<
+	H,
+	Value,
+	Associated0 extends TypeLambda = TypeLambda
+>(holder: H, dictionary2: {
+	"hold"<V>(arg0: H, drop1?: (value: V) => void): Applied<Associated0, [V]>;
+	readonly holding_0: <V>(required0: SortLayout) => DynBound<Applied<Associated0, [V]>, {
+		"size"(arg0: Applied<Associated0, [V]>): number | bigint;
+		"grown"(arg0: Applied<Associated0, [V]>): number | bigint;
+	}, {
+		"size"(arg0: Applied<Associated0, [V]>): number | bigint;
+		"grown"(arg0: Applied<Associated0, [V]>): number | bigint;
+	}>;
+}, layout0: SortLayout, drop0?: (value: H) => void, drop1?: (value: Value) => void): RustString {
+	const held: Applied<Associated0, [Value]> = dictionary2.hold(holder, drop1);
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number | bigint, number | bigint] = [dictionary2.holding_0(layout0).size(held), dictionary2.holding_0(layout0).grown(held)] satisfies [number | bigint, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustString] = [measured<Shaping<Same>, impl3_Holding<Same, never>>({ 0: void 0 } satisfies Shaping<Same>, impl3(impl0, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::associated_shaped_bounds::Same",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustString] = [measured<Shaping<Paired>, impl3_Holding<Paired, never>>({ 0: void 0 } satisfies Shaping<Paired>, impl3(impl1, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::associated_shaped_bounds::Paired",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [RustString] = [measuredAt<Shaping<Paired>, bigint, impl3_Holding<Paired, never>>({ 0: void 0 } satisfies Shaping<Paired>, impl3(impl1, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures::associated_shaped_bounds::Paired",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		name: "u64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export interface impl0_Out extends TypeLambda {
+	readonly target: this["arguments"][0];
+}
+export const impl0 = {};
+export interface impl1_Out extends TypeLambda {
+	readonly target: [this["arguments"][0], this["arguments"][0]];
+}
+export const impl1 = {};
+export function impl2<V>(layout0: SortLayout, drop0?: (value: V) => void): {
+	"size"(arg0: Held<V>): number | bigint;
+	"grown"(arg0: Held<V>): number | bigint;
+} {
+	const record = {
+		size: (arg0: Held<V>) => {
+			return size<V>(arg0, layout0, drop0);
+		},
+		grown: (arg0: Held<V>) => {
+			return grown<V>(arg0, layout0, drop0);
+		}
+	};
+	return record;
+}
+export interface impl3_Holding<
+	Shape,
+	Associated0 extends TypeLambda = TypeLambda
+> extends TypeLambda {
+	readonly target: Held<Applied<Associated0, [this["arguments"][0]]>>;
+}
+export function impl3<
+	Shape,
+	Associated0 extends TypeLambda = TypeLambda
+>(dictionary1: {}, layout0: SortLayout, drop0?: (value: Shape) => void): {
+	"hold"<
+		V,
+		Associated1 extends TypeLambda = TypeLambda
+	>(arg0: Shaping<Shape>, drop1?: (value: V) => void): Held<Applied<Associated0, [V]>>;
+	readonly holding_0: <V>(required0: SortLayout) => DynBound<Held<Applied<Associated0, [V]>>, {
+		"size"<Associated1 extends TypeLambda = TypeLambda>(arg0: Held<Applied<Associated0, [V]>>): number | bigint;
+		"grown"<Associated1 extends TypeLambda = TypeLambda>(arg0: Held<Applied<Associated0, [V]>>): number | bigint;
+	}, {
+		"size"<Associated1 extends TypeLambda = TypeLambda>(arg0: Held<Applied<Associated0, [V]>>): number | bigint;
+		"grown"<Associated1 extends TypeLambda = TypeLambda>(arg0: Held<Applied<Associated0, [V]>>): number | bigint;
+	}>;
+} {
+	const record2 = {
+		hold: <V>(arg0: Shaping<Shape>, drop1?: (value: V) => void): Held<Applied<Associated0, [V]>> => {
+			return hold(arg0, dictionary1, drop0, drop1);
+		},
+		holding_0: <V>(required0: SortLayout) => {
+			return impl2<Applied<Associated0, [V]>>(Layouts.tabled("[identity]", [layout0, required0]));
+		}
+	};
+	return record2;
+}

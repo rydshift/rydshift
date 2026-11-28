@@ -61,7 +61,7 @@ export function drop(self: Noisy): undefined {
 }
 function blockOn<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -795,6 +795,6 @@ export function panicCaseBorrowLiveAfterSuspension(): undefined {
 	});
 	return;
 }
-export const impl0 = { poll: (arg0: Yield, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl0 = { poll: (arg0: Yield | Ref<Yield>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };

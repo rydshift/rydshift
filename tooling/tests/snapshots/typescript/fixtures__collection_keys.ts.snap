@@ -30,10 +30,7 @@ export function eq(self: Suit, other: Suit): boolean {
 	const enum_: Suit = self;
 	const s: number | bigint = enum_ === "Clubs" ? 0 : 1;
 	const enum_2: Suit = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Clubs" ? 0 : 1);
+	return s === (enum_2 === "Clubs" ? 0 : 1);
 }
 export function hash<__H>(self: Suit, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	const enum_: Suit = self;
@@ -62,10 +59,7 @@ export function clone2(self: Card): Card {
 	} satisfies Card;
 }
 export function eq2(self: Card, other: Card): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.rank, other.rank) && eq(self.suit, other.suit);
+	return self.rank === other.rank && eq(self.suit, other.suit);
 }
 export function assertFieldsAreEq(self: Card): undefined {
 	return;

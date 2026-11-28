@@ -201,14 +201,15 @@ function unsafeCells(): undefined {
 			}
 			const vt = impl0;
 			let named: Dyn<{
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: { 0: "boxed" } satisfies Loud,
 				layout: {
@@ -237,29 +238,31 @@ function unsafeCells(): undefined {
 				try {
 					let v5!: Arguments;
 					const dyn: Dyn<{
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown, caller0?: Location): RustString;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown, caller0?: Location): RustString;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ref(() => {
 						return named;
 					}, (value3: Dyn<{
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown, caller0?: Location): RustString;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown, caller0?: Location): RustString;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
 						named = value3;
 					}));
-					const args9: [RustString] = [dyn.vtable.name(dyn.data)] satisfies [RustString];
+					const args9: [RustString] = [dyn.vtable.name(dyn.data, void 0)] satisfies [RustString];
 					const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args10, [{
 						arg: 0,

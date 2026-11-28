@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, Fmt, print, Cmp, panicArguments, unwinding, Location } from "@rydshift/mirror";
+import { U32, Str, Fmt, print, panicArguments, unwinding, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_operand_panics.rs", 20, 5);
 function dropGlue0(value: Noisy): void {
@@ -50,6 +50,7 @@ function make(name: string): Noisy {
 function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
 	panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
+	return Never.unreachable();
 }
 function chosen(value: number): boolean {
 	let v!: Arguments;
@@ -67,7 +68,7 @@ function chosen(value: number): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.gt(U32.PartialOrd, value, 1);
+	return value > 1;
 }
 function take(value: Noisy, count: number): undefined {
 	{

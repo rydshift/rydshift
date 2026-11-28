@@ -1,0 +1,889 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum std_drop_options {
+        public struct Noisy {
+            public var name: RydshiftMirror.Str
+
+            public var panic: Swift.Bool
+
+            public init(name: RydshiftMirror.Str, panic: Swift.Bool) {
+                self.name = name
+                self.panic = panic
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.std_drop_options.impl2.drop(&place)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.std_drop_options.Noisy
+
+            public static func fmt(_ this: crate.std_drop_options.Noisy, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Str = this.name
+                let value_1: Swift.Bool = this.panic
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Noisy"), [(RydshiftMirror.Str("name"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("panic"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum impl2 {
+            public typealias Value = crate.std_drop_options.Noisy
+
+            public static func drop(_ this: inout crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this.name)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if this.panic {
+                    do {
+                        var value_2: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this.name)
+                        let value_3: RydshiftMirror.Str = args_2._0
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_3, formatter_1)
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                        value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (24 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    }
+                } else {
+                    return
+                }
+            }
+        }
+
+        public enum impl3: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.std_drop_options.Noisy
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.std_drop_options.Noisy {
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("make default\n")))
+                return try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("default value"))
+            }
+        }
+
+        public struct PanickingDefault {
+            public init() {
+            }
+        }
+
+        public enum impl4: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.std_drop_options.PanickingDefault
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.std_drop_options.PanickingDefault {
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("making the default panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (40 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            }
+        }
+
+        public static func unwrap_default<Value_0, Error, Witness2: RydshiftMirror.DefaultWitness, DropValue_0: RydshiftMirror.DropGlue, DropError: RydshiftMirror.DropGlue>(_ result: RydshiftMirror.RustResult<Value_0, Error>, _ witness2: Witness2.Type, _ dropValue_0: DropValue_0.Type, _ dropError: DropError.Type) throws(RydshiftMirror.Panic) -> Value_0 where Witness2.Value == Value_0, DropValue_0.Value == Value_0, DropError.Value == Error {
+            var live_result: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_result = false
+                let called_closure_0: (Error) throws(RydshiftMirror.Panic) -> () = { (dropped: Error) throws(RydshiftMirror.Panic) -> () in
+                    try DropError.drop(dropped)
+                }
+                let result_1: Value_0 = try result.unwrapOrDefault(Witness2.self, called_closure_0)
+                if RydshiftMirror.Live.holds(live_result) {
+                    live_result = false
+                    if case .ok(let payload) = result {
+                        try DropValue_0.drop(payload)
+                    }
+                    if case .err(let payload) = result {
+                        try DropError.drop(payload)
+                    }
+                }
+                return result_1
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_result) {
+                        if case .ok(let payload) = result {
+                            try DropValue_0.drop(payload)
+                        }
+                        if case .err(let payload) = result {
+                            try DropError.drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+        }
+
+        public static func failed(_ error: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> {
+            var live_error: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_error = false
+                let result: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>.err(error)
+                if RydshiftMirror.Live.holds(live_error) {
+                    live_error = false
+                    try crate.std_drop_options.Noisy._drop(error)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_error) {
+                        try crate.std_drop_options.Noisy._drop(error)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func succeeded(_ value: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_value = false
+                let result: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>.ok(value)
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try crate.std_drop_options.Noisy._drop(value)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try crate.std_drop_options.Noisy._drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            var replaced: Swift.Optional<crate.std_drop_options.Noisy> = Swift.Optional<crate.std_drop_options.Noisy>.`some`(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("insert old")))
+            var live_replaced: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let called_closure_0: () -> Swift.Optional<crate.std_drop_options.Noisy> = { () -> Swift.Optional<crate.std_drop_options.Noisy> in
+                    return replaced
+                }
+                let called_closure_1: (Swift.Optional<crate.std_drop_options.Noisy>) -> () = { (written: Swift.Optional<crate.std_drop_options.Noisy>) -> () in
+                    replaced = written
+                }
+                let called_closure_2: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                let inserted: RydshiftMirror.MutRef<crate.std_drop_options.Noisy> = try RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).insert(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("insert replacement")), called_closure_2)
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(inserted.value.name)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("inserted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                do {
+                    live_replaced = false
+                    let value_2: Swift.Optional<crate.std_drop_options.Noisy> = replaced
+                    if case .`some`(let payload) = value_2 {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                var occupied: Swift.Optional<crate.std_drop_options.Noisy> = Swift.Optional<crate.std_drop_options.Noisy>.`some`(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("held")))
+                var live_occupied: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let called_closure_4: () -> Swift.Optional<crate.std_drop_options.Noisy> = { () -> Swift.Optional<crate.std_drop_options.Noisy> in
+                        return occupied
+                    }
+                    let called_closure_5: (Swift.Optional<crate.std_drop_options.Noisy>) -> () = { (written_1: Swift.Optional<crate.std_drop_options.Noisy>) -> () in
+                        occupied = written_1
+                    }
+                    let called_closure_6: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        try crate.std_drop_options.Noisy._drop(dropped)
+                    }
+                    let existing: RydshiftMirror.MutRef<crate.std_drop_options.Noisy> = try RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5).getOrInsert(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("unused")), called_closure_6)
+                    do {
+                        var value_3: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(existing.value.name)
+                        let value_4: RydshiftMirror.Str = args_2._0
+                        let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_4, formatter_1)
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_7)]
+                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("kept "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_3)
+                    }
+                    do {
+                        live_occupied = false
+                        let value_5: Swift.Optional<crate.std_drop_options.Noisy> = occupied
+                        if case .`some`(let payload) = value_5 {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                    var vacant: Swift.Optional<crate.std_drop_options.Noisy> = Swift.Optional<crate.std_drop_options.Noisy>.none
+                    var live_vacant: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let called_closure_8: () -> Swift.Optional<crate.std_drop_options.Noisy> = { () -> Swift.Optional<crate.std_drop_options.Noisy> in
+                            return vacant
+                        }
+                        let called_closure_9: (Swift.Optional<crate.std_drop_options.Noisy>) -> () = { (written_2: Swift.Optional<crate.std_drop_options.Noisy>) -> () in
+                            vacant = written_2
+                        }
+                        let called_closure_10: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                            try crate.std_drop_options.Noisy._drop(dropped)
+                        }
+                        let inserted_1: RydshiftMirror.MutRef<crate.std_drop_options.Noisy> = try RydshiftMirror.MutRef(get: called_closure_8, set: called_closure_9).getOrInsert(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("inserted")), called_closure_10)
+                        do {
+                            var value_6: RydshiftMirror.Arguments
+                            let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(inserted_1.value.name)
+                            let value_7: RydshiftMirror.Str = args_4._0
+                            let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Str.Display.fmt(value_7, formatter_2)
+                            }
+                            let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_11)]
+                            value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("made "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                            try RydshiftMirror.Io.print(value_6)
+                        }
+                        do {
+                            live_vacant = false
+                            let value_8: Swift.Optional<crate.std_drop_options.Noisy> = vacant
+                            if case .`some`(let payload) = value_8 {
+                                try crate.std_drop_options.Noisy._drop(payload)
+                            }
+                        }
+                        let failed: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>.err(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("result error")))
+                        var live_failed: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            live_failed = false
+                            if case .err(let payload) = failed {
+                                try crate.std_drop_options.Noisy._drop(payload)
+                            }
+                            let called_closure_12: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                try crate.std_drop_options.Noisy._drop(dropped)
+                            }
+                            let iterator: RydshiftMirror.Iter<crate.std_drop_options.Noisy> = RydshiftMirror.Elements(optional: failed.ok()).dropping(called_closure_12)
+                            var live_iterator: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("result iterator made\n")))
+                                do {
+                                    live_iterator = false
+                                    let value_9: RydshiftMirror.Iter<crate.std_drop_options.Noisy> = iterator
+                                    try value_9.drop()
+                                }
+                                let succeeded: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>.ok(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("result value")))
+                                var live_succeeded: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    live_succeeded = false
+                                    if case .err(let payload_1) = succeeded {
+                                        try crate.std_drop_options.Noisy._drop(payload_1)
+                                    }
+                                    let called_closure_13: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.std_drop_options.Noisy._drop(dropped)
+                                    }
+                                    let iterator_1: RydshiftMirror.Iter<crate.std_drop_options.Noisy> = RydshiftMirror.Elements(optional: succeeded.ok()).dropping(called_closure_13)
+                                    var live_iterator_1: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("result value iterator made\n")))
+                                        do {
+                                            live_iterator_1 = false
+                                            let value_10: RydshiftMirror.Iter<crate.std_drop_options.Noisy> = iterator_1
+                                            try value_10.drop()
+                                        }
+                                        let called_closure_14: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.std_drop_options.Noisy._drop(dropped)
+                                        }
+                                        let iterator_2: RydshiftMirror.Elements<crate.std_drop_options.Noisy> = RydshiftMirror.Elements(optional: Swift.Optional<crate.std_drop_options.Noisy>.`some`(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("option iterator value")))).dropping(called_closure_14)
+                                        var live_iterator_2: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("option iterator made\n")))
+                                            do {
+                                                live_iterator_2 = false
+                                                let value_11: RydshiftMirror.Elements<crate.std_drop_options.Noisy> = iterator_2
+                                                try value_11.drop()
+                                            }
+                                            let failed_1: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>.err(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("unwrap default error")))
+                                            var live_failed_1: Swift.Bool = true
+                                            do throws(RydshiftMirror.Panic) {
+                                                live_failed_1 = false
+                                                let value_12: crate.std_drop_options.Noisy = try crate.std_drop_options.unwrap_default(failed_1, crate.std_drop_options.impl3.self, crate.std_drop_options.drop_glue_0.self, crate.std_drop_options.drop_glue_0.self)
+                                                var live_value_12: Swift.Bool = true
+                                                do throws(RydshiftMirror.Panic) {
+                                                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("default returned\n")))
+                                                    do {
+                                                        live_value_12 = false
+                                                        let value_13: crate.std_drop_options.Noisy = value_12
+                                                        try crate.std_drop_options.Noisy._drop(value_13)
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_value_12) {
+                                                        live_value_12 = false
+                                                        try crate.std_drop_options.Noisy._drop(value_12)
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_failed_1) {
+                                                        live_failed_1 = false
+                                                        if case .ok(let payload) = failed_1 {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                        if case .err(let payload) = failed_1 {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_iterator_2) {
+                                                        live_iterator_2 = false
+                                                        try iterator_2.drop()
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_iterator_1) {
+                                                        live_iterator_1 = false
+                                                        try iterator_1.drop()
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_succeeded) {
+                                                        live_succeeded = false
+                                                        if case .ok(let payload) = succeeded {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                        if case .err(let payload) = succeeded {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_iterator) {
+                                                        live_iterator = false
+                                                        try iterator.drop()
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_failed) {
+                                                        live_failed = false
+                                                        if case .ok(let payload) = failed {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                        if case .err(let payload) = failed {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_vacant) {
+                                                        live_vacant = false
+                                                        if case .`some`(let payload) = vacant {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_occupied) {
+                                                        live_occupied = false
+                                                        if case .`some`(let payload) = occupied {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                    }
+                                                    if RydshiftMirror.Live.holds(live_replaced) {
+                                                        live_replaced = false
+                                                        if case .`some`(let payload) = replaced {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                    }
+                                                    return
+                                                } catch let panic {
+                                                    let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                        if RydshiftMirror.Live.holds(live_value_12) {
+                                                            try crate.std_drop_options.Noisy._drop(value_12)
+                                                        }
+                                                    }
+                                                    RydshiftMirror.Panics.unwinding(panic, called_closure_15)
+                                                    throw panic
+                                                }
+                                            } catch let panic_1 {
+                                                let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                    if RydshiftMirror.Live.holds(live_failed_1) {
+                                                        if case .ok(let payload) = failed_1 {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                        if case .err(let payload) = failed_1 {
+                                                            try crate.std_drop_options.Noisy._drop(payload)
+                                                        }
+                                                    }
+                                                }
+                                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_16)
+                                                throw panic_1
+                                            }
+                                        } catch let panic_2 {
+                                            let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live_iterator_2) {
+                                                    try iterator_2.drop()
+                                                }
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_17)
+                                            throw panic_2
+                                        }
+                                    } catch let panic_3 {
+                                        let called_closure_18: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_iterator_1) {
+                                                try iterator_1.drop()
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_18)
+                                        throw panic_3
+                                    }
+                                } catch let panic_4 {
+                                    let called_closure_19: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_succeeded) {
+                                            if case .ok(let payload) = succeeded {
+                                                try crate.std_drop_options.Noisy._drop(payload)
+                                            }
+                                            if case .err(let payload) = succeeded {
+                                                try crate.std_drop_options.Noisy._drop(payload)
+                                            }
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_19)
+                                    throw panic_4
+                                }
+                            } catch let panic_5 {
+                                let called_closure_20: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_iterator) {
+                                        try iterator.drop()
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_5, called_closure_20)
+                                throw panic_5
+                            }
+                        } catch let panic_6 {
+                            let called_closure_21: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_failed) {
+                                    if case .ok(let payload) = failed {
+                                        try crate.std_drop_options.Noisy._drop(payload)
+                                    }
+                                    if case .err(let payload) = failed {
+                                        try crate.std_drop_options.Noisy._drop(payload)
+                                    }
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_6, called_closure_21)
+                            throw panic_6
+                        }
+                    } catch let panic_7 {
+                        let called_closure_22: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_vacant) {
+                                if case .`some`(let payload) = vacant {
+                                    try crate.std_drop_options.Noisy._drop(payload)
+                                }
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_7, called_closure_22)
+                        throw panic_7
+                    }
+                } catch let panic_8 {
+                    let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_occupied) {
+                            if case .`some`(let payload) = occupied {
+                                try crate.std_drop_options.Noisy._drop(payload)
+                            }
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_8, called_closure_23)
+                    throw panic_8
+                }
+            } catch let panic_9 {
+                let called_closure_24: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_replaced) {
+                        if case .`some`(let payload) = replaced {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_9, called_closure_24)
+                throw panic_9
+            }
+        }
+
+        public static func panic_case_insert_old_drop_panics() throws(RydshiftMirror.Panic) -> () {
+            var occupied: Swift.Optional<crate.std_drop_options.Noisy> = Swift.Optional<crate.std_drop_options.Noisy>.`some`(try crate.std_drop_options.Noisy.panicking(RydshiftMirror.Str("insert old panics")))
+            var live_occupied: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let called_closure_0: () -> Swift.Optional<crate.std_drop_options.Noisy> = { () -> Swift.Optional<crate.std_drop_options.Noisy> in
+                    return occupied
+                }
+                let called_closure_1: (Swift.Optional<crate.std_drop_options.Noisy>) -> () = { (written: Swift.Optional<crate.std_drop_options.Noisy>) -> () in
+                    occupied = written
+                }
+                let called_closure_2: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                _ = try RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).insert(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("insert replacement while unwinding")), called_closure_2)
+                if RydshiftMirror.Live.holds(live_occupied) {
+                    live_occupied = false
+                    if case .`some`(let payload) = occupied {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_occupied) {
+                        if case .`some`(let payload) = occupied {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                throw panic
+            }
+        }
+
+        public static func panic_case_get_or_insert_drop_panics() throws(RydshiftMirror.Panic) -> () {
+            var occupied: Swift.Optional<crate.std_drop_options.Noisy> = Swift.Optional<crate.std_drop_options.Noisy>.`some`(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("held while unwinding")))
+            var live_occupied: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let called_closure_0: () -> Swift.Optional<crate.std_drop_options.Noisy> = { () -> Swift.Optional<crate.std_drop_options.Noisy> in
+                    return occupied
+                }
+                let called_closure_1: (Swift.Optional<crate.std_drop_options.Noisy>) -> () = { (written: Swift.Optional<crate.std_drop_options.Noisy>) -> () in
+                    occupied = written
+                }
+                let called_closure_2: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                _ = try RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).getOrInsert(try crate.std_drop_options.Noisy.panicking(RydshiftMirror.Str("unused panics")), called_closure_2)
+                if RydshiftMirror.Live.holds(live_occupied) {
+                    live_occupied = false
+                    if case .`some`(let payload) = occupied {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_occupied) {
+                        if case .`some`(let payload) = occupied {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                throw panic
+            }
+        }
+
+        public static func panic_case_result_into_iter_error_drop_panics() throws(RydshiftMirror.Panic) -> () {
+            let failed: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>.err(try crate.std_drop_options.Noisy.panicking(RydshiftMirror.Str("result error panics")))
+            var live_failed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_failed = false
+                if case .err(let payload) = failed {
+                    try crate.std_drop_options.Noisy._drop(payload)
+                }
+                let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                let _iterator: RydshiftMirror.Iter<crate.std_drop_options.Noisy> = RydshiftMirror.Elements(optional: failed.ok()).dropping(called_closure_0)
+                var live__iterator: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    if RydshiftMirror.Live.holds(live__iterator) {
+                        live__iterator = false
+                        try _iterator.drop()
+                    }
+                    if RydshiftMirror.Live.holds(live_failed) {
+                        live_failed = false
+                        if case .ok(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live__iterator) {
+                            try _iterator.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_failed) {
+                        if case .ok(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_2)
+                throw panic_1
+            }
+        }
+
+        public static func panic_case_option_into_iter_payload_drop_panics() throws(RydshiftMirror.Panic) -> () {
+            let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                try crate.std_drop_options.Noisy._drop(dropped)
+            }
+            let iterator: RydshiftMirror.Elements<crate.std_drop_options.Noisy> = RydshiftMirror.Elements(optional: Swift.Optional<crate.std_drop_options.Noisy>.`some`(try crate.std_drop_options.Noisy.panicking(RydshiftMirror.Str("option iterator payload panics")))).dropping(called_closure_0)
+            var live_iterator: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    live_iterator = false
+                    let value: RydshiftMirror.Elements<crate.std_drop_options.Noisy> = iterator
+                    try value.drop()
+                }
+                if RydshiftMirror.Live.holds(live_iterator) {
+                    live_iterator = false
+                    try iterator.drop()
+                }
+                return
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_iterator) {
+                        try iterator.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+        }
+
+        public static func panic_case_result_unwrap_drops_error() throws(RydshiftMirror.Panic) -> () {
+            let failed: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = try crate.std_drop_options.failed(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("unwrap error while unwinding")))
+            var live_failed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_failed = false
+                let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                let discarded: crate.std_drop_options.Noisy = try failed.unwrap(crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (114 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                try crate.std_drop_options.Noisy._drop(discarded)
+                if RydshiftMirror.Live.holds(live_failed) {
+                    live_failed = false
+                    if case .ok(let payload) = failed {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                    if case .err(let payload) = failed {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_failed) {
+                        if case .ok(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+        }
+
+        public static func panic_case_result_expect_drops_error() throws(RydshiftMirror.Panic) -> () {
+            let failed: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = try crate.std_drop_options.failed(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("expect error while unwinding")))
+            var live_failed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_failed = false
+                let operand_1: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>> = .`some`(failed)
+                let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                let discarded: crate.std_drop_options.Noisy = try operand_1!.expect(RydshiftMirror.Str("expected a value"), crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (119 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                try crate.std_drop_options.Noisy._drop(discarded)
+                if RydshiftMirror.Live.holds(live_failed) {
+                    live_failed = false
+                    if case .ok(let payload) = failed {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                    if case .err(let payload) = failed {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_failed) {
+                        if case .ok(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+        }
+
+        public static func panic_case_result_unwrap_err_drops_value() throws(RydshiftMirror.Panic) -> () {
+            let succeeded: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = try crate.std_drop_options.succeeded(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("unwrap err value while unwinding")))
+            var live_succeeded: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_succeeded = false
+                let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                let discarded: crate.std_drop_options.Noisy = try succeeded.unwrapErr(crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (124 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                try crate.std_drop_options.Noisy._drop(discarded)
+                if RydshiftMirror.Live.holds(live_succeeded) {
+                    live_succeeded = false
+                    if case .ok(let payload) = succeeded {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                    if case .err(let payload) = succeeded {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_succeeded) {
+                        if case .ok(let payload) = succeeded {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = succeeded {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+        }
+
+        public static func panic_case_result_expect_err_drops_value() throws(RydshiftMirror.Panic) -> () {
+            let succeeded: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = try crate.std_drop_options.succeeded(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("expect err value while unwinding")))
+            var live_succeeded: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_succeeded = false
+                let operand_1: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>> = .`some`(succeeded)
+                let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    try crate.std_drop_options.Noisy._drop(dropped)
+                }
+                let discarded: crate.std_drop_options.Noisy = try operand_1!.expectErr(RydshiftMirror.Str("expected an error"), crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (129 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                try crate.std_drop_options.Noisy._drop(discarded)
+                if RydshiftMirror.Live.holds(live_succeeded) {
+                    live_succeeded = false
+                    if case .ok(let payload) = succeeded {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                    if case .err(let payload) = succeeded {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_succeeded) {
+                        if case .ok(let payload) = succeeded {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = succeeded {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+        }
+
+        public static func panic_case_unwrap_default_panics_making_value() throws(RydshiftMirror.Panic) -> () {
+            let failed: RydshiftMirror.RustResult<crate.std_drop_options.PanickingDefault, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.PanickingDefault, crate.std_drop_options.Noisy>.err(try crate.std_drop_options.Noisy.quiet(RydshiftMirror.Str("error while making default")))
+            var live_failed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_failed = false
+                _ = try crate.std_drop_options.unwrap_default(failed, crate.std_drop_options.impl4.self, RydshiftMirror.NoGlue<crate.std_drop_options.PanickingDefault>.self, crate.std_drop_options.drop_glue_0.self)
+                if RydshiftMirror.Live.holds(live_failed) {
+                    live_failed = false
+                    if case .err(let payload) = failed {
+                        try crate.std_drop_options.Noisy._drop(payload)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_failed) {
+                        if case .err(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func panic_case_unwrap_default_error_drop_panics() throws(RydshiftMirror.Panic) -> () {
+            let failed: RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy> = RydshiftMirror.RustResult<crate.std_drop_options.Noisy, crate.std_drop_options.Noisy>.err(try crate.std_drop_options.Noisy.panicking(RydshiftMirror.Str("unwrap default error panics")))
+            var live_failed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_failed = false
+                let _value: crate.std_drop_options.Noisy = try crate.std_drop_options.unwrap_default(failed, crate.std_drop_options.impl3.self, crate.std_drop_options.drop_glue_0.self, crate.std_drop_options.drop_glue_0.self)
+                var live__value: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    if RydshiftMirror.Live.holds(live__value) {
+                        live__value = false
+                        try crate.std_drop_options.Noisy._drop(_value)
+                    }
+                    if RydshiftMirror.Live.holds(live_failed) {
+                        live_failed = false
+                        if case .ok(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live__value) {
+                            try crate.std_drop_options.Noisy._drop(_value)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_failed) {
+                        if case .ok(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                        if case .err(let payload) = failed {
+                            try crate.std_drop_options.Noisy._drop(payload)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                throw panic_1
+            }
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = crate.std_drop_options.Noisy
+
+            public static func drop(_ value: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () {
+                try crate.std_drop_options.Noisy._drop(value)
+            }
+        }
+    }
+}
+
+extension crate.std_drop_options.Noisy {
+    public static func quiet(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.std_drop_options.Noisy {
+        return crate.std_drop_options.Noisy(name: name, panic: false)
+    }
+
+    public static func panicking(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.std_drop_options.Noisy {
+        return crate.std_drop_options.Noisy(name: name, panic: true)
+    }
+}

@@ -1,0 +1,296 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum custom_try {
+        public struct Outcome<T> {
+            public var _0: RydshiftMirror.RustResult<T, Swift.UInt8>
+
+            public init(_ _0: RydshiftMirror.RustResult<T, Swift.UInt8>) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropT: RydshiftMirror.DropGlue>(_ value: Self, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where DropT.Value == T {
+                if case .ok(let payload) = value._0 {
+                    try DropT.drop(payload)
+                }
+            }
+        }
+
+        public enum impl0<T, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.TryWitness where DropT.Value == T {
+            public typealias Value = crate.custom_try.Outcome<T>
+
+            public typealias Output = T
+
+            public typealias Residual = RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>
+
+            public static func fromResidual(_ residual: Residual) throws(RydshiftMirror.Panic) -> crate.custom_try.Outcome<T> {
+                return try crate.custom_try.impl1<T, DropT>.fromResidual(residual)
+            }
+
+            public static func fromResidual(_ residual: Residual, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.custom_try.Outcome<T> {
+                return try crate.custom_try.impl1<T, DropT>.fromResidual(residual, at: caller)
+            }
+
+            public static func fromOutput(_ output: T) throws(RydshiftMirror.Panic) -> crate.custom_try.Outcome<T> {
+                var live_output: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_output = false
+                    let result: crate.custom_try.Outcome<T> = crate.custom_try.Outcome<T>(RydshiftMirror.RustResult<T, Swift.UInt8>.ok(output))
+                    if RydshiftMirror.Live.holds(live_output) {
+                        live_output = false
+                        try DropT.drop(output)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_output) {
+                            try DropT.drop(output)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+
+            public static func branch(_ this: crate.custom_try.Outcome<T>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<T, RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>> {
+                var holds_part: Swift.Bool = true
+                var live_this: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: RydshiftMirror.RustResult<T, Swift.UInt8> = this._0
+                    block: do {
+                        block_1: do {
+                            if !value.isOk {
+                                break block_1
+                            }
+                            let value_1: T = value.okValue
+                            var live_value_1: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                holds_part = false
+                                live_value_1 = false
+                                let result: RydshiftMirror.RustResult<T, RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>> = RydshiftMirror.RustResult<T, RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>>.ok(value_1)
+                                if RydshiftMirror.Live.holds(live_value_1) {
+                                    live_value_1 = false
+                                    try DropT.drop(value_1)
+                                }
+                                if RydshiftMirror.Live.holds(live_this) {
+                                    live_this = false
+                                    if case .ok(let part1_0_0) = this._0 {
+                                        if RydshiftMirror.Live.holds(holds_part) {
+                                            try DropT.drop(part1_0_0)
+                                        }
+                                    }
+                                }
+                                return result
+                            } catch let panic {
+                                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_value_1) {
+                                        try DropT.drop(value_1)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                                throw panic
+                            }
+                        }
+                        block_2: do {
+                            if !(!value.isOk) {
+                                break block_2
+                            }
+                            let error: Swift.UInt8 = value.errValue
+                            let result_1: RydshiftMirror.RustResult<T, RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>> = RydshiftMirror.RustResult<T, RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>>.err(RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>.err(error))
+                            if RydshiftMirror.Live.holds(live_this) {
+                                live_this = false
+                                if case .ok(let part1_0_0) = this._0 {
+                                    if RydshiftMirror.Live.holds(holds_part) {
+                                        try DropT.drop(part1_0_0)
+                                    }
+                                }
+                            }
+                            return result_1
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_this) {
+                            if case .ok(let part1_0_0) = this._0 {
+                                if RydshiftMirror.Live.holds(holds_part) {
+                                    try DropT.drop(part1_0_0)
+                                }
+                            }
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+            }
+        }
+
+        public enum impl1<T, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.FromResidualWitness where DropT.Value == T {
+            public typealias Value = crate.custom_try.Outcome<T>
+
+            public typealias Residual = RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>
+
+            public static func fromResidual(_ residual: RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.custom_try.Outcome<T> {
+                return try Self.fromResidual(residual)
+            }
+
+            public static func _shim_fromResidual(_ residual: RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>) throws(RydshiftMirror.Panic) -> crate.custom_try.Outcome<T> {
+                return try Self.fromResidual(residual)
+            }
+
+            public static func fromResidual(_ residual: RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>) throws(RydshiftMirror.Panic) -> crate.custom_try.Outcome<T> {
+                let value: RydshiftMirror.RustResult<Swift.Never, Swift.UInt8> = residual
+                block: do {
+                    block_1: do {
+                        if !value.isOk {
+                            break block_1
+                        }
+                        let never: Swift.Never = value.okValue
+                        let _: Swift.Never = never
+                        block_2: do {
+                            RydshiftMirror.Panics.unmatched()
+                        }
+                    }
+                    block_3: do {
+                        if !(!value.isOk) {
+                            break block_3
+                        }
+                        let error: Swift.UInt8 = value.errValue
+                        return crate.custom_try.Outcome<T>(RydshiftMirror.RustResult<T, Swift.UInt8>.err(error))
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public static func add_one(_ value: crate.custom_try.Outcome<Swift.Int32>) throws(RydshiftMirror.Panic) -> crate.custom_try.Outcome<Swift.Int32> {
+            var value_1: Swift.Int32
+            let value_2: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustResult<Swift.Never, Swift.UInt8>> = try crate.custom_try.impl0<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.branch(value)
+            block: do {
+                block_1: do {
+                    if !(!value_2.isOk) {
+                        break block_1
+                    }
+                    let residual: RydshiftMirror.RustResult<Swift.Never, Swift.UInt8> = value_2.errValue
+                    return try crate.custom_try.impl1<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.fromResidual(residual)
+                }
+                block_2: do {
+                    if !value_2.isOk {
+                        break block_2
+                    }
+                    let val: Swift.Int32 = value_2.okValue
+                    value_1 = val
+                    break block
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+            return try crate.custom_try.impl0<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.fromOutput(try RydshiftMirror.Integer<Swift.Int32>.add(value_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/custom_try.rs", line: (34 as Swift.UInt32), column: (26 as Swift.UInt32))))
+        }
+
+        public static func show(_ value: crate.custom_try.Outcome<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+            let value_1: RydshiftMirror.RustResult<Swift.Int32, Swift.UInt8> = value._0
+            block: do {
+                block_1: do {
+                    if !value_1.isOk {
+                        break block_1
+                    }
+                    let value_2: Swift.Int32 = value_1.okValue
+                    do {
+                        var value_3: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(value_2)
+                        let value_4: Swift.Int32 = args._0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_4, formatter)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ok "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_3)
+                    }
+                    return
+                }
+                block_2: do {
+                    if !(!value_1.isOk) {
+                        break block_2
+                    }
+                    let error: Swift.UInt8 = value_1.errValue
+                    do {
+                        var value_5: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(error)
+                        let value_6: Swift.UInt8 = args_2._0
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_6, formatter_1)
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                        value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("err "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_5)
+                    }
+                    return
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func increment_flow(_ value: RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8> {
+            let value_1: RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8> = value
+            if !value_1.isOk {
+                return .err(value_1.errValue)
+            }
+            let inner: Swift.UInt8 = value_1.okValue
+            return RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>.ok(try RydshiftMirror.Integer<Swift.UInt8>.add(inner, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/custom_try.rs", line: (46 as Swift.UInt32), column: (27 as Swift.UInt32))))
+        }
+
+        public static func show_flow(_ value: RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+            let value_1: RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8> = value
+            block: do {
+                block_1: do {
+                    if !value_1.isOk {
+                        break block_1
+                    }
+                    let value_2: Swift.UInt8 = value_1.okValue
+                    do {
+                        var value_3: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_2)
+                        let value_4: Swift.UInt8 = args._0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_4, formatter)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("continue "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_3)
+                    }
+                    return
+                }
+                block_2: do {
+                    if !(!value_1.isOk) {
+                        break block_2
+                    }
+                    let value_5: Swift.UInt8 = value_1.errValue
+                    do {
+                        var value_6: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_5)
+                        let value_7: Swift.UInt8 = args_2._0
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_7, formatter_1)
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                        value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("break "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_6)
+                    }
+                    return
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.custom_try.show(try crate.custom_try.add_one(crate.custom_try.Outcome<Swift.Int32>(RydshiftMirror.RustResult<Swift.Int32, Swift.UInt8>.ok((4 as Swift.Int32)))))
+            try crate.custom_try.show(try crate.custom_try.add_one(crate.custom_try.Outcome<Swift.Int32>(RydshiftMirror.RustResult<Swift.Int32, Swift.UInt8>.err((7 as Swift.UInt8)))))
+            try crate.custom_try.show_flow(try crate.custom_try.increment_flow(RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>.ok((4 as Swift.UInt8))))
+            try crate.custom_try.show_flow(try crate.custom_try.increment_flow(RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>.err((7 as Swift.UInt8))))
+            return
+        }
+    }
+}

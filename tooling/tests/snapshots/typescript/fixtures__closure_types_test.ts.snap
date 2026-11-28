@@ -11,7 +11,7 @@ export function testClosureWithExplicitTypes(): number {
 	const add: {
 		"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (x: number, y: number): number => {
-		return I32.Add.add(x, y, panicSite0);
+		return I32.add(x, y, panicSite0);
 	};
 	return add(1, 2);
 }
@@ -60,10 +60,7 @@ export function testFilterClosure(): undefined {
 		5
 	] satisfies number[];
 	const evens: number[] = Iter.collectVec(Iter.filter(Vec.iter(nums), (n: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(n, 2, panicSite2), 0);
+		return I32.rem(n, 2, panicSite2) === 0;
 	}), void 0, {
 		size: 8,
 		align: 8,

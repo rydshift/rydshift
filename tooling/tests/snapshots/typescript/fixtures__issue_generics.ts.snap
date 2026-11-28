@@ -11,6 +11,7 @@ const panicSite3 = Location.at("fixtures/src/issue_generics.rs", 44, 14);
 const panicSite4 = Location.at("fixtures/src/issue_generics.rs", 52, 5);
 const panicSite5 = Location.at("fixtures/src/issue_generics.rs", 59, 5);
 const panicSite6 = Location.at("fixtures/src/issue_generics.rs", 66, 8);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite7 = Location.at("fixtures/src/issue_generics.rs", 134, 9);
 const panicSite8 = Location.at("fixtures/src/issue_generics.rs", 138, 9);
 const panicSite9 = Location.at("fixtures/src/issue_generics.rs", 157, 42);
@@ -27,19 +28,16 @@ export function fmt(self: Scalar, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Scalar", [self[0]], [I32.Debug]);
 }
 export function eq(self: Scalar, other: Scalar): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Scalar, other: Scalar): Option<OrderingType> {
 	return I32.PartialOrd.partialCmp(self[0], other[0]);
 }
 export function add(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Add.add(self[0], other[0], panicSite0) } satisfies Scalar;
+	return { 0: I32.add(self[0], other[0], panicSite0) } satisfies Scalar;
 }
 export function mul(self: Scalar, other: Scalar): Scalar {
-	return { 0: I32.Mul.mul(self[0], other[0], panicSite1) } satisfies Scalar;
+	return { 0: I32.mul(self[0], other[0], panicSite1) } satisfies Scalar;
 }
 export function fmt2(self: Scalar, formatter: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = formatter;
@@ -72,10 +70,10 @@ export function fmt3(self: Destination, f: Formatter): Result<undefined, FmtErro
 	return Fmt.debugTupleFieldsFinish(f, "Destination", [self[0]], [I32.Debug]);
 }
 export function from(source: SourceA): Destination {
-	return { 0: I32.Add.add(source[0], 10, panicSite2) } satisfies Destination;
+	return { 0: I32.add(source[0], 10, panicSite2) } satisfies Destination;
 }
 export function from2(source: SourceB): Destination {
-	return { 0: I32.Add.add(source[0], 20, panicSite3) } satisfies Destination;
+	return { 0: I32.add(source[0], 20, panicSite3) } satisfies Destination;
 }
 function genericAdd<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: Location) => T;
@@ -338,6 +336,7 @@ function describeRef(value2: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): RustString {
 	const dyn: Dyn<{
 		"name"(arg0: unknown): string;
@@ -350,6 +349,7 @@ function describeRef(value2: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value2);
 	return dyn.vtable.description(dyn.data);
 }
@@ -364,6 +364,7 @@ function describeBox(value2: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): RustString {
 	{
 		let unwound = false;
@@ -379,6 +380,7 @@ function describeBox(value2: Dyn<{
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(value2);
 			return dyn.vtable.description(dyn.data);
 		} catch (thrown) {
@@ -397,7 +399,7 @@ function describeBox(value2: Dyn<{
 function callFunction(function_: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"], value2: number): number {
-	return function_(value2, Location.std().library.fnCall, Location.std().library.fnCall);
+	return function_(value2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 }
 export function new_(value2: number): Scalar {
 	return { 0: value2 } satisfies Scalar;
@@ -452,14 +454,14 @@ type Calculator = {
 };
 const Calculator = {
 	scale: function(self: Calculator, factor: number): number {
-		return I32.Mul.mul(self[0], factor, panicSite7);
+		return I32.mul(self[0], factor, panicSite7);
 	},
 	addPair: function(self: Calculator, parameter: [number, number]): number {
 		let left!: number;
 		let right!: number;
 		const patternValue = parameter;
 		true && (left = patternValue[0], true) && (right = patternValue[1], true);
-		return I32.Add.add(I32.Add.add(self[0], left, panicSite8), right, panicSite8);
+		return I32.add(I32.add(self[0], left, panicSite8), right, panicSite8);
 	}
 };
 type Wrapper<T> = {
@@ -793,7 +795,7 @@ export function main(): undefined {
 	const closure: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (value2: number): number => {
-		return I32.Add.add(I32.Mul.mul(value2, 2, panicSite11), offset, panicSite11);
+		return I32.add(I32.mul(value2, 2, panicSite11), offset, panicSite11);
 	};
 	let v18!: Arguments;
 	const args35: [number] = [callFunction(closure, 3)] satisfies [number];

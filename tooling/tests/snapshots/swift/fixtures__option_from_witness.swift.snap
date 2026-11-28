@@ -1,0 +1,57 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum option_from_witness {
+        public static func convert<Target, Source, Witness2: RydshiftMirror.FromWitness, DropTarget: RydshiftMirror.DropGlue, DropSource: RydshiftMirror.DropGlue>(_ value: Source, _ witness2: Witness2.Type, _ dropTarget: DropTarget.Type, _ dropSource: DropSource.Type) throws(RydshiftMirror.Panic) -> Target where Witness2.Value == Target, Witness2.Source == Source, DropTarget.Value == Target, DropSource.Value == Source {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_value = false
+                let result: Target = try Witness2.from(value, at: RydshiftMirror.Location(file: "fixtures/src/option_from_witness.rs", line: (4 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try DropSource.drop(value)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropSource.drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let number: Swift.Optional<Swift.UInt8> = try crate.option_from_witness.convert((3 as Swift.UInt8), RydshiftMirror.OptionFromValue<Swift.UInt8>.self, RydshiftMirror.NoGlue<Swift.Optional<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            let nested: Swift.Optional<Swift.Optional<Swift.UInt8>> = try crate.option_from_witness.convert(Swift.Optional<Swift.UInt8>.none, RydshiftMirror.OptionFromValue<Swift.Optional<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.Optional<Swift.Optional<Swift.UInt8>>>.self, RydshiftMirror.NoGlue<Swift.Optional<Swift.UInt8>>.self)
+            let text: Swift.Optional<RydshiftMirror.RustString> = try crate.option_from_witness.convert(RydshiftMirror.RustString(RydshiftMirror.Str("held")), RydshiftMirror.OptionFromValue<RydshiftMirror.RustString>.self, RydshiftMirror.NoGlue<Swift.Optional<RydshiftMirror.RustString>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.Optional<Swift.UInt8>>, Swift.Optional<RydshiftMirror.RustString>) = (number, nested, text)
+                let value_1: Swift.Optional<Swift.UInt8> = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_1, formatter)
+                }
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_2: Swift.Optional<Swift.Optional<Swift.UInt8>> = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.Optional<Swift.UInt8>>.Debug<RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.fmt(value_2, formatter_1)
+                }
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_4: Swift.Optional<RydshiftMirror.RustString> = args.2
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_4, formatter_2)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, RydshiftMirror.Argument(called_closure_2)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

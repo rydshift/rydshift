@@ -6,6 +6,7 @@ import { I32, Str, RustString, Fmt, unwinding, Location } from "@rydshift/mirror
 import type { Arguments, Argument } from "@rydshift/mirror";
 import type { Label } from "./math/detail.ts";
 const panicSite0 = Location.at("fixtures/src/program_modules.rs", 74, 13);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite1 = Location.at("fixtures/src/program_modules.rs", 78, 13);
 var SCALECell: {
 	v: number;
@@ -38,7 +39,7 @@ export function map<
 					{
 						let unwound = false;
 						try {
-							v = once(value, panicSite0, Location.std().library.fnOnceCallOnce);
+							v = once(value, panicSite0, Location.stdAt(stdSite0));
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -98,7 +99,7 @@ export function map<
 	}
 }
 export function scale(value: number): number {
-	return I32.Mul.mul(value, SCALE(), panicSite1);
+	return I32.mul(value, SCALE(), panicSite1);
 }
 export function label(value: string): Label {
 	let v!: RustString;

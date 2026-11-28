@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { I64, U32, RustString, Fmt, Cmp, Location } from "@rydshift/mirror";
+import { I64, U32, RustString, Fmt, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
 import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded } from "./shapes/scaling.ts";
@@ -17,7 +17,7 @@ export type Meter = {
 };
 export const Meter = {
 	level: function(self: Meter): Level {
-		if (Cmp.gt(I64.PartialOrd, self.reading, 10n)) {
+		if (self.reading > 10n) {
 			return ({
 				tag: "High",
 				0: I64.sub(self.reading, 10n, panicSite0)
@@ -69,7 +69,7 @@ export const Meter = {
 		return v;
 	},
 	scaled: function(self: Meter): bigint {
-		return I64.Add.add(bounded(I64.Mul.mul(self.reading, FACTOR(), panicSite1)), I64.cast(self.calls, "u32"), panicSite2);
+		return I64.add(bounded(I64.mul(self.reading, FACTOR(), panicSite1)), I64.cast(self.calls, "u32"), panicSite2);
 	},
 	read: function(self: Meter): bigint {
 		self.calls = U32.add(self.calls, 1, panicSite3);

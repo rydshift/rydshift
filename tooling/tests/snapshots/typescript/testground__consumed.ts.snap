@@ -286,7 +286,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_43177();
+					s = closureOf$[crate]_68221();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -446,18 +446,26 @@ function multiplied<P>(names: Loud[], dictionary1: {
 }
 function sums(): undefined {
 	const total: number | bigint = Iter.sum(Iter.fromRecordHybrid(lengths(louds(["ab", "cde"] satisfies string[])), {
-		next: (iterator: MapIter<Loud, number | bigint>) => {
-			return Iter.next(iterator);
-		},
-		sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
-			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
-				return IntegerCrossing.wideHybrid(crossed);
-			}, (crossed2) => {
-				return Option.map(crossed2, (crossed3) => {
-					return IntegerCrossing.wideHybrid(crossed3);
+		...{
+			next: (iterator: MapIter<Loud, number | bigint>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: MapIter<Loud, number | bigint>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
 				});
-			});
-		}
+			}
+		},
+		...{ nextBack: (iterator: MapIter<Loud, number | bigint>) => {
+			return Iter.nextBack(iterator);
+		} },
+		...{ len: (iterator: MapIter<Loud, number | bigint>) => {
+			return IntegerCrossing.wideHybrid(Iter.len(iterator));
+		} }
 	}, (value: MapIter<Loud, number | bigint>): void => {
 		Iter.drop(value);
 	}), Usize);
@@ -3315,10 +3323,10 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 export const impl5 = { consume: (arg0: Loud) => {
 	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
 } };
-const closureOf$[crate]_43177 = (): {
+const closureOf$[crate]_68221 = (): {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:43177", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:68221", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -3337,9 +3345,9 @@ const closureOf$[crate]_43177 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:43177", Island.of<[]>({
+Island.registerClosure("[crate]:68221", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_43177);
+}), closureOf$[crate]_68221);

@@ -1,0 +1,600 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, Mem, some, unwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/function_pointer_containers.rs", 7, 5);
+const panicSite1 = Location.at("fixtures/src/function_pointer_containers.rs", 11, 5);
+const panicSite2 = Location.at("fixtures/src/function_pointer_containers.rs", 15, 5);
+const panicSite3 = Location.at("fixtures/src/function_pointer_containers.rs", 27, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite4 = Location.at("fixtures/src/function_pointer_containers.rs", 44, 13);
+const panicSite5 = Location.at("fixtures/src/function_pointer_containers.rs", 44, 24);
+const panicSite6 = Location.at("fixtures/src/function_pointer_containers.rs", 45, 13);
+const panicSite7 = Location.at("fixtures/src/function_pointer_containers.rs", 45, 24);
+const panicSite8 = Location.at("fixtures/src/function_pointer_containers.rs", 46, 34);
+const panicSite9 = Location.at("fixtures/src/function_pointer_containers.rs", 46, 43);
+const panicSite10 = Location.at("fixtures/src/function_pointer_containers.rs", 47, 13);
+const panicSite11 = Location.at("fixtures/src/function_pointer_containers.rs", 51, 55);
+function doubled(value: number): number {
+	return I32.mul(value, 2, panicSite0);
+}
+function tripled(value: number): number {
+	return I32.add(I32.mul(value, 3, panicSite1), 1, panicSite1);
+}
+function equal<T>(left: T, right: T, dictionary1: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void): boolean {
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					return dictionary1.eq(left, right, panicSite2);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(right);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(right);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(left);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(left);
+				}
+			}
+		}
+	}
+}
+function first<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly clone: (value: T) => T;
+}, dictionary2: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}): Option<T> {
+	return Option.copied(Vec.first(values));
+}
+function returned<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): F {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return function_;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+function applied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
+	return function_(value, panicSite3, Location.stdAt(stdSite0));
+}
+function inVector(): undefined {
+	const function_: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = doubled;
+	const other: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = tripled;
+	const held: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][] = Vec.made([
+		function_,
+		function_,
+		other
+	] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][], {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		name: "fn(i32) -> i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean, boolean] = [
+		Mem.functionAddress(Vec.index(held, 0, panicSite4)) === Mem.functionAddress(Vec.index(held, 1, panicSite5)),
+		Mem.functionAddress(Vec.index(held, 0, panicSite6)) === Mem.functionAddress(Vec.index(held, 2, panicSite7)),
+		Mem.functionAddress(Vec.index(held, 0, panicSite8)) === Mem.functionAddress(Vec.index(held, 1, panicSite9)),
+		Mem.functionAddressNumber(Vec.index(held, 1, panicSite10)) === Mem.functionAddressNumber(function_)
+	] satisfies [boolean, boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number | bigint, boolean, number | bigint] = [
+		IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(held), (each: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): boolean => {
+			return Mem.functionAddress(each) === Mem.functionAddress(function_);
+		}), void 0, panicSite11)),
+		Vec.contains(held, other, {
+			...Mem.FunctionPartialEq,
+			isEq: true
+		}),
+		Option.unwrapOr(Option.map(Iter.position(Vec.iter(held), (each2: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): boolean => {
+			return Mem.functionAddress(each2) === Mem.functionAddress(other);
+		}), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}), 9)
+	] satisfies [number | bigint, boolean, number | bigint];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Usize.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}
+function inOption(): undefined {
+	const function_: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = doubled;
+	const held: Option<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = some(function_);
+	const other: Option<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = some(tripled);
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean] = [
+		{
+			...Option.PartialEq({
+				...Mem.FunctionPartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(held, some(function_)),
+		{
+			...Option.PartialEq({
+				...Mem.FunctionPartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(held, other),
+		{
+			...Option.PartialEq({
+				...Usize.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(Option.map(held, (each: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number | bigint => {
+			return Mem.functionAddressNumber(each);
+		}), some(Mem.functionAddressNumber(function_)))
+	] satisfies [boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+function throughGenerics(): undefined {
+	const function_: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = doubled;
+	const other: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = tripled;
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean] = [
+		equal<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(function_, function_, {
+			...Mem.FunctionPartialEq,
+			isEq: true
+		}),
+		equal<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(function_, other, {
+			...Mem.FunctionPartialEq,
+			isEq: true
+		}),
+		equal<Option<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>>(some(other), some(other), {
+			...Option.PartialEq({
+				...Mem.FunctionPartialEq,
+				isEq: true
+			}),
+			isEq: true
+		})
+	] satisfies [boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const given: Option<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]> = first<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>([function_, other] satisfies {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"][], Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(), Closure.cloneShared<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>());
+	let v2!: Arguments;
+	const args3: [boolean, boolean, number] = [
+		{
+			...Option.PartialEq({
+				...Mem.FunctionPartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(given, some(function_)),
+		Option.isSomeAnd(given, (each: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): boolean => {
+			return Mem.functionAddress(each) === Mem.functionAddress(function_);
+		}),
+		Option.mapOr(given, 0, (each2: {
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]): number => {
+			return each2(5);
+		})
+	] satisfies [boolean, boolean, number];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const back: {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"] = returned<{
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"]>(function_);
+	let v3!: Arguments;
+	const args5: [boolean, boolean, number, number] = [
+		Mem.functionAddress(back) === Mem.functionAddress(function_),
+		Mem.functionAddress(back) === Mem.functionAddress(other),
+		applied<{
+			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		}["call"]>(back, 4),
+		Iter.sum(Vec.iter(Vec.map([3, 4] satisfies number[], back)), I32)
+	] satisfies [boolean, boolean, number, number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], I32.Display.fmt),
+		Fmt.arg(args5[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	return;
+}
+export function main(): undefined {
+	inVector();
+	inOption();
+	throughGenerics();
+	return;
+}
+Island.registerValue("[crate]:3153", doubled);
+Island.registerValue("[crate]:3154", tripled);

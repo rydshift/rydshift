@@ -324,7 +324,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [Bound<number>, Bound<number>] = [Bound.map(start, (value: number): number => {
-		return U8.Mul.mul(value, 10, panicSite0);
+		return U8.mul(value, 10, panicSite0);
 	}), Bound.cloned(Bound.asRef(start), U8.Clone)] satisfies [Bound<number>, Bound<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bound.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Bound.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([

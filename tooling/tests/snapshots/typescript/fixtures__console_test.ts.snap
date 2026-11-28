@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, Cmp, some, ok, Option, Result, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, Option, Result, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/console_test.rs", 23, 28);
 const panicSite1 = Location.at("fixtures/src/console_test.rs", 24, 28);
@@ -119,7 +119,7 @@ export function testPrintlnWithExpressions(): undefined {
 	const x: number = 10;
 	const y: number = 20;
 	let v!: Arguments;
-	const args: [number] = [I32.Add.add(x, y, panicSite0)] satisfies [number];
+	const args: [number] = [I32.add(x, y, panicSite0)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["x + y = ", "\n"], args2, [{
 		arg: 0,
@@ -134,7 +134,7 @@ export function testPrintlnWithExpressions(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [I32.Mul.mul(x, y, panicSite1)] satisfies [number];
+	const args3: [number] = [I32.mul(x, y, panicSite1)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["x * y = ", "\n"], args4, [{
 		arg: 0,
@@ -149,7 +149,7 @@ export function testPrintlnWithExpressions(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const c: boolean = Cmp.gt(I32.PartialOrd, x, y);
+	const c: boolean = x > y;
 	let v6!: string;
 	if (c) {
 		v6 = "x is greater";

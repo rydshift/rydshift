@@ -31,14 +31,20 @@ const panicSite19 = Location.at("tooling/testground/src/layout_generics.rs", 336
 const panicSite20 = Location.at("tooling/testground/src/layout_generics.rs", 337, 49);
 function dropGlue0<V>(value: Option<V>, drop0?: (value: V) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as V);
+		{
+			const dropped = unwrapSome(value) as V;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
 function dropGlue1<K>(value: [K, number], drop0?: (value: K) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped2 = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped2);
+		}
 	}
 }
 function dropGlue2<V>(value: Option<Option<V>>, drop0?: (value: V) => void): void {
@@ -81,15 +87,21 @@ function dropGlue5<
 	for (const entry of value) {
 		let failure2!: unknown;
 		try {
-			if (drop0 !== void 0) {
-				drop0(entry[0]);
+			{
+				const dropped3 = entry[0];
+				if (drop0 !== void 0) {
+					drop0(dropped3);
+				}
 			}
 		} catch (error3) {
 			failure2 = continued(failure2, error3);
 		}
 		try {
-			if (drop1 !== void 0) {
-				drop1(entry[1]);
+			{
+				const dropped4 = entry[1];
+				if (drop1 !== void 0) {
+					drop1(dropped4);
+				}
 			}
 		} catch (error4) {
 			failure2 = continued(failure2, error4);
@@ -101,8 +113,11 @@ function dropGlue5<
 }
 function dropGlue7<K>(value: HashMap<K, undefined, RandomState>, drop0?: (value: K) => void): void {
 	for (const entry of value) {
-		if (drop0 !== void 0) {
-			drop0(entry[0]);
+		{
+			const dropped = entry[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -124,8 +139,11 @@ function dropGlue9<
 	Associated0
 >(value: HashMap<Associated0, number | bigint, RandomState>, drop0?: (value: Associated0) => void): void {
 	for (const entry of value) {
-		if (drop0 !== void 0) {
-			drop0(entry[0]);
+		{
+			const dropped = entry[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -133,8 +151,11 @@ function dropGlue10<
 	Self,
 	Associated0
 >(value: [number | bigint, Associated0], drop0?: (value: Associated0) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[1]);
+	{
+		const dropped = value[1];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue12<
@@ -161,8 +182,11 @@ function dropGlue13<
 }
 function dropGlue14<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -175,6 +199,7 @@ function dropGlue15(value: Option<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value !== null) {
 		Dyn.drop(value);
@@ -192,14 +217,20 @@ function dropGlue16<
 	});
 }
 function dropGlue17<U>(value: [number, U, bigint], drop0?: (value: U) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[1]);
+	{
+		const dropped = value[1];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue18<U>(value: Option<U>, drop0?: (value: U) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as U);
+		{
+			const dropped2 = unwrapSome(value) as U;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
 		}
 	}
 }
@@ -619,7 +650,7 @@ function indexed<K>(keys: K[] | SliceMut<K>, dictionary1: {
 }
 export function distinct<
 	Self,
-	Associated0
+	Associated0 = unknown
 >(self: Self, dictionary1: {
 	readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -772,7 +803,7 @@ export function distinct<
 }
 export function tallied<
 	Self,
-	Associated0
+	Associated0 = unknown
 >(self: Self, dictionary1: {
 	readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -962,7 +993,7 @@ export function tallied<
 }
 export function talliedPositions<
 	Self,
-	Associated0
+	Associated0 = unknown
 >(self: Self, dictionary1: {
 	readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -2320,7 +2351,7 @@ function ranks(): undefined {
 		"call"(arg0: Plain, arg1: {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 		}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
-	}["call"] = pointed$[crate]_122715;
+	}["call"] = pointed$[crate]_164216;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2374,6 +2405,7 @@ export type Wrapped<T> = {
 };
 function identityOf<T>(_value: T, dictionary1: {
 	readonly typeId: string;
+	readonly typeIdOf?: ((value: T) => string) | undefined;
 }, drop0?: (value: T) => void): string {
 	return dictionary1.typeId;
 }
@@ -2459,6 +2491,7 @@ function holdsBoxed<T>(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, layout0: SortLayout, drop0?: (value: T) => void): boolean {
 	const object_: Dyn<{
 		readonly typeId: string;
@@ -2469,6 +2502,7 @@ function holdsBoxed<T>(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = value;
 	const identity = Layouts.identityOf(Layouts.identified(Layouts.laid({
 		size: 8,
@@ -2672,6 +2706,7 @@ function identities(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: 3,
 		layout: {
@@ -2691,7 +2726,8 @@ function identities(): undefined {
 		},
 		vtable: {
 			...vt,
-			Any: vt
+			Any: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	{
@@ -3091,11 +3127,42 @@ function identities(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>> = Result.err(Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["plain"], [], []), panicSite19);
 			}, {
 				literal: "[identity]",
-				formatted: "[identity]"
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
 			}));
 			let live = true;
 			{
@@ -3110,11 +3177,42 @@ function identities(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>> = Result.err(Unwind.catchUnwind((): never => {
 						panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite20);
 					}, {
 						literal: "[identity]",
-						formatted: "[identity]"
+						formatted: "[identity]",
+						literalLayout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						formattedLayout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "alloc::string::String",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}
 					}));
 					let live2 = true;
 					{
@@ -3130,6 +3228,7 @@ function identities(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>> = literal;
 							live2 = false;
 							const iterator: FlattenIter<Option<Dyn<{
@@ -3141,6 +3240,7 @@ function identities(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>>, Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3150,6 +3250,7 @@ function identities(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>> = Iter.flattenInto<Option<Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3159,6 +3260,7 @@ function identities(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>>, Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3168,6 +3270,7 @@ function identities(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>>(Vec.intoIter<Option<Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3177,6 +3280,7 @@ function identities(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>>>([s, formatted] satisfies Option<Dyn<{
 								readonly typeId: string;
 							} & {
@@ -3186,6 +3290,7 @@ function identities(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>>[], dropGlue15), "keeps", Option.iter, { kind: "atMostOne" });
 							{
 								let unwound2 = false;
@@ -3200,6 +3305,7 @@ function identities(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}> = item4;
 										{
 											let unwound = false;
@@ -3340,7 +3446,7 @@ type Holder<T> = {
 export function gather<
 	T,
 	U,
-	Associated0
+	Associated0 = unknown
 >(self: Holder<T>, dictionary2: {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): RustString {
@@ -3421,14 +3527,17 @@ export function gather<
 }
 function gatheredThrough<
 	G,
-	Associated0,
-	Associated1,
-	Associated2
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown
 >(gathered: G, dictionary1: {
-	"gather"<U>(arg0: G, dictionary3: DynBound<Associated2, {
-		readonly Out_drop?: ((value: never) => void) | undefined;
+	"gather"<
+		U,
+		Associated3 = unknown
+	>(arg0: G, dictionary3: DynBound<Associated2, {
+		readonly Out_drop?: ((value: Associated3) => void) | undefined;
 	}, {
-		readonly Out_drop?: ((value: never) => void) | undefined;
+		readonly Out_drop?: ((value: Associated3) => void) | undefined;
 	}>, required0: SortLayout, drop1?: (value: U) => void): RustString;
 	readonly Inner_drop?: ((value: Associated2) => void) | undefined;
 }, dictionary2: DynBound<Associated2, {
@@ -3490,7 +3599,7 @@ function gatheredThrough<
 }
 export function lanes<
 	T,
-	Associated0
+	Associated0 = unknown
 >(self: Holder<T>, N: number | bigint, dictionary1: {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
@@ -3498,23 +3607,24 @@ export function lanes<
 }
 function laned<
 	L,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown
 >(laned2: L, dictionary1: {
-	"lanes"(arg0: L, N: number | bigint, dictionary2: DynBound<Associated1, {
-		readonly Out_drop?: ((value: Associated0) => void) | undefined;
+	"lanes"<Associated3 = unknown>(arg0: L, N: number | bigint, dictionary2: DynBound<Associated2, {
+		readonly Out_drop?: ((value: Associated3) => void) | undefined;
 	}, {
-		readonly Out_drop?: ((value: Associated0) => void) | undefined;
+		readonly Out_drop?: ((value: Associated3) => void) | undefined;
 	}>, required0: SortLayout): number | bigint;
-	readonly Inner_drop?: ((value: Associated1) => void) | undefined;
-}, dictionary2: DynBound<Associated1, {
+	readonly Inner_drop?: ((value: Associated2) => void) | undefined;
+}, dictionary2: DynBound<Associated2, {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 }, {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
-}>, dictionary3: DynBound<Associated1, {
-	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}>, dictionary3: DynBound<Associated2, {
+	readonly Out_drop?: ((value: Associated1) => void) | undefined;
 }, {
-	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+	readonly Out_drop?: ((value: Associated1) => void) | undefined;
 }>, drop0?: (value: L) => void): RustString {
 	let v!: RustString;
 	let v2!: Arguments;
@@ -3566,7 +3676,7 @@ function laned<
 }
 function tabled(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [gather({ 0: 1 } satisfies Holder<number>, impl13<number>(), {
+	const args: [RustString] = [gather<number, number, [number, number, bigint]>({ 0: 1 } satisfies Holder<number>, impl13<number>(), {
 		size: 16,
 		align: 8,
 		copy: true,
@@ -3589,7 +3699,7 @@ function tabled(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [gatheredThrough({ 0: 1 } satisfies Holder<number>, impl15<number>({
+	const args3: [RustString] = [gatheredThrough<Holder<number>, [number, number, bigint], [number, number, bigint], number>({ 0: 1 } satisfies Holder<number>, impl15<number>({
 		size: 2,
 		align: 2,
 		copy: true,
@@ -3612,7 +3722,7 @@ function tabled(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [gatheredThrough({ 0: 2 } satisfies Holder<number>, impl15<number>({
+	const args5: [RustString] = [gatheredThrough<Holder<number>, Option<number>, Option<number>, number>({ 0: 2 } satisfies Holder<number>, impl15<number>({
 		size: 1,
 		align: 1,
 		copy: true,
@@ -3635,7 +3745,7 @@ function tabled(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString, RustString] = [laned({ 0: 1 } satisfies Holder<number>, impl18<number>({
+	const args7: [RustString, RustString] = [laned<Holder<number>, number[], number[], number>({ 0: 1 } satisfies Holder<number>, impl18<number>({
 		size: 2,
 		align: 2,
 		copy: true,
@@ -3643,7 +3753,7 @@ function tabled(): undefined {
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), impl16(3), impl16(5)), laned({ 0: 2 } satisfies Holder<number>, impl18<number>({
+	}), impl16(3), impl16(5)), laned<Holder<number>, [number[], number], [number[], number], number>({ 0: 2 } satisfies Holder<number>, impl18<number>({
 		size: 1,
 		align: 1,
 		copy: true,
@@ -3704,7 +3814,7 @@ export function impl0<K>(dictionary1: {
 }
 export function impl1<
 	T,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: {
 	readonly next: (iterator: T, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: T, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -3930,17 +4040,20 @@ export function impl14<U>(drop0?: (value: U) => void): {
 	return record4;
 }
 export function impl15<T>(layout0: SortLayout, drop0?: (value: T) => void): {
-	"gather"<U>(arg0: Holder<T>, dictionary3: DynBound<T, {
-		readonly Out_drop?: ((value: never) => void) | undefined;
+	"gather"<
+		U,
+		Associated0 = unknown
+	>(arg0: Holder<T>, dictionary3: DynBound<T, {
+		readonly Out_drop?: ((value: Associated0) => void) | undefined;
 	}, {
-		readonly Out_drop?: ((value: never) => void) | undefined;
+		readonly Out_drop?: ((value: Associated0) => void) | undefined;
 	}>, required0: SortLayout, drop1?: (value: U) => void): RustString;
 	readonly Inner_drop?: ((value: T) => void) | undefined;
 } {
 	const record5 = {
 		gather: <
 			U,
-			Associated0
+			Associated0 = unknown
 		>(arg0: Holder<T>, dictionary2: {
 			readonly Out_drop?: ((value: Associated0) => void) | undefined;
 		}, required0: SortLayout, drop1?: (value: U) => void): RustString => {
@@ -3963,25 +4076,25 @@ export function impl17(N: number | bigint): {
 	return record7;
 }
 export function impl18<T>(layout0: SortLayout, drop0?: (value: T) => void): {
-	"lanes"(arg0: Holder<T>, N: number | bigint, dictionary2: DynBound<T, {
-		readonly Out_drop?: ((value: never) => void) | undefined;
+	"lanes"<Associated0 = unknown>(arg0: Holder<T>, N: number | bigint, dictionary2: DynBound<T, {
+		readonly Out_drop?: ((value: Associated0) => void) | undefined;
 	}, {
-		readonly Out_drop?: ((value: never) => void) | undefined;
+		readonly Out_drop?: ((value: Associated0) => void) | undefined;
 	}>, required0: SortLayout): number | bigint;
 	readonly Inner_drop?: ((value: T) => void) | undefined;
 } {
 	const record8 = {
-		lanes: (arg0: Holder<T>, N: number | bigint, dictionary1: {
-			readonly Out_drop?: ((value: never) => void) | undefined;
-		}, required0: SortLayout) => {
-			return lanes<T, never>(arg0, N, dictionary1, Layouts.tabled("[identity]", [layout0, required0]), drop0);
+		lanes: <Associated0 = unknown>(arg0: Holder<T>, N: number | bigint, dictionary1: {
+			readonly Out_drop?: ((value: Associated0) => void) | undefined;
+		}, required0: SortLayout): number | bigint => {
+			return lanes<T, Associated0>(arg0, N, dictionary1, Layouts.tabled("[identity]", [layout0, required0]), drop0);
 		},
 		Inner_drop: drop0
 	};
 	return record8;
 }
-Island.registerValue("[crate]:2831", bySix);
-const pointed$[crate]_122715: {
+Island.registerValue("[crate]:4571", bySix);
+const pointed$[crate]_164216: {
 	"call"(arg0: Plain, arg1: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
@@ -4001,4 +4114,4 @@ const pointed$[crate]_122715: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:122715", pointed$[crate]_122715);
+Island.registerValue("[crate]:164216", pointed$[crate]_164216);

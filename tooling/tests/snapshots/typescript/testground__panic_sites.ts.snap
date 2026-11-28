@@ -68,6 +68,7 @@ function dropGlue0(value: Result<never, Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -242,7 +243,7 @@ export function panicCaseTrackCallerFunctionPointer(): undefined {
 export function panicCaseTrackCallerHeldFunction(): undefined {
 	const called: {
 		"call"(caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$[crate]_156238;
+	}["call"] = pointed$[crate]_199431;
 	trackedLeaf(panicSite10);
 	return;
 }
@@ -253,7 +254,7 @@ export function trackedValue(self: Counter, caller0: Location): undefined {
 export function panicCaseTrackCallerTraitMethodValue(): undefined {
 	const called: {
 		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = pointed$[crate]_156247;
+	}["call"] = pointed$[crate]_199440;
 	trackedValue({} satisfies Counter, panicSite11);
 	return;
 }
@@ -440,14 +441,15 @@ export function panicCaseTrackCallerImplWitness(): undefined {
 export function panicCaseTrackCallerImplTraitObject(): undefined {
 	const vt = impl2;
 	const value: Dyn<{
-		"call"(arg0: unknown): undefined;
+		"call"(arg0: unknown, caller0?: Location): undefined;
 	} & {
 		readonly TrackedImplMethod: {
-			"call"(arg0: unknown): undefined;
+			"call"(arg0: unknown, caller0?: Location): undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {} satisfies TrackedImpl,
 		layout: {
@@ -465,16 +467,17 @@ export function panicCaseTrackCallerImplTraitObject(): undefined {
 		}
 	};
 	const dyn: Dyn<{
-		"call"(arg0: unknown): undefined;
+		"call"(arg0: unknown, caller0?: Location): undefined;
 	} & {
 		readonly TrackedImplMethod: {
-			"call"(arg0: unknown): undefined;
+			"call"(arg0: unknown, caller0?: Location): undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
-	dyn.vtable.call(dyn.data);
+	dyn.vtable.call(dyn.data, void 0);
 	return;
 }
 type TrackedStd = {};
@@ -601,7 +604,7 @@ function intoThroughBound<
 function tryIntoThroughBound<
 	T,
 	U,
-	Associated0
+	Associated0 = unknown
 >(value: U, dictionary2: {
 	readonly tryInto: (value: U, at?: Location) => Result<T, Associated0>;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): Result<T, Associated0> {
@@ -654,7 +657,7 @@ export function panicCaseTrackCallerTryFromThroughInto(): undefined {
 }
 function countThroughBound<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -706,7 +709,7 @@ function countThroughBound<
 }
 function lastThroughBound<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -907,11 +910,42 @@ export function panicCaseHookInfoLocation(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>> = Unwind.catchUnwind((): never => {
 				panicArguments(Fmt.compose(["caught by the hook"], [], []), panicSite42);
 			}, {
 				literal: "[identity]",
-				formatted: "[identity]"
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
 			});
 			{
 				let unwound = false;
@@ -951,8 +985,8 @@ export function panicCaseHookInfoLocation(): undefined {
 export const impl0 = { trackedValue: (arg0: Counter, caller0?: Location) => {
 	return trackedValue(arg0, caller0 ?? panicSite43);
 } };
-export const impl1 = { poll: (arg0: YieldOnce, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl1 = { poll: (arg0: YieldOnce | Ref<YieldOnce>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };
 export const impl2 = { call: (arg0: TrackedImpl, caller0?: Location) => {
 	return call(arg0, caller0 ?? panicSite44);
@@ -972,16 +1006,16 @@ export const impl6 = { from: (arg0: number, caller0?: Location) => {
 export const impl7 = { tryFrom: (arg0: number, caller0?: Location) => {
 	return tryFrom(arg0, caller0 ?? panicSite49);
 } };
-Island.registerValue("[crate]:3778", trackedLeaf);
-const pointed$[crate]_156238: {
+Island.registerValue("[crate]:5555", trackedLeaf);
+const pointed$[crate]_199431: {
 	"call"(caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (callSite: Location, caller0: Location): undefined => {
 	return trackedLeaf(caller0);
 };
-Island.registerValue("[crate]:156238", pointed$[crate]_156238);
-const pointed$[crate]_156247: {
+Island.registerValue("[crate]:199431", pointed$[crate]_199431);
+const pointed$[crate]_199440: {
 	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Counter, callSite: Location, caller0: Location): undefined => {
 	return impl0.trackedValue(argument0, caller0);
 };
-Island.registerValue("[crate]:156247", pointed$[crate]_156247);
+Island.registerValue("[crate]:199440", pointed$[crate]_199440);

@@ -36,8 +36,8 @@ const panicSite28 = Location.at("tooling/testground/src/text_tour.rs", 370, 25);
 const panicSite29 = Location.at("tooling/testground/src/text_tour.rs", 406, 64);
 function extendedBy<
 	I,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(text: RustString, items: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -134,7 +134,7 @@ function extendedBy<
 function extendedTuple<
 	C,
 	I,
-	Associated0
+	Associated0 = unknown
 >(target: C, items: I, dictionary2: {
 	"extend"<
 		Taken,
@@ -2509,7 +2509,7 @@ function methods(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_223310), Str.trimEndMatches("123abc456", (character2: string): boolean => {
+	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_274008), Str.trimEndMatches("123abc456", (character2: string): boolean => {
 		return Char.isAsciiDigit(character2);
 	})] satisfies [string, string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Str.Display.fmt)] satisfies Argument[];
@@ -4541,9 +4541,9 @@ export function main(): undefined {
 	utf8();
 	return;
 }
-const pointed$[crate]_223310: {
+const pointed$[crate]_274008: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:223310", pointed$[crate]_223310);
+Island.registerValue("[crate]:274008", pointed$[crate]_274008);

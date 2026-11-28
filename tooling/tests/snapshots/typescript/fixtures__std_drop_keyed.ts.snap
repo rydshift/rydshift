@@ -157,10 +157,7 @@ export function drop(self: Noisy): undefined {
 	}
 }
 export function eq(self: Noisy, other: Noisy): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.key, other.key);
+	return self.key === other.key;
 }
 export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
 	return some(cmp(self, other));

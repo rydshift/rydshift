@@ -23,8 +23,11 @@ const panicSite15 = Location.at("fixtures/src/program_structures.rs", 339, 14);
 function dropGlue1<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
@@ -48,12 +51,74 @@ function dropGlue0<T>(value: Option<TreeNode<T>>, drop0?: (value: T) => void): v
 		dropGlue1(value, drop0);
 	}
 }
-function dropGlue5(value: Rc<RefCell<FamilyNode>>[]): void {
+function dropGlue3<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue2(value.left, drop0);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	try {
+		dropGlue2(value.right, drop0);
+	} catch (error3) {
+		failure = continued(failure, error3);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue2<T>(value: Option<TreeNode<T>>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		dropGlue3(value, drop0);
+	}
+}
+function dropGlue5<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue4(value.left, drop0);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	try {
+		dropGlue4(value.right, drop0);
+	} catch (error3) {
+		failure = continued(failure, error3);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4<T>(value: Option<TreeNode<T>>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		dropGlue5(value, drop0);
+	}
+}
+function dropGlue9(value: Rc<RefCell<FamilyNode>>[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue2(element);
+		dropGlue6(element);
 	});
 }
-function dropGlue4(value: FamilyNode): void {
+function dropGlue8(value: FamilyNode): void {
 	let failure!: unknown;
 	try {
 		Weak.drop(value.parent);
@@ -61,7 +126,7 @@ function dropGlue4(value: FamilyNode): void {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue5(value.children);
+		dropGlue9(value.children);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -69,17 +134,17 @@ function dropGlue4(value: FamilyNode): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue3(value: RefCell<FamilyNode>): void {
-	dropGlue4(RefCell.intoInner(value));
+function dropGlue7(value: RefCell<FamilyNode>): void {
+	dropGlue8(RefCell.intoInner(value));
 }
-function dropGlue2(value: Rc<RefCell<FamilyNode>>): void {
+function dropGlue6(value: Rc<RefCell<FamilyNode>>): void {
 	if (Rc.drop(value)) {
-		dropGlue3(value.value);
+		dropGlue7(value.value);
 	}
 }
-function dropGlue6(value: Option<Rc<RefCell<FamilyNode>>>): void {
+function dropGlue10(value: Option<Rc<RefCell<FamilyNode>>>): void {
 	if (value !== null) {
-		dropGlue2(value);
+		dropGlue6(value);
 	}
 }
 type ListNode = {
@@ -490,7 +555,7 @@ function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => v
 }
 function height<T>(node: Option<TreeNode<T>>, drop0?: (value: T) => void): number | bigint {
 	return Option.mapOr(node, 0, (node2: TreeNode<T>): number | bigint => {
-		return Usize.Add.add(1, Usize.max(height<T>(Option.asDeref(node2.left), drop0), height<T>(Option.asDeref(node2.right), drop0)), panicSite2);
+		return Usize.add(1, Usize.max(height<T>(Option.asDeref(node2.left), drop0), height<T>(Option.asDeref(node2.right), drop0)), panicSite2);
 	});
 }
 function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void): T {
@@ -510,7 +575,7 @@ function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void):
 				}));
 				const old: Option<TreeNode<T>> = link.v;
 				link.v = value2;
-				dropGlue0(old, drop0);
+				dropGlue2(old, drop0);
 				moved = true;
 				return node2.value;
 			} catch (thrown) {
@@ -518,12 +583,15 @@ function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void):
 				unwinding(thrown, () => {
 					{
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(node2.value);
+							{
+								const dropped2 = node2.value;
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
-						dropGlue0(node2.left, drop0);
-						dropGlue0(node2.right, drop0);
+						dropGlue2(node2.left, drop0);
+						dropGlue2(node2.right, drop0);
 					}
 				});
 				throw thrown;
@@ -531,12 +599,15 @@ function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void):
 				if (!unwound) {
 					{
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(node2.value);
+							{
+								const dropped2 = node2.value;
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
-						dropGlue0(node2.left, drop0);
-						dropGlue0(node2.right, drop0);
+						dropGlue2(node2.left, drop0);
+						dropGlue2(node2.right, drop0);
 					}
 				}
 			}
@@ -612,14 +683,14 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue0(held, drop0);
+							dropGlue4(held, drop0);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live2) {
-							dropGlue0(held, drop0);
+							dropGlue4(held, drop0);
 						}
 					}
 				}
@@ -636,19 +707,19 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 						live3 = false;
 						const old: Option<TreeNode<T>> = link.v;
 						link.v = right;
-						dropGlue0(old, drop0);
+						dropGlue4(old, drop0);
 					} catch (thrown2) {
 						unwound2 = true;
 						unwinding(thrown2, () => {
 							if (live3) {
-								dropGlue0(right, drop0);
+								dropGlue4(right, drop0);
 							}
 						});
 						throw thrown2;
 					} finally {
 						if (!unwound2) {
 							if (live3) {
-								dropGlue0(right, drop0);
+								dropGlue4(right, drop0);
 							}
 						}
 					}
@@ -664,19 +735,19 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 						live4 = false;
 						const old2: Option<TreeNode<T>> = link.v;
 						link.v = left;
-						dropGlue0(old2, drop0);
+						dropGlue4(old2, drop0);
 					} catch (thrown3) {
 						unwound3 = true;
 						unwinding(thrown3, () => {
 							if (live4) {
-								dropGlue0(left, drop0);
+								dropGlue4(left, drop0);
 							}
 						});
 						throw thrown3;
 					} finally {
 						if (!unwound3) {
 							if (live4) {
-								dropGlue0(left, drop0);
+								dropGlue4(left, drop0);
 							}
 						}
 					}
@@ -694,11 +765,11 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 						live5 = false;
 						const old3: Option<TreeNode<T>> = removed.left;
 						removed.left = left2;
-						dropGlue0(old3, drop0);
+						dropGlue4(old3, drop0);
 						live6 = false;
 						const old4: Option<TreeNode<T>> = removed.right;
 						removed.right = right2;
-						dropGlue0(old4, drop0);
+						dropGlue4(old4, drop0);
 						const place5: TreeNode<T> = removed;
 						const value7: T = takeMin<T>(ref(() => {
 							return place5.right;
@@ -714,49 +785,49 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 						const value8: Option<TreeNode<T>> = some(removed);
 						const old6: Option<TreeNode<T>> = link.v;
 						link.v = value8;
-						dropGlue0(old6, drop0);
+						dropGlue4(old6, drop0);
 					} catch (thrown4) {
 						unwound4 = true;
 						unwinding(thrown4, () => {
-							let failure!: unknown;
+							let failure2!: unknown;
 							try {
 								if (live6) {
-									dropGlue0(right2, drop0);
+									dropGlue4(right2, drop0);
 								}
-							} catch (error) {
-								failure = continued(failure, error);
+							} catch (error4) {
+								failure2 = continued(failure2, error4);
 							}
 							try {
 								if (live5) {
-									dropGlue0(left2, drop0);
+									dropGlue4(left2, drop0);
 								}
-							} catch (error2) {
-								failure = continued(failure, error2);
+							} catch (error5) {
+								failure2 = continued(failure2, error5);
 							}
-							if (failure !== void 0) {
-								throw continueUnwinding(failure);
+							if (failure2 !== void 0) {
+								throw continueUnwinding(failure2);
 							}
 						});
 						throw thrown4;
 					} finally {
 						if (!unwound4) {
-							let failure!: unknown;
+							let failure2!: unknown;
 							try {
 								if (live6) {
-									dropGlue0(right2, drop0);
+									dropGlue4(right2, drop0);
 								}
-							} catch (error) {
-								failure = continued(failure, error);
+							} catch (error4) {
+								failure2 = continued(failure2, error4);
 							}
 							try {
 								if (live5) {
-									dropGlue0(left2, drop0);
+									dropGlue4(left2, drop0);
 								}
-							} catch (error2) {
-								failure = continued(failure, error2);
+							} catch (error5) {
+								failure2 = continued(failure2, error5);
 							}
-							if (failure !== void 0) {
-								throw continueUnwinding(failure);
+							if (failure2 !== void 0) {
+								throw continueUnwinding(failure2);
 							}
 						}
 					}
@@ -770,14 +841,14 @@ function removeNode<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 			unwound5 = true;
 			unwinding(thrown5, () => {
 				if (live) {
-					dropGlue1(removed, drop0);
+					dropGlue5(removed, drop0);
 				}
 			});
 			throw thrown5;
 		} finally {
 			if (!unwound5) {
 				if (live) {
-					dropGlue1(removed, drop0);
+					dropGlue5(removed, drop0);
 				}
 			}
 		}
@@ -932,14 +1003,14 @@ function addChild(parent: Rc<RefCell<FamilyNode>>, child: Rc<RefCell<FamilyNode>
 			unwound4 = true;
 			unwinding(thrown4, () => {
 				if (live) {
-					dropGlue2(child);
+					dropGlue6(child);
 				}
 			});
 			throw thrown4;
 		} finally {
 			if (!unwound4) {
 				if (live) {
-					dropGlue2(child);
+					dropGlue6(child);
 				}
 			}
 		}
@@ -1010,10 +1081,10 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): RustString[] {
 										try {
 											if (old !== null) {
 												if (!moved) {
-													dropGlue2(old);
+													dropGlue6(old);
 												}
 											} else {
-												dropGlue6(old);
+												dropGlue10(old);
 											}
 										} catch (thrown2) {
 											unwound2 = true;
@@ -1046,12 +1117,12 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): RustString[] {
 						} catch (thrown4) {
 							unwound4 = true;
 							unwinding(thrown4, () => {
-								dropGlue2(node);
+								dropGlue6(node);
 							});
 							throw thrown4;
 						} finally {
 							if (!unwound4) {
-								dropGlue2(node);
+								dropGlue6(node);
 							}
 						}
 					}
@@ -1065,10 +1136,10 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): RustString[] {
 			unwinding(thrown5, () => {
 				if (current !== null) {
 					if (!moved) {
-						dropGlue2(current);
+						dropGlue6(current);
 					}
 				} else {
-					dropGlue6(current);
+					dropGlue10(current);
 				}
 			});
 			throw thrown5;
@@ -1076,10 +1147,10 @@ function pathToRoot(start: Rc<RefCell<FamilyNode>>): RustString[] {
 			if (!unwound5) {
 				if (current !== null) {
 					if (!moved) {
-						dropGlue2(current);
+						dropGlue6(current);
 					}
 				} else {
-					dropGlue6(current);
+					dropGlue10(current);
 				}
 			}
 		}
@@ -1130,12 +1201,12 @@ function siblingCount(node: Rc<RefCell<FamilyNode>>): number | bigint {
 							} catch (thrown2) {
 								unwound2 = true;
 								unwinding(thrown2, () => {
-									dropGlue2(parent);
+									dropGlue6(parent);
 								});
 								throw thrown2;
 							} finally {
 								if (!unwound2) {
-									dropGlue2(parent);
+									dropGlue6(parent);
 								}
 							}
 						}
@@ -1145,14 +1216,14 @@ function siblingCount(node: Rc<RefCell<FamilyNode>>): number | bigint {
 					unwound3 = true;
 					unwinding(thrown3, () => {
 						if (live) {
-							dropGlue6(held);
+							dropGlue10(held);
 						}
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
 						if (live) {
-							dropGlue6(held);
+							dropGlue10(held);
 						}
 					}
 				}
@@ -1689,7 +1760,7 @@ export function main(): undefined {
 												let failure!: unknown;
 												try {
 													if (tmp2 !== void 0) {
-														dropGlue2(tmp2);
+														dropGlue6(tmp2);
 													}
 												} catch (error) {
 													failure = continued(failure, error);
@@ -1711,7 +1782,7 @@ export function main(): undefined {
 												let failure!: unknown;
 												try {
 													if (tmp2 !== void 0) {
-														dropGlue2(tmp2);
+														dropGlue6(tmp2);
 													}
 												} catch (error) {
 													failure = continued(failure, error);
@@ -1730,7 +1801,7 @@ export function main(): undefined {
 										}
 									}
 									live = false;
-									dropGlue2(left);
+									dropGlue6(left);
 									let tmp3!: BorrowRef<FamilyNode> | undefined;
 									let tmp4!: Option<Rc<RefCell<FamilyNode>>> | undefined;
 									{
@@ -1775,7 +1846,7 @@ export function main(): undefined {
 												let failure2!: unknown;
 												try {
 													if (tmp4 !== void 0) {
-														dropGlue6(tmp4);
+														dropGlue10(tmp4);
 													}
 												} catch (error3) {
 													failure2 = continued(failure2, error3);
@@ -1797,7 +1868,7 @@ export function main(): undefined {
 												let failure2!: unknown;
 												try {
 													if (tmp4 !== void 0) {
-														dropGlue6(tmp4);
+														dropGlue10(tmp4);
 													}
 												} catch (error3) {
 													failure2 = continued(failure2, error3);
@@ -1819,24 +1890,24 @@ export function main(): undefined {
 								} catch (thrown3) {
 									unwound3 = true;
 									unwinding(thrown3, () => {
-										dropGlue2(leaf);
+										dropGlue6(leaf);
 									});
 									throw thrown3;
 								} finally {
 									if (!unwound3) {
-										dropGlue2(leaf);
+										dropGlue6(leaf);
 									}
 								}
 							}
 						} catch (thrown4) {
 							unwound4 = true;
 							unwinding(thrown4, () => {
-								dropGlue2(right);
+								dropGlue6(right);
 							});
 							throw thrown4;
 						} finally {
 							if (!unwound4) {
-								dropGlue2(right);
+								dropGlue6(right);
 							}
 						}
 					}
@@ -1844,14 +1915,14 @@ export function main(): undefined {
 					unwound5 = true;
 					unwinding(thrown5, () => {
 						if (live) {
-							dropGlue2(left);
+							dropGlue6(left);
 						}
 					});
 					throw thrown5;
 				} finally {
 					if (!unwound5) {
 						if (live) {
-							dropGlue2(left);
+							dropGlue6(left);
 						}
 					}
 				}
@@ -1859,12 +1930,12 @@ export function main(): undefined {
 		} catch (thrown6) {
 			unwound6 = true;
 			unwinding(thrown6, () => {
-				dropGlue2(root);
+				dropGlue6(root);
 			});
 			throw thrown6;
 		} finally {
 			if (!unwound6) {
-				dropGlue2(root);
+				dropGlue6(root);
 			}
 		}
 	}

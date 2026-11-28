@@ -84,11 +84,19 @@ function dropGlue0<
 	Associated0
 >(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	} else if (drop1 !== void 0) {
-		drop1(value.error);
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
 	}
 }
 function dropGlue1<
@@ -96,11 +104,19 @@ function dropGlue1<
 	Associated0
 >(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	} else if (drop1 !== void 0) {
-		drop1(value.error);
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
 	}
 }
 type Ticket = {
@@ -294,7 +310,7 @@ function intoWide<T>(value: T, dictionary1: {
 }
 function checkedBy<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: number, dictionary1: {
 	readonly tryFrom: (value: number, at?: Location) => Result<T, Associated0>;
 }, dictionary2: {
@@ -348,7 +364,7 @@ function checkedBy<
 }
 function narrowedBy<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: number, dictionary1: {
 	readonly tryFrom: (value: number, at?: Location) => Result<T, Associated0>;
 }, dictionary2: {
@@ -402,7 +418,7 @@ function narrowedBy<
 }
 function parsedBy<
 	T,
-	Associated0
+	Associated0 = unknown
 >(text: string, dictionary1: {
 	readonly fromStr: (value: string) => Result<T, Associated0>;
 } & {
@@ -418,8 +434,11 @@ function parsedBy<
 			unwound = true;
 			unwinding(thrown, () => {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			});
@@ -427,8 +446,11 @@ function parsedBy<
 		} finally {
 			if (!unwound) {
 				if (!operand.ok) {
-					if (dictionary1.Err_drop !== void 0) {
-						dictionary1.Err_drop(operand.error);
+					{
+						const dropped = operand.error;
+						if (dictionary1.Err_drop !== void 0) {
+							dictionary1.Err_drop(dropped);
+						}
 					}
 				}
 			}

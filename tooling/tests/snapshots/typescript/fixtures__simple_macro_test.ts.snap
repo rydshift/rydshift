@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Location } from "@rydshift/mirror";
+import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/simple_macro_test.rs", 2, 5);
 const panicSite1 = Location.at("fixtures/src/simple_macro_test.rs", 6, 5);
@@ -10,6 +10,7 @@ const panicSite2 = Location.at("fixtures/src/simple_macro_test.rs", 11, 10);
 const panicSite3 = Location.at("fixtures/src/simple_macro_test.rs", 15, 5);
 export function panicCasePanicMacro(): undefined {
 	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
+	return Never.unreachable();
 }
 export function testAssert(): undefined {
 	if (!true) {
@@ -19,7 +20,7 @@ export function testAssert(): undefined {
 }
 export function testDbg(): number {
 	const x: number = 5;
-	let patternValue: number = I32.Mul.mul(x, 2, panicSite2);
+	let patternValue: number = I32.mul(x, 2, panicSite2);
 	let matched: boolean = false;
 	let tmp!: number;
 	if (!matched && (tmp = patternValue, true)) {
@@ -45,6 +46,7 @@ export function testDbg(): number {
 }
 export function panicCaseUnreachableMacro(): undefined {
 	panicLiteral("internal error: entered unreachable code", panicSite3);
+	return Never.unreachable();
 }
 export function main(): undefined {
 	testAssert();

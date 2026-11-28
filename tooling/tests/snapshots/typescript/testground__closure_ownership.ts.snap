@@ -2529,6 +2529,6 @@ export function panicCaseTupleClonePanics(): undefined {
 		}
 	}
 }
-export const impl0 = { poll: (arg0: Yield, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl0 = { poll: (arg0: Yield | Ref<Yield>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Str, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/refcell_guards.rs", 12, 29);
 const panicSite1 = Location.at("fixtures/src/refcell_guards.rs", 13, 5);
@@ -91,7 +91,7 @@ function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 			try {
 				const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite3);
 				tmp = t;
-				v = Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(t.v)), limit);
+				v = IntegerCrossing.wideHybrid(Vec.len(t.v)) < limit;
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -140,7 +140,7 @@ function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 				try {
 					const t3: BorrowRefMut<number[]> = RefCell.borrowMut(values, panicSite5);
 					tmp3 = t3;
-					Vec.push(t3.v, I32.Mul.mul(next, 2, panicSite6));
+					Vec.push(t3.v, I32.mul(next, 2, panicSite6));
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
@@ -254,10 +254,7 @@ function firstEven(values: RefCell<number[]>): Option<number> {
 			const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite10);
 			tmp = t;
 			let patternValue: Option<number> = Iter.find(Vec.iter(t.v), (value: number): boolean => {
-				return {
-					...I32.PartialEq,
-					isEq: true
-				}.eq(I32.rem(value, 2, panicSite11), 0);
+				return I32.rem(value, 2, panicSite11) === 0;
 			});
 			if (true && patternValue !== null && (found = patternValue, true)) {
 				return some(found);

@@ -24,8 +24,11 @@ const panicSite4 = Location.at("tooling/testground/dependent/src/reached.rs", 27
 const panicSite5 = Location.at("tooling/testground/dependent/src/reached.rs", 279, 25);
 const panicSite6 = Location.at("tooling/testground/dependent/src/reached.rs", 73, 5);
 function dropGlue0<T>(value: [T, string], drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
@@ -39,8 +42,11 @@ function dropGlue3<
 	I,
 	Associated0
 >(value: [Associated0, boolean], drop0?: (value: Associated0) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue2<
@@ -56,8 +62,11 @@ function dropGlue6<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped3 = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped3);
+			}
 		}
 	}
 }
@@ -75,8 +84,11 @@ function dropGlue4<
 >(value: Peeking<I, Associated0>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.inner);
+		{
+			const dropped2 = value.inner;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
@@ -95,8 +107,11 @@ function dropGlue7<T>(value: [T, {
 }["call"]], drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value[0]);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
@@ -111,8 +126,11 @@ function dropGlue7<T>(value: [T, {
 	}
 }
 function dropGlue8<T>(value: [T, number], drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped3 = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped3);
+		}
 	}
 }
 function dropGlue9<T>(value: [T, {
@@ -126,16 +144,17 @@ function dropGlue10(value: Loud): void {
 	drop(value);
 }
 function dropGlue11(value: Dyn<{
-	"describe"(arg0: unknown): string;
-	"shout"(arg0: unknown): string;
+	"describe"(arg0: unknown, caller0?: Location): string;
+	"shout"(arg0: unknown, caller0?: Location): string;
 } & {
 	readonly Describe: {
-		"describe"(arg0: unknown): string;
-		"shout"(arg0: unknown): string;
+		"describe"(arg0: unknown, caller0?: Location): string;
+		"shout"(arg0: unknown, caller0?: Location): string;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -363,7 +382,7 @@ function rankedMarked<T>(items: T[], dictionary1: {
 }
 function withMore<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -704,8 +723,11 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 								unwinding(thrown4, () => {
 									{
 										if (!moved) {
-											if (drop0 !== void 0) {
-												drop0(parameter2[0]);
+											{
+												const dropped2 = parameter2[0];
+												if (drop0 !== void 0) {
+													drop0(dropped2);
+												}
 											}
 										}
 										if (!moved2) {
@@ -718,8 +740,11 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 								if (!unwound4) {
 									{
 										if (!moved) {
-											if (drop0 !== void 0) {
-												drop0(parameter2[0]);
+											{
+												const dropped2 = parameter2[0];
+												if (drop0 !== void 0) {
+													drop0(dropped2);
+												}
 											}
 										}
 										if (!moved2) {
@@ -1678,7 +1703,7 @@ function forms(): undefined {
 		}),
 		Iter.sum(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
-		} }), pointed$[crate]_1029), U32),
+		} }), pointed$[crate]_1117), U32),
 		Iter.last(Iter.fromRecordHybrid({ 0: 2 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
 		} }), void 0, panicSite2)
@@ -1731,40 +1756,43 @@ function forms(): undefined {
 	print(v6);
 	const s8: unknown = Vec.new() satisfies unknown;
 	const held2: Dyn<{
-		"describe"(arg0: unknown): string;
-		"shout"(arg0: unknown): string;
+		"describe"(arg0: unknown, caller0?: Location): string;
+		"shout"(arg0: unknown, caller0?: Location): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown): string;
-			"shout"(arg0: unknown): string;
+			"describe"(arg0: unknown, caller0?: Location): string;
+			"shout"(arg0: unknown, caller0?: Location): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = boxedNamed("bo");
 	let s6!: Dyn<{
-		"describe"(arg0: unknown): string;
-		"shout"(arg0: unknown): string;
+		"describe"(arg0: unknown, caller0?: Location): string;
+		"shout"(arg0: unknown, caller0?: Location): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown): string;
-			"shout"(arg0: unknown): string;
+			"describe"(arg0: unknown, caller0?: Location): string;
+			"shout"(arg0: unknown, caller0?: Location): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let s7!: Dyn<{
-		"describe"(arg0: unknown): string;
-		"shout"(arg0: unknown): string;
+		"describe"(arg0: unknown, caller0?: Location): string;
+		"shout"(arg0: unknown, caller0?: Location): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown): string;
-			"shout"(arg0: unknown): string;
+			"describe"(arg0: unknown, caller0?: Location): string;
+			"shout"(arg0: unknown, caller0?: Location): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live2 = true;
 	{
@@ -1772,16 +1800,17 @@ function forms(): undefined {
 		try {
 			const vt = impl1;
 			const held: Dyn<{
-				"describe"(arg0: unknown): string;
-				"shout"(arg0: unknown): string;
+				"describe"(arg0: unknown, caller0?: Location): string;
+				"shout"(arg0: unknown, caller0?: Location): string;
 			} & {
 				readonly Describe: {
-					"describe"(arg0: unknown): string;
-					"shout"(arg0: unknown): string;
+					"describe"(arg0: unknown, caller0?: Location): string;
+					"shout"(arg0: unknown, caller0?: Location): string;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: {} satisfies Plain,
 				layout: {
@@ -1799,16 +1828,17 @@ function forms(): undefined {
 				}
 			};
 			let s5!: Dyn<{
-				"describe"(arg0: unknown): string;
-				"shout"(arg0: unknown): string;
+				"describe"(arg0: unknown, caller0?: Location): string;
+				"shout"(arg0: unknown, caller0?: Location): string;
 			} & {
 				readonly Describe: {
-					"describe"(arg0: unknown): string;
-					"shout"(arg0: unknown): string;
+					"describe"(arg0: unknown, caller0?: Location): string;
+					"shout"(arg0: unknown, caller0?: Location): string;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live = true;
 			{
@@ -1868,31 +1898,33 @@ function forms(): undefined {
 		}
 	}
 	const described: Dyn<{
-		"describe"(arg0: unknown): string;
-		"shout"(arg0: unknown): string;
+		"describe"(arg0: unknown, caller0?: Location): string;
+		"shout"(arg0: unknown, caller0?: Location): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown): string;
-			"shout"(arg0: unknown): string;
+			"describe"(arg0: unknown, caller0?: Location): string;
+			"shout"(arg0: unknown, caller0?: Location): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([
 		held2,
 		s6,
 		s7
 	] satisfies Dyn<{
-		"describe"(arg0: unknown): string;
-		"shout"(arg0: unknown): string;
+		"describe"(arg0: unknown, caller0?: Location): string;
+		"shout"(arg0: unknown, caller0?: Location): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown): string;
-			"shout"(arg0: unknown): string;
+			"describe"(arg0: unknown, caller0?: Location): string;
+			"shout"(arg0: unknown, caller0?: Location): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1913,44 +1945,47 @@ function forms(): undefined {
 		try {
 			loop2: for (const item2 of described) {
 				const item3: Dyn<{
-					"describe"(arg0: unknown): string;
-					"shout"(arg0: unknown): string;
+					"describe"(arg0: unknown, caller0?: Location): string;
+					"shout"(arg0: unknown, caller0?: Location): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown): string;
-						"shout"(arg0: unknown): string;
+						"describe"(arg0: unknown, caller0?: Location): string;
+						"shout"(arg0: unknown, caller0?: Location): string;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = item2;
 				let v7!: Arguments;
 				const dyn: Dyn<{
-					"describe"(arg0: unknown): string;
-					"shout"(arg0: unknown): string;
+					"describe"(arg0: unknown, caller0?: Location): string;
+					"shout"(arg0: unknown, caller0?: Location): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown): string;
-						"shout"(arg0: unknown): string;
+						"describe"(arg0: unknown, caller0?: Location): string;
+						"shout"(arg0: unknown, caller0?: Location): string;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item3);
-				const s9: string = dyn.vtable.describe(dyn.data);
+				const s9: string = dyn.vtable.describe(dyn.data, void 0);
 				const dyn2: Dyn<{
-					"describe"(arg0: unknown): string;
-					"shout"(arg0: unknown): string;
+					"describe"(arg0: unknown, caller0?: Location): string;
+					"shout"(arg0: unknown, caller0?: Location): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown): string;
-						"shout"(arg0: unknown): string;
+						"describe"(arg0: unknown, caller0?: Location): string;
+						"shout"(arg0: unknown, caller0?: Location): string;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item3);
-				const args13: [string, string] = [s9, dyn2.vtable.shout(dyn2.data)] satisfies [string, string];
+				const args13: [string, string] = [s9, dyn2.vtable.shout(dyn2.data, void 0)] satisfies [string, string];
 				const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
 				v7 = Fmt.compose([
 					"",
@@ -2671,7 +2706,7 @@ function layouts(): undefined {
 							"fig",
 							"pear",
 							"apple"
-						] satisfies string[], pointed$[crate]_1492), Str.Ord, Str.PartialOrd, {
+						] satisfies string[], pointed$[crate]_1580), Str.Ord, Str.PartialOrd, {
 							...Str.PartialEq,
 							isEq: true
 						}, Str.Clone, Str.Debug, {
@@ -2981,15 +3016,15 @@ export const impl8 = { cmp: (arg0: Shown, arg1: Shown) => {
 export const impl9 = { untrackedName: (arg0: Tracked, caller0?: Location) => {
 	return untrackedName(arg0, caller0 ?? panicSite6);
 } };
-const pointed$[crate]_1029: {
+const pointed$[crate]_1117: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("[crate]:1029", pointed$[crate]_1029);
-const pointed$[crate]_1492: {
+Island.registerValue("[crate]:1117", pointed$[crate]_1117);
+const pointed$[crate]_1580: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };
-Island.registerValue("[crate]:1492", pointed$[crate]_1492);
+Island.registerValue("[crate]:1580", pointed$[crate]_1580);

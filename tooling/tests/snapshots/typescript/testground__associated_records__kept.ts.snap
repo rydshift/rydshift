@@ -1,0 +1,1066 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Destructor, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/associated_records/kept.rs", 73, 31);
+const panicSite1 = Location.at("tooling/testground/src/associated_records/kept.rs", 92, 38);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+function dropGlue1<V>(value: V[], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue0<V>(value: Noisy<V[]>, drop0?: (value: V) => void): void {
+	let failure!: unknown;
+	try {
+		drop(value, value[Destructor.RECORDS][0], (value: V[]): void => {
+			dropGlue1(value, drop0);
+		});
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue1(value.part, drop0);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue2<V>(value: Signal<V[]>, drop0?: (value: V) => void): void {
+	let failure!: unknown;
+	try {
+		drop_2(value, value[Destructor.RECORDS][0], (value: V[]): void => {
+			dropGlue1(value, drop0);
+		});
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		if (value.tag === "Loud") {
+			dropGlue1(value[0], drop0);
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3<
+	S,
+	Associated0
+>(value: Noisy<Associated0>, drop0?: (value: Associated0) => void): void {
+	let failure!: unknown;
+	try {
+		drop(value, value[Destructor.RECORDS][0], drop0);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped = value.part;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4<
+	S,
+	Associated0
+>(value: Holder<Associated0>, drop0?: (value: Associated0) => void): void {
+	dropGlue3(value.inner, drop0);
+}
+function dropGlue5<
+	S,
+	Associated0
+>(value: Signal<Associated0>, drop0?: (value: Associated0) => void): void {
+	let failure2!: unknown;
+	try {
+		drop_2(value, value[Destructor.RECORDS][0], drop0);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		if (value.tag === "Loud") {
+			{
+				const dropped2 = value[0];
+				if (drop0 !== void 0) {
+					drop0(dropped2);
+				}
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+type Noisy<P> = {
+	part: P;
+	count: number;
+	readonly [Destructor.RECORDS]: [{
+		"fmt"(value: P, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}];
+};
+export function drop<P>(self: Noisy<P>, dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): undefined {
+	const value: number = U8.wrappingAdd(self.count, 100);
+	self.count = value;
+	let v!: Arguments;
+	const args: [P, number] = [self.part, self.count] satisfies [P, number];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop noisy ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+type Holder<P> = {
+	inner: Noisy<P>;
+	label: string;
+};
+type Signal<P> = {
+	readonly tag: "Loud";
+	0: P;
+	readonly [Destructor.RECORDS]: [{
+		"fmt"(value: P, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}];
+} | {
+	readonly tag: "Quiet";
+	readonly [Destructor.RECORDS]: [{
+		"fmt"(value: P, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}];
+};
+export function drop_2<P>(self: Signal<P>, dictionary1: {
+	"fmt"(value: P, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: P) => void): undefined {
+	let matched: boolean = false;
+	let part!: P | Ref<P>;
+	if (!matched && true && self.tag === "Loud" && (part = fieldRef(self, 0), true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [P | Ref<P>] = [part] satisfies [P | Ref<P>];
+		const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(dictionary1).fmt)] satisfies Argument[];
+		v = Fmt.compose(["drop loud ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+	if (!matched && true && self.tag === "Quiet") {
+		matched = true;
+		print(Fmt.compose(["drop quiet\n"], [], []));
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+type Bell<V> = {
+	0: V;
+	1: number;
+};
+export function fmt<V>(self: Bell<V>, f: Formatter, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Bell", [self[0], self[1]], [dictionary1, U8.Debug]);
+}
+export function noisy<V>(self: Bell<V>, count: number, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: V) => void): Noisy<V[]> {
+	const held2: V = dictionary2.clone(self[0], panicSite0);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = IntegerCrossing.narrowHybrid(Usize.cast(self[1], "u8"));
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held2);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held2);
+					}
+				}
+			}
+		}
+	}
+	return {
+		part: Vec.made(Vec.fromElem(held2, s, dictionary2, drop0), layout0),
+		count,
+		[Destructor.RECORDS]: [Vec.Debug(dictionary1)]
+	} satisfies Noisy<V[]>;
+}
+export function quieted<V>(self: Bell<V>, noisy2: Noisy<V[]>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): number {
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [V[]] = [noisy2.part] satisfies [V[]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(dictionary1).fmt)] satisfies Argument[];
+			v = Fmt.compose(["quieting ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return noisy2.count;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(noisy2, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(noisy2, drop0);
+			}
+		}
+	}
+}
+export function held<V>(self: Bell<V>, label: string, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: V) => void): Holder<V[]> {
+	return {
+		inner: noisy<V>(self, self[1], dictionary1, dictionary2, layout0, drop0),
+		label
+	} satisfies Holder<V[]>;
+}
+export function signal<V>(self: Bell<V>, loud: boolean, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: V) => void): Signal<V[]> {
+	if (loud) {
+		return ({
+			tag: "Loud",
+			0: Vec.made([dictionary2.clone(self[0], panicSite1)] satisfies V[], layout0),
+			[Destructor.RECORDS]: [Vec.Debug(dictionary1)]
+		} satisfies Signal<V[]>) as Signal<V[]>;
+	} else {
+		return ({
+			tag: "Quiet",
+			[Destructor.RECORDS]: [Vec.Debug(dictionary1)]
+		} satisfies Signal<V[]>) as Signal<V[]>;
+	}
+}
+export function heard<V>(self: Bell<V>, signal2: Signal<V[]>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): boolean {
+	{
+		let unwound = false;
+		try {
+			let matched: boolean = false;
+			if (!matched && true && signal2.tag === "Loud" && true) {
+				matched = true;
+				return true;
+			}
+			if (!matched && true) {
+				matched = true;
+				return false;
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue2(signal2, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue2(signal2, drop0);
+			}
+		}
+	}
+}
+type Ringer = {
+	0: number;
+};
+export function sound<V>(self: Ringer, value: V, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): Bell<V> {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held2: V = value;
+			let s!: number;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = self[0];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+			return {
+				0: held2,
+				1: s
+			} satisfies Bell<V>;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function sounds<
+	S,
+	Associated0 extends TypeLambda = TypeLambda,
+	Associated1 extends TypeLambda = TypeLambda
+>(sounder: S, dictionary1: {
+	"sound"<V>(arg0: S, arg1: V, dictionary3: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary4: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop1?: (value: V) => void): Applied<Associated1, [V]>;
+	readonly sound_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, required0: SortLayout | undefined) => DynBound<Applied<Associated1, [V]>, {
+		"noisy"(arg0: Applied<Associated1, [V]>, arg1: number): Noisy<Applied<Associated0, [V]>>;
+		"quieted"(arg0: Applied<Associated1, [V]>, arg1: Noisy<Applied<Associated0, [V]>>): number;
+		"held"(arg0: Applied<Associated1, [V]>, arg1: string): Holder<Applied<Associated0, [V]>>;
+		"signal"(arg0: Applied<Associated1, [V]>, arg1: boolean): Signal<Applied<Associated0, [V]>>;
+		"heard"(arg0: Applied<Associated1, [V]>, arg1: Signal<Applied<Associated0, [V]>>): boolean;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+		} & {
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	}, {
+		"noisy"(arg0: Applied<Associated1, [V]>, arg1: number): Noisy<Applied<Associated0, [V]>>;
+		"quieted"(arg0: Applied<Associated1, [V]>, arg1: Noisy<Applied<Associated0, [V]>>): number;
+		"held"(arg0: Applied<Associated1, [V]>, arg1: string): Holder<Applied<Associated0, [V]>>;
+		"signal"(arg0: Applied<Associated1, [V]>, arg1: boolean): Signal<Applied<Associated0, [V]>>;
+		"heard"(arg0: Applied<Associated1, [V]>, arg1: Signal<Applied<Associated0, [V]>>): boolean;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+		} & {
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	}>;
+}, drop0?: (value: S) => void): RustString {
+	const bell: Applied<Associated1, [string]> = dictionary1.sound(sounder, "x", Char.Debug, Char.Clone);
+	const noisy2: Noisy<Applied<Associated0, [string]>> = dictionary1.sound_0(Char.Debug, Char.Clone, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		name: "char",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).noisy(bell, 3);
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			let v!: Arguments;
+			const args: [Applied<Associated0, [string]>, number] = [noisy2.part, noisy2.count] satisfies [Applied<Associated0, [string]>, number];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.sound_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_0.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"noisy ",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			dropGlue3(noisy2);
+			const count: number = dictionary1.sound_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).quieted(bell, dictionary1.sound_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).noisy(bell, 4));
+			const held2: Holder<Applied<Associated0, [string]>> = dictionary1.sound_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).held(bell, "held");
+			let live2 = true;
+			{
+				let unwound4 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [string, Applied<Associated0, [string]>] = [held2.label, held2.inner.part] satisfies [string, Applied<Associated0, [string]>];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], dictionary1.sound_0(Char.Debug, Char.Clone, {
+						size: 4,
+						align: 4,
+						niche: {
+							offset: 0,
+							bytes: 4,
+							start: 0n,
+							end: 1114111n
+						},
+						copy: true,
+						freeze: true,
+						name: "char",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_0.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live2 = false;
+					dropGlue4(held2);
+					const loud: Signal<Applied<Associated0, [string]>> = dictionary1.sound_0(Char.Debug, Char.Clone, {
+						size: 4,
+						align: 4,
+						niche: {
+							offset: 0,
+							bytes: 4,
+							start: 0n,
+							end: 1114111n
+						},
+						copy: true,
+						freeze: true,
+						name: "char",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).signal(bell, true);
+					let live3 = true;
+					{
+						let unwound3 = false;
+						try {
+							const s: Applied<Associated1, [string]> = bell;
+							live3 = false;
+							const heard2: boolean = dictionary1.sound_0(Char.Debug, Char.Clone, {
+								size: 4,
+								align: 4,
+								niche: {
+									offset: 0,
+									bytes: 4,
+									start: 0n,
+									end: 1114111n
+								},
+								copy: true,
+								freeze: true,
+								name: "char",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}).heard(s, loud);
+							const quiet: Signal<Applied<Associated0, [string]>> = dictionary1.sound_0(Char.Debug, Char.Clone, {
+								size: 4,
+								align: 4,
+								niche: {
+									offset: 0,
+									bytes: 4,
+									start: 0n,
+									end: 1114111n
+								},
+								copy: true,
+								freeze: true,
+								name: "char",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}).signal(bell, false);
+							let live4 = true;
+							{
+								let unwound2 = false;
+								try {
+									const s2: Applied<Associated1, [string]> = bell;
+									live4 = false;
+									const unheard: boolean = dictionary1.sound_0(Char.Debug, Char.Clone, {
+										size: 4,
+										align: 4,
+										niche: {
+											offset: 0,
+											bytes: 4,
+											start: 0n,
+											end: 1114111n
+										},
+										copy: true,
+										freeze: true,
+										name: "char",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}).heard(s2, quiet);
+									const kept: Signal<Applied<Associated0, [string]>> = dictionary1.sound_0(Char.Debug, Char.Clone, {
+										size: 4,
+										align: 4,
+										niche: {
+											offset: 0,
+											bytes: 4,
+											start: 0n,
+											end: 1114111n
+										},
+										copy: true,
+										freeze: true,
+										name: "char",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}).signal(bell, true);
+									{
+										let unwound = false;
+										try {
+											let v3!: RustString;
+											let v4!: Arguments;
+											let v5!: boolean;
+											let matched: boolean = false;
+											if (!matched && true && kept.tag === "Loud" && true) {
+												matched = true;
+												v5 = true;
+											}
+											if (!matched && true) {
+												matched = true;
+												v5 = false;
+											}
+											if (!matched) {
+												v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+											}
+											const args5: [boolean, number, boolean, boolean] = [
+												v5,
+												count,
+												heard2,
+												unheard
+											] satisfies [boolean, number, boolean, boolean];
+											const args6: Argument[] = [
+												Fmt.arg(args5[1], U8.Display.fmt),
+												Fmt.arg(args5[2], Bool.Display.fmt),
+												Fmt.arg(args5[3], Bool.Display.fmt),
+												Fmt.arg(args5[0], Bool.Display.fmt)
+											] satisfies Argument[];
+											v4 = Fmt.compose([
+												"",
+												" ",
+												" ",
+												" ",
+												""
+											], args6, [
+												{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 2,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 3,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}
+											]);
+											v3 = RustString.format(v4);
+											return v3;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												dropGlue5(kept);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												dropGlue5(kept);
+											}
+										}
+									}
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live4) {
+											dropGlue5(quiet);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live4) {
+											dropGlue5(quiet);
+										}
+									}
+								}
+							}
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
+									dropGlue5(loud);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live3) {
+									dropGlue5(loud);
+								}
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live2) {
+							dropGlue4(held2);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live2) {
+							dropGlue4(held2);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue3(noisy2);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					dropGlue3(noisy2);
+				}
+			}
+		}
+	}
+}
+export function keptDestructors(): undefined {
+	let v!: Arguments;
+	const args: [RustString] = [sounds<Ringer, impl4_Sound_Part, impl4_Sound>({ 0: 2 } satisfies Ringer, impl4)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustString] = [sounds<Ringer, impl4_Sound_Part, impl4_Sound>({ 0: 1 } satisfies Ringer, impl4)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function impl2<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	"fmt"(value: Bell<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Bell<V>, arg1: Formatter) => {
+		return fmt<V>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl3<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, supertrait0: {
+	"fmt"(value: Bell<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout | undefined, drop0?: (value: V) => void): {
+	"noisy"(arg0: Bell<V>, arg1: number): Noisy<V[]>;
+	"quieted"(arg0: Bell<V>, arg1: Noisy<V[]>): number;
+	"held"(arg0: Bell<V>, arg1: string): Holder<V[]>;
+	"signal"(arg0: Bell<V>, arg1: boolean): Signal<V[]>;
+	"heard"(arg0: Bell<V>, arg1: Signal<V[]>): boolean;
+	readonly Debug: {
+		"fmt"(value: Bell<V>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: V[], formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_1: {
+		readonly clone: (value: V[], at?: Location) => V[];
+	} & {
+		"cloneFrom"?(target: V[] | Ref<V[]>, source: V[], at?: Location): undefined;
+	};
+	readonly Part_drop?: ((value: V[]) => void) | undefined;
+} {
+	const record2 = {
+		noisy: (arg0: Bell<V>, arg1: number) => {
+			return noisy<V>(arg0, arg1, dictionary1, dictionary2, layout0, drop0);
+		},
+		quieted: (arg0: Bell<V>, arg1: Noisy<V[]>) => {
+			return quieted<V>(arg0, arg1, dictionary1, dictionary2, drop0);
+		},
+		held: (arg0: Bell<V>, arg1: string) => {
+			return held<V>(arg0, arg1, dictionary1, dictionary2, layout0, drop0);
+		},
+		signal: (arg0: Bell<V>, arg1: boolean) => {
+			return signal<V>(arg0, arg1, dictionary1, dictionary2, layout0, drop0);
+		},
+		heard: (arg0: Bell<V>, arg1: Signal<V[]>) => {
+			return heard<V>(arg0, arg1, dictionary1, dictionary2, drop0);
+		},
+		Part_drop: (value: V[]): void => {
+			dropGlue1(value, drop0);
+		},
+		part_0: Vec.Debug(dictionary1),
+		part_1: Vec.Clone(dictionary2, drop0, Location.stdAt(stdSite0)),
+		Debug: supertrait0
+	};
+	return record2;
+}
+export interface impl4_Sound extends TypeLambda {
+	readonly target: Bell<this["arguments"][0]>;
+}
+export interface impl4_Sound_Part extends TypeLambda {
+	readonly target: this["arguments"][0][];
+}
+export interface impl4_Sound_Part_Item extends TypeLambda {
+	readonly target: this["arguments"][0];
+}
+export interface impl4_Sound_Part_IntoIter extends TypeLambda {
+	readonly target: ArrayIter<this["arguments"][0]>;
+}
+export const impl4 = {
+	sound: <V>(arg0: Ringer, arg1: V, dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop0?: (value: V) => void): Bell<V> => {
+		return sound(arg0, arg1, dictionary1, dictionary2, drop0);
+	},
+	sound_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, required0: SortLayout | undefined) => {
+		return {
+			...impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0),
+			Debug: impl2<V>(dictionary1)
+		};
+	}
+};

@@ -5,6 +5,7 @@ import "./fixtures.std-locations.ts";
 import { I32, U32, RustString, Fmt, Closure, print, panicLiteral, Tuple, ref, deref, Location, Future } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Context, Poll, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/closure_copies.rs", 29, 9);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite1 = Location.at("fixtures/src/closure_copies.rs", 33, 9);
 const panicSite2 = Location.at("fixtures/src/closure_copies.rs", 39, 5);
 const panicSite3 = Location.at("fixtures/src/closure_copies.rs", 46, 5);
@@ -17,6 +18,7 @@ const panicSite9 = Location.at("fixtures/src/closure_copies.rs", 93, 9);
 const panicSite10 = Location.at("fixtures/src/closure_copies.rs", 99, 13);
 const panicSite11 = Location.at("fixtures/src/closure_copies.rs", 103, 9);
 const panicSite12 = Location.at("fixtures/src/closure_copies.rs", 121, 9);
+const stdSite1 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite13 = Location.at("fixtures/src/closure_copies.rs", 139, 27);
 const panicSite14 = Location.at("fixtures/src/closure_copies.rs", 139, 9);
 const panicSite15 = Location.at("fixtures/src/closure_copies.rs", 142, 5);
@@ -63,7 +65,7 @@ function counters(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count2]);
 			return make(made[0]);
 		});
 	};
@@ -79,7 +81,7 @@ function counters(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([count3]);
+			const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count3]);
 			return make2(made2[0]);
 		});
 	};
@@ -231,7 +233,7 @@ function snapshots(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([value2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([value2]);
 			return make(made[0]);
 		});
 	};
@@ -285,7 +287,7 @@ function snapshots(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): Point;
 		}["call"]> => {
-			const made2: [Point] = Tuple.Clone<[Point]>([impl2], [void 0], Location.std().library.closureCloneCapture).clone([point2]);
+			const made2: [Point] = Tuple.Clone<[Point]>([impl2], [void 0], Location.stdAt(stdSite0)).clone([point2]);
 			return make2(made2[0]);
 		});
 	};
@@ -341,7 +343,7 @@ function parts(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point2]);
 			return make(made[0]);
 		});
 	};
@@ -418,7 +420,7 @@ function parts(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([named2]);
+			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite0)).clone([named2]);
 			return make2(made2[0]);
 		});
 	};
@@ -523,7 +525,7 @@ function nested(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point2]);
+			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point2]);
 			return make(made[0]);
 		});
 	};
@@ -600,7 +602,7 @@ function nested(): undefined {
 				}, (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): number;
 				}["call"]> => {
-					const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([counter3]);
+					const made2: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([counter3]);
 					return make2(made2[0]);
 				});
 			};
@@ -629,7 +631,7 @@ function nested(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): [number, number, number];
 		}["call"]> => {
-			const made3: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([counter2]);
+			const made3: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([counter2]);
 			return make3(made3[0]);
 		});
 	};
@@ -721,7 +723,7 @@ function nested(): undefined {
 				}, (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): number;
 				}["call"]> => {
-					const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point4]);
+					const made4: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point4]);
 					return make4(made4[0]);
 				});
 			};
@@ -750,7 +752,7 @@ function nested(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): [number, number, number];
 		}["call"]> => {
-			const made5: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([point3]);
+			const made5: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([point3]);
 			return make5(made5[0]);
 		});
 	};
@@ -888,8 +890,8 @@ function boxed(): undefined {
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
 			const made: [Point] = Tuple.Clone<[Point]>([{ clone: (value: Point) => {
-				return impl2.clone(value, Location.std().library.boxCloneValue);
-			} }], [void 0], Location.std().library.closureCloneCapture).clone([point2]);
+				return impl2.clone(value, Location.stdAt(stdSite1));
+			} }], [void 0], Location.stdAt(stdSite0)).clone([point2]);
 			return make(made[0]);
 		});
 	};

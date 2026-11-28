@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Peekable } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterators.rs", 13, 13);
 const panicSite1 = Location.at("fixtures/src/iterators.rs", 25, 22);
@@ -32,7 +32,7 @@ export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["current", "end"], [self.current, self.end], [I32.Debug, I32.Debug]);
 }
 export function next(self: Counter): Option<number> {
-	if (Cmp.lt(I32.PartialOrd, self.current, self.end)) {
+	if (self.current < self.end) {
 		const value: number = self.current;
 		self.current = I32.add(self.current, 1, panicSite0);
 		return some(value);
@@ -53,7 +53,7 @@ export function main(): undefined {
 	const inspected: number[] = Iter.collectVec(Iter.take(Iter.map(Iter.inspect(Range.new<number>(0, 5), (value: number): undefined => {
 		return Vec.push(log, value);
 	}), (value2: number): number => {
-		return I32.Mul.mul(value2, 2, panicSite1);
+		return I32.mul(value2, 2, panicSite1);
 	}), IntegerCrossing.narrowHybrid(3)), void 0, {
 		size: 4,
 		align: 4,
@@ -95,7 +95,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number[]] = [Iter.collectVec(Iter.map(Range.new<number>(0, 5), (value3: number): number => {
-		return I32.Add.add(value3, 1, panicSite2);
+		return I32.add(value3, 1, panicSite2);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -120,10 +120,7 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [number[]] = [Iter.collectVec(Iter.filter(Range.new<number>(0, 8), (value4: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value4, 2, panicSite3), 0);
+		return I32.rem(value4, 2, panicSite3) === 0;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -153,11 +150,8 @@ export function main(): undefined {
 		3,
 		4
 	] satisfies number[], void 0, "positional"), (value5: number): Option<number> => {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value5, 2, panicSite4), 0)) {
-			return some(I32.Mul.mul(value5, 10, panicSite5));
+		if (I32.rem(value5, 2, panicSite4) === 0) {
+			return some(I32.mul(value5, 10, panicSite5));
 		} else {
 			return null;
 		}
@@ -320,7 +314,7 @@ export function main(): undefined {
 	print(v10);
 	let v11!: Arguments;
 	const args21: [number[]] = [Iter.collectVec(Iter.takeWhile(Range.new<number>(0, 8), (value6: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value6, 4);
+		return value6 < 4;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -345,7 +339,7 @@ export function main(): undefined {
 	print(v11);
 	let v12!: Arguments;
 	const args23: [number[]] = [Iter.collectVec(Iter.skipWhile(Range.new<number>(0, 8), (value7: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value7, 4);
+		return value7 < 4;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -447,7 +441,7 @@ export function main(): undefined {
 	print(v16);
 	let v17!: Arguments;
 	const args33: [number[]] = [Iter.collectVec(Iter.flatMap<number, number[], number>(Range.new<number>(1, 4), (value8: number): number[] => {
-		return [value8, I32.Mul.mul(value8, 10, panicSite6)] satisfies number[];
+		return [value8, I32.mul(value8, 10, panicSite6)] satisfies number[];
 	}, "keeps", void 0, {
 		kind: "fixed",
 		size: 2
@@ -540,7 +534,7 @@ export function main(): undefined {
 	print(v19);
 	let v20!: Arguments;
 	const args39: [number] = [Iter.fold(Range.new<number>(1, 5), 0, (total: number, value10: number): number => {
-		return I32.Add.add(total, value10, panicSite8);
+		return I32.add(total, value10, panicSite8);
 	})] satisfies [number];
 	const args40: Argument[] = [Fmt.arg(args39[0], I32.Debug.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["fold = ", "\n"], args40, [{
@@ -683,10 +677,7 @@ export function main(): undefined {
 	print(v26);
 	let v27!: Arguments;
 	const args53: [Option<number | bigint>] = [Option.map(Iter.position(Range.new<number>(5, 10), (value11: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value11, 8);
+		return value11 === 8;
 	}), (crossed3) => {
 		return IntegerCrossing.wideHybrid(crossed3);
 	})] satisfies [Option<number | bigint>];
@@ -705,10 +696,7 @@ export function main(): undefined {
 	print(v27);
 	let v28!: Arguments;
 	const args55: [boolean] = [Iter.any(Range.new<number>(0, 5), (value12: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value12, 3);
+		return value12 === 3;
 	})] satisfies [boolean];
 	const args56: Argument[] = [Fmt.arg(args55[0], Bool.Debug.fmt)] satisfies Argument[];
 	v28 = Fmt.compose(["any = ", "\n"], args56, [{
@@ -725,7 +713,7 @@ export function main(): undefined {
 	print(v28);
 	let v29!: Arguments;
 	const args57: [boolean] = [Iter.all(Range.new<number>(1, 5), (value13: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, value13, 0);
+		return value13 > 0;
 	})] satisfies [boolean];
 	const args58: Argument[] = [Fmt.arg(args57[0], Bool.Debug.fmt)] satisfies Argument[];
 	v29 = Fmt.compose(["all = ", "\n"], args58, [{
@@ -742,7 +730,7 @@ export function main(): undefined {
 	print(v29);
 	let v30!: Arguments;
 	const args59: [Option<number>] = [Iter.find(Range.new<number>(0, 10), (value14: number): boolean => {
-		return Cmp.gt(I32.PartialOrd, I32.mul(value14, value14, panicSite10), 20);
+		return I32.mul(value14, value14, panicSite10) > 20;
 	})] satisfies [Option<number>];
 	const args60: Argument[] = [Fmt.arg(args59[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v30 = Fmt.compose(["find = ", "\n"], args60, [{
@@ -1066,7 +1054,7 @@ export function main(): undefined {
 	} satisfies Counter, { next: (iterator: Counter) => {
 		return next(iterator);
 	} }), (value16: number): number => {
-		return I32.Mul.mul(value16, value16, panicSite12);
+		return I32.mul(value16, value16, panicSite12);
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -1096,10 +1084,7 @@ export function main(): undefined {
 	} satisfies Counter, { next: (iterator: Counter) => {
 		return next(iterator);
 	} }), (value17: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value17, 3, panicSite13), 0);
+		return I32.rem(value17, 3, panicSite13) === 0;
 	}), void 0, {
 		size: 4,
 		align: 4,

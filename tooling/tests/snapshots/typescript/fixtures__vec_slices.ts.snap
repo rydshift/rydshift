@@ -40,13 +40,7 @@ export function clone(self: Point): Point {
 	} satisfies Point;
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 type Noisy = {
 	0: string;
@@ -79,10 +73,7 @@ export function cmp(self: SearchKey, other: SearchKey): OrderingType {
 	return I32.Ord.cmp(self[0], other[0]);
 }
 export function eq2(self: SearchKey, other: SearchKey): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: SearchKey, other: SearchKey): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -149,10 +140,7 @@ export function main(): undefined {
 	print(v);
 	Vec.retainMutObjects(points, (point2: Point): boolean => {
 		point2.y = I32.add(point2.y, 1, panicSite1);
-		return Cmp.ne({
-			...I32.PartialEq,
-			isEq: true
-		}, point2.y, 5);
+		return point2.y !== 5;
 	});
 	let v2!: Arguments;
 	const args3: [Point[]] = [points] satisfies [Point[]];
@@ -170,10 +158,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	Vec.dedupByObjects(points, (left: Point, right: Point): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(left.x, right.x);
+		return left.x === right.x;
 	});
 	let v3!: Arguments;
 	const args5: [Point[]] = [points] satisfies [Point[]];

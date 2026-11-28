@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, Cmp, some, ok, err, panicArguments, unwinding, Option, Result, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, ArrayIter, RepeatIter, RepeatNIter, MapIter, TakeIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_drop_sequences.rs", 37, 13);
 const panicSite1 = Location.at("fixtures/src/std_drop_sequences.rs", 89, 76);
@@ -1178,7 +1178,7 @@ function items(stopAt: number | bigint): MapIter<[number | bigint, string], Opti
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_250301(stopAt));
+	}), closureOf$[crate]_305666(stopAt));
 }
 function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Noisy, Noisy>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
@@ -1189,14 +1189,14 @@ function results(stopAt: number | bigint): MapIter<[number | bigint, string], Re
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_250333(stopAt));
+	}), closureOf$[crate]_305698(stopAt));
 }
 function keyed(stopAt: number): MapIter<[number, string], Option<[number, Noisy]>> {
 	return Iter.map(Vec.intoIter<[number, string]>([
 		[0, "gathered first"] satisfies [number, string],
 		[1, "gathered second"] satisfies [number, string],
 		[2, "never reached"] satisfies [number, string]
-	] satisfies [number, string][], void 0, "positional"), closureOf$[crate]_250374(stopAt));
+	] satisfies [number, string][], void 0, "positional"), closureOf$[crate]_305739(stopAt));
 }
 function collections(): undefined {
 	const stopped: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(items(2), {
@@ -1429,7 +1429,7 @@ function collections(): undefined {
 														let unwound5 = false;
 														try {
 															let v7!: Arguments;
-															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_250575)] satisfies [number | bigint];
+															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_305940)] satisfies [number | bigint];
 															const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 															v7 = Fmt.compose(["deque gathered ", "\n"], args14, [{
 																arg: 0,
@@ -1579,7 +1579,7 @@ function collections(): undefined {
 																						let unwound = false;
 																						try {
 																							let v11!: Arguments;
-																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_250701)] satisfies [number | bigint];
+																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_306066)] satisfies [number | bigint];
 																							const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 																							v11 = Fmt.compose(["heap result gathered ", "\n"], args22, [{
 																								arg: 0,
@@ -2271,96 +2271,87 @@ export const impl7 = { cmp: (arg0: Noisy, arg1: Noisy) => {
 export const impl8 = { hash: <H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const closureOf$[crate]_250301 = (stopAt2: number | bigint): {
+const closureOf$[crate]_305666 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:250301", [stopAt2], (parameter: [number | bigint, string]): Option<Noisy> => {
+	return Island.closureMade("[crate]:305666", [stopAt2], (parameter: [number | bigint, string]): Option<Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		const s: boolean = Cmp.ne({
-			...Usize.PartialEq,
-			isEq: true
-		}, index, stopAt3);
+		const s: boolean = index !== stopAt3;
 		const name2: string = name;
 		return Option.boolThen(s, (): Noisy => {
 			return Noisy.quiet(name2);
 		});
 	});
 };
-Island.registerClosure("[crate]:250301", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:305666", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_250301);
-const closureOf$[crate]_250333 = (stopAt2: number | bigint): {
+}), closureOf$[crate]_305666);
+const closureOf$[crate]_305698 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Result<Noisy, Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:250333", [stopAt2], (parameter: [number | bigint, string]): Result<Noisy, Noisy> => {
+	return Island.closureMade("[crate]:305698", [stopAt2], (parameter: [number | bigint, string]): Result<Noisy, Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(index, stopAt3)) {
+		if (index === stopAt3) {
 			return err(Noisy.quiet("stopping error"));
 		} else {
 			return ok(Noisy.quiet(name));
 		}
 	});
 };
-Island.registerClosure("[crate]:250333", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:305698", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_250333);
-const closureOf$[crate]_250374 = (stopAt2: number): {
+}), closureOf$[crate]_305698);
+const closureOf$[crate]_305739 = (stopAt2: number): {
 	"call"(arg0: [number, string], caller0?: Location, traitCaller?: Location): Option<[number, Noisy]>;
 }["call"] => {
 	const stopAt3: number = stopAt2;
-	return Island.closureMade("[crate]:250374", [stopAt2], (parameter: [number, string]): Option<[number, Noisy]> => {
+	return Island.closureMade("[crate]:305739", [stopAt2], (parameter: [number, string]): Option<[number, Noisy]> => {
 		let index!: number;
 		let name!: string;
 		const patternValue = parameter;
 		true && (index = patternValue[0], true) && (name = patternValue[1], true);
-		const s: boolean = Cmp.ne({
-			...U8.PartialEq,
-			isEq: true
-		}, index, stopAt3);
+		const s: boolean = index !== stopAt3;
 		const name2: string = name;
 		return Option.boolThen(s, (): [number, Noisy] => {
 			return [index, Noisy.quiet(name2)] satisfies [number, Noisy];
 		});
 	});
 };
-Island.registerClosure("[crate]:250374", Island.of<[number]>({
+Island.registerClosure("[crate]:305739", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_250374);
-const pointed$[crate]_250575: {
+}), closureOf$[crate]_305739);
+const pointed$[crate]_305940: {
 	"call"(arg0: VecDeque<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: VecDeque<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
 };
-Island.registerValue("[crate]:250575", pointed$[crate]_250575);
-const pointed$[crate]_250701: {
+Island.registerValue("[crate]:305940", pointed$[crate]_305940);
+const pointed$[crate]_306066: {
 	"call"(arg0: BinaryHeap<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_2: BinaryHeap<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
 };
-Island.registerValue("[crate]:250701", pointed$[crate]_250701);
+Island.registerValue("[crate]:306066", pointed$[crate]_306066);

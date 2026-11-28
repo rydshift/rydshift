@@ -2037,7 +2037,7 @@ function discriminants(): undefined {
 		some(1),
 		null,
 		some(2)
-	] satisfies Option<number>[]), pointed$[crate]_54430), Discriminant.Hash, {
+	] satisfies Option<number>[]), pointed$[crate]_91471), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2476,7 +2476,7 @@ function discriminants(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_54821), Discriminant.Hash, {
+	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_91862), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -3032,7 +3032,7 @@ export const impl51 = { clone: (arg0: Event, _at?: Location) => {
 export const impl53 = { eq: (arg0: Event, arg1: Event, _at?: Location) => {
 	return eq6(arg0, arg1);
 } };
-const pointed$[crate]_54430: {
+const pointed$[crate]_91471: {
 	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): DiscriminantObject;
 }["call"] = (argument0: Option<number>): DiscriminantObject => {
 	return genericDiscriminant<Option<number>>(argument0, {
@@ -3057,11 +3057,11 @@ const pointed$[crate]_54430: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("[crate]:54430", pointed$[crate]_54430);
-const pointed$[crate]_54821: {
+Island.registerValue("[crate]:91471", pointed$[crate]_91471);
+const pointed$[crate]_91862: {
 	"call"(arg0: Shape, caller0?: Location, traitCaller?: Location): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("[crate]:54821", pointed$[crate]_54821);
+Island.registerValue("[crate]:91862", pointed$[crate]_91862);

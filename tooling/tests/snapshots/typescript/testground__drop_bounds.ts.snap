@@ -81,8 +81,11 @@ function dropGlue10<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 		failure = continued(failure, error);
 	}
 	try {
-		if (drop0 !== void 0) {
-			drop0(value[0]);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error2) {
 		failure = continued(failure, error2);
@@ -1435,7 +1438,7 @@ function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_49430), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_86471), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2205,8 +2208,8 @@ export function impl6(supertrait0: {
 export const impl8 = { describe: (arg0: number) => {
 	return describe(arg0);
 } };
-Island.registerValue("[crate]:1095", LOCAL());
-const pointed$[crate]_49430: {
+Island.registerValue("[crate]:2693", LOCAL());
+const pointed$[crate]_86471: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2214,4 +2217,4 @@ const pointed$[crate]_49430: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:49430", pointed$[crate]_49430);
+Island.registerValue("[crate]:86471", pointed$[crate]_86471);

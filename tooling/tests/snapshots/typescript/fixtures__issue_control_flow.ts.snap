@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_control_flow.rs", 3, 12);
 const panicSite1 = Location.at("fixtures/src/issue_control_flow.rs", 13, 9);
@@ -35,10 +35,7 @@ const panicSite27 = Location.at("fixtures/src/issue_control_flow.rs", 206, 8);
 function firstEven(values: number[] | SliceMut<number>): number {
 	loop: for (const item of values) {
 		const value: number = item;
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value, 2, panicSite0), 0)) {
+		if (I32.rem(value, 2, panicSite0) === 0) {
 			return value;
 		}
 	}
@@ -47,9 +44,9 @@ function firstEven(values: number[] | SliceMut<number>): number {
 function earlyReturnWhile(limit: number): number {
 	let value: number = 0;
 	loop: while (true) {
-		if (Cmp.lt(I32.PartialOrd, value, limit)) {
+		if (value < limit) {
 			value = I32.add(value, 1, panicSite1);
-			if (Cmp.gt(I32.PartialOrd, I32.Mul.mul(value, value, panicSite2), 20)) {
+			if (I32.mul(value, value, panicSite2) > 20) {
 				return value;
 			}
 		} else {
@@ -61,11 +58,8 @@ function earlyReturnWhile(limit: number): number {
 function earlyReturnLoop(value: number): number {
 	let current: number = 0;
 	loop: while (true) {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(current, value)) {
-			return I32.Mul.mul(current, 2, panicSite3);
+		if (current === value) {
+			return I32.mul(current, 2, panicSite3);
 		}
 		current = I32.add(current, 1, panicSite4);
 	}
@@ -82,10 +76,10 @@ function forControls(): number[] {
 	}) satisfies number[];
 	loop: for (const item of Range.new<number>(0, 10)) {
 		const value: number = item;
-		if (Cmp.lt(I32.PartialOrd, value, 2)) {
+		if (value < 2) {
 			continue loop;
 		}
-		if (Cmp.gt(I32.PartialOrd, value, 5)) {
+		if (value > 5) {
 			break loop;
 		}
 		Vec.push(values, value);
@@ -106,13 +100,10 @@ function loopControls(): [number[], number] {
 	let v!: number;
 	loop: while (true) {
 		current = I32.add(current, 1, panicSite5);
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(current, 2, panicSite6), 0)) {
+		if (I32.rem(current, 2, panicSite6) === 0) {
 			continue loop;
 		}
-		if (Cmp.gt(I32.PartialOrd, current, 6)) {
+		if (current > 6) {
 			v = current;
 			break loop;
 		}
@@ -125,15 +116,12 @@ function whileControls(limit: number): [number, number] {
 	let index: number = 0;
 	let oddCount: number = 0;
 	loop: while (true) {
-		if (Cmp.lt(I32.PartialOrd, index, 100)) {
+		if (index < 100) {
 			index = I32.add(index, 1, panicSite7);
-			if (Cmp.gt(I32.PartialOrd, index, limit)) {
+			if (index > limit) {
 				break loop;
 			}
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(index, 2, panicSite8), 0)) {
+			if (I32.rem(index, 2, panicSite8) === 0) {
 				continue loop;
 			}
 			oddCount = I32.add(oddCount, 1, panicSite9);
@@ -147,16 +135,13 @@ function loopValue(): number {
 	let index: number = 0;
 	loop: while (true) {
 		index = I32.add(index, 1, panicSite10);
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(index, 5)) {
-			return I32.Mul.mul(index, 10, panicSite11);
+		if (index === 5) {
+			return I32.mul(index, 10, panicSite11);
 			break loop;
 		}
 	}
 }
-function labeledFor(stop: number): [number, number][] {
+function labeledFor(stop2: number): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -170,10 +155,7 @@ function labeledFor(stop: number): [number, number][] {
 		const row: number = item;
 		loop2: for (const item2 of Range.new<number>(0, 5)) {
 			const column: number = item2;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.Add.add(I32.Mul.mul(row, 10, panicSite12), column, panicSite12), stop)) {
+			if (I32.add(I32.mul(row, 10, panicSite12), column, panicSite12) === stop2) {
 				break loop;
 			}
 			Vec.push(seen, [row, column] satisfies [number, number]);
@@ -181,7 +163,7 @@ function labeledFor(stop: number): [number, number][] {
 	}
 	return seen;
 }
-function labeledWhile(stop: number): [number, number][] {
+function labeledWhile(stop2: number): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -193,11 +175,11 @@ function labeledWhile(stop: number): [number, number][] {
 	}) satisfies [number, number][];
 	let row: number = 0;
 	loop: while (true) {
-		if (Cmp.lt(I32.PartialOrd, row, 4)) {
+		if (row < 4) {
 			let column: number = 0;
 			loop2: while (true) {
-				if (Cmp.lt(I32.PartialOrd, column, 4)) {
-					if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite13), stop)) {
+				if (column < 4) {
+					if (I32.add(row, column, panicSite13) >= stop2) {
 						break loop;
 					}
 					Vec.push(seen, [row, column] satisfies [number, number]);
@@ -213,7 +195,7 @@ function labeledWhile(stop: number): [number, number][] {
 	}
 	return seen;
 }
-function labeledLoop(stop: number): [number, number][] {
+function labeledLoop(stop2: number): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -227,15 +209,12 @@ function labeledLoop(stop: number): [number, number][] {
 	loop: while (true) {
 		let column: number = 0;
 		loop2: while (true) {
-			if (Cmp.ge(I32.PartialOrd, I32.Add.add(row, column, panicSite16), stop)) {
+			if (I32.add(row, column, panicSite16) >= stop2) {
 				break loop;
 			}
 			Vec.push(seen, [row, column] satisfies [number, number]);
 			column = I32.add(column, 1, panicSite17);
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column, 3)) {
+			if (column === 3) {
 				break loop2;
 			}
 		}
@@ -257,10 +236,7 @@ function labeledContinue(): [number, number][] {
 		const row: number = item;
 		loop2: for (const item2 of Range.new<number>(0, 4)) {
 			const column: number = item2;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(column, 2)) {
+			if (column === 2) {
 				continue loop;
 			}
 			Vec.push(seen, [row, column] satisfies [number, number]);
@@ -270,14 +246,14 @@ function labeledContinue(): [number, number][] {
 }
 function blockExpression(value: number): number {
 	let v!: number;
-	const doubled: number = I32.Mul.mul(value, 2, panicSite19);
-	if (Cmp.gt(I32.PartialOrd, doubled, 5)) {
-		v = I32.Add.add(doubled, 1, panicSite20);
+	const doubled: number = I32.mul(value, 2, panicSite19);
+	if (doubled > 5) {
+		v = I32.add(doubled, 1, panicSite20);
 	} else {
 		v = I32.sub(doubled, 1, panicSite21);
 	}
 	const computed: number = v;
-	return I32.Add.add(computed, 10, panicSite22);
+	return I32.add(computed, 10, panicSite22);
 }
 function optionLet(left: Option<number>, right: Option<number>): Option<number> {
 	const try_: Option<number> = left;
@@ -290,14 +266,14 @@ function optionLet(left: Option<number>, right: Option<number>): Option<number> 
 		return null;
 	}
 	const right2: number = unwrapSome<number>(try_2);
-	return some(I32.Add.add(left2, right2, panicSite23));
+	return some(I32.add(left2, right2, panicSite23));
 }
 function optionNested(value: Option<number>): Option<number> {
 	const try_: Option<number> = value;
 	if (try_ === null) {
 		return null;
 	}
-	return some(I32.Add.add(unwrapSome<number>(try_), 1, panicSite24));
+	return some(I32.add(unwrapSome<number>(try_), 1, panicSite24));
 }
 function optionMethod(value: Option<RustString>): Option<number | bigint> {
 	const try_: Option<RustString> = value;
@@ -325,14 +301,14 @@ function resultLet(source: string): Result<number, RustString> {
 		return err(try_.error);
 	}
 	const value: number = try_.value;
-	return ok(I32.Mul.mul(value, 2, panicSite25));
+	return ok(I32.mul(value, 2, panicSite25));
 }
 function resultNested(source: string): Result<number, RustString> {
 	const try_: Result<number, RustString> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
-	return ok(I32.Add.add(try_.value, 1, panicSite26));
+	return ok(I32.add(try_.value, 1, panicSite26));
 }
 function resultMethod(source: string): Result<RustString, RustString> {
 	const try_: Result<number, RustString> = parseNumber(source);
@@ -364,7 +340,7 @@ function twoMapped(left: string, right: string): Result<number, RustString> {
 		return err(try_2.error);
 	}
 	const right2: number = try_2.value;
-	return ok(I32.Add.add(left2, right2, panicSite27));
+	return ok(I32.add(left2, right2, panicSite27));
 }
 export function main(): undefined {
 	let v!: Arguments;

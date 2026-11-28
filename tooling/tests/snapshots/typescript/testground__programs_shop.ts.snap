@@ -38,6 +38,7 @@ function dropGlue0(value: [string, {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, caller0?: Location, traitCaller?: Location): boolean;
 }["call"]]): void {
 	Closure.drop(value[1]);
@@ -62,6 +63,7 @@ function dropGlue1(value: [string, {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, caller0?: Location, traitCaller?: Location): boolean;
 }["call"]][]): void {
 	Vec.dropEach(value, (element) => {
@@ -87,6 +89,7 @@ function dropGlue2(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -584,6 +587,7 @@ type Rule = [string, {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, caller0?: Location, traitCaller?: Location): boolean;
 }["call"]];
 function bank(): Result<undefined, BankError> {
@@ -673,6 +677,7 @@ function bank(): Result<undefined, BankError> {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: checking,
 		layout: {
@@ -714,6 +719,7 @@ function bank(): Result<undefined, BankError> {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -778,6 +784,7 @@ function bank(): Result<undefined, BankError> {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"ledger"(arg0: unknown): Ledger;
 		"ledgerMut"(arg0: unknown): Ledger;
@@ -797,6 +804,7 @@ function bank(): Result<undefined, BankError> {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -835,6 +843,7 @@ function bank(): Result<undefined, BankError> {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: Location, traitCaller?: Location): boolean;
 			}["call"]] = ["positive", (account: Dyn<{
 				"ledger"(arg0: unknown): Ledger;
@@ -855,6 +864,7 @@ function bank(): Result<undefined, BankError> {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>): boolean => {
 				const dyn: Dyn<{
 					"ledger"(arg0: unknown): Ledger;
@@ -875,6 +885,7 @@ function bank(): Result<undefined, BankError> {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(account);
 				return dyn.vtable.ledger(dyn.data).balance > 0n;
 			}] satisfies [string, {
@@ -897,6 +908,7 @@ function bank(): Result<undefined, BankError> {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: Location, traitCaller?: Location): boolean;
 			}["call"]];
 			let s3!: [string, {
@@ -919,6 +931,7 @@ function bank(): Result<undefined, BankError> {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: Location, traitCaller?: Location): boolean;
 			}["call"]];
 			let live2 = true;
@@ -944,6 +957,7 @@ function bank(): Result<undefined, BankError> {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>): boolean => {
 						const dyn2: Dyn<{
 							"ledger"(arg0: unknown): Ledger;
@@ -964,6 +978,7 @@ function bank(): Result<undefined, BankError> {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account2);
 						return dyn2.vtable.ledger(dyn2.data).balance >= 50000n;
 					}] satisfies [string, {
@@ -986,6 +1001,7 @@ function bank(): Result<undefined, BankError> {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}>, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"]];
 					live2 = false;
@@ -1025,6 +1041,7 @@ function bank(): Result<undefined, BankError> {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: Location, traitCaller?: Location): boolean;
 			}["call"]][] = [held2, s3] satisfies [string, {
 				"call"(arg0: Dyn<{
@@ -1046,6 +1063,7 @@ function bank(): Result<undefined, BankError> {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: Location, traitCaller?: Location): boolean;
 			}["call"]][];
 			{
@@ -1071,6 +1089,7 @@ function bank(): Result<undefined, BankError> {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = item;
 						const s4: ArrayIter<[string, {
 							"call"(arg0: Dyn<{
@@ -1092,6 +1111,7 @@ function bank(): Result<undefined, BankError> {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]]> = Vec.iter(rules);
 						const account4: Dyn<{
@@ -1113,6 +1133,7 @@ function bank(): Result<undefined, BankError> {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = account3;
 						const results: [string, boolean][] = Iter.collectVec(Iter.map(s4, (parameter: [string, {
 							"call"(arg0: Dyn<{
@@ -1134,6 +1155,7 @@ function bank(): Result<undefined, BankError> {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, caller0?: Location, traitCaller?: Location): boolean;
 						}["call"]]): [string, boolean] => {
 							let name!: string;
@@ -1157,6 +1179,7 @@ function bank(): Result<undefined, BankError> {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}>, caller0?: Location, traitCaller?: Location): boolean;
 							}["call"];
 							const patternValue = parameter;
@@ -1197,6 +1220,7 @@ function bank(): Result<undefined, BankError> {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account3);
 						const args3: [RustString, [string, boolean][]] = [dyn3.vtable.summary(dyn3.data), results] satisfies [RustString, [string, boolean][]];
 						const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Vec.Debug(Tuple.Debug<[string, boolean]>([Str.Debug, Bool.Debug])).fmt)] satisfies Argument[];
@@ -1245,6 +1269,7 @@ function bank(): Result<undefined, BankError> {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account3);
 						loop2: for (const item2 of dyn4.vtable.ledger(dyn4.data).entries) {
 							const entry: Entry = item2;
@@ -1362,6 +1387,7 @@ function bank(): Result<undefined, BankError> {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>): bigint => {
 						const dyn5: Dyn<{
 							"ledger"(arg0: unknown): Ledger;
@@ -1382,6 +1408,7 @@ function bank(): Result<undefined, BankError> {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account5);
 						return dyn5.vtable.ledger(dyn5.data).balance;
 					}), (balance: bigint): boolean => {
@@ -1929,7 +1956,27 @@ function parseOrder(source2: string): Result<[RustString, number][], Dyn<ErrorVt
 			return err({ from: (value: AppError) => {
 				return {
 					data: value,
-					layout: void 0,
+					layout: {
+						size: 32,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 18446744073709551615n,
+							end: 9223372036854775809n
+						},
+						copy: false,
+						freeze: true,
+						name: "testground::programs_shop::AppError",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([{
+							name: "Inventory",
+							value: 0
+						}, {
+							name: "Input",
+							value: 1
+						}], Isize.Debug, Isize.Hash)
+					},
 					vtable: {
 						...vt,
 						Error: vt,
@@ -1951,12 +1998,27 @@ function parseOrder(source2: string): Result<[RustString, number][], Dyn<ErrorVt
 			return err({ from: (value: ParseIntError) => {
 				return {
 					data: value,
-					layout: void 0,
+					layout: {
+						size: 1,
+						align: 1,
+						niche: {
+							offset: 0,
+							bytes: 1,
+							start: 0n,
+							end: 5n
+						},
+						copy: false,
+						freeze: true,
+						name: "core::num::error::ParseIntError",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					},
 					vtable: {
 						...vt2,
 						Error: vt2,
 						Debug: ParseIntError.Debug,
-						Display: ParseIntError.Display
+						Display: ParseIntError.Display,
+						[Dyn.PLACED]: true
 					}
 				};
 			} }.from(try_2.error));
@@ -1971,13 +2033,33 @@ function place(inventory: Inventory, source2: string): Result<bigint, Dyn<ErrorV
 		return err(try_.error);
 	}
 	const lines: [RustString, number][] = try_.value;
-	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_185850);
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_231196);
 	const vt = impl16;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
 			return {
 				data: value,
-				layout: void 0,
+				layout: {
+					size: 32,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 18446744073709551615n,
+						end: 9223372036854775809n
+					},
+					copy: false,
+					freeze: true,
+					name: "testground::programs_shop::AppError",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([{
+						name: "Inventory",
+						value: 0
+					}, {
+						name: "Input",
+						value: 1
+					}], Isize.Debug, Isize.Hash)
+				},
 				vtable: {
 					...vt,
 					Error: vt,
@@ -2057,12 +2139,12 @@ function shop(): undefined {
 			try {
 				let v2!: Arguments;
 				const args3: [Result<bigint, RustString>, Option<RustString>, string] = [
-					Result.mapErr(Result.asRef(placed), pointed$[crate]_185969),
+					Result.mapErr(Result.asRef(placed), pointed$[crate]_231315),
 					Option.map(Option.andThen(Result.err(Result.asRef(placed)), (error2: Dyn<ErrorVtable>): Option<Dyn<ErrorVtable>> => {
 						return { source: (value: Dyn<ErrorVtable>) => {
 							return value.vtable.Error.source(value.data);
 						} }.source(error2);
-					}), pointed$[crate]_185988),
+					}), pointed$[crate]_231334),
 					source2
 				] satisfies [Result<bigint, RustString>, Option<RustString>, string];
 				const args4: Argument[] = [
@@ -2482,25 +2564,25 @@ export const impl17 = { from: (arg0: InventoryError, _at?: Location) => {
 export const impl18 = { default: () => {
 	return default_();
 } };
-const pointed$[crate]_185850: {
+const pointed$[crate]_231196: {
 	"call"(arg0: InventoryError, caller0?: Location, traitCaller?: Location): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("[crate]:185850", pointed$[crate]_185850);
-const pointed$[crate]_185969: {
+Island.registerValue("[crate]:231196", pointed$[crate]_231196);
+const pointed$[crate]_231315: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:185969", pointed$[crate]_185969);
-const pointed$[crate]_185988: {
+Island.registerValue("[crate]:231315", pointed$[crate]_231315);
+const pointed$[crate]_231334: {
 	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
 	});
 };
-Island.registerValue("[crate]:185988", pointed$[crate]_185988);
+Island.registerValue("[crate]:231334", pointed$[crate]_231334);

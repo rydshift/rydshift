@@ -20,7 +20,7 @@ var DOUBLEDCell: {
 } | undefined;
 export function DOUBLED(): number {
 	if (DOUBLEDCell === void 0) {
-		DOUBLEDCell = { v: U32.Mul.mul(OFFSET(), 2, panicSite0) };
+		DOUBLEDCell = { v: U32.mul(OFFSET(), 2, panicSite0) };
 	}
 	return DOUBLEDCell.v;
 }

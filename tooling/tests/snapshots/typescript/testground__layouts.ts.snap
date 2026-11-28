@@ -42,15 +42,21 @@ function dropGlue0<
 >(value: [K, V], drop0?: (value: K) => void, drop1?: (value: V) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value[0]);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		if (drop1 !== void 0) {
-			drop1(value[1]);
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
 		}
 	} catch (error2) {
 		failure = continued(failure, error2);
@@ -67,8 +73,11 @@ function dropGlue1<K>(value: K[], drop0?: (value: K) => void): void {
 	});
 }
 function dropGlue3<K>(value: Tagged<K>, drop0?: (value: K) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.value);
+	{
+		const dropped3 = value.value;
+		if (drop0 !== void 0) {
+			drop0(dropped3);
+		}
 	}
 }
 function dropGlue2<K>(value: Option<Tagged<K>>, drop0?: (value: K) => void): void {
@@ -83,8 +92,11 @@ function dropGlue4<
 	let failure2!: unknown;
 	try {
 		if (value.tag === "Left") {
-			if (drop0 !== void 0) {
-				drop0(value[0]);
+			{
+				const dropped4 = value[0];
+				if (drop0 !== void 0) {
+					drop0(dropped4);
+				}
 			}
 		}
 	} catch (error3) {
@@ -92,8 +104,11 @@ function dropGlue4<
 	}
 	try {
 		if (value.tag === "Right") {
-			if (drop1 !== void 0) {
-				drop1(value[0]);
+			{
+				const dropped5 = value[0];
+				if (drop1 !== void 0) {
+					drop1(dropped5);
+				}
 			}
 		}
 	} catch (error4) {
@@ -104,14 +119,20 @@ function dropGlue4<
 	}
 }
 function dropGlue5<K>(value: [K, number], drop0?: (value: K) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped6 = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped6);
+		}
 	}
 }
 function dropGlue7<V>(value: Option<V>, drop0?: (value: V) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as V);
+		{
+			const dropped7 = unwrapSome(value) as V;
+			if (drop0 !== void 0) {
+				drop0(dropped7);
+			}
 		}
 	}
 }
@@ -182,8 +203,11 @@ function dropGlue14<
 	Self,
 	Associated0
 >(value: [number | bigint, Associated0], drop0?: (value: Associated0) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[1]);
+	{
+		const dropped = value[1];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 export function marker(self: bigint): number {
@@ -211,19 +235,20 @@ function generic<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): 
 	return [
 		layout0.size,
 		layout0.align,
-		layout0.size,
-		layout0.align
+		Dyn.layoutOfValue(layout0, value).size,
+		Dyn.layoutOfValue(layout0, value).align
 	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 }
 function dynamic(value: Dyn<{
-	"marker"(arg0: unknown): number;
+	"marker"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Marker: {
-		"marker"(arg0: unknown): number;
+		"marker"(arg0: unknown, caller0?: Location): number;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): [number | bigint, number | bigint] {
 	return [Dyn.layout(value).size, Dyn.layout(value).align] satisfies [number | bigint, number | bigint];
 }
@@ -735,7 +760,8 @@ function queries(): undefined {
 			},
 			vtable: {
 				...vt,
-				Marker: vt
+				Marker: vt,
+				[Dyn.PLACED]: true
 			}
 		}),
 		throughNestedFunction(),
@@ -2066,7 +2092,7 @@ function named<N>(named2: N, dictionary1: {
 }
 export function sortedItems<
 	Self,
-	Associated0
+	Associated0 = unknown
 >(self: Self, dictionary1: {
 	readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -2232,7 +2258,7 @@ export function sortedItems<
 }
 export function sortedPositions<
 	Self,
-	Associated0
+	Associated0 = unknown
 >(self: Self, dictionary1: {
 	readonly next: (iterator: Self, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Self, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -2371,8 +2397,11 @@ export function sortedPositions<
 								unwound2 = true;
 								unwinding(thrown2, () => {
 									if (!moved) {
-										if (dictionary1.Item_drop !== void 0) {
-											dictionary1.Item_drop(parameter[1]);
+										{
+											const dropped2 = parameter[1];
+											if (dictionary1.Item_drop !== void 0) {
+												dictionary1.Item_drop(dropped2);
+											}
 										}
 									}
 								});
@@ -2380,8 +2409,11 @@ export function sortedPositions<
 							} finally {
 								if (!unwound2) {
 									if (!moved) {
-										if (dictionary1.Item_drop !== void 0) {
-											dictionary1.Item_drop(parameter[1]);
+										{
+											const dropped2 = parameter[1];
+											if (dictionary1.Item_drop !== void 0) {
+												dictionary1.Item_drop(dropped2);
+											}
 										}
 									}
 								}
@@ -2827,7 +2859,7 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
-	}["call"]>(pointed$[crate]_125349, {
+	}["call"]>(pointed$[crate]_166868, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -3364,7 +3396,7 @@ export function impl38<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 }
 export function impl39<
 	I,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -3476,9 +3508,9 @@ export function impl39<
 	};
 	return record13;
 }
-const pointed$[crate]_125349: {
+const pointed$[crate]_166868: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return U64.cast(argument0_, "u32");
 };
-Island.registerValue("[crate]:125349", pointed$[crate]_125349);
+Island.registerValue("[crate]:166868", pointed$[crate]_166868);

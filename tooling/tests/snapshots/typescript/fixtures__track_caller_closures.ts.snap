@@ -5,7 +5,9 @@ import "./fixtures.std-locations.ts";
 import { U8, RustString, Fmt, Closure, print, Island, Vec, panicArguments, unwinding, ref, deref, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/track_caller_closures.rs", 8, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("fixtures/src/track_caller_closures.rs", 12, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite2 = Location.at("fixtures/src/track_caller_closures.rs", 35, 5);
 const panicSite3 = Location.at("fixtures/src/track_caller_closures.rs", 37, 5);
 const panicSite4 = Location.at("fixtures/src/track_caller_closures.rs", 39, 5);
@@ -15,7 +17,7 @@ function throughFn<F extends {
 	{
 		let unwound = false;
 		try {
-			function_(1, panicSite0, Location.std().library.fnCall);
+			function_(1, panicSite0, Location.stdAt(stdSite0));
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -44,7 +46,7 @@ function throughFnMut<F extends {
 				return function_;
 			}, (value: F) => {
 				function_ = value;
-			}))(2, panicSite1, Location.std().library.fnMutCallMut);
+			}))(2, panicSite1, Location.stdAt(stdSite1));
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -66,7 +68,7 @@ function throughFnMut<F extends {
 function answered(): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] {
-	return closureOf$[crate]_270617();
+	return closureOf$[crate]_328424();
 }
 type Holder<F> = {
 	held: F;
@@ -122,14 +124,14 @@ export function main(): undefined {
 	{
 		let unwound = false;
 		try {
-			boxed(3, Location.std().library.fnCall, Location.std().library.fnCall);
-			answered()(4, panicSite2, Location.std().library.fnCall);
+			boxed(3, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+			answered()(4, panicSite2, Location.stdAt(stdSite0));
 			const holder: Holder<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]> = { held: tracked } satisfies Holder<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>;
-			holder.held(5, panicSite3, Location.std().library.fnCall);
+			holder.held(5, panicSite3, Location.stdAt(stdSite0));
 			let function_!: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"];
@@ -142,7 +144,7 @@ export function main(): undefined {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>;
 			true && patternValue.tag === "Function" && (function_ = patternValue[0], true);
-			function_(6, panicSite4, Location.std().library.fnCall);
+			function_(6, panicSite4, Location.stdAt(stdSite0));
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -161,10 +163,7 @@ export function panicCaseTrackCallerMap(): undefined {
 	const tracked: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (value: number, caller0: Location, traitCaller: Location): number => {
-		if ({
-			...U8.PartialEq,
-			isEq: true
-		}.eq(value, 1)) {
+		if (value === 1) {
 			panicArguments(Fmt.compose(["tracked map"], [], []), caller0);
 		}
 		return value;
@@ -172,10 +171,10 @@ export function panicCaseTrackCallerMap(): undefined {
 	const _value: Option<number> = Iter.next(Iter.mapTracked(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"), tracked));
 	return;
 }
-const closureOf$[crate]_270617 = (): {
+const closureOf$[crate]_328424 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] => {
-	return Island.closureMade("[crate]:270617", [], (value: number, caller0: Location, traitCaller: Location): undefined => {
+	return Island.closureMade("[crate]:328424", [], (value: number, caller0: Location, traitCaller: Location): undefined => {
 		let v!: Arguments;
 		const args: [Location, number] = [caller0, value] satisfies [Location, number];
 		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
@@ -208,9 +207,9 @@ const closureOf$[crate]_270617 = (): {
 		return;
 	});
 };
-Island.registerClosure("[crate]:270617", Island.of<[]>({
+Island.registerClosure("[crate]:328424", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_270617);
+}), closureOf$[crate]_328424);

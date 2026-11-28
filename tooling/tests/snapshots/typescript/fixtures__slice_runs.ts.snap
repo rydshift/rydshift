@@ -12,13 +12,13 @@ const panicSite4 = Location.at("fixtures/src/slice_runs.rs", 14, 26);
 const panicSite5 = Location.at("fixtures/src/slice_runs.rs", 18, 26);
 const panicSite6 = Location.at("fixtures/src/slice_runs.rs", 19, 9);
 const panicSite7 = Location.at("fixtures/src/slice_runs.rs", 35, 37);
-const panicSite8 = Location.at("fixtures/src/slice_runs.rs", 37, 100);
-const panicSite9 = Location.at("fixtures/src/slice_runs.rs", 40, 43);
-const panicSite10 = Location.at("fixtures/src/slice_runs.rs", 45, 13);
-const panicSite11 = Location.at("fixtures/src/slice_runs.rs", 60, 44);
-const panicSite12 = Location.at("fixtures/src/slice_runs.rs", 74, 33);
-const panicSite13 = Location.at("fixtures/src/slice_runs.rs", 87, 20);
-const panicSite14 = Location.at("fixtures/src/slice_runs.rs", 93, 20);
+const panicSite8 = Location.at("fixtures/src/slice_runs.rs", 40, 40);
+const panicSite9 = Location.at("fixtures/src/slice_runs.rs", 44, 43);
+const panicSite10 = Location.at("fixtures/src/slice_runs.rs", 49, 13);
+const panicSite11 = Location.at("fixtures/src/slice_runs.rs", 75, 44);
+const panicSite12 = Location.at("fixtures/src/slice_runs.rs", 99, 15);
+const panicSite13 = Location.at("fixtures/src/slice_runs.rs", 114, 20);
+const panicSite14 = Location.at("fixtures/src/slice_runs.rs", 120, 20);
 function chunked(): undefined {
 	const values: number[] = [
 		1,
@@ -218,10 +218,7 @@ function split(): undefined {
 	const isZero: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"] = (value: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value, 0);
+		return value === 0;
 	};
 	let v!: Arguments;
 	const args: [(number[] | SliceMut<number>)[]] = [Iter.collectVec(Vec.split(values, isZero), void 0, {
@@ -500,10 +497,7 @@ function split(): undefined {
 	print(v10);
 	const slice2: number[] = changed;
 	loop2: for (const item2 of Vec.rsplitnMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(2), (value3: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value3, 0);
+		return value3 === 0;
 	})) {
 		const piece2: number[] | SliceMut<number> = item2;
 		let first!: Ref<number>;
@@ -529,10 +523,7 @@ function split(): undefined {
 	print(v11);
 	const slice3: number[] = changed;
 	loop3: for (const item3 of Vec.splitInclusiveMut(Vec.sliceMut(slice3, 0, Vec.len(slice3)), (value4: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value4, 0);
+		return value4 === 0;
 	})) {
 		const piece3: number[] | SliceMut<number> = item3;
 		Vec.reverse(piece3);

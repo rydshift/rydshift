@@ -1,0 +1,234 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum trait_default_generic_drop {
+        public struct Loud {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.trait_default_generic_drop.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.trait_default_generic_drop.Loud
+
+            public static func drop(_ this: inout crate.trait_default_generic_drop.Loud) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public protocol Run {
+            associatedtype Value
+
+            associatedtype Item
+
+            static func _dropItem(_ param0: Item) throws(RydshiftMirror.Panic) -> ()
+
+            static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
+
+            static func run(_ param0: Item, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> ()
+        }
+
+        public enum Run_Glue<Witness: Run>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Value
+
+            public static func drop(_ value: Witness.Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropValue(value)
+            }
+        }
+
+        public enum Run_Item_Glue<Witness: Run>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Item
+
+            public static func drop(_ value: Witness.Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropItem(value)
+            }
+        }
+
+        public protocol Object_Run<Item>: RydshiftMirror.DynamicLayout {
+            associatedtype Item
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Run {
+            public struct Boxed<ObjectImplWitness: crate.trait_default_generic_drop.Run>: Object_Run {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Item = ObjectImplWitness.Item
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_default_generic_drop.Run>: Object_Run {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Item = ObjectImplWitness.Item
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_default_generic_drop.Run>: Object_Run {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Item = ObjectImplWitness.Item
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.trait_default_generic_drop.Run where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.trait_default_generic_drop.Object_Run<ObjectAssociated0>
+
+                public typealias Item = ObjectAssociated0
+
+                public static func _dropItem(_ param0: Item) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public static func run(_ param0: Item, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func _dropValue(_ dropped: any crate.trait_default_generic_drop.Object_Run<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> () {
+                    try dropped.drop()
+                }
+            }
+        }
+
+        public enum impl1<Item, DropItem: RydshiftMirror.DropGlue>: crate.trait_default_generic_drop.Run where DropItem.Value == Item {
+            public typealias Value = ()
+
+            public static func _dropItem(_ dropped: Item) throws(RydshiftMirror.Panic) -> () {
+                try DropItem.drop(dropped)
+            }
+
+            public static func _dropValue(_ dropped: ()) throws(RydshiftMirror.Panic) -> () {
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                let operand: Swift.Optional<crate.trait_default_generic_drop.Loud> = .`some`(crate.trait_default_generic_drop.Loud(RydshiftMirror.Str("normal")))
+                try crate.trait_default_generic_drop.impl1<crate.trait_default_generic_drop.Loud, crate.trait_default_generic_drop.drop_glue_0>.run(operand!, false)
+            }
+            return
+        }
+
+        public static func panic_case_trait_default_generic_drop() throws(RydshiftMirror.Panic) -> () {
+            do {
+                let operand: Swift.Optional<crate.trait_default_generic_drop.Loud> = .`some`(crate.trait_default_generic_drop.Loud(RydshiftMirror.Str("panic")))
+                try crate.trait_default_generic_drop.impl1<crate.trait_default_generic_drop.Loud, crate.trait_default_generic_drop.drop_glue_0>.run(operand!, true)
+            }
+            return
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = crate.trait_default_generic_drop.Loud
+
+            public static func drop(_ value: crate.trait_default_generic_drop.Loud) throws(RydshiftMirror.Panic) -> () {
+                try crate.trait_default_generic_drop.Loud._drop(value)
+            }
+        }
+    }
+}
+
+extension crate.trait_default_generic_drop.Run {
+    public static func run(_ item: Item, _ panic_first: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
+        var live_item: Swift.Bool = true
+        do throws(RydshiftMirror.Panic) {
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("run\n")))
+            if panic_first {
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("default panics")), at: RydshiftMirror.Location(file: "fixtures/src/trait_default_generic_drop.rs", line: (16 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            }
+            do {
+                live_item = false
+                let value: Item = item
+                try crate.trait_default_generic_drop.Run_Item_Glue<Self>.drop(value)
+            }
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
+            if RydshiftMirror.Live.holds(live_item) {
+                live_item = false
+                try crate.trait_default_generic_drop.Run_Item_Glue<Self>.drop(item)
+            }
+            return
+        } catch let panic {
+            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                if RydshiftMirror.Live.holds(live_item) {
+                    try crate.trait_default_generic_drop.Run_Item_Glue<Self>.drop(item)
+                }
+            }
+            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+            throw panic
+        }
+    }
+}

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U64, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, Cmp, some, Option, Tuple, Range, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U64, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, some, Option, Tuple, Range, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, Peekable, RepeatNIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/iterator_consumers_rest.rs", 17, 44);
 const panicSite1 = Location.at("fixtures/src/iterator_consumers_rest.rs", 21, 53);
@@ -50,7 +50,7 @@ export function main(): undefined {
 	] satisfies number[];
 	let v!: Arguments;
 	const args: [number] = [Iter.fold(Vec.iter(values), 0, (sum: number, value: number): number => {
-		return I32.add(I32.Mul.mul(sum, 2, panicSite0), value, panicSite0);
+		return I32.add(I32.mul(sum, 2, panicSite0), value, panicSite0);
 	})] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["fold ", "\n"], args2, [{
@@ -66,7 +66,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const checked: Option<number> = Iter.tryFoldOption(Vec.iter(values), 0, (sum2: number, value2: number): Option<number> => {
-		return U8.checkedAdd(sum2, U8.Mul.mul(U8.cast(value2, "i32"), 20, panicSite1));
+		return U8.checkedAdd(sum2, U8.mul(U8.cast(value2, "i32"), 20, panicSite1));
 	});
 	let v2!: Arguments;
 	const args3: [Option<number>] = [checked] satisfies [Option<number>];
@@ -102,17 +102,11 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [Option<number | bigint>, Option<number | bigint>] = [Option.map(Iter.position(Vec.iter(values), (value4: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value4, 1);
+		return value4 === 1;
 	}), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}), Option.map(Iter.rposition(Vec.iter(values), (value5: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(value5, 1);
+		return value5 === 1;
 	}), (crossed2) => {
 		return IntegerCrossing.wideHybrid(crossed2);
 	})] satisfies [Option<number | bigint>, Option<number | bigint>];
@@ -145,7 +139,7 @@ export function main(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [Option<number>] = [Iter.findMap(Vec.iter(values), (value6: number): Option<number> => {
-		return Option.boolThen(Cmp.gt(I32.PartialOrd, value6, 4), (): number => {
+		return Option.boolThen(value6 > 4, (): number => {
 			return I32.mul(value6, 10, panicSite2);
 		});
 	})] satisfies [Option<number>];
@@ -199,10 +193,10 @@ export function main(): undefined {
 	const args13: [Option<number>, Option<number>, number | bigint] = [
 		Iter.last(Vec.iter(values), void 0, panicSite6),
 		Iter.nth(Iter.filter(Vec.iter(values), (value8: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, value8, 1);
+			return value8 > 1;
 		}), IntegerCrossing.narrowHybrid(3)),
 		IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(values), (value9: number): boolean => {
-			return Cmp.gt(I32.PartialOrd, value9, 2);
+			return value9 > 2;
 		}), void 0, panicSite7))
 	] satisfies [Option<number>, Option<number>, number | bigint];
 	const args14: Argument[] = [
@@ -277,7 +271,7 @@ export function main(): undefined {
 	}) satisfies number[];
 	const all: boolean = Iter.all(Vec.iter(values), (value10: number): boolean => {
 		Vec.push(visited, value10);
-		return Cmp.lt(I32.PartialOrd, value10, 5);
+		return value10 < 5;
 	});
 	let v9!: Arguments;
 	const args17: [boolean, number[]] = [all, visited] satisfies [boolean, number[]];
@@ -311,10 +305,7 @@ export function main(): undefined {
 	let even!: number[];
 	let odd!: number[];
 	const patternValue = Iter.partition(Vec.iter(values), (value11: number): boolean => {
-		return {
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(value11, 2, panicSite8), 0);
+		return I32.rem(value11, 2, panicSite8) === 0;
 	}, void 0, {
 		size: 4,
 		align: 4,
@@ -357,7 +348,7 @@ export function main(): undefined {
 	let left3!: number[];
 	let right3!: string[];
 	const patternValue2 = Iter.unzip(Iter.map(Iter.take(Vec.iter(values), IntegerCrossing.narrowHybrid(3)), (value12: number): [number, string] => {
-		return [value12, Char.fromU8(U8.Add.add(97, U8.cast(value12, "i32"), panicSite9))] satisfies [number, string];
+		return [value12, Char.fromU8(U8.add(97, U8.cast(value12, "i32"), panicSite9))] satisfies [number, string];
 	}), {
 		size: 4,
 		align: 4,
@@ -414,7 +405,7 @@ export function main(): undefined {
 	const running: number[] = Iter.collectVec(Iter.scanRef<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value13: number): Option<number> => {
 		const target: Ref<number> = total;
 		target.v = I32.add(target.v, value13);
-		return Cmp.lt(I32.PartialOrd, total.v, 20) ? some(total.v) : null;
+		return total.v < 20 ? some(total.v) : null;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -440,7 +431,7 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	const taken: number[] = Iter.collectVec(Iter.takeWhile(Vec.iter(values), (value14: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value14, 5);
+		return value14 < 5;
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -457,7 +448,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const skipped: number[] = Iter.collectVec(Iter.skipWhile(Vec.iter(values), (value15: number): boolean => {
-		return Cmp.lt(I32.PartialOrd, value15, 5);
+		return value15 < 5;
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -684,7 +675,7 @@ export function main(): undefined {
 				const s: Peekable<number> = peeking;
 				const value17: number = value16;
 				let patternValue4: Option<number> = Iter.nextIf(s, (next2: number): boolean => {
-					return Cmp.gt(I32.PartialOrd, next2, value17);
+					return next2 > value17;
 				});
 				if (true && patternValue4 !== null && (next = patternValue4, true)) {
 					Vec.push(group, next);

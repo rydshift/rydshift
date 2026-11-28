@@ -1835,7 +1835,7 @@ export function borrow(self: OwnedLabel): Label {
 }
 export function kind<
 	B,
-	Associated0
+	Associated0 = unknown
 >(self: Cow<B, Associated0>, dictionary1: ({
 	readonly toOwned: (value: B) => Associated0;
 } & {
@@ -1866,7 +1866,7 @@ export function kind<
 }
 export function shown<
 	B,
-	Associated0
+	Associated0 = unknown
 >(self: Cow<B, Associated0>, dictionary1: ({
 	readonly toOwned: (value: B) => Associated0;
 } & {
@@ -3568,7 +3568,7 @@ export const impl20 = {
 };
 export function impl22<
 	B,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: ({
 	readonly toOwned: (value: B) => Associated0;
 } & {

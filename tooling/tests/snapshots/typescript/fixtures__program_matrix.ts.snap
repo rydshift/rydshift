@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, U8, Usize, IntegerCrossing, F64, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I64, U8, Usize, IntegerCrossing, F64, Fmt, Formatter, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_matrix.rs", 13, 20);
 const panicSite1 = Location.at("fixtures/src/program_matrix.rs", 13, 9);
@@ -12,6 +12,8 @@ const panicSite4 = Location.at("fixtures/src/program_matrix.rs", 44, 38);
 const panicSite5 = Location.at("fixtures/src/program_matrix.rs", 133, 67);
 const panicSite6 = Location.at("fixtures/src/program_matrix.rs", 135, 38);
 const panicSite7 = Location.at("fixtures/src/program_matrix.rs", 135, 19);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite8 = Location.at("fixtures/src/program_matrix.rs", 88, 9);
 const panicSite9 = Location.at("fixtures/src/program_matrix.rs", 97, 34);
 const panicSite10 = Location.at("fixtures/src/program_matrix.rs", 110, 9);
@@ -51,16 +53,13 @@ const Matrix = {
 		{
 			let unwound = false;
 			try {
-				let patternValue: [number | bigint, number | bigint] = [Usize.Mul.mul(rows, columns, panicSite0), IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint, number | bigint];
+				let patternValue: [number | bigint, number | bigint] = [Usize.mul(rows, columns, panicSite0), IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint, number | bigint];
 				let matched: boolean = false;
 				let leftVal!: number | bigint;
 				let rightVal!: number | bigint;
 				if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 					matched = true;
-					if (!{
-						...Usize.PartialEq,
-						isEq: true
-					}.eq(leftVal, rightVal)) {
+					if (!(leftVal === rightVal)) {
 						const kind: "Eq" | "Ne" | "Match" = "Eq";
 						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite1);
 					}
@@ -190,7 +189,7 @@ const Matrix = {
 	}, dictionary4: {
 		readonly from: (value: number, at?: Location) => T;
 	}, layout0: SortLayout | undefined): Matrix<T> {
-		let matrix: Matrix<T> = Matrix.make<T>(size, size, Vec.made(Vec.fromElem(dictionary3.default(), IntegerCrossing.narrowHybrid(Usize.Mul.mul(size, size, panicSite5)), dictionary2), layout0));
+		let matrix: Matrix<T> = Matrix.make<T>(size, size, Vec.made(Vec.fromElem(dictionary3.default(), IntegerCrossing.narrowHybrid(Usize.mul(size, size, panicSite5)), dictionary2), layout0));
 		loop: for (const item of Range.new<number | bigint>(0, size)) {
 			const index2: number | bigint = item;
 			const value: T = dictionary4.from(1, panicSite6);
@@ -226,7 +225,7 @@ export function clone<T>(self: Matrix<T>, dictionary1: {
 	return {
 		rows: Usize.Clone.clone(self.rows),
 		columns: Usize.Clone.clone(self.columns),
-		values: Vec.Clone(dictionary1, drop0, Location.std().collections.vecCloneElement).clone(self.values)
+		values: Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(self.values)
 	} satisfies Matrix<T>;
 }
 export function eq<T>(self: Matrix<T>, other: Matrix<T>, dictionary1: {
@@ -234,23 +233,17 @@ export function eq<T>(self: Matrix<T>, other: Matrix<T>, dictionary1: {
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
-	return {
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(self.rows, other.rows) && {
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(self.columns, other.columns) && Vec.PartialEq(dictionary1, Location.std().slices.sliceNeElement).eq(self.values, other.values);
+	return self.rows === other.rows && self.columns === other.columns && Vec.PartialEq(dictionary1, Location.stdAt(stdSite1)).eq(self.values, other.values);
 }
 export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: Location, drop0?: (value: T) => void): T {
 	let row!: number | bigint;
 	let column!: number | bigint;
 	const patternValue = parameter;
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
-	if (!(Cmp.lt(Usize.PartialOrd, row, self.rows) && Cmp.lt(Usize.PartialOrd, column, self.columns))) {
+	if (!(row < self.rows && column < self.columns)) {
 		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
-	return Vec.index(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns, caller0), column, caller0), caller0);
+	return Vec.index(self.values, Usize.add(Usize.mul(row, self.columns, caller0), column, caller0), caller0);
 }
 export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: Location, drop0?: (value: T) => void): T | Ref<T> {
 	let row!: number | bigint;
@@ -258,10 +251,10 @@ export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number
 	const patternValue = parameter;
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
 	let v!: T | Ref<T>;
-	if (!(Cmp.lt(Usize.PartialOrd, row, self.rows) && Cmp.lt(Usize.PartialOrd, column, self.columns))) {
+	if (!(row < self.rows && column < self.columns)) {
 		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
-	v = Vec.indexMut(self.values, Usize.Add.add(Usize.Mul.mul(row, self.columns, caller0), column, caller0), caller0);
+	v = Vec.indexMut(self.values, Usize.add(Usize.mul(row, self.columns, caller0), column, caller0), caller0);
 	return v;
 }
 export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
@@ -330,10 +323,7 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 	let rightVal!: number | bigint;
 	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched = true;
-		if (!{
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(leftVal, rightVal)) {
+		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite10);
 		}
@@ -341,7 +331,7 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let values: T[] = Vec.withCapacity(Usize.Mul.mul(self.rows, right.columns, panicSite11), layout0);
+	let values: T[] = Vec.withCapacity(Usize.mul(self.rows, right.columns, panicSite11), layout0);
 	loop: for (const item of Range.new<number | bigint>(0, self.rows)) {
 		const row: number | bigint = item;
 		loop2: for (const item2 of Range.new<number | bigint>(0, right.columns)) {
@@ -368,7 +358,7 @@ export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
 		try_.value;
 		loop2: for (const item2 of Range.new<number | bigint>(0, self.columns)) {
 			const column: number | bigint = item2;
-			if (Cmp.gt(Usize.PartialOrd, column, 0)) {
+			if (column > 0) {
 				const try_2: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose([", "], [], []));
 				if (!try_2.ok) {
 					return err(try_2.error);
@@ -401,7 +391,7 @@ export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
 			return err(try_4.error);
 		}
 		try_4.value;
-		if (Cmp.lt(Usize.PartialOrd, Usize.Add.add(row, 1, panicSite17), self.rows)) {
+		if (Usize.add(row, 1, panicSite17) < self.rows) {
 			const try_5: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose(["\n"], [], []));
 			if (!try_5.ok) {
 				return err(try_5.error);
@@ -434,10 +424,7 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 	let rightVal!: number | bigint;
 	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched = true;
-		if (!{
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(leftVal, rightVal)) {
+		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["trace requires a square matrix"], [], [])), Usize.Debug, Usize.Debug, panicSite18);
 		}
@@ -500,10 +487,7 @@ function dot<T>(left: T[] | SliceMut<T>, right: T[] | SliceMut<T>, dictionary1: 
 	let rightVal!: number | bigint;
 	if (!matched && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched = true;
-		if (!{
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(leftVal, rightVal)) {
+		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
 			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["dot product shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite22);
 		}
@@ -904,7 +888,7 @@ export function main(): undefined {
 	let v14!: Arguments;
 	const args27: [Matrix<number>] = [Matrix.map<number, number, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>(transformed, pointed$[crate]_205285, F64.Clone, F64.Clone, {
+	}["call"]>(transformed, pointed$[crate]_258162, F64.Clone, F64.Clone, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -1123,9 +1107,9 @@ export function impl11<T>(dictionary1: {
 	} };
 	return record8;
 }
-const pointed$[crate]_205285: {
+const pointed$[crate]_258162: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return F64.round(argument0_);
 };
-Island.registerValue("[crate]:205285", pointed$[crate]_205285);
+Island.registerValue("[crate]:258162", pointed$[crate]_258162);

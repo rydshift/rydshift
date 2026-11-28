@@ -76,10 +76,7 @@ export function drop(self: Ranked): undefined {
 	return;
 }
 export function eq(self: Ranked, other: Ranked): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -118,13 +115,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 	const self2: Ranked = self;
 	const other2: Ranked = other;
 	if (Option.isSomeAnd(s, (rank: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(rank, self2[0]) || {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(rank, other2[0]);
+		return rank === self2[0] || rank === other2[0];
 	})) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
@@ -1124,4 +1115,4 @@ export const impl4 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: Location) 
 export const impl5 = { cmp: (arg0: Ranked, arg1: Ranked) => {
 	return cmp(arg0, arg1);
 } };
-Island.registerValue("[crate]:4580", PANICKING());
+Island.registerValue("[crate]:6578", PANICKING());

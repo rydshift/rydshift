@@ -29,7 +29,7 @@ export function main(): undefined {
 	let patternValue: [number, number] = operands<number>([127, 0] satisfies number[], I8.Clone, I8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I8.Add.add(left, right, panicSite2)] satisfies [number];
+	const args: [number] = [I8.add(left, right, panicSite2)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -51,7 +51,7 @@ export function panicCaseI8Add(): undefined {
 	let patternValue: [number, number] = operands<number>([127, 1] satisfies number[], I8.Clone, I8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I8.Add.add(left, right, panicSite3)] satisfies [number];
+	const args: [number] = [I8.add(left, right, panicSite3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -95,7 +95,7 @@ export function panicCaseI32Mul(): undefined {
 	let patternValue: [number, number] = operands<number>([2147483647, 2] satisfies number[], I32.Clone, I32.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I32.Mul.mul(left, right, panicSite5)] satisfies [number];
+	const args: [number] = [I32.mul(left, right, panicSite5)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

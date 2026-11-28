@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Fmt, print, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Location } from "@rydshift/mirror";
+import { U8, Fmt, print, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Never, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Poll } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_temporary_parts.rs", 19, 32);
 const panicSite1 = Location.at("fixtures/src/drop_temporary_parts.rs", 44, 5);
@@ -138,7 +138,7 @@ function maybe(value: number): [Option<Noisy>, Noisy] {
 	{
 		let unwound = false;
 		try {
-			s = { 0: U8.Add.add(value, 1, panicSite0) } satisfies Noisy;
+			s = { 0: U8.add(value, 1, panicSite0) } satisfies Noisy;
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -587,6 +587,7 @@ export function panicCasePatternTemporary(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 type Holder = {
 	inner: Noisy;

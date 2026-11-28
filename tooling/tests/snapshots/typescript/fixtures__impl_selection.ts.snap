@@ -8,6 +8,7 @@ const panicSite0 = Location.at("fixtures/src/impl_selection.rs", 15, 18);
 const panicSite1 = Location.at("fixtures/src/impl_selection.rs", 53, 35);
 const panicSite2 = Location.at("fixtures/src/impl_selection.rs", 103, 17);
 const panicSite3 = Location.at("fixtures/src/impl_selection.rs", 107, 10);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite4 = Location.at("fixtures/src/impl_selection.rs", 136, 16);
 const panicSite5 = Location.at("fixtures/src/impl_selection.rs", 136, 35);
 const panicSite6 = Location.at("fixtures/src/impl_selection.rs", 140, 20);
@@ -35,21 +36,34 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue1<
+function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<
 	First,
 	Second
 >(value: [First, Second], drop0?: (value: First) => void, drop1?: (value: Second) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value[0]);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		if (drop1 !== void 0) {
-			drop1(value[1]);
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
 		}
 	} catch (error2) {
 		failure = continued(failure, error2);
@@ -188,7 +202,7 @@ export function fmt2(self: Triangle, formatter: Formatter): Result<undefined, Fm
 	return Formatter.writeFmt(s, v);
 }
 export function area(self: Square): number {
-	return F64.Mul.mul(self[0], self[0]);
+	return self[0] * self[0];
 }
 var SIDESCell: {
 	v: number;
@@ -200,7 +214,7 @@ export function SIDES(): number {
 	return SIDESCell.v;
 }
 export function area2(self: Triangle): number {
-	return F64.Mul.mul(self[0], self[1]) / 2;
+	return self[0] * self[1] / 2;
 }
 export function describe2(self: Triangle): RustString {
 	let v!: RustString;
@@ -321,10 +335,7 @@ export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [F64.Debug]);
 }
 export function eq(self: Meters, other: Meters): boolean {
-	return {
-		...F64.PartialEq,
-		isEq: false
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
@@ -336,8 +347,8 @@ export type Feet = {
 	0: number;
 };
 export function eq2(self: Meters, other: Feet): boolean {
-	const difference: number = self[0] - F64.Mul.mul(other[0], .3048);
-	return Cmp.lt(F64.PartialOrd, difference, .001) && Cmp.gt(F64.PartialOrd, difference, -.001);
+	const difference: number = self[0] - other[0] * .3048;
+	return difference < .001 && difference > -.001;
 }
 export type Counted = {
 	0: number;
@@ -346,7 +357,7 @@ export function fmt5(self: Counted, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Counted", [self[0]], [U32.Debug]);
 }
 export function clone(self: Counted): Counted {
-	return { 0: U32.Add.add(self[0], 1, panicSite2) } satisfies Counted;
+	return { 0: U32.add(self[0], 1, panicSite2) } satisfies Counted;
 }
 export type Holder<T> = {
 	first: Counted;
@@ -365,7 +376,7 @@ export function clone2<T>(self: Holder<T>, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			s2 = Vec.Clone(impl13, void 0, Location.std().collections.vecCloneElement).clone(self.rest);
+			s2 = Vec.Clone(impl13, void 0, Location.stdAt(stdSite0)).clone(self.rest);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -424,7 +435,7 @@ export function first2(self: Wrapper<string>): RustString {
 }
 function firstTwice<
 	C,
-	Associated0
+	Associated0 = unknown
 >(container: C, dictionary1: {
 	"first"(arg0: C, caller0?: Location): Associated0;
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
@@ -532,13 +543,7 @@ export function fmt7(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq3(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
@@ -590,7 +595,7 @@ export function doubled<Self>(self: Self, dictionary1: DynBound<Self, {
 	"weight"(arg0: Self): number;
 	"doubled"(arg0: Self): number;
 }>, drop0?: (value: Self) => void): number {
-	return I32.Mul.mul(dictionary1.weight(self), 2, panicSite10);
+	return I32.mul(dictionary1.weight(self), 2, panicSite10);
 }
 type Parcel = {
 	0: number;
@@ -629,13 +634,13 @@ export function doubled2<T>(self: Option<T>, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Mul.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite12);
+	return I32.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite12);
 }
 export function weight4<T>(self: T, dictionary1: {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 }, drop0?: (value: T) => void): number {
-	return I32.Add.add(dictionary1.weight(self), 1, panicSite13);
+	return I32.add(dictionary1.weight(self), 1, panicSite13);
 }
 export function weight5<
 	First,
@@ -647,7 +652,7 @@ export function weight5<
 	"weight"(arg0: Second): number;
 	"doubled"(arg0: Second): number;
 }, drop0?: (value: First) => void, drop1?: (value: Second) => void): number {
-	return I32.Add.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite14);
+	return I32.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite14);
 }
 function weigh<T>(value: T, dictionary1: {
 	"weight"(arg0: T): number;
@@ -708,7 +713,7 @@ type Celsius = {
 	0: number;
 };
 export function render(self: Celsius): number {
-	return I32.Add.add(I32.div(I32.Mul.mul(self[0], 9, panicSite15), 5, panicSite15), 32, panicSite15);
+	return I32.add(I32.div(I32.mul(self[0], 9, panicSite15), 5, panicSite15), 32, panicSite15);
 }
 export function render2(self: Celsius): RustString {
 	let v!: RustString;
@@ -781,13 +786,10 @@ export function clone4(self: Token): Token {
 	return { id: I32.Clone.clone(self.id) } satisfies Token;
 }
 export function eq4(self: Token, other: Token): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.id, other.id);
+	return self.id === other.id;
 }
 export function make(seed: number): Token {
-	return { id: I32.Mul.mul(seed, 10, panicSite16) } satisfies Token;
+	return { id: I32.mul(seed, 10, panicSite16) } satisfies Token;
 }
 var LIMITCell: {
 	v: number;
@@ -1721,7 +1723,7 @@ export function main(): undefined {
 	print(v24);
 	const length: {
 		"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
-	}["call"] = pointed$[crate]_105587;
+	}["call"] = pointed$[crate]_136463;
 	let v25!: Arguments;
 	const args49: [number | bigint] = [Selected.length<number>({ 0: Vec.made([
 		1,
@@ -1913,7 +1915,7 @@ export function impl25<T>(dictionary1: {
 		},
 		doubled: (arg0: T[]) => {
 			return doubled<T[]>(arg0, record7, (value: T[]): void => {
-				dropGlue0(value, drop0);
+				dropGlue1(value, drop0);
 			});
 		}
 	};
@@ -1972,7 +1974,7 @@ export function impl28<
 		},
 		doubled: (arg0: [First, Second]) => {
 			return doubled<[First, Second]>(arg0, record10, (value: [First, Second]): void => {
-				dropGlue1(value, drop0, drop1);
+				dropGlue2(value, drop0, drop1);
 			});
 		}
 	};
@@ -2002,9 +2004,9 @@ export const impl36 = {
 	},
 	LIMIT
 };
-const pointed$[crate]_105587: {
+const pointed$[crate]_136463: {
 	"call"(arg0: Selected<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0: Selected<number[]>): number | bigint => {
 	return Selected.length<number>(argument0);
 };
-Island.registerValue("[crate]:105587", pointed$[crate]_105587);
+Island.registerValue("[crate]:136463", pointed$[crate]_136463);

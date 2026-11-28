@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
+import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite0 = Location.at("tooling/testground/src/comparisons.rs", 351, 15);
@@ -657,7 +657,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_39841)] satisfies [Option<number | bigint>];
+	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_64269)] satisfies [Option<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -3493,7 +3493,8 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = U8.Debug;
@@ -3511,7 +3512,8 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = impl39;
@@ -3550,7 +3552,8 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt4,
-			Debug: vt4
+			Debug: vt4,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt5 = Vec.Debug(U16.Debug);
@@ -3605,7 +3608,8 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt6,
-			Debug: vt6
+			Debug: vt6,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt7 = Bool.Debug;
@@ -3635,7 +3639,8 @@ export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt7,
-				Debug: vt7
+				Debug: vt7,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];
@@ -3664,7 +3669,8 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = I16.Debug;
@@ -3682,7 +3688,8 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = Char.Debug;
@@ -3707,7 +3714,8 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt3,
-			Debug: vt3
+			Debug: vt3,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt4 = Str.Debug;
@@ -3733,7 +3741,8 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt4,
-			Debug: vt4
+			Debug: vt4,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt5 = Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]);
@@ -3754,7 +3763,8 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 		},
 		vtable: {
 			...vt5,
-			Debug: vt5
+			Debug: vt5,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt6 = Vec.Debug(U8.Debug);
@@ -3783,7 +3793,8 @@ export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt6,
-				Debug: vt6
+				Debug: vt6,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];
@@ -3850,7 +3861,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt,
-				Debug: vt
+				Debug: vt,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt2 = U8.Debug;
@@ -3868,7 +3880,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt2,
-				Debug: vt2
+				Debug: vt2,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt3 = U16.Debug;
@@ -3887,7 +3900,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt3,
-				Debug: vt3
+				Debug: vt3,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt4 = F32.Debug;
@@ -3907,7 +3921,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt4,
-				Debug: vt4
+				Debug: vt4,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt5 = Vec.Debug(I8.Debug);
@@ -3963,7 +3978,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				},
 				vtable: {
 					...vt6,
-					Debug: vt6
+					Debug: vt6,
+					[Dyn.PLACED]: true
 				}
 			}
 		] satisfies unknown[];
@@ -3991,7 +4007,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt7,
-				Debug: vt7
+				Debug: vt7,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt8 = U8.Debug;
@@ -4009,7 +4026,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt8,
-				Debug: vt8
+				Debug: vt8,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt9 = U8.Debug;
@@ -4028,7 +4046,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt9,
-				Debug: vt9
+				Debug: vt9,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt10 = U8.Debug;
@@ -4048,7 +4067,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt10,
-				Debug: vt10
+				Debug: vt10,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt11 = U8.Debug;
@@ -4069,7 +4089,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 			},
 			vtable: {
 				...vt11,
-				Debug: vt11
+				Debug: vt11,
+				[Dyn.PLACED]: true
 			}
 		};
 		const vt12 = impl39;
@@ -4098,7 +4119,8 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 				},
 				vtable: {
 					...vt12,
-					Debug: vt12
+					Debug: vt12,
+					[Dyn.PLACED]: true
 				}
 			}
 		] satisfies unknown[];
@@ -4133,7 +4155,8 @@ export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		layout: layout0,
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = dictionary1;
@@ -4143,7 +4166,8 @@ export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		layout: layout0,
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = Option.Debug(dictionary1);
@@ -4164,7 +4188,8 @@ export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		}),
 		vtable: {
 			...vt3,
-			Debug: vt3
+			Debug: vt3,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt4 = Vec.Debug(dictionary1);
@@ -4210,7 +4235,8 @@ export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
 		}]),
 		vtable: {
 			...vt5,
-			Debug: vt5
+			Debug: vt5,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt6 = U8.Debug;
@@ -4239,7 +4265,8 @@ export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
 			},
 			vtable: {
 				...vt6,
-				Debug: vt6
+				Debug: vt6,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];
@@ -4594,9 +4621,9 @@ export function impl43<T>(dictionary1: {
 	} };
 	return record;
 }
-const pointed$[crate]_39841: {
+const pointed$[crate]_64269: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("[crate]:39841", pointed$[crate]_39841);
+Island.registerValue("[crate]:64269", pointed$[crate]_64269);

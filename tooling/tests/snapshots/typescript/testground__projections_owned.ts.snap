@@ -15,8 +15,11 @@ function dropGlue0<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -28,45 +31,67 @@ function dropGlue2(value: Owned[]): void {
 		dropGlue1(element);
 	});
 }
-function dropGlue3<T>(value: Option<T>, drop0?: (value: T) => void): void {
-	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
-		}
-	}
-}
-function dropGlue4<
-	T,
+function dropGlue3<
+	I,
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue4<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
 function dropGlue5<
+	T,
+	Associated0
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue6<
 	S,
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
-function dropGlue6(value: OwnedHasher): void {
+function dropGlue7(value: OwnedHasher): void {
 	dropGlue1(value[0]);
 }
-function dropGlue7(value: Option<Owned>): void {
+function dropGlue8(value: Option<Owned>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue8(value: Pulled<Counter, Owned>): void {
-	dropGlue7(value.last);
+function dropGlue9(value: Pulled<Counter, Owned>): void {
+	dropGlue8(value.last);
 }
-function dropGlue9(value: Holder<ArrayIter<Owned>, Owned>): void {
+function dropGlue10(value: Holder<ArrayIter<Owned>, Owned>): void {
 	let failure!: unknown;
 	try {
 		Iter.drop(value.source);
@@ -74,7 +99,7 @@ function dropGlue9(value: Holder<ArrayIter<Owned>, Owned>): void {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue7(value.item);
+		dropGlue8(value.item);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -82,13 +107,13 @@ function dropGlue9(value: Holder<ArrayIter<Owned>, Owned>): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue11(value: Option<ArrayIter<Owned>>): void {
+function dropGlue12(value: Option<ArrayIter<Owned>>): void {
 	if (value !== null) {
 		Iter.drop(value);
 	}
 }
-function dropGlue10(value: Bare<Owned[], ArrayIter<Owned>>): void {
-	dropGlue11(value.iter);
+function dropGlue11(value: Bare<Owned[], ArrayIter<Owned>>): void {
+	dropGlue12(value.iter);
 }
 type Owned = {
 	0: number;
@@ -131,7 +156,7 @@ export function write(self: OwnedHasher, _bytes: number[] | SliceMut<number>): u
 }
 function blockOn<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -239,7 +264,7 @@ function made(value: number): Future<Owned> {
 }
 function firstLeft<
 	I,
-	Associated0
+	Associated0 = unknown
 >(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -316,7 +341,7 @@ function firstLeft<
 }
 function outputLeft<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, panicAfter: boolean, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -375,7 +400,7 @@ function outputLeft<
 }
 function derefTargetLeft<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(value: Associated0, panicFirst: boolean, dictionary1: {
 	"deref"(value: Value): Associated0;
 } & {
@@ -434,7 +459,7 @@ function derefTargetLeft<
 }
 function ownedLeft<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(value: Associated0, dictionary1: ({
 	readonly toOwned: (value: Value) => Associated0;
 } & {
@@ -477,7 +502,7 @@ function ownedLeft<
 }
 function indexedLeft<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(value: Associated0, dictionary1: {
 	readonly index: (left: Value, right: number | bigint, at?: Location) => Associated0;
 } & {
@@ -550,7 +575,7 @@ function hasherLeft<State>(value: Hasher, dictionary1: BuildHasher<State> & {
 }
 function throughIterator<
 	Parameter0,
-	Associated0
+	Associated0 = unknown
 >(iter2: Parameter0, panicFirst: boolean, dictionary1: {
 	readonly next: (iterator: Parameter0, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Parameter0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -657,7 +682,7 @@ function throughIterator<
 }
 function throughSupertrait<
 	Parameter0,
-	Associated0
+	Associated0 = unknown
 >(iter2: Parameter0, panicFirst: boolean, dictionary1: {
 	readonly Iterator: {
 		readonly next: (iterator: Parameter0, caller0?: Location) => Option<Associated0>;
@@ -814,8 +839,8 @@ export function more(self: Owned[]): ArrayIter<Owned> {
 }
 function throughAssociated<
 	Parameter0,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(source: Parameter0, panicFirst: boolean, dictionary1: {
 	"iter"(arg0: Parameter0): Associated1;
 	readonly iter_0: {
@@ -847,7 +872,7 @@ function throughAssociated<
 		let unwound = false;
 		try {
 			live = false;
-			throughIterator(dictionary1.iter(source), panicFirst, dictionary1.iter_0, dictionary1.Iter_drop);
+			throughIterator<Associated1, Associated0>(dictionary1.iter(source), panicFirst, dictionary1.iter_0, dictionary1.Iter_drop);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -872,8 +897,8 @@ function throughAssociated<
 }
 function throughAssociatedSupertrait<
 	Parameter0,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(source: Parameter0, panicFirst: boolean, dictionary1: {
 	"more"(arg0: Parameter0): Associated1;
 	readonly iter_0: DynBound<Associated1, {
@@ -930,7 +955,7 @@ function throughAssociatedSupertrait<
 		let unwound = false;
 		try {
 			live = false;
-			throughIterator(dictionary1.more(source), panicFirst, dictionary1.iter_0.Iterator, dictionary1.Iter_drop);
+			throughIterator<Associated1, Associated0>(dictionary1.more(source), panicFirst, dictionary1.iter_0.Iterator, dictionary1.Iter_drop);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -963,7 +988,7 @@ type Holder<
 const Holder = {
 	step: function<
 		I,
-		Associated0
+		Associated0 = unknown
 	>(self: Holder<I, Associated0>, dictionary1: {
 		readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 		readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -989,12 +1014,12 @@ const Holder = {
 		const value: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(self.source, dictionary1));
 		const old: Option<Associated0> = self.item;
 		self.item = value;
-		dropGlue0(old, dictionary1.Item_drop);
+		dropGlue3(old, dictionary1.Item_drop);
 		return;
 	},
 	clear: function<
 		I,
-		Associated0
+		Associated0 = unknown
 	>(self: Holder<I, Associated0>, dictionary1: {
 		readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 		readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1019,12 +1044,12 @@ const Holder = {
 	}, drop0?: (value: I) => void): undefined {
 		const old: Option<Associated0> = self.item;
 		self.item = null;
-		dropGlue0(old, dictionary1.Item_drop);
+		dropGlue3(old, dictionary1.Item_drop);
 		return;
 	},
 	swapped: function<
 		I,
-		Associated0
+		Associated0 = unknown
 	>(self: Holder<I, Associated0>, replacement: Associated0, dictionary1: {
 		readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 		readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1083,7 +1108,7 @@ const Holder = {
 	drained: function<T>(self: Holder<ArrayIter<T>, T>, layout0: SortLayout | undefined, drop0?: (value: T) => void): undefined {
 		const old: Option<T> = self.item;
 		self.item = null;
-		dropGlue3(old, drop0);
+		dropGlue4(old, drop0);
 		const value: ArrayIter<T> = Vec.intoIter<T>(Vec.made(Vec.new(), layout0) satisfies T[], drop0);
 		const old2: ArrayIter<T> = self.source;
 		self.source = value;
@@ -1099,8 +1124,8 @@ type Bare<
 };
 const Bare = { reset: function<
 	T,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Bare<T, Associated0>, dictionary1: {
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {
@@ -1131,7 +1156,7 @@ const Bare = { reset: function<
 }, drop0?: (value: T) => void): undefined {
 	const old: Option<Associated0> = self.iter;
 	self.iter = null;
-	dropGlue4(old, dictionary1.IntoIter_drop);
+	dropGlue5(old, dictionary1.IntoIter_drop);
 	return;
 } };
 type Counter = {
@@ -1155,7 +1180,7 @@ type Pulled<
 };
 const Pulled = { pull: function<
 	S,
-	Associated0
+	Associated0 = unknown
 >(self: Pulled<S, Associated0>, dictionary1: {
 	"out"(arg0: S | Ref<S>): Option<Associated0>;
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
@@ -1168,12 +1193,12 @@ const Pulled = { pull: function<
 	}));
 	const old: Option<Associated0> = self.last;
 	self.last = value2;
-	dropGlue5(old, dictionary1.Out_drop);
+	dropGlue6(old, dictionary1.Out_drop);
 	return;
 } };
 function cleared<
 	I,
-	Associated0
+	Associated0 = unknown
 >(holder: Holder<I, Associated0>, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1513,7 +1538,7 @@ export function main(): undefined {
 			return Hasher.ofHybrid(impl3.default(), impl4);
 		}),
 		Hasher_drop: (value: Hasher) => {
-			return dropGlue6(Hasher.original<OwnedHasher>(value));
+			return dropGlue7(Hasher.original<OwnedHasher>(value));
 		}
 	});
 	const s14: unknown = Vec.new() satisfies unknown;
@@ -1678,14 +1703,14 @@ export function main(): undefined {
 					unwound9 = true;
 					unwinding(thrown9, () => {
 						if (tmp2 !== void 0) {
-							dropGlue7(tmp2);
+							dropGlue8(tmp2);
 						}
 					});
 					throw thrown9;
 				} finally {
 					if (!unwound9) {
 						if (tmp2 !== void 0) {
-							dropGlue7(tmp2);
+							dropGlue8(tmp2);
 						}
 					}
 				}
@@ -1849,48 +1874,48 @@ export function main(): undefined {
 								} catch (thrown12) {
 									unwound12 = true;
 									unwinding(thrown12, () => {
-										dropGlue8(pulled);
+										dropGlue9(pulled);
 									});
 									throw thrown12;
 								} finally {
 									if (!unwound12) {
-										dropGlue8(pulled);
+										dropGlue9(pulled);
 									}
 								}
 							}
 						} catch (thrown13) {
 							unwound13 = true;
 							unwinding(thrown13, () => {
-								dropGlue9(drained);
+								dropGlue10(drained);
 							});
 							throw thrown13;
 						} finally {
 							if (!unwound13) {
-								dropGlue9(drained);
+								dropGlue10(drained);
 							}
 						}
 					}
 				} catch (thrown14) {
 					unwound14 = true;
 					unwinding(thrown14, () => {
-						dropGlue10(bare);
+						dropGlue11(bare);
 					});
 					throw thrown14;
 				} finally {
 					if (!unwound14) {
-						dropGlue10(bare);
+						dropGlue11(bare);
 					}
 				}
 			}
 		} catch (thrown15) {
 			unwound15 = true;
 			unwinding(thrown15, () => {
-				dropGlue9(holder);
+				dropGlue10(holder);
 			});
 			throw thrown15;
 		} finally {
 			if (!unwound15) {
-				dropGlue9(holder);
+				dropGlue10(holder);
 			}
 		}
 	}
@@ -2077,7 +2102,7 @@ export const impl4 = {
 };
 export function impl5<
 	Parameter0,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: {
 	readonly next: (iterator: Parameter0, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: Parameter0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;

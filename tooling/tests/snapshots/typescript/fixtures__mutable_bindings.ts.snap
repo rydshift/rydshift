@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, RustString, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/mutable_bindings.rs", 16, 41);
 const panicSite1 = Location.at("fixtures/src/mutable_bindings.rs", 18, 17);
@@ -218,7 +218,7 @@ export function main(): undefined {
 	}, (value10: number) => {
 		return owned = some(value10);
 	}), true)) {
-		if (Cmp.gt(I32.PartialOrd, value9.v, 5)) {
+		if (value9.v > 5) {
 			matched = true;
 			value9.v = I32.sub(value9.v, 5, panicSite7);
 		}

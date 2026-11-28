@@ -1,0 +1,1454 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, some, unwinding, Tuple, RangeInclusive, Range, RangeFrom, ref, deref, asRef, RangeFull, Discriminant, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import type { Option, Arguments, Argument, Ref, SliceMut, Bound, SliceIndexRecord, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/slice_index_objects.rs", 58, 40);
+const panicSite1 = Location.at("fixtures/src/slice_index_objects.rs", 58, 52);
+const panicSite2 = Location.at("fixtures/src/slice_index_objects.rs", 60, 18);
+const panicSite3 = Location.at("fixtures/src/slice_index_objects.rs", 60, 34);
+const panicSite4 = Location.at("fixtures/src/slice_index_objects.rs", 72, 5);
+function dropGlue0(value: Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue1(value: Option<Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	if (value !== null) {
+		Dyn.drop(value);
+	}
+}
+function dropGlue2(value: Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue3(value: Named): void {
+	Dyn.drop(value.index);
+}
+function measured<I>(index: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, unknown, unknown>, layout0: SortLayout, drop0?: (value: I) => void): number | bigint {
+	return Dyn.layoutOfValue(layout0, index).size;
+}
+function otherwise<
+	I,
+	Associated0 = unknown
+>(_index: I, fallback: Associated0, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>>, drop0?: (value: I) => void): Associated0 {
+	return fallback;
+}
+function lent<
+	I,
+	Associated0 = unknown
+>(_index: I, place: Associated0 | Ref<Associated0>, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>>, drop0?: (value: I) => void): Associated0 | Ref<Associated0> {
+	let v!: Associated0 | Ref<Associated0>;
+	v = place;
+	return v;
+}
+function textOtherwise<
+	I,
+	Associated0 = unknown
+>(index: I, fallback: Associated0, dictionary1: SliceIndexRecord<string, Ref<string>, I, Associated0, Associated0 | Ref<Associated0>>, layout0: SortLayout, drop0?: (value: I) => void): [number | bigint, Associated0] {
+	return [Dyn.layoutOfValue(layout0, index).size, fallback] satisfies [number | bigint, Associated0];
+}
+type Named = {
+	name: string;
+	index: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+};
+function ranges(): undefined {
+	const s22: unknown = Vec.new() satisfies unknown;
+	const held6: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: Range.new<number | bigint>(1, 3),
+		layout: {
+			size: 16,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "core::ops::range::Range<usize>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {}
+	};
+	let s16!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let s17!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let s18!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let s19!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let s20!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let s21!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let live6 = true;
+	{
+		let unwound6 = false;
+		try {
+			const held5: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = {
+				data: RangeFrom.new<number | bigint>(2, Usize.MAX),
+				layout: {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					name: "core::ops::range::RangeFrom<usize>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {}
+			};
+			let s11!: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let s12!: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let s13!: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let s14!: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let s15!: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let live5 = true;
+			{
+				let unwound5 = false;
+				try {
+					const held4: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = {
+						data: RangeTo.new(2),
+						layout: {
+							size: 8,
+							align: 8,
+							copy: true,
+							freeze: true,
+							name: "core::ops::range::RangeTo<usize>",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {}
+					};
+					let s7!: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let s8!: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let s9!: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let s10!: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let live4 = true;
+					{
+						let unwound4 = false;
+						try {
+							const held3: Dyn<{
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = {
+								data: RangeInclusive.new<number | bigint>(0, 1, Usize),
+								layout: {
+									size: 24,
+									align: 8,
+									niche: {
+										offset: 16,
+										bytes: 1,
+										start: 0n,
+										end: 1n
+									},
+									copy: false,
+									freeze: true,
+									name: "core::ops::range::RangeInclusive<usize>",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {}
+							};
+							let s4!: Dyn<{
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>;
+							let s5!: Dyn<{
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>;
+							let s6!: Dyn<{
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>;
+							let live3 = true;
+							{
+								let unwound3 = false;
+								try {
+									const held2: Dyn<{
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}> = {
+										data: RangeToInclusive.new(2),
+										layout: {
+											size: 8,
+											align: 8,
+											copy: true,
+											freeze: true,
+											name: "core::ops::range::RangeToInclusive<usize>",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {}
+									};
+									let s2!: Dyn<{
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>;
+									let s3!: Dyn<{
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>;
+									let live2 = true;
+									{
+										let unwound2 = false;
+										try {
+											const held: Dyn<{
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = {
+												data: RangeFull.new(),
+												layout: {
+													size: 0,
+													align: 1,
+													copy: true,
+													freeze: true,
+													name: "core::ops::range::RangeFull",
+													identity: "[identity]",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												vtable: {}
+											};
+											let s!: Dyn<{
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}>;
+											let live = true;
+											{
+												let unwound = false;
+												try {
+													const variant: Bound<number | bigint> = {
+														tag: "Excluded",
+														0: 0
+													};
+													s = {
+														data: [variant, { tag: "Unbounded" }] satisfies [Bound<number | bigint>, Bound<number | bigint>],
+														layout: {
+															size: 32,
+															align: 8,
+															niche: {
+																offset: 0,
+																bytes: 8,
+																start: 0n,
+																end: 2n
+															},
+															copy: true,
+															freeze: true,
+															name: "(core::ops::range::Bound<usize>, core::ops::range::Bound<usize>)",
+															identity: "[identity]",
+															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+														},
+														vtable: {}
+													};
+													live = false;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														if (live) {
+															Dyn.drop(held);
+														}
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														if (live) {
+															Dyn.drop(held);
+														}
+													}
+												}
+											}
+											s2 = held;
+											s3 = s;
+											live2 = false;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (live2) {
+													Dyn.drop(held2);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (live2) {
+													Dyn.drop(held2);
+												}
+											}
+										}
+									}
+									s4 = held2;
+									s5 = s2;
+									s6 = s3;
+									live3 = false;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (live3) {
+											Dyn.drop(held3);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (live3) {
+											Dyn.drop(held3);
+										}
+									}
+								}
+							}
+							s7 = held3;
+							s8 = s4;
+							s9 = s5;
+							s10 = s6;
+							live4 = false;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live4) {
+									Dyn.drop(held4);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live4) {
+									Dyn.drop(held4);
+								}
+							}
+						}
+					}
+					s11 = held4;
+					s12 = s7;
+					s13 = s8;
+					s14 = s9;
+					s15 = s10;
+					live5 = false;
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live5) {
+							Dyn.drop(held5);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live5) {
+							Dyn.drop(held5);
+						}
+					}
+				}
+			}
+			s16 = held5;
+			s17 = s11;
+			s18 = s12;
+			s19 = s13;
+			s20 = s14;
+			s21 = s15;
+			live6 = false;
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live6) {
+					Dyn.drop(held6);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live6) {
+					Dyn.drop(held6);
+				}
+			}
+		}
+	}
+	const ranges2: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[] = Vec.made([
+		held6,
+		s16,
+		s17,
+		s18,
+		s19,
+		s20,
+		s21
+	] satisfies Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::boxed::Box<dyn core::slice::index::SliceIndex<[u32], Output = [u32]>>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let live7 = true;
+	{
+		let unwound7 = false;
+		try {
+			const sizes: (number | bigint)[] = Iter.collectVec(Iter.map(Vec.iter(ranges2), (index: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number | bigint => {
+				return measured<Dyn<{
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>(index, {
+					get: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					getMut: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					index: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					indexMut: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					}
+				}, {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: false,
+					name: "dyn core::slice::index::SliceIndex<[u32], Output = [u32]>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, (value: Dyn<{
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): void => {
+					Dyn.drop(value);
+				});
+			}), void 0, {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "usize",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v!: Arguments;
+			const args: [(number | bigint)[]] = [sizes] satisfies [(number | bigint)[]];
+			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const values: number[] = [
+				10,
+				20,
+				30,
+				40
+			] satisfies number[];
+			let v2!: Arguments;
+			const args3: [number[] | SliceMut<number>] = [otherwise<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, number[] | SliceMut<number>>(Vec.index(ranges2, 0, panicSite0), Vec.indexRange(values, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite1), {
+				get: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				getMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				index: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				indexMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				}
+			}, (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [number[] | SliceMut<number>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let window: number[] = [
+				1,
+				2,
+				3
+			] satisfies number[];
+			Vec.fill(deref(lent<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, number[] | SliceMut<number>>(Vec.index(ranges2, 6, panicSite2), Vec.indexMutRange(window, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite3), {
+				get: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				getMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				index: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				indexMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				}
+			}, (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})), 7, U32.Clone);
+			let v3!: Arguments;
+			const args5: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.len(ranges2)), window] satisfies [number | bigint, number[]];
+			const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt), Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			live7 = false;
+			dropGlue0(ranges2);
+			let held7: Range<number | bigint> = Range.new<number | bigint>(0, 1);
+			const mutable: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = {
+				data: held7,
+				layout: {
+					size: 16,
+					align: 8,
+					copy: false,
+					freeze: true,
+					name: "core::ops::range::Range<usize>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {}
+			};
+			let v4!: Arguments;
+			const args7: [number | bigint] = [measured<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(mutable, {
+				get: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				getMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				index: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				indexMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				}
+			}, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn core::slice::index::SliceIndex<[u32], Output = [u32]>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [number | bigint];
+			const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let v5!: Arguments;
+			const args9: [Range<number | bigint>] = [held7] satisfies [Range<number | bigint>];
+			const args10: Argument[] = [Fmt.arg(args9[0], {
+				...Range.Debug(Usize.Debug),
+				trustedRandomAccess: true
+			}.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			return;
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live7) {
+					dropGlue0(ranges2);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live7) {
+					dropGlue0(ranges2);
+				}
+			}
+		}
+	}
+}
+function positions(): undefined {
+	const position: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: 2,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {}
+	};
+	let number_: number = 5;
+	const place: Ref<number> = asRef(lent<Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>, number>(position, ref(() => {
+		return number_;
+	}, (value: number) => {
+		number_ = value;
+	}), {
+		get: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		getMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		index: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		indexMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		}
+	}, (value: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	}));
+	place.v = U32.add(place.v, 2, panicSite4);
+	let v!: Arguments;
+	const args: [number | bigint, number] = [measured<Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(position, {
+		get: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		getMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		index: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		indexMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		}
+	}, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: false,
+		name: "dyn core::slice::index::SliceIndex<[u32], Output = u32>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, (value: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	}), number_] satisfies [number | bigint, number];
+	const args2: Argument[] = [Fmt.arg(args[1], U32.Display.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const boxed: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: 0,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "usize",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {}
+	};
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const args3: [number, number | bigint] = [otherwise<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, number>(boxed, 9, {
+				get: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				getMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				index: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				indexMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				}
+			}, (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			}), measured<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(boxed, {
+				get: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				getMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				index: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				indexMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				}
+			}, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn core::slice::index::SliceIndex<[u32], Output = u32>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [number, number | bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live = false;
+			Dyn.drop(boxed);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			}
+		}
+	}
+}
+function text(): undefined {
+	const word: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: Range.new<number | bigint>(1, 3),
+		layout: {
+			size: 16,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "core::ops::range::Range<usize>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {}
+	};
+	let v!: Arguments;
+	const args: [[number | bigint, string]] = [textOtherwise<Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>, string>(word, "fallback", {
+		get: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		getMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		index: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		indexMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		}
+	}, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: false,
+		name: "dyn core::slice::index::SliceIndex<str, Output = str>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, (value: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [[number | bigint, string]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const held2: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: RangeTo.new(2),
+		layout: {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "core::ops::range::RangeTo<usize>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {}
+	};
+	let s3!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let s4!: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = {
+				data: RangeFrom.new<number | bigint>(1, Usize.MAX),
+				layout: {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					name: "core::ops::range::RangeFrom<usize>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {}
+			};
+			let s2!: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const variant: Bound<number | bigint> = {
+						tag: "Included",
+						0: 0
+					};
+					const s: Bound<number | bigint> = variant;
+					const variant2: Bound<number | bigint> = {
+						tag: "Excluded",
+						0: 1
+					};
+					s2 = {
+						data: [s, variant2] satisfies [Bound<number | bigint>, Bound<number | bigint>],
+						layout: {
+							size: 32,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 2n
+							},
+							copy: true,
+							freeze: true,
+							name: "(core::ops::range::Bound<usize>, core::ops::range::Bound<usize>)",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {}
+					};
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							Dyn.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							Dyn.drop(held);
+						}
+					}
+				}
+			}
+			s3 = held;
+			s4 = s2;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					Dyn.drop(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					Dyn.drop(held2);
+				}
+			}
+		}
+	}
+	const words: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[] = [
+		held2,
+		s3,
+		s4
+	] satisfies Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[];
+	{
+		let unwound4 = false;
+		try {
+			loop: for (const item of words) {
+				const each: Dyn<{
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = item;
+				let v2!: Arguments;
+				const args3: [[number | bigint, string]] = [textOtherwise<Dyn<{
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>, string>(each, "each", {
+					get: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					getMut: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					index: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					indexMut: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					}
+				}, {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: false,
+					name: "dyn core::slice::index::SliceIndex<str, Output = str>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, (value: Dyn<{
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): void => {
+					Dyn.drop(value);
+				})] satisfies [[number | bigint, string]];
+				const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug]).fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+			}
+			const kept: Option<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = some({
+				data: RangeFull.new(),
+				layout: {
+					size: 0,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "core::ops::range::RangeFull",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: { [Dyn.COPY_KEY]: "[crate]:280618" }
+			});
+			{
+				let unwound3 = false;
+				try {
+					let index!: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let patternValue: Option<Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = kept;
+					if (true && patternValue !== null && (index = patternValue, true)) {
+						let v3!: Arguments;
+						const args5: [[number | bigint, string]] = [textOtherwise<Dyn<{
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>, string>(index, "kept", {
+							get: (): never => {
+								throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+							},
+							getMut: (): never => {
+								throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+							},
+							index: (): never => {
+								throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+							},
+							indexMut: (): never => {
+								throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+							}
+						}, {
+							size: 0,
+							align: 1,
+							copy: false,
+							freeze: false,
+							name: "dyn core::slice::index::SliceIndex<str, Output = str> + core::marker::Send",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}, (value: Dyn<{
+							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>): void => {
+							Dyn.drop(value);
+						})] satisfies [[number | bigint, string]];
+						const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug]).fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+						return;
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(kept);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(kept);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue2(words);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue2(words);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	ranges();
+	positions();
+	text();
+	const named: Named = {
+		name: "head",
+		index: {
+			data: RangeTo.new(1),
+			layout: {
+				size: 8,
+				align: 8,
+				copy: true,
+				freeze: true,
+				name: "core::ops::range::RangeTo<usize>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {}
+		}
+	} satisfies Named;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [string, number | bigint] = [named.name, measured<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(named.index, {
+				get: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				getMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				index: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				},
+				indexMut: (): never => {
+					throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+				}
+			}, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn core::slice::index::SliceIndex<[u32], Output = [u32]>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [string, number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue3(named);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue3(named);
+			}
+		}
+	}
+}
+Island.registerObject("[crate]:280618", Island.rangeFull, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:280618" };
+}, {
+	size: 0,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "core::ops::range::RangeFull",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

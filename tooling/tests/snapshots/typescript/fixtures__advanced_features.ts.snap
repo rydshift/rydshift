@@ -23,7 +23,7 @@ export function testBigintLiterals(): bigint {
 export function testBigintArithmetic(): bigint {
 	const a: bigint = 1000000000000n;
 	const b: bigint = 2000000000000n;
-	return I64.Add.add(a, b, panicSite0);
+	return I64.add(a, b, panicSite0);
 }
 var STATIC_NUMBERCell: {
 	v: number;
@@ -233,7 +233,7 @@ export const Point = {
 		} satisfies Point;
 	},
 	distanceFromOrigin: function(self: Point): number {
-		return F64.sqrt(F64.Add.add(F64.Mul.mul(self.x, self.x), F64.Mul.mul(self.y, self.y)));
+		return F64.sqrt(self.x * self.x + self.y * self.y);
 	},
 	translate: function(self: Point, dx: number, dy: number): undefined {
 		self.x = self.x + dx;
@@ -345,7 +345,7 @@ export function draw(self: Rectangle): RustString {
 	return v;
 }
 export function area(self: Rectangle): number {
-	return F64.Mul.mul(self.width, self.height);
+	return self.width * self.height;
 }
 export function name2(self: Rectangle): RustString {
 	return RustString.toString("Rectangle", Str.Display);
@@ -373,7 +373,7 @@ export function draw2(self: Circle): RustString {
 	return v;
 }
 export function area2(self: Circle): number {
-	return F64.Mul.mul(F64.Mul.mul(3.141592653589793, self.radius), self.radius);
+	return 3.141592653589793 * self.radius * self.radius;
 }
 export function testDrawableRectangle(): number {
 	const rect: Rectangle = {
@@ -391,12 +391,12 @@ export type Miles = number;
 export type Point2D = [number, number];
 export type ResultString = Result<RustString, RustString>;
 export function convertKmToMiles(km: number): number {
-	return F64.Mul.mul(km, .621371);
+	return km * .621371;
 }
 export function distancePoint2D(p1: [number, number], p2: [number, number]): number {
 	const dx: number = p2[0] - p1[0];
 	const dy: number = p2[1] - p1[1];
-	return F64.sqrt(F64.Add.add(F64.Mul.mul(dx, dx), F64.Mul.mul(dy, dy)));
+	return F64.sqrt(dx * dx + dy * dy);
 }
 export function testModuleFunctions(): number {
 	return add(10, 20);
@@ -665,7 +665,7 @@ export function asyncProcess(): Promise<number> {
 }
 export function blockOn<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {

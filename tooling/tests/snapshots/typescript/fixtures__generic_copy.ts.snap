@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, IntegerCrossing, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/generic_copy.rs", 49, 11);
 const panicSite1 = Location.at("fixtures/src/generic_copy.rs", 84, 5);
@@ -21,13 +21,7 @@ export function clone(self: Point): Point {
 	} satisfies Point;
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 function duplicate<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
@@ -578,10 +572,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Dot" ? 0 : enum_.tag === "Segment" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Segment" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Dot" ? 0 : enum_2.tag === "Segment" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: Point;
 	let __arg10!: Point;

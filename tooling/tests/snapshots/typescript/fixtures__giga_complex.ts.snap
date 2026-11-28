@@ -34,8 +34,8 @@ export function clone(self: Vector2): Vector2 {
 }
 export function add(self: Vector2, other: Vector2): Vector2 {
 	return {
-		x: I32.Add.add(self.x, other.x, panicSite0),
-		y: I32.Add.add(self.y, other.y, panicSite1)
+		x: I32.add(self.x, other.x, panicSite0),
+		y: I32.add(self.y, other.y, panicSite1)
 	} satisfies Vector2;
 }
 function level1(): undefined {
@@ -239,7 +239,7 @@ function level4(): undefined {
 function level5(): undefined {
 	const x: string = "5";
 	const x2: number = Result.unwrap(I32.fromStr(x), ParseIntError.Debug, panicSite8);
-	const x3: number = I32.Add.add(x2, 5, panicSite9);
+	const x3: number = I32.add(x2, 5, panicSite9);
 	let v!: Arguments;
 	const args: [number] = [x3] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];

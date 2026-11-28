@@ -4,6 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, panicLiteral, Option, Tuple, RefRecord, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, OrderingType, FmtError } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 var BELOWCell: {
 	v: string;
 } | undefined;
@@ -43,10 +44,7 @@ export function fmt2(self: Label, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Label", ["tag", "weight"], [self.tag, self.weight], [impl0, U8.Debug]);
 }
 export function eq2(self: Label, other: Label): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.weight, other.weight) && eq(self.tag, other.tag);
+	return self.weight === other.weight && eq(self.tag, other.tag);
 }
 type Version = {
 	major: number;
@@ -56,10 +54,7 @@ export function fmt3(self: Version, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Version", ["major", "name"], [self.major, self.name], [U32.Debug, Str.Debug]);
 }
 export function eq3(self: Version, other: Version): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.major, other.major) && {
+	return self.major === other.major && {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -112,10 +107,7 @@ export function eq4(self: Level, other: Level): boolean {
 	const enum_: Level = self;
 	const s: number | bigint = enum_.tag === "Low" ? 0 : enum_.tag === "Mid" ? 1 : 2;
 	const enum_2: Level = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Low" ? 0 : enum_2.tag === "Mid" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Low" ? 0 : enum_2.tag === "Mid" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -655,7 +647,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_40611)] satisfies [Option<number | bigint>];
+	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_66190)] satisfies [Option<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -922,12 +914,9 @@ function floatOrder(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [boolean, boolean, boolean] = [
-		Cmp.lt(F64.PartialOrd, nan, 1),
-		Cmp.ge(F64.PartialOrd, nan, 1),
-		Cmp.ne({
-			...F64.PartialEq,
-			isEq: false
-		}, nan, otherNan)
+		nan < 1,
+		nan >= 1,
+		nan !== otherNan
 	] satisfies [boolean, boolean, boolean];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Bool.Display.fmt),
@@ -1232,7 +1221,7 @@ function userEquality(): undefined {
 		...Vec.PartialEq({
 			...impl4,
 			isEq: false
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite0)),
 		isEq: false
 	}.eq(s8, Vec.made([s6, { 0: copy12[0] } satisfies Tag] satisfies Tag[], {
 		size: 4,
@@ -1270,7 +1259,7 @@ function userEquality(): undefined {
 		...Vec.PartialEq({
 			...impl4,
 			isEq: false
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite0)),
 		isEq: false
 	}.eq(s9, [{ 0: copy14[0] } satisfies Tag] satisfies Tag[])] satisfies [boolean];
 	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1604,9 +1593,9 @@ export const impl20 = { clone: (value: Level): Level => {
 		}).boost
 	} satisfies Level;
 } };
-const pointed$[crate]_40611: {
+const pointed$[crate]_66190: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("[crate]:40611", pointed$[crate]_40611);
+Island.registerValue("[crate]:66190", pointed$[crate]_66190);

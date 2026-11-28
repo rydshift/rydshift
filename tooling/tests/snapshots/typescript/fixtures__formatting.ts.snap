@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, IntegerCrossing, F64, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, FmtError, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, F64, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, Never, FmtError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/formatting.rs", 28, 5);
 const panicSite1 = Location.at("fixtures/src/formatting.rs", 59, 34);
@@ -107,6 +107,7 @@ export function panicCaseFormattedMessage(): undefined {
 		debugHex: null
 	}]);
 	panicArguments(v, panicSite0);
+	return Never.unreachable();
 }
 export function main(): undefined {
 	let v!: Arguments;

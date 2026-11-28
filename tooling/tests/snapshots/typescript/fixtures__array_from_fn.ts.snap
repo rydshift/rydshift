@@ -44,7 +44,7 @@ export function drop(self: Loud): undefined {
 }
 function doubled(N: number | bigint): (number | bigint)[] {
 	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number | bigint => {
-		return Usize.Mul.mul(index, 2, panicSite0);
+		return Usize.mul(index, 2, panicSite0);
 	}, (call) => {
 		return (argument) => {
 			return call(IntegerCrossing.wideHybrid(argument));
@@ -53,7 +53,7 @@ function doubled(N: number | bigint): (number | bigint)[] {
 }
 export function main(): undefined {
 	const squares: (number | bigint)[] = Vec.fromFn(5, Closure.crossed((index: number | bigint): number | bigint => {
-		return Usize.Mul.mul(index, index, panicSite1);
+		return Usize.mul(index, index, panicSite1);
 	}, (call) => {
 		return (argument) => {
 			return call(IntegerCrossing.wideHybrid(argument));
@@ -228,7 +228,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v8);
-			const louds: Loud[] = Vec.fromFn(3, Closure.crossed(pointed$[crate]_9793, (call4) => {
+			const louds: Loud[] = Vec.fromFn(3, Closure.crossed(pointed$[crate]_12455, (call4) => {
 				return (argument_4) => {
 					return call4(IntegerCrossing.wideHybrid(argument_4));
 				};
@@ -287,10 +287,7 @@ export function main(): undefined {
 }
 export function panicCaseDropsWhatWasMade(): undefined {
 	const _louds: Loud[] = Vec.fromFn(4, Closure.crossed((index: number | bigint): Loud => {
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(index, 2)) {
+		if (index === 2) {
 			panicArguments(Fmt.compose(["the third"], [], []), panicSite3);
 		}
 		return { 0: index } satisfies Loud;
@@ -316,9 +313,9 @@ export function panicCaseDropsWhatWasMade(): undefined {
 		}
 	}
 }
-const pointed$[crate]_9793: {
+const pointed$[crate]_12455: {
 	"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): Loud;
 }["call"] = (argument0: number | bigint) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:9793", pointed$[crate]_9793);
+Island.registerValue("[crate]:12455", pointed$[crate]_12455);

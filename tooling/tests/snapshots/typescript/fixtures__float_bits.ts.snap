@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, U64, F32, F64, Bool, Fmt, print, Island, Vec, Cmp, Ordering, Discriminant } from "@rydshift/mirror";
+import { U8, U32, U64, F32, F64, Bool, Fmt, print, Island, Vec, Ordering, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType, Location } from "@rydshift/mirror";
 export function main(): undefined {
 	let v!: Arguments;
@@ -125,7 +125,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, pointed$[crate]_72621, {
+	Vec.sortBy(values, pointed$[crate]_101017, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -165,7 +165,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [boolean, number] = [Cmp.gt(F64.PartialOrd, F64.nextUp(1), 1), F32.nextUp(-0)] satisfies [boolean, number];
+	const args15: [boolean, number] = [F64.nextUp(1) > 1, F32.nextUp(-0)] satisfies [boolean, number];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], F32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -224,9 +224,9 @@ export function main(): undefined {
 	print(v9);
 	return;
 }
-const pointed$[crate]_72621: {
+const pointed$[crate]_101017: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): OrderingType;
 }["call"] = (argument0_: number, argument1_: number): OrderingType => {
 	return F64.totalCmp(argument0_, argument1_);
 };
-Island.registerValue("[crate]:72621", pointed$[crate]_72621);
+Island.registerValue("[crate]:101017", pointed$[crate]_101017);

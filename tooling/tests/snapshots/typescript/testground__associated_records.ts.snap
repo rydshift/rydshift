@@ -1,0 +1,556 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U16, Usize, Str, RustString, Fmt, print, Vec, Tuple, RefRecord, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, Formatter, TypeLambda, Applied, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { backedBounds } from "./associated_records/backed.ts";
+import { openProjections } from "./associated_records/bagged.ts";
+import { boundedObjects } from "./associated_records/bounded.ts";
+import { chartedPlaces } from "./associated_records/charted.ts";
+import { containedObjects } from "./associated_records/contained.ts";
+import { crateBounds } from "./associated_records/crated.ts";
+import { gluedObjects } from "./associated_records/glued.ts";
+import { heldProjections } from "./associated_records/held.ts";
+import { iteratedBounds } from "./associated_records/iterated.ts";
+import { keptDestructors } from "./associated_records/kept.ts";
+import { laidBounds } from "./associated_records/laid.ts";
+import { shapedBounds } from "./associated_records/mixed.ts";
+import { mutatedPlaces } from "./associated_records/mutated.ts";
+import { nestedPlaces } from "./associated_records/nested.ts";
+import { objectRequirements } from "./associated_records/objected.ts";
+import { openItems } from "./associated_records/opened.ts";
+import { refixedObjects } from "./associated_records/refixed.ts";
+import { returnedPlaces } from "./associated_records/returned.ts";
+import { constantRecords } from "./associated_records/shaped.ts";
+import { standardBounds } from "./associated_records/standard.ts";
+import { walkedBounds } from "./associated_records/walked.ts";
+const panicSite0 = Location.at("tooling/testground/src/associated_records.rs", 75, 16);
+const panicSite1 = Location.at("tooling/testground/src/associated_records.rs", 93, 26);
+const panicSite2 = Location.at("tooling/testground/src/associated_records.rs", 99, 26);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+type Tagged<
+	Name,
+	Count
+> = {
+	0: Name;
+	1: Count;
+};
+export function tag<
+	Name,
+	Count
+>(self: Tagged<Name, Count>, dictionary2: {
+	readonly clone: (value: Name, at?: Location) => Name;
+} & {
+	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: Location): undefined;
+}, dictionary3: {
+	"fmt"(value: Name, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Name) => void, drop1?: (value: Count) => void): Name {
+	return dictionary2.clone(self[0], panicSite0);
+}
+type Listed = {};
+export function tag2(self: Listed): number {
+	return 9;
+}
+function shown<
+	Paired,
+	Tag,
+	Associated0 extends TypeLambda = TypeLambda
+>(pair: Applied<Associated0, [number]>, dictionary2: {
+	"tag"(arg0: Paired): Tag;
+	readonly pair_0: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		readonly clone: (value: Applied<Associated0, [Value]>, at?: Location) => Applied<Associated0, [Value]>;
+	} & {
+		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: Location): undefined;
+	};
+	readonly pair_1: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"fmt"(value: Applied<Associated0, [Value]>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+}, dictionary3: {
+	readonly clone: (value: Tag, at?: Location) => Tag;
+} & {
+	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: Location): undefined;
+}, dictionary4: {
+	"fmt"(value: Tag, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Applied<Associated0, [number]>] = [dictionary2.pair_0(U16.Clone, U16.Debug).clone(pair, panicSite1)] satisfies [Applied<Associated0, [number]>];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.pair_1(U16.Clone, U16.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function shownAt<
+	Paired,
+	Tag,
+	Value,
+	Associated0 extends TypeLambda = TypeLambda
+>(pair: Applied<Associated0, [Value]>, dictionary3: {
+	"tag"(arg0: Paired): Tag;
+	readonly pair_0: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		readonly clone: (value: Applied<Associated0, [Value]>, at?: Location) => Applied<Associated0, [Value]>;
+	} & {
+		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: Location): undefined;
+	};
+	readonly pair_1: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"fmt"(value: Applied<Associated0, [Value]>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+}, dictionary4: {
+	readonly clone: (value: Tag, at?: Location) => Tag;
+} & {
+	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: Location): undefined;
+}, dictionary5: {
+	"fmt"(value: Tag, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary6: {
+	readonly clone: (value: Value, at?: Location) => Value;
+} & {
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+}, dictionary7: {
+	"fmt"(value: Value, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void, drop2?: (value: Value) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [Applied<Associated0, [Value]>] = [dictionary3.pair_0(dictionary6, dictionary7).clone(pair, panicSite2)] satisfies [Applied<Associated0, [Value]>];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary3.pair_1(dictionary6, dictionary7).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Holder<T> = {
+	0: T;
+};
+export function combined<
+	T,
+	U
+>(self: Holder<T>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): number | bigint {
+	return Layouts.tuple([layout0, layout1]).size;
+}
+function layoutThroughAParameter<
+	C,
+	Associated0 extends TypeLambda = TypeLambda
+>(dictionary1: {
+	"combined"<U>(arg0: C, required0: SortLayout, drop1?: (value: U) => void): number | bigint;
+}, layout0: SortLayout, drop0?: (value: C) => void): number | bigint {
+	return layout0.size;
+}
+function valueThroughAParameter<
+	C,
+	Associated0 extends TypeLambda = TypeLambda
+>(value: Applied<Associated0, [number]>, dictionary1: {
+	"combined"<U>(arg0: C, required0: SortLayout, drop1?: (value: U) => void): number | bigint;
+}, drop0?: (value: C) => void): Applied<Associated0, [number]> {
+	return value;
+}
+function throughParameters(): undefined {
+	const given: [RustString, number] = valueThroughAParameter<Holder<RustString>, impl2_Output<RustString>>([RustString.from("held"), 3] satisfies [RustString, number], impl2<RustString>({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint, number, [RustString, number]] = [
+		layoutThroughAParameter<Holder<number>, impl2_Output<number>>(impl2<number>({
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), {
+			size: 8,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "(u32, u8)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		combined<number, bigint>({ 0: 1 } satisfies Holder<number>, {
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "u64",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		({ 0: 1 } satisfies Holder<number>)[0],
+		given
+	] satisfies [number | bigint, number | bigint, number, [RustString, number]];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], Tuple.Debug<[RustString, number]>([RustString.Debug, U8.Debug]).fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt),
+		Fmt.arg(args[2], U8.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	throughParameters();
+	standardBounds();
+	heldProjections();
+	iteratedBounds();
+	crateBounds();
+	laidBounds();
+	shapedBounds();
+	openItems();
+	objectRequirements();
+	keptDestructors();
+	constantRecords();
+	boundedObjects();
+	openProjections();
+	gluedObjects();
+	containedObjects();
+	mutatedPlaces();
+	refixedObjects();
+	returnedPlaces();
+	walkedBounds();
+	nestedPlaces();
+	chartedPlaces();
+	backedBounds();
+	const tagged: Tagged<RustString, number> = {
+		0: RustString.from("name"),
+		1: 4
+	} satisfies Tagged<RustString, number>;
+	const pair: [RustString, number] = [tag<RustString, number>(tagged, RustString.Clone, RustString.Debug), 7] satisfies [RustString, number];
+	const listed: number[] = Vec.made([
+		1,
+		2,
+		U16.cast(tag2({} satisfies Listed), "u8")
+	] satisfies number[], {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const texts: [RustString, string] = [tag<RustString, number>(tagged, RustString.Clone, RustString.Debug), "text"] satisfies [RustString, string];
+	let v!: Arguments;
+	const args: [RustString, RustString, RustString, number] = [
+		shown<Tagged<RustString, number>, RustString, impl0_Pair<RustString, number>>(pair, impl0<RustString, number>(RustString.Clone, RustString.Debug), RustString.Clone, RustString.Debug),
+		shown<Listed, number, impl1_Pair>(listed, impl1, U8.Clone, U8.Debug),
+		shownAt<Tagged<RustString, number>, RustString, string, impl0_Pair<RustString, number>>(texts, impl0<RustString, number>(RustString.Clone, RustString.Debug), RustString.Clone, RustString.Debug, RefRecord.cloneShared<string>(), Str.Debug),
+		tagged[1]
+	] satisfies [RustString, RustString, RustString, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], RustString.Display.fmt),
+		Fmt.arg(args[3], U8.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export interface impl0_Pair<
+	Name,
+	Count
+> extends TypeLambda {
+	readonly target: [Name, this["arguments"][0]];
+}
+export function impl0<
+	Name,
+	Count
+>(dictionary2: {
+	readonly clone: (value: Name, at?: Location) => Name;
+} & {
+	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: Location): undefined;
+}, dictionary3: {
+	"fmt"(value: Name, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Name) => void, drop1?: (value: Count) => void): {
+	"tag"(arg0: Tagged<Name, Count>): Name;
+	readonly pair_0: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		readonly clone: (value: [Name, Value], at?: Location) => [Name, Value];
+	} & {
+		"cloneFrom"?(target: [Name, Value] | Ref<[Name, Value]>, source: [Name, Value], at?: Location): undefined;
+	};
+	readonly pair_1: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"fmt"(value: [Name, Value], formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} {
+	const record = {
+		tag: (arg0: Tagged<Name, Count>) => {
+			return tag<Name, Count>(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		pair_0: <Value>(dictionary5: {
+			readonly clone: (value: Value, at?: Location) => Value;
+		} & {
+			"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+		}, dictionary6: {
+			"fmt"(value: Value, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) => {
+			return Tuple.Clone<[Name, Value]>([dictionary2, dictionary5], [drop0, void 0]);
+		},
+		pair_1: <Value>(dictionary5: {
+			readonly clone: (value: Value, at?: Location) => Value;
+		} & {
+			"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+		}, dictionary6: {
+			"fmt"(value: Value, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) => {
+			return Tuple.Debug<[Name, Value]>([dictionary3, dictionary6]);
+		}
+	};
+	return record;
+}
+export interface impl1_Pair extends TypeLambda {
+	readonly target: this["arguments"][0][];
+}
+export interface impl1_Pair_Item extends TypeLambda {
+	readonly target: this["arguments"][0];
+}
+export interface impl1_Pair_IntoIter extends TypeLambda {
+	readonly target: ArrayIter<this["arguments"][0]>;
+}
+export const impl1 = {
+	tag: (arg0: Listed) => {
+		return tag2(arg0);
+	},
+	pair_0: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		return Vec.Clone(dictionary1, void 0, Location.stdAt(stdSite0));
+	},
+	pair_1: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: Location) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		return Vec.Debug(dictionary2);
+	}
+};
+export interface impl2_Output<T> extends TypeLambda {
+	readonly target: [T, this["arguments"][0]];
+}
+export function impl2<T>(layout0: SortLayout, drop0?: (value: T) => void): {
+	"combined"<U>(arg0: Holder<T>, required0: SortLayout, drop1?: (value: U) => void): number | bigint;
+} {
+	const record2 = { combined: <U>(arg0: Holder<T>, required0: SortLayout, drop1?: (value: U) => void): number | bigint => {
+		return combined(arg0, layout0, required0, drop0, drop1);
+	} };
+	return record2;
+}

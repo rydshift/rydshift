@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, Process, Island, Vec, Cmp, unwinding, Option, Result, Unit, ref, SystemTime, SystemTimeError, Duration, Discriminant, Iter, Location, Cow, OsStr, Path, StripPrefixError, Env, Fs, FsFile, FsOpenOptions, FsFileType, FsPermissions, FsReadDir, FsDirBuilder, FsFileTimes } from "@rydshift/mirror";
+import { I32, I64, U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, Process, Island, Vec, unwinding, Option, Result, Unit, ref, SystemTime, SystemTimeError, Duration, Discriminant, Iter, Location, Cow, OsStr, Path, StripPrefixError, Env, Fs, FsFile, FsOpenOptions, FsFileType, FsPermissions, FsReadDir, FsDirBuilder, FsFileTimes } from "@rydshift/mirror";
 import type { ErrorKind, IoError, FsMetadata, FsDirEntry, Arguments, Argument, SeekFrom } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/file_system.rs", 14, 31);
 const panicSite1 = Location.at("fixtures/src/file_system.rs", 15, 29);
@@ -82,6 +82,7 @@ const panicSite74 = Location.at("fixtures/src/file_system.rs", 286, 43);
 const panicSite75 = Location.at("fixtures/src/file_system.rs", 296, 51);
 const panicSite76 = Location.at("fixtures/src/file_system.rs", 298, 36);
 const panicSite77 = Location.at("fixtures/src/file_system.rs", 302, 10);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite78 = Location.at("fixtures/src/file_system.rs", 311, 50);
 const panicSite79 = Location.at("fixtures/src/file_system.rs", 332, 31);
 function dropGlue0(value: FsFile): void {
@@ -1462,7 +1463,7 @@ function directories(base2: number[]): undefined {
 		const args7: [Cow<string, RustString>, boolean, boolean, RustString] = [
 			OsStr.toStringLossyHeld(Fs.dirEntryFileName(entry2)),
 			Fs.fileTypeIsDir(kind),
-			Cmp.gt(U64.PartialOrd, Fs.metadataLen(Result.unwrap(Fs.dirEntryMetadata(entry2), Io.Debug, panicSite62)), 0n) || Fs.fileTypeIsDir(kind),
+			Fs.metadataLen(Result.unwrap(Fs.dirEntryMetadata(entry2), Io.Debug, panicSite62)) > 0n || Fs.fileTypeIsDir(kind),
 			shown(base2, Fs.dirEntryPath(entry2))
 		] satisfies [Cow<string, RustString>, boolean, boolean, RustString];
 		const args8: Argument[] = [
@@ -1908,7 +1909,7 @@ function buffered(base2: number[]): undefined {
 			}
 			live = false;
 			dropGlue3(writer);
-			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$[crate]_72218), void 0, {
+			const lines: RustString[] = Iter.collectVec(Iter.mapTracked(Io.lines(Result.unwrap(Fs.fileOpenBuffered(path), Io.Debug, panicSite77), BufReader.BufRead(FsFile.IoRead, Io.heldReach), Io.heldReach, Io.TEXT_OBJECTS, dropGlue4), pointed$[crate]_100614), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2066,9 +2067,9 @@ export function main(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_72218: {
+const pointed$[crate]_100614: {
 	"call"(arg0: Result<RustString, IoError>, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: Result<RustString, IoError>, caller0: Location, traitCaller: Location): RustString => {
-	return Result.unwrap(argument0_, Io.Debug, Location.std().library.fnMutCallMut);
+	return Result.unwrap(argument0_, Io.Debug, Location.stdAt(stdSite0));
 };
-Island.registerValue("[crate]:72218", pointed$[crate]_72218);
+Island.registerValue("[crate]:100614", pointed$[crate]_100614);

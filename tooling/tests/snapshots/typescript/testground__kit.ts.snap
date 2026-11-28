@@ -365,7 +365,7 @@ export function drop_4(self: Tick): undefined {
 	return;
 }
 export function ticks(range: Range<number>): Tick[] {
-	return Iter.collectVec(Iter.map(range, pointed$[crate]_121649), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_163150), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -503,14 +503,15 @@ export function main(): undefined {
 			dropGlue2(pair);
 			const vt = impl38;
 			const boxed: Dyn<{
-				"get"(arg0: unknown): string;
+				"get"(arg0: unknown, caller0?: Location): string;
 			} & {
 				readonly drop_glue: {
-					"get"(arg0: unknown): string;
+					"get"(arg0: unknown, caller0?: Location): string;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: { 0: "boxed" } satisfies Loud,
 				layout: {
@@ -540,16 +541,17 @@ export function main(): undefined {
 				try {
 					let v3!: Arguments;
 					const dyn: Dyn<{
-						"get"(arg0: unknown): string;
+						"get"(arg0: unknown, caller0?: Location): string;
 					} & {
 						readonly drop_glue: {
-							"get"(arg0: unknown): string;
+							"get"(arg0: unknown, caller0?: Location): string;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
-					const args5: [string] = [dyn.vtable.get(dyn.data)] satisfies [string];
+					const args5: [string] = [dyn.vtable.get(dyn.data, void 0)] satisfies [string];
 					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
 					v3 = Fmt.compose(["boxed ", "\n"], args6, [{
 						arg: 0,
@@ -674,9 +676,9 @@ export const impl33 = { cmp: (arg0: Tick, arg1: Tick) => {
 export const impl38 = { get: (arg0: Loud, caller0?: Location) => {
 	return get(arg0);
 } };
-const pointed$[crate]_121649: {
+const pointed$[crate]_163150: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:121649", pointed$[crate]_121649);
+Island.registerValue("[crate]:163150", pointed$[crate]_163150);

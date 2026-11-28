@@ -45,7 +45,7 @@ function pair(left: number, right: number): number {
 		debugHex: null
 	}]);
 	print(v);
-	return I32.Add.add(I32.Mul.mul(left, 10, panicSite0), right, panicSite0);
+	return I32.add(I32.mul(left, 10, panicSite0), right, panicSite0);
 }
 function lengths(before: number | bigint, after: number | bigint): number | bigint {
 	let v!: Arguments;
@@ -270,7 +270,7 @@ export function main(): undefined {
 	let v10!: number;
 	step = 100;
 	v10 = step;
-	const sum: number = I32.Add.add(s5, v10, panicSite6);
+	const sum: number = I32.add(s5, v10, panicSite6);
 	let v11!: Arguments;
 	const args11: [number, number] = [sum, step] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];

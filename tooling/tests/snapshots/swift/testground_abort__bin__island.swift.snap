@@ -25,9 +25,10 @@ public enum crate {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
                 let value_1: RydshiftMirror.Str = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                     return RydshiftMirror.Str.Display.fmt(value_1, formatter)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 RydshiftMirror.Io.print(value)
             }
@@ -45,9 +46,10 @@ public enum crate {
                     var value_1: RydshiftMirror.Arguments
                     let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(value)
                     let value_2: Swift.UInt32 = args._0
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                    let called_closure_0: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                         return RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
-                    })]
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("the value "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" is too large")], args_1)
                     RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "src/bin/island.rs", line: (18 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
@@ -69,9 +71,10 @@ public enum crate {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(crate.checked((3 as Swift.UInt32)))
                 let value_1: Swift.UInt32 = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) -> RydshiftMirror.FmtResult in
                     return RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("checked: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 RydshiftMirror.Io.print(value)
             }
@@ -116,8 +119,9 @@ enum RydshiftMain {
     public static func main() -> () {
         RydshiftMirror.StdLocations.set(crate._stdLocations)
         RydshiftMirror.Panics.abortOnPanic()
-        RydshiftMirror.Process.runReporting({ () -> () in
+        let called_closure_0: () -> () = { () -> () in
             return crate.main()
-        }, RydshiftMirror.Process.reportUnit)
+        }
+        RydshiftMirror.Process.runReporting(called_closure_0, RydshiftMirror.Process.reportUnit)
     }
 }

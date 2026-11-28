@@ -5,8 +5,11 @@ import "./fixtures.std-locations.ts";
 import { U8, RustString, Fmt, print, unwinding } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0<Item>(value: Holder<Item>, drop0?: (value: Item) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 type Holder<Item> = {
@@ -32,7 +35,7 @@ export function item<Item>(self: Holder<Item>, drop0?: (value: Item) => void): n
 }
 function read<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(value: Value, dictionary1: {
 	"item"(arg0: Value): Associated0;
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;

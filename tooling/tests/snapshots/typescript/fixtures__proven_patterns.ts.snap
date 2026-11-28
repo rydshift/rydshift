@@ -1,0 +1,346 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Discriminant, Iter } from "@rydshift/mirror";
+import type { Option, Result, Arguments, Argument } from "@rydshift/mirror";
+type Empty = never;
+type Shape = {
+	readonly tag: "Circle";
+	0: number;
+} | {
+	readonly tag: "Impossible";
+	0: Empty;
+};
+function settled(value: number): Result<number, never> {
+	return ok(value);
+}
+function failed(message: string): Result<never, RustString> {
+	return err(RustString.from(message));
+}
+function nested(value: Option<Result<number, never>>): number {
+	let inner!: number;
+	if (!(true && value !== null && true && value.ok && (inner = value.value, true))) {
+		return 0;
+	}
+	return inner;
+}
+function lets(): undefined {
+	let value!: number;
+	let patternValue: Result<number, never> = settled(7);
+	true && patternValue.ok && (value = patternValue.value, true);
+	let v!: Arguments;
+	const args: [number] = [value] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["ok ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let message!: RustString;
+	const patternValue2 = failed("broken");
+	true && !patternValue2.ok && (message = patternValue2.error, true);
+	let v2!: Arguments;
+	const args3: [RustString] = [message] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["err ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let radius!: number;
+	let patternValue3: Shape = ({
+		tag: "Circle",
+		0: 3
+	} satisfies Shape) as Shape;
+	true && patternValue3.tag === "Circle" && (radius = patternValue3[0], true);
+	let v3!: Arguments;
+	const args5: [number] = [radius] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["circle ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let patternValue4: Result<number, never> = settled(1);
+	true && patternValue4.ok && true;
+	let v4!: Arguments;
+	const args7: [number, number] = [nested(some(settled(8))), nested(null)] satisfies [number, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"nested ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const mixed: Result<number, number> = err(4);
+	let either!: number;
+	false || true && mixed.ok && (either = mixed.value, true) || true && !mixed.ok && (either = mixed.error, true);
+	let v5!: Arguments;
+	const args9: [number] = [either] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["either ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function matches(): undefined {
+	let v!: number;
+	let patternValue: Result<number, never> = settled(9);
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && patternValue.ok && (value = patternValue.value, true)) {
+		matched = true;
+		v = value;
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const value2: number = v;
+	let v2!: Arguments;
+	const args: [number] = [value2] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["matched ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let patternValue2: Shape = ({
+		tag: "Circle",
+		0: 5
+	} satisfies Shape) as Shape;
+	let matched2: boolean = false;
+	let radius!: number;
+	if (!matched2 && true && patternValue2.tag === "Circle" && (radius = patternValue2[0], true)) {
+		matched2 = true;
+		let v3!: Arguments;
+		const args3: [number] = [radius] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["matched circle ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	if (!matched2) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	loop: for (const item of [some(settled(2)), null] satisfies Option<Result<number, never>>[]) {
+		const nested2: Option<Result<number, never>> = item;
+		let matched3: boolean = false;
+		let value3!: number;
+		if (!matched3 && true && nested2 !== null && true && nested2.ok && (value3 = nested2.value, true)) {
+			matched3 = true;
+			let v4!: Arguments;
+			const args5: [number] = [value3] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["some ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		}
+		if (!matched3 && true && nested2 === null) {
+			matched3 = true;
+			print(Fmt.compose(["none\n"], [], []));
+		}
+		if (!matched3) {
+			panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	return;
+}
+function unwrapped(parameter: Result<number, never>): number {
+	let value!: number;
+	const patternValue = parameter;
+	true && patternValue.ok && (value = patternValue.value, true);
+	return value;
+}
+function parameters(): undefined {
+	let v!: Arguments;
+	const args: [number] = [unwrapped(settled(11))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["parameter ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const values: number[] = Iter.collectVec(Iter.map(Vec.intoIter<Result<number, never>>([settled(1), settled(2)] satisfies Result<number, never>[]), (parameter: Result<number, never>): number => {
+		let value!: number;
+		const patternValue = parameter;
+		true && patternValue.ok && (value = patternValue.value, true);
+		return value;
+	}), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [number[]] = [values] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["closure ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	loop: for (const item of [settled(3), settled(4)] satisfies Result<number, never>[]) {
+		const item2: Result<number, never> = item;
+		let value2!: number;
+		const patternValue2 = item2;
+		true && patternValue2.ok && (value2 = patternValue2.value, true);
+		let v3!: Arguments;
+		const args5: [number] = [value2] satisfies [number];
+		const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["loop ", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+	}
+	return;
+}
+function deferred(flag: boolean): undefined {
+	let count!: number;
+	let name!: RustString;
+	if (flag) {
+		count = 1;
+		name = RustString.from("one");
+	} else {
+		count = 2;
+		name = RustString.from("two");
+	}
+	let v!: Arguments;
+	const args: [number, RustString] = [count, name] satisfies [number, RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"deferred ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	lets();
+	matches();
+	parameters();
+	deferred(true);
+	deferred(false);
+	return;
+}

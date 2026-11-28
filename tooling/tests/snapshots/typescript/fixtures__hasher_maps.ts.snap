@@ -2,8 +2,8 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Cmp, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, BuildHasher, SortLayout, ArrayIter } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, HasherRecord, BuildHasher, SortLayout, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/hasher_maps.rs", 27, 20);
 const panicSite1 = Location.at("fixtures/src/hasher_maps.rs", 42, 22);
 const panicSite2 = Location.at("fixtures/src/hasher_maps.rs", 173, 13);
@@ -13,6 +13,7 @@ const panicSite5 = Location.at("fixtures/src/hasher_maps.rs", 215, 27);
 const panicSite6 = Location.at("fixtures/src/hasher_maps.rs", 223, 20);
 const panicSite7 = Location.at("fixtures/src/hasher_maps.rs", 224, 12);
 const panicSite8 = Location.at("fixtures/src/hasher_maps.rs", 233, 25);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite9 = Location.at("fixtures/src/hasher_maps.rs", 245, 72);
 const panicSite10 = Location.at("fixtures/src/hasher_maps.rs", 289, 21);
 const panicSite11 = Location.at("fixtures/src/hasher_maps.rs", 314, 33);
@@ -67,8 +68,11 @@ function dropGlue6(value: HashSet<number, Announced>): void {
 	dropGlue4(HashSet.hasher(value));
 }
 function dropGlue7<S>(value: HashMap<number, number, S>, drop0?: (value: S) => void): void {
-	if (drop0 !== void 0) {
-		drop0(HashMap.hasher(value));
+	{
+		const dropped = HashMap.hasher(value);
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue9(value: CollectedState): void {
@@ -133,7 +137,7 @@ function reset(): undefined {
 	return;
 }
 function panicAfter(after: number): undefined {
-	const value: number = U32.Add.add(HASHES().v, after, panicSite0);
+	const value: number = U32.add(HASHES().v, after, panicSite0);
 	PANIC_AT().v = value;
 	return;
 }
@@ -344,7 +348,13 @@ function genericHasherValues(): undefined {
 	print(v2);
 	return;
 }
-function hashDynamically(hasher: unknown): bigint {
+function hashDynamically(hasher: Dyn<HasherRecord<unknown> & {
+	readonly Hasher: HasherRecord<unknown>;
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>): bigint {
 	Hasher.writeU64(Hasher.dynamicHybrid(hasher), 73n);
 	return Hasher.finish(Hasher.dynamicHybrid(hasher));
 }
@@ -427,18 +437,12 @@ export function fmt2(self: Placed, f: Formatter): Result<undefined, FmtError> {
 }
 export function eq(self: Placed, other: Placed): boolean {
 	COMPARISONS().v = U32.add(COMPARISONS().v, 1, panicSite2);
-	return {
-		...U64.PartialEq,
-		isEq: true
-	}.eq(self.at, other.at);
+	return self.at === other.at;
 }
 export function hash<H>(self: Placed, state: Hasher, drop0?: (value: Hasher) => void): undefined {
 	HASHES().v = U32.add(HASHES().v, 1, panicSite3);
 	const count: number = HASHES().v;
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(count, PANIC_AT().v)) {
+	if (count === PANIC_AT().v) {
 		let v!: Arguments;
 		const args: [number] = [count] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -459,7 +463,7 @@ export function hash<H>(self: Placed, state: Hasher, drop0?: (value: Hasher) => 
 	return;
 }
 export function drop_3(self: Placed): undefined {
-	if (Cmp.ge(U32.PartialOrd, self.id, 1e3)) {
+	if (self.id >= 1e3) {
 		let v!: Arguments;
 		const args: [bigint, number] = [self.at, self.id] satisfies [bigint, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -519,7 +523,7 @@ function fingerprint<S>(map: HashMap<number, number, S>, drop0?: (value: S) => v
 		let value!: number;
 		const patternValue = parameter;
 		true && (key = patternValue[0], true) && (value = patternValue[1], true);
-		return U64.wrappingAdd(U64.wrappingMul(acc, 31n), U64.Add.add(U64.Mul.mul(U64.cast(key, "u32"), 7n, panicSite5), U64.cast(value, "u32"), panicSite5));
+		return U64.wrappingAdd(U64.wrappingMul(acc, 31n), U64.add(U64.mul(U64.cast(key, "u32"), 7n, panicSite5), U64.cast(value, "u32"), panicSite5));
 	});
 }
 function sipped(): undefined {
@@ -574,11 +578,8 @@ function sipped(): undefined {
 	print(v);
 	loop: for (const item of Range.new<number>(0, 20)) {
 		const key: number = item;
-		HashMap.insert(map, U32.Mul.mul(key, 3, panicSite6), "x");
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(key, 4, panicSite7), 0)) {
+		HashMap.insert(map, U32.mul(key, 3, panicSite6), "x");
+		if (U32.rem(key, 4, panicSite7) === 0) {
 			let v2!: Arguments;
 			const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(HashMap.capacity(map)), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
 				size: 4,
@@ -680,10 +681,7 @@ function sipped(): undefined {
 	}
 	HashMap.insert(map, 100, "y");
 	HashMap.retain(map, (key3: number, _: Ref<string>): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(key3, 2, panicSite8), 0);
+		return U32.rem(key3, 2, panicSite8) === 0;
 	});
 	let v5!: Arguments;
 	const args9: [number[], number | bigint] = [order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
@@ -817,7 +815,7 @@ function sipped(): undefined {
 		...Vec.PartialEq({
 			...U32.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite0)),
 		isEq: true
 	}.eq(order<number, string, BuildHasherDefault>(copy, U32.Clone, U32.Clone, {
 		size: 4,
@@ -864,7 +862,7 @@ function sipped(): undefined {
 	}]);
 	print(v7);
 	const gathered2: HashMap<number, number, BuildHasherDefault> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 12), (key4: number): [number, number] => {
-		return [key4, U32.Mul.mul(key4, key4, panicSite9)] satisfies [number, number];
+		return [key4, U32.mul(key4, key4, panicSite9)] satisfies [number, number];
 	}), U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
@@ -1304,7 +1302,7 @@ function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
 				const s: HashMap<Placed, number, BuildHasherDefault> = map;
 				const held: Placed = {
 					at,
-					id: U32.Add.add(id, U32.cast(at, "u64"), panicSite10)
+					id: U32.add(id, U32.cast(at, "u64"), panicSite10)
 				} satisfies Placed;
 				let s2!: number;
 				let live2 = true;
@@ -1548,7 +1546,7 @@ function tombstones(): undefined {
 				try {
 					loop2: for (const item2 of Range.new<bigint>(0n, 12n)) {
 						const step: bigint = item2;
-						HashMap.insert(colliding, placed(U64.Mul.mul(step, 64n, panicSite11)), void 0, { key: dropGlue0 });
+						HashMap.insert(colliding, placed(U64.mul(step, 64n, panicSite11)), void 0, { key: dropGlue0 });
 					}
 					let v4!: Arguments;
 					const args7: [[number, number]] = [counts()] satisfies [[number, number]];
@@ -1596,7 +1594,7 @@ function tombstones(): undefined {
 						try {
 							let v6!: Arguments;
 							const s: HashMap<Placed, undefined, BuildHasherDefault> = colliding;
-							const t: Placed = placed(U64.Mul.mul(11n, 64n, panicSite12));
+							const t: Placed = placed(U64.mul(11n, 64n, panicSite12));
 							tmp = t;
 							const args11: [boolean, [number, number]] = [HashMap.containsKeyBorrowed(s, t, { borrow: (value: Placed) => {
 								return value;
@@ -1699,7 +1697,7 @@ function announced(): undefined {
 				const at: bigint = item;
 				HashMap.insert(map, {
 					at,
-					id: U32.Add.add(2e3, U32.cast(at, "u64"), panicSite13)
+					id: U32.add(2e3, U32.cast(at, "u64"), panicSite13)
 				} satisfies Placed, void 0, { key: dropGlue0 });
 			}
 			let v!: Arguments;
@@ -1807,7 +1805,7 @@ function announced(): undefined {
 						const at2: bigint = item3;
 						HashMap.insert(looped, {
 							at: at2,
-							id: U32.Add.add(4e3, U32.cast(at2, "u64"), panicSite14)
+							id: U32.add(4e3, U32.cast(at2, "u64"), panicSite14)
 						} satisfies Placed, void 0, { key: dropGlue0 });
 					}
 					live2 = false;
@@ -1830,10 +1828,7 @@ function announced(): undefined {
 										{
 											let unwound2 = false;
 											try {
-												if ({
-													...U64.PartialEq,
-													isEq: true
-												}.eq(key2.at, 5n)) {
+												if (key2.at === 5n) {
 													break loop4;
 												}
 											} catch (thrown2) {
@@ -2154,7 +2149,7 @@ function made<S>(dictionary1: BuildHasher<S> & {
 		try {
 			loop: for (const item of Range.new<number>(0, 9)) {
 				const key: number = item;
-				HashMap.insert(map, U32.Mul.mul(key, 11, panicSite15), key);
+				HashMap.insert(map, U32.mul(key, 11, panicSite15), key);
 			}
 			live = false;
 			return map;
@@ -2182,8 +2177,24 @@ function gathered<Collection>(dictionary1: {
 	>(iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made) => Option<number>;
-			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly next: (iterator: Made, caller0?: Location) => Option<number>;
+			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -2257,7 +2268,7 @@ function longRun(): undefined {
 			}, BuildHasherDefault.BuildHasher(() => {
 				return DefaultHasher.Default.default();
 			}));
-			HashMap.removeBorrowed(placing, U32.Mul.mul(key, 16, panicSite17), { borrow: (value: number) => {
+			HashMap.removeBorrowed(placing, U32.mul(key, 16, panicSite17), { borrow: (value: number) => {
 				return value;
 			} }, U32.Hash, {
 				...U32.PartialEq,
@@ -2267,12 +2278,9 @@ function longRun(): undefined {
 			}));
 		} else {
 			HashMap.insert(map, key, step);
-			HashMap.insert(placing, U32.Mul.mul(key, 16, panicSite18), step);
+			HashMap.insert(placing, U32.mul(key, 16, panicSite18), step);
 		}
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(step, 500, panicSite19), 499)) {
+		if (U32.rem(step, 500, panicSite19) === 499) {
 			let v!: Arguments;
 			const args: [number | bigint, number | bigint, bigint, number | bigint, bigint] = [
 				IntegerCrossing.wideHybrid(HashMap.len(map)),
@@ -2372,8 +2380,24 @@ export function main(): undefined {
 	>(iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made) => Option<number>;
-			readonly sizeHint?: ((iterator: Made) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly next: (iterator: Made, caller0?: Location) => Option<number>;
+			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -2544,7 +2568,7 @@ export function panicCaseResize(): undefined {
 				const at: bigint = item;
 				HashMap.insert(map, {
 					at,
-					id: U32.Add.add(1e3, U32.cast(at, "u64"), panicSite20)
+					id: U32.add(1e3, U32.cast(at, "u64"), panicSite20)
 				} satisfies Placed, 0, { key: dropGlue0 });
 			}
 			panicAfter(2);
@@ -2663,10 +2687,7 @@ export function drop_4(self: Loud): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], 4)) {
+	if (self[0] === 4) {
 		panicArguments(Fmt.compose(["drop 4 panics"], [], []), panicSite21);
 	}
 }

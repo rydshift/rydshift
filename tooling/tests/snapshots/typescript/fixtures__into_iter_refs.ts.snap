@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Cmp, unwinding, Option, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, unwinding, Option, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/into_iter_refs.rs", 13, 9);
 const panicSite1 = Location.at("fixtures/src/into_iter_refs.rs", 20, 9);
@@ -199,10 +199,7 @@ export function main(): undefined {
 		let unwound13 = false;
 		try {
 			Vec.retain(noisy, (item: Noisy): boolean => {
-				return Cmp.ne({
-					...I32.PartialEq,
-					isEq: true
-				}, item[0], 2);
+				return item[0] !== 2;
 			}, dropGlue0);
 			let v3!: Arguments;
 			const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(noisy))] satisfies [number | bigint];

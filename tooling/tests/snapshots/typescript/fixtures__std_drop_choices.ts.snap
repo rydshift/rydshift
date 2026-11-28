@@ -85,10 +85,7 @@ export function drop(self: Noisy): undefined {
 	}
 }
 export function eq(self: Noisy, other: Noisy): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.rank, other.rank);
+	return self.rank === other.rank;
 }
 export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -123,13 +120,7 @@ export function cmp(self: Noisy, other: Noisy): OrderingType {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.rank, 99) || {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(other.rank, 99)) {
+	if (self.rank === 99 || other.rank === 99) {
 		let v2!: Arguments;
 		const args3: [string, string] = [self.name, other.name] satisfies [string, string];
 		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
@@ -1206,10 +1197,7 @@ function byClosures(): undefined {
 																				let unwound13 = false;
 																				try {
 																					s13 = (value3: Noisy): Noisy => {
-																						const c: boolean = {
-																							...U8.PartialEq,
-																							isEq: true
-																						}.eq(value3.rank, 1);
+																						const c: boolean = value3.rank === 1;
 																						let v11!: string;
 																						if (c) {
 																							v11 = "key one";
@@ -1933,10 +1921,7 @@ export function panicCaseMinByKeyKeyPanics(): undefined {
 							const held2: Held = held;
 							let owned = true;
 							s = Closure.owning((value: Noisy): number => {
-								if ({
-									...U8.PartialEq,
-									isEq: true
-								}.eq(value.rank, 2)) {
+								if (value.rank === 2) {
 									panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite3);
 								}
 								return value.rank;

@@ -2,12 +2,12 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Cmp, some, ok, err, panicLiteral, Result, Location } from "@rydshift/mirror";
+import { I32, U32, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, some, ok, err, panicLiteral, Result, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/complete_example.rs", 9, 5);
 export function calculateUserScore(basePoints: number, bonusMultiplier: number, timeFactor: number): number {
-	const calculatedBonus: number = I32.cast(F64.Mul.mul(F64.Mul.mul(basePoints, bonusMultiplier), timeFactor), "f64");
-	return I32.Add.add(basePoints, calculatedBonus, panicSite0);
+	const calculatedBonus: number = I32.cast(basePoints * bonusMultiplier * timeFactor, "f64");
+	return I32.add(basePoints, calculatedBonus, panicSite0);
 }
 export function validateEmailAddress(emailInput: RustString, requireDomain: boolean): boolean {
 	const hasAtSymbol: boolean = Str.contains(emailInput.text, "@");
@@ -20,7 +20,7 @@ export function validateEmailAddress(emailInput: RustString, requireDomain: bool
 }
 export function processPaymentRequest(paymentAmount: number, currencyCode: RustString, userAccountId: number): PaymentResult {
 	const processingFee: number = calculateProcessingFee(paymentAmount);
-	const totalAmount: number = F64.Add.add(paymentAmount, processingFee);
+	const totalAmount: number = paymentAmount + processingFee;
 	return {
 		transactionId: generateTransactionId(),
 		originalAmount: paymentAmount,
@@ -170,7 +170,7 @@ export const UserAccount = {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const multiplier: number = v;
-		return I32.cast(F64.Mul.mul(basePoints, multiplier), "f64");
+		return I32.cast(basePoints * multiplier, "f64");
 	},
 	processAccountUpgrade: function(self: UserAccount, newAccountType: AccountType): boolean {
 		let v!: boolean;
@@ -328,7 +328,7 @@ export function getCurrentTimestamp(): RustString {
 export function calculateProcessingFee(paymentAmount: number): number {
 	const feePercentage: number = .029;
 	const fixedFee: number = .3;
-	return F64.Add.add(F64.Mul.mul(paymentAmount, feePercentage), fixedFee);
+	return paymentAmount * feePercentage + fixedFee;
 }
 export function sendNotificationEmail(recipientEmail: RustString, emailSubject: RustString, emailBody: RustString): boolean {
 	const isValidEmail: boolean = validateEmailAddress(RustString.Clone.clone(recipientEmail), true);
@@ -391,7 +391,7 @@ export function processUserRegistrationWorkflow(registrationData: UserRegistrati
 	if (!validateEmailAddress(RustString.Clone.clone(emailAddress), true)) {
 		return err(RustString.toString("Invalid email address format", Str.Display));
 	}
-	if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(RustString.len(userName)), 3)) {
+	if (IntegerCrossing.wideHybrid(RustString.len(userName)) < 3) {
 		return err(RustString.toString("Username too short", Str.Display));
 	}
 	let newAccount: UserAccount = UserAccount.make(userName, RustString.Clone.clone(emailAddress), firstName, lastName);

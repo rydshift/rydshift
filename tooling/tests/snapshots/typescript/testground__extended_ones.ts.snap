@@ -33,7 +33,7 @@ export function fmt(self: Log, f: Formatter): Result<undefined, FmtError> {
 }
 export function extend<
 	T,
-	Associated0
+	Associated0 = unknown
 >(self: Log, iter: T, dictionary1: {
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {
@@ -191,7 +191,7 @@ export function fmt2(self: Plain, f: Formatter): Result<undefined, FmtError> {
 }
 export function extend2<
 	T,
-	Associated0
+	Associated0 = unknown
 >(self: Plain, iter: T, dictionary1: {
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {
@@ -3045,7 +3045,7 @@ export const impl1 = { fmt: (arg0: Log, arg1: Formatter) => {
 export const impl2 = {
 	extend: <
 		T,
-		Associated0
+		Associated0 = unknown
 	>(arg0: Log | Ref<Log>, arg1: T, dictionary1: {
 		readonly intoIter: (value: T) => Associated0;
 		readonly intoIter_0: {
@@ -3091,7 +3091,7 @@ export const impl4 = { fmt: (arg0: Plain, arg1: Formatter) => {
 } };
 export const impl5 = { extend: <
 	T,
-	Associated0
+	Associated0 = unknown
 >(arg0: Plain | Ref<Plain>, arg1: T, dictionary1: {
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {

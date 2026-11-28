@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, U64, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, Cmp, some, panicLiteral, unwinding, Option, ref, RefRecord, deref, Ordering, Discriminant, HashMap, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, Cmp, some, panicLiteral, unwinding, Option, ref, RefRecord, deref, Ordering, Discriminant, HashMap, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/inout_objects.rs", 65, 9);
 const panicSite1 = Location.at("fixtures/src/inout_objects.rs", 92, 9);
@@ -21,6 +21,7 @@ function dropGlue0(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -85,10 +86,7 @@ export function eq(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Dot" ? 0 : enum_2.tag === "Line" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Dot" ? 0 : enum_2.tag === "Line" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -343,6 +341,7 @@ function bumpObject(counter: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	const dyn: Dyn<{
 		"bump"(arg0: unknown, arg1: number): undefined;
@@ -355,8 +354,9 @@ function bumpObject(counter: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(counter);
-	dyn.vtable.bump(dyn.data, 2);
+	dyn.vtable.bump(Dyn.place(dyn), 2);
 	return;
 }
 export function main(): undefined {
@@ -440,7 +440,7 @@ export function main(): undefined {
 	} satisfies Point;
 	let v4!: Arguments;
 	const args7: [number, Shown, Point, RustString, number[]] = [
-		I32.Add.add(point.x, point.y, panicSite2),
+		I32.add(point.x, point.y, panicSite2),
 		{ 0: 4 } satisfies Shown,
 		point,
 		text,
@@ -708,10 +708,7 @@ export function main(): undefined {
 	let again: DefaultHasher = DefaultHasher.new();
 	U8.Hash.hash(3, again);
 	let v9!: Arguments;
-	const args17: [boolean] = [{
-		...U64.PartialEq,
-		isEq: true
-	}.eq(Hasher.finish(hasher), Hasher.finish(again))] satisfies [boolean];
+	const args17: [boolean] = [Hasher.finish(hasher) === Hasher.finish(again)] satisfies [boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -755,6 +752,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 10 } satisfies Tally,
 		layout: {
@@ -785,8 +783,9 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
-			dyn.vtable.bump(dyn.data, 5);
+			dyn.vtable.bump(Dyn.place(dyn), 5);
 			bumpObject(boxed);
 			const s: unknown = Vec.new() satisfies unknown;
 			const vt3 = impl13;
@@ -801,6 +800,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = Vec.made([{
 				data: { 0: 0 } satisfies Tally,
 				layout: {
@@ -827,6 +827,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -857,6 +858,7 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = item;
 						const dyn2: Dyn<{
 							"bump"(arg0: unknown, arg1: number): undefined;
@@ -869,8 +871,9 @@ export function main(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(counter);
-						dyn2.vtable.bump(dyn2.data, 7);
+						dyn2.vtable.bump(Dyn.place(dyn2), 7);
 					}
 					let v10!: Arguments;
 					const s2: number = total(tally);
@@ -885,6 +888,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
 					const s3: number = s2;
 					const s4: number = dyn3.vtable.total(dyn3.data);
@@ -899,6 +903,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(Vec.index(counters, 0, panicSite5));
 					const args19: [number, number, number] = [
 						s3,

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Tuple, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Tuple, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, ErasedIteratorRecord, Ref, ArrayIter, FilterIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_objects.rs", 13, 13);
 const panicSite1 = Location.at("fixtures/src/std_objects.rs", 14, 13);
@@ -17,6 +17,7 @@ function dropGlue0(value: Loud): void {
 function dropGlue1(value: Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -33,6 +34,7 @@ function dropGlue2(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 } & {
 	readonly Component: {
@@ -46,14 +48,17 @@ function dropGlue2(value: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>;
 	};
 	readonly Any: {
 		readonly typeId: string;
+		readonly typeIdOf?: ((value: unknown) => string) | undefined;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -68,6 +73,7 @@ function dropGlue3(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -77,9 +83,9 @@ type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): Option<number> {
-	return Option.boolThen(Cmp.gt(U32.PartialOrd, self[0], 0), (): number => {
+	return Option.boolThen(self[0] > 0, (): number => {
 		self[0] = U32.sub(self[0], 1, panicSite0);
-		return U32.Add.add(self[0], 1, panicSite1);
+		return U32.add(self[0], 1, panicSite1);
 	});
 }
 type Bounds = {
@@ -87,13 +93,13 @@ type Bounds = {
 	high: number;
 };
 export function next2(self: Bounds): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.low, self.high), (): number => {
+	return Option.boolThen(self.low < self.high, (): number => {
 		self.low = U32.add(self.low, 1, panicSite2);
 		return U32.sub(self.low, 1, panicSite3);
 	});
 }
 export function nextBack(self: Bounds): Option<number> {
-	return Option.boolThen(Cmp.lt(U32.PartialOrd, self.low, self.high), (): number => {
+	return Option.boolThen(self.low < self.high, (): number => {
 		self.high = U32.sub(self.high, 1, panicSite4);
 		return self.high;
 	});
@@ -122,20 +128,24 @@ export function drop(self: Loud): undefined {
 function kept(loud: boolean): Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }> {
 	let v!: Dyn<{
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const c: boolean = loud;
 	let v4!: Dyn<{
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
 		let v5!: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>;
 		v5 = {
 			data: { 0: "kept" } satisfies Loud,
@@ -156,7 +166,7 @@ function kept(loud: boolean): Dyn<{
 			},
 			vtable: {
 				[Dyn.DROP_GLUE]: dropGlue0,
-				[Dyn.COPY_KEY]: "[crate]:254977"
+				[Dyn.COPY_KEY]: "[crate]:311094"
 			}
 		};
 		v4 = {
@@ -174,10 +184,11 @@ function kept(loud: boolean): Dyn<{
 				[Dyn.DROP_GLUE]: (value: Dyn<{
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>): void => {
 					Dyn.drop(value);
 				},
-				[Dyn.COPY_KEY]: "[crate]:254979"
+				[Dyn.COPY_KEY]: "[crate]:311096"
 			}
 		};
 	} else {
@@ -192,7 +203,7 @@ function kept(loud: boolean): Dyn<{
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
-			vtable: { [Dyn.COPY_KEY]: "[crate]:254982" }
+			vtable: { [Dyn.COPY_KEY]: "[crate]:311099" }
 		};
 	}
 	v = {
@@ -210,10 +221,11 @@ function kept(loud: boolean): Dyn<{
 			[Dyn.DROP_GLUE]: (value: Dyn<{
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "[crate]:254985"
+			[Dyn.COPY_KEY]: "[crate]:311102"
 		}
 	};
 	return {
@@ -231,10 +243,11 @@ function kept(loud: boolean): Dyn<{
 			[Dyn.DROP_GLUE]: (value: Dyn<{
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "[crate]:254987"
+			[Dyn.COPY_KEY]: "[crate]:311104"
 		}
 	};
 }
@@ -247,6 +260,7 @@ function described(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): RustString {
 	let number_!: number;
 	const object_: Dyn<{
@@ -258,6 +272,7 @@ function described(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = value;
 	const identity = "[identity]";
 	let patternValue: Option<number> = Dyn.holds<number>(object_.data, object_.vtable, identity) ? some(object_.data) : null;
@@ -290,6 +305,7 @@ function described(value: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = value;
 		const identity2 = "[identity]";
 		let patternValue2: Option<RustString> = Dyn.holds<RustString>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null;
@@ -321,6 +337,7 @@ function described(value: Dyn<{
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = value;
 			const identity3 = "[identity]";
 			if (Dyn.holds<Countdown>(object_3.data, object_3.vtable, identity3)) {
@@ -336,8 +353,10 @@ function same<
 	U
 >(dictionary2: {
 	readonly typeId: string;
+	readonly typeIdOf?: ((value: T) => string) | undefined;
 }, dictionary3: {
 	readonly typeId: string;
+	readonly typeIdOf?: ((value: U) => string) | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): boolean {
 	return {
 		...TypeId.PartialEq,
@@ -346,11 +365,13 @@ function same<
 }
 function ownIdentity<T>(value: T, dictionary1: {
 	readonly typeId: string;
+	readonly typeIdOf?: ((value: T) => string) | undefined;
 }, drop0?: (value: T) => void): boolean {
+	const record = dictionary1;
 	return {
 		...TypeId.PartialEq,
 		isEq: true
-	}.eq(dictionary1.typeId, dictionary1.typeId);
+	}.eq(record.typeIdOf === void 0 ? record.typeId : record.typeIdOf(value), dictionary1.typeId);
 }
 type Health = {
 	0: number;
@@ -367,6 +388,7 @@ export function asAny(self: Health): Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }> {
 	let v!: Dyn<{
 		readonly typeId: string;
@@ -377,6 +399,7 @@ export function asAny(self: Health): Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const vt = { typeId: "[identity]" };
 	v = {
@@ -402,12 +425,14 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }> {
 	let v!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const c: boolean = even;
 	let v4!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -415,6 +440,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
 		let v5!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -422,6 +448,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>;
 		const vt3 = {
 			next: (iterator: FilterIter<number>) => {
@@ -439,10 +466,7 @@ function chosen(even: boolean): Dyn<ErasedIteratorRecord<number, number | bigint
 		};
 		v5 = {
 			data: Iter.filter(Range.new<number>(0, 6), (value2: number): boolean => {
-				return {
-					...U32.PartialEq,
-					isEq: true
-				}.eq(U32.rem(value2, 2, panicSite5), 0);
+				return U32.rem(value2, 2, panicSite5) === 0;
 			}),
 			layout: {
 				size: 8,
@@ -486,14 +510,16 @@ function total(items: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	const dyn: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(items);
-	return Iter.sum(Iter.byRef(Iter.fromRecordHybrid(dyn.data, dyn.vtable.Iterator)), U32);
+	return Iter.sum(Iter.byRef(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator))), U32);
 }
 export function main(): undefined {
 	loop: for (const item of [true, false] satisfies boolean[]) {
@@ -503,8 +529,9 @@ export function main(): undefined {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(chosen(even));
-		const items: number[] = Iter.collectVec(Iter.fromRecordHybrid(dyn.data, dyn.vtable.Iterator), void 0, {
+		const items: number[] = Iter.collectVec(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)), void 0, {
 			size: 4,
 			align: 4,
 			copy: true,
@@ -535,6 +562,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 4 } satisfies Countdown,
 		layout: {
@@ -560,15 +588,17 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(stepped);
-			const s: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn2.data, dyn2.vtable.Iterator));
+			const s: Option<number> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn2), Iter.objectMembers(dyn2.vtable.Iterator)));
 			const dyn3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(stepped);
-			const args3: [Option<number>, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(dyn3.data, dyn3.vtable.Iterator))] satisfies [Option<number>, Option<number>];
+			const args3: [Option<number>, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn3), Iter.objectMembers(dyn3.vtable.Iterator)))] satisfies [Option<number>, Option<number>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"",
@@ -677,6 +707,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: sharedRange,
 				layout: {
@@ -699,8 +730,9 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(shared);
-			const args9: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn4.data, dyn4.vtable.Iterator)), (crossed4) => {
+			const args9: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn4), Iter.objectMembers(dyn4.vtable.Iterator))), (crossed4) => {
 				return IntegerCrossing.wideHybrid(crossed4);
 			}, (crossed5) => {
 				return Option.map(crossed5, (crossed6) => {
@@ -727,6 +759,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: sharedCountdown,
 				layout: {
@@ -749,8 +782,9 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(sharedCustom);
-			const args11: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn5.data, dyn5.vtable.Iterator)), (crossed7) => {
+			const args11: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn5), Iter.objectMembers(dyn5.vtable.Iterator))), (crossed7) => {
 				return IntegerCrossing.wideHybrid(crossed7);
 			}, (crossed8) => {
 				return Option.map(crossed8, (crossed9) => {
@@ -841,6 +875,7 @@ export function main(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: Vec.intoIter<Loud>(Vec.made([
 					held2,
@@ -894,8 +929,9 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(owning);
-					let patternValue: Option<Loud> = Iter.next(Iter.fromRecordHybrid(dyn6.data, dyn6.vtable.Iterator));
+					let patternValue: Option<Loud> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn6), Iter.objectMembers(dyn6.vtable.Iterator)));
 					if (true && patternValue !== null && (first = patternValue, true)) {
 						{
 							let unwound3 = false;
@@ -944,6 +980,7 @@ export function main(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: Vec.intoIter<number>(Vec.made([
 							1,
@@ -1008,11 +1045,9 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(back);
-							const args15: [number[]] = [Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(dyn7.data, {
-								...dyn7.vtable.Iterator,
-								nextBack: dyn7.vtable.DoubleEndedIterator.nextBack
-							})), void 0, {
+							const args15: [number[]] = [Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(Dyn.place(dyn7), Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator))), void 0, {
 								size: 4,
 								align: 4,
 								copy: true,
@@ -1045,6 +1080,7 @@ export function main(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = {
 								data: {
 									low: 0,
@@ -1081,11 +1117,9 @@ export function main(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(spanned);
-									const args17: [number[]] = [Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(dyn8.data, {
-										...dyn8.vtable.Iterator,
-										nextBack: dyn8.vtable.DoubleEndedIterator.nextBack
-									})), void 0, {
+									const args17: [number[]] = [Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(Dyn.place(dyn8), Iter.objectMembers(dyn8.vtable.Iterator, dyn8.vtable.DoubleEndedIterator))), void 0, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -1111,6 +1145,7 @@ export function main(): undefined {
 									const held3: Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = {
 										data: kept(true),
 										layout: {
@@ -1126,15 +1161,17 @@ export function main(): undefined {
 											[Dyn.DROP_GLUE]: (value: Dyn<{
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}>): void => {
 												Dyn.drop(value);
 											},
-											[Dyn.COPY_KEY]: "[crate]:255445"
+											[Dyn.COPY_KEY]: "[crate]:311562"
 										}
 									};
 									let s6!: Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>;
 									let live6 = true;
 									{
@@ -1155,10 +1192,11 @@ export function main(): undefined {
 													[Dyn.DROP_GLUE]: (value: Dyn<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}>): void => {
 														Dyn.drop(value);
 													},
-													[Dyn.COPY_KEY]: "[crate]:255448"
+													[Dyn.COPY_KEY]: "[crate]:311565"
 												}
 											};
 											live6 = false;
@@ -1181,9 +1219,11 @@ export function main(): undefined {
 									const held4: Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>[] = Vec.made([held3, s6] satisfies Dyn<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>[], {
 										size: 16,
 										align: 8,
@@ -1223,6 +1263,7 @@ export function main(): undefined {
 											const quiet: Dyn<{
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = {
 												data: RustString.from("quiet"),
 												layout: {
@@ -1240,7 +1281,7 @@ export function main(): undefined {
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
-												vtable: { [Dyn.COPY_KEY]: "[crate]:255482" }
+												vtable: { [Dyn.COPY_KEY]: "[crate]:311599" }
 											};
 											let live8 = true;
 											{
@@ -1260,6 +1301,7 @@ export function main(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}> = {
 														data: 7,
 														layout: {
@@ -1273,7 +1315,8 @@ export function main(): undefined {
 														},
 														vtable: {
 															...vt8,
-															Any: vt8
+															Any: vt8,
+															[Dyn.PLACED]: true
 														}
 													};
 													let s11!: Dyn<{
@@ -1285,6 +1328,7 @@ export function main(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}>;
 													let s12!: Dyn<{
 														readonly typeId: string;
@@ -1295,6 +1339,7 @@ export function main(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}>;
 													let s13!: Dyn<{
 														readonly typeId: string;
@@ -1305,6 +1350,7 @@ export function main(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}>;
 													let live11 = true;
 													{
@@ -1320,6 +1366,7 @@ export function main(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}> = {
 																data: RustString.from("seven"),
 																layout: {
@@ -1339,7 +1386,8 @@ export function main(): undefined {
 																},
 																vtable: {
 																	...vt9,
-																	Any: vt9
+																	Any: vt9,
+																	[Dyn.PLACED]: true
 																}
 															};
 															let s9!: Dyn<{
@@ -1351,6 +1399,7 @@ export function main(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}>;
 															let s10!: Dyn<{
 																readonly typeId: string;
@@ -1361,6 +1410,7 @@ export function main(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}>;
 															let live10 = true;
 															{
@@ -1376,6 +1426,7 @@ export function main(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}> = {
 																		data: { 0: 1 } satisfies Countdown,
 																		layout: {
@@ -1401,6 +1452,7 @@ export function main(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}>;
 																	let live9 = true;
 																	{
@@ -1420,7 +1472,8 @@ export function main(): undefined {
 																				},
 																				vtable: {
 																					...vt11,
-																					Any: vt11
+																					Any: vt11,
+																					[Dyn.PLACED]: true
 																				}
 																			};
 																			live9 = false;
@@ -1488,6 +1541,7 @@ export function main(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}>[] = Vec.made([
 														held7,
 														s11,
@@ -1502,6 +1556,7 @@ export function main(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}>[], {
 														size: 16,
 														align: 8,
@@ -1530,6 +1585,7 @@ export function main(): undefined {
 																} & {
 																	[Dyn.DROP_GLUE]?(value: unknown): void;
 																	readonly [Dyn.COPY_KEY]?: string;
+																	readonly [Dyn.PLACED]?: boolean;
 																}> = item2;
 																let v11!: Arguments;
 																const args21: [RustString] = [described(value)] satisfies [RustString];
@@ -1557,6 +1613,7 @@ export function main(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}> = {
 																data: 41,
 																layout: {
@@ -1570,7 +1627,8 @@ export function main(): undefined {
 																},
 																vtable: {
 																	...vt12,
-																	Any: vt12
+																	Any: vt12,
+																	[Dyn.PLACED]: true
 																}
 															};
 															let live12 = true;
@@ -1587,6 +1645,7 @@ export function main(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}> = counter;
 																	const identity = "[identity]";
 																	let patternValue2: Option<Ref<number>> = Dyn.downcastMut<number>(object_, identity);
@@ -1618,6 +1677,7 @@ export function main(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}> = counter;
 																	const identity2 = "[identity]";
 																	let patternValue3: Result<RustString, Dyn<{
@@ -1629,6 +1689,7 @@ export function main(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}>> = Dyn.holds<RustString>(object_2.data, object_2.vtable, identity2) ? ok(object_2.data) : err(object_2);
 																	let matched: boolean = false;
 																	let text!: RustString;
@@ -1659,6 +1720,7 @@ export function main(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}>;
 																	if (!matched && true && !patternValue3.ok && (other = patternValue3.error, true)) {
 																		{
@@ -1706,6 +1768,7 @@ export function main(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}> = {
 																		data: RustString.from("kept"),
 																		layout: {
@@ -1725,7 +1788,8 @@ export function main(): undefined {
 																		},
 																		vtable: {
 																			...vt13,
-																			Any: vt13
+																			Any: vt13,
+																			[Dyn.PLACED]: true
 																		}
 																	};
 																	let live13 = true;
@@ -1743,6 +1807,7 @@ export function main(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}> = text2;
 																			const identity3 = "[identity]";
 																			let patternValue4: Result<RustString, Dyn<{
@@ -1754,6 +1819,7 @@ export function main(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}>> = Dyn.holds<RustString>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
 																			if (true && patternValue4.ok && (kept2 = patternValue4.value, true)) {
 																				let v15!: Arguments;
@@ -1837,6 +1903,7 @@ export function main(): undefined {
 																				} & {
 																					[Dyn.DROP_GLUE]?(value: unknown): void;
 																					readonly [Dyn.COPY_KEY]?: string;
+																					readonly [Dyn.PLACED]?: boolean;
 																				}>;
 																			} & {
 																				readonly Component: {
@@ -1850,14 +1917,17 @@ export function main(): undefined {
 																					} & {
 																						[Dyn.DROP_GLUE]?(value: unknown): void;
 																						readonly [Dyn.COPY_KEY]?: string;
+																						readonly [Dyn.PLACED]?: boolean;
 																					}>;
 																				};
 																				readonly Any: {
 																					readonly typeId: string;
+																					readonly typeIdOf?: ((value: unknown) => string) | undefined;
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}>[] = Vec.made([{
 																				data: { 0: 10 } satisfies Health,
 																				layout: {
@@ -1885,6 +1955,7 @@ export function main(): undefined {
 																				} & {
 																					[Dyn.DROP_GLUE]?(value: unknown): void;
 																					readonly [Dyn.COPY_KEY]?: string;
+																					readonly [Dyn.PLACED]?: boolean;
 																				}>;
 																			} & {
 																				readonly Component: {
@@ -1898,14 +1969,17 @@ export function main(): undefined {
 																					} & {
 																						[Dyn.DROP_GLUE]?(value: unknown): void;
 																						readonly [Dyn.COPY_KEY]?: string;
+																						readonly [Dyn.PLACED]?: boolean;
 																					}>;
 																				};
 																				readonly Any: {
 																					readonly typeId: string;
+																					readonly typeIdOf?: ((value: unknown) => string) | undefined;
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}>[], {
 																				size: 16,
 																				align: 8,
@@ -1936,6 +2010,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: unknown): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>;
 																						} & {
 																							readonly Component: {
@@ -1949,14 +2024,17 @@ export function main(): undefined {
 																								} & {
 																									[Dyn.DROP_GLUE]?(value: unknown): void;
 																									readonly [Dyn.COPY_KEY]?: string;
+																									readonly [Dyn.PLACED]?: boolean;
 																								}>;
 																							};
 																							readonly Any: {
 																								readonly typeId: string;
+																								readonly typeIdOf?: ((value: unknown) => string) | undefined;
 																							};
 																						} & {
 																							[Dyn.DROP_GLUE]?(value: unknown): void;
 																							readonly [Dyn.COPY_KEY]?: string;
+																							readonly [Dyn.PLACED]?: boolean;
 																						}> = item3;
 																						let health!: Health;
 																						const dyn9: Dyn<{
@@ -1970,6 +2048,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: unknown): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>;
 																						} & {
 																							readonly Component: {
@@ -1983,14 +2062,17 @@ export function main(): undefined {
 																								} & {
 																									[Dyn.DROP_GLUE]?(value: unknown): void;
 																									readonly [Dyn.COPY_KEY]?: string;
+																									readonly [Dyn.PLACED]?: boolean;
 																								}>;
 																							};
 																							readonly Any: {
 																								readonly typeId: string;
+																								readonly typeIdOf?: ((value: unknown) => string) | undefined;
 																							};
 																						} & {
 																							[Dyn.DROP_GLUE]?(value: unknown): void;
 																							readonly [Dyn.COPY_KEY]?: string;
+																							readonly [Dyn.PLACED]?: boolean;
 																						}> = deref(component);
 																						const object_4: Dyn<{
 																							readonly typeId: string;
@@ -2001,6 +2083,7 @@ export function main(): undefined {
 																						} & {
 																							[Dyn.DROP_GLUE]?(value: unknown): void;
 																							readonly [Dyn.COPY_KEY]?: string;
+																							readonly [Dyn.PLACED]?: boolean;
 																						}> = dyn9.vtable.asAny(dyn9.data);
 																						const identity4 = "[identity]";
 																						let patternValue5: Option<Health> = Dyn.holds<Health>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null;
@@ -2017,6 +2100,7 @@ export function main(): undefined {
 																								} & {
 																									[Dyn.DROP_GLUE]?(value: unknown): void;
 																									readonly [Dyn.COPY_KEY]?: string;
+																									readonly [Dyn.PLACED]?: boolean;
 																								}>;
 																							} & {
 																								readonly Component: {
@@ -2030,14 +2114,17 @@ export function main(): undefined {
 																									} & {
 																										[Dyn.DROP_GLUE]?(value: unknown): void;
 																										readonly [Dyn.COPY_KEY]?: string;
+																										readonly [Dyn.PLACED]?: boolean;
 																									}>;
 																								};
 																								readonly Any: {
 																									readonly typeId: string;
+																									readonly typeIdOf?: ((value: unknown) => string) | undefined;
 																								};
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: unknown): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> = deref(component);
 																							const args33: [RustString, number] = [dyn10.vtable.name(dyn10.data), health[0]] satisfies [RustString, number];
 																							const args34: Argument[] = [Fmt.arg(args33[0], RustString.Display.fmt), Fmt.arg(args33[1], U32.Display.fmt)] satisfies Argument[];
@@ -2079,6 +2166,7 @@ export function main(): undefined {
 																					} & {
 																						[Dyn.DROP_GLUE]?(value: unknown): void;
 																						readonly [Dyn.COPY_KEY]?: string;
+																						readonly [Dyn.PLACED]?: boolean;
 																					}> = {
 																						data: 5,
 																						layout: {
@@ -2093,7 +2181,8 @@ export function main(): undefined {
 																						vtable: {
 																							...vt16,
 																							Any: vt16,
-																							[Dyn.COPY_KEY]: "[crate]:255775"
+																							[Dyn.COPY_KEY]: "[crate]:311892",
+																							[Dyn.PLACED]: true
 																						}
 																					};
 																					{
@@ -2109,6 +2198,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: unknown): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> = sendable;
 																							const identity5 = "[identity]";
 																							const s16: Option<number> = Dyn.holds<number>(object_5.data, object_5.vtable, identity5) ? some(object_5.data) : null;
@@ -2121,6 +2211,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: unknown): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> = sendable;
 																							const identity6 = "[identity]";
 																							const args35: [Option<number>, Option<number>] = [s16, Dyn.holds<number>(object_6.data, object_6.vtable, identity6) ? some(object_6.data) : null] satisfies [Option<number>, Option<number>];
@@ -2324,6 +2415,7 @@ export const impl2 = { nextBack: (arg0: Bounds | Ref<Bounds>) => {
 } };
 export function impl4(supertrait0: {
 	readonly typeId: string;
+	readonly typeIdOf?: ((value: Health) => string) | undefined;
 }): {
 	"name"(arg0: Health): RustString;
 	"asAny"(arg0: Health): Dyn<{
@@ -2335,9 +2427,11 @@ export function impl4(supertrait0: {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	readonly Any: {
 		readonly typeId: string;
+		readonly typeIdOf?: ((value: Health) => string) | undefined;
 	};
 } {
 	const record = {
@@ -2351,7 +2445,7 @@ export function impl4(supertrait0: {
 	};
 	return record;
 }
-Island.registerObject("[crate]:254977", Island.of<Loud>({
+Island.registerObject("[crate]:311094", Island.of<Loud>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value[0]);
 	},
@@ -2361,7 +2455,7 @@ Island.registerObject("[crate]:254977", Island.of<Loud>({
 }), () => {
 	return {
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:254977"
+		[Dyn.COPY_KEY]: "[crate]:311094"
 	};
 }, {
 	size: 16,
@@ -2378,18 +2472,20 @@ Island.registerObject("[crate]:254977", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:254979", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:311096", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>(), () => {
 	return {
 		[Dyn.DROP_GLUE]: (value: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:254979"
+		[Dyn.COPY_KEY]: "[crate]:311096"
 	};
 }, {
 	size: 0,
@@ -2400,8 +2496,8 @@ Island.registerObject("[crate]:254979", Island.dynObject<Dyn<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:254982", Island.u32, () => {
-	return { [Dyn.COPY_KEY]: "[crate]:254982" };
+Island.registerObject("[crate]:311099", Island.u32, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:311099" };
 }, {
 	size: 4,
 	align: 4,
@@ -2411,18 +2507,20 @@ Island.registerObject("[crate]:254982", Island.u32, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:254985", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:311102", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>(), () => {
 	return {
 		[Dyn.DROP_GLUE]: (value: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:254985"
+		[Dyn.COPY_KEY]: "[crate]:311102"
 	};
 }, {
 	size: 0,
@@ -2433,18 +2531,20 @@ Island.registerObject("[crate]:254985", Island.dynObject<Dyn<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:254987", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:311104", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>(), () => {
 	return {
 		[Dyn.DROP_GLUE]: (value: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:254987"
+		[Dyn.COPY_KEY]: "[crate]:311104"
 	};
 }, {
 	size: 0,
@@ -2455,18 +2555,20 @@ Island.registerObject("[crate]:254987", Island.dynObject<Dyn<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:255445", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:311562", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>(), () => {
 	return {
 		[Dyn.DROP_GLUE]: (value: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:255445"
+		[Dyn.COPY_KEY]: "[crate]:311562"
 	};
 }, {
 	size: 0,
@@ -2477,18 +2579,20 @@ Island.registerObject("[crate]:255445", Island.dynObject<Dyn<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:255448", Island.dynObject<Dyn<{
+Island.registerObject("[crate]:311565", Island.dynObject<Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>(), () => {
 	return {
 		[Dyn.DROP_GLUE]: (value: Dyn<{
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:255448"
+		[Dyn.COPY_KEY]: "[crate]:311565"
 	};
 }, {
 	size: 0,
@@ -2499,8 +2603,8 @@ Island.registerObject("[crate]:255448", Island.dynObject<Dyn<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:255482", Island.rustString, () => {
-	return { [Dyn.COPY_KEY]: "[crate]:255482" };
+Island.registerObject("[crate]:311599", Island.rustString, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:311599" };
 }, {
 	size: 24,
 	align: 8,
@@ -2516,12 +2620,13 @@ Island.registerObject("[crate]:255482", Island.rustString, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:255775", Island.u8, () => {
+Island.registerObject("[crate]:311892", Island.u8, () => {
 	const vt15 = { typeId: "[identity]" };
 	return {
 		...vt15,
 		Any: vt15,
-		[Dyn.COPY_KEY]: "[crate]:255775"
+		[Dyn.COPY_KEY]: "[crate]:311892",
+		[Dyn.PLACED]: true
 	};
 }, {
 	size: 1,

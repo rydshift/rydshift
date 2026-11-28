@@ -1,0 +1,2672 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Fmt, Dyn, print, Process, Vec, unwinding, Option, Tuple, Range, deref, Rc, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, SliceMut, SliceIndexRecord, SortLayout, ArrayIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/held_supertrait_objects.rs", 42, 9);
+const panicSite1 = Location.at("fixtures/src/held_supertrait_objects.rs", 65, 9);
+const panicSite2 = Location.at("fixtures/src/held_supertrait_objects.rs", 141, 14);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Dyn<{
+	"base"(arg0: unknown): number;
+} & {
+	readonly Negated: {
+		"base"(arg0: unknown): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue2(value: Dyn<{
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}, Rc<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+export function label(self: Range<number | bigint>): string {
+	return "r";
+}
+export function base(self: number): number {
+	return self;
+}
+type Loud = {
+	0: number;
+};
+export function neg(self: Loud): number {
+	{
+		let unwound = false;
+		try {
+			return I32.neg(self[0], panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self);
+			}
+		}
+	}
+}
+export function base2(self: Loud): number {
+	return self[0];
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop loud ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function twice(self: number): number {
+	return I32.mul(self, 2, panicSite1);
+}
+export function held(self: boolean): boolean {
+	return self;
+}
+export function code(self: number): number {
+	return 3;
+}
+export function count(self: number[]): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self));
+}
+function measured<I>(index: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, unknown, unknown>, layout0: SortLayout, drop0?: (value: I) => void): number | bigint {
+	return Dyn.layoutOfValue(layout0, index).size;
+}
+function labeled<P>(picker: P, dictionary1: DynBound<P, {
+	"label"(arg0: P): string;
+	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, P, number[] | SliceMut<number>, number[] | SliceMut<number>>;
+}, {
+	"label"(arg0: P): string;
+	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, P, number[] | SliceMut<number>, number[] | SliceMut<number>>;
+}>, layout0: SortLayout, drop0?: (value: P) => void): [string, number | bigint] {
+	return [dictionary1.label(picker), measured<P>(picker, dictionary1.SliceIndex, layout0, drop0)] satisfies [string, number | bigint];
+}
+function negatable<T>(value: T, dictionary1: {
+	readonly neg: (value: T, at?: Location) => number;
+} & {
+	readonly Output_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	return Dyn.layoutOfValue(layout0, value).size;
+}
+function based<T>(value: T, dictionary1: DynBound<T, {
+	"base"(arg0: T): number;
+	readonly Neg: {
+		readonly neg: (value: T, at?: Location) => number;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	};
+}, {
+	"base"(arg0: T): number;
+	readonly Neg: {
+		readonly neg: (value: T, at?: Location) => number;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	};
+}>, layout0: SortLayout, drop0?: (value: T) => void): [number, number | bigint] {
+	return [dictionary1.base(value), negatable<T>(value, dictionary1.Neg, layout0, drop0)] satisfies [number, number | bigint];
+}
+function addable<T>(value: T, dictionary1: {
+	readonly add: (left: T, right: number, at?: Location) => number;
+} & {
+	readonly Output_drop?: ((value: number) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	return Dyn.layoutOfValue(layout0, value).size;
+}
+function flippable<T>(value: T, dictionary1: {
+	readonly not: (value: T, at?: Location) => boolean;
+} & {
+	readonly Output_drop?: ((value: boolean) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	return Dyn.layoutOfValue(layout0, value).size;
+}
+function ending<T>(value: T, dictionary1: {
+	readonly report: (value: T) => number;
+}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	return Dyn.layoutOfValue(layout0, value).size;
+}
+function listing<
+	T,
+	Associated0 = unknown
+>(value: T, dictionary1: {
+	readonly intoIter: (value: T) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: Location) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	return Dyn.layoutOfValue(layout0, value).size;
+}
+function stepped<
+	T,
+	Associated0 = unknown
+>(_value: T, iterator: Associated0, dictionary1: {
+	readonly intoIter: (value: T) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: Location) => Option<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): number[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const impl = dictionary1.intoIter_0;
+			let provided!: number[];
+			const own = Reflect.get(impl, "collect");
+			if (own !== void 0) {
+				live = false;
+				provided = own(iterator, { fromIter: <
+					Taken,
+					Made
+				>(iterator: Taken, takenRecord: {
+					readonly intoIter: (value: Taken) => Made;
+					readonly intoIter_0: {
+						readonly next: (iterator: Made, caller0?: Location) => Option<number>;
+						readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+						readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+						readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
+						readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+						"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+						"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+						"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+						"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+						"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+						"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+						"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+						"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+						"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+						"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+						"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+						"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
+						"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+						readonly Item_drop?: ((value: number) => void) | undefined;
+					};
+					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+					readonly Item_drop?: ((value: number) => void) | undefined;
+				}, dropTaken?: (value: Taken) => void): number[] => {
+					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+				} }, panicSite2);
+			} else {
+				live = false;
+				provided = Iter.collectVec(Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					name: "u8",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			}
+			return provided;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (dictionary1.IntoIter_drop !== void 0) {
+						dictionary1.IntoIter_drop(iterator);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (dictionary1.IntoIter_drop !== void 0) {
+						dictionary1.IntoIter_drop(iterator);
+					}
+				}
+			}
+		}
+	}
+}
+function counted<T>(value: T, dictionary1: DynBound<T, {
+	"count"(arg0: T): number | bigint;
+	readonly IntoIterator: {
+		readonly intoIter: (value: T) => ArrayIter<number>;
+		readonly intoIter_0: {
+			readonly next: (iterator: ArrayIter<number>, caller0?: Location) => Option<number>;
+			readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<number>, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<number>, caller0?: Location) => Option<number>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<Mapped>;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+		readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
+	};
+}, {
+	"count"(arg0: T): number | bigint;
+	readonly IntoIterator: {
+		readonly intoIter: (value: T) => ArrayIter<number>;
+		readonly intoIter_0: {
+			readonly next: (iterator: ArrayIter<number>, caller0?: Location) => Option<number>;
+			readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<number>, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<number>, caller0?: Location) => Option<number>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<Mapped>;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+		readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
+	};
+}>, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, number | bigint] {
+	return [dictionary1.count(value), listing(value, dictionary1.IntoIterator, layout0, drop0)] satisfies [number | bigint, number | bigint];
+}
+function pickers(): undefined {
+	const vt = impl0({
+		get: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
+		},
+		getMut: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
+		},
+		index: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		},
+		indexMut: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		}
+	});
+	const picker: Dyn<{
+		"label"(arg0: unknown): string;
+	} & {
+		readonly Picker: {
+			"label"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: Range.new<number | bigint>(1, 3),
+		layout: {
+			size: 16,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "core::ops::range::Range<usize>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Picker: vt
+		}
+	};
+	let v!: Arguments;
+	const dyn: Dyn<{
+		"label"(arg0: unknown): string;
+	} & {
+		readonly Picker: {
+			"label"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(picker);
+	const args: [string, [string, number | bigint]] = [dyn.vtable.label(dyn.data), labeled<Dyn<{
+		"label"(arg0: unknown): string;
+	} & {
+		readonly Picker: {
+			"label"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(picker, {
+		label: (arg0: Dyn<{
+			"label"(arg0: unknown): string;
+		} & {
+			readonly Picker: {
+				"label"(arg0: unknown): string;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): string => {
+			return arg0.vtable.label(arg0.data);
+		},
+		SliceIndex: {
+			get: (): never => {
+				throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+			},
+			getMut: (): never => {
+				throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+			},
+			index: (): never => {
+				throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+			},
+			indexMut: (): never => {
+				throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+			}
+		}
+	}, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: false,
+		name: "dyn fixtures::held_supertrait_objects::Picker",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, (value: Dyn<{
+		"label"(arg0: unknown): string;
+	} & {
+		readonly Picker: {
+			"label"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [string, [string, number | bigint]];
+	const args2: Argument[] = [Fmt.arg(args[0], Char.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[string, number | bigint]>([Char.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const dyn2 = picker;
+	const up: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn2, { ...dyn2.vtable });
+	let v2!: Arguments;
+	const args3: [number | bigint] = [measured<Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(up, {
+		get: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		getMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		index: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		},
+		indexMut: (): never => {
+			throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+		}
+	}, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: false,
+		name: "dyn core::slice::index::SliceIndex<[u8], Output = [u8]>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, (value: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const vt2 = impl0({
+		get: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
+		},
+		getMut: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
+		},
+		index: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		},
+		indexMut: (left: number[] | SliceMut<number>, right: Range<number | bigint>, at?: Location) => {
+			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		}
+	});
+	const boxed: Dyn<{
+		"label"(arg0: unknown): string;
+	} & {
+		readonly Picker: {
+			"label"(arg0: unknown): string;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: Range.new<number | bigint>(0, 1),
+		layout: {
+			size: 16,
+			align: 8,
+			copy: false,
+			freeze: true,
+			name: "core::ops::range::Range<usize>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Picker: vt2
+		}
+	};
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v3!: Arguments;
+			const args5: [[string, number | bigint]] = [labeled<Dyn<{
+				"label"(arg0: unknown): string;
+			} & {
+				readonly Picker: {
+					"label"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(boxed, {
+				label: (arg0: Dyn<{
+					"label"(arg0: unknown): string;
+				} & {
+					readonly Picker: {
+						"label"(arg0: unknown): string;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): string => {
+					return arg0.vtable.label(arg0.data);
+				},
+				SliceIndex: {
+					get: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					getMut: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					index: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					},
+					indexMut: (): never => {
+						throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+					}
+				}
+			}, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn fixtures::held_supertrait_objects::Picker",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{
+				"label"(arg0: unknown): string;
+			} & {
+				readonly Picker: {
+					"label"(arg0: unknown): string;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [[string, number | bigint]];
+			const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[string, number | bigint]>([Char.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			live = false;
+			const dyn3 = boxed;
+			const boxedUp: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = Dyn.viewed(dyn3, { ...dyn3.vtable });
+			{
+				let unwound = false;
+				try {
+					let v4!: Arguments;
+					const args7: [number | bigint] = [measured<Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>(boxedUp, {
+						get: (): never => {
+							throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+						},
+						getMut: (): never => {
+							throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+						},
+						index: (): never => {
+							throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+						},
+						indexMut: (): never => {
+							throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
+						}
+					}, {
+						size: 0,
+						align: 1,
+						copy: false,
+						freeze: false,
+						name: "dyn core::slice::index::SliceIndex<[u8], Output = [u8]>",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, (value: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>): void => {
+						Dyn.drop(value);
+					})] satisfies [number | bigint];
+					const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Dyn.drop(boxedUp);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Dyn.drop(boxedUp);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			}
+		}
+	}
+}
+function operators(): undefined {
+	const vt = impl1(I32.Neg);
+	const negated: Dyn<{
+		"base"(arg0: unknown): number;
+	} & {
+		readonly Negated: {
+			"base"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: 5,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "i32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Negated: vt,
+			[Dyn.PLACED]: true
+		}
+	};
+	let v!: Arguments;
+	const dyn: Dyn<{
+		"base"(arg0: unknown): number;
+	} & {
+		readonly Negated: {
+			"base"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(negated);
+	const args: [number, [number, number | bigint], number | bigint] = [
+		dyn.vtable.base(dyn.data),
+		based<Dyn<{
+			"base"(arg0: unknown): number;
+		} & {
+			readonly Negated: {
+				"base"(arg0: unknown): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(negated, {
+			base: (arg0: Dyn<{
+				"base"(arg0: unknown): number;
+			} & {
+				readonly Negated: {
+					"base"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number => {
+				return arg0.vtable.base(arg0.data);
+			},
+			Neg: { neg: (): never => {
+				throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+			} }
+		}, {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: false,
+			name: "dyn fixtures::held_supertrait_objects::Negated",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, (value: Dyn<{
+			"base"(arg0: unknown): number;
+		} & {
+			readonly Negated: {
+				"base"(arg0: unknown): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		}),
+		negatable<Dyn<{
+			"base"(arg0: unknown): number;
+		} & {
+			readonly Negated: {
+				"base"(arg0: unknown): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(negated, { neg: (): never => {
+			throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+		} }, {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: false,
+			name: "dyn fixtures::held_supertrait_objects::Negated",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, (value: Dyn<{
+			"base"(arg0: unknown): number;
+		} & {
+			readonly Negated: {
+				"base"(arg0: unknown): number;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		})
+	] satisfies [number, [number, number | bigint], number | bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], Tuple.Debug<[number, number | bigint]>([I32.Debug, Usize.Debug]).fmt),
+		Fmt.arg(args[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const dyn2 = negated;
+	const negatedUp: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn2, { ...dyn2.vtable });
+	let v2!: Arguments;
+	const args3: [number | bigint] = [negatable<Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(negatedUp, { neg: (): never => {
+		throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+	} }, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: false,
+		name: "dyn core::ops::arith::Neg<Output = i32>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, (value: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const vt2 = impl3(impl2);
+	const loud: Dyn<{
+		"base"(arg0: unknown): number;
+	} & {
+		readonly Negated: {
+			"base"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: { 0: 7 } satisfies Loud,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures::held_supertrait_objects::Loud",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Negated: vt2,
+			[Dyn.DROP_GLUE]: dropGlue0
+		}
+	};
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			let v3!: Arguments;
+			const args5: [[number, number | bigint]] = [based<Dyn<{
+				"base"(arg0: unknown): number;
+			} & {
+				readonly Negated: {
+					"base"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(loud, {
+				base: (arg0: Dyn<{
+					"base"(arg0: unknown): number;
+				} & {
+					readonly Negated: {
+						"base"(arg0: unknown): number;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): number => {
+					return arg0.vtable.base(arg0.data);
+				},
+				Neg: { neg: (): never => {
+					throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+				} }
+			}, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn fixtures::held_supertrait_objects::Negated",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{
+				"base"(arg0: unknown): number;
+			} & {
+				readonly Negated: {
+					"base"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [[number, number | bigint]];
+			const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, number | bigint]>([I32.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			live = false;
+			const dyn3 = loud;
+			const loudUp: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = Dyn.viewed(dyn3, { ...dyn3.vtable });
+			let live2 = true;
+			{
+				let unwound5 = false;
+				try {
+					let v4!: Arguments;
+					const args7: [number | bigint] = [negatable<Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>(loudUp, { neg: (): never => {
+						throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+					} }, {
+						size: 0,
+						align: 1,
+						copy: false,
+						freeze: false,
+						name: "dyn core::ops::arith::Neg<Output = i32>",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, (value: Dyn<{
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>): void => {
+						Dyn.drop(value);
+					})] satisfies [number | bigint];
+					const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					live2 = false;
+					Dyn.drop(loudUp);
+					const vt3 = impl3(impl2);
+					const shared: Dyn<{
+						"base"(arg0: unknown): number;
+					} & {
+						readonly Negated: {
+							"base"(arg0: unknown): number;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}, Rc<unknown>> = {
+						data: Rc.new({ 0: 8 } satisfies Loud),
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							name: "fixtures::held_supertrait_objects::Loud",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt3,
+							Negated: vt3,
+							[Dyn.DROP_GLUE]: dropGlue0
+						}
+					};
+					let live3 = true;
+					{
+						let unwound4 = false;
+						try {
+							const fat: Dyn<{
+								"base"(arg0: unknown): number;
+							} & {
+								readonly Negated: {
+									"base"(arg0: unknown): number;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}, Rc<unknown>> = shared;
+							const dyn4 = {
+								data: Rc.Clone<unknown>().clone(fat.data),
+								layout: fat.layout,
+								vtable: fat.vtable
+							};
+							const sharedUp: Dyn<{
+								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}, Rc<unknown>> = Dyn.viewed(dyn4, { ...dyn4.vtable });
+							let live4 = true;
+							{
+								let unwound3 = false;
+								try {
+									let v5!: Arguments;
+									const fat2: Dyn<{
+										"base"(arg0: unknown): number;
+									} & {
+										readonly Negated: {
+											"base"(arg0: unknown): number;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}, Rc<unknown>> = shared;
+									const s: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat2.data));
+									const fat3: Dyn<{
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}, Rc<unknown>> = sharedUp;
+									const args9: [number | bigint, number | bigint] = [s, negatable<Dyn<{
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>>({
+										data: fat3.data.value,
+										layout: fat3.layout,
+										vtable: fat3.vtable
+									}, { neg: (): never => {
+										throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+									} }, {
+										size: 0,
+										align: 1,
+										copy: false,
+										freeze: false,
+										name: "dyn core::ops::arith::Neg<Output = i32>",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}, (value: Dyn<{
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}>): void => {
+										Dyn.drop(value);
+									})] satisfies [number | bigint, number | bigint];
+									const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
+									v5 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+									live3 = false;
+									dropGlue1(shared);
+									print(Fmt.compose(["kept\n"], [], []));
+									live4 = false;
+									dropGlue2(sharedUp);
+									const vt4 = impl5(I32.Add);
+									const summed: Dyn<{
+										"twice"(arg0: unknown): number;
+									} & {
+										readonly Summed: {
+											"twice"(arg0: unknown): number;
+										};
+									} & {
+										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}> = {
+										data: 4,
+										layout: {
+											size: 4,
+											align: 4,
+											copy: true,
+											freeze: true,
+											name: "i32",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt4,
+											Summed: vt4,
+											[Dyn.PLACED]: true
+										}
+									};
+									let live5 = true;
+									{
+										let unwound2 = false;
+										try {
+											let v6!: Arguments;
+											const dyn5: Dyn<{
+												"twice"(arg0: unknown): number;
+											} & {
+												readonly Summed: {
+													"twice"(arg0: unknown): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = deref(summed);
+											const args11: [number, number | bigint] = [dyn5.vtable.twice(dyn5.data), addable<Dyn<{
+												"twice"(arg0: unknown): number;
+											} & {
+												readonly Summed: {
+													"twice"(arg0: unknown): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}>>(summed, { add: (): never => {
+												throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+											} }, {
+												size: 0,
+												align: 1,
+												copy: false,
+												freeze: false,
+												name: "dyn fixtures::held_supertrait_objects::Summed",
+												identity: "[identity]",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}, (value: Dyn<{
+												"twice"(arg0: unknown): number;
+											} & {
+												readonly Summed: {
+													"twice"(arg0: unknown): number;
+												};
+											} & {
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}>): void => {
+												Dyn.drop(value);
+											})] satisfies [number, number | bigint];
+											const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+											v6 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											live5 = false;
+											const dyn6 = summed;
+											const summedUp: Dyn<{
+												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = Dyn.viewed(dyn6, { ...dyn6.vtable });
+											{
+												let unwound = false;
+												try {
+													let v7!: Arguments;
+													const args13: [number | bigint] = [addable<Dyn<{
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}>>(summedUp, { add: (): never => {
+														throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+													} }, {
+														size: 0,
+														align: 1,
+														copy: false,
+														freeze: false,
+														name: "dyn core::ops::arith::Add<i32, Output = i32>",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}, (value: Dyn<{
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}>): void => {
+														Dyn.drop(value);
+													})] satisfies [number | bigint];
+													const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+													v7 = Fmt.compose(["", "\n"], args14, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v7);
+													const vt5 = impl6(Bool.Not);
+													const flipped: Dyn<{
+														"held"(arg0: unknown): boolean;
+													} & {
+														readonly Flipped: {
+															"held"(arg0: unknown): boolean;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}> = {
+														data: true,
+														layout: {
+															size: 1,
+															align: 1,
+															niche: {
+																offset: 0,
+																bytes: 1,
+																start: 0n,
+																end: 1n
+															},
+															copy: true,
+															freeze: true,
+															name: "bool",
+															identity: "[identity]",
+															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+														},
+														vtable: {
+															...vt5,
+															Flipped: vt5,
+															[Dyn.PLACED]: true
+														}
+													};
+													let v8!: Arguments;
+													const dyn7: Dyn<{
+														"held"(arg0: unknown): boolean;
+													} & {
+														readonly Flipped: {
+															"held"(arg0: unknown): boolean;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}> = deref(flipped);
+													const args15: [boolean, number | bigint] = [dyn7.vtable.held(dyn7.data), flippable<Dyn<{
+														"held"(arg0: unknown): boolean;
+													} & {
+														readonly Flipped: {
+															"held"(arg0: unknown): boolean;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}>>(flipped, { not: (): never => {
+														throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+													} }, {
+														size: 0,
+														align: 1,
+														copy: false,
+														freeze: false,
+														name: "dyn fixtures::held_supertrait_objects::Flipped<Output = bool>",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}, (value: Dyn<{
+														"held"(arg0: unknown): boolean;
+													} & {
+														readonly Flipped: {
+															"held"(arg0: unknown): boolean;
+														};
+													} & {
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}>): void => {
+														Dyn.drop(value);
+													})] satisfies [boolean, number | bigint];
+													const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
+													v8 = Fmt.compose([
+														"",
+														" ",
+														"\n"
+													], args16, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v8);
+													const dyn8 = flipped;
+													const flippedUp: Dyn<{
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}> = Dyn.viewed(dyn8, { ...dyn8.vtable });
+													let v9!: Arguments;
+													const args17: [number | bigint] = [flippable<Dyn<{
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}>>(flippedUp, { not: (): never => {
+														throw new TypeError("rydshift: an operator applied to a trait object, which Rust cannot move");
+													} }, {
+														size: 0,
+														align: 1,
+														copy: false,
+														freeze: false,
+														name: "dyn core::ops::bit::Not<Output = bool>",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}, (value: Dyn<{
+														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}>): void => {
+														Dyn.drop(value);
+													})] satisfies [number | bigint];
+													const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+													v9 = Fmt.compose(["", "\n"], args18, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v9);
+													return;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														Dyn.drop(summedUp);
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														Dyn.drop(summedUp);
+													}
+												}
+											}
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (live5) {
+													Dyn.drop(summed);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (live5) {
+													Dyn.drop(summed);
+												}
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (live4) {
+											dropGlue2(sharedUp);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (live4) {
+											dropGlue2(sharedUp);
+										}
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live3) {
+									dropGlue1(shared);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live3) {
+									dropGlue1(shared);
+								}
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live2) {
+							Dyn.drop(loudUp);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live2) {
+							Dyn.drop(loudUp);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					Dyn.drop(loud);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					Dyn.drop(loud);
+				}
+			}
+		}
+	}
+}
+function ends(): undefined {
+	const vt = impl7(Process.TerminationExitCode);
+	const ended: Dyn<{
+		"code"(arg0: unknown): number;
+	} & {
+		readonly Ended: {
+			"code"(arg0: unknown): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: 0,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "std::process::ExitCode",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Ended: vt,
+			[Dyn.PLACED]: true
+		}
+	};
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const dyn: Dyn<{
+				"code"(arg0: unknown): number;
+			} & {
+				readonly Ended: {
+					"code"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(ended);
+			const args: [number, number | bigint] = [dyn.vtable.code(dyn.data), ending<Dyn<{
+				"code"(arg0: unknown): number;
+			} & {
+				readonly Ended: {
+					"code"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(ended, { report: (): never => {
+				throw new TypeError("rydshift: a trait object's `report`, which Rust cannot call on an unsized value");
+			} }, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn fixtures::held_supertrait_objects::Ended",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{
+				"code"(arg0: unknown): number;
+			} & {
+				readonly Ended: {
+					"code"(arg0: unknown): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [number, number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const dyn2 = ended;
+			const endedUp: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = Dyn.viewed(dyn2, { ...dyn2.vtable });
+			let v2!: Arguments;
+			const args3: [number | bigint] = [ending<Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(endedUp, { report: (): never => {
+				throw new TypeError("rydshift: a trait object's `report`, which Rust cannot call on an unsized value");
+			} }, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn std::process::Termination",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [number | bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(ended);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(ended);
+			}
+		}
+	}
+}
+function lists(): undefined {
+	const vt = impl8({
+		intoIter: (value: number[]) => {
+			return Vec.intoIter<number>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	});
+	const listed: Dyn<{
+		"count"(arg0: unknown): number | bigint;
+	} & {
+		readonly Listed: {
+			"count"(arg0: unknown): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: Vec.made([1, 2] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<u8>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Listed: vt
+		}
+	};
+	let v!: Arguments;
+	const dyn: Dyn<{
+		"count"(arg0: unknown): number | bigint;
+	} & {
+		readonly Listed: {
+			"count"(arg0: unknown): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(listed);
+	const args: [number | bigint, [number | bigint, number | bigint], number | bigint] = [
+		dyn.vtable.count(dyn.data),
+		counted<Dyn<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Listed: {
+				"count"(arg0: unknown): number | bigint;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(listed, {
+			count: (arg0: Dyn<{
+				"count"(arg0: unknown): number | bigint;
+			} & {
+				readonly Listed: {
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number | bigint => {
+				return arg0.vtable.count(arg0.data);
+			},
+			IntoIterator: {
+				intoIter: (): never => {
+					throw new TypeError("rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value");
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+							return IntegerCrossing.wideHybrid(crossed4);
+						}, (crossed5) => {
+							return Option.map(crossed5, (crossed6) => {
+								return IntegerCrossing.wideHybrid(crossed6);
+							});
+						});
+					}
+				}
+			}
+		}, {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: false,
+			name: "dyn fixtures::held_supertrait_objects::Listed",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, (value: Dyn<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Listed: {
+				"count"(arg0: unknown): number | bigint;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		}),
+		listing(listed, {
+			intoIter: (): never => {
+				throw new TypeError("rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value");
+			},
+			intoIter_0: {
+				next: (iterator: ArrayIter<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+						return IntegerCrossing.wideHybrid(crossed7);
+					}, (crossed8) => {
+						return Option.map(crossed8, (crossed9) => {
+							return IntegerCrossing.wideHybrid(crossed9);
+						});
+					});
+				}
+			}
+		}, {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: false,
+			name: "dyn fixtures::held_supertrait_objects::Listed",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, (value: Dyn<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Listed: {
+				"count"(arg0: unknown): number | bigint;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		})
+	] satisfies [number | bigint, [number | bigint, number | bigint], number | bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt),
+		Fmt.arg(args[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[]] = [stepped<Dyn<{
+		"count"(arg0: unknown): number | bigint;
+	} & {
+		readonly Listed: {
+			"count"(arg0: unknown): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>, ArrayIter<number>>(listed, Vec.intoIter<number>(Vec.made([3, 4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), void 0, "positional"), {
+		intoIter: (): never => {
+			throw new TypeError("rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+					return IntegerCrossing.wideHybrid(crossed10);
+				}, (crossed11) => {
+					return Option.map(crossed11, (crossed12) => {
+						return IntegerCrossing.wideHybrid(crossed12);
+					});
+				});
+			}
+		}
+	}, (value: Dyn<{
+		"count"(arg0: unknown): number | bigint;
+	} & {
+		readonly Listed: {
+			"count"(arg0: unknown): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const dyn2 = listed;
+	const listedUp: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn2, { ...dyn2.vtable });
+	let v3!: Arguments;
+	const args5: [number | bigint] = [listing(listedUp, {
+		intoIter: (): never => {
+			throw new TypeError("rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+					return IntegerCrossing.wideHybrid(crossed13);
+				}, (crossed14) => {
+					return Option.map(crossed14, (crossed15) => {
+						return IntegerCrossing.wideHybrid(crossed15);
+					});
+				});
+			}
+		}
+	}, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: false,
+		name: "dyn core::iter::traits::collect::IntoIterator<IntoIter = alloc::vec::into_iter::IntoIter<u8>, Item = u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, (value: Dyn<{
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const vt2 = impl9(impl8({
+		intoIter: (value: number[]) => {
+			return Vec.intoIter<number>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+					return IntegerCrossing.wideHybrid(crossed16);
+				}, (crossed17) => {
+					return Option.map(crossed17, (crossed18) => {
+						return IntegerCrossing.wideHybrid(crossed18);
+					});
+				});
+			}
+		}
+	}));
+	const deep: Dyn<{} & {
+		readonly Deep: {};
+		readonly Listed: {
+			"count"(arg0: unknown): number | bigint;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: Vec.made([
+			5,
+			6,
+			7
+		] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::vec::Vec<u8>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Deep: vt2,
+			Listed: impl8({
+				intoIter: (value: number[]) => {
+					return Vec.intoIter<number>(value, void 0, "positional");
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+							return IntegerCrossing.wideHybrid(crossed19);
+						}, (crossed20) => {
+							return Option.map(crossed20, (crossed21) => {
+								return IntegerCrossing.wideHybrid(crossed21);
+							});
+						});
+					}
+				}
+			})
+		}
+	};
+	{
+		let unwound = false;
+		try {
+			let v4!: Arguments;
+			const args7: [[number | bigint, number | bigint], number | bigint] = [counted<Dyn<{} & {
+				readonly Deep: {};
+				readonly Listed: {
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(deep, {
+				count: (arg0: Dyn<{} & {
+					readonly Deep: {};
+					readonly Listed: {
+						"count"(arg0: unknown): number | bigint;
+					};
+				} & {
+					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): number | bigint => {
+					return arg0.vtable.Listed.count(arg0.data);
+				},
+				IntoIterator: {
+					intoIter: (): never => {
+						throw new TypeError("rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value");
+					},
+					intoIter_0: {
+						next: (iterator: ArrayIter<number>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: ArrayIter<number>) => {
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+								return IntegerCrossing.wideHybrid(crossed22);
+							}, (crossed23) => {
+								return Option.map(crossed23, (crossed24) => {
+									return IntegerCrossing.wideHybrid(crossed24);
+								});
+							});
+						}
+					}
+				}
+			}, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn fixtures::held_supertrait_objects::Deep",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{} & {
+				readonly Deep: {};
+				readonly Listed: {
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			}), listing(deep, {
+				intoIter: (): never => {
+					throw new TypeError("rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value");
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+							return IntegerCrossing.wideHybrid(crossed25);
+						}, (crossed26) => {
+							return Option.map(crossed26, (crossed27) => {
+								return IntegerCrossing.wideHybrid(crossed27);
+							});
+						});
+					}
+				}
+			}, {
+				size: 0,
+				align: 1,
+				copy: false,
+				freeze: false,
+				name: "dyn fixtures::held_supertrait_objects::Deep",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, (value: Dyn<{} & {
+				readonly Deep: {};
+				readonly Listed: {
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [[number | bigint, number | bigint], number | bigint];
+			const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let v5!: Arguments;
+			const args9: [number[]] = [stepped<Dyn<{} & {
+				readonly Deep: {};
+				readonly Listed: {
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, ArrayIter<number>>(deep, Vec.intoIter<number>(Vec.made([8] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), void 0, "positional"), {
+				intoIter: (): never => {
+					throw new TypeError("rydshift: a trait object's `into_iter`, which Rust cannot call on an unsized value");
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+							return IntegerCrossing.wideHybrid(crossed28);
+						}, (crossed29) => {
+							return Option.map(crossed29, (crossed30) => {
+								return IntegerCrossing.wideHybrid(crossed30);
+							});
+						});
+					}
+				}
+			}, (value: Dyn<{} & {
+				readonly Deep: {};
+				readonly Listed: {
+					"count"(arg0: unknown): number | bigint;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [number[]];
+			const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(deep);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(deep);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	pickers();
+	operators();
+	ends();
+	lists();
+	return;
+}
+export function impl0(supertrait0: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, Range<number | bigint>, number[] | SliceMut<number>, number[] | SliceMut<number>>): {
+	"label"(arg0: Range<number | bigint>): string;
+	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, Range<number | bigint>, number[] | SliceMut<number>, number[] | SliceMut<number>>;
+} {
+	const record = {
+		label: (arg0: Range<number | bigint>) => {
+			return label(arg0);
+		},
+		SliceIndex: supertrait0
+	};
+	return record;
+}
+export function impl1(supertrait0: {
+	readonly neg: (value: number, at?: Location) => number;
+} & {
+	readonly Output_drop?: ((value: number) => void) | undefined;
+}): {
+	"base"(arg0: number): number;
+	readonly Neg: {
+		readonly neg: (value: number, at?: Location) => number;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	};
+} {
+	const record2 = {
+		base: (arg0: number) => {
+			return base(arg0);
+		},
+		Neg: supertrait0
+	};
+	return record2;
+}
+export const impl2 = { neg: (arg0: Loud) => {
+	return neg(arg0);
+} };
+export function impl3(supertrait0: {
+	readonly neg: (value: Loud, at?: Location) => number;
+} & {
+	readonly Output_drop?: ((value: number) => void) | undefined;
+}): {
+	"base"(arg0: Loud): number;
+	readonly Neg: {
+		readonly neg: (value: Loud, at?: Location) => number;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	};
+} {
+	const record3 = {
+		base: (arg0: Loud) => {
+			return base2(arg0);
+		},
+		Neg: supertrait0
+	};
+	return record3;
+}
+export function impl5(supertrait0: {
+	readonly add: (left: number, right: number, at?: Location) => number;
+} & {
+	readonly Output_drop?: ((value: number) => void) | undefined;
+}): {
+	"twice"(arg0: number): number;
+	readonly Add: {
+		readonly add: (left: number, right: number, at?: Location) => number;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	};
+} {
+	const record4 = {
+		twice: (arg0: number) => {
+			return twice(arg0);
+		},
+		Add: supertrait0
+	};
+	return record4;
+}
+export function impl6(supertrait0: {
+	readonly not: (value: boolean, at?: Location) => boolean;
+} & {
+	readonly Output_drop?: ((value: boolean) => void) | undefined;
+}): {
+	"held"(arg0: boolean): boolean;
+	readonly Not: {
+		readonly not: (value: boolean, at?: Location) => boolean;
+	} & {
+		readonly Output_drop?: ((value: boolean) => void) | undefined;
+	};
+} {
+	const record5 = {
+		held: (arg0: boolean) => {
+			return held(arg0);
+		},
+		Not: supertrait0
+	};
+	return record5;
+}
+export function impl7(supertrait0: {
+	readonly report: (value: number) => number;
+}): {
+	"code"(arg0: number): number;
+	readonly Termination: {
+		readonly report: (value: number) => number;
+	};
+} {
+	const record6 = {
+		code: (arg0: number) => {
+			return code(arg0);
+		},
+		Termination: supertrait0
+	};
+	return record6;
+}
+export function impl8(supertrait0: {
+	readonly intoIter: (value: number[]) => ArrayIter<number>;
+	readonly intoIter_0: {
+		readonly next: (iterator: ArrayIter<number>, caller0?: Location) => Option<number>;
+		readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: ArrayIter<number>, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: ArrayIter<number>, caller0?: Location) => Option<number>) | undefined;
+		readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+		"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+		"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+		"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+		"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+		"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+		"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: Location): Option<number>;
+		"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
+}): {
+	"count"(arg0: number[]): number | bigint;
+	readonly IntoIterator: {
+		readonly intoIter: (value: number[]) => ArrayIter<number>;
+		readonly intoIter_0: {
+			readonly next: (iterator: ArrayIter<number>, caller0?: Location) => Option<number>;
+			readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<number>, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<number>, caller0?: Location) => Option<number>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<Mapped>;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+		readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
+	};
+} {
+	const record7 = {
+		count: (arg0: number[]) => {
+			return count(arg0);
+		},
+		IntoIterator: supertrait0
+	};
+	return record7;
+}
+export function impl9(supertrait0: {
+	"count"(arg0: number[]): number | bigint;
+	readonly IntoIterator: {
+		readonly intoIter: (value: number[]) => ArrayIter<number>;
+		readonly intoIter_0: {
+			readonly next: (iterator: ArrayIter<number>, caller0?: Location) => Option<number>;
+			readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<number>, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<number>, caller0?: Location) => Option<number>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<Mapped>;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+		readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
+	};
+}): {
+	readonly listed: {
+		"count"(arg0: number[]): number | bigint;
+		readonly IntoIterator: {
+			readonly intoIter: (value: number[]) => ArrayIter<number>;
+			readonly intoIter_0: {
+				readonly next: (iterator: ArrayIter<number>, caller0?: Location) => Option<number>;
+				readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+				readonly count?: ((iterator: ArrayIter<number>, caller0?: Location) => number | bigint) | undefined;
+				readonly last?: ((iterator: ArrayIter<number>, caller0?: Location) => Option<number>) | undefined;
+				readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+				"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+				"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+				"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): boolean;
+				"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+				"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+				"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+				"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number | bigint>;
+				"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): undefined;
+				"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+				"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+				"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<number>;
+				"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: Location): Option<number>;
+				"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: Location): Option<Mapped>;
+				readonly Item_drop?: ((value: number) => void) | undefined;
+			};
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		} & {
+			readonly Item_drop?: ((value: number) => void) | undefined;
+			readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
+		};
+	};
+} {
+	const record8 = { listed: supertrait0 };
+	return record8;
+}

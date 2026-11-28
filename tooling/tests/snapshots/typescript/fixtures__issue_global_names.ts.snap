@@ -11,7 +11,7 @@ type Generator = {
 	value: number;
 };
 function console(value: number): number {
-	return U32.Add.add(value, 1, panicSite0);
+	return U32.add(value, 1, panicSite0);
 }
 function require(name: string): number | bigint {
 	return IntegerCrossing.wideHybrid(Str.len(name));
@@ -20,10 +20,10 @@ export function main(): undefined {
 	const eval_: number = 2;
 	const arguments_: number = 3;
 	const undefined_: number = 5;
-	const window: Generator = { value: U32.Add.add(eval_, arguments_, panicSite1) } satisfies Generator;
+	const window: Generator = { value: U32.add(eval_, arguments_, panicSite1) } satisfies Generator;
 	const process: number = console(undefined_);
 	const module: number | bigint = require("module");
-	const exports: number = U32.Mul.mul(window.value, 2, panicSite2);
+	const exports: number = U32.mul(window.value, 2, panicSite2);
 	let v!: Arguments;
 	const args: [number, number, number, number, number, number | bigint, number] = [
 		window.value,

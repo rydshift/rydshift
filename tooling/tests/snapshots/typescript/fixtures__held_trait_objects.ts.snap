@@ -13,14 +13,15 @@ function dropGlue0(value: Loud): void {
 	drop(value);
 }
 function dropGlue1(value: Dyn<{
-	"show"(arg0: unknown): RustString;
+	"show"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Wrap<unknown>>): void {
 	Dyn.drop({
 		data: value.data[0],
@@ -29,14 +30,15 @@ function dropGlue1(value: Dyn<{
 	});
 }
 function dropGlue2(value: Dyn<{
-	"show"(arg0: unknown): RustString;
+	"show"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, DroppingWrap<unknown>>): void {
 	let failure!: unknown;
 	try {
@@ -55,14 +57,15 @@ function dropGlue2(value: Dyn<{
 				};
 			}
 		}, (value: Dyn<{
-			"show"(arg0: unknown): RustString;
+			"show"(arg0: unknown, caller0?: Location): RustString;
 		} & {
 			readonly Show: {
-				"show"(arg0: unknown): RustString;
+				"show"(arg0: unknown, caller0?: Location): RustString;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
 			Dyn.drop(value);
 		});
@@ -86,14 +89,15 @@ function dropGlue3(value: Wrap<Loud>): void {
 	dropGlue0(value[0]);
 }
 function dropGlue4(value: Dyn<{
-	"show"(arg0: unknown): RustString;
+	"show"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<Wrap<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue1({
@@ -104,14 +108,15 @@ function dropGlue4(value: Dyn<{
 	}
 }
 function dropGlue5(value: Dyn<{
-	"show"(arg0: unknown): RustString;
+	"show"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Outer<unknown>>): void {
 	dropGlue1({
 		data: value.data.inner,
@@ -120,28 +125,30 @@ function dropGlue5(value: Dyn<{
 	});
 }
 function dropGlue6(value: Dyn<{
-	"show"(arg0: unknown): RustString;
+	"show"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Wrap<unknown>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue1(element);
 	});
 }
 function dropGlue7(value: Dyn<{
-	"show"(arg0: unknown): RustString;
+	"show"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Labelled<unknown>>): void {
 	Dyn.drop({
 		data: value.data.value,
@@ -281,6 +288,7 @@ function keepFuture(_future: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	return;
 }
@@ -295,47 +303,46 @@ export function poll(self: Immediate, _context: Context): Poll<number> {
 	return variant;
 }
 function described(labelled: Dyn<{
-	"show"(arg0: unknown): RustString;
+	"show"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Show: {
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Labelled<unknown>>): RustString {
 	let v!: RustString;
 	let v2!: Arguments;
 	const s: RustString = labelled.data.label;
 	const s2: number = labelled.data.count;
 	const held: Dyn<{
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	} & {
 		readonly Show: {
-			"show"(arg0: unknown): RustString;
+			"show"(arg0: unknown, caller0?: Location): RustString;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Labelled<unknown>> = labelled;
 	const dyn: Dyn<{
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	} & {
 		readonly Show: {
-			"show"(arg0: unknown): RustString;
+			"show"(arg0: unknown, caller0?: Location): RustString;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
-	}> = deref({
-		data: held.data.value,
-		layout: held.layout,
-		vtable: held.vtable
-	});
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(Dyn.field(held.data, "value", held));
 	const args: [RustString, number, RustString] = [
 		s,
 		s2,
-		dyn.vtable.show(dyn.data)
+		dyn.vtable.show(dyn.data, void 0)
 	] satisfies [RustString, number, RustString];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
@@ -428,14 +435,15 @@ function shownTwice<T>(first: T, second: T, dictionary1: DynBound<T, {
 export function main(): undefined {
 	const vt = impl0;
 	const shown: Dyn<{
-		"show"(arg0: unknown): RustString;
+		"show"(arg0: unknown, caller0?: Location): RustString;
 	} & {
 		readonly Show: {
-			"show"(arg0: unknown): RustString;
+			"show"(arg0: unknown, caller0?: Location): RustString;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Wrap<unknown>> = {
 		data: { 0: 1 } satisfies Wrap<number>,
 		layout: {
@@ -449,7 +457,8 @@ export function main(): undefined {
 		},
 		vtable: {
 			...vt,
-			Show: vt
+			Show: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	{
@@ -457,30 +466,28 @@ export function main(): undefined {
 		try {
 			let v!: Arguments;
 			const held: Dyn<{
-				"show"(arg0: unknown): RustString;
+				"show"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Show: {
-					"show"(arg0: unknown): RustString;
+					"show"(arg0: unknown, caller0?: Location): RustString;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Wrap<unknown>> = shown;
 			const dyn: Dyn<{
-				"show"(arg0: unknown): RustString;
+				"show"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Show: {
-					"show"(arg0: unknown): RustString;
+					"show"(arg0: unknown, caller0?: Location): RustString;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
-			}> = deref({
-				data: held.data[0],
-				layout: held.layout,
-				vtable: held.vtable
-			});
-			const args: [RustString] = [dyn.vtable.show(dyn.data)] satisfies [RustString];
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(Dyn.field(held.data, 0, held));
+			const args: [RustString] = [dyn.vtable.show(dyn.data, void 0)] satisfies [RustString];
 			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -496,14 +503,15 @@ export function main(): undefined {
 			print(v);
 			const vt2 = impl1;
 			const loud: Dyn<{
-				"show"(arg0: unknown): RustString;
+				"show"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Show: {
-					"show"(arg0: unknown): RustString;
+					"show"(arg0: unknown, caller0?: Location): RustString;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Wrap<unknown>> = {
 				data: { 0: { 0: "boxed" } satisfies Loud } satisfies Wrap<Loud>,
 				layout: {
@@ -533,30 +541,28 @@ export function main(): undefined {
 				try {
 					let v2!: Arguments;
 					const held2: Dyn<{
-						"show"(arg0: unknown): RustString;
+						"show"(arg0: unknown, caller0?: Location): RustString;
 					} & {
 						readonly Show: {
-							"show"(arg0: unknown): RustString;
+							"show"(arg0: unknown, caller0?: Location): RustString;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Wrap<unknown>> = loud;
 					const dyn2: Dyn<{
-						"show"(arg0: unknown): RustString;
+						"show"(arg0: unknown, caller0?: Location): RustString;
 					} & {
 						readonly Show: {
-							"show"(arg0: unknown): RustString;
+							"show"(arg0: unknown, caller0?: Location): RustString;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
-					}> = deref({
-						data: held2.data[0],
-						layout: held2.layout,
-						vtable: held2.vtable
-					});
-					const args3: [RustString] = [dyn2.vtable.show(dyn2.data)] satisfies [RustString];
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(Dyn.field(held2.data, 0, held2));
+					const args3: [RustString] = [dyn2.vtable.show(dyn2.data, void 0)] satisfies [RustString];
 					const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["", "\n"], args4, [{
 						arg: 0,
@@ -574,14 +580,15 @@ export function main(): undefined {
 					dropGlue1(loud);
 					const vt3 = impl1;
 					const dropping: Dyn<{
-						"show"(arg0: unknown): RustString;
+						"show"(arg0: unknown, caller0?: Location): RustString;
 					} & {
 						readonly Show: {
-							"show"(arg0: unknown): RustString;
+							"show"(arg0: unknown, caller0?: Location): RustString;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, DroppingWrap<unknown>> = {
 						data: {
 							label: "owned",
@@ -615,30 +622,28 @@ export function main(): undefined {
 							let v3!: Arguments;
 							const s: string = dropping.data.label;
 							const held3: Dyn<{
-								"show"(arg0: unknown): RustString;
+								"show"(arg0: unknown, caller0?: Location): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): RustString;
+									"show"(arg0: unknown, caller0?: Location): RustString;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, DroppingWrap<unknown>> = dropping;
 							const dyn3: Dyn<{
-								"show"(arg0: unknown): RustString;
+								"show"(arg0: unknown, caller0?: Location): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): RustString;
+									"show"(arg0: unknown, caller0?: Location): RustString;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
-							}> = deref({
-								data: held3.data.value,
-								layout: held3.layout,
-								vtable: held3.vtable
-							});
-							const args5: [string, RustString] = [s, dyn3.vtable.show(dyn3.data)] satisfies [string, RustString];
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(Dyn.field(held3.data, "value", held3));
+							const args5: [string, RustString] = [s, dyn3.vtable.show(dyn3.data, void 0)] satisfies [string, RustString];
 							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
 							v3 = Fmt.compose([
 								"",
@@ -671,14 +676,15 @@ export function main(): undefined {
 							const borrowed: Wrap<number> = { 0: 7 } satisfies Wrap<number>;
 							const vt4 = impl0;
 							const viewed: Dyn<{
-								"show"(arg0: unknown): RustString;
+								"show"(arg0: unknown, caller0?: Location): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): RustString;
+									"show"(arg0: unknown, caller0?: Location): RustString;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Wrap<unknown>> = {
 								data: borrowed,
 								layout: {
@@ -692,35 +698,34 @@ export function main(): undefined {
 								},
 								vtable: {
 									...vt4,
-									Show: vt4
+									Show: vt4,
+									[Dyn.PLACED]: true
 								}
 							};
 							let v4!: Arguments;
 							const held4: Dyn<{
-								"show"(arg0: unknown): RustString;
+								"show"(arg0: unknown, caller0?: Location): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): RustString;
+									"show"(arg0: unknown, caller0?: Location): RustString;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Wrap<unknown>> = viewed;
 							const dyn4: Dyn<{
-								"show"(arg0: unknown): RustString;
+								"show"(arg0: unknown, caller0?: Location): RustString;
 							} & {
 								readonly Show: {
-									"show"(arg0: unknown): RustString;
+									"show"(arg0: unknown, caller0?: Location): RustString;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
-							}> = deref({
-								data: held4.data[0],
-								layout: held4.layout,
-								vtable: held4.vtable
-							});
-							const args7: [RustString] = [dyn4.vtable.show(dyn4.data)] satisfies [RustString];
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(Dyn.field(held4.data, 0, held4));
+							const args7: [RustString] = [dyn4.vtable.show(dyn4.data, void 0)] satisfies [RustString];
 							const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 							v4 = Fmt.compose(["", "\n"], args8, [{
 								arg: 0,
@@ -741,39 +746,38 @@ export function main(): undefined {
 								try {
 									let v5!: Arguments;
 									const held5: Dyn<{
-										"show"(arg0: unknown): RustString;
+										"show"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Show: {
-											"show"(arg0: unknown): RustString;
+											"show"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Wrap<unknown>> = viewed;
 									const s2: Dyn<{
-										"show"(arg0: unknown): RustString;
+										"show"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Show: {
-											"show"(arg0: unknown): RustString;
+											"show"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
-									}> = {
-										data: held5.data[0],
-										layout: held5.layout,
-										vtable: held5.vtable
-									};
+										readonly [Dyn.PLACED]?: boolean;
+									}> = Dyn.field(held5.data, 0, held5);
 									const vt5 = impl1;
 									const args9: [RustString] = [shownTwice<Dyn<{
-										"show"(arg0: unknown): RustString;
+										"show"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Show: {
-											"show"(arg0: unknown): RustString;
+											"show"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>>(s2, {
 										data: passed[0],
 										layout: {
@@ -796,25 +800,27 @@ export function main(): undefined {
 											Show: vt5
 										}
 									}, { show: (arg0: Dyn<{
-										"show"(arg0: unknown): RustString;
+										"show"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Show: {
-											"show"(arg0: unknown): RustString;
+											"show"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
-									}>): RustString => {
-										return arg0.vtable.show(arg0.data);
+										readonly [Dyn.PLACED]?: boolean;
+									}>, caller0?: Location): RustString => {
+										return arg0.vtable.show(arg0.data, caller0);
 									} }, (value: Dyn<{
-										"show"(arg0: unknown): RustString;
+										"show"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Show: {
-											"show"(arg0: unknown): RustString;
+											"show"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>): void => {
 										Dyn.drop(value);
 									})] satisfies [RustString];
@@ -835,14 +841,15 @@ export function main(): undefined {
 									dropGlue3(passed);
 									const vt6 = impl1;
 									let labelled: Dyn<{
-										"show"(arg0: unknown): RustString;
+										"show"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Show: {
-											"show"(arg0: unknown): RustString;
+											"show"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Labelled<unknown>> = {
 										data: {
 											label: RustString.from("first"),
@@ -899,14 +906,15 @@ export function main(): undefined {
 											print(v6);
 											const vt7 = impl1;
 											const shared: Dyn<{
-												"show"(arg0: unknown): RustString;
+												"show"(arg0: unknown, caller0?: Location): RustString;
 											} & {
 												readonly Show: {
-													"show"(arg0: unknown): RustString;
+													"show"(arg0: unknown, caller0?: Location): RustString;
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<Wrap<unknown>>> = {
 												data: Rc.new({ 0: { 0: "shared" } satisfies Loud } satisfies Wrap<Loud>),
 												layout: {
@@ -935,24 +943,26 @@ export function main(): undefined {
 												let unwound7 = false;
 												try {
 													const fat: Dyn<{
-														"show"(arg0: unknown): RustString;
+														"show"(arg0: unknown, caller0?: Location): RustString;
 													} & {
 														readonly Show: {
-															"show"(arg0: unknown): RustString;
+															"show"(arg0: unknown, caller0?: Location): RustString;
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<Wrap<unknown>>> = shared;
 													const again: Dyn<{
-														"show"(arg0: unknown): RustString;
+														"show"(arg0: unknown, caller0?: Location): RustString;
 													} & {
 														readonly Show: {
-															"show"(arg0: unknown): RustString;
+															"show"(arg0: unknown, caller0?: Location): RustString;
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<Wrap<unknown>>> = {
 														data: Rc.Clone<Wrap<unknown>>().clone(fat.data),
 														layout: fat.layout,
@@ -964,53 +974,53 @@ export function main(): undefined {
 														try {
 															let v7!: Arguments;
 															const fat2: Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<Wrap<unknown>>> = shared;
 															const held6: Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>> = {
 																data: fat2.data.value,
 																layout: fat2.layout,
 																vtable: fat2.vtable
 															};
 															const dyn5: Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
-															}> = deref({
-																data: held6.data[0],
-																layout: held6.layout,
-																vtable: held6.vtable
-															});
-															const s3: RustString = dyn5.vtable.show(dyn5.data);
+																readonly [Dyn.PLACED]?: boolean;
+															}> = deref(Dyn.field(held6.data, 0, held6));
+															const s3: RustString = dyn5.vtable.show(dyn5.data, void 0);
 															const fat3: Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<Wrap<unknown>>> = again;
 															const args13: [RustString, number | bigint] = [s3, IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data))] satisfies [RustString, number | bigint];
 															const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1048,14 +1058,15 @@ export function main(): undefined {
 															const s5: unknown = Vec.new() satisfies unknown;
 															const vt8 = impl0;
 															const held7: Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>> = {
 																data: { 0: 2 } satisfies Wrap<number>,
 																layout: {
@@ -1069,18 +1080,20 @@ export function main(): undefined {
 																},
 																vtable: {
 																	...vt8,
-																	Show: vt8
+																	Show: vt8,
+																	[Dyn.PLACED]: true
 																}
 															};
 															let s4!: Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>>;
 															let live6 = true;
 															{
@@ -1128,23 +1141,25 @@ export function main(): undefined {
 																}
 															}
 															const shows: Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>>[] = Vec.made([held7, s4] satisfies Dyn<{
-																"show"(arg0: unknown): RustString;
+																"show"(arg0: unknown, caller0?: Location): RustString;
 															} & {
 																readonly Show: {
-																	"show"(arg0: unknown): RustString;
+																	"show"(arg0: unknown, caller0?: Location): RustString;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>>[], {
 																size: 16,
 																align: 8,
@@ -1165,41 +1180,40 @@ export function main(): undefined {
 																try {
 																	loop: for (const item of shows) {
 																		const each: Dyn<{
-																			"show"(arg0: unknown): RustString;
+																			"show"(arg0: unknown, caller0?: Location): RustString;
 																		} & {
 																			readonly Show: {
-																				"show"(arg0: unknown): RustString;
+																				"show"(arg0: unknown, caller0?: Location): RustString;
 																			};
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
 																		}, Wrap<unknown>> = item;
 																		let v8!: Arguments;
 																		const held8: Dyn<{
-																			"show"(arg0: unknown): RustString;
+																			"show"(arg0: unknown, caller0?: Location): RustString;
 																		} & {
 																			readonly Show: {
-																				"show"(arg0: unknown): RustString;
+																				"show"(arg0: unknown, caller0?: Location): RustString;
 																			};
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
 																		}, Wrap<unknown>> = each;
 																		const dyn6: Dyn<{
-																			"show"(arg0: unknown): RustString;
+																			"show"(arg0: unknown, caller0?: Location): RustString;
 																		} & {
 																			readonly Show: {
-																				"show"(arg0: unknown): RustString;
+																				"show"(arg0: unknown, caller0?: Location): RustString;
 																			};
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
-																		}> = deref({
-																			data: held8.data[0],
-																			layout: held8.layout,
-																			vtable: held8.vtable
-																		});
-																		const args15: [RustString] = [dyn6.vtable.show(dyn6.data)] satisfies [RustString];
+																			readonly [Dyn.PLACED]?: boolean;
+																		}> = deref(Dyn.field(held8.data, 0, held8));
+																		const args15: [RustString] = [dyn6.vtable.show(dyn6.data, void 0)] satisfies [RustString];
 																		const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 																		v8 = Fmt.compose(["", "\n"], args16, [{
 																			arg: 0,
@@ -1216,14 +1230,15 @@ export function main(): undefined {
 																	}
 																	const vt10 = impl1;
 																	let outer: Dyn<{
-																		"show"(arg0: unknown): RustString;
+																		"show"(arg0: unknown, caller0?: Location): RustString;
 																	} & {
 																		readonly Show: {
-																			"show"(arg0: unknown): RustString;
+																			"show"(arg0: unknown, caller0?: Location): RustString;
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}, Outer<unknown>> = {
 																		data: {
 																			tag: 9,
@@ -1259,44 +1274,39 @@ export function main(): undefined {
 																			let v9!: Arguments;
 																			const s6: number = outer.data.tag;
 																			const held9: Dyn<{
-																				"show"(arg0: unknown): RustString;
+																				"show"(arg0: unknown, caller0?: Location): RustString;
 																			} & {
 																				readonly Show: {
-																					"show"(arg0: unknown): RustString;
+																					"show"(arg0: unknown, caller0?: Location): RustString;
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}, Outer<unknown>> = outer;
 																			const held10: Dyn<{
-																				"show"(arg0: unknown): RustString;
+																				"show"(arg0: unknown, caller0?: Location): RustString;
 																			} & {
 																				readonly Show: {
-																					"show"(arg0: unknown): RustString;
+																					"show"(arg0: unknown, caller0?: Location): RustString;
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
-																			}, Wrap<unknown>> = {
-																				data: held9.data.inner,
-																				layout: held9.layout,
-																				vtable: held9.vtable
-																			};
+																				readonly [Dyn.PLACED]?: boolean;
+																			}, Wrap<unknown>> = Dyn.field(held9.data, "inner", held9);
 																			const dyn7: Dyn<{
-																				"show"(arg0: unknown): RustString;
+																				"show"(arg0: unknown, caller0?: Location): RustString;
 																			} & {
 																				readonly Show: {
-																					"show"(arg0: unknown): RustString;
+																					"show"(arg0: unknown, caller0?: Location): RustString;
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
-																			}> = deref({
-																				data: held10.data[0],
-																				layout: held10.layout,
-																				vtable: held10.vtable
-																			});
-																			const args17: [number, RustString] = [s6, dyn7.vtable.show(dyn7.data)] satisfies [number, RustString];
+																				readonly [Dyn.PLACED]?: boolean;
+																			}> = deref(Dyn.field(held10.data, 0, held10));
+																			const args17: [number, RustString] = [s6, dyn7.vtable.show(dyn7.data, void 0)] satisfies [number, RustString];
 																			const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt), Fmt.arg(args17[1], RustString.Display.fmt)] satisfies Argument[];
 																			v9 = Fmt.compose([
 																				"",
@@ -1326,7 +1336,21 @@ export function main(): undefined {
 																			print(v9);
 																			live7 = false;
 																			dropGlue5(outer);
-																			const failure2: Dyn<ErrorVtable> = Dyn.textError("broken");
+																			const failure2: Dyn<ErrorVtable> = Dyn.textError("broken", {
+																				size: 24,
+																				align: 8,
+																				niche: {
+																					offset: 0,
+																					bytes: 8,
+																					start: 0n,
+																					end: 9223372036854775807n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "alloc::string::String",
+																				identity: "[identity]",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			});
 																			{
 																				let unwound3 = false;
 																				try {
@@ -1367,6 +1391,7 @@ export function main(): undefined {
 																					} & {
 																						[Dyn.DROP_GLUE]?(value: never): void;
 																						readonly [Dyn.COPY_KEY]?: string;
+																						readonly [Dyn.PLACED]?: boolean;
 																					}> = {
 																						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 																							return 4;
@@ -1382,7 +1407,8 @@ export function main(): undefined {
 																						},
 																						vtable: {
 																							...vt11,
-																							Future: vt11
+																							Future: vt11,
+																							[Dyn.PLACED]: true
 																						}
 																					};
 																					{
@@ -1398,6 +1424,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>(pending, { poll: (value: Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1407,6 +1434,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> | Ref<Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1416,6 +1444,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>, right: Context) => {
 																								const object_ = deref(value);
 																								return object_.vtable.poll(object_.data, right);
@@ -1428,6 +1457,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>): void => {
 																								Dyn.drop(value);
 																							})] satisfies [Option<number>];
@@ -1455,6 +1485,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> = {
 																								data: immediate,
 																								layout: {
@@ -1481,6 +1512,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>;
 																							v13 = borrowed2;
 																							const args23: [Option<number>] = [polled<Dyn<{
@@ -1492,6 +1524,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>(v13, { poll: (value: Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1501,6 +1534,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> | Ref<Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1510,6 +1544,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>, right: Context) => {
 																								const object_2 = deref(value);
 																								return object_2.vtable.poll(object_2.data, right);
@@ -1522,6 +1557,7 @@ export function main(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>): void => {
 																								Dyn.drop(value);
 																							})] satisfies [Option<number>];
@@ -1721,6 +1757,21 @@ export const impl0 = { show: (arg0: number, caller0?: Location) => {
 export const impl1 = { show: (arg0: Loud, caller0?: Location) => {
 	return show2(arg0);
 } };
-export const impl4 = { poll: (arg0: Immediate, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl4 = { poll: (arg0: Immediate | Ref<Immediate>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

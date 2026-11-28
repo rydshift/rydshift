@@ -1,0 +1,55 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum projection_no_type {
+        public struct Unbounded<Input, _Projected0> {
+            public var inner: RydshiftMirror.FuseIter<_Projected0>
+
+            public init(inner: RydshiftMirror.FuseIter<_Projected0>) {
+                self.inner = inner
+            }
+
+            public static func _drop<DropInput: RydshiftMirror.DropGlue, DropProjected0: RydshiftMirror.DropGlue>(_ value: Self, _ dropInput: DropInput.Type, _ dropProjected0: DropProjected0.Type) throws(RydshiftMirror.Panic) -> () where DropInput.Value == Input, DropProjected0.Value == _Projected0 {
+                try value.inner.drop()
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let none: Swift.Optional<crate.projection_no_type.Unbounded<RydshiftMirror.RustString, Swift.Never>> = Swift.Optional<crate.projection_no_type.Unbounded<RydshiftMirror.RustString, Swift.Never>>.none
+            var live_none: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(none.isSome)
+                    let value_1: Swift.Bool = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                if RydshiftMirror.Live.holds(live_none) {
+                    live_none = false
+                    if case .`some`(let payload) = none {
+                        try crate.projection_no_type.Unbounded<RydshiftMirror.RustString, Swift.Never>._drop(payload, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self, RydshiftMirror.NoGlue<Swift.Never>.self)
+                    }
+                }
+                return
+            } catch let panic {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_none) {
+                        if case .`some`(let payload) = none {
+                            try crate.projection_no_type.Unbounded<RydshiftMirror.RustString, Swift.Never>._drop(payload, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self, RydshiftMirror.NoGlue<Swift.Never>.self)
+                        }
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                throw panic
+            }
+        }
+    }
+}

@@ -17,9 +17,10 @@ public enum crate {
             var value: RydshiftMirror.Arguments
             let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(try crate.status(false, (0 as Swift.UInt8)), RydshiftMirror.ExitCode.SUCCESS, at: RydshiftMirror.Location(file: "tooling/testground/src/bin/exit_code.rs", line: (17 as Swift.UInt32), column: (9 as Swift.UInt32))))
             let value_1: Swift.Bool = args._0
-            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
-            })]
+            }
+            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first is success: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
             try RydshiftMirror.Io.print(value)
         }
@@ -27,9 +28,10 @@ public enum crate {
             var value_2: RydshiftMirror.Arguments
             let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(RydshiftMirror.ExitCode.FAILURE, RydshiftMirror.ExitCode.from((1 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/testground/src/bin/exit_code.rs", line: (21 as Swift.UInt32), column: (9 as Swift.UInt32))))
             let value_3: Swift.Bool = args_2._0
-            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Boolean.Display.fmt(value_3, formatter_1)
-            })]
+            }
+            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
             value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("failure is failure: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
             try RydshiftMirror.Io.print(value_2)
         }
@@ -43,8 +45,9 @@ public enum crate {
 enum RydshiftMain {
     public static func main() -> () {
         RydshiftMirror.StdLocations.set(crate._stdLocations)
-        RydshiftMirror.Process.runReporting({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.ExitCode in
+        let called_closure_0: () throws(RydshiftMirror.Panic) -> RydshiftMirror.ExitCode = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.ExitCode in
             return try crate.main()
-        }, RydshiftMirror.Process.reportExitCode)
+        }
+        RydshiftMirror.Process.runReporting(called_closure_0, RydshiftMirror.Process.reportExitCode)
     }
 }

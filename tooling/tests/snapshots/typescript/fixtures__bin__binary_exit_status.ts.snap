@@ -2,9 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./binary_exit_status.std-locations.ts";
-import { Fmt, print, Io, Process } from "@rydshift/mirror";
+import { Fmt, print, Io, Process, Never } from "@rydshift/mirror";
 function main(): undefined {
 	print(Fmt.compose(["exiting with seven\n"], [], []));
 	Io.exit(7);
+	return Never.unreachable();
 }
 Process.run(main);

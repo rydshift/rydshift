@@ -1,0 +1,424 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum computed_constants {
+        public static func dbl(_ value: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            return try RydshiftMirror.Integer<Swift.UInt>.mul(value, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (6 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public struct Counted {
+            public init() {
+            }
+        }
+
+        public static func doubled<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstN.Value == Swift.UInt {
+            return try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_0<ConstN>.self)
+        }
+
+        public static func choose(_ value: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            if value > (2 as Swift.UInt) {
+                return value
+            } else {
+                return (2 as Swift.UInt)
+            }
+        }
+
+        public static func chosen<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstN.Value == Swift.UInt {
+            return try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_1<ConstN>.self)
+        }
+
+        public static func block(_ value: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            let twice: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.mul(value, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (36 as Swift.UInt32), column: (17 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt>.add(twice, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func blocked<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstN.Value == Swift.UInt {
+            return try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_2<ConstN>.self)
+        }
+
+        public static func powered<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstN.Value == Swift.UInt {
+            return try RydshiftMirror.Integer<Swift.UInt>.add(try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_3<ConstN>.self), try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_4<ConstN>.self), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (52 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func pick(_ value: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            let value_1: Swift.UInt = value
+            block: do {
+                block_1: do {
+                    if !(value_1 == (0 as Swift.UInt)) {
+                        break block_1
+                    }
+                    return (10 as Swift.UInt)
+                }
+                block_2: do {
+                    if !((value_1 == (1 as Swift.UInt)) || (value_1 == (2 as Swift.UInt))) {
+                        break block_2
+                    }
+                    return (20 as Swift.UInt)
+                }
+                block_3: do {
+                    return value
+                }
+            }
+        }
+
+        public static func matched<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstN.Value == Swift.UInt {
+            return try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_5<ConstN>.self)
+        }
+
+        public static func nested<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstN.Value == Swift.UInt {
+            return try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_6<ConstN>.self)
+        }
+
+        public static func sized<T, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where DropT.Value == T {
+            return try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_7<Layout0>.self)
+        }
+
+        public static func buffer<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt8> where ConstN.Value == Swift.UInt {
+            let value: Swift.UInt8 = (7 as Swift.UInt8)
+            return Swift.Array<Swift.UInt8>(repeating: value, count: Swift.Int(try crate.computed_constants.dbl(ConstN.value())))
+        }
+
+        public static func outer<ConstM: RydshiftMirror.ConstValue>(_ M: ConstM.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstM.Value == Swift.UInt {
+            return try RydshiftMirror.Integer<Swift.UInt>.add(try crate.computed_constants.doubled(ConstM.self), try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_8<ConstM>.self), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (93 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.computed_constants.doubled(crate.computed_constants.const_value_9.self))
+                let value_1: Swift.UInt = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let args_2: (Swift.UInt, Swift.UInt) = (try crate.computed_constants.chosen(crate.computed_constants.const_value_10.self), try crate.computed_constants.chosen(crate.computed_constants.const_value_11.self))
+                let value_3: Swift.UInt = args_2.0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_3, formatter_1)
+                }
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_4: Swift.UInt = args_2.1
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_4, formatter_2)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument(called_closure_2)]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.computed_constants.blocked(crate.computed_constants.const_value_12.self))
+                let value_7: Swift.UInt = args_4._0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_7, formatter_3)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_6: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.computed_constants.powered(crate.computed_constants.const_value_9.self))
+                let value_9: Swift.UInt = args_6._0
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_9, formatter_4)
+                }
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_8: (Swift.UInt, Swift.UInt, Swift.UInt) = (try crate.computed_constants.matched(crate.computed_constants.const_value_13.self), try crate.computed_constants.matched(crate.computed_constants.const_value_14.self), try crate.computed_constants.matched(crate.computed_constants.const_value_15.self))
+                let value_11: Swift.UInt = args_8.0
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_11, formatter_5)
+                }
+                let value_13: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_5)
+                let value_12: Swift.UInt = args_8.1
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_12, formatter_6)
+                }
+                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_6)
+                let value_14: Swift.UInt = args_8.2
+                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_14, formatter_7)
+                }
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_13, value_15, RydshiftMirror.Argument(called_closure_7)]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let args_10: (Swift.UInt, Swift.UInt) = (try crate.computed_constants.sized(crate.computed_constants._Layout0.self, RydshiftMirror.NoGlue<Swift.UInt32>.self), try crate.computed_constants.sized(crate.computed_constants._Layout1.self, RydshiftMirror.NoGlue<(Swift.UInt8, Swift.UInt64)>.self))
+                let value_17: Swift.UInt = args_10.0
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_17, formatter_8)
+                }
+                let value_19: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
+                let value_18: Swift.UInt = args_10.1
+                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_18, formatter_9)
+                }
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [value_19, RydshiftMirror.Argument(called_closure_9)]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            do {
+                var value_20: RydshiftMirror.Arguments
+                let args_12: RydshiftMirror.Tuple1<Swift.Array<Swift.UInt8>> = RydshiftMirror.Tuple1(try crate.computed_constants.buffer(crate.computed_constants.const_value_14.self))
+                let value_21: Swift.Array<Swift.UInt8> = args_12._0
+                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Arrays<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_21, formatter_10)
+                }
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_10)]
+                value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_20)
+            }
+            do {
+                var value_22: RydshiftMirror.Arguments
+                let args_14: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.computed_constants.nested(crate.computed_constants.const_value_12.self))
+                let value_23: Swift.UInt = args_14._0
+                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_23, formatter_11)
+                }
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_11)]
+                value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_22)
+            }
+            do {
+                var value_24: RydshiftMirror.Arguments
+                let args_16: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.computed_constants.outer(crate.computed_constants.const_value_11.self))
+                let value_25: Swift.UInt = args_16._0
+                let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_25, formatter_12)
+                }
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_12)]
+                value_24 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_24)
+            }
+            return
+        }
+
+        public enum const_value_0<ConstN: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstN.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                do throws(RydshiftMirror.Panic) {
+                    return try crate.computed_constants.dbl(ConstN.value())
+                } catch let panic {
+                    _ = panic
+                    Swift.fatalError("a constant rustc evaluated panicked")
+                }
+            }
+        }
+
+        public enum const_value_1<ConstN: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstN.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                do throws(RydshiftMirror.Panic) {
+                    return try crate.computed_constants.choose(ConstN.value())
+                } catch let panic {
+                    _ = panic
+                    Swift.fatalError("a constant rustc evaluated panicked")
+                }
+            }
+        }
+
+        public enum const_value_2<ConstN: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstN.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                do throws(RydshiftMirror.Panic) {
+                    return try crate.computed_constants.block(ConstN.value())
+                } catch let panic {
+                    _ = panic
+                    Swift.fatalError("a constant rustc evaluated panicked")
+                }
+            }
+        }
+
+        public enum const_value_3<ConstN: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstN.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                do throws(RydshiftMirror.Panic) {
+                    return try RydshiftMirror.Integer<Swift.UInt>.pow(ConstN.value(), (2 as Swift.UInt32))
+                } catch let panic {
+                    _ = panic
+                    Swift.fatalError("a constant rustc evaluated panicked")
+                }
+            }
+        }
+
+        public enum const_value_4<ConstN: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstN.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return RydshiftMirror.Integer<Swift.UInt>.saturatingSub(ConstN.value(), (1 as Swift.UInt))
+            }
+        }
+
+        public enum const_value_5<ConstN: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstN.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                do throws(RydshiftMirror.Panic) {
+                    return try crate.computed_constants.pick(ConstN.value())
+                } catch let panic {
+                    _ = panic
+                    Swift.fatalError("a constant rustc evaluated panicked")
+                }
+            }
+        }
+
+        public enum const_value_6<ConstN: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstN.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                do throws(RydshiftMirror.Panic) {
+                    return try RydshiftMirror.Integer<Swift.UInt>.add(try crate.computed_constants.dbl(ConstN.value()), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (74 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                } catch let panic {
+                    _ = panic
+                    Swift.fatalError("a constant rustc evaluated panicked")
+                }
+            }
+        }
+
+        public enum const_value_7<Layout0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return Swift.UInt(Layout0.rust.size)
+            }
+        }
+
+        public enum const_value_8<ConstM: RydshiftMirror.ConstValue>: RydshiftMirror.ConstValue where ConstM.Value == Swift.UInt {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                do throws(RydshiftMirror.Panic) {
+                    return try RydshiftMirror.Integer<Swift.UInt>.add(ConstM.value(), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (93 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                } catch let panic {
+                    _ = panic
+                    Swift.fatalError("a constant rustc evaluated panicked")
+                }
+            }
+        }
+
+        public enum const_value_9: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (3 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_10: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (1 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_11: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (5 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_12: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (4 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_13: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (0 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_14: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (2 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_15: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (9 as Swift.UInt)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("(u8, u64)")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 8018795124806618922, high: 3120403402169375102)
+            }
+        }
+    }
+}
+
+extension crate.computed_constants.Counted {
+    public static func count<ConstN: RydshiftMirror.ConstValue>(_ this: crate.computed_constants.Counted, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where ConstN.Value == Swift.UInt {
+        return ConstN.value()
+    }
+}

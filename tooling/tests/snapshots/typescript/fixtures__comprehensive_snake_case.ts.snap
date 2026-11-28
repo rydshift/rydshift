@@ -7,7 +7,7 @@ import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/comprehensive_snake_case.rs", 47, 13);
 const panicSite1 = Location.at("fixtures/src/comprehensive_snake_case.rs", 100, 82);
 export function calculateTotalPrice(basePrice: number, taxRate: number): number {
-	return F64.Add.add(basePrice, F64.Mul.mul(basePrice, taxRate));
+	return basePrice + basePrice * taxRate;
 }
 export type UserProfile = {
 	firstName: RustString;
@@ -73,7 +73,7 @@ export const UserProfile = {
 	calculateLoyaltyPoints: function(self: UserProfile, purchaseAmount: number): number {
 		const basePoints: number = U32.cast(purchaseAmount / 10, "f64");
 		if (self.isActive) {
-			return U32.Mul.mul(basePoints, 2, panicSite0);
+			return U32.mul(basePoints, 2, panicSite0);
 		} else {
 			return basePoints;
 		}

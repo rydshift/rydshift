@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, U32, U64, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import { Isize, U8, U32, U64, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Never, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_inventory.rs", 147, 13);
 const panicSite1 = Location.at("fixtures/src/program_inventory.rs", 148, 34);
@@ -518,7 +518,7 @@ const Inventory = {
 				return err(try_.error);
 			}
 			const product: Product = try_.value;
-			if (Cmp.lt(U32.PartialOrd, product.quantity, line.quantity)) {
+			if (product.quantity < line.quantity) {
 				return err(({
 					tag: "InsufficientStock",
 					sku: RustString.Clone.clone(line.sku),
@@ -563,7 +563,7 @@ const Inventory = {
 			}
 			const product2: Product = try_2.value;
 			product2.quantity = U32.sub(product2.quantity, line3.quantity, panicSite0);
-			const subtotalCents: bigint = U64.Mul.mul(product2.priceCents, U64.cast(line3.quantity, "u32"), panicSite1);
+			const subtotalCents: bigint = U64.mul(product2.priceCents, U64.cast(line3.quantity, "u32"), panicSite1);
 			totalCents = U64.add(totalCents, subtotalCents, panicSite2);
 			const place: Ref<number> = BTreeMap.orDefault(BTreeMap.entry(self.unitsSold, line3.sku), U32.Default);
 			place.v = U32.add(place.v, line3.quantity, panicSite3);
@@ -736,7 +736,27 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 			return err({ from: (value: AppError) => {
 				return {
 					data: value,
-					layout: void 0,
+					layout: {
+						size: 32,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 18446744073709551615n,
+							end: 9223372036854775811n
+						},
+						copy: false,
+						freeze: true,
+						name: "fixtures::program_inventory::AppError",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([{
+							name: "Inventory",
+							value: 0
+						}, {
+							name: "InvalidInput",
+							value: 1
+						}], Isize.Debug, Isize.Hash)
+					},
 					vtable: {
 						...vt,
 						Error: vt,
@@ -758,12 +778,27 @@ function parseOrder(source2: string): Result<OrderLine[], Dyn<ErrorVtable>> {
 			return err({ from: (value: ParseIntError) => {
 				return {
 					data: value,
-					layout: void 0,
+					layout: {
+						size: 1,
+						align: 1,
+						niche: {
+							offset: 0,
+							bytes: 1,
+							start: 0n,
+							end: 5n
+						},
+						copy: false,
+						freeze: true,
+						name: "core::num::error::ParseIntError",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					},
 					vtable: {
 						...vt2,
 						Error: vt2,
 						Debug: ParseIntError.Debug,
-						Display: ParseIntError.Display
+						Display: ParseIntError.Display,
+						[Dyn.PLACED]: true
 					}
 				};
 			} }.from(try_2.error));
@@ -781,13 +816,33 @@ function importAndPlace(inventory: Inventory, source2: string): Result<bigint, D
 		return err(try_.error);
 	}
 	const lines: OrderLine[] = try_.value;
-	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), pointed$[crate]_201838);
+	const try_2: Result<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), pointed$[crate]_254715);
 	const vt = impl12;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
 			return {
 				data: value,
-				layout: void 0,
+				layout: {
+					size: 32,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 18446744073709551615n,
+						end: 9223372036854775811n
+					},
+					copy: false,
+					freeze: true,
+					name: "fixtures::program_inventory::AppError",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([{
+						name: "Inventory",
+						value: 0
+					}, {
+						name: "InvalidInput",
+						value: 1
+					}], Isize.Debug, Isize.Hash)
+				},
 				vtable: {
 					...vt,
 					Error: vt,
@@ -1337,6 +1392,7 @@ export function panicCaseDuplicateSku(): undefined {
 		debugHex: null
 	}]);
 	panicArguments(v, panicSite10);
+	return Never.unreachable();
 }
 export const impl0 = { fmt: (arg0: Product, arg1: Formatter) => {
 	return fmt(arg0, arg1);
@@ -1383,9 +1439,9 @@ export const impl13 = { from: (arg0: InventoryError, _at?: Location) => {
 export const impl14 = { fmt: (arg0: Inventory, arg1: Formatter) => {
 	return fmt9(arg0, arg1);
 } };
-const pointed$[crate]_201838: {
+const pointed$[crate]_254715: {
 	"call"(arg0: InventoryError, caller0?: Location, traitCaller?: Location): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("[crate]:201838", pointed$[crate]_201838);
+Island.registerValue("[crate]:254715", pointed$[crate]_254715);

@@ -22,7 +22,7 @@ export function main(): undefined {
 	const add: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (value: number): number => {
-		return U32.Add.add(value, offset2, panicSite0);
+		return U32.add(value, offset2, panicSite0);
 	};
 	let first!: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -73,7 +73,7 @@ export function main(): undefined {
 	print(v);
 	const pointer: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_20963;
+	}["call"] = pointed$[crate]_42089;
 	let third!: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"];
@@ -127,10 +127,11 @@ export function panicCaseNeverCopied(): undefined {
 	panicArguments(Fmt.compose(["never copied"], [], []), panicSite2);
 	void 0;
 	const _pair: [never, never] = twice(Never.unreachable(), Never.Clone, Never.Clone);
+	return Never.unreachable();
 }
-const pointed$[crate]_20963: {
+const pointed$[crate]_42089: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value2: number): number => {
-	return U32.Mul.mul(value2, 3, panicSite1);
+	return U32.mul(value2, 3, panicSite1);
 };
-Island.registerValue("[crate]:20963", pointed$[crate]_20963);
+Island.registerValue("[crate]:42089", pointed$[crate]_42089);

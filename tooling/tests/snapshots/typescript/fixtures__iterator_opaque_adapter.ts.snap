@@ -13,18 +13,26 @@ function values(): ArrayIter<number> {
 }
 export function main(): undefined {
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Iter.fromRecordHybrid(values(), {
-		next: (iterator: ArrayIter<number>) => {
-			return Iter.next(iterator);
-		},
-		sizeHint: (iterator: ArrayIter<number>) => {
-			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
-				return IntegerCrossing.wideHybrid(crossed);
-			}, (crossed2) => {
-				return Option.map(crossed2, (crossed3) => {
-					return IntegerCrossing.wideHybrid(crossed3);
+		...{
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
 				});
-			});
-		}
+			}
+		},
+		...{ nextBack: (iterator: ArrayIter<number>) => {
+			return Iter.nextBack(iterator);
+		} },
+		...{ len: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.wideHybrid(Iter.len(iterator));
+		} }
 	})), (crossed4) => {
 		return IntegerCrossing.pair(crossed4, (crossed5) => {
 			return IntegerCrossing.wideHybrid(crossed5);

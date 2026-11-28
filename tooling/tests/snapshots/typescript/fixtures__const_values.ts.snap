@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, Tuple, RefRecord, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, Tuple, RefRecord, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/const_values.rs", 48, 5);
 export type Mode = {
@@ -15,10 +15,7 @@ export function eq(self: Mode, other: Mode): boolean {
 	const enum_: Mode = self;
 	const s: number | bigint = enum_.tag === "Fast" ? 0 : 1;
 	const enum_2: Mode = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Fast" ? 0 : 1);
+	let b: boolean = s === (enum_2.tag === "Fast" ? 0 : 1);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -76,13 +73,7 @@ export type Limits = {
 	high: number;
 };
 export function eq2(self: Limits, other: Limits): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.low, other.low) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.high, other.high);
+	return self.low === other.low && self.high === other.high;
 }
 export function assertFieldsAreEq2(self: Limits): undefined {
 	return;
@@ -159,10 +150,7 @@ export type Named = {
 	level: number;
 };
 export function eq3(self: Named, other: Named): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self.level, other.level) && {
+	return self.level === other.level && {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -207,7 +195,7 @@ function named(NAMED: Named): RustString {
 	return v;
 }
 function summed(BYTES: number[] | SliceMut<number>): number | bigint {
-	return Usize.Add.add(Iter.sum(Iter.map(Vec.iter(BYTES), (byte: number): number | bigint => {
+	return Usize.add(Iter.sum(Iter.map(Vec.iter(BYTES), (byte: number): number | bigint => {
 		return Usize.cast(byte, "u8");
 	}), Usize), IntegerCrossing.wideHybrid(Vec.len(BYTES)), panicSite0);
 }

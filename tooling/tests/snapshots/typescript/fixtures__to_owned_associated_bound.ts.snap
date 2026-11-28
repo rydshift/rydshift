@@ -13,20 +13,17 @@ type Owned = {
 	0: Borrowed;
 };
 export function borrow(self: Owned): Borrowed {
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0][0], 0)) {
+	if (self[0][0] === 0) {
 		panicArguments(Fmt.compose(["borrow failed"], [], []), panicSite0);
 	}
 	return self[0];
 }
 export function toOwned(self: Borrowed): Owned {
-	return { 0: { 0: U8.Add.add(self[0], 1, panicSite1) } satisfies Borrowed } satisfies Owned;
+	return { 0: { 0: U8.add(self[0], 1, panicSite1) } satisfies Borrowed } satisfies Owned;
 }
 function borrowed<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(owned: Associated0, dictionary1: ({
 	readonly toOwned: (value: Value) => Associated0;
 } & {
@@ -40,7 +37,7 @@ function borrowed<
 }
 function made<
 	Value,
-	Associated0
+	Associated0 = unknown
 >(value: Value, dictionary1: ({
 	readonly toOwned: (value: Value) => Associated0;
 } & {

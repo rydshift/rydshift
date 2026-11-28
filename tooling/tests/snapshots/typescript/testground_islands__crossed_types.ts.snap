@@ -248,7 +248,7 @@ function turned(direction: Direction): Direction {
 		"South",
 		"West"
 	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:163", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:172", call);
 	const value = Island.names<Direction>([
 		"North",
 		"East",
@@ -266,7 +266,7 @@ function opposite(direction: Direction): Direction {
 		"South",
 		"West"
 	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:164", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:173", call);
 	const value = Island.names<Direction>([
 		"North",
 		"East",
@@ -279,7 +279,7 @@ function opposite(direction: Direction): Direction {
 function heading(degrees: number): Option<Direction> {
 	const call = Island.begin();
 	Island.u16.encode(call, degrees);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:165", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:174", call);
 	const value = Island.option(Island.names<Direction>([
 		"North",
 		"East",
@@ -346,7 +346,7 @@ function area(shape: Shape): number {
 			]);
 		}
 	}).encode(call, shape);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:166", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:175", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -409,7 +409,7 @@ function scaled(shape: Shape, factor: number): Shape {
 		}
 	}).encode(call, shape);
 	Island.f32.encode(call, factor);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:167", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:176", call);
 	const value2 = Island.of<Shape>({
 		encode: (writer2, value3) => {
 			if (value3.tag === "Empty") {
@@ -470,7 +470,7 @@ function scaled(shape: Shape, factor: number): Shape {
 }
 function everyShape(): Shape[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:168", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:177", call);
 	const value = Island.ownedVec(Island.of<Shape>({
 		encode: (writer, value2) => {
 			if (value2.tag === "Empty") {
@@ -545,7 +545,7 @@ function bumped(only: Only): Only {
 			}]);
 		}
 	}).encode(call, only);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:169", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:178", call);
 	const value2 = Island.of<Only>({
 		encode: (writer2, value3) => {
 			Island.writeVariant(writer2, 0);
@@ -566,7 +566,7 @@ function bumped(only: Only): Only {
 function raised(level: Level): [Level, number] {
 	const call = Island.begin();
 	Island.names<Level>(["Low", "High"]).encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:170", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:179", call);
 	const value = Island.of<[Level, number]>({
 		encode: (writer, value2) => {
 			Island.names<Level>(["Low", "High"]).encode(writer, value2[0]);
@@ -588,7 +588,7 @@ function posted(facing: Direction, text: string): Sign {
 		"West"
 	]).encode(call, facing);
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:171", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:180", call);
 	const value = Island.of<Sign>({
 		encode: (writer, value2) => {
 			Island.names<Direction>([
@@ -858,7 +858,7 @@ function read(sign: Sign): string {
 			};
 		}
 	}).encode(call, sign);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:172", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:181", call);
 	const value4 = Island.string.decode(answer);
 	Island.finish(answer);
 	return value4;
@@ -969,7 +969,7 @@ function moved(point: Point, byX: number, byY: number): Point {
 	}).encode(call, point);
 	Island.i32.encode(call, byX);
 	Island.i32.encode(call, byY);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:199", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:208", call);
 	const value2 = Island.of<Point>({
 		encode: (writer2, value3) => {
 			Island.i32.encode(writer2, value3.x);
@@ -1011,7 +1011,7 @@ function distance(from: Point, to: Point): number {
 			};
 		}
 	}).encode(call, to);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:200", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:209", call);
 	const value3 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value3;
@@ -1057,7 +1057,7 @@ function tagged(label: Label, tag: string): Label {
 		}
 	}).encode(call, label);
 	Island.text.encode(call, tag);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:201", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:210", call);
 	const value4 = Island.of<Label>({
 		encode: (writer4, value5) => {
 			Island.string.encode(writer4, value5.text);
@@ -1119,7 +1119,7 @@ function flipped(pair: Pair, marker: Marker): [Pair, Marker] {
 			return {};
 		}
 	}).encode(call, marker);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:202", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:211", call);
 	const value3 = Island.of<[Pair, Marker]>({
 		encode: (writer3, value4) => {
 			Island.of<Pair>({
@@ -1167,7 +1167,7 @@ function flipped(pair: Pair, marker: Marker): [Pair, Marker] {
 function wide(low: bigint): Wide {
 	const call = Island.begin();
 	Island.u64.encode(call, low);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:203", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:212", call);
 	const value = Island.of<Wide>({
 		encode: (writer, value2) => {
 			Island.u64.encode(writer, value2.low);
@@ -1217,7 +1217,7 @@ function corners(points: Point[] | SliceMut<Point>): Option<[Point, Point]> {
 			};
 		}
 	})).encode(call, points);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:204", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:213", call);
 	const value2 = Island.option(Island.of<[Point, Point]>({
 		encode: (writer2, value3) => {
 			Island.of<Point>({
@@ -1277,7 +1277,7 @@ function corners(points: Point[] | SliceMut<Point>): Option<[Point, Point]> {
 function path(steps: number): Point[] {
 	const call = Island.begin();
 	Island.u8.encode(call, steps);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:205", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:214", call);
 	const value = Island.ownedVec(Island.of<Point>({
 		encode: (writer, value2) => {
 			Island.i32.encode(writer, value2.x);

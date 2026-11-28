@@ -27,10 +27,7 @@ type Noisy = {
 	0: number;
 };
 export function eq(self: Noisy, other: Noisy): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -61,7 +58,7 @@ export function drop(self: Noisy): undefined {
 }
 function items(base: number, count: number): Noisy[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (offset: number): Noisy => {
-		return { 0: U32.Add.add(base, offset, panicSite0) } satisfies Noisy;
+		return { 0: U32.add(base, offset, panicSite0) } satisfies Noisy;
 	}), dropGlue0, {
 		size: 4,
 		align: 4,
@@ -706,10 +703,7 @@ export function main(): undefined {
 								{
 									let unwound18 = false;
 									try {
-										if ({
-											...U32.PartialEq,
-											isEq: true
-										}.eq(item3[0], 122)) {
+										if (item3[0] === 122) {
 											return null;
 										} else {
 											live17 = false;
@@ -789,10 +783,7 @@ export function main(): undefined {
 										{
 											let unwound20 = false;
 											try {
-												if ({
-													...U32.PartialEq,
-													isEq: true
-												}.eq(item4[0], 131)) {
+												if (item4[0] === 131) {
 													let v14!: RustString;
 													let v15!: Arguments;
 													const args27: [number] = [item4[0]] satisfies [number];

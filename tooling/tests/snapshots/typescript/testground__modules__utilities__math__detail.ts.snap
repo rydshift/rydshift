@@ -2,13 +2,13 @@
 source: tooling/tests/generated.rs
 ---
 import "../../../testground.std-locations.ts";
-import { RustString } from "@rydshift/mirror";
+import { RustString, Fmt } from "@rydshift/mirror";
 import type { Result, Formatter, FmtError } from "@rydshift/mirror";
 export type Label = {
 	0: RustString;
 };
 export function fmt(self: Label, formatter: Formatter): Result<undefined, FmtError> {
-	return RustString.Display.fmt(self[0], formatter);
+	return Fmt.outcome(RustString.Display.fmt(self[0], formatter));
 }
 export const impl0 = { fmt: (arg0: Label, arg1: Formatter) => {
 	return fmt(arg0, arg1);

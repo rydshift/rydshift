@@ -2,8 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U64, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Mem, Cmp, some, Option, Tuple, Range, ref, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U64, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Mem, some, Option, Tuple, Range, ref, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("fixtures/src/program_graph.rs", 13, 22);
 const panicSite1 = Location.at("fixtures/src/program_graph.rs", 34, 16);
 const panicSite2 = Location.at("fixtures/src/program_graph.rs", 37, 50);
@@ -51,7 +52,7 @@ const Graph = {
 			name: "(usize, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies [number | bigint, bigint][], IntegerCrossing.narrowHybrid(nodeCount), Vec.Clone(Tuple.Clone<[number | bigint, bigint]>([Usize.Clone, U64.Clone]), void 0, Location.std().collections.vecCloneElement)), {
+		}) satisfies [number | bigint, bigint][], IntegerCrossing.narrowHybrid(nodeCount), Vec.Clone(Tuple.Clone<[number | bigint, bigint]>([Usize.Clone, U64.Clone]), void 0, Location.stdAt(stdSite0))), {
 			size: 24,
 			align: 8,
 			niche: {
@@ -249,10 +250,7 @@ const Graph = {
 			let degree!: number;
 			const patternValue2 = item5;
 			true && (node = patternValue2[0], true) && (degree = patternValue2[1], true);
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(degree, 0)) {
+			if (degree === 0) {
 				BinaryHeap.push(ready, Reverse.new(node));
 			}
 		}
@@ -277,10 +275,7 @@ const Graph = {
 					true && (neighbor2 = patternValue4[0], true) && true;
 					const place2: Ref<number> = Vec.indexMut(incoming, neighbor2, panicSite8);
 					place2.v = I32.sub(place2.v, 1, panicSite9);
-					if ({
-						...I32.PartialEq,
-						isEq: true
-					}.eq(Vec.index(incoming, neighbor2, panicSite10), 0)) {
+					if (Vec.index(incoming, neighbor2, panicSite10) === 0) {
 						BinaryHeap.push(ready, Reverse.new(neighbor2));
 					}
 				}
@@ -288,10 +283,7 @@ const Graph = {
 				break loop4;
 			}
 		}
-		return {
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(IntegerCrossing.wideHybrid(Vec.len(order)), IntegerCrossing.wideHybrid(Vec.len(self.adjacency))) ? some(order) : null;
+		return IntegerCrossing.wideHybrid(Vec.len(order)) === IntegerCrossing.wideHybrid(Vec.len(self.adjacency)) ? some(order) : null;
 	},
 	dijkstra: function(self: Graph, start: number | bigint): Option<bigint>[] {
 		let distances: Option<bigint>[] = Vec.made(Vec.fromElem(null, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), Option.Clone(U64.Clone)), {
@@ -333,7 +325,7 @@ const Graph = {
 			let patternValue: Option<Reverse<[bigint, number | bigint]>> = BinaryHeap.pop(queue);
 			if (true && patternValue !== null && true && true && true && (distance = patternValue[0][0], true) && (node = patternValue[0][1], true)) {
 				if (Option.isSomeAnd(Vec.index(distances, node, panicSite12), (known: bigint): boolean => {
-					return Cmp.gt(U64.PartialOrd, distance, known);
+					return distance > known;
 				})) {
 					continue loop;
 				}
@@ -343,9 +335,9 @@ const Graph = {
 					let weight!: bigint;
 					const patternValue2 = item2;
 					true && (neighbor = patternValue2[0], true) && (weight = patternValue2[1], true);
-					const candidate: bigint = U64.Add.add(distance, weight, panicSite14);
+					const candidate: bigint = U64.add(distance, weight, panicSite14);
 					if (Option.isNoneOr(Vec.index(distances, neighbor, panicSite15), (known2: bigint): boolean => {
-						return Cmp.lt(U64.PartialOrd, candidate, known2);
+						return candidate < known2;
 					})) {
 						const value2: Option<bigint> = some(candidate);
 						Vec.indexMut(distances, neighbor, panicSite16).v = value2;
@@ -363,7 +355,7 @@ export function fmt(self: Graph, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Graph", ["adjacency"], [self.adjacency], [Vec.Debug(Vec.Debug(Tuple.Debug<[number | bigint, bigint]>([Usize.Debug, U64.Debug])))]);
 }
 export function clone(self: Graph): Graph {
-	return { adjacency: Vec.Clone(Vec.Clone(Tuple.Clone<[number | bigint, bigint]>([Usize.Clone, U64.Clone]), void 0, Location.std().collections.vecCloneElement), void 0, Location.std().collections.vecCloneElement).clone(self.adjacency) } satisfies Graph;
+	return { adjacency: Vec.Clone(Vec.Clone(Tuple.Clone<[number | bigint, bigint]>([Usize.Clone, U64.Clone]), void 0, Location.stdAt(stdSite0)), void 0, Location.stdAt(stdSite0)).clone(self.adjacency) } satisfies Graph;
 }
 function visit(graph: Graph, node: number | bigint, visited: boolean[] | SliceMut<boolean>, order: (number | bigint)[]): undefined {
 	if (Vec.index(visited, IntegerCrossing.narrowHybrid(node), panicSite17)) {
@@ -410,10 +402,7 @@ const UnionFind = {
 		} satisfies UnionFind;
 	},
 	find: function(self: UnionFind, node: number | bigint): number | bigint {
-		if (Cmp.ne({
-			...Usize.PartialEq,
-			isEq: true
-		}, Vec.index(self.parent, node, panicSite20), node)) {
+		if (Vec.index(self.parent, node, panicSite20) !== node) {
 			const value: number | bigint = UnionFind.find(self, Vec.index(self.parent, node, panicSite21));
 			Vec.indexMut(self.parent, node, panicSite22).v = value;
 		}
@@ -422,13 +411,10 @@ const UnionFind = {
 	union: function(self: UnionFind, left: number | bigint, right: number | bigint): boolean {
 		let leftRoot: number | bigint = UnionFind.find(self, left);
 		let rightRoot: number | bigint = UnionFind.find(self, right);
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(leftRoot, rightRoot)) {
+		if (leftRoot === rightRoot) {
 			return false;
 		}
-		if (Cmp.lt(Usize.PartialOrd, Vec.index(self.size, leftRoot, panicSite24), Vec.index(self.size, rightRoot, panicSite25))) {
+		if (Vec.index(self.size, leftRoot, panicSite24) < Vec.index(self.size, rightRoot, panicSite25)) {
 			Mem.swap(ref(() => {
 				return leftRoot;
 			}, (value: number | bigint) => {
@@ -455,7 +441,7 @@ const UnionFind = {
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies (number | bigint)[], IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.parent))), Vec.Clone(Usize.Clone, void 0, Location.std().collections.vecCloneElement)), {
+		}) satisfies (number | bigint)[], IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.parent))), Vec.Clone(Usize.Clone, void 0, Location.stdAt(stdSite0))), {
 			size: 24,
 			align: 8,
 			niche: {

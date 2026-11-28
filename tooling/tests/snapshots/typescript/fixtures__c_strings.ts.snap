@@ -1,0 +1,4649 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, RefRecord, Rc, Utf8Error, Ordering, RangeFull, Discriminant, Iter, IterDebug, Location, Cow, Hasher, DefaultHasher, CStr, NulError, FromVecWithNulError, IntoStringError, FromBytesWithNulError, FromBytesUntilNulError } from "@rydshift/mirror";
+import type { ErrorVtable, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, CStrBytes } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/c_strings.rs", 50, 11);
+const panicSite1 = Location.at("fixtures/src/c_strings.rs", 54, 11);
+const panicSite2 = Location.at("fixtures/src/c_strings.rs", 58, 22);
+const panicSite3 = Location.at("fixtures/src/c_strings.rs", 69, 14);
+const panicSite4 = Location.at("fixtures/src/c_strings.rs", 70, 15);
+const panicSite5 = Location.at("fixtures/src/c_strings.rs", 70, 23);
+const panicSite6 = Location.at("fixtures/src/c_strings.rs", 71, 15);
+const panicSite7 = Location.at("fixtures/src/c_strings.rs", 71, 24);
+const panicSite8 = Location.at("fixtures/src/c_strings.rs", 84, 27);
+const panicSite9 = Location.at("fixtures/src/c_strings.rs", 92, 21);
+const panicSite10 = Location.at("fixtures/src/c_strings.rs", 96, 11);
+const panicSite11 = Location.at("fixtures/src/c_strings.rs", 100, 21);
+const panicSite12 = Location.at("fixtures/src/c_strings.rs", 129, 48);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const panicSite13 = Location.at("fixtures/src/c_strings.rs", 395, 37);
+const panicSite14 = Location.at("fixtures/src/c_strings.rs", 395, 49);
+const panicSite15 = Location.at("fixtures/src/c_strings.rs", 395, 61);
+const panicSite16 = Location.at("fixtures/src/c_strings.rs", 398, 39);
+const panicSite17 = Location.at("fixtures/src/c_strings.rs", 400, 58);
+const panicSite18 = Location.at("fixtures/src/c_strings.rs", 413, 15);
+const panicSite19 = Location.at("fixtures/src/c_strings.rs", 441, 17);
+const panicSite20 = Location.at("fixtures/src/c_strings.rs", 442, 27);
+const panicSite21 = Location.at("fixtures/src/c_strings.rs", 449, 17);
+const panicSite22 = Location.at("fixtures/src/c_strings.rs", 456, 27);
+const panicSite23 = Location.at("fixtures/src/c_strings.rs", 462, 27);
+function dropGlue0<
+	T,
+	E
+>(value: Result<T, E>, drop0?: (value: T) => void, drop1?: (value: E) => void): void {
+	if (value.ok) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	}
+}
+function dropGlue1<
+	T,
+	E
+>(value: Result<T, E>, drop0?: (value: T) => void, drop1?: (value: E) => void): void {
+	if (value.ok) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	}
+}
+function dropGlue2(value: Rc<number[]>): void {
+	Rc.drop(value);
+}
+function hashed<T>(value: T, dictionary1: {
+	"hash"(value: T, right: Hasher): undefined;
+}, drop0?: (value: T) => void): bigint {
+	let hasher: DefaultHasher = DefaultHasher.new();
+	dictionary1.hash(value, hasher);
+	return Hasher.finish(hasher);
+}
+function shown<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [T] = [value] satisfies [T];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function ordered<T>(left: T, right: T, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void): OrderingType {
+	return dictionary1.cmp(left, right);
+}
+function equal<
+	T,
+	U
+>(left: T, right: U, dictionary2: {
+	readonly eq: (left: T, right: U, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): boolean {
+	return RefRecord.sharedPartialEq(dictionary2).eq(left, right);
+}
+function viewed<T>(value: T, dictionary1: {
+	"asRef"(value: T): number[];
+}, drop0?: (value: T) => void): number | bigint {
+	{
+		let unwound = false;
+		try {
+			return IntegerCrossing.wideHybrid(CStr.countBytes(dictionary1.asRef(value)));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+function borrowed<T>(value: T, dictionary1: {
+	"borrow"(value: T): number[];
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [number[]] = [dictionary1.borrow(value)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], CStr.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+function dereferenced<T>(value: T, dictionary1: {
+	"deref"(value: T): number[];
+} & {
+	readonly Target_drop?: ((value: number[]) => void) | undefined;
+}, drop0?: (value: T) => void): boolean {
+	return CStr.isEmpty(dictionary1.deref(value));
+}
+function indexed<T>(value: T, dictionary1: {
+	readonly index: (left: T, right: RangeFull, at?: Location) => number[];
+} & {
+	readonly Output_drop?: ((value: number[]) => void) | undefined;
+}, drop0?: (value: T) => void): number[] {
+	return dictionary1.index(value, RangeFull.new(), panicSite0);
+}
+function tail<T>(value: T, from: number | bigint, dictionary1: {
+	readonly index: (left: T, right: RangeFrom<number | bigint>, at?: Location) => number[];
+} & {
+	readonly Output_drop?: ((value: number[]) => void) | undefined;
+}, drop0?: (value: T) => void): number[] {
+	return dictionary1.index(value, RangeFrom.new<number | bigint>(from, Usize.MAX), panicSite1);
+}
+function stepped<I>(bytes: I, dictionary1: {
+	readonly next: (iterator: I, caller0?: Location) => Option<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, dictionary3: {
+	readonly clone: (value: I, at?: Location) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: Location): undefined;
+}, dictionary4: {
+	"fmt"(value: I, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: I) => void): RustString {
+	{
+		let unwound2 = false;
+		try {
+			const copy: I = dictionary3.clone(bytes, panicSite2);
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					const first: Option<number> = Iter.next(Iter.fromRecordHybrid(bytes, dictionary1));
+					let v!: RustString;
+					let v2!: Arguments;
+					const args: [I] = [bytes] satisfies [I];
+					const args2: Argument[] = [Fmt.arg(args[0], dictionary4.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					v = RustString.format(v2);
+					const marker: RustString = v;
+					const marker2: RustString = RustString.from(Option.unwrapOr(Iter.nth(Str.split(marker.text, "phantom: ", "str"), IntegerCrossing.narrowHybrid(1)), ""));
+					let v3!: RustString;
+					let v4!: Arguments;
+					const s: [number | bigint, Option<number | bigint>] = IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(bytes, dictionary1)), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+					const impl = dictionary1;
+					let provided!: number[];
+					const own = Reflect.get(impl, "collect");
+					if (own !== void 0) {
+						live = false;
+						provided = own(copy, { fromIter: <
+							Taken,
+							Made
+						>(iterator: Taken, takenRecord: {
+							readonly intoIter: (value: Taken) => Made;
+							readonly intoIter_0: {
+								readonly next: (iterator: Made, caller0?: Location) => Option<number>;
+								readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
+								readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
+								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+								"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+								"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+								"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
+								"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+								"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
+								"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
+								"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
+								"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
+								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+								readonly Item_drop?: ((value: number) => void) | undefined;
+							};
+							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+							readonly Item_drop?: ((value: number) => void) | undefined;
+						}, dropTaken?: (value: Taken) => void): number[] => {
+							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								name: "u8",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+						} }, panicSite3);
+					} else {
+						live = false;
+						provided = Iter.collectVec(Iter.fromRecordHybrid(copy, dictionary1, drop0), dictionary1.Item_drop, {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							name: "u8",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+					}
+					const s2: [number | bigint, Option<number | bigint>] = s;
+					const s3: number[] = provided;
+					const s4: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary3.clone(bytes, panicSite4), dictionary1, drop0), dictionary1.Item_drop, panicSite5));
+					const impl2 = dictionary1;
+					let provided2!: I;
+					const own2 = Reflect.get(impl2, "byRef");
+					if (own2 !== void 0) {
+						provided2 = own2(bytes, panicSite6);
+					} else {
+						provided2 = bytes;
+					}
+					const args3: [[number | bigint, Option<number | bigint>], number[], number | bigint, Option<number>, Option<number>, RustString] = [
+						s2,
+						s3,
+						s4,
+						Iter.last(Iter.byRef(Iter.fromRecordHybrid(provided2, dictionary1)), dictionary1.Item_drop, panicSite7),
+						first,
+						marker2
+					] satisfies [[number | bigint, Option<number | bigint>], number[], number | bigint, Option<number>, Option<number>, RustString];
+					const args4: Argument[] = [
+						Fmt.arg(args3[4], Option.Debug(U8.Debug).fmt),
+						Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+						Fmt.arg(args3[1], Vec.Debug(U8.Debug).fmt),
+						Fmt.arg(args3[2], Usize.Display.fmt),
+						Fmt.arg(args3[3], Option.Debug(U8.Debug).fmt),
+						Fmt.arg(args3[5], RustString.Display.fmt)
+					] satisfies Argument[];
+					v4 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						" ",
+						" ",
+						" ",
+						""
+					], args4, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 5,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					v3 = RustString.format(v4);
+					const s5: RustString = v3;
+					let v5!: RustString;
+					let v6!: Arguments;
+					const args5: [Option<number>, [number | bigint, Option<number | bigint>]] = [Iter.next(Iter.fromRecordHybrid(bytes, dictionary1)), IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(bytes, dictionary1)), (crossed4) => {
+						return IntegerCrossing.wideHybrid(crossed4);
+					}, (crossed5) => {
+						return Option.map(crossed5, (crossed6) => {
+							return IntegerCrossing.wideHybrid(crossed6);
+						});
+					})] satisfies [Option<number>, [number | bigint, Option<number | bigint>]];
+					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+					v6 = Fmt.compose([
+						" ",
+						" ",
+						""
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					v5 = RustString.format(v6);
+					return RustString.pushStr(s5, v5.text);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(copy);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(copy);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (drop0 !== void 0) {
+					drop0(bytes);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (drop0 !== void 0) {
+					drop0(bytes);
+				}
+			}
+		}
+	}
+}
+function made<T>(value: T, dictionary1: {
+	readonly into: (value: T, at?: Location) => number[];
+}, drop0?: (value: T) => void): Result<number[], NulError> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return CStr.newOfVec(dictionary1.into(value));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function defaulted<T>(dictionary1: {
+	readonly default: () => T;
+}, dictionary2: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let tmp!: T | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: T = dictionary1.default();
+			tmp = t;
+			const args: [T] = [t] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (drop0 !== void 0) {
+						drop0(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (drop0 !== void 0) {
+						drop0(tmp);
+					}
+				}
+			}
+		}
+	}
+	return v;
+}
+function cloned<T>(value: T, dictionary1: {
+	readonly clone: (value: T, at?: Location) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+}, dictionary2: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let tmp!: T | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: T = dictionary1.clone(value, panicSite8);
+			tmp = t;
+			const args: [T] = [t] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (drop0 !== void 0) {
+						drop0(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (drop0 !== void 0) {
+						drop0(tmp);
+					}
+				}
+			}
+		}
+	}
+	return v;
+}
+function ownedCopy<
+	T,
+	Associated0 = unknown
+>(value: T, dictionary1: ({
+	readonly toOwned: (value: T) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): T;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: T) => void): Associated0 {
+	return dictionary1.toOwned(value);
+}
+function converted<T>(value: number[], dictionary1: {
+	readonly from: (value: number[], at?: Location) => T;
+}, dictionary2: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustString {
+	let v!: RustString;
+	let tmp!: T | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: T = dictionary1.from(value, panicSite9);
+			tmp = t;
+			const args: [T] = [t] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (drop0 !== void 0) {
+						drop0(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (drop0 !== void 0) {
+						drop0(tmp);
+					}
+				}
+			}
+		}
+	}
+	return v;
+}
+function intoBytes<T>(value: T, dictionary1: {
+	readonly into: (value: T, at?: Location) => number[];
+}, drop0?: (value: T) => void): number[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.into(value, panicSite10);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function tried<
+	T,
+	E
+>(value: number[], dictionary2: {
+	readonly tryFrom: (value: number[], at?: Location) => Result<T, E>;
+}, dictionary3: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary4: {
+	"fmt"(value: E, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void, drop1?: (value: E) => void): RustString {
+	let v!: RustString;
+	let tmp!: Result<T, E> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Result<T, E> = dictionary2.tryFrom(value, panicSite11);
+			tmp = t;
+			const args: [Result<T, E>] = [t] satisfies [Result<T, E>];
+			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(dictionary3, dictionary4).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp, drop0, drop1);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp, drop0, drop1);
+				}
+			}
+		}
+	}
+	return v;
+}
+function parsed<
+	T,
+	E
+>(text: string, dictionary2: {
+	readonly fromStr: (value: string) => Result<T, E>;
+} & {
+	readonly Err_drop?: ((value: E) => void) | undefined;
+}, dictionary3: {
+	"fmt"(value: T, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary4: {
+	"fmt"(value: E, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void, drop1?: (value: E) => void): RustString {
+	let v!: RustString;
+	let tmp!: Result<T, E> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Result<T, E> = dictionary2.fromStr(text);
+			tmp = t;
+			const args: [Result<T, E>] = [t] satisfies [Result<T, E>];
+			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(dictionary3, dictionary4).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp, drop0, drop1);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp, drop0, drop1);
+				}
+			}
+		}
+	}
+	return v;
+}
+function reported<E>(error: E, dictionary1: {
+	readonly source: (value: E) => Option<Dyn<ErrorVtable>>;
+}, dictionary2: {
+	"fmt"(value: E, formatter: Formatter): unknown;
+}, dictionary3: {
+	"fmt"(value: E, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: E) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [boolean, E] = [Option.isSome(dictionary1.source(error)), error] satisfies [boolean, E];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], RustString.unspecialized(dictionary2).fmt),
+		Fmt.arg(args[1], dictionary3.fmt),
+		Fmt.arg(args[0], Bool.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" | ",
+		" | ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+function madeOfText(): undefined {
+	const owned: number[] = Result.unwrapOr(CStr.newOfText("hello"), CStr.Default.default());
+	let v!: Arguments;
+	const args: [number[] | SliceMut<number>, number[] | SliceMut<number>, number[]] = [
+		CStr.toBytes(owned),
+		CStr.toBytesWithNul(owned),
+		owned
+	] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>, number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], CStr.Debug.fmt),
+		Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const fromVector: number[] = Result.unwrapOr(CStr.newOfVec({ into: (value: number[], at?: Location) => {
+		return value;
+	} }.into(Vec.made([97, 98] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))), CStr.Default.default());
+	let v2!: Arguments;
+	const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(CStr.countBytes(fromVector)), fromVector] satisfies [number | bigint, number[]];
+	const args4: Argument[] = [Fmt.arg(args3[1], CStr.Debug.fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const fromArray: number[] = Result.unwrapOr(CStr.newOfVec({ into: (value: number[], at?: Location) => {
+		return Vec.made(Vec.from(value), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	} }.into([
+		120,
+		121,
+		122
+	].slice())), CStr.Default.default());
+	let v3!: Arguments;
+	const args5: [number[]] = [fromArray] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], CStr.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const fromString: number[] = Result.unwrapOr(CStr.newOfVec({ into: (value: RustString, at?: Location) => {
+		return RustString.intoBytes(value);
+	} }.into(RustString.from("owned"))), CStr.Default.default());
+	let v4!: Arguments;
+	const args7: [number[]] = [fromString] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], CStr.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let buffer: number[] = [
+		109,
+		117,
+		116
+	].slice();
+	const fromMutable: number[] = Result.unwrapOr(CStr.newOfSlice(Vec.indexMutRange(buffer, RangeFull.new(), panicSite12)), CStr.Default.default());
+	let v5!: Arguments;
+	const args9: [number[]] = [fromMutable] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], CStr.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let patternValue: Result<number[], NulError> = CStr.newOfText("a\0b");
+	let matched: boolean = false;
+	let text!: number[];
+	if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
+		matched = true;
+		let v6!: Arguments;
+		const args11: [number[]] = [text] satisfies [number[]];
+		const args12: Argument[] = [Fmt.arg(args11[0], CStr.Debug.fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["made ", "\n"], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	let error!: NulError;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		matched = true;
+		let v7!: Arguments;
+		const args13: [number | bigint, NulError] = [IntegerCrossing.wideHybrid(CStr.nulPosition(error)), error] satisfies [number | bigint, NulError];
+		const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt), Fmt.arg(args13[1], NulError.Display.fmt)] satisfies Argument[];
+		v7 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+		let v8!: Arguments;
+		const args15: [number[], NulError] = [CStr.nulErrorIntoVec(NulError.Clone.clone(error)), error] satisfies [number[], NulError];
+		const args16: Argument[] = [Fmt.arg(args15[1], NulError.Debug.fmt), Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+		const vector: number[] = CStr.nulErrorIntoVec(error);
+		let v9!: Arguments;
+		const args17: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(vector)), IntegerCrossing.wideHybrid(Vec.capacity(vector))] satisfies [number | bigint, number | bigint];
+		const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+		v9 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let patternValue2: Result<number[], NulError> = CStr.newOfVec({ into: (value: number[], at?: Location) => {
+		return value;
+	} }.into(Vec.made([0, 1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})));
+	let matched2: boolean = false;
+	let text2!: number[];
+	if (!matched2 && true && patternValue2.ok && (text2 = patternValue2.value, true)) {
+		matched2 = true;
+		let v10!: Arguments;
+		const args19: [number[]] = [text2] satisfies [number[]];
+		const args20: Argument[] = [Fmt.arg(args19[0], CStr.Debug.fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["made ", "\n"], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	let error2!: NulError;
+	if (!matched2 && true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
+		matched2 = true;
+		let v11!: Arguments;
+		const args21: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(CStr.nulPosition(error2)), CStr.nulErrorIntoVec(error2)] satisfies [number | bigint, number[]];
+		const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt), Fmt.arg(args21[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+		v11 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args22, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v11);
+	}
+	if (!matched2) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const parsed2: Result<number[], NulError> = CStr.FromStr.fromStr("parsed");
+	let v12!: Arguments;
+	const args23: [Result<number[], NulError>] = [parsed2] satisfies [Result<number[], NulError>];
+	const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(CStr.Debug, NulError.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_43046), void 0, {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 1n,
+			end: 255n
+		},
+		copy: true,
+		freeze: true,
+		name: "core::num::nonzero::NonZero<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v13!: Arguments;
+	const args25: [number[]] = [CStr.fromNonZero(nonZero)] satisfies [number[]];
+	const args26: Argument[] = [Fmt.arg(args25[0], CStr.Debug.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}
+function takenApart(): undefined {
+	const owned: number[] = CStr.toOwned(CStr.literal([
+		98,
+		121,
+		116,
+		101,
+		115,
+		0
+	]));
+	const vector: number[] = CStr.intoBytes(CStr.Clone.clone(owned));
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint, number[]] = [
+		IntegerCrossing.wideHybrid(Vec.len(vector)),
+		IntegerCrossing.wideHybrid(Vec.capacity(vector)),
+		vector
+	] satisfies [number | bigint, number | bigint, number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const withNul: number[] = CStr.intoBytesWithNul(CStr.Clone.clone(owned));
+	let v2!: Arguments;
+	const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(withNul)), withNul] satisfies [number | bigint, number[]];
+	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const literal: number[] = CStr.literal([
+		108,
+		105,
+		116,
+		1,
+		0
+	]);
+	let v3!: Arguments;
+	const args5: [number[] | SliceMut<number>, number[] | SliceMut<number>, number | bigint, boolean, number[]] = [
+		CStr.toBytes(literal),
+		CStr.toBytesWithNul(literal),
+		IntegerCrossing.wideHybrid(CStr.countBytes(literal)),
+		CStr.isEmpty(literal),
+		literal
+	] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>, number | bigint, boolean, number[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[4], CStr.Debug.fmt),
+		Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args5[1], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args5[2], Usize.Display.fmt),
+		Fmt.arg(args5[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[], boolean] = [CStr.literal([0]), CStr.isEmpty(CStr.literal([0]))] satisfies [number[], boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], CStr.Debug.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const boxed: number[] = CStr.intoBoxed(CStr.Clone.clone(owned));
+	let v5!: Arguments;
+	const args9: [number[]] = [boxed] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], CStr.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number[]] = [CStr.fromBoxed(boxed)] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], CStr.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [number[]] = [CStr.intoBytes(owned)] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+function readAsText(): undefined {
+	const valid: number[] = CStr.literal([
+		116,
+		101,
+		120,
+		116,
+		0
+	]);
+	let v!: Arguments;
+	const args: [Result<string, Utf8Error>, Cow<string, RustString>] = [CStr.toStr(valid), CStr.toStringLossyHeld(valid)] satisfies [Result<string, Utf8Error>, Cow<string, RustString>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Str.Debug, Utf8Error.Debug).fmt), Fmt.arg(args[1], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustString) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const invalid: number[] = Result.unwrapOr(Result.mapErr(CStr.fromBytesWithNul([
+		104,
+		105,
+		255,
+		0
+	]), (crossed) => {
+		return IntegerCrossing.interiorNul(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		});
+	}), CStr.Default.default());
+	let v2!: Arguments;
+	const args3: [Result<string, Utf8Error>, Cow<string, RustString>, number[]] = [
+		CStr.toStr(invalid),
+		CStr.toStringLossyHeld(invalid),
+		invalid
+	] satisfies [Result<string, Utf8Error>, Cow<string, RustString>, number[]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], CStr.Debug.fmt),
+		Fmt.arg(args3[0], Result.Debug(Str.Debug, Utf8Error.Debug).fmt),
+		Fmt.arg(args3[1], Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustString) => {
+				return value.text;
+			} }
+		}, RustString.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[], number[], number[], number[]] = [
+		invalid,
+		CStr.literal([
+			97,
+			98,
+			0
+		]),
+		CStr.literal([
+			99,
+			100,
+			0
+		]),
+		CStr.literal([
+			101,
+			102,
+			103,
+			104,
+			0
+		])
+	] satisfies [number[], number[], number[], number[]];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], CStr.Display.fmt),
+		Fmt.arg(args5[1], CStr.Display.fmt),
+		Fmt.arg(args5[2], CStr.Display.fmt),
+		Fmt.arg(args5[3], CStr.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"[",
+		"] [",
+		"] [",
+		"] [",
+		"]\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 6,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: "left",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 6,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: 2,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[]] = [CStr.literal([
+		113,
+		117,
+		111,
+		116,
+		101,
+		34,
+		116,
+		97,
+		98,
+		9,
+		98,
+		97,
+		99,
+		107,
+		92,
+		195,
+		169,
+		204,
+		129,
+		0
+	])] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], CStr.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let patternValue: Result<RustString, IntoStringError> = CStr.intoRustString(CStr.toOwned(invalid));
+	let matched: boolean = false;
+	let text!: RustString;
+	if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
+		matched = true;
+		let v5!: Arguments;
+		const args9: [RustString] = [text] satisfies [RustString];
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose(["text ", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	let error!: IntoStringError;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		matched = true;
+		let v6!: Arguments;
+		const args11: [IntoStringError] = [error] satisfies [IntoStringError];
+		const args12: Argument[] = [Fmt.arg(args11[0], IntoStringError.Display.fmt), Fmt.arg(args11[0], IntoStringError.Debug.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"",
+			" | ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+		let v7!: Arguments;
+		const args13: [Utf8Error, Option<RustString>] = [CStr.utf8Error(error), Option.map({ source: (value: IntoStringError) => {
+			return IntoStringError.Error.source(value);
+		} }.source(error), (source: Dyn<ErrorVtable>): RustString => {
+			return RustString.toString(source, Dyn.Display as {
+				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+			});
+		})] satisfies [Utf8Error, Option<RustString>];
+		const args14: Argument[] = [Fmt.arg(args13[0], Utf8Error.Debug.fmt), Fmt.arg(args13[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+		v7 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+		let v8!: Arguments;
+		const args15: [number[]] = [CStr.intoCString(error)] satisfies [number[]];
+		const args16: Argument[] = [Fmt.arg(args15[0], CStr.Debug.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const text2: RustString = Result.unwrapOr(CStr.intoRustString(CStr.toOwned(CStr.literal([
+		102,
+		105,
+		110,
+		101,
+		0
+	]))), RustString.new());
+	let v9!: Arguments;
+	const args17: [number | bigint, number | bigint, RustString] = [
+		IntegerCrossing.wideHybrid(RustString.len(text2)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text2)),
+		text2
+	] satisfies [number | bigint, number | bigint, RustString];
+	const args18: Argument[] = [
+		Fmt.arg(args17[2], RustString.Display.fmt),
+		Fmt.arg(args17[0], Usize.Display.fmt),
+		Fmt.arg(args17[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [Result<RustString, IntoStringError>] = [CStr.intoRustString(CStr.toOwned(CStr.literal([
+		116,
+		114,
+		121,
+		0
+	])))] satisfies [Result<RustString, IntoStringError>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(RustString.Debug, IntoStringError.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [Result<RustString, IntoStringError>] = [CStr.intoRustString(CStr.toOwned(invalid))] satisfies [Result<RustString, IntoStringError>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(RustString.Debug, IntoStringError.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+function madeOfBytes(): undefined {
+	let v!: Arguments;
+	const args: [Result<number[], FromBytesWithNulError<number | bigint>>] = [Result.mapErr(CStr.fromBytesWithNul([
+		111,
+		107,
+		0
+	]), (crossed) => {
+		return IntegerCrossing.interiorNul(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		});
+	})] satisfies [Result<number[], FromBytesWithNulError<number | bigint>>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(CStr.Debug, FromBytesWithNulError.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Result<number[], FromBytesWithNulError<number | bigint>>] = [Result.mapErr(CStr.fromBytesWithNul([
+		111,
+		0,
+		107,
+		0
+	]), (crossed3) => {
+		return IntegerCrossing.interiorNul(crossed3, (crossed4) => {
+			return IntegerCrossing.wideHybrid(crossed4);
+		});
+	})] satisfies [Result<number[], FromBytesWithNulError<number | bigint>>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(CStr.Debug, FromBytesWithNulError.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Result<number[], FromBytesWithNulError<number | bigint>>] = [Result.mapErr(CStr.fromBytesWithNul([111, 107]), (crossed5) => {
+		return IntegerCrossing.interiorNul(crossed5, (crossed6) => {
+			return IntegerCrossing.wideHybrid(crossed6);
+		});
+	})] satisfies [Result<number[], FromBytesWithNulError<number | bigint>>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(CStr.Debug, FromBytesWithNulError.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Result<number[], FromBytesUntilNulError>] = [CStr.fromBytesUntilNul([
+		117,
+		112,
+		0,
+		116,
+		111
+	])] satisfies [Result<number[], FromBytesUntilNulError>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(CStr.Debug, FromBytesUntilNulError.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Result<number[], FromBytesUntilNulError>] = [CStr.fromBytesUntilNul([
+		110,
+		111,
+		110,
+		101
+	])] satisfies [Result<number[], FromBytesUntilNulError>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(CStr.Debug, FromBytesUntilNulError.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let error!: FromBytesWithNulError<number | bigint>;
+	let patternValue: Result<number[], FromBytesWithNulError<number | bigint>> = Result.mapErr(CStr.fromBytesWithNul([
+		97,
+		0,
+		98,
+		0
+	]), (crossed7) => {
+		return IntegerCrossing.interiorNul(crossed7, (crossed8) => {
+			return IntegerCrossing.wideHybrid(crossed8);
+		});
+	});
+	if (true && !patternValue.ok && (error = { ...patternValue.error }, true)) {
+		let v6!: number | bigint;
+		let matched: boolean = false;
+		let position!: number | bigint;
+		if (!matched && true && error.tag === "InteriorNul" && (position = error[0], true)) {
+			matched = true;
+			v6 = position;
+		}
+		if (!matched && true && error.tag === "NotNulTerminated") {
+			matched = true;
+			v6 = 99;
+		}
+		if (!matched) {
+			v6 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const position2: number | bigint = v6;
+		let v7!: Arguments;
+		const args11: [RustString, number | bigint, FromBytesWithNulError<number | bigint>] = [
+			cloned<FromBytesWithNulError<number | bigint>>(error, FromBytesWithNulError.Clone, FromBytesWithNulError.Debug),
+			position2,
+			error
+		] satisfies [RustString, number | bigint, FromBytesWithNulError<number | bigint>];
+		const args12: Argument[] = [
+			Fmt.arg(args11[1], Usize.Display.fmt),
+			Fmt.arg(args11[2], FromBytesWithNulError.Display.fmt),
+			Fmt.arg(args11[0], RustString.Display.fmt)
+		] satisfies Argument[];
+		v7 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			"\n"
+		], args12, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v7);
+	}
+	let error2!: FromBytesUntilNulError;
+	let patternValue2: Result<number[], FromBytesUntilNulError> = CStr.fromBytesUntilNul([
+		110,
+		111,
+		110,
+		101
+	]);
+	if (true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
+		const copied: FromBytesUntilNulError = error2;
+		let v8!: Arguments;
+		const args13: [boolean, FromBytesUntilNulError] = [{
+			...FromBytesUntilNulError.PartialEq,
+			isEq: true
+		}.eq(copied, error2), copied] satisfies [boolean, FromBytesUntilNulError];
+		const args14: Argument[] = [
+			Fmt.arg(args13[1], FromBytesUntilNulError.Display.fmt),
+			Fmt.arg(args13[1], FromBytesUntilNulError.Debug.fmt),
+			Fmt.arg(args13[0], Bool.Display.fmt)
+		] satisfies Argument[];
+		v8 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			"\n"
+		], args14, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v8);
+	}
+	let patternValue3: Result<number[], FromVecWithNulError> = CStr.fromVecWithNul(Vec.made(Vec.toVec([
+		118,
+		101,
+		99,
+		0
+	], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	let matched2: boolean = false;
+	let text!: number[];
+	if (!matched2 && true && patternValue3.ok && (text = patternValue3.value, true)) {
+		matched2 = true;
+		let v9!: Arguments;
+		const args15: [number[]] = [text] satisfies [number[]];
+		const args16: Argument[] = [Fmt.arg(args15[0], CStr.Debug.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+	}
+	let error3!: FromVecWithNulError;
+	if (!matched2 && true && !patternValue3.ok && (error3 = patternValue3.error, true)) {
+		matched2 = true;
+		let v10!: Arguments;
+		const args17: [FromVecWithNulError] = [error3] satisfies [FromVecWithNulError];
+		const args18: Argument[] = [Fmt.arg(args17[0], FromVecWithNulError.Display.fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["", "\n"], args18, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+	}
+	if (!matched2) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	loop: for (const item of [Vec.made(Vec.toVec([
+		105,
+		110,
+		0,
+		115,
+		105,
+		100,
+		101,
+		0
+	], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made(Vec.toVec([
+		111,
+		112,
+		101,
+		110
+	], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][]) {
+		const bytes: number[] = item;
+		let error4!: FromVecWithNulError;
+		let patternValue4: Result<number[], FromVecWithNulError> = CStr.fromVecWithNul(bytes);
+		if (true && !patternValue4.ok && (error4 = patternValue4.error, true)) {
+			let v11!: Arguments;
+			const args19: [number[] | SliceMut<number>, FromVecWithNulError] = [CStr.fromVecErrorAsBytes(error4), error4] satisfies [number[] | SliceMut<number>, FromVecWithNulError];
+			const args20: Argument[] = [
+				Fmt.arg(args19[1], FromVecWithNulError.Display.fmt),
+				Fmt.arg(args19[1], FromVecWithNulError.Debug.fmt),
+				Fmt.arg(args19[0], Vec.Debug(U8.Debug).fmt)
+			] satisfies Argument[];
+			v11 = Fmt.compose([
+				"",
+				" | ",
+				" | ",
+				"\n"
+			], args20, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v11);
+			let v12!: Arguments;
+			const args21: [number[]] = [CStr.fromVecErrorIntoBytes(error4)] satisfies [number[]];
+			const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v12 = Fmt.compose(["", "\n"], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v12);
+		}
+	}
+	return;
+}
+function held(): undefined {
+	const owned: number[] = CStr.toOwned(CStr.literal([
+		104,
+		101,
+		108,
+		100,
+		0
+	]));
+	const boxed: number[] = CStr.toOwned(CStr.literal([
+		98,
+		111,
+		120,
+		101,
+		100,
+		0
+	]));
+	const fromOwned: number[] = CStr.Clone.clone(owned);
+	let v!: Arguments;
+	const args: [number[], number[], number[]] = [
+		CStr.Clone.clone(boxed),
+		boxed,
+		fromOwned
+	] satisfies [number[], number[], number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], CStr.Debug.fmt),
+		Fmt.arg(args[2], CStr.Debug.fmt),
+		Fmt.arg(args[0], CStr.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const shared: Rc<number[]> = Rc.new(CStr.toOwned(CStr.literal([
+		115,
+		104,
+		97,
+		114,
+		101,
+		100,
+		0
+	])));
+	{
+		let unwound3 = false;
+		try {
+			const atomic: Rc<number[]> = Rc.new(CStr.toOwned(CStr.Clone.clone(owned)));
+			{
+				let unwound2 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [number | bigint, Rc<number[]>, Rc<number[]>] = [
+						IntegerCrossing.wideHybrid(CStr.countBytes(shared.value)),
+						shared,
+						atomic
+					] satisfies [number | bigint, Rc<number[]>, Rc<number[]>];
+					const args4: Argument[] = [
+						Fmt.arg(args3[1], Rc.Debug(CStr.Debug).fmt),
+						Fmt.arg(args3[2], Rc.Debug(CStr.Debug).fmt),
+						Fmt.arg(args3[0], Usize.Display.fmt)
+					] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args4, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v2);
+					const borrowed2: Cow<number[], number[]> = {
+						tag: "Borrowed",
+						0: CStr.literal([
+							99,
+							111,
+							119,
+							0
+						])
+					};
+					const owning: Cow<number[], number[]> = {
+						tag: "Owned",
+						0: CStr.Clone.clone(owned)
+					};
+					const lent: Cow<number[], number[]> = {
+						tag: "Borrowed",
+						0: owned
+					};
+					let v3!: Arguments;
+					const args5: [Cow<number[], number[]>, Cow<number[], number[]>, Cow<number[], number[]>] = [
+						borrowed2,
+						owning,
+						lent
+					] satisfies [Cow<number[], number[]>, Cow<number[], number[]>, Cow<number[], number[]>];
+					const args6: Argument[] = [
+						Fmt.arg(args5[0], Cow.Debug(CStr.Debug, {
+							toOwned: (value: number[]) => {
+								return CStr.toOwned(value);
+							},
+							owned_0: { borrow: (value: number[]) => {
+								return value;
+							} }
+						}, CStr.Debug).fmt),
+						Fmt.arg(args5[1], Cow.Debug(CStr.Debug, {
+							toOwned: (value: number[]) => {
+								return CStr.toOwned(value);
+							},
+							owned_0: { borrow: (value: number[]) => {
+								return value;
+							} }
+						}, CStr.Debug).fmt),
+						Fmt.arg(args5[2], Cow.Debug(CStr.Debug, {
+							toOwned: (value: number[]) => {
+								return CStr.toOwned(value);
+							},
+							owned_0: { borrow: (value: number[]) => {
+								return value;
+							} }
+						}, CStr.Debug).fmt)
+					] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args6, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v3);
+					let v4!: Arguments;
+					const args7: [number[], number[]] = [CStr.fromCow(Cow.Clone({
+						toOwned: (value: number[]) => {
+							return CStr.toOwned(value);
+						},
+						owned_0: { borrow: (value: number[]) => {
+							return value;
+						} }
+					}).clone(borrowed2)), CStr.fromCow(Cow.Clone({
+						toOwned: (value: number[]) => {
+							return CStr.toOwned(value);
+						},
+						owned_0: { borrow: (value: number[]) => {
+							return value;
+						} }
+					}).clone(owning))] satisfies [number[], number[]];
+					const args8: Argument[] = [Fmt.arg(args7[0], CStr.Debug.fmt), Fmt.arg(args7[1], CStr.Debug.fmt)] satisfies Argument[];
+					v4 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					let v5!: Arguments;
+					const args9: [number[]] = [CStr.toOwned(CStr.literal([
+						98,
+						97,
+						99,
+						107,
+						0
+					]))] satisfies [number[]];
+					const args10: Argument[] = [Fmt.arg(args9[0], CStr.Debug.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					let tmp!: Rc<number[]> | undefined;
+					{
+						let unwound = false;
+						try {
+							let v6!: Arguments;
+							const s: number[] = CStr.Default.default() satisfies number[];
+							const t: Rc<number[]> = Rc.Default<number[]>(CStr.Default).default() satisfies Rc<number[]>;
+							tmp = t;
+							const args11: [number[], Rc<number[]>, number[]] = [
+								s,
+								t,
+								CStr.Default.default()
+							] satisfies [number[], Rc<number[]>, number[]];
+							const args12: Argument[] = [
+								Fmt.arg(args11[0], CStr.Debug.fmt),
+								Fmt.arg(args11[1], Rc.Debug(CStr.Debug).fmt),
+								Fmt.arg(args11[2], CStr.Debug.fmt)
+							] satisfies Argument[];
+							v6 = Fmt.compose([
+								"",
+								" ",
+								" ",
+								"\n"
+							], args12, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v6);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									dropGlue2(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									dropGlue2(tmp);
+								}
+							}
+						}
+					}
+					let v7!: Arguments;
+					const args13: [number[]] = [CStr.Default.default()] satisfies [number[]];
+					const args14: Argument[] = [Fmt.arg(args13[0], CStr.Debug.fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue2(atomic);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue2(atomic);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue2(shared);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue2(shared);
+			}
+		}
+	}
+}
+function compared(): undefined {
+	const owned: number[] = CStr.toOwned(CStr.literal([
+		115,
+		97,
+		109,
+		101,
+		0
+	]));
+	const other: number[] = CStr.literal([
+		115,
+		97,
+		109,
+		102,
+		0
+	]);
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean] = [
+		{
+			...CStr.PartialEq,
+			isEq: true
+		}.eq(owned, CStr.literal([
+			115,
+			97,
+			109,
+			101,
+			0
+		])),
+		{
+			...CStr.PartialEq,
+			isEq: true
+		}.eq(CStr.literal([
+			115,
+			97,
+			109,
+			101,
+			0
+		]), owned),
+		{
+			...RefRecord.sharedPartialEq({
+				...CStr.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}.eq(owned, CStr.literal([
+			115,
+			97,
+			109,
+			101,
+			0
+		]))
+	] satisfies [boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const s2: boolean = {
+		...CStr.PartialEq,
+		isEq: true
+	}.eq(owned, CStr.literal([
+		115,
+		97,
+		109,
+		101,
+		0
+	]));
+	const s: number[] = owned;
+	const variant: Cow<number[], number[]> = {
+		tag: "Borrowed",
+		0: CStr.literal([
+			115,
+			97,
+			109,
+			101,
+			0
+		])
+	};
+	const args3: [boolean, boolean] = [s2, {
+		...CStr.PartialEq,
+		isEq: true
+	}.eq(s, variant)] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const variant2: Cow<number[], number[]> = {
+		tag: "Borrowed",
+		0: CStr.literal([
+			115,
+			97,
+			109,
+			101,
+			0
+		])
+	};
+	const s3: boolean = {
+		...CStr.PartialEq,
+		isEq: true
+	}.eq(variant2, owned);
+	const variant3: Cow<number[], number[]> = {
+		tag: "Owned",
+		0: CStr.Clone.clone(owned)
+	};
+	const args5: [boolean, boolean] = [s3, {
+		...CStr.PartialEq,
+		isEq: true
+	}.eq(variant3, CStr.literal([
+		115,
+		97,
+		109,
+		101,
+		0
+	]))] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [OrderingType, Option<OrderingType>] = [CStr.Ord.cmp(owned, other), CStr.PartialOrd.partialCmp(CStr.literal([
+		97,
+		98,
+		0
+	]), CStr.literal([97, 0]))] satisfies [OrderingType, Option<OrderingType>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Ordering.Debug.fmt), Fmt.arg(args7[1], Option.Debug(Ordering.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [OrderingType, OrderingType] = [CStr.Ord.cmp(owned, CStr.toOwned(other)), CStr.Ord.cmp(CStr.literal([0]), CStr.literal([1, 0]))] satisfies [OrderingType, OrderingType];
+	const args10: Argument[] = [Fmt.arg(args9[0], Ordering.Debug.fmt), Fmt.arg(args9[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean, boolean] = [hashed<number[]>(CStr.literal([
+		115,
+		97,
+		109,
+		101,
+		0
+	]), CStr.Hash) === hashed<number[]>(owned, CStr.Hash), hashed<number[]>(owned, CStr.Hash) === hashed<number[]>(CStr.Clone.clone(owned), CStr.Hash)] satisfies [boolean, boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+function throughBounds(): undefined {
+	const owned: number[] = CStr.toOwned(CStr.literal([
+		98,
+		111,
+		117,
+		110,
+		100,
+		0
+	]));
+	let v!: Arguments;
+	const args: [RustString, RustString, RustString] = [
+		shown<number[]>(CStr.literal([
+			120,
+			255,
+			121,
+			0
+		]), CStr.Debug),
+		shown<number[]>(owned, CStr.Debug),
+		shown<number[]>(CStr.literal([100, 0]), CStr.Debug)
+	] satisfies [RustString, RustString, RustString];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OrderingType, OrderingType] = [ordered<number[]>(CStr.literal([97, 0]), CStr.literal([98, 0]), CStr.Ord, CStr.PartialOrd, {
+		...CStr.PartialEq,
+		isEq: true
+	}), ordered<number[]>(owned, CStr.toOwned(CStr.literal([
+		98,
+		111,
+		117,
+		110,
+		100,
+		0
+	])), CStr.Ord, CStr.PartialOrd, {
+		...CStr.PartialEq,
+		isEq: true
+	})] satisfies [OrderingType, OrderingType];
+	const args4: Argument[] = [Fmt.arg(args3[0], Ordering.Debug.fmt), Fmt.arg(args3[1], Ordering.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const s2: boolean = equal<number[], number[]>(owned, CStr.literal([
+		98,
+		111,
+		117,
+		110,
+		100,
+		0
+	]), {
+		...CStr.PartialEq,
+		isEq: true
+	});
+	const s3: boolean = equal<number[], number[]>(CStr.literal([
+		98,
+		111,
+		117,
+		110,
+		100,
+		0
+	]), owned, {
+		...CStr.PartialEq,
+		isEq: true
+	});
+	const s: number[] = owned;
+	const variant: Cow<number[], number[]> = {
+		tag: "Borrowed",
+		0: CStr.literal([
+			111,
+			116,
+			104,
+			101,
+			114,
+			0
+		])
+	};
+	const args5: [boolean, boolean, boolean] = [
+		s2,
+		s3,
+		equal<number[], Cow<number[], number[]>>(s, variant, {
+			...CStr.PartialEq,
+			isEq: true
+		})
+	] satisfies [boolean, boolean, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number | bigint, number | bigint, number | bigint] = [
+		viewed<number[]>(owned, { asRef: (value: number[]) => {
+			return value;
+		} }),
+		viewed<number[]>(CStr.Clone.clone(owned), { asRef: (value: number[]) => {
+			return value;
+		} }),
+		viewed<number[]>(CStr.literal([
+			102,
+			111,
+			117,
+			114,
+			0
+		]), { asRef: (value: number[]) => {
+			return value;
+		} })
+	] satisfies [number | bigint, number | bigint, number | bigint];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[1], Usize.Display.fmt),
+		Fmt.arg(args7[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [RustString, RustString] = [borrowed<number[]>(owned, { borrow: (value: number[]) => {
+		return value;
+	} }), borrowed<number[]>(CStr.toOwned(CStr.literal([
+		98,
+		111,
+		120,
+		101,
+		100,
+		0
+	])), { borrow: (value: number[]) => {
+		return value;
+	} })] satisfies [RustString, RustString];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean, number[]] = [dereferenced<number[]>(owned, { deref: (value: number[]) => {
+		return value;
+	} }), indexed<number[]>(owned, CStr.Index)] satisfies [boolean, number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], CStr.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Result<number[], NulError>, Result<number[], NulError>, Result<number[], NulError>] = [
+		made<string>("text", { into: (value: string, at?: Location) => {
+			return Vec.made(Vec.fromStringBytes(value), {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} }),
+		made<number[]>(Vec.made([1, 0] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), { into: (value: number[], at?: Location) => {
+			return value;
+		} }),
+		made<number[]>([
+			97,
+			114,
+			114,
+			97,
+			121
+		], { into: (value: number[], at?: Location) => {
+			return Vec.made(Vec.toVec(value, U8.Clone, void 0, Location.stdAt(stdSite0)), {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} })
+	] satisfies [Result<number[], NulError>, Result<number[], NulError>, Result<number[], NulError>];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Result.Debug(CStr.Debug, NulError.Debug).fmt),
+		Fmt.arg(args13[1], Result.Debug(CStr.Debug, NulError.Debug).fmt),
+		Fmt.arg(args13[2], Result.Debug(CStr.Debug, NulError.Debug).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Result<number[], NulError>] = [made<number[]>(CStr.Clone.clone(owned), { into: (value: number[], at?: Location) => {
+		return CStr.intoBytes(value);
+	} })] satisfies [Result<number[], NulError>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(CStr.Debug, NulError.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [RustString, RustString, RustString] = [
+		defaulted<number[]>(CStr.Default, CStr.Debug),
+		defaulted<number[]>(CStr.Default, CStr.Debug),
+		defaulted<number[]>(CStr.Default, CStr.Debug)
+	] satisfies [RustString, RustString, RustString];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], RustString.Display.fmt),
+		Fmt.arg(args17[1], RustString.Display.fmt),
+		Fmt.arg(args17[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [RustString, RustString] = [cloned<number[]>(owned, CStr.Clone, CStr.Debug), cloned<number[]>(CStr.toOwned(CStr.literal([
+		99,
+		108,
+		0
+	])), CStr.Clone, CStr.Debug)] satisfies [RustString, RustString];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt), Fmt.arg(args19[1], RustString.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const madeOwned: number[] = ownedCopy<number[], number[]>(CStr.literal([
+		111,
+		119,
+		110,
+		101,
+		100,
+		0
+	]), {
+		toOwned: (value: number[]) => {
+			return CStr.toOwned(value);
+		},
+		owned_0: { borrow: (value: number[]) => {
+			return value;
+		} }
+	});
+	let v11!: Arguments;
+	const args21: [number[]] = [madeOwned] satisfies [number[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], CStr.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [RustString, RustString] = [converted<number[]>(CStr.Clone.clone(owned), { from: (value: number[]) => {
+		return CStr.intoBytes(value);
+	} }, Vec.Debug(U8.Debug)), converted<number[]>(CStr.Clone.clone(owned), { from: (value: number[]) => {
+		return value;
+	} }, CStr.Debug)] satisfies [RustString, RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt), Fmt.arg(args23[1], RustString.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [RustString, RustString] = [converted<Rc<number[]>>(CStr.Clone.clone(owned), { from: (value: number[]) => {
+		return Rc.new(CStr.toOwned(value));
+	} }, Rc.Debug(CStr.Debug), dropGlue2), converted<Cow<number[], number[]>>(CStr.Clone.clone(owned), { from: (value: number[]) => {
+		return {
+			tag: "Owned",
+			0: value
+		};
+	} }, Cow.Debug(CStr.Debug, {
+		toOwned: (value: number[]) => {
+			return CStr.toOwned(value);
+		},
+		owned_0: { borrow: (value: number[]) => {
+			return value;
+		} }
+	}, CStr.Debug))] satisfies [RustString, RustString];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Display.fmt), Fmt.arg(args25[1], RustString.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let v14!: Arguments;
+	const args27: [number[]] = [intoBytes<number[]>(CStr.Clone.clone(owned), { into: (value: number[], at?: Location) => {
+		return CStr.intoBytes(value);
+	} })] satisfies [number[]];
+	const args28: Argument[] = [Fmt.arg(args27[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: Arguments;
+	const args29: [RustString] = [tried<RustString, IntoStringError>(CStr.Clone.clone(owned), { tryFrom: (value: number[]) => {
+		return CStr.intoRustString(value);
+	} }, RustString.Debug, IntoStringError.Debug)] satisfies [RustString];
+	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Display.fmt)] satisfies Argument[];
+	v15 = Fmt.compose(["", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let v16!: Arguments;
+	const args31: [RustString] = [tried<RustString, IntoStringError>(Result.unwrapOr(CStr.fromVecWithNul(Vec.made([195, 0] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), CStr.Default.default()), { tryFrom: (value: number[]) => {
+		return CStr.intoRustString(value);
+	} }, RustString.Debug, IntoStringError.Debug)] satisfies [RustString];
+	const args32: Argument[] = [Fmt.arg(args31[0], RustString.Display.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: Arguments;
+	const args33: [RustString, RustString] = [parsed<number[], NulError>("parse", CStr.FromStr, CStr.Debug, NulError.Debug), parsed<number[], NulError>("nu\0l", CStr.FromStr, CStr.Debug, NulError.Debug)] satisfies [RustString, RustString];
+	const args34: Argument[] = [Fmt.arg(args33[0], RustString.Display.fmt), Fmt.arg(args33[1], RustString.Display.fmt)] satisfies Argument[];
+	v17 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let error!: NulError;
+	let patternValue: Result<number[], NulError> = CStr.newOfText("x\0");
+	if (true && !patternValue.ok && (error = patternValue.error, true)) {
+		let v18!: Arguments;
+		const args35: [RustString] = [reported<NulError>(error, { source: (value: NulError) => {
+			return NulError.Error.source(value);
+		} }, NulError.Display, NulError.Debug)] satisfies [RustString];
+		const args36: Argument[] = [Fmt.arg(args35[0], RustString.Display.fmt)] satisfies Argument[];
+		v18 = Fmt.compose(["", "\n"], args36, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v18);
+	}
+	let error2!: IntoStringError;
+	let patternValue2: Result<RustString, IntoStringError> = CStr.intoRustString(CStr.toOwned(CStr.literal([255, 0])));
+	if (true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
+		let v19!: Arguments;
+		const args37: [RustString] = [reported<IntoStringError>(error2, { source: (value: IntoStringError) => {
+			return IntoStringError.Error.source(value);
+		} }, IntoStringError.Display, IntoStringError.Debug)] satisfies [RustString];
+		const args38: Argument[] = [Fmt.arg(args37[0], RustString.Display.fmt)] satisfies Argument[];
+		v19 = Fmt.compose(["", "\n"], args38, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v19);
+	}
+	let error3!: FromBytesWithNulError<number | bigint>;
+	let patternValue3: Result<number[], FromBytesWithNulError<number | bigint>> = Result.mapErr(CStr.fromBytesWithNul([]), (crossed) => {
+		return IntegerCrossing.interiorNul(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		});
+	});
+	if (true && !patternValue3.ok && (error3 = { ...patternValue3.error }, true)) {
+		let v20!: Arguments;
+		const args39: [RustString] = [reported<FromBytesWithNulError<number | bigint>>(error3, { source: (value: FromBytesWithNulError<number | bigint>) => {
+			return FromBytesWithNulError.Error.source(value);
+		} }, FromBytesWithNulError.Display, FromBytesWithNulError.Debug)] satisfies [RustString];
+		const args40: Argument[] = [Fmt.arg(args39[0], RustString.Display.fmt)] satisfies Argument[];
+		v20 = Fmt.compose(["", "\n"], args40, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v20);
+	}
+	let error4!: FromBytesUntilNulError;
+	let patternValue4: Result<number[], FromBytesUntilNulError> = CStr.fromBytesUntilNul([]);
+	if (true && !patternValue4.ok && (error4 = patternValue4.error, true)) {
+		let v21!: Arguments;
+		const args41: [RustString] = [reported<FromBytesUntilNulError>(error4, { source: (value: FromBytesUntilNulError) => {
+			return FromBytesUntilNulError.Error.source(value);
+		} }, FromBytesUntilNulError.Display, FromBytesUntilNulError.Debug)] satisfies [RustString];
+		const args42: Argument[] = [Fmt.arg(args41[0], RustString.Display.fmt)] satisfies Argument[];
+		v21 = Fmt.compose(["", "\n"], args42, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v21);
+	}
+	let error5!: FromVecWithNulError;
+	let patternValue5: Result<number[], FromVecWithNulError> = CStr.fromVecWithNul(Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]);
+	if (true && !patternValue5.ok && (error5 = patternValue5.error, true)) {
+		let v22!: Arguments;
+		const args43: [RustString] = [reported<FromVecWithNulError>(error5, { source: (value: FromVecWithNulError) => {
+			return FromVecWithNulError.Error.source(value);
+		} }, FromVecWithNulError.Display, FromVecWithNulError.Debug)] satisfies [RustString];
+		const args44: Argument[] = [Fmt.arg(args43[0], RustString.Display.fmt)] satisfies Argument[];
+		v22 = Fmt.compose(["", "\n"], args44, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v22);
+	}
+	let error6!: NulError;
+	let patternValue6: Result<number[], NulError> = CStr.newOfText("dyn\0");
+	if (true && !patternValue6.ok && (error6 = patternValue6.error, true)) {
+		const vt = { source: (value: NulError) => {
+			return NulError.Error.source(value);
+		} };
+		const boxed: Dyn<ErrorVtable> = {
+			data: error6,
+			layout: {
+				size: 32,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::ffi::c_str::NulError",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: NulError.Debug,
+				Display: NulError.Display,
+				[Dyn.PLACED]: true
+			}
+		};
+		{
+			let unwound = false;
+			try {
+				let v23!: Arguments;
+				const args45: [Dyn<ErrorVtable>] = [boxed] satisfies [Dyn<ErrorVtable>];
+				const args46: Argument[] = [Fmt.arg(args45[0], (Dyn.Display as {
+					"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+				}).fmt), Fmt.arg(args45[0], (Dyn.Debug as {
+					"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}).fmt)] satisfies Argument[];
+				v23 = Fmt.compose([
+					"",
+					" ",
+					"\n"
+				], args46, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}, {
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v23);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					Dyn.drop(boxed);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					Dyn.drop(boxed);
+				}
+			}
+		}
+	}
+	const vt2 = CStr.Display;
+	const displayed: unknown = {
+		data: CStr.literal([
+			115,
+			104,
+			111,
+			119,
+			110,
+			0
+		]),
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			name: "core::ffi::c_str::Display<'_>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Display: vt2,
+			[Dyn.PLACED]: true
+		}
+	};
+	let v24!: Arguments;
+	const args47: [unknown] = [displayed] satisfies [unknown];
+	const args48: Argument[] = [Fmt.arg(args47[0], RustString.unspecialized(Dyn.Display as {
+		"fmt"(value: unknown, formatter: Formatter): unknown;
+	}).fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	return;
+}
+function indexedAndStepped(): undefined {
+	const text: number[] = CStr.literal([
+		104,
+		101,
+		108,
+		108,
+		111,
+		0
+	]);
+	let v!: Arguments;
+	const args: [number[], number[], number[]] = [
+		CStr.indexFrom(text, RangeFrom.new<number | bigint>(1, Usize.MAX), panicSite13),
+		CStr.indexFrom(text, RangeFrom.new<number | bigint>(4, Usize.MAX), panicSite14),
+		CStr.indexFrom(text, RangeFrom.new<number | bigint>(5, Usize.MAX), panicSite15)
+	] satisfies [number[], number[], number[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], CStr.Debug.fmt),
+		Fmt.arg(args[1], CStr.Debug.fmt),
+		Fmt.arg(args[2], CStr.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const owned: number[] = CStr.toOwned(text);
+	let v2!: Arguments;
+	const args3: [number[], number[]] = [tail<number[]>(text, 2, CStr.IndexFrom), tail<number[]>(owned, 5, CStr.IndexFrom)] satisfies [number[], number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], CStr.Debug.fmt), Fmt.arg(args3[1], CStr.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number[]] = [CStr.indexFrom(owned, RangeFrom.new<number | bigint>(3, Usize.MAX), panicSite16)] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], CStr.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let bytes: CStrBytes = CStr.bytes(CStr.literal([
+		97,
+		98,
+		255,
+		0
+	]));
+	let v4!: Arguments;
+	const args7: [[number | bigint, Option<number | bigint>], number | bigint] = [IntegerCrossing.pair(Iter.sizeHint(bytes), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}, (crossed2) => {
+		return Option.map(crossed2, (crossed3) => {
+			return IntegerCrossing.wideHybrid(crossed3);
+		});
+	}), IntegerCrossing.wideHybrid(Iter.count(CStr.cloneBytes().clone(bytes), void 0, panicSite17))] satisfies [[number | bigint, Option<number | bigint>], number | bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Option<number>, [number | bigint, Option<number | bigint>]] = [Iter.next(bytes), IntegerCrossing.pair(Iter.sizeHint(bytes), (crossed4) => {
+		return IntegerCrossing.wideHybrid(crossed4);
+	}, (crossed5) => {
+		return Option.map(crossed5, (crossed6) => {
+			return IntegerCrossing.wideHybrid(crossed6);
+		});
+	})] satisfies [Option<number>, [number | bigint, Option<number | bigint>]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args9[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const rest: number[] = Iter.collectVec(CStr.cloneBytes().clone(bytes), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [Option<number>, Option<number>, Option<number>, number[]] = [
+		Iter.next(bytes),
+		Iter.next(bytes),
+		Iter.next(bytes),
+		rest
+	] satisfies [Option<number>, Option<number>, Option<number>, number[]];
+	const args12: Argument[] = [
+		Fmt.arg(args11[3], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args11[0], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args11[1], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args11[2], Option.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [Option<number>, [number | bigint, Option<number | bigint>], number | bigint] = [
+		Iter.next(bytes),
+		IntegerCrossing.pair(Iter.sizeHint(bytes), (crossed7) => {
+			return IntegerCrossing.wideHybrid(crossed7);
+		}, (crossed8) => {
+			return Option.map(crossed8, (crossed9) => {
+				return IntegerCrossing.wideHybrid(crossed9);
+			});
+		}),
+		IntegerCrossing.wideHybrid(Iter.count(bytes, void 0, panicSite18))
+	] satisfies [Option<number>, [number | bigint, Option<number | bigint>], number | bigint];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args13[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+		Fmt.arg(args13[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(CStr.bytes(CStr.literal([0]))), (crossed10) => {
+		return IntegerCrossing.wideHybrid(crossed10);
+	}, (crossed11) => {
+		return Option.map(crossed11, (crossed12) => {
+			return IntegerCrossing.wideHybrid(crossed12);
+		});
+	})] satisfies [[number | bigint, Option<number | bigint>]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: RustString;
+	let v10!: Arguments;
+	const args17: [CStrBytes] = [CStr.bytes(CStr.literal([120, 0]))] satisfies [CStrBytes];
+	const args18: Argument[] = [Fmt.arg(args17[0], IterDebug.cStrBytes.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", ""], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v9 = RustString.format(v10);
+	const debug: RustString = v9;
+	let v11!: Arguments;
+	const args19: [boolean, string] = [Str.startsWith(debug.text, "Bytes { ptr: 0x"), Option.unwrapOr(Iter.nth(Str.split(debug.text, "phantom: ", "str"), IntegerCrossing.narrowHybrid(1)), "")] satisfies [boolean, string];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt), Fmt.arg(args19[1], Str.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const mapped: RustString = RustString.collectChars(Iter.map(CStr.bytes(CStr.literal([
+		109,
+		97,
+		112,
+		0
+	])), pointed$[crate]_45968));
+	let v12!: Arguments;
+	const args21: [RustString, RustString] = [stepped<CStrBytes>(CStr.bytes(CStr.literal([
+		115,
+		116,
+		101,
+		112,
+		115,
+		0
+	])), {
+		next: (iterator: CStrBytes) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: CStrBytes) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+				return IntegerCrossing.wideHybrid(crossed13);
+			}, (crossed14) => {
+				return Option.map(crossed14, (crossed15) => {
+					return IntegerCrossing.wideHybrid(crossed15);
+				});
+			});
+		}
+	}, CStr.cloneBytes(), IterDebug.cStrBytes), mapped] satisfies [RustString, RustString];
+	const args22: Argument[] = [Fmt.arg(args21[1], RustString.Display.fmt), Fmt.arg(args21[0], RustString.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args23: [RustString] = [stepped<CStrBytes>(CStr.bytes(owned), {
+		next: (iterator: CStrBytes) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: CStrBytes) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+				return IntegerCrossing.wideHybrid(crossed16);
+			}, (crossed17) => {
+				return Option.map(crossed17, (crossed18) => {
+					return IntegerCrossing.wideHybrid(crossed18);
+				});
+			});
+		}
+	}, CStr.cloneBytes(), IterDebug.cStrBytes)] satisfies [RustString];
+	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}
+export function main(): undefined {
+	madeOfText();
+	takenApart();
+	readAsText();
+	madeOfBytes();
+	held();
+	compared();
+	throughBounds();
+	indexedAndStepped();
+	return;
+}
+export function panicCaseIndexPastNul(): undefined {
+	const text: number[] = CStr.literal([
+		97,
+		98,
+		0
+	]);
+	const start: number | bigint = Usize.add(IntegerCrossing.wideHybrid(CStr.countBytes(text)), 1, panicSite19);
+	let v!: Arguments;
+	const args: [number[]] = [CStr.indexFrom(text, RangeFrom.new<number | bigint>(start, Usize.MAX), panicSite20)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], CStr.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseIndexPastNulThroughBound(): undefined {
+	const text: number[] = CStr.literal([
+		97,
+		98,
+		0
+	]);
+	const start: number | bigint = Usize.add(IntegerCrossing.wideHybrid(CStr.countBytes(text)), 1, panicSite21);
+	let v!: Arguments;
+	const args: [number[]] = [tail<number[]>(text, start, CStr.IndexFrom)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], CStr.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseInteriorNul(): undefined {
+	const made2: Result<number[], NulError> = CStr.newOfText("in\0side");
+	let v!: Arguments;
+	const args: [number[]] = [Result.unwrap(made2, NulError.Debug, panicSite22)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], CStr.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseNotNulTerminated(): undefined {
+	const made2: Result<number[], FromBytesWithNulError<number | bigint>> = Result.mapErr(CStr.fromBytesWithNul([
+		111,
+		112,
+		101,
+		110
+	]), (crossed) => {
+		return IntegerCrossing.interiorNul(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		});
+	});
+	let v!: Arguments;
+	const result: Result<number[], FromBytesWithNulError<number | bigint>> = made2;
+	const args: [number[]] = [Result.expect(result.ok ? ok((result as {
+		readonly value: number[];
+	}).value) : err({ ...(result as {
+		readonly error: FromBytesWithNulError<number | bigint>;
+	}).error }), "a C string", FromBytesWithNulError.Debug, panicSite23)] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], CStr.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+const pointed$[crate]_43046: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+}["call"] = (argument0_: number): Option<number> => {
+	return ((value: number): Option<number> => {
+		return value === 0 ? null : value;
+	})(argument0_);
+};
+Island.registerValue("[crate]:43046", pointed$[crate]_43046);
+const pointed$[crate]_45968: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): string;
+}["call"] = (argument0_: number): string => {
+	return Char.fromU8(argument0_);
+};
+Island.registerValue("[crate]:45968", pointed$[crate]_45968);

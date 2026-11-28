@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Char, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, Discriminant, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, Discriminant, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/heap_order.rs", 58, 17);
 const panicSite1 = Location.at("fixtures/src/heap_order.rs", 59, 28);
@@ -50,10 +50,7 @@ export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
 export function eq(self: Loud, other: Loud): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
@@ -91,7 +88,7 @@ export function le(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.le(U32.PartialOrd, self[0], other[0]);
+	return self[0] <= other[0];
 }
 export function cmp(self: Loud, other: Loud): OrderingType {
 	let v!: Arguments;
@@ -133,10 +130,7 @@ export function fmt2(self: Tagged, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Tagged", [self[0], self[1]], [U32.Debug, Char.Debug]);
 }
 export function eq2(self: Tagged, other: Tagged): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
 	return some(cmp2(self, other));
@@ -148,7 +142,7 @@ function tagged(): Tagged[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, 12), (index: number): Tagged => {
 		return {
 			0: U32.rem(index, 3, panicSite0),
-			1: Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0), panicSite1))
+			1: Char.fromU8(U8.add(97, Result.unwrapOr(U8.tryCast(index, "u32"), 0), panicSite1))
 		} satisfies Tagged;
 	}), void 0, {
 		size: 8,
@@ -304,10 +298,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	BinaryHeap.retain(heap2, (value: number): boolean => {
-		return {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(U32.rem(value, 2, panicSite2), 0);
+		return U32.rem(value, 2, panicSite2) === 0;
 	});
 	let v6!: Arguments;
 	const args11: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
@@ -614,20 +605,14 @@ type Counted = {
 	budget: Rc<Cell<number>>;
 };
 export function eq3(self: Counted, other: Counted): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.value, other.value);
+	return self.value === other.value;
 }
 export function partialCmp3(self: Counted, other: Counted): Option<OrderingType> {
 	return some(cmp3(self, other));
 }
 export function cmp3(self: Counted, other: Counted): OrderingType {
 	const left: number = Cell.get(self.budget.value);
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(left, 0)) {
+	if (left === 0) {
 		panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite3);
 	}
 	Cell.set(self.budget.value, U32.sub(left, 1, panicSite4));

@@ -13,8 +13,11 @@ function dropGlue0<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 		failure = continued(failure, error);
 	}
 	try {
-		if (drop0 !== void 0) {
-			drop0(value[0]);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error2) {
 		failure = continued(failure, error2);
@@ -26,15 +29,20 @@ function dropGlue0<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 function dropGlue1(value: Guard<number>): void {
 	drop(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue2<T>(value: Holder<T>, drop0?: (value: T) => void): void {
+function dropGlue3<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
-		dropGlue1(value.fixed);
+		drop(value, value[Destructor.RECORDS][0], drop0);
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue0(value.own, drop0);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -42,18 +50,34 @@ function dropGlue2<T>(value: Holder<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue3(value: Noisy): void {
+function dropGlue2<T>(value: Holder<T>, drop0?: (value: T) => void): void {
+	let failure2!: unknown;
+	try {
+		dropGlue1(value.fixed);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue3(value.own, drop0);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue4(value: Noisy): void {
 	drop_4(value);
 }
-function dropGlue4(value: Range<Noisy>): void {
+function dropGlue5(value: Range<Noisy>): void {
 	let failure!: unknown;
 	try {
-		dropGlue3(value.start);
+		dropGlue4(value.start);
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue3(value.end);
+		dropGlue4(value.end);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -61,24 +85,24 @@ function dropGlue4(value: Range<Noisy>): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue5(value: Guard<number>): void {
+function dropGlue6(value: Guard<number>): void {
 	drop(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue6(value: Guard<string>): void {
+function dropGlue7(value: Guard<string>): void {
 	drop(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue7(value: Guard<number>): void {
+function dropGlue8(value: Guard<number>): void {
 	drop(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue8(value: Guard<number>[]): void {
+function dropGlue9(value: Guard<number>[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue7(element);
+		dropGlue8(element);
 	});
 }
-function dropGlue10(value: Guard<RustString>): void {
+function dropGlue11(value: Guard<RustString>): void {
 	drop(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue9(value: Holder<RustString>): void {
+function dropGlue10(value: Holder<RustString>): void {
 	let failure!: unknown;
 	try {
 		dropGlue1(value.fixed);
@@ -86,7 +110,7 @@ function dropGlue9(value: Holder<RustString>): void {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue10(value.own);
+		dropGlue11(value.own);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -94,13 +118,13 @@ function dropGlue9(value: Holder<RustString>): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue11(value: Slot<number>): void {
+function dropGlue12(value: Slot<number>): void {
 	drop_3(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue12(value: Slot<number[]>): void {
+function dropGlue13(value: Slot<number[]>): void {
 	drop_3(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue13(value: Pair<string, number>): void {
+function dropGlue14(value: Pair<string, number>): void {
 	drop_2(value, value[Destructor.RECORDS][0], value[Destructor.RECORDS][1], value[Destructor.RECORDS][2]);
 }
 export type Guard<T> = {
@@ -489,12 +513,12 @@ function reversed(wrapped: Reverse<Noisy>): number {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue3(inner);
+						dropGlue4(inner);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue3(inner);
+						dropGlue4(inner);
 					}
 				}
 			}
@@ -502,14 +526,14 @@ function reversed(wrapped: Reverse<Noisy>): number {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (!moved) {
-					dropGlue3(wrapped[0]);
+					dropGlue4(wrapped[0]);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (!moved) {
-					dropGlue3(wrapped[0]);
+					dropGlue4(wrapped[0]);
 				}
 			}
 		}
@@ -531,12 +555,12 @@ function destructured(wrapped: Reverse<Noisy>): number {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue3(inner);
+						dropGlue4(inner);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue3(inner);
+						dropGlue4(inner);
 					}
 				}
 			}
@@ -544,14 +568,14 @@ function destructured(wrapped: Reverse<Noisy>): number {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (!moved) {
-					dropGlue3(wrapped[0]);
+					dropGlue4(wrapped[0]);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (!moved) {
-					dropGlue3(wrapped[0]);
+					dropGlue4(wrapped[0]);
 				}
 			}
 		}
@@ -572,12 +596,12 @@ function rangeStart(range: Range<Noisy>): number {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue3(start);
+						dropGlue4(start);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue3(start);
+						dropGlue4(start);
 					}
 				}
 			}
@@ -586,9 +610,9 @@ function rangeStart(range: Range<Noisy>): number {
 			unwinding(thrown2, () => {
 				{
 					if (!moved) {
-						dropGlue3(range.start);
+						dropGlue4(range.start);
 					}
-					dropGlue3(range.end);
+					dropGlue4(range.end);
 				}
 			});
 			throw thrown2;
@@ -596,9 +620,9 @@ function rangeStart(range: Range<Noisy>): number {
 			if (!unwound2) {
 				{
 					if (!moved) {
-						dropGlue3(range.start);
+						dropGlue4(range.start);
 					}
-					dropGlue3(range.end);
+					dropGlue4(range.end);
 				}
 			}
 		}
@@ -623,29 +647,29 @@ export function main(): undefined {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue5(_second);
+						dropGlue6(_second);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue5(_second);
+						dropGlue6(_second);
 					}
 				}
 			}
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
-				dropGlue6(_first);
+				dropGlue7(_first);
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
-				dropGlue6(_first);
+				dropGlue7(_first);
 			}
 		}
 	}
 	genericGuard<string>("x", Char.Display);
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_61057), dropGlue7, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_88216), dropGlue8, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -659,14 +683,14 @@ export function main(): undefined {
 		let unwound8 = false;
 		try {
 			live = false;
-			dropGlue8(guards);
+			dropGlue9(guards);
 			const holder: Holder<RustString> = genericHolder<RustString>(RustString.from("own"), RustString.Display, RustString.Clone);
 			let live2 = true;
 			{
 				let unwound7 = false;
 				try {
 					live2 = false;
-					dropGlue9(holder);
+					dropGlue10(holder);
 					const _pair: Pair<string, number> = {
 						first: "one",
 						second: 2,
@@ -704,24 +728,24 @@ export function main(): undefined {
 										try {} catch (thrown3) {
 											unwound3 = true;
 											unwinding(thrown3, () => {
-												dropGlue11(_empty);
+												dropGlue12(_empty);
 											});
 											throw thrown3;
 										} finally {
 											if (!unwound3) {
-												dropGlue11(_empty);
+												dropGlue12(_empty);
 											}
 										}
 									}
 								} catch (thrown4) {
 									unwound4 = true;
 									unwinding(thrown4, () => {
-										dropGlue12(_full);
+										dropGlue13(_full);
 									});
 									throw thrown4;
 								} finally {
 									if (!unwound4) {
-										dropGlue12(_full);
+										dropGlue13(_full);
 									}
 								}
 							}
@@ -768,14 +792,14 @@ export function main(): undefined {
 									unwound5 = true;
 									unwinding(thrown5, () => {
 										if (live3) {
-											dropGlue3(held);
+											dropGlue4(held);
 										}
 									});
 									throw thrown5;
 								} finally {
 									if (!unwound5) {
 										if (live3) {
-											dropGlue3(held);
+											dropGlue4(held);
 										}
 									}
 								}
@@ -799,12 +823,12 @@ export function main(): undefined {
 						} catch (thrown6) {
 							unwound6 = true;
 							unwinding(thrown6, () => {
-								dropGlue13(_pair);
+								dropGlue14(_pair);
 							});
 							throw thrown6;
 						} finally {
 							if (!unwound6) {
-								dropGlue13(_pair);
+								dropGlue14(_pair);
 							}
 						}
 					}
@@ -812,14 +836,14 @@ export function main(): undefined {
 					unwound7 = true;
 					unwinding(thrown7, () => {
 						if (live2) {
-							dropGlue9(holder);
+							dropGlue10(holder);
 						}
 					});
 					throw thrown7;
 				} finally {
 					if (!unwound7) {
 						if (live2) {
-							dropGlue9(holder);
+							dropGlue10(holder);
 						}
 					}
 				}
@@ -828,14 +852,14 @@ export function main(): undefined {
 			unwound8 = true;
 			unwinding(thrown8, () => {
 				if (live) {
-					dropGlue8(guards);
+					dropGlue9(guards);
 				}
 			});
 			throw thrown8;
 		} finally {
 			if (!unwound8) {
 				if (live) {
-					dropGlue8(guards);
+					dropGlue9(guards);
 				}
 			}
 		}
@@ -844,7 +868,7 @@ export function main(): undefined {
 export const impl1 = { describe: (arg0: number, caller0?: Location) => {
 	return describe(arg0);
 } };
-const pointed$[crate]_61057: {
+const pointed$[crate]_88216: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -852,4 +876,4 @@ const pointed$[crate]_61057: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:61057", pointed$[crate]_61057);
+Island.registerValue("[crate]:88216", pointed$[crate]_88216);

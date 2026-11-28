@@ -2,57 +2,60 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, Dyn, Closure, format, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, Closure, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher, SortLayout } from "@rydshift/mirror";
 import { heldByBounded, copiedThroughGenericCode } from "./program_values/bounded.ts";
+import { madeAndConverted } from "./program_values/conversions.ts";
 import { boundByCrateTraits, boundByOperators } from "./program_values/described.ts";
 import { heldInEntries, heldInGuards, drop, callOnce as callOnce2, call as call2 } from "./program_values/guards.ts";
 import { heldInRangesAndReaders, heldInWriters } from "./program_values/io.ts";
+import { nestedInOtherTypes } from "./program_values/nested.ts";
+import { madeIntoObjects } from "./program_values/objects.ts";
 import type { Loud } from "./program_values/guards.ts";
-const panicSite0 = Location.at("tooling/testground/src/program_values.rs", 55, 14);
+const panicSite0 = Location.at("tooling/testground/src/program_values.rs", 63, 14);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("tooling/testground/src/program_values.rs", 55, 5);
-const panicSite2 = Location.at("tooling/testground/src/program_values.rs", 59, 17);
+const panicSite1 = Location.at("tooling/testground/src/program_values.rs", 63, 5);
+const panicSite2 = Location.at("tooling/testground/src/program_values.rs", 67, 17);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite3 = Location.at("tooling/testground/src/program_values.rs", 60, 5);
-const panicSite4 = Location.at("tooling/testground/src/program_values.rs", 76, 42);
-const panicSite5 = Location.at("tooling/testground/src/program_values.rs", 80, 31);
-const panicSite6 = Location.at("tooling/testground/src/program_values.rs", 85, 28);
-const panicSite7 = Location.at("tooling/testground/src/program_values.rs", 85, 22);
-const panicSite8 = Location.at("tooling/testground/src/program_values.rs", 85, 54);
-const panicSite9 = Location.at("tooling/testground/src/program_values.rs", 89, 10);
-const panicSite10 = Location.at("tooling/testground/src/program_values.rs", 89, 5);
-const panicSite11 = Location.at("tooling/testground/src/program_values.rs", 155, 6);
-const panicSite12 = Location.at("tooling/testground/src/program_values.rs", 159, 19);
-const panicSite13 = Location.at("tooling/testground/src/program_values.rs", 159, 5);
-const panicSite14 = Location.at("tooling/testground/src/program_values.rs", 164, 32);
-const panicSite15 = Location.at("tooling/testground/src/program_values.rs", 165, 40);
-const panicSite16 = Location.at("tooling/testground/src/program_values.rs", 174, 42);
-const panicSite17 = Location.at("tooling/testground/src/program_values.rs", 180, 52);
-const panicSite18 = Location.at("tooling/testground/src/program_values.rs", 181, 50);
-const panicSite19 = Location.at("tooling/testground/src/program_values.rs", 185, 11);
-const panicSite20 = Location.at("tooling/testground/src/program_values.rs", 186, 36);
-const panicSite21 = Location.at("tooling/testground/src/program_values.rs", 190, 5);
+const panicSite3 = Location.at("tooling/testground/src/program_values.rs", 68, 5);
+const panicSite4 = Location.at("tooling/testground/src/program_values.rs", 84, 42);
+const panicSite5 = Location.at("tooling/testground/src/program_values.rs", 88, 31);
+const panicSite6 = Location.at("tooling/testground/src/program_values.rs", 93, 28);
+const panicSite7 = Location.at("tooling/testground/src/program_values.rs", 93, 22);
+const panicSite8 = Location.at("tooling/testground/src/program_values.rs", 93, 54);
+const panicSite9 = Location.at("tooling/testground/src/program_values.rs", 97, 10);
+const panicSite10 = Location.at("tooling/testground/src/program_values.rs", 97, 5);
+const panicSite11 = Location.at("tooling/testground/src/program_values.rs", 163, 6);
+const panicSite12 = Location.at("tooling/testground/src/program_values.rs", 167, 19);
+const panicSite13 = Location.at("tooling/testground/src/program_values.rs", 167, 5);
+const panicSite14 = Location.at("tooling/testground/src/program_values.rs", 172, 32);
+const panicSite15 = Location.at("tooling/testground/src/program_values.rs", 173, 40);
+const panicSite16 = Location.at("tooling/testground/src/program_values.rs", 182, 42);
+const panicSite17 = Location.at("tooling/testground/src/program_values.rs", 188, 52);
+const panicSite18 = Location.at("tooling/testground/src/program_values.rs", 189, 50);
+const panicSite19 = Location.at("tooling/testground/src/program_values.rs", 193, 11);
+const panicSite20 = Location.at("tooling/testground/src/program_values.rs", 194, 36);
+const panicSite21 = Location.at("tooling/testground/src/program_values.rs", 198, 5);
 const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite22 = Location.at("tooling/testground/src/program_values.rs", 245, 19);
-const panicSite23 = Location.at("tooling/testground/src/program_values.rs", 257, 37);
-const panicSite24 = Location.at("tooling/testground/src/program_values.rs", 305, 5);
-const panicSite25 = Location.at("tooling/testground/src/program_values.rs", 309, 5);
-const panicSite26 = Location.at("tooling/testground/src/program_values.rs", 313, 12);
-const panicSite27 = Location.at("tooling/testground/src/program_values.rs", 313, 5);
-const panicSite28 = Location.at("tooling/testground/src/program_values.rs", 318, 21);
-const panicSite29 = Location.at("tooling/testground/src/program_values.rs", 324, 45);
-const panicSite30 = Location.at("tooling/testground/src/program_values.rs", 328, 44);
-const panicSite31 = Location.at("tooling/testground/src/program_values.rs", 336, 32);
-const panicSite32 = Location.at("tooling/testground/src/program_values.rs", 343, 47);
-const panicSite33 = Location.at("tooling/testground/src/program_values.rs", 347, 21);
-const panicSite34 = Location.at("tooling/testground/src/program_values.rs", 355, 21);
-const panicSite35 = Location.at("tooling/testground/src/program_values.rs", 356, 6);
-const panicSite36 = Location.at("tooling/testground/src/program_values.rs", 356, 33);
-const panicSite37 = Location.at("tooling/testground/src/program_values.rs", 368, 29);
-const panicSite38 = Location.at("tooling/testground/src/program_values.rs", 372, 29);
-const panicSite39 = Location.at("tooling/testground/src/program_values.rs", 384, 5);
-const panicSite40 = Location.at("tooling/testground/src/program_values.rs", 396, 56);
+const panicSite22 = Location.at("tooling/testground/src/program_values.rs", 253, 19);
+const panicSite23 = Location.at("tooling/testground/src/program_values.rs", 265, 37);
+const panicSite24 = Location.at("tooling/testground/src/program_values.rs", 313, 5);
+const panicSite25 = Location.at("tooling/testground/src/program_values.rs", 317, 5);
+const panicSite26 = Location.at("tooling/testground/src/program_values.rs", 321, 12);
+const panicSite27 = Location.at("tooling/testground/src/program_values.rs", 321, 5);
+const panicSite28 = Location.at("tooling/testground/src/program_values.rs", 326, 21);
+const panicSite29 = Location.at("tooling/testground/src/program_values.rs", 332, 45);
+const panicSite30 = Location.at("tooling/testground/src/program_values.rs", 336, 44);
+const panicSite31 = Location.at("tooling/testground/src/program_values.rs", 344, 32);
+const panicSite32 = Location.at("tooling/testground/src/program_values.rs", 351, 47);
+const panicSite33 = Location.at("tooling/testground/src/program_values.rs", 355, 21);
+const panicSite34 = Location.at("tooling/testground/src/program_values.rs", 363, 21);
+const panicSite35 = Location.at("tooling/testground/src/program_values.rs", 364, 6);
+const panicSite36 = Location.at("tooling/testground/src/program_values.rs", 364, 33);
+const panicSite37 = Location.at("tooling/testground/src/program_values.rs", 376, 29);
+const panicSite38 = Location.at("tooling/testground/src/program_values.rs", 380, 29);
+const panicSite39 = Location.at("tooling/testground/src/program_values.rs", 392, 5);
+const panicSite40 = Location.at("tooling/testground/src/program_values.rs", 404, 56);
 function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -62,8 +65,11 @@ function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 }
 function dropGlue1<F>(value: Option<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as F);
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -75,31 +81,60 @@ function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
 	});
 }
 function dropGlue3<F>(value: [F, number], drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
-function dropGlue4<F>(value: Holder<F>, drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value.step);
-	}
-}
-function dropGlue6<F>(value: Option<Chain<F>>, drop0?: (value: F) => void): void {
+function dropGlue4<F>(value: Option<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
-		dropGlue5(value, drop0);
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
 	}
 }
-function dropGlue5<F>(value: Chain<F>, drop0?: (value: F) => void): void {
+function dropGlue5<F>(value: Holder<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = value.step;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue6<F>(value: Option<F>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as F;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue8<F>(value: Option<Chain<F>>, drop0?: (value: F) => void): void {
+	if (value !== null) {
+		dropGlue7(value, drop0);
+	}
+}
+function dropGlue7<F>(value: Chain<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.step);
+		{
+			const dropped = value.step;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue6(value.rest, drop0);
+		dropGlue8(value.rest, drop0);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -107,62 +142,78 @@ function dropGlue5<F>(value: Chain<F>, drop0?: (value: F) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue7<F>(value: Rc<F>, drop0?: (value: F) => void): void {
+function dropGlue9<F>(value: Rc<F>, drop0?: (value: F) => void): void {
 	if (Dyn.isWrappedRc(value)) {
 		Dyn.dropWrappedRc(value);
 	} else if (Rc.drop(value)) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
-function dropGlue9<F>(value: PoisonError<MutexGuard<F>>, drop0?: (value: F) => void): void {
+function dropGlue11<F>(value: PoisonError<MutexGuard<F>>, drop0?: (value: F) => void): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue8<F>(value: Result<MutexGuard<F>, PoisonError<MutexGuard<F>>>, drop0?: (value: F) => void): void {
+function dropGlue10<F>(value: Result<MutexGuard<F>, PoisonError<MutexGuard<F>>>, drop0?: (value: F) => void): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
-		dropGlue9(value.error, drop0);
+		dropGlue11(value.error, drop0);
 	}
 }
-function dropGlue10<F>(value: VecDeque<F>, drop0?: (value: F) => void): void {
+function dropGlue12<F>(value: VecDeque<F>, drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue11<F>(value: BTreeMap<number, F>, drop0?: (value: F) => void): void {
+function dropGlue13<F>(value: BTreeMap<number, F>, drop0?: (value: F) => void): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
-		if (drop0 !== void 0) {
-			drop0(entry[1]);
+		{
+			const dropped = entry[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	});
 }
-function dropGlue12<F>(value: Result<F, number>, drop0?: (value: F) => void): void {
+function dropGlue14<F>(value: Result<F, number>, drop0?: (value: F) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} else {}
 }
-function dropGlue13<F>(value: BinaryHeap<F>, drop0?: (value: F) => void): void {
+function dropGlue15<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue14(value: Rc<Adder>): void {
+function dropGlue16<F>(value: BinaryHeap<F>, drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue17(value: Rc<Adder>): void {
 	Rc.drop(value);
 }
-function dropGlue15(value: Option<Rc<Adder>>): void {
+function dropGlue18(value: Option<Rc<Adder>>): void {
 	if (value !== null) {
-		dropGlue14(value);
+		dropGlue17(value);
 	}
 }
-function dropGlue16(value: Loud): void {
+function dropGlue19(value: Loud): void {
 	drop(value);
 }
 export type Adder = {
@@ -541,8 +592,11 @@ function appliedPaired<F extends {
 			unwound4 = true;
 			unwinding(thrown4, () => {
 				if (!moved) {
-					if (drop0 !== void 0) {
-						drop0(paired[0]);
+					{
+						const dropped2 = paired[0];
+						if (drop0 !== void 0) {
+							drop0(dropped2);
+						}
 					}
 				}
 			});
@@ -550,8 +604,11 @@ function appliedPaired<F extends {
 		} finally {
 			if (!unwound4) {
 				if (!moved) {
-					if (drop0 !== void 0) {
-						drop0(paired[0]);
+					{
+						const dropped2 = paired[0];
+						if (drop0 !== void 0) {
+							drop0(dropped2);
+						}
 					}
 				}
 			}
@@ -782,14 +839,14 @@ function heldInside<F extends {
 							unwound = true;
 							unwinding(thrown, () => {
 								if (live3) {
-									dropGlue1(held2, drop0);
+									dropGlue4(held2, drop0);
 								}
 							});
 							throw thrown;
 						} finally {
 							if (!unwound) {
 								if (live3) {
-									dropGlue1(held2, drop0);
+									dropGlue4(held2, drop0);
 								}
 							}
 						}
@@ -982,14 +1039,14 @@ function appliedHeld<F extends {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue4(holder, drop0);
+					dropGlue5(holder, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue4(holder, drop0);
+					dropGlue5(holder, drop0);
 				}
 			}
 		}
@@ -1073,14 +1130,14 @@ function reordered<F extends {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live2) {
-							dropGlue1(held2, drop0);
+							dropGlue6(held2, drop0);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live2) {
-							dropGlue1(held2, drop0);
+							dropGlue6(held2, drop0);
 						}
 					}
 				}
@@ -1090,14 +1147,14 @@ function reordered<F extends {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live) {
-					dropGlue1(last, drop0);
+					dropGlue6(last, drop0);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live) {
-					dropGlue1(last, drop0);
+					dropGlue6(last, drop0);
 				}
 			}
 		}
@@ -1707,14 +1764,14 @@ function chainGivenBack<F extends {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue5(chain, drop0);
+					dropGlue7(chain, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue5(chain, drop0);
+					dropGlue7(chain, drop0);
 				}
 			}
 		}
@@ -1722,11 +1779,11 @@ function chainGivenBack<F extends {
 }
 function labelled<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(labels: Labels, step: F, drop0?: (value: F) => void): string {
+}["call"]>(labels: Labels, step: F, drop0?: (value: F) => void): RustString {
 	{
 		let unwound = false;
 		try {
-			let v!: string;
+			let v!: RustString;
 			let v2!: Arguments;
 			const args: [number] = [step(0, panicSite23, Location.stdAt(stdSite0))] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -1741,24 +1798,24 @@ function labelled<F extends {
 				precision: null,
 				debugHex: null
 			}]);
-			v = format(v2);
-			let written: string = v;
+			v = RustString.format(v2);
+			let written: RustString = v;
 			let next: Option<Labels> = some(labels);
 			loop: while (true) {
 				let label!: Labels;
 				if (true && next !== null && (label = next, true)) {
-					const string_: Ref<string> = ref(() => {
+					const string_: Ref<RustString> = ref(() => {
 						return written;
-					}, (value: string) => {
+					}, (value: RustString) => {
 						written = value;
 					});
-					string_.v = Str.push(string_.v, " ");
-					const string_2: Ref<string> = ref(() => {
+					string_.v = RustString.push(string_.v, " ");
+					const string_2: Ref<RustString> = ref(() => {
 						return written;
-					}, (value2: string) => {
+					}, (value2: RustString) => {
 						written = value2;
 					});
-					string_2.v = Str.pushStr(string_2.v, label.label);
+					string_2.v = RustString.pushStr(string_2.v, label.label);
 					next = Option.asDeref(label.rest);
 				} else {
 					break loop;
@@ -2015,8 +2072,8 @@ export function heldInChains(): undefined {
 	const callable7 = Closure.callable((argument0: number) => {
 		return call(held8, [argument0]);
 	}, held8);
-	const args5: [string] = [(((labelled as unknown) as (handed0: unknown, handed1: unknown) => unknown)(labels, callable7) as unknown) as string] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	const args5: [RustString] = [(((labelled as unknown) as (handed0: unknown, handed1: unknown) => unknown)(labels, callable7) as unknown) as RustString] satisfies [RustString];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -2071,12 +2128,12 @@ function appliedShared<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue7(shared, drop0);
+				dropGlue9(shared, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue7(shared, drop0);
+				dropGlue9(shared, drop0);
 			}
 		}
 	}
@@ -2161,7 +2218,7 @@ function appliedLocked<F extends {
 							MutexGuard.drop(temporary.value);
 						}
 					} else {
-						dropGlue8(temporary, drop0);
+						dropGlue10(temporary, drop0);
 					}
 				}
 			});
@@ -2174,7 +2231,7 @@ function appliedLocked<F extends {
 							MutexGuard.drop(temporary.value);
 						}
 					} else {
-						dropGlue8(temporary, drop0);
+						dropGlue10(temporary, drop0);
 					}
 				}
 			}
@@ -2197,14 +2254,14 @@ function appliedQueue<F extends {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue10(steps, drop0);
+					dropGlue12(steps, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue10(steps, drop0);
+					dropGlue12(steps, drop0);
 				}
 			}
 		}
@@ -2245,14 +2302,14 @@ function appliedInOrder<F extends {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue11(steps, drop0);
+					dropGlue13(steps, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue11(steps, drop0);
+					dropGlue13(steps, drop0);
 				}
 			}
 		}
@@ -2301,14 +2358,14 @@ function appliedResult<F extends {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live2) {
-							dropGlue12(held2, drop0);
+							dropGlue14(held2, drop0);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live2) {
-							dropGlue12(held2, drop0);
+							dropGlue14(held2, drop0);
 						}
 					}
 				}
@@ -2318,14 +2375,14 @@ function appliedResult<F extends {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live) {
-					dropGlue12(step, drop0);
+					dropGlue14(step, drop0);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live) {
-					dropGlue12(step, drop0);
+					dropGlue14(step, drop0);
 				}
 			}
 		}
@@ -2403,8 +2460,8 @@ function shown<F extends {
 	"fmt"(value: F, formatter: Formatter): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: F) => void): string {
-	let v!: string;
+}, drop0?: (value: F) => void): RustString {
+	let v!: RustString;
 	let v2!: Arguments;
 	const args: [F] = [step] satisfies [F];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
@@ -2419,7 +2476,7 @@ function shown<F extends {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 function unique<F extends {
@@ -2444,14 +2501,14 @@ function unique<F extends {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue0(steps, drop0);
+					dropGlue15(steps, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue0(steps, drop0);
+					dropGlue15(steps, drop0);
 				}
 			}
 		}
@@ -2500,12 +2557,12 @@ function largest<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue13(steps, drop0);
+				dropGlue16(steps, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue13(steps, drop0);
+				dropGlue16(steps, drop0);
 			}
 		}
 	}
@@ -3323,7 +3380,7 @@ export function heldInStdContainers(): undefined {
 							return call(held28, [argument0]);
 						}, held28);
 						return callable15;
-					}, ["clone"]) as never) as unknown) as [number, Adder];
+					}, { clone: "held" }, {}, {}) as never) as unknown) as [number, Adder];
 					let sum!: number;
 					let copy!: Adder;
 					const patternValue4 = [given12[0], Closure.heldBy(given12[1]) as Adder] as [number, Adder];
@@ -3362,14 +3419,14 @@ export function heldInStdContainers(): undefined {
 					const callable16 = Closure.callable((argument0: number) => {
 						return call(held29, [argument0]);
 					}, held29);
-					const args27: [string] = [(((shown as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable16, Closure.heldRecord(impl1, (value2: unknown) => {
+					const args27: [RustString] = [(((shown as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable16, Closure.heldRecord(impl1, (value2: unknown) => {
 						const held30: Adder = value2 as Adder;
 						const callable17 = Closure.callable((argument0: number) => {
 							return call(held30, [argument0]);
 						}, held30);
 						return callable17;
-					}, []) as never) as unknown) as string] satisfies [string];
-					const args28: Argument[] = [Fmt.arg(args27[0], Str.Display.fmt)] satisfies Argument[];
+					}, {}, {}, {}) as never) as unknown) as RustString] satisfies [RustString];
+					const args28: Argument[] = [Fmt.arg(args27[0], RustString.Display.fmt)] satisfies Argument[];
 					v14 = Fmt.compose(["", "\n"], args28, [{
 						arg: 0,
 						fill: " ",
@@ -3406,7 +3463,7 @@ export function heldInStdContainers(): undefined {
 							return call(held32, [argument0]);
 						}, held32);
 						return callable19;
-					}, []) as never, Closure.heldRecord({
+					}, {}, {}, {}) as never, Closure.heldRecord({
 						...impl3,
 						isEq: true
 					}, (value4: unknown) => {
@@ -3415,7 +3472,7 @@ export function heldInStdContainers(): undefined {
 							return call(held33, [argument0]);
 						}, held33);
 						return callable20;
-					}, []) as never, {
+					}, {}, {}, {}) as never, {
 						size: 8,
 						align: 4,
 						copy: false,
@@ -3524,13 +3581,13 @@ export function heldInStdContainers(): undefined {
 									return call(held40, [argument0]);
 								}, held40);
 								return callable25;
-							}, []) as never, Closure.heldRecord(impl6, (value9: unknown) => {
+							}, {}, {}, {}) as never, Closure.heldRecord(impl6, (value9: unknown) => {
 								const held41: Adder = value9 as Adder;
 								const callable26 = Closure.callable((argument0: number) => {
 									return call(held41, [argument0]);
 								}, held41);
 								return callable26;
-							}, []) as never, Closure.heldRecord({
+							}, {}, {}, {}) as never, Closure.heldRecord({
 								...impl3,
 								isEq: true
 							}, (value10: unknown) => {
@@ -3539,7 +3596,7 @@ export function heldInStdContainers(): undefined {
 									return call(held42, [argument0]);
 								}, held42);
 								return callable27;
-							}, []) as never) as unknown) as number[];
+							}, {}, {}, {}) as never) as unknown) as number[];
 						} catch (thrown11) {
 							unwound11 = true;
 							unwinding(thrown11, () => {
@@ -3633,13 +3690,13 @@ export function heldInStdContainers(): undefined {
 									return call(held47, [argument0]);
 								}, held47);
 								return callable31;
-							}, []) as never, Closure.heldRecord(impl6, (value14: unknown) => {
+							}, {}, {}, {}) as never, Closure.heldRecord(impl6, (value14: unknown) => {
 								const held48: Adder = value14 as Adder;
 								const callable32 = Closure.callable((argument0: number) => {
 									return call(held48, [argument0]);
 								}, held48);
 								return callable32;
-							}, []) as never, Closure.heldRecord({
+							}, {}, {}, {}) as never, Closure.heldRecord({
 								...impl3,
 								isEq: true
 							}, (value15: unknown) => {
@@ -3648,7 +3705,7 @@ export function heldInStdContainers(): undefined {
 									return call(held49, [argument0]);
 								}, held49);
 								return callable33;
-							}, []) as never) as unknown) as Option<number>;
+							}, {}, {}, {}) as never) as unknown) as Option<number>;
 						} catch (thrown12) {
 							unwound12 = true;
 							unwinding(thrown12, () => {
@@ -3745,12 +3802,12 @@ export function heldInStdContainers(): undefined {
 											} catch (thrown14) {
 												unwound14 = true;
 												unwinding(thrown14, () => {
-													dropGlue14(step6);
+													dropGlue17(step6);
 												});
 												throw thrown14;
 											} finally {
 												if (!unwound14) {
-													dropGlue14(step6);
+													dropGlue17(step6);
 												}
 											}
 										}
@@ -3760,14 +3817,14 @@ export function heldInStdContainers(): undefined {
 									unwound15 = true;
 									unwinding(thrown15, () => {
 										if (live) {
-											dropGlue15(held53);
+											dropGlue18(held53);
 										}
 									});
 									throw thrown15;
 								} finally {
 									if (!unwound15) {
 										if (live) {
-											dropGlue15(held53);
+											dropGlue18(held53);
 										}
 									}
 								}
@@ -3847,24 +3904,24 @@ export function heldInStdContainers(): undefined {
 				} catch (thrown17) {
 					unwound17 = true;
 					unwinding(thrown17, () => {
-						dropGlue14(atomic);
+						dropGlue17(atomic);
 					});
 					throw thrown17;
 				} finally {
 					if (!unwound17) {
-						dropGlue14(atomic);
+						dropGlue17(atomic);
 					}
 				}
 			}
 		} catch (thrown18) {
 			unwound18 = true;
 			unwinding(thrown18, () => {
-				dropGlue14(shared);
+				dropGlue17(shared);
 			});
 			throw thrown18;
 		} finally {
 			if (!unwound18) {
-				dropGlue14(shared);
+				dropGlue17(shared);
 			}
 		}
 	}
@@ -3875,9 +3932,9 @@ export function droppedByGenericCode(): undefined {
 	const callable = Closure.callable((argument0: number) => {
 		return callOnce2(Closure.taken(callable, held2), [argument0]);
 	}, held2, () => {
-		return dropGlue16(held2);
+		return dropGlue19(held2);
 	});
-	const args: [number] = [(((appliedOnce as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldGlue(dropGlue16)) as unknown) as number] satisfies [number];
+	const args: [number] = [(((appliedOnce as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldGlue(dropGlue19)) as unknown) as number] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -3896,9 +3953,9 @@ export function droppedByGenericCode(): undefined {
 	const callable2 = Closure.callable((argument0: number) => {
 		return call2(held3, [argument0]);
 	}, held3, () => {
-		return dropGlue16(held3);
+		return dropGlue19(held3);
 	});
-	const args3: [number] = [(((appliedTwice as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(callable2, 1, Closure.heldGlue(dropGlue16)) as unknown) as number] satisfies [number];
+	const args3: [number] = [(((appliedTwice as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(callable2, 1, Closure.heldGlue(dropGlue19)) as unknown) as number] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -3931,6 +3988,9 @@ export function main(): undefined {
 	copiedThroughGenericCode();
 	boundByCrateTraits();
 	boundByOperators();
+	madeAndConverted();
+	nestedInOtherTypes();
+	madeIntoObjects();
 	droppedByGenericCode();
 	return;
 }

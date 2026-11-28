@@ -17,7 +17,7 @@ const panicSite9 = Location.at("tooling/testground/src/std_bounds_tour/iterators
 const panicSite10 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 113, 26);
 const panicSite11 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 117, 35);
 function ends<I>(values: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<number>;
+	"nextBack"(iterator: I): Option<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -69,7 +69,7 @@ function ends<I>(values: I, dictionary1: {
 	}
 }
 function backwards<I>(values: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<number>;
+	"nextBack"(iterator: I): Option<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -204,7 +204,9 @@ function backwards<I>(values: I, dictionary1: {
 	}
 }
 function counted<I>(values: I, dictionary1: {
-	readonly len?: ((iterator: I) => number | bigint) | undefined;
+	readonly len?: {
+		"len"(iterator: I): number | bigint;
+	}["len"] | undefined;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -252,7 +254,7 @@ function counted<I>(values: I, dictionary1: {
 	}
 }
 function findFive<I>(values: I, dictionary1: {
-	readonly nextBack: (iterator: I) => Option<number>;
+	"nextBack"(iterator: I): Option<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -275,7 +277,9 @@ function findFive<I>(values: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, dictionary3: {
-	readonly len?: ((iterator: I) => number | bigint) | undefined;
+	readonly len?: {
+		"len"(iterator: I): number | bigint;
+	}["len"] | undefined;
 }, drop0?: (value: I) => void): Option<number> {
 	return Iter.find(Iter.fromRecordHybrid(values, {
 		...dictionary2,
@@ -596,7 +600,7 @@ export function sum<I>(values: I, dictionary1: {
 }
 export function extend<
 	T,
-	Associated0
+	Associated0 = unknown
 >(self: Ledger, values: T, dictionary1: {
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {
@@ -1260,7 +1264,7 @@ export const impl5 = { sum: <I>(arg0: I, dictionary1: {
 } };
 export const impl6 = { extend: <
 	T,
-	Associated0
+	Associated0 = unknown
 >(arg0: Ledger | Ref<Ledger>, arg1: T, dictionary1: {
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {

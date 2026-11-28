@@ -14,7 +14,7 @@ function dropGlue1(value: Rc<string>): void {
 }
 function shown<
 	D,
-	Associated0
+	Associated0 = unknown
 >(value: D, dictionary1: {
 	"deref"(value: D): Associated0;
 } & {

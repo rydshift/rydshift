@@ -6,10 +6,10 @@ import { I32, U8, F64, Bool, Str, RustString, Fmt, print, Vec, Discriminant, Loc
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/simple_functions.rs", 2, 5);
 export function addTwoNumbers(firstNumber: number, secondNumber: number): number {
-	return I32.Add.add(firstNumber, secondNumber, panicSite0);
+	return I32.add(firstNumber, secondNumber, panicSite0);
 }
 export function calculateDiscountPrice(originalPrice: number, discountRate: number): number {
-	const discountAmount: number = F64.Mul.mul(originalPrice, discountRate);
+	const discountAmount: number = originalPrice * discountRate;
 	return originalPrice - discountAmount;
 }
 export function getUserDisplayName(firstName: RustString, lastName: RustString): RustString {
@@ -77,7 +77,7 @@ export function processListItems(inputList: RustString[]): RustString[] {
 	return processedItems;
 }
 export function convertTemperatureUnits(celsiusTemp: number): number {
-	return F64.Add.add(F64.Mul.mul(celsiusTemp, 9) / 5, 32);
+	return celsiusTemp * 9 / 5 + 32;
 }
 export function main(): undefined {
 	let v!: Arguments;

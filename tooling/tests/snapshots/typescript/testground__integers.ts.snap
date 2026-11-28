@@ -2,70 +2,64 @@
 source: tooling/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Island, Vec, Mem, Option, Result, Tuple, Range, ref, ParseIntError, ParseFloatError, TryFromIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, AtomicType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/integers.rs", 14, 6);
-const panicSite1 = Location.at("tooling/testground/src/integers.rs", 14, 17);
-const panicSite2 = Location.at("tooling/testground/src/integers.rs", 172, 5);
-const panicSite3 = Location.at("tooling/testground/src/integers.rs", 173, 5);
-const panicSite4 = Location.at("tooling/testground/src/integers.rs", 174, 5);
-const panicSite5 = Location.at("tooling/testground/src/integers.rs", 175, 5);
-const panicSite6 = Location.at("tooling/testground/src/integers.rs", 176, 5);
-const panicSite7 = Location.at("tooling/testground/src/integers.rs", 177, 5);
-const panicSite8 = Location.at("tooling/testground/src/integers.rs", 178, 5);
-const panicSite9 = Location.at("tooling/testground/src/integers.rs", 179, 5);
-const panicSite10 = Location.at("tooling/testground/src/integers.rs", 180, 5);
-const panicSite11 = Location.at("tooling/testground/src/integers.rs", 181, 5);
-const panicSite12 = Location.at("tooling/testground/src/integers.rs", 182, 5);
-const panicSite13 = Location.at("tooling/testground/src/integers.rs", 183, 5);
-const panicSite14 = Location.at("tooling/testground/src/integers.rs", 184, 5);
-const panicSite15 = Location.at("tooling/testground/src/integers.rs", 185, 5);
-const panicSite16 = Location.at("tooling/testground/src/integers.rs", 186, 5);
-const panicSite17 = Location.at("tooling/testground/src/integers.rs", 187, 5);
-const panicSite18 = Location.at("tooling/testground/src/integers.rs", 188, 5);
-const panicSite19 = Location.at("tooling/testground/src/integers.rs", 189, 5);
-const panicSite20 = Location.at("tooling/testground/src/integers.rs", 225, 25);
-const panicSite21 = Location.at("tooling/testground/src/integers.rs", 225, 37);
-const panicSite22 = Location.at("tooling/testground/src/integers.rs", 226, 22);
-const panicSite23 = Location.at("tooling/testground/src/integers.rs", 226, 35);
-const panicSite24 = Location.at("tooling/testground/src/integers.rs", 230, 9);
-const panicSite25 = Location.at("tooling/testground/src/integers.rs", 232, 9);
-const panicSite26 = Location.at("tooling/testground/src/integers.rs", 241, 33);
-const panicSite27 = Location.at("tooling/testground/src/integers.rs", 241, 46);
-const panicSite28 = Location.at("tooling/testground/src/integers.rs", 284, 9);
-const panicSite29 = Location.at("tooling/testground/src/integers.rs", 285, 9);
-const panicSite30 = Location.at("tooling/testground/src/integers.rs", 329, 27);
-const panicSite31 = Location.at("tooling/testground/src/integers.rs", 337, 26);
-const panicSite32 = Location.at("tooling/testground/src/integers.rs", 341, 31);
-const panicSite33 = Location.at("tooling/testground/src/integers.rs", 341, 9);
-const panicSite34 = Location.at("tooling/testground/src/integers.rs", 355, 6);
-const panicSite35 = Location.at("tooling/testground/src/integers.rs", 363, 16);
-const panicSite36 = Location.at("tooling/testground/src/integers.rs", 367, 34);
-const panicSite37 = Location.at("tooling/testground/src/integers.rs", 368, 18);
-const panicSite38 = Location.at("tooling/testground/src/integers.rs", 368, 30);
-const panicSite39 = Location.at("tooling/testground/src/integers.rs", 373, 19);
-const panicSite40 = Location.at("tooling/testground/src/integers.rs", 373, 10);
-const panicSite41 = Location.at("tooling/testground/src/integers.rs", 374, 35);
-const panicSite42 = Location.at("tooling/testground/src/integers.rs", 390, 34);
-const panicSite43 = Location.at("tooling/testground/src/integers.rs", 395, 20);
-const panicSite44 = Location.at("tooling/testground/src/integers.rs", 400, 20);
-const panicSite45 = Location.at("tooling/testground/src/integers.rs", 404, 20);
-const panicSite46 = Location.at("tooling/testground/src/integers.rs", 409, 20);
-const panicSite47 = Location.at("tooling/testground/src/integers.rs", 413, 20);
-const panicSite48 = Location.at("tooling/testground/src/integers.rs", 417, 20);
-const panicSite49 = Location.at("tooling/testground/src/integers.rs", 422, 20);
-const panicSite50 = Location.at("tooling/testground/src/integers.rs", 427, 20);
-const panicSite51 = Location.at("tooling/testground/src/integers.rs", 431, 20);
-const panicSite52 = Location.at("tooling/testground/src/integers.rs", 436, 20);
-const panicSite53 = Location.at("tooling/testground/src/integers.rs", 441, 20);
-const panicSite54 = Location.at("tooling/testground/src/integers.rs", 456, 20);
-const panicSite55 = Location.at("tooling/testground/src/integers.rs", 460, 20);
-const panicSite56 = Location.at("tooling/testground/src/integers.rs", 464, 20);
-const panicSite57 = Location.at("tooling/testground/src/integers.rs", 469, 20);
-const panicSite58 = Location.at("tooling/testground/src/integers.rs", 473, 20);
-const panicSite59 = Location.at("tooling/testground/src/integers.rs", 478, 20);
-const panicSite60 = Location.at("tooling/testground/src/integers.rs", 483, 25);
-const panicSite61 = Location.at("tooling/testground/src/integers.rs", 488, 26);
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Char, RustString, Fmt, print, Island, Vec, Mem, unwinding, Option, Result, Tuple, ParseIntError, ParseFloatError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import { pointerSized } from "./integers/pointer_sized.ts";
+const panicSite0 = Location.at("tooling/testground/src/integers.rs", 17, 6);
+const panicSite1 = Location.at("tooling/testground/src/integers.rs", 17, 17);
+const panicSite2 = Location.at("tooling/testground/src/integers.rs", 175, 5);
+const panicSite3 = Location.at("tooling/testground/src/integers.rs", 176, 5);
+const panicSite4 = Location.at("tooling/testground/src/integers.rs", 177, 5);
+const panicSite5 = Location.at("tooling/testground/src/integers.rs", 178, 5);
+const panicSite6 = Location.at("tooling/testground/src/integers.rs", 179, 5);
+const panicSite7 = Location.at("tooling/testground/src/integers.rs", 180, 5);
+const panicSite8 = Location.at("tooling/testground/src/integers.rs", 181, 5);
+const panicSite9 = Location.at("tooling/testground/src/integers.rs", 182, 5);
+const panicSite10 = Location.at("tooling/testground/src/integers.rs", 183, 5);
+const panicSite11 = Location.at("tooling/testground/src/integers.rs", 184, 5);
+const panicSite12 = Location.at("tooling/testground/src/integers.rs", 185, 5);
+const panicSite13 = Location.at("tooling/testground/src/integers.rs", 186, 5);
+const panicSite14 = Location.at("tooling/testground/src/integers.rs", 187, 5);
+const panicSite15 = Location.at("tooling/testground/src/integers.rs", 188, 5);
+const panicSite16 = Location.at("tooling/testground/src/integers.rs", 189, 5);
+const panicSite17 = Location.at("tooling/testground/src/integers.rs", 190, 5);
+const panicSite18 = Location.at("tooling/testground/src/integers.rs", 191, 5);
+const panicSite19 = Location.at("tooling/testground/src/integers.rs", 192, 5);
+const panicSite20 = Location.at("tooling/testground/src/integers.rs", 228, 25);
+const panicSite21 = Location.at("tooling/testground/src/integers.rs", 228, 37);
+const panicSite22 = Location.at("tooling/testground/src/integers.rs", 229, 22);
+const panicSite23 = Location.at("tooling/testground/src/integers.rs", 229, 35);
+const panicSite24 = Location.at("tooling/testground/src/integers.rs", 233, 9);
+const panicSite25 = Location.at("tooling/testground/src/integers.rs", 235, 9);
+const panicSite26 = Location.at("tooling/testground/src/integers.rs", 244, 33);
+const panicSite27 = Location.at("tooling/testground/src/integers.rs", 244, 46);
+const panicSite28 = Location.at("tooling/testground/src/integers.rs", 307, 9);
+const panicSite29 = Location.at("tooling/testground/src/integers.rs", 308, 9);
+const panicSite30 = Location.at("tooling/testground/src/integers.rs", 352, 27);
+const panicSite31 = Location.at("tooling/testground/src/integers.rs", 360, 26);
+const panicSite32 = Location.at("tooling/testground/src/integers.rs", 364, 31);
+const panicSite33 = Location.at("tooling/testground/src/integers.rs", 364, 9);
+const panicSite34 = Location.at("tooling/testground/src/integers.rs", 369, 6);
+const panicSite35 = Location.at("tooling/testground/src/integers.rs", 380, 34);
+const panicSite36 = Location.at("tooling/testground/src/integers.rs", 385, 20);
+const panicSite37 = Location.at("tooling/testground/src/integers.rs", 390, 20);
+const panicSite38 = Location.at("tooling/testground/src/integers.rs", 394, 20);
+const panicSite39 = Location.at("tooling/testground/src/integers.rs", 399, 20);
+const panicSite40 = Location.at("tooling/testground/src/integers.rs", 403, 20);
+const panicSite41 = Location.at("tooling/testground/src/integers.rs", 407, 20);
+const panicSite42 = Location.at("tooling/testground/src/integers.rs", 412, 20);
+const panicSite43 = Location.at("tooling/testground/src/integers.rs", 417, 20);
+const panicSite44 = Location.at("tooling/testground/src/integers.rs", 421, 20);
+const panicSite45 = Location.at("tooling/testground/src/integers.rs", 426, 20);
+const panicSite46 = Location.at("tooling/testground/src/integers.rs", 431, 20);
+const panicSite47 = Location.at("tooling/testground/src/integers.rs", 446, 20);
+const panicSite48 = Location.at("tooling/testground/src/integers.rs", 450, 20);
+const panicSite49 = Location.at("tooling/testground/src/integers.rs", 454, 20);
+const panicSite50 = Location.at("tooling/testground/src/integers.rs", 459, 20);
+const panicSite51 = Location.at("tooling/testground/src/integers.rs", 463, 20);
+const panicSite52 = Location.at("tooling/testground/src/integers.rs", 468, 20);
+const panicSite53 = Location.at("tooling/testground/src/integers.rs", 473, 25);
+const panicSite54 = Location.at("tooling/testground/src/integers.rs", 478, 26);
 function edges<T>(values2: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
@@ -13748,6 +13742,46 @@ function conversions(): undefined {
 function pointedValue(): number {
 	return 3;
 }
+function genericAddress<T>(function_: {
+	"call"(arg0: T, caller0?: Location, traitCaller?: Location): T;
+}["call"], drop0?: (value: T) => void): [boolean, boolean, boolean] {
+	const same: {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): T;
+	}["call"] = function_;
+	return [
+		Mem.functionAddressNumber(function_) === Mem.functionAddressNumber(same),
+		Mem.functionAddress(function_) === Mem.functionAddress(same),
+		Mem.functionAddress(function_) === Mem.functionAddress(same)
+	] satisfies [boolean, boolean, boolean];
+}
+function kept<T>(value: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
 function values(): undefined {
 	const function_: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
@@ -13797,25 +13831,44 @@ function values(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number, number, number] = [
+	const args3: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_145079)] satisfies [[boolean, boolean, boolean]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[boolean, boolean, boolean]>([
+		Bool.Debug,
+		Bool.Debug,
+		Bool.Debug
+	]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number, number, number] = [
 		U8.bitAnd(12, 10),
 		U8.bitOr(12, 3),
 		U8.bitXor(12, 10),
 		U8.not(240)
 	] satisfies [number, number, number, number];
-	const args4: Argument[] = [
-		Fmt.arg(args3[0], U8.Display.fmt),
-		Fmt.arg(args3[1], U8.Display.fmt),
-		Fmt.arg(args3[2], U8.Display.fmt),
-		Fmt.arg(args3[3], U8.Display.fmt)
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], U8.Display.fmt),
+		Fmt.arg(args5[1], U8.Display.fmt),
+		Fmt.arg(args5[2], U8.Display.fmt),
+		Fmt.arg(args5[3], U8.Display.fmt)
 	] satisfies Argument[];
-	v2 = Fmt.compose([
+	v3 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args4, [
+	], args6, [
 		{
 			arg: 0,
 			fill: " ",
@@ -13861,30 +13914,30 @@ function values(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v2);
-	let v3!: Arguments;
-	const args5: [number, number, number, number, number] = [
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number, number, number, number, number] = [
 		I32.pow(3, 4),
 		I32.abs(-9),
 		I32.signum(-9),
 		I32.shr(-1, 1, panicSite28),
 		U32.shl(1, 31, panicSite29)
 	] satisfies [number, number, number, number, number];
-	const args6: Argument[] = [
-		Fmt.arg(args5[0], I32.Display.fmt),
-		Fmt.arg(args5[1], I32.Display.fmt),
-		Fmt.arg(args5[2], I32.Display.fmt),
-		Fmt.arg(args5[3], I32.Display.fmt),
-		Fmt.arg(args5[4], U32.Display.fmt)
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], I32.Display.fmt),
+		Fmt.arg(args7[1], I32.Display.fmt),
+		Fmt.arg(args7[2], I32.Display.fmt),
+		Fmt.arg(args7[3], I32.Display.fmt),
+		Fmt.arg(args7[4], U32.Display.fmt)
 	] satisfies Argument[];
-	v3 = Fmt.compose([
+	v4 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args6, [
+	], args8, [
 		{
 			arg: 0,
 			fill: " ",
@@ -13941,19 +13994,19 @@ function values(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v3);
-	let v4!: Arguments;
-	const args7: [[number, number, number]] = [[
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[number, number, number]] = [[
 		I32.min(3, 7),
 		I32.max(3, 7),
 		I32.clamp(12, 0, 10)
 	] satisfies [number, number, number]] satisfies [[number, number, number]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number, number]>([
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number, number, number]>([
 		I32.Debug,
 		I32.Debug,
 		I32.Debug
 	]).fmt)] satisfies Argument[];
-	v4 = Fmt.compose(["", "\n"], args8, [{
+	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -13964,15 +14017,15 @@ function values(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v4);
-	let v5!: Arguments;
-	const args9: [number, number] = [Math.fround(.10000000149011612 + .20000000298023224), Math.fround(Math.fround(.10000000149011612 + .20000000298023224) * 10)] satisfies [number, number];
-	const args10: Argument[] = [Fmt.arg(args9[0], F32.Debug.fmt), Fmt.arg(args9[1], F32.Debug.fmt)] satisfies Argument[];
-	v5 = Fmt.compose([
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, number] = [Math.fround(.10000000149011612 + .20000000298023224), Math.fround(Math.fround(.10000000149011612 + .20000000298023224) * 10)] satisfies [number, number];
+	const args12: Argument[] = [Fmt.arg(args11[0], F32.Debug.fmt), Fmt.arg(args11[1], F32.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args10, [{
+	], args12, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -13993,9 +14046,9 @@ function values(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v5);
-	let v6!: Arguments;
-	const args11: [[number, number, number, number, number, number]] = [[
+	print(v6);
+	let v7!: Arguments;
+	const args13: [[number, number, number, number, number, number]] = [[
 		F64.floor(2.9),
 		F64.sqrt(9),
 		F64.powi(2, 10),
@@ -14003,7 +14056,7 @@ function values(): undefined {
 		F64.hypot(3, 4),
 		F64.toDegrees(3.141592653589793)
 	] satisfies [number, number, number, number, number, number]] satisfies [[number, number, number, number, number, number]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number, number, number, number, number, number]>([
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[number, number, number, number, number, number]>([
 		F64.Debug,
 		F64.Debug,
 		F64.Debug,
@@ -14011,7 +14064,7 @@ function values(): undefined {
 		F64.Debug,
 		F64.Debug
 	]).fmt)] satisfies Argument[];
-	v6 = Fmt.compose(["", "\n"], args12, [{
+	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -14022,9 +14075,9 @@ function values(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v6);
-	let v7!: Arguments;
-	const args13: [[bigint, bigint, bigint]] = [[
+	print(v7);
+	let v8!: Arguments;
+	const args15: [[bigint, bigint, bigint]] = [[
 		Iter.sum(Vec.intoIter<bigint>([
 			1n,
 			2n,
@@ -14041,12 +14094,12 @@ function values(): undefined {
 			3n
 		] satisfies bigint[], void 0, "positional"), I128)
 	] satisfies [bigint, bigint, bigint]] satisfies [[bigint, bigint, bigint]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[bigint, bigint, bigint]>([
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[bigint, bigint, bigint]>([
 		I64.Debug,
 		U64.Debug,
 		I128.Debug
 	]).fmt)] satisfies Argument[];
-	v7 = Fmt.compose(["", "\n"], args14, [{
+	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -14057,9 +14110,9 @@ function values(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v7);
-	let v8!: Arguments;
-	const args15: [[bigint, bigint, bigint], Result<number, ParseFloatError>, Result<number, ParseFloatError>] = [
+	print(v8);
+	let v9!: Arguments;
+	const args17: [[bigint, bigint, bigint], Result<number, ParseFloatError>, Result<number, ParseFloatError>] = [
 		[
 			I64.max(1n, 2n),
 			U64.max(1n, 2n),
@@ -14068,67 +14121,14 @@ function values(): undefined {
 		F32.fromStr("1.25"),
 		F64.fromStr("-2.5")
 	] satisfies [[bigint, bigint, bigint], Result<number, ParseFloatError>, Result<number, ParseFloatError>];
-	const args16: Argument[] = [
-		Fmt.arg(args15[0], Tuple.Debug<[bigint, bigint, bigint]>([
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Tuple.Debug<[bigint, bigint, bigint]>([
 			I64.Debug,
 			U64.Debug,
 			I128.Debug
 		]).fmt),
-		Fmt.arg(args15[1], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt),
-		Fmt.arg(args15[2], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)
-	] satisfies Argument[];
-	v8 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		"\n"
-	], args16, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v8);
-	const below: number | bigint = 9007199254740990;
-	let v9!: Arguments;
-	const args17: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
-		Usize.checkedAdd(below, 1),
-		Usize.checkedSub(below, Usize.add(below, 1, panicSite30)),
-		below
-	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
-	const args18: Argument[] = [
-		Fmt.arg(args17[2], Usize.Display.fmt),
-		Fmt.arg(args17[0], Option.Debug(Usize.Debug).fmt),
-		Fmt.arg(args17[1], Option.Debug(Usize.Debug).fmt)
+		Fmt.arg(args17[1], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt),
+		Fmt.arg(args17[2], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)
 	] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -14171,16 +14171,17 @@ function values(): undefined {
 		}
 	]);
 	print(v9);
+	const below: number | bigint = 9007199254740990;
 	let v10!: Arguments;
-	const args19: [number | bigint, boolean, boolean] = [
-		Usize.wrappingAdd(18446744073709551615n, 2),
-		Usize.wrappingSub(0, 1) === 18446744073709551615n,
-		Usize.saturatingAdd(18446744073709551615n, 5) === 18446744073709551615n
-	] satisfies [number | bigint, boolean, boolean];
+	const args19: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
+		Usize.checkedAdd(below, 1),
+		Usize.checkedSub(below, Usize.add(below, 1, panicSite30)),
+		below
+	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
 	const args20: Argument[] = [
-		Fmt.arg(args19[0], Usize.Display.fmt),
-		Fmt.arg(args19[1], Bool.Display.fmt),
-		Fmt.arg(args19[2], Bool.Display.fmt)
+		Fmt.arg(args19[2], Usize.Display.fmt),
+		Fmt.arg(args19[0], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args19[1], Option.Debug(Usize.Debug).fmt)
 	] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -14223,25 +14224,16 @@ function values(): undefined {
 		}
 	]);
 	print(v10);
-	const shifted: number | bigint = Usize.shl(1, 52, panicSite31);
 	let v11!: Arguments;
-	const args21: [number, number | bigint, number | bigint] = [
-		Usize.countOnes(shifted),
-		Usize.mul(IntegerCrossing.wideHybrid(Vec.len(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(3), U8.Clone), {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}))), Usize.shl(1, 50, panicSite32), panicSite33),
-		shifted
-	] satisfies [number, number | bigint, number | bigint];
+	const args21: [number | bigint, boolean, boolean] = [
+		Usize.wrappingAdd(18446744073709551615n, 2),
+		Usize.wrappingSub(0, 1) === 18446744073709551615n,
+		Usize.saturatingAdd(18446744073709551615n, 5) === 18446744073709551615n
+	] satisfies [number | bigint, boolean, boolean];
 	const args22: Argument[] = [
-		Fmt.arg(args21[2], Usize.Display.fmt),
-		Fmt.arg(args21[0], U32.Display.fmt),
-		Fmt.arg(args21[1], Usize.Display.fmt)
+		Fmt.arg(args21[0], Usize.Display.fmt),
+		Fmt.arg(args21[1], Bool.Display.fmt),
+		Fmt.arg(args21[2], Bool.Display.fmt)
 	] satisfies Argument[];
 	v11 = Fmt.compose([
 		"",
@@ -14284,196 +14276,71 @@ function values(): undefined {
 		}
 	]);
 	print(v11);
+	const shifted: number | bigint = Usize.shl(1, 52, panicSite31);
+	let v12!: Arguments;
+	const args23: [number, number | bigint, number | bigint] = [
+		Usize.countOnes(shifted),
+		Usize.mul(IntegerCrossing.wideHybrid(Vec.len(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(3), U8.Clone), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}))), Usize.shl(1, 50, panicSite32), panicSite33),
+		shifted
+	] satisfies [number, number | bigint, number | bigint];
+	const args24: Argument[] = [
+		Fmt.arg(args23[2], Usize.Display.fmt),
+		Fmt.arg(args23[0], U32.Display.fmt),
+		Fmt.arg(args23[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args24, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v12);
 	return;
-}
-function hash(text: string): number | bigint {
-	let value: number | bigint = 0;
-	loop: for (const item of Str.bytes(text)) {
-		const byte: number = item;
-		value = Usize.bitXor(Usize.rotateLeft(value, 5), Usize.cast(byte, "u8"));
-		value = Usize.wrappingMul(value, 5871781006564002453n);
-	}
-	return value;
 }
 function indexed(values2: number[] | SliceMut<number>, index: number | bigint): number {
 	return Vec.index(values2, index, panicSite34);
-}
-function pointerSized(): undefined {
-	loop: for (const item of [
-		"",
-		"a",
-		"rydshift",
-		"FxHash-style"
-	] satisfies string[]) {
-		const text: string = item;
-		let v!: Arguments;
-		const args: [number | bigint, string] = [hash(text), text] satisfies [number | bigint, string];
-		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
-		v = Fmt.compose([
-			"",
-			": ",
-			"\n"
-		], args2, [{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}, {
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}]);
-		print(v);
-	}
-	const safe: number | bigint = Usize.shl(1, 53, panicSite35);
-	let parsed!: number | bigint;
-	let patternValue: Result<number | bigint, ParseIntError> = Usize.fromStr("9007199254740995");
-	if (!(true && patternValue.ok && (parsed = patternValue.value, true))) {
-		return;
-	}
-	let v2!: Arguments;
-	const args3: [number | bigint, Result<bigint, TryFromIntError>, number | bigint] = [
-		Usize.add(safe, 17, panicSite36),
-		U64.tryCast(parsed, "usize"),
-		parsed
-	] satisfies [number | bigint, Result<bigint, TryFromIntError>, number | bigint];
-	const args4: Argument[] = [
-		Fmt.arg(args3[0], Usize.Display.fmt),
-		Fmt.arg(args3[2], Usize.Display.fmt),
-		Fmt.arg(args3[1], Result.Debug(U64.Debug, TryFromIntError.Debug).fmt)
-	] satisfies Argument[];
-	v2 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		"\n"
-	], args4, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v2);
-	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite37), Usize.add(safe, 2, panicSite38))) {
-		const value: number | bigint = item2;
-		let v3!: Arguments;
-		const args5: [number | bigint] = [value] satisfies [number | bigint];
-		const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
-		v3 = Fmt.compose(["", " "], args6, [{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}]);
-		print(v3);
-	}
-	print(Fmt.compose(["\n"], [], []));
-	let text2: RustString = RustString.from("exact");
-	const string_: Ref<RustString> = ref(() => {
-		return text2;
-	}, (value2: RustString) => {
-		text2 = value2;
-	});
-	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.add(safe, 1, panicSite39)), panicSite40);
-	const atomic: AtomicType<number | bigint> = Atomic.new(Usize.add(safe, 1, panicSite41), Usize);
-	let v4!: Arguments;
-	const args7: [number | bigint, number | bigint, RustString] = [
-		Atomic.fetchAdd(atomic, 2, AtomicOrdering.Relaxed),
-		Atomic.load(atomic, AtomicOrdering.Relaxed),
-		text2
-	] satisfies [number | bigint, number | bigint, RustString];
-	const args8: Argument[] = [
-		Fmt.arg(args7[2], RustString.Display.fmt),
-		Fmt.arg(args7[0], Usize.Display.fmt),
-		Fmt.arg(args7[1], Usize.Display.fmt)
-	] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		"\n"
-	], args8, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v4);
-	return;
 }
 export function main(): undefined {
 	widths();
@@ -14484,7 +14351,7 @@ export function main(): undefined {
 }
 export function panicCaseIndexPastNumber(): undefined {
 	let v!: Arguments;
-	const args: [number] = [indexed([7] satisfies number[], Usize.add(Usize.shl(1, 53, panicSite42), 1, panicSite42))] satisfies [number];
+	const args: [number] = [indexed([7] satisfies number[], Usize.add(Usize.shl(1, 53, panicSite35), 1, panicSite35))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14506,7 +14373,7 @@ export function panicCaseI8Add(): undefined {
 	let patternValue: [number, number] = edges<number>([127, 1] satisfies number[], I8.Clone, I8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I8.add(left, right, panicSite43)] satisfies [number];
+	const args: [number] = [I8.add(left, right, panicSite36)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14528,7 +14395,7 @@ export function panicCaseU8Add(): undefined {
 	let patternValue: [number, number] = edges<number>([255, 1] satisfies number[], U8.Clone, U8.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [U8.add(left, right, panicSite44)] satisfies [number];
+	const args: [number] = [U8.add(left, right, panicSite37)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14546,7 +14413,7 @@ export function panicCaseU8Add(): undefined {
 }
 export function panicCaseI32Add(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.add(2147483647, 1, panicSite45)] satisfies [number];
+	const args: [number] = [I32.add(2147483647, 1, panicSite38)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14568,7 +14435,7 @@ export function panicCaseU16Sub(): undefined {
 	let patternValue: [number, number] = edges<number>([0, 1] satisfies number[], U16.Clone, U16.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [U16.sub(left, right, panicSite46)] satisfies [number];
+	const args: [number] = [U16.sub(left, right, panicSite39)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U16.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14586,7 +14453,7 @@ export function panicCaseU16Sub(): undefined {
 }
 export function panicCaseU8Sub(): undefined {
 	let v!: Arguments;
-	const args: [number] = [U8.sub(0, 1, panicSite47)] satisfies [number];
+	const args: [number] = [U8.sub(0, 1, panicSite40)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14604,7 +14471,7 @@ export function panicCaseU8Sub(): undefined {
 }
 export function panicCaseI32Sub(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.sub(-2147483648, 1, panicSite48)] satisfies [number];
+	const args: [number] = [I32.sub(-2147483648, 1, panicSite41)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14626,7 +14493,7 @@ export function panicCaseUsizeSub(): undefined {
 	let patternValue: [number | bigint, number | bigint] = edges<number | bigint>([0, 1] satisfies (number | bigint)[], Usize.Clone, Usize.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number | bigint] = [Usize.sub(left, right, panicSite49)] satisfies [number | bigint];
+	const args: [number | bigint] = [Usize.sub(left, right, panicSite42)] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14648,7 +14515,7 @@ export function panicCaseI32Mul(): undefined {
 	let patternValue: [number, number] = edges<number>([2147483647, 2] satisfies number[], I32.Clone, I32.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I32.mul(left, right, panicSite50)] satisfies [number];
+	const args: [number] = [I32.mul(left, right, panicSite43)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14666,7 +14533,7 @@ export function panicCaseI32Mul(): undefined {
 }
 export function panicCaseU8Mul(): undefined {
 	let v!: Arguments;
-	const args: [number] = [U8.mul(200, 2, panicSite51)] satisfies [number];
+	const args: [number] = [U8.mul(200, 2, panicSite44)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14687,7 +14554,7 @@ export function panicCaseI64Neg(): undefined {
 	let patternValue: [bigint, bigint] = edges<bigint>([-9223372036854775808n, 0n] satisfies bigint[], I64.Clone, I64.Clone);
 	true && (value = patternValue[0], true) && true;
 	let v!: Arguments;
-	const args: [bigint] = [I64.neg(value, panicSite52)] satisfies [bigint];
+	const args: [bigint] = [I64.neg(value, panicSite45)] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14709,7 +14576,7 @@ export function panicCaseU32Shl(): undefined {
 	let patternValue: [number, number] = edges<number>([1, 32] satisfies number[], U32.Clone, U32.Clone);
 	true && (value = patternValue[0], true) && (amount = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [U32.shl(value, amount, panicSite53)] satisfies [number];
+	const args: [number] = [U32.shl(value, amount, panicSite46)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14773,7 +14640,7 @@ export function panicCaseU64RemByZero(): undefined {
 	let patternValue: [bigint, bigint] = edges<bigint>([7n, 0n] satisfies bigint[], U64.Clone, U64.Clone);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [bigint] = [U64.rem(left, right, panicSite54)] satisfies [bigint];
+	const args: [bigint] = [U64.rem(left, right, panicSite47)] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14791,7 +14658,7 @@ export function panicCaseU64RemByZero(): undefined {
 }
 export function panicCaseI32DivisionByZero(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.div(1, 0, panicSite55)] satisfies [number];
+	const args: [number] = [I32.div(1, 0, panicSite48)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14809,7 +14676,7 @@ export function panicCaseI32DivisionByZero(): undefined {
 }
 export function panicCaseU8DivisionByZero(): undefined {
 	let v!: Arguments;
-	const args: [number] = [U8.div(1, 0, panicSite56)] satisfies [number];
+	const args: [number] = [U8.div(1, 0, panicSite49)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14831,7 +14698,7 @@ export function panicCaseI8MinDivMinusOne(): undefined {
 	let patternValue: [number, number] = edges<number>([-128, -1] satisfies number[], I8.Clone, I8.Clone);
 	true && (low = patternValue[0], true) && (minusOne = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I8.div(low, minusOne, panicSite57)] satisfies [number];
+	const args: [number] = [I8.div(low, minusOne, panicSite50)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14849,7 +14716,7 @@ export function panicCaseI8MinDivMinusOne(): undefined {
 }
 export function panicCaseI32MinDivMinusOne(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.div(-2147483648, -1, panicSite58)] satisfies [number];
+	const args: [number] = [I32.div(-2147483648, -1, panicSite51)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14871,7 +14738,7 @@ export function panicCaseI32MinRemMinusOne(): undefined {
 	let patternValue: [number, number] = edges<number>([-2147483648, -1] satisfies number[], I32.Clone, I32.Clone);
 	true && (low = patternValue[0], true) && (minusOne = patternValue[1], true);
 	let v!: Arguments;
-	const args: [number] = [I32.rem(low, minusOne, panicSite59)] satisfies [number];
+	const args: [number] = [I32.rem(low, minusOne, panicSite52)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14892,7 +14759,7 @@ export function panicCaseU64IlogOfZero(): undefined {
 	let patternValue: [bigint, bigint] = edges<bigint>([0n, 0n] satisfies bigint[], U64.Clone, U64.Clone);
 	true && (zero = patternValue[0], true) && true;
 	let v!: Arguments;
-	const args: [number] = [U64.ilog2(zero, panicSite60)] satisfies [number];
+	const args: [number] = [U64.ilog2(zero, panicSite53)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14914,7 +14781,7 @@ export function panicCaseU128RemEuclidByZero(): undefined {
 	let patternValue: [bigint, bigint] = edges<bigint>([340282366920938463463374607431768211455n, 0n] satisfies bigint[], U128.Clone, U128.Clone);
 	true && (value = patternValue[0], true) && (zero = patternValue[1], true);
 	let v!: Arguments;
-	const args: [bigint] = [U128.remEuclid(value, zero, panicSite61)] satisfies [bigint];
+	const args: [bigint] = [U128.remEuclid(value, zero, panicSite54)] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U128.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -14948,4 +14815,10 @@ export function panicCaseU8Sum(): undefined {
 	print(v);
 	return;
 }
-Island.registerValue("[crate]:2334", pointedValue);
+Island.registerValue("[crate]:4061", pointedValue);
+const pointed$[crate]_145079: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number): number => {
+	return kept<number>(argument0);
+};
+Island.registerValue("[crate]:145079", pointed$[crate]_145079);

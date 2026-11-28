@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, F64, Char, Str, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, print, Vec, Discriminant, Iter } from "@rydshift/mirror";
+import { I32, U8, F64, Char, Str, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, Discriminant, Iter } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
 type Point = {
 	x: number;
@@ -24,7 +24,8 @@ export function fmt(self: Point, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	});
 	const vt2 = F64.Debug;
@@ -41,7 +42,8 @@ export function fmt(self: Point, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	}));
 }
@@ -65,7 +67,8 @@ export function fmt2(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	});
 	const vt2 = Str.Debug;
@@ -88,7 +91,8 @@ export function fmt2(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	}));
 }
@@ -114,7 +118,7 @@ type Tags = {
 	0: string[];
 };
 export function fmt5(self: Tags, formatter: Formatter): Result<undefined, FmtError> {
-	return DebugList.finish(DebugList.entries(Formatter.debugSet(formatter), Vec.iter(self[0]), Char.Debug));
+	return DebugList.finish(DebugList.setEntries(Formatter.debugSet(formatter), Vec.iter(self[0]), Char.Debug));
 }
 type Secret = {
 	shown: number;
@@ -135,7 +139,8 @@ export function fmt6(self: Secret, formatter: Formatter): Result<undefined, FmtE
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	}));
 }

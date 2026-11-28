@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/patterns.rs", 43, 34);
 const panicSite1 = Location.at("fixtures/src/patterns.rs", 44, 47);
@@ -12,6 +12,7 @@ const panicSite4 = Location.at("fixtures/src/patterns.rs", 107, 19);
 const panicSite5 = Location.at("fixtures/src/patterns.rs", 114, 50);
 const panicSite6 = Location.at("fixtures/src/patterns.rs", 116, 52);
 const panicSite7 = Location.at("fixtures/src/patterns.rs", 143, 5);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 var SPECIALCell: {
 	v: number;
 } | undefined;
@@ -54,10 +55,7 @@ export function eq(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Empty" ? 0 : enum_.tag === "Circle" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Empty" ? 0 : enum_2.tag === "Circle" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -163,10 +161,7 @@ export function optionValue(value: Option<number>): number {
 	}
 	let number_!: number;
 	if (!matched && true && patternValue !== null && (number_ = patternValue, true)) {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(number_, 0)) {
+		if (number_ === 0) {
 			matched = true;
 			return number_;
 		}
@@ -208,7 +203,7 @@ export function area(shape: Shape): number {
 	let radius!: number;
 	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
 		matched = true;
-		return I32.Mul.mul(I32.mul(radius, radius, panicSite0), 3, panicSite0);
+		return I32.mul(I32.mul(radius, radius, panicSite0), 3, panicSite0);
 	}
 	let width!: number;
 	let height!: number;
@@ -242,10 +237,7 @@ export function classifyNumber(value: number): string {
 	}
 	let number_!: number;
 	if (!matched && true && (number_ = value, true) && true && 6 <= value && value <= 9) {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(number_, 2, panicSite2), 0)) {
+		if (I32.rem(number_, 2, panicSite2) === 0) {
 			matched = true;
 			return "even digit";
 		}
@@ -286,7 +278,7 @@ export function nested(token: Token): number {
 	let inner!: Token;
 	if (!matched && true && token.tag === "Pair" && true && token[0] !== null && (value = token[0], true) && (inner = token[1], true)) {
 		matched = true;
-		return I32.Add.add(value, nested(inner), panicSite3);
+		return I32.add(value, nested(inner), panicSite3);
 	}
 	let value2!: number;
 	if (!matched && true && token.tag === "Number" && (value2 = token[0], true)) {
@@ -390,7 +382,7 @@ export function guarded(value: number): string {
 	let matched: boolean = false;
 	let number_!: number;
 	if (!matched && (number_ = value, true)) {
-		if (Cmp.gt(I32.PartialOrd, number_, 10)) {
+		if (number_ > 10) {
 			matched = true;
 			return "large";
 		}
@@ -407,10 +399,7 @@ export function guarded(value: number): string {
 	}
 	let number_2!: number;
 	if (!matched && (number_2 = value, true)) {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(I32.rem(number_2, 2, panicSite4), 0)) {
+		if (I32.rem(number_2, 2, panicSite4) === 0) {
 			matched = true;
 			return "even";
 		}
@@ -427,7 +416,7 @@ export function nestedTuple(value: [Option<number>, Shape]): number {
 	let radius!: number;
 	if (!matched && true && true && value[0] !== null && (number_ = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Circle" && (radius = value[1][0], true)) {
 		matched = true;
-		return I32.Add.add(number_, radius, panicSite5);
+		return I32.add(number_, radius, panicSite5);
 	}
 	if (!matched && true && true && value[0] === null && true && value[1].tag === "Empty") {
 		matched = true;
@@ -437,7 +426,7 @@ export function nestedTuple(value: [Option<number>, Shape]): number {
 	let height!: number;
 	if (!matched && true && true && true && value[1].tag === "Rectangle" && (width = value[1].width, true) && (height = value[1].height, true)) {
 		matched = true;
-		return I32.Mul.mul(width, height, panicSite6);
+		return I32.mul(width, height, panicSite6);
 	}
 	let number_2!: number;
 	if (!matched && true && true && value[0] !== null && (number_2 = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Empty") {
@@ -462,7 +451,7 @@ export function ifLetElse(value: Option<number>): number {
 }
 export function letChain(value: Option<number>): boolean {
 	let number_!: number;
-	if (true && value !== null && (number_ = value, true) && Cmp.gt(I32.PartialOrd, number_, 3)) {
+	if (true && value !== null && (number_ = value, true) && number_ > 3) {
 		return true;
 	} else {
 		return false;
@@ -473,7 +462,7 @@ export function referencePair(parameter: [number, number]): number {
 	let right!: number;
 	const patternValue = parameter;
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
-	return I32.Add.add(left, right, panicSite7);
+	return I32.add(left, right, panicSite7);
 }
 export function refBindings(value: Option<RustString>): [number | bigint, RustString] {
 	let v!: number | bigint;
@@ -574,7 +563,7 @@ export function main(): undefined {
 	] satisfies number[][]) {
 		const values: number[] = item2;
 		let v2!: Arguments;
-		const args3: [number[], number[]] = [popAll(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(values)), values] satisfies [number[], number[]];
+		const args3: [number[], number[]] = [popAll(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(values)), values] satisfies [number[], number[]];
 		const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"pop_all(",
@@ -1163,7 +1152,7 @@ export function main(): undefined {
 	let matched2: boolean = false;
 	let number_!: number;
 	if (!matched2 && true && patternValue2 !== null && (number_ = patternValue2, true)) {
-		if (Cmp.gt(I32.PartialOrd, number_, 0)) {
+		if (number_ > 0) {
 			matched2 = true;
 			v22 = true;
 		}

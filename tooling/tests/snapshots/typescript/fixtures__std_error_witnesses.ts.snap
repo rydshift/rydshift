@@ -6,8 +6,11 @@ import { Bool, Fmt, print, unwrapSome, panicLiteral, unwinding, Option, AccessEr
 import type { Dyn, ErrorVtable, Arguments, Argument, Formatter } from "@rydshift/mirror";
 function dropGlue0<Value>(value: Option<Value>, drop0?: (value: Value) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Value);
+		{
+			const dropped = unwrapSome(value) as Value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -60,8 +63,11 @@ function sourceIsNone<Value>(error: Option<Value>, dictionary1: {
 			unwinding(thrown2, () => {
 				if (error !== null) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(unwrapSome<Value>(error));
+						{
+							const dropped2 = unwrapSome<Value>(error);
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
@@ -73,8 +79,11 @@ function sourceIsNone<Value>(error: Option<Value>, dictionary1: {
 			if (!unwound2) {
 				if (error !== null) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(unwrapSome<Value>(error));
+						{
+							const dropped2 = unwrapSome<Value>(error);
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {

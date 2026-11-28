@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, Never, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Cursor, SeekFrom } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/buffered_io.rs", 17, 9);
 const panicSite1 = Location.at("fixtures/src/buffered_io.rs", 18, 45);
@@ -95,7 +95,7 @@ type Chunked = {
 export function read(self: Chunked, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
 	self.reads = Usize.add(self.reads, 1, panicSite0);
 	const count: number | bigint = Usize.min(Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), 3), Usize.sub(IntegerCrossing.wideHybrid(Vec.len(self.data)), self.position, panicSite1));
-	Vec.copyFromSlice(Vec.indexMutRange(buffer, IntegerCrossing.narrowRangeHybrid(RangeTo.new(count)), panicSite2), Vec.indexRange(self.data, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(self.position, Usize.Add.add(self.position, count, panicSite3))), panicSite4), panicSite5);
+	Vec.copyFromSlice(Vec.indexMutRange(buffer, IntegerCrossing.narrowRangeHybrid(RangeTo.new(count)), panicSite2), Vec.indexRange(self.data, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(self.position, Usize.add(self.position, count, panicSite3))), panicSite4), panicSite5);
 	self.position = Usize.add(self.position, count, panicSite6);
 	return ok(count);
 }
@@ -1107,12 +1107,23 @@ export function fmt(self: Failing, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Failing", ["accepted"], [self.accepted], [Usize.Debug]);
 }
 export function write2(self: Failing, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
-	if ({
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(self.accepted, 0)) {
+	if (self.accepted === 0) {
 		return err(Io.newError("Other", { from: (value: string) => {
-			return Dyn.textError(value);
+			return Dyn.textError(value, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} }.from("full")));
 	}
 	const count: number | bigint = Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), self.accepted);
@@ -1791,6 +1802,7 @@ export function panicCaseStreamPositionBeforeBuffer(): undefined {
 type Panicking = {};
 export function write4(self: Panicking, _: number[] | SliceMut<number>): Result<number | bigint, IoError> {
 	panicArguments(Fmt.compose(["the writer panicked"], [], []), panicSite26);
+	return Never.unreachable();
 }
 export function flush4(self: Panicking): Result<undefined, IoError> {
 	return ok(void 0);
@@ -1997,3 +2009,18 @@ export const impl10 = {
 		return false;
 	}
 };
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

@@ -1,0 +1,457 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum closure_tuple_clones {
+        nonisolated(unsafe) public static var PANIC_ON: Swift.UInt8 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+            return (0 as Swift.UInt8)
+        })
+
+        public struct Loud {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.closure_tuple_clones.impl1.drop(&place)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.closure_tuple_clones.Loud
+
+            public static func cloneFrom(_ value: inout crate.closure_tuple_clones.Loud, _ source: crate.closure_tuple_clones.Loud, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () in
+                    try crate.closure_tuple_clones.Loud._drop(dropped)
+                }
+                try dropping(held)
+            }
+
+            public static func clone(_ this: crate.closure_tuple_clones.Loud, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.closure_tuple_clones.Loud {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> crate.closure_tuple_clones.Loud {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.closure_tuple_clones.Loud, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.closure_tuple_clones.Loud {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> crate.closure_tuple_clones.Loud {
+                do {
+                    let value_1: Swift.UInt8 = this._0
+                    var value: Swift.UInt8
+                    value = crate.closure_tuple_clones.PANIC_ON
+                    if value_1 == value {
+                        do {
+                            var value_2: RydshiftMirror.Arguments
+                            let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(this._0)
+                            let value_3: Swift.UInt8 = args._0
+                            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_3, formatter)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                            value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_1)
+                            try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (11 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        }
+                    }
+                }
+                do {
+                    var value_4: RydshiftMirror.Arguments
+                    let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(this._0)
+                    let value_5: Swift.UInt8 = args_2._0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_5, formatter_1)
+                    }
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                    value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_4)
+                }
+                return crate.closure_tuple_clones.Loud(try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, (10 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (14 as Swift.UInt32), column: (14 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl1 {
+            public typealias Value = crate.closure_tuple_clones.Loud
+
+            public static func drop(_ this: inout crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt8 = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func total(_ values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud)) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+            return try RydshiftMirror.Integer<Swift.UInt8>.add(try RydshiftMirror.Integer<Swift.UInt8>.add(values.0._0, values.1._0, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32))), values.2._0, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let operand: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((1 as Swift.UInt8)))
+            let operand_1: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((2 as Swift.UInt8)))
+            let values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (operand!, operand_1!, crate.closure_tuple_clones.Loud((3 as Swift.UInt8)))
+            var live_values: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_values = false
+                func make(_ taken: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud)) -> RydshiftMirror.Owning<Swift.UInt8> {
+                    let values_1: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = taken
+                    var owned_values_1: Swift.Bool = true
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try crate.closure_tuple_clones.total(values_1)
+                    }
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_values_1) {
+                            owned_values_1 = false
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values_1.0)
+                            } catch let dropping {
+                                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values_1.1)
+                                    try crate.closure_tuple_clones.Loud._drop(values_1.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                                throw dropping
+                            }
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values_1.1)
+                            } catch let dropping {
+                                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values_1.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_1)
+                                throw dropping
+                            }
+                            try crate.closure_tuple_clones.Loud._drop(values_1.2)
+                        }
+                    }
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt8> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt8> in
+                        let cloned: crate.closure_tuple_clones.Loud = try crate.closure_tuple_clones.impl0.clone(values_1.0, at: RydshiftMirror.StdLocations.current.library.tupleCloneField)
+                        let cloned_1: crate.closure_tuple_clones.Loud
+                        do throws(RydshiftMirror.Panic) {
+                            cloned_1 = try crate.closure_tuple_clones.impl0.clone(values_1.1, at: RydshiftMirror.StdLocations.current.library.tupleCloneField)
+                        } catch let panic {
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try { (dropped: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(dropped)
+                                }(cloned)
+                            }
+                            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                            throw panic
+                        }
+                        let cloned_2: crate.closure_tuple_clones.Loud
+                        do throws(RydshiftMirror.Panic) {
+                            cloned_2 = try crate.closure_tuple_clones.impl0.clone(values_1.2, at: RydshiftMirror.StdLocations.current.library.tupleCloneField)
+                        } catch let panic_1 {
+                            let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try { (dropped: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(dropped)
+                                }(cloned_1)
+                                try { (dropped: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(dropped)
+                                }(cloned)
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                            throw panic_1
+                        }
+                        let cloned_3: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (cloned, cloned_1, cloned_2)
+                        return make(cloned_3)
+                    }
+                    let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt8> = { () -> RydshiftMirror.Owning<Swift.UInt8> in
+                        return make(values_1)
+                    }
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                }
+                let closure: RydshiftMirror.Owning<Swift.UInt8> = make(values)
+                var live_closure: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let copy: RydshiftMirror.Owning<Swift.UInt8> = try RydshiftMirror.OwningClone<Swift.UInt8>.clone(closure, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (31 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    var live_copy: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value: RydshiftMirror.Arguments
+                            let args: (Swift.UInt8, Swift.UInt8) = (try closure.call(), try copy.call())
+                            let value_1: Swift.UInt8 = args.0
+                            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                            }
+                            let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                            let value_2: Swift.UInt8 = args.1
+                            let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_2, formatter_1)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                            value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("totals "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value)
+                        }
+                        do {
+                            live_closure = false
+                            let value_4: RydshiftMirror.Owning<Swift.UInt8> = closure
+                            try value_4.drop()
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("original dropped\n")))
+                        do {
+                            live_copy = false
+                            let value_5: RydshiftMirror.Owning<Swift.UInt8> = copy
+                            try value_5.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_copy) {
+                            live_copy = false
+                            try copy.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_closure) {
+                            live_closure = false
+                            try closure.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_values) {
+                            live_values = false
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values.0)
+                            } catch let dropping {
+                                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values.1)
+                                    try crate.closure_tuple_clones.Loud._drop(values.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_2)
+                                throw dropping
+                            }
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values.1)
+                            } catch let dropping {
+                                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_3)
+                                throw dropping
+                            }
+                            try crate.closure_tuple_clones.Loud._drop(values.2)
+                        }
+                        return
+                    } catch let panic_2 {
+                        let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_copy) {
+                                try copy.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_4)
+                        throw panic_2
+                    }
+                } catch let panic_3 {
+                    let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_closure) {
+                            try closure.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_5)
+                    throw panic_3
+                }
+            } catch let panic_4 {
+                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_values) {
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.closure_tuple_clones.Loud._drop(values.0)
+                        } catch let dropping {
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.closure_tuple_clones.Loud._drop(values.1)
+                                try crate.closure_tuple_clones.Loud._drop(values.2)
+                            }
+                            RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.closure_tuple_clones.Loud._drop(values.1)
+                        } catch let dropping {
+                            let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.closure_tuple_clones.Loud._drop(values.2)
+                            }
+                            RydshiftMirror.Panics.unwinding(dropping, called_closure_1)
+                            throw dropping
+                        }
+                        try crate.closure_tuple_clones.Loud._drop(values.2)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_4, called_closure_6)
+                throw panic_4
+            }
+        }
+
+        public static func panic_case_tuple_capture_clone_panics() throws(RydshiftMirror.Panic) -> () {
+            let operand: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((1 as Swift.UInt8)))
+            let operand_1: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((2 as Swift.UInt8)))
+            let values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (operand!, operand_1!, crate.closure_tuple_clones.Loud((3 as Swift.UInt8)))
+            var live_values: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_values = false
+                func make(_ taken: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud)) -> RydshiftMirror.Owning<Swift.UInt8> {
+                    let values_1: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = taken
+                    var owned_values_1: Swift.Bool = true
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try crate.closure_tuple_clones.total(values_1)
+                    }
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_values_1) {
+                            owned_values_1 = false
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values_1.0)
+                            } catch let dropping {
+                                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values_1.1)
+                                    try crate.closure_tuple_clones.Loud._drop(values_1.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                                throw dropping
+                            }
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values_1.1)
+                            } catch let dropping {
+                                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values_1.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_1)
+                                throw dropping
+                            }
+                            try crate.closure_tuple_clones.Loud._drop(values_1.2)
+                        }
+                    }
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt8> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt8> in
+                        let cloned: crate.closure_tuple_clones.Loud = try crate.closure_tuple_clones.impl0.clone(values_1.0, at: RydshiftMirror.StdLocations.current.library.tupleCloneField)
+                        let cloned_1: crate.closure_tuple_clones.Loud
+                        do throws(RydshiftMirror.Panic) {
+                            cloned_1 = try crate.closure_tuple_clones.impl0.clone(values_1.1, at: RydshiftMirror.StdLocations.current.library.tupleCloneField)
+                        } catch let panic {
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try { (dropped: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(dropped)
+                                }(cloned)
+                            }
+                            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                            throw panic
+                        }
+                        let cloned_2: crate.closure_tuple_clones.Loud
+                        do throws(RydshiftMirror.Panic) {
+                            cloned_2 = try crate.closure_tuple_clones.impl0.clone(values_1.2, at: RydshiftMirror.StdLocations.current.library.tupleCloneField)
+                        } catch let panic_1 {
+                            let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try { (dropped: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(dropped)
+                                }(cloned_1)
+                                try { (dropped: crate.closure_tuple_clones.Loud) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(dropped)
+                                }(cloned)
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                            throw panic_1
+                        }
+                        let cloned_3: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (cloned, cloned_1, cloned_2)
+                        return make(cloned_3)
+                    }
+                    let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt8> = { () -> RydshiftMirror.Owning<Swift.UInt8> in
+                        return make(values_1)
+                    }
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                }
+                let closure: RydshiftMirror.Owning<Swift.UInt8> = make(values)
+                var live_closure: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    crate.closure_tuple_clones.PANIC_ON = (3 as Swift.UInt8)
+                    let _copy: RydshiftMirror.Owning<Swift.UInt8> = try RydshiftMirror.OwningClone<Swift.UInt8>.clone(closure, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (44 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    var live__copy: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        if RydshiftMirror.Live.holds(live__copy) {
+                            live__copy = false
+                            try _copy.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_closure) {
+                            live_closure = false
+                            try closure.drop()
+                        }
+                        if RydshiftMirror.Live.holds(live_values) {
+                            live_values = false
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values.0)
+                            } catch let dropping {
+                                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values.1)
+                                    try crate.closure_tuple_clones.Loud._drop(values.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                                throw dropping
+                            }
+                            do throws(RydshiftMirror.Panic) {
+                                try crate.closure_tuple_clones.Loud._drop(values.1)
+                            } catch let dropping {
+                                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try crate.closure_tuple_clones.Loud._drop(values.2)
+                                }
+                                RydshiftMirror.Panics.unwinding(dropping, called_closure_1)
+                                throw dropping
+                            }
+                            try crate.closure_tuple_clones.Loud._drop(values.2)
+                        }
+                        return
+                    } catch let panic_2 {
+                        let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live__copy) {
+                                try _copy.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_2)
+                        throw panic_2
+                    }
+                } catch let panic_3 {
+                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_closure) {
+                            try closure.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_3)
+                    throw panic_3
+                }
+            } catch let panic_4 {
+                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_values) {
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.closure_tuple_clones.Loud._drop(values.0)
+                        } catch let dropping {
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.closure_tuple_clones.Loud._drop(values.1)
+                                try crate.closure_tuple_clones.Loud._drop(values.2)
+                            }
+                            RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                            throw dropping
+                        }
+                        do throws(RydshiftMirror.Panic) {
+                            try crate.closure_tuple_clones.Loud._drop(values.1)
+                        } catch let dropping {
+                            let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.closure_tuple_clones.Loud._drop(values.2)
+                            }
+                            RydshiftMirror.Panics.unwinding(dropping, called_closure_1)
+                            throw dropping
+                        }
+                        try crate.closure_tuple_clones.Loud._drop(values.2)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_4, called_closure_4)
+                throw panic_4
+            }
+        }
+    }
+}

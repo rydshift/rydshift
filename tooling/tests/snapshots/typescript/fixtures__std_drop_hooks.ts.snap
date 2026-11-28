@@ -288,7 +288,7 @@ function locals(): undefined {
 							const closure2: {
 								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 							}["call"] = Closure.owning((count: number): number => {
-								return U32.Add.add(count, 1, panicSite1);
+								return U32.add(count, 1, panicSite1);
 							}, (): void => {
 								if (owned6) {
 									dropGlue1(owned5);
@@ -377,5 +377,5 @@ export function main(): undefined {
 	locals();
 	return;
 }
-Island.registerValue("[crate]:6250", HELD());
-Island.registerValue("[crate]:6251", COUNT());
+Island.registerValue("[crate]:8611", HELD());
+Island.registerValue("[crate]:8612", COUNT());

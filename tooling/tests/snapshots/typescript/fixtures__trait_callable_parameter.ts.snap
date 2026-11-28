@@ -5,6 +5,7 @@ import "./fixtures.std-locations.ts";
 import { I32, Str, Fmt, Closure, print, unwinding, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_callable_parameter.rs", 8, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("fixtures/src/trait_callable_parameter.rs", 29, 52);
 const panicSite2 = Location.at("fixtures/src/trait_callable_parameter.rs", 35, 13);
 function dropGlue0(value: Noisy): void {
@@ -23,7 +24,7 @@ export function apply<
 	{
 		let unwound = false;
 		try {
-			return function_(1, panicSite0, Location.std().library.fnCall);
+			return function_(1, panicSite0, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -70,7 +71,7 @@ export function main(): undefined {
 	const args: [number] = [apply<undefined, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>((value: number): number => {
-		return I32.Add.add(value, 2, panicSite1);
+		return I32.add(value, 2, panicSite1);
 	}, impl0<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]>())] satisfies [number];
@@ -114,7 +115,7 @@ export function main(): undefined {
 					debugHex: null
 				}]);
 				print(v3);
-				return I32.Add.add(value2, 3, panicSite2);
+				return I32.add(value2, 3, panicSite2);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(noisy2);

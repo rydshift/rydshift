@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, RefRecord, Cell, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, LocalKey, Island, Vec, Mem, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, RefRecord, Cell, Never, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Hasher, RandomState, RepeatIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_generation.rs", 53, 5);
 const panicSite1 = Location.at("fixtures/src/drop_generation.rs", 86, 26);
@@ -210,6 +210,7 @@ function take(value: Noisy, borrowed: Noisy): undefined {
 function panickingIndex(): number | bigint {
 	print(Fmt.compose(["index\n"], [], []));
 	panicArguments(Fmt.compose(["index"], [], []), panicSite0);
+	return Never.unreachable();
 }
 function replaceGeneric<Value>(place: Value | Ref<Value>, value: Value, drop0?: (value: Value) => void): undefined {
 	let live = true;
@@ -591,7 +592,7 @@ function matchGuard(flag: boolean): undefined {
 			try {
 				const t: Noisy = make("guard temporary");
 				tmp = t;
-				v = Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(t[0])), 2);
+				v = IntegerCrossing.wideHybrid(Str.len(t[0])) > 2;
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -1273,6 +1274,7 @@ export function panicCaseTemporary(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseScopeEnd(): undefined {
 	let pinned!: Noisy;
@@ -1317,6 +1319,7 @@ export function panicCaseScopeEnd(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseStandardDrop(): undefined {
 	const cell2: Cell<Noisy> = Cell.new(make("standard old"));
@@ -1337,6 +1340,7 @@ export function panicCaseStandardDrop(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseGenericStore(): undefined {
 	let generic: Noisy = make("old");
@@ -1383,6 +1387,7 @@ export function panicCaseGenericStore(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseImpliedBounds(): undefined {
 	const chosen: string = choose<Noisy>({} satisfies Chooser, make("bound value"), impl8(impl7), impl7, dropGlue2);
@@ -1402,6 +1407,7 @@ export function panicCaseImpliedBounds(): undefined {
 	}]);
 	print(v);
 	panicArguments(Fmt.compose(["after bound"], [], []), panicSite7);
+	return Never.unreachable();
 }
 export const impl0 = { clone: (arg0: Noisy, _at?: Location) => {
 	return clone(arg0);
@@ -1448,4 +1454,4 @@ export function impl8(supertrait0: {
 	};
 	return record;
 }
-Island.registerValue("[crate]:1487", LOCAL());
+Island.registerValue("[crate]:2535", LOCAL());

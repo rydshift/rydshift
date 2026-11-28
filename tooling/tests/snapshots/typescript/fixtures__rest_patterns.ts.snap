@@ -27,7 +27,7 @@ function sharedRest(held: Option<number[]>): number {
 	let rest!: number[];
 	let rest2!: number[];
 	if (true && held !== null && true && held.length >= 2 && (first = Vec.index(held, 0), true) && (last = Vec.index(held, held.length - 1), true) && (rest2 = Vec.slice(held, 1, held.length - 1), true) && true && (rest = rest2, true) && true) {
-		return I32.Add.add(I32.Add.add(I32.add(first, I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(0), panicSite0), 10, panicSite0), panicSite1), I32.Mul.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(1), panicSite2), 100, panicSite2), panicSite1), I32.mul(last, 1e3, panicSite3), panicSite1);
+		return I32.add(I32.add(I32.add(first, I32.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(0), panicSite0), 10, panicSite0), panicSite1), I32.mul(Vec.index(rest, IntegerCrossing.narrowHybrid(1), panicSite2), 100, panicSite2), panicSite1), I32.mul(last, 1e3, panicSite3), panicSite1);
 	} else {
 		return -1;
 	}
@@ -83,7 +83,7 @@ function sharedRestOfMutable(values: number[] | SliceMut<number>): number | bigi
 	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[];
 	if (true && values.length >= 1 && (first = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
-		return Usize.Add.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), IntegerCrossing.wideHybrid(Vec.len(rest)), panicSite8);
+		return Usize.add(Result.unwrapOr(Usize.tryCast(first, "i32"), 0), IntegerCrossing.wideHybrid(Vec.len(rest)), panicSite8);
 	} else {
 		return 0;
 	}

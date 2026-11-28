@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Result, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Result, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/result_types.rs", 81, 22);
 const panicSite1 = Location.at("fixtures/src/result_types.rs", 157, 8);
@@ -104,14 +104,14 @@ export function testMatchResultWithGuards(result: Result<number, RustString>): R
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && result.ok && (n = result.value, true)) {
-		if (Cmp.gt(I32.PartialOrd, n, 100)) {
+		if (n > 100) {
 			matched = true;
 			return RustString.toString("Large success", Str.Display);
 		}
 	}
 	let n2!: number;
 	if (!matched && true && result.ok && (n2 = result.value, true)) {
-		if (Cmp.gt(I32.PartialOrd, n2, 0)) {
+		if (n2 > 0) {
 			matched = true;
 			return RustString.toString("Small success", Str.Display);
 		}
@@ -424,7 +424,7 @@ export function testResultParameterDestructuringOk(result: Result<number, RustSt
 	let value!: number;
 	if (!matched && true && result.ok && (value = result.value, true)) {
 		matched = true;
-		return I32.Mul.mul(value, 2, panicSite0);
+		return I32.mul(value, 2, panicSite0);
 	}
 	if (!matched && true && !result.ok && true) {
 		matched = true;
@@ -482,7 +482,7 @@ export function testResultAndThenLike(result: Result<number, RustString>): Resul
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && result.ok && (n = result.value, true)) {
-		if (Cmp.gt(I32.PartialOrd, n, 0)) {
+		if (n > 0) {
 			matched = true;
 			let v!: RustString;
 			let v2!: Arguments;
@@ -721,7 +721,7 @@ export function testResultIsOkErr(result: Result<number, RustString>): [boolean,
 export function testResultEarlyReturn(values: number[]): Result<number, RustString> {
 	loop: for (const item of values) {
 		const value: number = item;
-		if (Cmp.lt(I32.PartialOrd, value, 0)) {
+		if (value < 0) {
 			return err(RustString.toString("Negative value found", Str.Display));
 		}
 	}
@@ -738,7 +738,7 @@ export function testResultQuestionMarkLike(first: Result<number, RustString>, se
 		return err(try_2.error);
 	}
 	const b: number = try_2.value;
-	return ok(I32.Add.add(a, b, panicSite1));
+	return ok(I32.add(a, b, panicSite1));
 }
 export function testResultWithCustomTypes(result: Result<SuccessData, ErrorData>): RustString {
 	let matched: boolean = false;

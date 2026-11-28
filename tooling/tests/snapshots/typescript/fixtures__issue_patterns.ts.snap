@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/issue_patterns.rs", 26, 9);
 const panicSite1 = Location.at("fixtures/src/issue_patterns.rs", 34, 34);
@@ -12,6 +12,7 @@ const panicSite4 = Location.at("fixtures/src/issue_patterns.rs", 80, 58);
 const panicSite5 = Location.at("fixtures/src/issue_patterns.rs", 84, 35);
 const panicSite6 = Location.at("fixtures/src/issue_patterns.rs", 88, 19);
 const panicSite7 = Location.at("fixtures/src/issue_patterns.rs", 115, 18);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 type Shape = {
 	readonly tag: "Circle";
 	0: number;
@@ -45,10 +46,7 @@ export function eq(self: Shape, other: Shape): boolean {
 	const enum_: Shape = self;
 	const s: number | bigint = enum_.tag === "Circle" ? 0 : enum_.tag === "Rectangle" ? 1 : 2;
 	const enum_2: Shape = other;
-	let b: boolean = {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2.tag === "Circle" ? 0 : enum_2.tag === "Rectangle" ? 1 : 2);
+	let b: boolean = s === (enum_2.tag === "Circle" ? 0 : enum_2.tag === "Rectangle" ? 1 : 2);
 	let v!: boolean;
 	let __self0!: number;
 	let __arg10!: number;
@@ -118,10 +116,7 @@ export function eq2(self: Color, other: Color): boolean {
 	const enum_: Color = self;
 	const s: number | bigint = enum_ === "Red" ? 0 : 1;
 	const enum_2: Color = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Red" ? 0 : 1);
+	return s === (enum_2 === "Red" ? 0 : 1);
 }
 function optionMatch(value: Option<number>): number {
 	let matched: boolean = false;
@@ -131,10 +126,7 @@ function optionMatch(value: Option<number>): number {
 	}
 	let number_!: number;
 	if (!matched && true && value !== null && (number_ = value, true)) {
-		if ({
-			...I32.PartialEq,
-			isEq: true
-		}.eq(number_, 0)) {
+		if (number_ === 0) {
 			matched = true;
 			return number_;
 		}
@@ -174,7 +166,7 @@ function area(shape: Shape): number {
 	let radius!: number;
 	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
 		matched = true;
-		return I32.Mul.mul(I32.mul(radius, radius, panicSite1), 3, panicSite1);
+		return I32.mul(I32.mul(radius, radius, panicSite1), 3, panicSite1);
 	}
 	let width!: number;
 	let height!: number;
@@ -463,7 +455,7 @@ export function main(): undefined {
 		const value4: Option<number> = item5;
 		let v11!: Arguments;
 		const args21: [Option<number>, Option<number>] = [Option.map(value4, (number_: number): number => {
-			return I32.Mul.mul(number_, 3, panicSite3);
+			return I32.mul(number_, 3, panicSite3);
 		}), value4] satisfies [Option<number>, Option<number>];
 		const args22: Argument[] = [Fmt.arg(args21[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v11 = Fmt.compose([
@@ -494,8 +486,8 @@ export function main(): undefined {
 		print(v11);
 		let v12!: Arguments;
 		const args23: [Option<number>, Option<number>] = [Option.andThen(value4, (number_2: number): Option<number> => {
-			if (Cmp.gt(I32.PartialOrd, number_2, 0)) {
-				return some(I32.Add.add(number_2, 1, panicSite4));
+			if (number_2 > 0) {
+				return some(I32.add(number_2, 1, panicSite4));
 			} else {
 				return null;
 			}
@@ -529,10 +521,7 @@ export function main(): undefined {
 		print(v12);
 		let v13!: Arguments;
 		const args25: [Option<number>, Option<number>] = [Option.filter(value4, (number_3: number): boolean => {
-			return {
-				...I32.PartialEq,
-				isEq: true
-			}.eq(I32.rem(number_3, 2, panicSite5), 0);
+			return I32.rem(number_3, 2, panicSite5) === 0;
 		}), value4] satisfies [Option<number>, Option<number>];
 		const args26: Argument[] = [Fmt.arg(args25[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args25[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v13 = Fmt.compose([
@@ -688,7 +677,7 @@ export function main(): undefined {
 		print(v17);
 		let v18!: Arguments;
 		const args35: [Option<RustString>, Option<RustString>] = [Option.andThen(Option.Clone(RustString.Clone).clone(value5), (text2: RustString): Option<RustString> => {
-			return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_130158);
+			return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_161034);
 		}), value5] satisfies [Option<RustString>, Option<RustString>];
 		const args36: Argument[] = [Fmt.arg(args35[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args35[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v18 = Fmt.compose([
@@ -719,10 +708,7 @@ export function main(): undefined {
 		print(v18);
 		let v19!: Arguments;
 		const args37: [Option<RustString>, Option<RustString>] = [Option.filter(Option.Clone(RustString.Clone).clone(value5), (text3: RustString): boolean => {
-			return {
-				...Usize.PartialEq,
-				isEq: true
-			}.eq(IntegerCrossing.wideHybrid(RustString.len(text3)), 4);
+			return IntegerCrossing.wideHybrid(RustString.len(text3)) === 4;
 		}), value5] satisfies [Option<RustString>, Option<RustString>];
 		const args38: Argument[] = [Fmt.arg(args37[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args37[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 		v19 = Fmt.compose([
@@ -854,7 +840,7 @@ export function main(): undefined {
 	})), null] satisfies Option<number[]>[]) {
 		const value6: Option<number[]> = item7;
 		let v23!: Arguments;
-		const args45: [Option<number | bigint>, Option<number[]>] = [Option.map(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value6), (items: number[]): number | bigint => {
+		const args45: [Option<number | bigint>, Option<number[]>] = [Option.map(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value6), (items: number[]): number | bigint => {
 			return IntegerCrossing.wideHybrid(Vec.len(items));
 		}), value6] satisfies [Option<number | bigint>, Option<number[]>];
 		const args46: Argument[] = [Fmt.arg(args45[1], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args45[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -885,7 +871,7 @@ export function main(): undefined {
 		}]);
 		print(v23);
 		let v24!: Arguments;
-		const args47: [Option<number>, Option<number[]>] = [Option.andThen(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value6), (items2: number[]): Option<number> => {
+		const args47: [Option<number>, Option<number[]>] = [Option.andThen(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value6), (items2: number[]): Option<number> => {
 			return Option.copied(Vec.first(items2));
 		}), value6] satisfies [Option<number>, Option<number[]>];
 		const args48: Argument[] = [Fmt.arg(args47[1], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args47[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -916,7 +902,7 @@ export function main(): undefined {
 		}]);
 		print(v24);
 		let v25!: Arguments;
-		const args49: [Option<number[]>, Option<number[]>] = [Option.filter(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)).clone(value6), (items3: number[]): boolean => {
+		const args49: [Option<number[]>, Option<number[]>] = [Option.filter(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value6), (items3: number[]): boolean => {
 			return !Vec.isEmpty(items3);
 		}), value6] satisfies [Option<number[]>, Option<number[]>];
 		const args50: Argument[] = [Fmt.arg(args49[1], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args49[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -1195,9 +1181,9 @@ export const impl3 = { fmt: (arg0: Color, arg1: Formatter) => {
 export const impl5 = { eq: (arg0: Color, arg1: Color, _at?: Location) => {
 	return eq2(arg0, arg1);
 } };
-const pointed$[crate]_130158: {
+const pointed$[crate]_161034: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: string): RustString => {
 	return RustString.toString(argument0_, Str.Display);
 };
-Island.registerValue("[crate]:130158", pointed$[crate]_130158);
+Island.registerValue("[crate]:161034", pointed$[crate]_161034);

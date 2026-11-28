@@ -2,14 +2,17 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Fmt, print, ok, err, panicLiteral, unwinding, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument } from "@rydshift/mirror";
+import { I32, U8, Fmt, print, ok, err, Tries, panicLiteral, unwinding, Location } from "@rydshift/mirror";
+import type { Result, Arguments, Argument, TryRecord, FromResidualRecord, ResidualRecord } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/custom_try.rs", 34, 26);
 const panicSite1 = Location.at("fixtures/src/custom_try.rs", 46, 27);
 function dropGlue1<T>(value: Result<T, number>, drop0?: (value: T) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} else {}
 }
@@ -95,8 +98,11 @@ export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<
 			unwinding(thrown2, () => {
 				if (self[0].ok) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0].value);
+						{
+							const dropped2 = self[0].value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
@@ -108,8 +114,11 @@ export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<
 			if (!unwound2) {
 				if (self[0].ok) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0].value);
+						{
+							const dropped2 = self[0].value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
@@ -151,7 +160,7 @@ function addOne(value: Outcome<number>): Outcome<number> {
 	if (!matched) {
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	return fromOutput<number>(I32.Add.add(v, 1, panicSite0));
+	return fromOutput<number>(I32.add(v, 1, panicSite0));
 }
 function show(value: Outcome<number>): undefined {
 	let matched: boolean = false;
@@ -203,7 +212,7 @@ function incrementFlow(value: Result<number, number>): Result<number, number> {
 		return err(try_.error);
 	}
 	const inner: number = try_.value;
-	return ok(U8.Add.add(inner, 1, panicSite1));
+	return ok(U8.add(inner, 1, panicSite1));
 }
 function showFlow(value: Result<number, number>): undefined {
 	let matched: boolean = false;
@@ -255,4 +264,25 @@ export function main(): undefined {
 	showFlow(incrementFlow(ok(4)));
 	showFlow(incrementFlow(err(7)));
 	return;
+}
+export function impl1<T>(drop0?: (value: T) => void): FromResidualRecord<Outcome<T>, Result<never, number>> {
+	const record = { fromResidual: (arg0: Result<never, number>) => {
+		return fromResidual<T>(arg0, drop0);
+	} };
+	return record;
+}
+export function impl0<T>(drop0?: (value: T) => void): TryRecord<Outcome<T>, T, Result<never, number>> {
+	const record2 = {
+		fromOutput: (arg0: T) => {
+			return fromOutput<T>(arg0, drop0);
+		},
+		branch: (arg0: Outcome<T>) => {
+			return branch<T>(arg0, drop0);
+		},
+		fromResidual: impl1<T>(drop0).fromResidual,
+		get residual_0(): ResidualRecord<T, Result<T, number>, Result<never, number>> {
+			return Tries.residualResult<number, T>();
+		}
+	};
+	return record2;
 }

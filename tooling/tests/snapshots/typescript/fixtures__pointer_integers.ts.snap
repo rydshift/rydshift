@@ -94,7 +94,7 @@ export function main(): undefined {
 	print(v2);
 	const safe: number | bigint = Usize.shl(1, 53, panicSite1);
 	let v3!: Arguments;
-	const args5: [number | bigint] = [Usize.Add.add(safe, 17, panicSite2)] satisfies [number | bigint];
+	const args5: [number | bigint] = [Usize.add(safe, 17, panicSite2)] satisfies [number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -201,7 +201,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite3), Usize.Add.add(safe, 2, panicSite4))) {
+	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite3), Usize.add(safe, 2, panicSite4))) {
 		const value3: number | bigint = item2;
 		let v9!: Arguments;
 		const args13: [number | bigint] = [value3] satisfies [number | bigint];
@@ -226,7 +226,7 @@ export function main(): undefined {
 	}, (value4: RustString) => {
 		text2 = value4;
 	});
-	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.Add.add(safe, 1, panicSite5)), panicSite6);
+	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.add(safe, 1, panicSite5)), panicSite6);
 	let v10!: Arguments;
 	const args15: [RustString] = [text2] satisfies [RustString];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
@@ -242,7 +242,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const atomic: AtomicType<number | bigint> = Atomic.new(Usize.Add.add(safe, 1, panicSite7), Usize);
+	const atomic: AtomicType<number | bigint> = Atomic.new(Usize.add(safe, 1, panicSite7), Usize);
 	let v11!: Arguments;
 	const args17: [number | bigint, number | bigint] = [Atomic.fetchAdd(atomic, 2, AtomicOrdering.Relaxed), Atomic.load(atomic, AtomicOrdering.Relaxed)] satisfies [number | bigint, number | bigint];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
@@ -276,7 +276,7 @@ export function main(): undefined {
 }
 export function panicCaseIndexPastNumber(): undefined {
 	let v!: Arguments;
-	const args: [number] = [indexed([7] satisfies number[], Usize.Add.add(Usize.shl(1, 53, panicSite8), 1, panicSite8))] satisfies [number];
+	const args: [number] = [indexed([7] satisfies number[], Usize.add(Usize.shl(1, 53, panicSite8), 1, panicSite8))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

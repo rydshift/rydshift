@@ -12,6 +12,7 @@ const panicSite4 = Location.at("fixtures/src/indexed_assignment.rs", 11, 5);
 const panicSite5 = Location.at("fixtures/src/indexed_assignment.rs", 15, 5);
 const panicSite6 = Location.at("fixtures/src/indexed_assignment.rs", 16, 5);
 const panicSite7 = Location.at("fixtures/src/indexed_assignment.rs", 19, 30);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite8 = Location.at("fixtures/src/indexed_assignment.rs", 24, 9);
 const panicSite9 = Location.at("fixtures/src/indexed_assignment.rs", 24, 23);
 const panicSite10 = Location.at("fixtures/src/indexed_assignment.rs", 25, 9);
@@ -139,7 +140,7 @@ export function main(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -328,7 +329,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(2), Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {

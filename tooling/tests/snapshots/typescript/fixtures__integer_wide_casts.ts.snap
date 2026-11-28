@@ -19,7 +19,7 @@ const panicSite11 = Location.at("fixtures/src/integer_wide_casts.rs", 13, 31);
 const panicSite12 = Location.at("fixtures/src/integer_wide_casts.rs", 22, 26);
 const panicSite13 = Location.at("fixtures/src/integer_wide_casts.rs", 22, 39);
 function toF32(): undefined {
-	const pastTie: bigint = U64.Add.add(U64.Add.add(U64.shl(1n, 60, panicSite0), U64.shl(1n, 36, panicSite1), panicSite0), 1n, panicSite0);
+	const pastTie: bigint = U64.add(U64.add(U64.shl(1n, 60, panicSite0), U64.shl(1n, 36, panicSite1), panicSite0), 1n, panicSite0);
 	let v!: Arguments;
 	const args: [number, bigint] = [F32.fromBigInt(pastTie), pastTie] satisfies [number, bigint];
 	const args2: Argument[] = [Fmt.arg(args[1], U64.Display.fmt), Fmt.arg(args[0], F32.Display.fmt)] satisfies Argument[];
@@ -49,7 +49,7 @@ function toF32(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const negative: bigint = I64.neg(I64.Add.add(I64.Add.add(I64.shl(1n, 60, panicSite2), I64.shl(1n, 36, panicSite3), panicSite2), 1n, panicSite4), panicSite5);
+	const negative: bigint = I64.neg(I64.add(I64.add(I64.shl(1n, 60, panicSite2), I64.shl(1n, 36, panicSite3), panicSite2), 1n, panicSite4), panicSite5);
 	let v2!: Arguments;
 	const args3: [number, bigint] = [F32.fromBigInt(negative), negative] satisfies [number, bigint];
 	const args4: Argument[] = [Fmt.arg(args3[1], I64.Display.fmt), Fmt.arg(args3[0], F32.Display.fmt)] satisfies Argument[];
@@ -79,7 +79,7 @@ function toF32(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const wide: bigint = U128.Add.add(U128.Add.add(U128.shl(1n, 100, panicSite6), U128.shl(1n, 76, panicSite7), panicSite6), 1n, panicSite6);
+	const wide: bigint = U128.add(U128.add(U128.shl(1n, 100, panicSite6), U128.shl(1n, 76, panicSite7), panicSite6), 1n, panicSite6);
 	let v3!: Arguments;
 	const args5: [number, bigint] = [F32.fromBigInt(wide), wide] satisfies [number, bigint];
 	const args6: Argument[] = [Fmt.arg(args5[1], U128.Display.fmt), Fmt.arg(args5[0], F32.Display.fmt)] satisfies Argument[];
@@ -109,7 +109,7 @@ function toF32(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const wideNegative: bigint = I128.neg(I128.Add.add(I128.Add.add(I128.shl(1n, 100, panicSite8), I128.shl(1n, 76, panicSite9), panicSite8), 1n, panicSite10), panicSite11);
+	const wideNegative: bigint = I128.neg(I128.add(I128.add(I128.shl(1n, 100, panicSite8), I128.shl(1n, 76, panicSite9), panicSite8), 1n, panicSite10), panicSite11);
 	let v4!: Arguments;
 	const args7: [number, bigint] = [F32.fromBigInt(wideNegative), wideNegative] satisfies [number, bigint];
 	const args8: Argument[] = [Fmt.arg(args7[1], I128.Display.fmt), Fmt.arg(args7[0], F32.Display.fmt)] satisfies Argument[];
@@ -202,7 +202,7 @@ function toF32(): undefined {
 	return;
 }
 function toF64(): undefined {
-	const pastTie: bigint = U128.Add.add(U128.Add.add(U128.shl(1n, 100, panicSite12), U128.shl(1n, 47, panicSite13), panicSite12), 1n, panicSite12);
+	const pastTie: bigint = U128.add(U128.add(U128.shl(1n, 100, panicSite12), U128.shl(1n, 47, panicSite13), panicSite12), 1n, panicSite12);
 	let v!: Arguments;
 	const args: [number, bigint] = [F64.fromBigInt(pastTie), pastTie] satisfies [number, bigint];
 	const args2: Argument[] = [Fmt.arg(args[1], U128.Display.fmt), Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];

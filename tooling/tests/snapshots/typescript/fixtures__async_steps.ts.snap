@@ -137,7 +137,7 @@ function add(left: number, right: number): Future<number> {
 		{
 			let unwound = false;
 			try {
-				return U32.Add.add(left3, right3, panicSite0);
+				return U32.add(left3, right3, panicSite0);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -163,10 +163,7 @@ function sumTo(limit: number): Future<number> {
 				let total: number = 0;
 				let index: number = 0;
 				loop: while (true) {
-					if ({
-						...U32.PartialEq,
-						isEq: true
-					}.eq(index, limit3)) {
+					if (index === limit3) {
 						break loop;
 					}
 					let v!: number;
@@ -763,6 +760,6 @@ export function mainFuture(): Future<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
-export const impl1 = { poll: (arg0: Yield, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl1 = { poll: (arg0: Yield | Ref<Yield>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };

@@ -6,6 +6,7 @@ import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some,
 import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/clone_panics.rs", 32, 13);
 const panicSite1 = Location.at("fixtures/src/clone_panics.rs", 54, 11);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite2 = Location.at("fixtures/src/clone_panics.rs", 60, 11);
 const panicSite3 = Location.at("fixtures/src/clone_panics.rs", 64, 10);
 const panicSite4 = Location.at("fixtures/src/clone_panics.rs", 99, 11);
@@ -92,13 +93,7 @@ export function fmt(self: Fragile, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Fragile", ["id", "copy"], [self.id, self.copy], [U32.Debug, Bool.Debug]);
 }
 export function eq(self: Fragile, other: Fragile): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self.id, other.id) && {
-		...Bool.PartialEq,
-		isEq: true
-	}.eq(self.copy, other.copy);
+	return self.id === other.id && self.copy === other.copy;
 }
 export function assertFieldsAreEq(self: Fragile): undefined {
 	return;
@@ -134,10 +129,7 @@ export function clone(self: Fragile): Fragile {
 	const s: number = self.id;
 	let v!: number;
 	v = PANIC_ON().v;
-	if ({
-		...U32.PartialEq,
-		isEq: true
-	}.eq(s, v)) {
+	if (s === v) {
 		let v2!: Arguments;
 		const args: [number] = [self.id] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -248,7 +240,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let copied: number[][] = Vec.made(Vec.toVec(original, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	let copied: number[][] = Vec.made(Vec.toVec(original, Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -605,7 +597,7 @@ export function panicCaseVecClone(): undefined {
 		let unwound4 = false;
 		try {
 			panicOn(3);
-			const _copy: Fragile[] = Vec.Clone(impl7, dropGlue0, Location.std().collections.vecCloneElement).clone(values);
+			const _copy: Fragile[] = Vec.Clone(impl7, dropGlue0, Location.stdAt(stdSite0)).clone(values);
 			{
 				let unwound3 = false;
 				try {
@@ -1154,7 +1146,7 @@ export function panicCaseHashMapClone(): undefined {
 }
 export function panicCaseBtreeMapClone(): undefined {
 	const map: BTreeMap<number, Fragile> = Iter.collectBTreeMap(Iter.map(Range.new<number>(0, 30), (id: number): [number, Fragile] => {
-		return [id, fragile(U32.Add.add(id, 100, panicSite5))] satisfies [number, Fragile];
+		return [id, fragile(U32.add(id, 100, panicSite5))] satisfies [number, Fragile];
 	}), U32.Ord, {
 		...U32.PartialEq,
 		isEq: true

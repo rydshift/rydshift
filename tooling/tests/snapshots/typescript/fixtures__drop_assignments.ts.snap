@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/drop_assignments.rs", 73, 13);
 const panicSite1 = Location.at("fixtures/src/drop_assignments.rs", 96, 9);
@@ -270,10 +270,7 @@ export function drop_2(self: Fragile): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	if ({
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], 0)) {
+	if (self[0] === 0) {
 		let v2!: Arguments;
 		const args3: [number] = [self[0]] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -407,7 +404,7 @@ function overwriteFragile(slot: Fragile, value: Fragile): undefined {
 	}
 }
 function refused(value: number): Noisy {
-	if (Cmp.gt(U8.PartialOrd, value, 200)) {
+	if (value > 200) {
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -586,7 +583,7 @@ function replaced(noisy: Noisy[]): number {
 					}
 				}
 			}
-			return U8.Add.add(Vec.index(noisy, IntegerCrossing.narrowHybrid(0), panicSite4)[0], Vec.index(noisy, IntegerCrossing.narrowHybrid(1), panicSite5)[0], panicSite4);
+			return U8.add(Vec.index(noisy, IntegerCrossing.narrowHybrid(0), panicSite4)[0], Vec.index(noisy, IntegerCrossing.narrowHybrid(1), panicSite5)[0], panicSite4);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, F64, Bool, Str, RustString, Fmt, print, Cmp } from "@rydshift/mirror";
+import { I32, U32, F64, Bool, Str, RustString, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 export type TestUser = {
 	userName: RustString;
@@ -48,7 +48,7 @@ export const TestUser = {
 		return;
 	},
 	isPremiumUser: function(self: TestUser): boolean {
-		return Cmp.gt(F64.PartialOrd, self.accountBalance, 100);
+		return self.accountBalance > 100;
 	}
 };
 export function testTemplateLiteralIssues(): undefined {
@@ -376,7 +376,7 @@ export function testConstructorParameters(): undefined {
 export function testFormatStringEdgeCases(): undefined {
 	const basePrice: number = 99.99;
 	const taxRate: number = .08;
-	const finalPrice: number = F64.Mul.mul(basePrice, F64.Add.add(1, taxRate));
+	const finalPrice: number = basePrice * (1 + taxRate);
 	let v!: Arguments;
 	const args: [number] = [basePrice] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], F64.Display.fmt)] satisfies Argument[];
@@ -393,7 +393,7 @@ export function testFormatStringEdgeCases(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number] = [F64.Mul.mul(taxRate, 100)] satisfies [number];
+	const args3: [number] = [taxRate * 100] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["Tax rate: ", "%\n"], args4, [{
 		arg: 0,

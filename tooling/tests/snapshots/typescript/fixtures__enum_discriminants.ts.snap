@@ -65,10 +65,7 @@ export function eq(self: Level, other: Level): boolean {
 	const enum_: Level = self;
 	const s: number | bigint = enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3;
 	const enum_2: Level = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
+	return s === (enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
 }
 export function partialCmp(self: Level, other: Level): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -437,7 +434,7 @@ export function main(): undefined {
 		some(1),
 		null,
 		some(2)
-	] satisfies Option<number>[]), pointed$[crate]_66980), Discriminant.Hash, {
+	] satisfies Option<number>[]), pointed$[crate]_94139), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -876,7 +873,7 @@ export function main(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_67371), Discriminant.Hash, {
+	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_94530), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -1010,7 +1007,7 @@ export const impl18 = { clone: (arg0: Byte, _at?: Location) => {
 export const impl19 = { clone: (value: Byte): Byte => {
 	return value;
 } };
-const pointed$[crate]_66980: {
+const pointed$[crate]_94139: {
 	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): DiscriminantObject;
 }["call"] = (argument0: Option<number>): DiscriminantObject => {
 	return genericDiscriminant<Option<number>>(argument0, {
@@ -1035,11 +1032,11 @@ const pointed$[crate]_66980: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("[crate]:66980", pointed$[crate]_66980);
-const pointed$[crate]_67371: {
+Island.registerValue("[crate]:94139", pointed$[crate]_94139);
+const pointed$[crate]_94530: {
 	"call"(arg0: Shape, caller0?: Location, traitCaller?: Location): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("[crate]:67371", pointed$[crate]_67371);
+Island.registerValue("[crate]:94530", pointed$[crate]_94530);

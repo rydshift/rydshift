@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, RefRecord, Ordering, FmtError, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, RefRecord, Ordering, FmtError, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, ToUppercase } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/program_text.rs", 19, 33);
 const panicSite1 = Location.at("fixtures/src/program_text.rs", 20, 38);
@@ -69,7 +69,7 @@ const TextStats = {
 			const rawWord: string = item2;
 			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
 				return !Char.isAlphanumeric(ch2);
-			})), pointed$[crate]_210652, "keeps"));
+			})), pointed$[crate]_263529, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				stats.words = Usize.add(stats.words, 1, panicSite6);
 				const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
@@ -150,7 +150,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		},
 		vtable: {
 			...vt,
-			Debug: vt
+			Debug: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt2 = Usize.Debug;
@@ -168,7 +169,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		},
 		vtable: {
 			...vt2,
-			Debug: vt2
+			Debug: vt2,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt3 = Usize.Debug;
@@ -187,7 +189,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		},
 		vtable: {
 			...vt3,
-			Debug: vt3
+			Debug: vt3,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt4 = Usize.Debug;
@@ -207,7 +210,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		},
 		vtable: {
 			...vt4,
-			Debug: vt4
+			Debug: vt4,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt5 = Usize.Debug;
@@ -228,7 +232,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		},
 		vtable: {
 			...vt5,
-			Debug: vt5
+			Debug: vt5,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt6 = Usize.Debug;
@@ -250,7 +255,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		},
 		vtable: {
 			...vt6,
-			Debug: vt6
+			Debug: vt6,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt7 = Usize.Debug;
@@ -273,7 +279,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 		},
 		vtable: {
 			...vt7,
-			Debug: vt7
+			Debug: vt7,
+			[Dyn.PLACED]: true
 		}
 	};
 	const vt8 = HashMap.Debug(RustString.Debug, Usize.Debug);
@@ -304,7 +311,8 @@ export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> 
 			},
 			vtable: {
 				...vt8,
-				Debug: vt8
+				Debug: vt8,
+				[Dyn.PLACED]: true
 			}
 		}
 	] satisfies unknown[];
@@ -354,7 +362,7 @@ function lineSummary(text: string): [number | bigint, RustString, number | bigin
 		const trimmed2: string = trimmed;
 		return Option.boolThen(s, (): [number | bigint, RustString, number | bigint] => {
 			return [
-				Usize.Add.add(index, 1, panicSite8),
+				Usize.add(index, 1, panicSite8),
 				RustString.from(trimmed2),
 				IntegerCrossing.wideHybrid(Iter.count(Str.splitWhitespace(trimmed2), void 0, panicSite9))
 			] satisfies [number | bigint, RustString, number | bigint];
@@ -599,7 +607,7 @@ function initials(name: string): RustString {
 		return !Str.isEmpty(part);
 	}), (part2: string): Option<string> => {
 		return Iter.next(Str.chars(part2));
-	}), pointed$[crate]_211032, "keeps"));
+	}), pointed$[crate]_263909, "keeps"));
 }
 function concordance(text: string): [RustString, (number | bigint)[]][] {
 	let positions: HashMap<RustString, (number | bigint)[], RandomState> = HashMap.new(RustString.Hash, {
@@ -634,7 +642,7 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 			const rawWord: string = item3;
 			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
 				return !Char.isAlphanumeric(ch);
-			})), pointed$[crate]_211073, "keeps"));
+			})), pointed$[crate]_263950, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				const lineNumbers: (number | bigint)[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number | bigint>({
 					size: 8,
@@ -654,8 +662,8 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 						isEq: true
 					}),
 					isEq: true
-				}, Vec.last(lineNumbers), some(Usize.Add.add(lineNumber, 1, panicSite18)))) {
-					Vec.push(lineNumbers, Usize.Add.add(lineNumber, 1, panicSite19));
+				}, Vec.last(lineNumbers), some(Usize.add(lineNumber, 1, panicSite18)))) {
+					Vec.push(lineNumbers, Usize.add(lineNumber, 1, panicSite19));
 				}
 			}
 		}
@@ -714,7 +722,7 @@ function wrapWords(text: string, width: number | bigint): RustString[] {
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
 		const separator: number | bigint = Usize.cast(!RustString.isEmpty(current), "bool");
-		if (!RustString.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(IntegerCrossing.wideHybrid(Iter.count(Str.chars(current.text), void 0, panicSite20)), separator, panicSite21), IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite22)), panicSite21), width)) {
+		if (!RustString.isEmpty(current) && Usize.add(Usize.add(IntegerCrossing.wideHybrid(Iter.count(Str.chars(current.text), void 0, panicSite20)), separator, panicSite21), IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite22)), panicSite21) > width) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
 			}, (value: RustString) => {
@@ -1087,7 +1095,7 @@ export function main(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_211560), (part: string): boolean => {
+	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_264437), (part: string): boolean => {
 		return !Str.isEmpty(part);
 	}), void 0, {
 		size: 16,
@@ -1121,7 +1129,7 @@ export function main(): undefined {
 		let lines!: (number | bigint)[];
 		const patternValue2 = parameter;
 		true && true && (lines = patternValue2[1], true);
-		return Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(lines)), 1);
+		return IntegerCrossing.wideHybrid(Vec.len(lines)) > 1;
 	}), void 0, {
 		size: 48,
 		align: 8,
@@ -1190,27 +1198,27 @@ export const impl0 = { fmt: (arg0: TextStats, arg1: Formatter) => {
 export const impl1 = { default: () => {
 	return default_();
 } };
-const pointed$[crate]_210652: {
+const pointed$[crate]_263529: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
 }["call"] = (argument0_: string): ToLowercase => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:210652", pointed$[crate]_210652);
-const pointed$[crate]_211032: {
+Island.registerValue("[crate]:263529", pointed$[crate]_263529);
+const pointed$[crate]_263909: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToUppercase;
 }["call"] = (argument0_: string): ToUppercase => {
 	return Char.toUppercase(argument0_);
 };
-Island.registerValue("[crate]:211032", pointed$[crate]_211032);
-const pointed$[crate]_211073: {
+Island.registerValue("[crate]:263909", pointed$[crate]_263909);
+const pointed$[crate]_263950: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
 }["call"] = (argument0_: string): ToLowercase => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:211073", pointed$[crate]_211073);
-const pointed$[crate]_211560: {
+Island.registerValue("[crate]:263950", pointed$[crate]_263950);
+const pointed$[crate]_264437: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: string): string => {
 	return Str.trim(argument0_);
 };
-Island.registerValue("[crate]:211560", pointed$[crate]_211560);
+Island.registerValue("[crate]:264437", pointed$[crate]_264437);

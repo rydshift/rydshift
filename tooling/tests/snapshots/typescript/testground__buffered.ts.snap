@@ -1109,7 +1109,21 @@ export function fmt(self: Failing, f: Formatter): Result<undefined, FmtError> {
 export function write2(self: Failing, buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
 	if (self.accepted === 0) {
 		return err(Io.newError("Other", { from: (value: string) => {
-			return Dyn.textError(value);
+			return Dyn.textError(value, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 		} }.from("full")));
 	}
 	const count: number | bigint = Usize.min(IntegerCrossing.wideHybrid(Vec.len(buffer)), self.accepted);
@@ -1995,3 +2009,18 @@ export const impl10 = {
 		return false;
 	}
 };
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

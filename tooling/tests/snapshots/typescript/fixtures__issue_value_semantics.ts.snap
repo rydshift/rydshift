@@ -11,6 +11,7 @@ const panicSite3 = Location.at("fixtures/src/issue_value_semantics.rs", 43, 5);
 const panicSite4 = Location.at("fixtures/src/issue_value_semantics.rs", 77, 9);
 const panicSite5 = Location.at("fixtures/src/issue_value_semantics.rs", 84, 10);
 const panicSite6 = Location.at("fixtures/src/issue_value_semantics.rs", 86, 10);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite7 = Location.at("fixtures/src/issue_value_semantics.rs", 95, 17);
 const panicSite8 = Location.at("fixtures/src/issue_value_semantics.rs", 95, 20);
 const panicSite9 = Location.at("fixtures/src/issue_value_semantics.rs", 96, 17);
@@ -26,10 +27,7 @@ export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["value"], [self.value], [I32.Debug]);
 }
 export function eq(self: Counter, other: Counter): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.value, other.value);
+	return self.value === other.value;
 }
 type Pair = {
 	left: Counter;
@@ -102,7 +100,7 @@ export function main(): undefined {
 	print(v);
 	const scalarRef: number = scalar;
 	let v2!: Arguments;
-	const args3: [number] = [I32.Add.add(scalarRef, 1, panicSite1)] satisfies [number];
+	const args3: [number] = [I32.add(scalarRef, 1, panicSite1)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["read scalar ref = ", "\n"], args4, [{
 		arg: 0,
@@ -555,7 +553,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), void 0, Location.std().collections.vecCloneElement).clone(nestedOriginal);
+	let nestedClone: number[][] = Vec.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)), void 0, Location.stdAt(stdSite0)).clone(nestedOriginal);
 	Vec.indexMut(Vec.index(nestedClone, 0, panicSite7), 1, panicSite8).v = 9;
 	Vec.push(Vec.index(nestedClone, 1, panicSite9), 4);
 	let v17!: Arguments;
@@ -621,7 +619,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	let clonedMap: HashMap<RustString, number[], RandomState> = HashMap.Clone(RustString.Clone, Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement), RandomState.Clone).clone(originalMap);
+	let clonedMap: HashMap<RustString, number[], RandomState> = HashMap.Clone(RustString.Clone, Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)), RandomState.Clone).clone(originalMap);
 	Vec.push(Option.unwrap(HashMap.getBorrowed(clonedMap, "a", { borrow: (value: RustString) => {
 		return value.text;
 	} }, Str.Hash, {

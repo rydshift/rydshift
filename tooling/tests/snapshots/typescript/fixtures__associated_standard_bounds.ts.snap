@@ -1,0 +1,1927 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U16, U32, U64, Bool, RustString, Fmt, Closure, print, Cmp, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref, Ordering, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { DynBound, Result, Arguments, Argument, Ref, Formatter, OrderingType, TypeLambda, Applied, FmtError, Remade } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/associated_standard_bounds.rs", 38, 10);
+const panicSite1 = Location.at("fixtures/src/associated_standard_bounds.rs", 38, 25);
+const panicSite2 = Location.at("fixtures/src/associated_standard_bounds.rs", 38, 64);
+const panicSite3 = Location.at("fixtures/src/associated_standard_bounds.rs", 103, 24);
+const panicSite4 = Location.at("fixtures/src/associated_standard_bounds.rs", 110, 9);
+const panicSite5 = Location.at("fixtures/src/associated_standard_bounds.rs", 111, 18);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite6 = Location.at("fixtures/src/associated_standard_bounds.rs", 126, 21);
+const panicSite7 = Location.at("fixtures/src/associated_standard_bounds.rs", 126, 37);
+const panicSite8 = Location.at("fixtures/src/associated_standard_bounds.rs", 126, 15);
+const panicSite9 = Location.at("fixtures/src/associated_standard_bounds.rs", 132, 15);
+const panicSite10 = Location.at("fixtures/src/associated_standard_bounds.rs", 138, 9);
+const panicSite11 = Location.at("fixtures/src/associated_standard_bounds.rs", 139, 9);
+function dropGlue0<V>(value: Pair<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue1<V>(value: Pair<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+type Pair<V> = {
+	0: V;
+	1: number;
+};
+export function eq<V>(self: Pair<V>, other: Pair<V>, dictionary1: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): boolean {
+	return self[1] === other[1] && dictionary1.eq(self[0], other[0], panicSite0);
+}
+export function assertFieldsAreEq<V>(self: Pair<V>, dictionary2: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): undefined {
+	return;
+}
+export function partialCmp<V>(self: Pair<V>, other: Pair<V>, dictionary1: {
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+}, dictionary2: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): Option<OrderingType> {
+	let patternValue: Option<OrderingType> = dictionary1.partialCmp(self[0], other[0], panicSite1);
+	let matched: boolean = false;
+	if (!matched && true && patternValue !== null && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return U8.PartialOrd.partialCmp(self[1], other[1]);
+	}
+	let cmp2!: Option<OrderingType>;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function cmp<V>(self: Pair<V>, other: Pair<V>, dictionary1: {
+	readonly cmp: (left: V, right: V) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): OrderingType {
+	let patternValue: OrderingType = dictionary1.cmp(self[0], other[0]);
+	let matched: boolean = false;
+	if (!matched && true && patternValue === Ordering.Equal) {
+		matched = true;
+		return U8.Ord.cmp(self[1], other[1]);
+	}
+	let cmp2!: OrderingType;
+	if (!matched && (cmp2 = patternValue, true)) {
+		matched = true;
+		return cmp2;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function hash<
+	V,
+	__H
+>(self: Pair<V>, state: Hasher, dictionary1: {
+	"hash"(value: V, right: Hasher): undefined;
+}, drop0?: (value: V) => void, drop1?: (value: Hasher) => void): undefined {
+	dictionary1.hash(self[0], state);
+	return U8.Hash.hash(self[1], state);
+}
+export function default_<V>(dictionary1: {
+	readonly default: () => V;
+}, drop0?: (value: V) => void): Pair<V> {
+	const held: V = dictionary1.default();
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = U8.Default.default();
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		0: held,
+		1: s
+	} satisfies Pair<V>;
+}
+export function fmt<V>(self: Pair<V>, f: Formatter, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+	return Fmt.debugTupleFieldsFinish(f, "Pair", [self[0], self[1]], [dictionary1, U8.Debug]);
+}
+export function clone<V>(self: Pair<V>, dictionary1: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): Pair<V> {
+	const held: V = dictionary1.clone(self[0], panicSite2);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = U8.Clone.clone(self[1]);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		0: held,
+		1: s
+	} satisfies Pair<V>;
+}
+export function add<V>(self: Pair<V>, other: Pair<V>, drop0?: (value: V) => void): Pair<V> {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					moved = true;
+					return {
+						0: self[0],
+						1: U8.wrappingAdd(self[1], other[1])
+					} satisfies Pair<V>;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(other, drop0);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(other, drop0);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (!moved) {
+					{
+						const dropped2 = self[0];
+						if (drop0 !== void 0) {
+							drop0(dropped2);
+						}
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (!moved) {
+					{
+						const dropped2 = self[0];
+						if (drop0 !== void 0) {
+							drop0(dropped2);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+export function name<V>(self: Pair<V>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [V] = [self[0]] satisfies [V];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["pair of ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function describe<V>(self: Pair<V>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [V, number, number] = [
+		self[0],
+		self[1],
+		part<V>(self, dictionary1, drop0)
+	] satisfies [V, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], dictionary1.fmt),
+		Fmt.arg(args[1], U8.Display.fmt),
+		Fmt.arg(args[2], U8.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"+",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+export function bumped<V>(self: Pair<V>, by: number, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): Pair<V> {
+	let moved = false;
+	{
+		let unwound = false;
+		try {
+			moved = true;
+			return {
+				0: self[0],
+				1: U8.wrappingAdd(self[1], by)
+			} satisfies Pair<V>;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!moved) {
+					{
+						const dropped2 = self[0];
+						if (drop0 !== void 0) {
+							drop0(dropped2);
+						}
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!moved) {
+					{
+						const dropped2 = self[0];
+						if (drop0 !== void 0) {
+							drop0(dropped2);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+export function part<V>(self: Pair<V>, dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): number {
+	return self[1];
+}
+export function compared<V>(self: Pair<V>, other: Pair<V>, by: {
+	"call"(arg0: Pair<V>, arg1: Pair<V>, caller0?: Location, traitCaller?: Location): boolean;
+}["call"], dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): boolean {
+	return by(self, other);
+}
+type Ruler = {
+	0: number;
+};
+export function span<V>(self: Ruler, value: V, dictionary1: {
+	readonly from: (value: number, at?: Location) => V;
+}, dictionary2: {
+	readonly cmp: (left: V, right: V) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary5: {
+	"hash"(value: V, right: Hasher): undefined;
+}, dictionary6: {
+	readonly default: () => V;
+}, dictionary7: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary8: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): Pair<V> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: V = value;
+			let s!: V;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = dictionary1.from(self[0], panicSite3);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			const held2: V = Cmp.max(held, s, dictionary2, dictionary3, drop0);
+			let s2!: number;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = self[0];
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+			return {
+				0: held2,
+				1: s2
+			} satisfies Pair<V>;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function widen<V>(self: Ruler, span2: Pair<V>, dictionary1: {
+	readonly from: (value: number, at?: Location) => V;
+}, dictionary2: {
+	readonly cmp: (left: V, right: V) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary5: {
+	"hash"(value: V, right: Hasher): undefined;
+}, dictionary6: {
+	readonly default: () => V;
+}, dictionary7: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary8: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): undefined {
+	const value: number = self[0];
+	span2[1] = U8.add(span2[1], value, panicSite4);
+	const value2: V = dictionary1.from(span2[1], panicSite5);
+	const old: V = span2[0];
+	span2[0] = value2;
+	if (drop0 !== void 0) {
+		drop0(old);
+	}
+	return;
+}
+export function maybe<V>(self: Ruler, value: V, dictionary1: {
+	readonly from: (value: number, at?: Location) => V;
+}, dictionary2: {
+	readonly cmp: (left: V, right: V) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, dictionary5: {
+	"hash"(value: V, right: Hasher): undefined;
+}, dictionary6: {
+	readonly default: () => V;
+}, dictionary7: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary8: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): Option<Pair<V>> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const s2: boolean = self[0] > 1;
+			live = false;
+			const self2: Ruler = self;
+			const make = (value2: V): Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Pair<V>;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): Pair<V> => {
+					owned = false;
+					const held: V = value2;
+					let s!: number;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							s = self2[0];
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(held);
+									}
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									if (drop0 !== void 0) {
+										drop0(held);
+									}
+								}
+							}
+						}
+					}
+					return {
+						0: held,
+						1: s
+					} satisfies Pair<V>;
+				}, (): void => {
+					if (owned) {
+						if (drop0 !== void 0) {
+							drop0(value2);
+						}
+					}
+				}), (): Remade<{
+					"call"(caller0?: Location, traitCaller?: Location): Pair<V>;
+				}["call"]> => {
+					const made: [V] = Tuple.Clone<[V]>([dictionary8], [drop0], Location.stdAt(stdSite0)).clone([value2]);
+					return make(made[0]);
+				});
+			};
+			const closure: Remade<{
+				"call"(caller0?: Location, traitCaller?: Location): Pair<V>;
+			}["call"]> = make(value);
+			let v!: Option<Pair<V>>;
+			{
+				let unwound2 = false;
+				try {
+					v = Option.boolThen(s2, closure);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Closure.drop(closure);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			return v;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+function measured<
+	M,
+	Associated0 extends TypeLambda = TypeLambda,
+	Associated1 extends TypeLambda = TypeLambda
+>(ruler: M, dictionary1: {
+	"span"<V>(arg0: M, arg1: V, dictionary6: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary7: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary8: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary9: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary10: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary11: {
+		readonly default: () => V;
+	}, dictionary12: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary13: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop1?: (value: V) => void): Applied<Associated0, [V]>;
+	"widen"<V>(arg0: M, arg1: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, dictionary6: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary7: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary8: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary9: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary10: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary11: {
+		readonly default: () => V;
+	}, dictionary12: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary13: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop1?: (value: V) => void): undefined;
+	"maybe"<V>(arg0: M, arg1: V, dictionary6: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary7: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary8: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary9: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary10: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary11: {
+		readonly default: () => V;
+	}, dictionary12: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary13: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop1?: (value: V) => void): Option<Applied<Associated0, [V]>>;
+	readonly span_0: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	};
+	readonly span_1: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
+	};
+	readonly span_2: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+	};
+	readonly span_3: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		"hash"(value: Applied<Associated0, [V]>, right: Hasher): undefined;
+	};
+	readonly span_4: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		readonly default: () => Applied<Associated0, [V]>;
+	};
+	readonly span_5: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly span_6: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+	} & {
+		"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+	};
+	readonly span_7: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		readonly add: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+	} & {
+		readonly Output_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	};
+	readonly span_8: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => DynBound<Applied<Associated0, [V]>, {
+		"describe"(arg0: Applied<Associated0, [V]>): RustString;
+		"bumped"(arg0: Applied<Associated0, [V]>, arg1: number): Applied<Associated0, [V]>;
+		"part"(arg0: Applied<Associated0, [V]>): Applied<Associated1, [V]>;
+		"compared"(arg0: Applied<Associated0, [V]>, arg1: Applied<Associated0, [V]>, arg2: {
+			"call"(arg0: Applied<Associated0, [V]>, arg1: Applied<Associated0, [V]>, caller0?: Location, traitCaller?: Location): boolean;
+		}["call"]): boolean;
+		readonly named: DynBound<Applied<Associated0, [V]>, {
+			"name"(arg0: Applied<Associated0, [V]>): RustString;
+		}, {
+			"name"(arg0: Applied<Associated0, [V]>): RustString;
+		}>;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
+	}, {
+		"describe"(arg0: Applied<Associated0, [V]>): RustString;
+		"bumped"(arg0: Applied<Associated0, [V]>, arg1: number): Applied<Associated0, [V]>;
+		"part"(arg0: Applied<Associated0, [V]>): Applied<Associated1, [V]>;
+		"compared"(arg0: Applied<Associated0, [V]>, arg1: Applied<Associated0, [V]>, arg2: {
+			"call"(arg0: Applied<Associated0, [V]>, arg1: Applied<Associated0, [V]>, caller0?: Location, traitCaller?: Location): boolean;
+		}["call"]): boolean;
+		readonly named: DynBound<Applied<Associated0, [V]>, {
+			"name"(arg0: Applied<Associated0, [V]>): RustString;
+		}, {
+			"name"(arg0: Applied<Associated0, [V]>): RustString;
+		}>;
+		readonly Debug: {
+			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Part_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
+	}>;
+}, drop0?: (value: M) => void): RustString {
+	const small: Applied<Associated0, [number]> = dictionary1.span(ruler, 1, { from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone);
+	let large: Applied<Associated0, [number]> = dictionary1.span(ruler, 300, { from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone);
+	dictionary1.widen(ruler, ref(() => {
+		return large;
+	}, (value: Applied<Associated0, [number]>) => {
+		large = value;
+	}), { from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone);
+	const sum: Applied<Associated0, [number]> = dictionary1.span_7({ from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone).add(dictionary1.span_6({ from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone).clone(small, panicSite6), dictionary1.span_6({ from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone).clone(large, panicSite7), panicSite8);
+	let hasher: DefaultHasher = DefaultHasher.new();
+	dictionary1.span_3({ from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone).hash(sum, hasher);
+	const ordering: OrderingType = dictionary1.span_1({ from: (value: number) => {
+		return U16.cast(value, "u8");
+	} }, U16.Ord, U16.PartialOrd, {
+		...U16.PartialEq,
+		isEq: true
+	}, U16.Hash, U16.Default, U16.Debug, U16.Clone).cmp(small, large);
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [RustString, RustString, boolean] = [
+		dictionary1.span_8({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).describe(dictionary1.span_8({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).bumped(dictionary1.span_6({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).clone(small, panicSite9), 3)),
+		dictionary1.span_8({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).named.name(large),
+		dictionary1.span_8({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).compared(small, large, (one: Applied<Associated0, [number]>, other: Applied<Associated0, [number]>): boolean => {
+			return Cmp.lt(RefRecord.sharedPartialOrd(dictionary1.span_2({ from: (value: number) => {
+				return U16.cast(value, "u8");
+			} }, U16.Ord, U16.PartialOrd, {
+				...U16.PartialEq,
+				isEq: true
+			}, U16.Hash, U16.Default, U16.Debug, U16.Clone)), one, other);
+		})
+	] satisfies [RustString, RustString, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	const described: RustString = v;
+	let v3!: RustString;
+	let v4!: Arguments;
+	const args3: [boolean, boolean, Applied<Associated0, [number]>, Applied<Associated0, [number]>, Option<Applied<Associated0, [number]>>, bigint, Applied<Associated0, [number]>, OrderingType, RustString] = [
+		{
+			...dictionary1.span_0({ from: (value: number) => {
+				return U16.cast(value, "u8");
+			} }, U16.Ord, U16.PartialOrd, {
+				...U16.PartialEq,
+				isEq: true
+			}, U16.Hash, U16.Default, U16.Debug, U16.Clone),
+			isEq: true
+		}.eq(small, large, panicSite10),
+		Cmp.lt(dictionary1.span_2({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone), small, large, panicSite11),
+		dictionary1.span_4({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).default(),
+		Cmp.max(small, large, dictionary1.span_1({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone), dictionary1.span_2({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone)),
+		dictionary1.maybe(ruler, 5, { from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone),
+		Hasher.finish(hasher),
+		sum,
+		ordering,
+		described
+	] satisfies [boolean, boolean, Applied<Associated0, [number]>, Applied<Associated0, [number]>, Option<Applied<Associated0, [number]>>, bigint, Applied<Associated0, [number]>, OrderingType, RustString];
+	const args4: Argument[] = [
+		Fmt.arg(args3[6], dictionary1.span_5({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).fmt),
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[7], Ordering.Debug.fmt),
+		Fmt.arg(args3[2], dictionary1.span_5({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).fmt),
+		Fmt.arg(args3[3], dictionary1.span_5({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone).fmt),
+		Fmt.arg(args3[4], Option.Debug(dictionary1.span_5({ from: (value: number) => {
+			return U16.cast(value, "u8");
+		} }, U16.Ord, U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}, U16.Hash, U16.Default, U16.Debug, U16.Clone)).fmt),
+		Fmt.arg(args3[5], U64.Display.fmt),
+		Fmt.arg(args3[8], RustString.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		""
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 7,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 8,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v3 = RustString.format(v4);
+	return v3;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustString] = [measured<Ruler, impl12_Span, impl12_Span_Part>({ 0: 4 } satisfies Ruler, impl12)] satisfies [RustString];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustString] = [measured<Ruler, impl12_Span, impl12_Span_Part>({ 0: 1 } satisfies Ruler, impl12)] satisfies [RustString];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const ruler: Ruler = { 0: 2 } satisfies Ruler;
+	let direct: Pair<number> = span<number>(ruler, 7, { from: (value: number) => {
+		return U32.cast(value, "u8");
+	} }, U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, U32.Hash, U32.Default, U32.Debug, U32.Clone);
+	widen<number>(ruler, direct, { from: (value: number) => {
+		return U32.cast(value, "u8");
+	} }, U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, U32.Hash, U32.Default, U32.Debug, U32.Clone);
+	let v3!: Arguments;
+	const args5: [Option<Pair<bigint>>, Pair<number>] = [maybe<bigint>(ruler, 9n, { from: (value: number) => {
+		return U64.cast(value, "u8");
+	} }, U64.Ord, U64.PartialOrd, {
+		...U64.PartialEq,
+		isEq: true
+	}, U64.Hash, U64.Default, U64.Debug, U64.Clone), direct] satisfies [Option<Pair<bigint>>, Pair<number>];
+	const args6: Argument[] = [Fmt.arg(args5[1], impl7<number>(U32.Debug).fmt), Fmt.arg(args5[0], Option.Debug(impl7<bigint>(U64.Debug)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function impl1<V>(dictionary1: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	readonly eq: (left: Pair<V>, right: Pair<V>, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+} {
+	const record = { eq: (arg0: Pair<V>, arg1: Pair<V>, _at?: Location) => {
+		return eq<V>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl3<V>(dictionary1: {
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+}, dictionary2: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	readonly partialCmp: (left: Pair<V>, right: Pair<V>, at?: Location) => Option<OrderingType>;
+} {
+	const record2 = { partialCmp: (arg0: Pair<V>, arg1: Pair<V>, _at?: Location) => {
+		return partialCmp<V>(arg0, arg1, dictionary1, dictionary2, drop0);
+	} };
+	return record2;
+}
+export function impl4<V>(dictionary1: {
+	readonly cmp: (left: V, right: V) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: V, right: V, at?: Location) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	readonly cmp: (left: Pair<V>, right: Pair<V>) => OrderingType;
+} {
+	const record3 = { cmp: (arg0: Pair<V>, arg1: Pair<V>) => {
+		return cmp<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
+	} };
+	return record3;
+}
+export function impl5<V>(dictionary1: {
+	"hash"(value: V, right: Hasher): undefined;
+}, drop0?: (value: V) => void): {
+	"hash"(value: Pair<V>, right: Hasher): undefined;
+} {
+	const record4 = { hash: <__H>(arg0: Pair<V>, arg1: Hasher, drop1?: (value: Hasher) => void): undefined => {
+		return hash(arg0, arg1, dictionary1, drop0, drop1);
+	} };
+	return record4;
+}
+export function impl6<V>(dictionary1: {
+	readonly default: () => V;
+}, drop0?: (value: V) => void): {
+	readonly default: () => Pair<V>;
+} {
+	const record5 = { default: () => {
+		return default_<V>(dictionary1, drop0);
+	} };
+	return record5;
+}
+export function impl7<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	"fmt"(value: Pair<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record6 = { fmt: (arg0: Pair<V>, arg1: Formatter) => {
+		return fmt<V>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record6;
+}
+export function impl8<V>(dictionary1: {
+	readonly clone: (value: V, at?: Location) => V;
+} & {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+}, drop0?: (value: V) => void): {
+	readonly clone: (value: Pair<V>, at?: Location) => Pair<V>;
+} & {
+	"cloneFrom"?(target: Pair<V>, source: Pair<V>, at?: Location): undefined;
+} {
+	const record7 = { clone: (arg0: Pair<V>, _at?: Location) => {
+		return clone<V>(arg0, dictionary1, drop0);
+	} };
+	return record7;
+}
+export function impl9<V>(drop0?: (value: V) => void): {
+	readonly add: (left: Pair<V>, right: Pair<V>, at?: Location) => Pair<V>;
+} & {
+	readonly Output_drop?: ((value: Pair<V>) => void) | undefined;
+} {
+	const record8 = {
+		add: (arg0: Pair<V>, arg1: Pair<V>) => {
+			return add<V>(arg0, arg1, drop0);
+		},
+		Output_drop: (value: Pair<V>): void => {
+			dropGlue0(value, drop0);
+		}
+	};
+	return record8;
+}
+export function impl10<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	"name"(arg0: Pair<V>): RustString;
+} {
+	const record9 = { name: (arg0: Pair<V>) => {
+		return name<V>(arg0, dictionary1, drop0);
+	} };
+	return record9;
+}
+export function impl11<V>(dictionary1: {
+	"fmt"(value: V, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, supertrait0: {
+	"name"(arg0: Pair<V>): RustString;
+}, supertrait1: {
+	"fmt"(value: Pair<V>, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: V) => void): {
+	"describe"(arg0: Pair<V>): RustString;
+	"bumped"(arg0: Pair<V>, arg1: number): Pair<V>;
+	"part"(arg0: Pair<V>): number;
+	"compared"(arg0: Pair<V>, arg1: Pair<V>, arg2: {
+		"call"(arg0: Pair<V>, arg1: Pair<V>, caller0?: Location, traitCaller?: Location): boolean;
+	}["call"]): boolean;
+	readonly named: {
+		"name"(arg0: Pair<V>): RustString;
+	};
+	readonly Debug: {
+		"fmt"(value: Pair<V>, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: number, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Part_drop?: ((value: number) => void) | undefined;
+} {
+	const record10 = {
+		describe: (arg0: Pair<V>) => {
+			return describe<V>(arg0, dictionary1, drop0);
+		},
+		bumped: (arg0: Pair<V>, arg1: number) => {
+			return bumped<V>(arg0, arg1, dictionary1, drop0);
+		},
+		part: (arg0: Pair<V>) => {
+			return part<V>(arg0, dictionary1, drop0);
+		},
+		compared: (arg0: Pair<V>, arg1: Pair<V>, arg2: {
+			"call"(arg0: Pair<V>, arg1: Pair<V>, caller0?: Location, traitCaller?: Location): boolean;
+		}["call"]) => {
+			return compared<V>(arg0, arg1, arg2, dictionary1, drop0);
+		},
+		part_0: U8.Debug,
+		named: supertrait0,
+		Debug: supertrait1
+	};
+	return record10;
+}
+export interface impl12_Span extends TypeLambda {
+	readonly target: Pair<this["arguments"][0]>;
+}
+export interface impl12_Span_Output extends TypeLambda {
+	readonly target: Pair<this["arguments"][0]>;
+}
+export interface impl12_Span_Part extends TypeLambda {
+	readonly target: number;
+}
+export const impl12 = {
+	span: <V>(arg0: Ruler, arg1: V, dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop0?: (value: V) => void): Pair<V> => {
+		return span(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, dictionary8, drop0);
+	},
+	widen: <V>(arg0: Ruler, arg1: Pair<V> | Ref<Pair<V>>, dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop0?: (value: V) => void): undefined => {
+		return widen(arg0, deref(arg1), dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, dictionary8, drop0);
+	},
+	maybe: <V>(arg0: Ruler, arg1: V, dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}, drop0?: (value: V) => void): Option<Pair<V>> => {
+		return maybe(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, dictionary8, drop0);
+	},
+	span_0: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return {
+			...impl1<V>({
+				...dictionary4,
+				isEq: true
+			}),
+			isEq: true
+		};
+	},
+	span_1: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return {
+			...impl4<V>(dictionary2, dictionary3, {
+				...dictionary4,
+				isEq: true
+			}),
+			PartialEq: {
+				...impl1<V>({
+					...dictionary4,
+					isEq: true
+				}),
+				isEq: true
+			},
+			PartialOrd: impl3<V>(dictionary3, {
+				...dictionary4,
+				isEq: true
+			})
+		};
+	},
+	span_2: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return {
+			...impl3<V>(dictionary3, {
+				...dictionary4,
+				isEq: true
+			}),
+			PartialEq: {
+				...impl1<V>({
+					...dictionary4,
+					isEq: true
+				}),
+				isEq: true
+			}
+		};
+	},
+	span_3: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return impl5<V>(dictionary5);
+	},
+	span_4: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return impl6<V>(dictionary6);
+	},
+	span_5: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return impl7<V>(dictionary7);
+	},
+	span_6: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return impl8<V>(dictionary8);
+	},
+	span_7: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return impl9<V>();
+	},
+	span_8: <V>(dictionary1: {
+		readonly from: (value: number, at?: Location) => V;
+	}, dictionary2: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary3: {
+		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	}, dictionary4: {
+		readonly eq: (left: V, right: V, at?: Location) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+	}, dictionary5: {
+		"hash"(value: V, right: Hasher): undefined;
+	}, dictionary6: {
+		readonly default: () => V;
+	}, dictionary7: {
+		"fmt"(value: V, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary8: {
+		readonly clone: (value: V, at?: Location) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	}) => {
+		return {
+			...impl11<V>(dictionary7, impl10<V>(dictionary7), impl7<V>(dictionary7)),
+			named: impl10<V>(dictionary7),
+			Debug: impl7<V>(dictionary7)
+		};
+	}
+};

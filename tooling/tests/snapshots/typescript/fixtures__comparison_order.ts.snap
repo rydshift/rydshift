@@ -5,6 +5,7 @@ import "./fixtures.std-locations.ts";
 import { I32, U32, F64, Bool, Char, Fmt, print, Vec, Cmp, some, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, RangeFull, Reverse, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/comparison_order.rs", 124, 15);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -88,10 +89,7 @@ export function eq(self: Loud, other: Loud): boolean {
 		}
 	]);
 	print(v);
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
 	return some(cmp(self, other));
@@ -163,7 +161,7 @@ export function lt(self: Loud, other: Loud): boolean {
 		}
 	]);
 	print(v);
-	return Cmp.lt(U32.PartialOrd, self[0], other[0]);
+	return self[0] < other[0];
 }
 export function gt(self: Loud, other: Loud): boolean {
 	let v!: Arguments;
@@ -232,7 +230,7 @@ export function gt(self: Loud, other: Loud): boolean {
 		}
 	]);
 	print(v);
-	return Cmp.gt(U32.PartialOrd, self[0], other[0]);
+	return self[0] > other[0];
 }
 export function cmp(self: Loud, other: Loud): OrderingType {
 	let v!: Arguments;
@@ -310,10 +308,7 @@ export function fmt2(self: Noisy, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [U32.Debug]);
 }
 export function eq2(self: Noisy, other: Noisy): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Noisy): undefined {
 	return;
@@ -349,10 +344,7 @@ export function fmt3(self: Picky, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Picky", [self[0]], [U32.Debug]);
 }
 export function eq3(self: Picky, other: Picky): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq2(self: Picky): undefined {
 	return;
@@ -1133,7 +1125,7 @@ export function main(): undefined {
 		...Vec.PartialEq({
 			...impl1,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite0)),
 		isEq: true
 	}.eq(Vec.indexRange(values, RangeFull.new(), panicSite0), [
 		{

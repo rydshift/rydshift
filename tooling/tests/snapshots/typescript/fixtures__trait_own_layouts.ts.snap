@@ -7,6 +7,8 @@ import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType,
 const panicSite0 = Location.at("fixtures/src/trait_own_layouts.rs", 32, 37);
 const panicSite1 = Location.at("fixtures/src/trait_own_layouts.rs", 37, 14);
 const panicSite2 = Location.at("fixtures/src/trait_own_layouts.rs", 39, 27);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite3 = Location.at("fixtures/src/trait_own_layouts.rs", 71, 34);
 const panicSite4 = Location.at("fixtures/src/trait_own_layouts.rs", 86, 35);
 const panicSite5 = Location.at("fixtures/src/trait_own_layouts.rs", 86, 13);
@@ -27,10 +29,7 @@ export function clone(self: Logged): Logged {
 	return { 0: copy[0] } satisfies Logged;
 }
 export function eq(self: Logged, other: Logged): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Logged): undefined {
 	return;
@@ -142,7 +141,7 @@ export function ranked<
 			}]);
 			print(v);
 			let pairs: [K, number][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(dictionary1.values(self, panicSite1), void 0, "positional"), (value: number): [K, number] => {
-				return [key(value, panicSite2, Location.std().library.fnCall), value] satisfies [K, number];
+				return [key(value, panicSite2, Location.stdAt(stdSite0)), value] satisfies [K, number];
 			}), void 0, Layouts.tuple([layout0, {
 				size: 4,
 				align: 4,
@@ -184,13 +183,13 @@ type Plain = {
 	0: number[];
 };
 export function values(self: Plain): number[] {
-	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite1)).clone(self[0]);
 }
 type Overriding = {
 	0: number[];
 };
 export function values2(self: Overriding): number[] {
-	return Vec.Clone(U32.Clone, void 0, Location.std().collections.vecCloneElement).clone(self[0]);
+	return Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite1)).clone(self[0]);
 }
 export function ranked2<
 	K,
@@ -220,7 +219,7 @@ export function ranked2<
 		let unwound = false;
 		try {
 			let flipped: [number, K][] = Iter.collectVec(Iter.map(Vec.intoIter<number>(values2(self), void 0, "positional"), (value: number): [number, K] => {
-				return [value, key(value, panicSite3, Location.std().library.fnCall)] satisfies [number, K];
+				return [value, key(value, panicSite3, Location.stdAt(stdSite0))] satisfies [number, K];
 			}), void 0, Layouts.tuple([{
 				size: 4,
 				align: 4,
@@ -618,7 +617,7 @@ export function main(): undefined {
 		"call"(arg0: Plain, arg1: {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 		}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
-	}["call"] = pointed$[crate]_273596;
+	}["call"] = pointed$[crate]_332968;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
@@ -755,8 +754,8 @@ export const impl10 = {
 		return ranked2(arg0, arg1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, drop0);
 	}
 };
-Island.registerValue("[crate]:6939", bySix);
-const pointed$[crate]_273596: {
+Island.registerValue("[crate]:9540", bySix);
+const pointed$[crate]_332968: {
 	"call"(arg0: Plain, arg1: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
@@ -790,4 +789,4 @@ const pointed$[crate]_273596: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, void 0);
 };
-Island.registerValue("[crate]:273596", pointed$[crate]_273596);
+Island.registerValue("[crate]:332968", pointed$[crate]_332968);

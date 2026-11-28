@@ -21,20 +21,20 @@ const panicSite13 = Location.at("fixtures/src/shadowing_test.rs", 59, 5);
 const panicSite14 = Location.at("fixtures/src/shadowing_test.rs", 66, 20);
 export function basicShadow(): number {
 	const x: number = 5;
-	const x2: number = I32.Add.add(x, 10, panicSite0);
-	return I32.Mul.mul(x2, 2, panicSite1);
+	const x2: number = I32.add(x, 10, panicSite0);
+	return I32.mul(x2, 2, panicSite1);
 }
 export function typeShadow(): number {
 	const x: string = "5";
 	const x2: number = Result.unwrap(I32.fromStr(x), ParseIntError.Debug, panicSite2);
-	return I32.Add.add(x2, 5, panicSite3);
+	return I32.add(x2, 5, panicSite3);
 }
 export function nestedShadow(): number {
 	const x: number = 1;
 	let v!: number;
 	v = 10;
 	const result: number = v;
-	return I32.Add.add(x, result, panicSite4);
+	return I32.add(x, result, panicSite4);
 }
 export function closureShadow(): number {
 	const x: number = 5;
@@ -44,11 +44,11 @@ export function closureShadow(): number {
 		return x;
 	};
 	const x2: number = 100;
-	return I32.Add.add(getX(), x2, panicSite5);
+	return I32.add(getX(), x2, panicSite5);
 }
 export function paramShadow(x: number): number {
-	const x2: number = I32.Mul.mul(x, 2, panicSite6);
-	return I32.Add.add(x2, 1, panicSite7);
+	const x2: number = I32.mul(x, 2, panicSite6);
+	return I32.add(x2, 1, panicSite7);
 }
 export function loopShadow(): number {
 	let sum: number = 0;
@@ -58,7 +58,7 @@ export function loopShadow(): number {
 		3
 	] satisfies number[]) {
 		const x: number = item;
-		const x2: number = I32.Mul.mul(x, 10, panicSite8);
+		const x2: number = I32.mul(x, 10, panicSite8);
 		sum = I32.add(sum, x2, panicSite9);
 	}
 	return sum;
@@ -66,10 +66,10 @@ export function loopShadow(): number {
 export function multiShadow(): number {
 	const a: number = 1;
 	const b: number = 2;
-	const a2: number = I32.Add.add(a, b, panicSite10);
-	const b2: number = I32.Add.add(a2, b, panicSite11);
-	const a3: number = I32.Add.add(a2, b2, panicSite12);
-	return I32.Add.add(a3, b2, panicSite13);
+	const a2: number = I32.add(a, b, panicSite10);
+	const b2: number = I32.add(a2, b, panicSite11);
+	const a3: number = I32.add(a2, b2, panicSite12);
+	return I32.add(a3, b2, panicSite13);
 }
 export function matchShadow(opt: Option<number>): number {
 	const x: number = 100;
@@ -77,7 +77,7 @@ export function matchShadow(opt: Option<number>): number {
 	let x2!: number;
 	if (!matched && true && opt !== null && (x2 = opt, true)) {
 		matched = true;
-		return I32.Add.add(x2, 1, panicSite14);
+		return I32.add(x2, 1, panicSite14);
 	}
 	if (!matched && true && opt === null) {
 		matched = true;

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, Option, Tuple, Discriminant } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Option, Tuple, Discriminant } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 export type Color = {
 	readonly tag: "Red";
@@ -357,7 +357,7 @@ export function testComplexIfLet(result: Result<Option<Point>, RustString>): Rus
 export function testIfLetWithAdditionalConditions(maybeValue: Option<number>): RustString {
 	let value!: number;
 	if (true && maybeValue !== null && (value = maybeValue, true)) {
-		if (Cmp.gt(I32.PartialOrd, value, 10)) {
+		if (value > 10) {
 			let v!: RustString;
 			let v2!: Arguments;
 			const args: [number] = [value] satisfies [number];
@@ -518,7 +518,7 @@ export function testMultipleIfLetChains(first: Option<number>, second: Option<Ru
 export function testIfLetWithGuardLikeLogic(maybeUser: Option<User>): RustString {
 	let user!: User;
 	if (true && maybeUser !== null && (user = maybeUser, true)) {
-		if (Cmp.ge(I32.PartialOrd, user.age, 18)) {
+		if (user.age >= 18) {
 			let v!: RustString;
 			let v2!: Arguments;
 			const args: [RustString] = [user.name] satisfies [RustString];
@@ -677,7 +677,7 @@ export function testMatchGuardLet(left: Option<number>, right: Option<number>): 
 	let first!: number;
 	if (!matched && true && left !== null && (first = left, true)) {
 		let second!: number;
-		if (true && right !== null && (second = right, true) && Cmp.lt(I32.PartialOrd, first, second)) {
+		if (true && right !== null && (second = right, true) && first < second) {
 			matched = true;
 			let v!: RustString;
 			let v2!: Arguments;

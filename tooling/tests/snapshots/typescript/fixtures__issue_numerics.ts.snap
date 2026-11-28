@@ -655,7 +655,7 @@ function casts(): undefined {
 }
 export function panicCaseI32AddOverflow(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.Add.add(2147483647, 1, panicSite30)] satisfies [number];
+	const args: [number] = [I32.add(2147483647, 1, panicSite30)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -673,7 +673,7 @@ export function panicCaseI32AddOverflow(): undefined {
 }
 export function panicCaseI32MulOverflow(): undefined {
 	let v!: Arguments;
-	const args: [number] = [I32.Mul.mul(2147483647, 2, panicSite31)] satisfies [number];
+	const args: [number] = [I32.mul(2147483647, 2, panicSite31)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -709,7 +709,7 @@ export function panicCaseI32SubOverflow(): undefined {
 }
 export function panicCaseU8AddOverflow(): undefined {
 	let v!: Arguments;
-	const args: [number] = [U8.Add.add(255, 1, panicSite33)] satisfies [number];
+	const args: [number] = [U8.add(255, 1, panicSite33)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -727,7 +727,7 @@ export function panicCaseU8AddOverflow(): undefined {
 }
 export function panicCaseU8MulOverflow(): undefined {
 	let v!: Arguments;
-	const args: [number] = [U8.Mul.mul(200, 2, panicSite34)] satisfies [number];
+	const args: [number] = [U8.mul(200, 2, panicSite34)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -865,7 +865,7 @@ export function main(): undefined {
 	shifts();
 	casts();
 	let v4!: Arguments;
-	const args7: [number] = [F32.Mul.mul(F32.Add.add(.10000000149011612, .20000000298023224), 10)] satisfies [number];
+	const args7: [number] = [Math.fround(Math.fround(.10000000149011612 + .20000000298023224) * 10)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], F32.Debug.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["f32 arithmetic = ", "\n"], args8, [{
 		arg: 0,

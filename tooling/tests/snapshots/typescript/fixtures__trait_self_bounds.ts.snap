@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, RustString, Fmt, print, Cmp, Location } from "@rydshift/mirror";
+import { U32, Str, RustString, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_self_bounds.rs", 33, 9);
 const panicSite1 = Location.at("fixtures/src/trait_self_bounds.rs", 43, 9);
@@ -34,7 +34,7 @@ export function compare<
 		"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: Location): undefined;
 	};
 }, drop0?: (value: Self) => void, drop1?: (value: Other) => void): RustString {
-	const c: boolean = Cmp.ge(U32.PartialOrd, dictionary2.area(self), dictionary4.area(other));
+	const c: boolean = dictionary2.area(self) >= dictionary4.area(other);
 	let v3!: string;
 	if (c) {
 		v3 = ">=";
@@ -176,7 +176,7 @@ export function clone2(self: Rectangle): Rectangle {
 	} satisfies Rectangle;
 }
 export function area(self: Square): number {
-	return U32.Mul.mul(self[0], self[0], panicSite0);
+	return U32.mul(self[0], self[0], panicSite0);
 }
 export function name(self: Square): RustString {
 	let v!: RustString;
@@ -198,7 +198,7 @@ export function name(self: Square): RustString {
 	return v;
 }
 export function area2(self: Rectangle): number {
-	return U32.Mul.mul(self[0], self[1], panicSite1);
+	return U32.mul(self[0], self[1], panicSite1);
 }
 export function name2(self: Rectangle): RustString {
 	let v!: RustString;

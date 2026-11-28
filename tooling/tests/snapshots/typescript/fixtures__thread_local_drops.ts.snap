@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/thread_local_drops.rs", 13, 54);
 const panicSite1 = Location.at("fixtures/src/thread_local_drops.rs", 58, 50);
@@ -541,6 +541,7 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 		return;
 	});
 	panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite5);
+	return Never.unreachable();
 }
 export function panicCaseUpdateDropsClosure(): undefined {
 	const capture: Capture = { 0: "update panic" } satisfies Capture;
@@ -649,6 +650,7 @@ export function panicCaseWithBorrowDropsClosure(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 export function panicCaseWithBorrowMutDropsClosure(): undefined {
 	const capture: Capture = { 0: "with_borrow_mut panic" } satisfies Capture;
@@ -703,9 +705,10 @@ export function panicCaseWithBorrowMutDropsClosure(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
-Island.registerValue("[crate]:6703", FIRST());
-Island.registerValue("[crate]:6704", SECOND());
-Island.registerValue("[crate]:6705", MAKER());
-Island.registerValue("[crate]:6706", LATE());
-Island.registerValue("[crate]:6707", COUNT());
+Island.registerValue("[crate]:9158", FIRST());
+Island.registerValue("[crate]:9159", SECOND());
+Island.registerValue("[crate]:9160", MAKER());
+Island.registerValue("[crate]:9161", LATE());
+Island.registerValue("[crate]:9162", COUNT());

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./binary_exit_wraps.std-locations.ts";
-import { I32, Fmt, print, Io, Process, Result } from "@rydshift/mirror";
+import { I32, Fmt, print, Io, Process, Result, Never } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function main(): undefined {
 	const requested: number = Result.unwrapOr(I32.fromStr("258"), 0);
@@ -22,5 +22,6 @@ function main(): undefined {
 	}]);
 	print(v);
 	Io.exit(requested);
+	return Never.unreachable();
 }
 Process.run(main);

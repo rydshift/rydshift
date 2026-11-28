@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, ErrorVtable, Result, Arguments, Argument, ErasedIteratorRecord, Ref, FmtError } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/trait_objects.rs", 13, 34);
 const panicSite1 = Location.at("fixtures/src/trait_objects.rs", 89, 9);
@@ -24,14 +24,15 @@ function dropGlue1(value: Dyn<unknown, Rc<unknown>>): void {
 	}
 }
 function dropGlue2(value: Dyn<{
-	"name"(arg0: unknown): RustString;
+	"name"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Named: {
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -42,13 +43,13 @@ function dropGlue2(value: Dyn<{
 	}
 }
 function dropGlue3(value: Dyn<{
-	"greet"(arg0: unknown): RustString;
+	"greet"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Greeter: {
-		"greet"(arg0: unknown): RustString;
+		"greet"(arg0: unknown, caller0?: Location): RustString;
 	};
 	readonly Named: {
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown, caller0?: Location): RustString;
 	};
 	readonly Display: {
 		"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -56,6 +57,7 @@ function dropGlue3(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -69,12 +71,12 @@ function dropGlue4(value: Steps): void {
 	drop_2(value);
 }
 function dropGlue6(value: Dyn<{
-	"bump"(arg0: unknown): number;
-	"total"(arg0: unknown): number;
+	"bump"(arg0: unknown, caller0?: Location): number;
+	"total"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Counter: {
-		"bump"(arg0: unknown): number;
-		"total"(arg0: unknown): number;
+		"bump"(arg0: unknown, caller0?: Location): number;
+		"total"(arg0: unknown, caller0?: Location): number;
 	};
 	readonly Debug: {
 		"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -84,6 +86,7 @@ function dropGlue6(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -92,12 +95,12 @@ function dropGlue6(value: Dyn<{
 	});
 }
 function dropGlue5(value: Dyn<{
-	"bump"(arg0: unknown): number;
-	"total"(arg0: unknown): number;
+	"bump"(arg0: unknown, caller0?: Location): number;
+	"total"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Counter: {
-		"bump"(arg0: unknown): number;
-		"total"(arg0: unknown): number;
+		"bump"(arg0: unknown, caller0?: Location): number;
+		"total"(arg0: unknown, caller0?: Location): number;
 	};
 	readonly Debug: {
 		"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -107,6 +110,7 @@ function dropGlue5(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue6({
@@ -125,12 +129,12 @@ function dropGlue7(value: Rc<RefCell<Steps>>): void {
 	}
 }
 function dropGlue9(value: Dyn<{
-	"bump"(arg0: unknown): number;
-	"total"(arg0: unknown): number;
+	"bump"(arg0: unknown, caller0?: Location): number;
+	"total"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Counter: {
-		"bump"(arg0: unknown): number;
-		"total"(arg0: unknown): number;
+		"bump"(arg0: unknown, caller0?: Location): number;
+		"total"(arg0: unknown, caller0?: Location): number;
 	};
 	readonly Debug: {
 		"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -140,6 +144,7 @@ function dropGlue9(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -233,26 +238,28 @@ export function drop(self: Person): undefined {
 	return;
 }
 function show(named: Dyn<{
-	"name"(arg0: unknown): RustString;
+	"name"(arg0: unknown, caller0?: Location): RustString;
 } & {
 	readonly Named: {
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown, caller0?: Location): RustString;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): RustString {
 	const dyn: Dyn<{
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown, caller0?: Location): RustString;
 	} & {
 		readonly Named: {
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown, caller0?: Location): RustString;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(named);
-	return dyn.vtable.name(dyn.data);
+	return dyn.vtable.name(dyn.data, void 0);
 }
 function display(value: unknown): RustString {
 	let v!: RustString;
@@ -278,13 +285,13 @@ function display(value: unknown): RustString {
 function upcasts(): undefined {
 	const vt = impl3(impl0, impl1);
 	const greeter: Dyn<{
-		"greet"(arg0: unknown): RustString;
+		"greet"(arg0: unknown, caller0?: Location): RustString;
 	} & {
 		readonly Greeter: {
-			"greet"(arg0: unknown): RustString;
+			"greet"(arg0: unknown, caller0?: Location): RustString;
 		};
 		readonly Named: {
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown, caller0?: Location): RustString;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -292,6 +299,7 @@ function upcasts(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: RustString.toString("ann", Str.Display) } satisfies Person,
 		layout: {
@@ -323,13 +331,13 @@ function upcasts(): undefined {
 		try {
 			let v!: Arguments;
 			const dyn: Dyn<{
-				"greet"(arg0: unknown): RustString;
+				"greet"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Greeter: {
-					"greet"(arg0: unknown): RustString;
+					"greet"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Display: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -337,26 +345,23 @@ function upcasts(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(greeter);
-			const s: RustString = dyn.vtable.greet(dyn.data);
+			const s: RustString = dyn.vtable.greet(dyn.data, void 0);
 			const dyn2 = greeter;
 			const s2: RustString = s;
-			const s3: RustString = show({
-				data: dyn2.data,
-				layout: dyn2.layout,
-				vtable: {
-					...dyn2.vtable,
-					...dyn2.vtable.Named
-				}
-			});
+			const s3: RustString = show(Dyn.viewed(dyn2, {
+				...dyn2.vtable,
+				...dyn2.vtable.Named
+			}));
 			const s4: Dyn<{
-				"greet"(arg0: unknown): RustString;
+				"greet"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Greeter: {
-					"greet"(arg0: unknown): RustString;
+					"greet"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Display: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -364,16 +369,17 @@ function upcasts(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = greeter;
 			const dyn3 = greeter;
 			const args: [RustString, RustString, Dyn<{
-				"greet"(arg0: unknown): RustString;
+				"greet"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Greeter: {
-					"greet"(arg0: unknown): RustString;
+					"greet"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Display: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -381,26 +387,23 @@ function upcasts(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>, RustString] = [
 				s2,
 				s3,
 				s4,
-				display({
-					data: dyn3.data,
-					layout: dyn3.layout,
-					vtable: {
-						...dyn3.vtable,
-						...dyn3.vtable.Display
-					}
-				})
+				display(Dyn.viewed(dyn3, {
+					...dyn3.vtable,
+					...dyn3.vtable.Display
+				}))
 			] satisfies [RustString, RustString, Dyn<{
-				"greet"(arg0: unknown): RustString;
+				"greet"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Greeter: {
-					"greet"(arg0: unknown): RustString;
+					"greet"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Display: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -408,19 +411,20 @@ function upcasts(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>, RustString];
 			const args2: Argument[] = [
 				Fmt.arg(args[0], RustString.Display.fmt),
 				Fmt.arg(args[1], RustString.Display.fmt),
 				Fmt.arg(args[2], (Dyn.Display as {
 					"fmt"(value: Dyn<{
-						"greet"(arg0: unknown): RustString;
+						"greet"(arg0: unknown, caller0?: Location): RustString;
 					} & {
 						readonly Greeter: {
-							"greet"(arg0: unknown): RustString;
+							"greet"(arg0: unknown, caller0?: Location): RustString;
 						};
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown, caller0?: Location): RustString;
 						};
 						readonly Display: {
 							"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -428,6 +432,7 @@ function upcasts(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>, formatter: Formatter): unknown;
 				}).fmt),
 				Fmt.arg(args[3], RustString.Display.fmt)
@@ -488,37 +493,35 @@ function upcasts(): undefined {
 			live = false;
 			const dyn4 = greeter;
 			const named: Dyn<{
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
-			}> = {
-				data: dyn4.data,
-				layout: dyn4.layout,
-				vtable: {
-					...dyn4.vtable,
-					...dyn4.vtable.Named
-				}
-			};
+				readonly [Dyn.PLACED]?: boolean;
+			}> = Dyn.viewed(dyn4, {
+				...dyn4.vtable,
+				...dyn4.vtable.Named
+			});
 			{
 				let unwound = false;
 				try {
 					let v2!: Arguments;
 					const dyn5: Dyn<{
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown, caller0?: Location): RustString;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown, caller0?: Location): RustString;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(named);
-					const args3: [RustString] = [dyn5.vtable.name(dyn5.data)] satisfies [RustString];
+					const args3: [RustString] = [dyn5.vtable.name(dyn5.data, void 0)] satisfies [RustString];
 					const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["upcast box = ", "\n"], args4, [{
 						arg: 0,
@@ -565,13 +568,13 @@ function upcasts(): undefined {
 function countedUpcasts(): undefined {
 	const vt = impl3(impl0, impl1);
 	const greeter: Dyn<{
-		"greet"(arg0: unknown): RustString;
+		"greet"(arg0: unknown, caller0?: Location): RustString;
 	} & {
 		readonly Greeter: {
-			"greet"(arg0: unknown): RustString;
+			"greet"(arg0: unknown, caller0?: Location): RustString;
 		};
 		readonly Named: {
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown, caller0?: Location): RustString;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -579,6 +582,7 @@ function countedUpcasts(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<unknown>> = {
 		data: Rc.new({ 0: RustString.toString("rc", Str.Display) } satisfies Person),
 		layout: {
@@ -609,13 +613,13 @@ function countedUpcasts(): undefined {
 		let unwound5 = false;
 		try {
 			const fat: Dyn<{
-				"greet"(arg0: unknown): RustString;
+				"greet"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Greeter: {
-					"greet"(arg0: unknown): RustString;
+					"greet"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Display: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -623,15 +627,16 @@ function countedUpcasts(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = greeter;
 			const pinned: Dyn<{
-				"greet"(arg0: unknown): RustString;
+				"greet"(arg0: unknown, caller0?: Location): RustString;
 			} & {
 				readonly Greeter: {
-					"greet"(arg0: unknown): RustString;
+					"greet"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown, caller0?: Location): RustString;
 				};
 				readonly Display: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -639,6 +644,7 @@ function countedUpcasts(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -650,14 +656,10 @@ function countedUpcasts(): undefined {
 				try {
 					live2 = false;
 					const dyn = pinned;
-					const pinnedDisplay: Dyn<unknown, Rc<unknown>> = {
-						data: dyn.data,
-						layout: dyn.layout,
-						vtable: {
-							...dyn.vtable,
-							...dyn.vtable.Display
-						}
-					};
+					const pinnedDisplay: Dyn<unknown, Rc<unknown>> = Dyn.viewed(dyn, {
+						...dyn.vtable,
+						...dyn.vtable.Display
+					});
 					let live3 = true;
 					{
 						let unwound3 = false;
@@ -666,13 +668,13 @@ function countedUpcasts(): undefined {
 							dropGlue1(pinnedDisplay);
 							print(Fmt.compose(["dropped pinned rc upcast\n"], [], []));
 							const fat2: Dyn<{
-								"greet"(arg0: unknown): RustString;
+								"greet"(arg0: unknown, caller0?: Location): RustString;
 							} & {
 								readonly Greeter: {
-									"greet"(arg0: unknown): RustString;
+									"greet"(arg0: unknown, caller0?: Location): RustString;
 								};
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown, caller0?: Location): RustString;
 								};
 								readonly Display: {
 									"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -680,6 +682,7 @@ function countedUpcasts(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<unknown>> = greeter;
 							const dyn2 = {
 								data: Rc.Clone<unknown>().clone(fat2.data),
@@ -687,52 +690,51 @@ function countedUpcasts(): undefined {
 								vtable: fat2.vtable
 							};
 							const named: Dyn<{
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown, caller0?: Location): RustString;
 							} & {
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown, caller0?: Location): RustString;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
-							}, Rc<unknown>> = {
-								data: dyn2.data,
-								layout: dyn2.layout,
-								vtable: {
-									...dyn2.vtable,
-									...dyn2.vtable.Named
-								}
-							};
+								readonly [Dyn.PLACED]?: boolean;
+							}, Rc<unknown>> = Dyn.viewed(dyn2, {
+								...dyn2.vtable,
+								...dyn2.vtable.Named
+							});
 							let live4 = true;
 							{
 								let unwound2 = false;
 								try {
 									let v!: Arguments;
 									const fat3: Dyn<{
-										"name"(arg0: unknown): RustString;
+										"name"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Named: {
-											"name"(arg0: unknown): RustString;
+											"name"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<unknown>> = named;
 									const dyn3: Dyn<{
-										"name"(arg0: unknown): RustString;
+										"name"(arg0: unknown, caller0?: Location): RustString;
 									} & {
 										readonly Named: {
-											"name"(arg0: unknown): RustString;
+											"name"(arg0: unknown, caller0?: Location): RustString;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat3.data.value,
 										layout: fat3.layout,
 										vtable: fat3.vtable
 									});
-									const args: [RustString] = [dyn3.vtable.name(dyn3.data)] satisfies [RustString];
+									const args: [RustString] = [dyn3.vtable.name(dyn3.data, void 0)] satisfies [RustString];
 									const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 									v = Fmt.compose(["upcast rc = ", "\n"], args2, [{
 										arg: 0,
@@ -748,14 +750,10 @@ function countedUpcasts(): undefined {
 									print(v);
 									live = false;
 									const dyn4 = greeter;
-									const displayed: Dyn<unknown, Rc<unknown>> = {
-										data: dyn4.data,
-										layout: dyn4.layout,
-										vtable: {
-											...dyn4.vtable,
-											...dyn4.vtable.Display
-										}
-									};
+									const displayed: Dyn<unknown, Rc<unknown>> = Dyn.viewed(dyn4, {
+										...dyn4.vtable,
+										...dyn4.vtable.Display
+									});
 									{
 										let unwound = false;
 										try {
@@ -906,8 +904,8 @@ function transitiveFormatting(): undefined {
 			const traced: Dyn<{} & {
 				readonly TracedCounter: {};
 				readonly Counter: {
-					"bump"(arg0: unknown): number;
-					"total"(arg0: unknown): number;
+					"bump"(arg0: unknown, caller0?: Location): number;
+					"total"(arg0: unknown, caller0?: Location): number;
 				};
 				readonly Debug: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -917,6 +915,7 @@ function transitiveFormatting(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: steps,
 				layout: {
@@ -945,8 +944,8 @@ function transitiveFormatting(): undefined {
 			const args: [RustString] = [genericDebug<Dyn<{} & {
 				readonly TracedCounter: {};
 				readonly Counter: {
-					"bump"(arg0: unknown): number;
-					"total"(arg0: unknown): number;
+					"bump"(arg0: unknown, caller0?: Location): number;
+					"total"(arg0: unknown, caller0?: Location): number;
 				};
 				readonly Debug: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -956,12 +955,13 @@ function transitiveFormatting(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>>(traced, Dyn.Debug as {
 				"fmt"(value: Dyn<{} & {
 					readonly TracedCounter: {};
 					readonly Counter: {
-						"bump"(arg0: unknown): number;
-						"total"(arg0: unknown): number;
+						"bump"(arg0: unknown, caller0?: Location): number;
+						"total"(arg0: unknown, caller0?: Location): number;
 					};
 					readonly Debug: {
 						"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -971,14 +971,15 @@ function transitiveFormatting(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>, formatter: Formatter): unknown;
 			} & {
 				readonly trustedRandomAccess?: boolean | undefined;
 			}, (value: Dyn<{} & {
 				readonly TracedCounter: {};
 				readonly Counter: {
-					"bump"(arg0: unknown): number;
-					"total"(arg0: unknown): number;
+					"bump"(arg0: unknown, caller0?: Location): number;
+					"total"(arg0: unknown, caller0?: Location): number;
 				};
 				readonly Debug: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -988,6 +989,7 @@ function transitiveFormatting(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
 			})] satisfies [RustString];
@@ -1025,10 +1027,7 @@ export function next(self: Countdown): Option<number> {
 	const value: number = self[0];
 	const value2: number = U32.saturatingSub(self[0], 1);
 	self[0] = value2;
-	return Cmp.ne({
-		...U32.PartialEq,
-		isEq: true
-	}, value, 0) ? some(value) : null;
+	return value !== 0 ? some(value) : null;
 }
 export function sourceName(self: Countdown): string {
 	return "countdown";
@@ -1042,30 +1041,39 @@ function iteratorSupertrait(): undefined {
 			"sourceName"(arg0: unknown): string;
 		};
 		readonly Iterator: {
-			"next"(iterator: unknown): Option<number>;
-			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
-			"count"?(iterator: unknown): number | bigint;
-			"last"?(iterator: unknown): Option<number>;
-			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+			"next"(iterator: unknown, caller0?: Location): Option<number>;
+			readonly sizeHint?: {
+				"sizeHint"(iterator: unknown, caller0?: Location): [number | bigint, Option<number | bigint>];
+			}["sizeHint"] | undefined;
+			readonly count?: {
+				"count"(iterator: unknown, caller0?: Location): number | bigint;
+			}["count"] | undefined;
+			readonly last?: {
+				"last"(iterator: unknown, caller0?: Location): Option<number>;
+			}["last"] | undefined;
+			readonly nth?: {
+				"nth"(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			}["nth"] | undefined;
 			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: unknown, value: unknown): boolean;
-			"all"?(iterator: unknown, value: unknown): boolean;
-			"find"?(iterator: unknown, value: unknown): Option<number>;
-			"rfind"?(iterator: unknown, value: unknown): Option<number>;
-			"position"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"rposition"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"forEach"?(iterator: unknown, value: unknown): undefined;
-			"reduce"?(iterator: unknown, value: unknown): Option<number>;
-			"maxBy"?(iterator: unknown, value: unknown): Option<number>;
-			"minBy"?(iterator: unknown, value: unknown): Option<number>;
-			"nthBack"?(iterator: unknown, index: number | bigint): Option<number>;
-			"findMap"?<Mapped>(iterator: unknown, value: unknown): Option<Mapped>;
+			"any"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: unknown, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: unknown, value: unknown, caller0?: Location): Option<Mapped>;
 		} & {
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: countdown,
 		layout: {
@@ -1091,30 +1099,39 @@ function iteratorSupertrait(): undefined {
 			"sourceName"(arg0: unknown): string;
 		};
 		readonly Iterator: {
-			"next"(iterator: unknown): Option<number>;
-			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
-			"count"?(iterator: unknown): number | bigint;
-			"last"?(iterator: unknown): Option<number>;
-			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+			"next"(iterator: unknown, caller0?: Location): Option<number>;
+			readonly sizeHint?: {
+				"sizeHint"(iterator: unknown, caller0?: Location): [number | bigint, Option<number | bigint>];
+			}["sizeHint"] | undefined;
+			readonly count?: {
+				"count"(iterator: unknown, caller0?: Location): number | bigint;
+			}["count"] | undefined;
+			readonly last?: {
+				"last"(iterator: unknown, caller0?: Location): Option<number>;
+			}["last"] | undefined;
+			readonly nth?: {
+				"nth"(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			}["nth"] | undefined;
 			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: unknown, value: unknown): boolean;
-			"all"?(iterator: unknown, value: unknown): boolean;
-			"find"?(iterator: unknown, value: unknown): Option<number>;
-			"rfind"?(iterator: unknown, value: unknown): Option<number>;
-			"position"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"rposition"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"forEach"?(iterator: unknown, value: unknown): undefined;
-			"reduce"?(iterator: unknown, value: unknown): Option<number>;
-			"maxBy"?(iterator: unknown, value: unknown): Option<number>;
-			"minBy"?(iterator: unknown, value: unknown): Option<number>;
-			"nthBack"?(iterator: unknown, index: number | bigint): Option<number>;
-			"findMap"?<Mapped>(iterator: unknown, value: unknown): Option<Mapped>;
+			"any"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: unknown, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: unknown, value: unknown, caller0?: Location): Option<Mapped>;
 		} & {
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(layered);
 	const s: string = dyn.vtable.Source.sourceName(dyn.data);
 	const dyn2: Dyn<{} & {
@@ -1123,32 +1140,41 @@ function iteratorSupertrait(): undefined {
 			"sourceName"(arg0: unknown): string;
 		};
 		readonly Iterator: {
-			"next"(iterator: unknown): Option<number>;
-			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
-			"count"?(iterator: unknown): number | bigint;
-			"last"?(iterator: unknown): Option<number>;
-			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+			"next"(iterator: unknown, caller0?: Location): Option<number>;
+			readonly sizeHint?: {
+				"sizeHint"(iterator: unknown, caller0?: Location): [number | bigint, Option<number | bigint>];
+			}["sizeHint"] | undefined;
+			readonly count?: {
+				"count"(iterator: unknown, caller0?: Location): number | bigint;
+			}["count"] | undefined;
+			readonly last?: {
+				"last"(iterator: unknown, caller0?: Location): Option<number>;
+			}["last"] | undefined;
+			readonly nth?: {
+				"nth"(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			}["nth"] | undefined;
 			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: unknown, value: unknown): boolean;
-			"all"?(iterator: unknown, value: unknown): boolean;
-			"find"?(iterator: unknown, value: unknown): Option<number>;
-			"rfind"?(iterator: unknown, value: unknown): Option<number>;
-			"position"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"rposition"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"forEach"?(iterator: unknown, value: unknown): undefined;
-			"reduce"?(iterator: unknown, value: unknown): Option<number>;
-			"maxBy"?(iterator: unknown, value: unknown): Option<number>;
-			"minBy"?(iterator: unknown, value: unknown): Option<number>;
-			"nthBack"?(iterator: unknown, index: number | bigint): Option<number>;
-			"findMap"?<Mapped>(iterator: unknown, value: unknown): Option<Mapped>;
+			"any"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: unknown, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: unknown, value: unknown, caller0?: Location): Option<Mapped>;
 		} & {
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = layered;
-	const args: [string, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(dyn2.data, dyn2.vtable.Iterator))] satisfies [string, Option<number>];
+	const args: [string, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn2), Iter.objectMembers(dyn2.vtable.Iterator)))] satisfies [string, Option<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1184,60 +1210,63 @@ function iteratorSupertrait(): undefined {
 			"sourceName"(arg0: unknown): string;
 		};
 		readonly Iterator: {
-			"next"(iterator: unknown): Option<number>;
-			"sizeHint"?(iterator: unknown): [number | bigint, Option<number | bigint>];
-			"count"?(iterator: unknown): number | bigint;
-			"last"?(iterator: unknown): Option<number>;
-			"nth"?(iterator: unknown, index: number | bigint): Option<number>;
+			"next"(iterator: unknown, caller0?: Location): Option<number>;
+			readonly sizeHint?: {
+				"sizeHint"(iterator: unknown, caller0?: Location): [number | bigint, Option<number | bigint>];
+			}["sizeHint"] | undefined;
+			readonly count?: {
+				"count"(iterator: unknown, caller0?: Location): number | bigint;
+			}["count"] | undefined;
+			readonly last?: {
+				"last"(iterator: unknown, caller0?: Location): Option<number>;
+			}["last"] | undefined;
+			readonly nth?: {
+				"nth"(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			}["nth"] | undefined;
 			"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: unknown, value: unknown): boolean;
-			"all"?(iterator: unknown, value: unknown): boolean;
-			"find"?(iterator: unknown, value: unknown): Option<number>;
-			"rfind"?(iterator: unknown, value: unknown): Option<number>;
-			"position"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"rposition"?(iterator: unknown, value: unknown): Option<number | bigint>;
-			"forEach"?(iterator: unknown, value: unknown): undefined;
-			"reduce"?(iterator: unknown, value: unknown): Option<number>;
-			"maxBy"?(iterator: unknown, value: unknown): Option<number>;
-			"minBy"?(iterator: unknown, value: unknown): Option<number>;
-			"nthBack"?(iterator: unknown, index: number | bigint): Option<number>;
-			"findMap"?<Mapped>(iterator: unknown, value: unknown): Option<Mapped>;
+			"any"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: unknown, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: unknown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: unknown, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: unknown, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: unknown, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: unknown, value: unknown, caller0?: Location): Option<Mapped>;
 		} & {
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
-	}> = {
-		data: dyn3.data,
-		layout: dyn3.layout,
-		vtable: {
-			...dyn3.vtable,
-			...dyn3.vtable.Source
-		}
-	};
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn3, {
+		...dyn3.vtable,
+		...dyn3.vtable.Source
+	});
 	const dyn4 = source;
 	const iterator: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
-	}> = {
-		data: dyn4.data,
-		layout: dyn4.layout,
-		vtable: {
-			...dyn4.vtable,
-			...dyn4.vtable.Iterator
-		}
-	};
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn4, {
+		...dyn4.vtable,
+		...dyn4.vtable.Iterator
+	});
 	let v2!: Arguments;
 	const dyn5: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(iterator);
-	const args3: [Option<number>] = [Iter.next(Iter.fromRecordHybrid(dyn5.data, dyn5.vtable.Iterator))] satisfies [Option<number>];
+	const args3: [Option<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn5), Iter.objectMembers(dyn5.vtable.Iterator)))] satisfies [Option<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["upcast iterator = ", "\n"], args4, [{
 		arg: 0,
@@ -1296,12 +1325,12 @@ function sharedTraitObjects(): undefined {
 		try {
 			const vt = impl5(impl4);
 			const shared: Dyn<{
-				"bump"(arg0: unknown): number;
-				"total"(arg0: unknown): number;
+				"bump"(arg0: unknown, caller0?: Location): number;
+				"total"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Counter: {
-					"bump"(arg0: unknown): number;
-					"total"(arg0: unknown): number;
+					"bump"(arg0: unknown, caller0?: Location): number;
+					"total"(arg0: unknown, caller0?: Location): number;
 				};
 				readonly Debug: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1311,6 +1340,7 @@ function sharedTraitObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<RefCell<unknown>>> = {
 				data: Rc.Clone<RefCell<Steps>>().clone(concrete),
 				layout: {
@@ -1339,12 +1369,12 @@ function sharedTraitObjects(): undefined {
 				let unwound7 = false;
 				try {
 					const fat: Dyn<{
-						"bump"(arg0: unknown): number;
-						"total"(arg0: unknown): number;
+						"bump"(arg0: unknown, caller0?: Location): number;
+						"total"(arg0: unknown, caller0?: Location): number;
 					} & {
 						readonly Counter: {
-							"bump"(arg0: unknown): number;
-							"total"(arg0: unknown): number;
+							"bump"(arg0: unknown, caller0?: Location): number;
+							"total"(arg0: unknown, caller0?: Location): number;
 						};
 						readonly Debug: {
 							"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1354,14 +1384,15 @@ function sharedTraitObjects(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RefCell<unknown>>> = shared;
 					const again: Dyn<{
-						"bump"(arg0: unknown): number;
-						"total"(arg0: unknown): number;
+						"bump"(arg0: unknown, caller0?: Location): number;
+						"total"(arg0: unknown, caller0?: Location): number;
 					} & {
 						readonly Counter: {
-							"bump"(arg0: unknown): number;
-							"total"(arg0: unknown): number;
+							"bump"(arg0: unknown, caller0?: Location): number;
+							"total"(arg0: unknown, caller0?: Location): number;
 						};
 						readonly Debug: {
 							"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1371,6 +1402,7 @@ function sharedTraitObjects(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RefCell<unknown>>> = {
 						data: Rc.Clone<RefCell<unknown>>().clone(fat.data),
 						layout: fat.layout,
@@ -1381,12 +1413,12 @@ function sharedTraitObjects(): undefined {
 						let unwound6 = false;
 						try {
 							let tmp!: Dyn<{
-								"bump"(arg0: unknown): number;
-								"total"(arg0: unknown): number;
+								"bump"(arg0: unknown, caller0?: Location): number;
+								"total"(arg0: unknown, caller0?: Location): number;
 							} & {
 								readonly Counter: {
-									"bump"(arg0: unknown): number;
-									"total"(arg0: unknown): number;
+									"bump"(arg0: unknown, caller0?: Location): number;
+									"total"(arg0: unknown, caller0?: Location): number;
 								};
 								readonly Debug: {
 									"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1396,18 +1428,19 @@ function sharedTraitObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRefMut<unknown>> | undefined;
 							{
 								let unwound = false;
 								try {
 									let v!: Arguments;
 									const fat2: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1417,14 +1450,15 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RefCell<unknown>>> = shared;
 									const fat3: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1434,18 +1468,19 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RefCell<unknown>> = {
 										data: fat2.data.value,
 										layout: fat2.layout,
 										vtable: fat2.vtable
 									};
 									const t: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1455,6 +1490,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRefMut<unknown>> = {
 										data: RefCell.borrowMut(fat3.data, panicSite2),
 										layout: fat3.layout,
@@ -1462,12 +1498,12 @@ function sharedTraitObjects(): undefined {
 									};
 									tmp = t;
 									const fat4: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1477,14 +1513,15 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRefMut<unknown>> = deref(t);
 									const dyn: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1494,12 +1531,13 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat4.data.v,
 										layout: fat4.layout,
 										vtable: fat4.vtable
 									});
-									const args: [number] = [dyn.vtable.bump(dyn.data)] satisfies [number];
+									const args: [number] = [dyn.vtable.bump(Dyn.place(dyn), void 0)] satisfies [number];
 									const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 									v = Fmt.compose(["bump = ", "\n"], args2, [{
 										arg: 0,
@@ -1530,12 +1568,12 @@ function sharedTraitObjects(): undefined {
 								}
 							}
 							let tmp2!: Dyn<{
-								"bump"(arg0: unknown): number;
-								"total"(arg0: unknown): number;
+								"bump"(arg0: unknown, caller0?: Location): number;
+								"total"(arg0: unknown, caller0?: Location): number;
 							} & {
 								readonly Counter: {
-									"bump"(arg0: unknown): number;
-									"total"(arg0: unknown): number;
+									"bump"(arg0: unknown, caller0?: Location): number;
+									"total"(arg0: unknown, caller0?: Location): number;
 								};
 								readonly Debug: {
 									"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1545,18 +1583,19 @@ function sharedTraitObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRefMut<unknown>> | undefined;
 							{
 								let unwound2 = false;
 								try {
 									let v2!: Arguments;
 									const fat5: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1566,14 +1605,15 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RefCell<unknown>>> = again;
 									const fat6: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1583,18 +1623,19 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RefCell<unknown>> = {
 										data: fat5.data.value,
 										layout: fat5.layout,
 										vtable: fat5.vtable
 									};
 									const t2: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1604,6 +1645,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRefMut<unknown>> = {
 										data: RefCell.borrowMut(fat6.data, panicSite3),
 										layout: fat6.layout,
@@ -1611,12 +1653,12 @@ function sharedTraitObjects(): undefined {
 									};
 									tmp2 = t2;
 									const fat7: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1626,14 +1668,15 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRefMut<unknown>> = deref(t2);
 									const dyn2: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1643,12 +1686,13 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat7.data.v,
 										layout: fat7.layout,
 										vtable: fat7.vtable
 									});
-									const args3: [number] = [dyn2.vtable.bump(dyn2.data)] satisfies [number];
+									const args3: [number] = [dyn2.vtable.bump(Dyn.place(dyn2), void 0)] satisfies [number];
 									const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
 									v2 = Fmt.compose(["bump = ", "\n"], args4, [{
 										arg: 0,
@@ -1730,12 +1774,12 @@ function sharedTraitObjects(): undefined {
 								}
 							}
 							let tmp4!: Dyn<{
-								"bump"(arg0: unknown): number;
-								"total"(arg0: unknown): number;
+								"bump"(arg0: unknown, caller0?: Location): number;
+								"total"(arg0: unknown, caller0?: Location): number;
 							} & {
 								readonly Counter: {
-									"bump"(arg0: unknown): number;
-									"total"(arg0: unknown): number;
+									"bump"(arg0: unknown, caller0?: Location): number;
+									"total"(arg0: unknown, caller0?: Location): number;
 								};
 								readonly Debug: {
 									"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1745,18 +1789,19 @@ function sharedTraitObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRef<unknown>> | undefined;
 							{
 								let unwound4 = false;
 								try {
 									let v4!: Arguments;
 									const fat8: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1766,14 +1811,15 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RefCell<unknown>>> = shared;
 									const fat9: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1783,18 +1829,19 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RefCell<unknown>> = {
 										data: fat8.data.value,
 										layout: fat8.layout,
 										vtable: fat8.vtable
 									};
 									const t4: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1804,6 +1851,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRef<unknown>> = {
 										data: RefCell.borrow(fat9.data, panicSite5),
 										layout: fat9.layout,
@@ -1811,12 +1859,12 @@ function sharedTraitObjects(): undefined {
 									};
 									tmp4 = t4;
 									const args7: [Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1826,13 +1874,14 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRef<unknown>>] = [t4] satisfies [Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1842,6 +1891,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRef<unknown>>];
 									const args8: Argument[] = [Fmt.arg(args7[0], Dyn.wrapped("Debug", (inner) => {
 										return BorrowRef.Debug(inner);
@@ -1880,12 +1930,12 @@ function sharedTraitObjects(): undefined {
 							dropGlue7(concrete);
 							let v5!: Arguments;
 							const fat10: Dyn<{
-								"bump"(arg0: unknown): number;
-								"total"(arg0: unknown): number;
+								"bump"(arg0: unknown, caller0?: Location): number;
+								"total"(arg0: unknown, caller0?: Location): number;
 							} & {
 								readonly Counter: {
-									"bump"(arg0: unknown): number;
-									"total"(arg0: unknown): number;
+									"bump"(arg0: unknown, caller0?: Location): number;
+									"total"(arg0: unknown, caller0?: Location): number;
 								};
 								readonly Debug: {
 									"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1895,6 +1945,7 @@ function sharedTraitObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<RefCell<unknown>>> = shared;
 							const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat10.data))] satisfies [number | bigint];
 							const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1911,12 +1962,12 @@ function sharedTraitObjects(): undefined {
 							}]);
 							print(v5);
 							let tmp5!: Dyn<{
-								"bump"(arg0: unknown): number;
-								"total"(arg0: unknown): number;
+								"bump"(arg0: unknown, caller0?: Location): number;
+								"total"(arg0: unknown, caller0?: Location): number;
 							} & {
 								readonly Counter: {
-									"bump"(arg0: unknown): number;
-									"total"(arg0: unknown): number;
+									"bump"(arg0: unknown, caller0?: Location): number;
+									"total"(arg0: unknown, caller0?: Location): number;
 								};
 								readonly Debug: {
 									"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1926,18 +1977,19 @@ function sharedTraitObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRef<unknown>> | undefined;
 							{
 								let unwound5 = false;
 								try {
 									let v6!: Arguments;
 									const fat11: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1947,14 +1999,15 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RefCell<unknown>>> = shared;
 									const fat12: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1964,18 +2017,19 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RefCell<unknown>> = {
 										data: fat11.data.value,
 										layout: fat11.layout,
 										vtable: fat11.vtable
 									};
 									const t5: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -1985,6 +2039,7 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRef<unknown>> = {
 										data: RefCell.borrow(fat12.data, panicSite6),
 										layout: fat12.layout,
@@ -1992,12 +2047,12 @@ function sharedTraitObjects(): undefined {
 									};
 									tmp5 = t5;
 									const fat13: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2007,14 +2062,15 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, BorrowRef<unknown>> = t5;
 									const dyn3: Dyn<{
-										"bump"(arg0: unknown): number;
-										"total"(arg0: unknown): number;
+										"bump"(arg0: unknown, caller0?: Location): number;
+										"total"(arg0: unknown, caller0?: Location): number;
 									} & {
 										readonly Counter: {
-											"bump"(arg0: unknown): number;
-											"total"(arg0: unknown): number;
+											"bump"(arg0: unknown, caller0?: Location): number;
+											"total"(arg0: unknown, caller0?: Location): number;
 										};
 										readonly Debug: {
 											"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2024,12 +2080,13 @@ function sharedTraitObjects(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat13.data.v,
 										layout: fat13.layout,
 										vtable: fat13.vtable
 									});
-									const args11: [number] = [dyn3.vtable.total(dyn3.data)] satisfies [number];
+									const args11: [number] = [dyn3.vtable.total(dyn3.data, void 0)] satisfies [number];
 									const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
 									v6 = Fmt.compose(["total = ", "\n"], args12, [{
 										arg: 0,
@@ -2109,12 +2166,12 @@ function boxedDropOrder(): undefined {
 	const s2: unknown = Vec.new() satisfies unknown;
 	const vt = impl5(impl4);
 	const held: Dyn<{
-		"bump"(arg0: unknown): number;
-		"total"(arg0: unknown): number;
+		"bump"(arg0: unknown, caller0?: Location): number;
+		"total"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Counter: {
-			"bump"(arg0: unknown): number;
-			"total"(arg0: unknown): number;
+			"bump"(arg0: unknown, caller0?: Location): number;
+			"total"(arg0: unknown, caller0?: Location): number;
 		};
 		readonly Debug: {
 			"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2124,6 +2181,7 @@ function boxedDropOrder(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {
 			label: RustString.toString("first", Str.Display),
@@ -2152,12 +2210,12 @@ function boxedDropOrder(): undefined {
 		}
 	};
 	let s!: Dyn<{
-		"bump"(arg0: unknown): number;
-		"total"(arg0: unknown): number;
+		"bump"(arg0: unknown, caller0?: Location): number;
+		"total"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Counter: {
-			"bump"(arg0: unknown): number;
-			"total"(arg0: unknown): number;
+			"bump"(arg0: unknown, caller0?: Location): number;
+			"total"(arg0: unknown, caller0?: Location): number;
 		};
 		readonly Debug: {
 			"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2167,6 +2225,7 @@ function boxedDropOrder(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -2218,12 +2277,12 @@ function boxedDropOrder(): undefined {
 		}
 	}
 	const counters: Dyn<{
-		"bump"(arg0: unknown): number;
-		"total"(arg0: unknown): number;
+		"bump"(arg0: unknown, caller0?: Location): number;
+		"total"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Counter: {
-			"bump"(arg0: unknown): number;
-			"total"(arg0: unknown): number;
+			"bump"(arg0: unknown, caller0?: Location): number;
+			"total"(arg0: unknown, caller0?: Location): number;
 		};
 		readonly Debug: {
 			"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2233,13 +2292,14 @@ function boxedDropOrder(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
-		"bump"(arg0: unknown): number;
-		"total"(arg0: unknown): number;
+		"bump"(arg0: unknown, caller0?: Location): number;
+		"total"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Counter: {
-			"bump"(arg0: unknown): number;
-			"total"(arg0: unknown): number;
+			"bump"(arg0: unknown, caller0?: Location): number;
+			"total"(arg0: unknown, caller0?: Location): number;
 		};
 		readonly Debug: {
 			"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2249,6 +2309,7 @@ function boxedDropOrder(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -2268,12 +2329,12 @@ function boxedDropOrder(): undefined {
 		let unwound5 = false;
 		try {
 			const totals: number[] = Iter.collectVec(Iter.map(Vec.iter(counters), (counter: Dyn<{
-				"bump"(arg0: unknown): number;
-				"total"(arg0: unknown): number;
+				"bump"(arg0: unknown, caller0?: Location): number;
+				"total"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Counter: {
-					"bump"(arg0: unknown): number;
-					"total"(arg0: unknown): number;
+					"bump"(arg0: unknown, caller0?: Location): number;
+					"total"(arg0: unknown, caller0?: Location): number;
 				};
 				readonly Debug: {
 					"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2283,14 +2344,15 @@ function boxedDropOrder(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>): number => {
 				const dyn: Dyn<{
-					"bump"(arg0: unknown): number;
-					"total"(arg0: unknown): number;
+					"bump"(arg0: unknown, caller0?: Location): number;
+					"total"(arg0: unknown, caller0?: Location): number;
 				} & {
 					readonly Counter: {
-						"bump"(arg0: unknown): number;
-						"total"(arg0: unknown): number;
+						"bump"(arg0: unknown, caller0?: Location): number;
+						"total"(arg0: unknown, caller0?: Location): number;
 					};
 					readonly Debug: {
 						"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2300,8 +2362,9 @@ function boxedDropOrder(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(counter);
-				return dyn.vtable.total(dyn.data);
+				return dyn.vtable.total(dyn.data, void 0);
 			}), void 0, {
 				size: 4,
 				align: 4,
@@ -2335,12 +2398,12 @@ function boxedDropOrder(): undefined {
 				try {
 					const vt3 = impl5(impl4);
 					const counter2: Dyn<{
-						"bump"(arg0: unknown): number;
-						"total"(arg0: unknown): number;
+						"bump"(arg0: unknown, caller0?: Location): number;
+						"total"(arg0: unknown, caller0?: Location): number;
 					} & {
 						readonly Counter: {
-							"bump"(arg0: unknown): number;
-							"total"(arg0: unknown): number;
+							"bump"(arg0: unknown, caller0?: Location): number;
+							"total"(arg0: unknown, caller0?: Location): number;
 						};
 						readonly Debug: {
 							"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2350,6 +2413,7 @@ function boxedDropOrder(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: borrowed,
 						layout: {
@@ -2374,14 +2438,10 @@ function boxedDropOrder(): undefined {
 						}
 					};
 					const dyn2 = counter2;
-					const debug: unknown = {
-						data: dyn2.data,
-						layout: dyn2.layout,
-						vtable: {
-							...dyn2.vtable,
-							...dyn2.vtable.Debug
-						}
-					};
+					const debug: unknown = Dyn.viewed(dyn2, {
+						...dyn2.vtable,
+						...dyn2.vtable.Debug
+					});
 					let v2!: Arguments;
 					const args3: [unknown] = [debug] satisfies [unknown];
 					const args4: Argument[] = [Fmt.arg(args3[0], (Dyn.Debug as {
@@ -2403,12 +2463,12 @@ function boxedDropOrder(): undefined {
 					print(v2);
 					const vt4 = impl5(impl4);
 					const counter3: Dyn<{
-						"bump"(arg0: unknown): number;
-						"total"(arg0: unknown): number;
+						"bump"(arg0: unknown, caller0?: Location): number;
+						"total"(arg0: unknown, caller0?: Location): number;
 					} & {
 						readonly Counter: {
-							"bump"(arg0: unknown): number;
-							"total"(arg0: unknown): number;
+							"bump"(arg0: unknown, caller0?: Location): number;
+							"total"(arg0: unknown, caller0?: Location): number;
 						};
 						readonly Debug: {
 							"fmt"(value: unknown, formatter: Formatter): unknown;
@@ -2418,6 +2478,7 @@ function boxedDropOrder(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: {
 							label: RustString.toString("upcast", Str.Display),
@@ -2451,19 +2512,15 @@ function boxedDropOrder(): undefined {
 						try {
 							live2 = false;
 							const dyn3 = counter3;
-							const debug2: unknown = {
-								data: dyn3.data,
-								layout: dyn3.layout,
-								vtable: {
-									...dyn3.vtable,
-									...dyn3.vtable.Debug
-								}
-							};
+							const debug2: Dyn<unknown> = Dyn.viewed(dyn3, {
+								...dyn3.vtable,
+								...dyn3.vtable.Debug
+							});
 							{
 								let unwound2 = false;
 								try {
 									let v3!: Arguments;
-									const args5: [unknown] = [debug2] satisfies [unknown];
+									const args5: [Dyn<unknown>] = [debug2] satisfies [Dyn<unknown>];
 									const args6: Argument[] = [Fmt.arg(args5[0], (Dyn.Debug as {
 										"fmt"(value: unknown, formatter: Formatter): unknown;
 									} & {
@@ -2581,6 +2638,7 @@ function boxedFunction(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: function_,
 		layout: {
@@ -2600,7 +2658,8 @@ function boxedFunction(): undefined {
 		},
 		vtable: {
 			...vt,
-			FunctionDescription: vt
+			FunctionDescription: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	{
@@ -2616,6 +2675,7 @@ function boxedFunction(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(described);
 			const args: [string, number] = [dyn.vtable.description(dyn.data), answer()] satisfies [string, number];
 			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -2660,7 +2720,7 @@ function boxedFunction(): undefined {
 	}
 }
 function check(value: number): Result<number, Dyn<ErrorVtable>> {
-	if (Cmp.lt(I32.PartialOrd, value, 0)) {
+	if (value < 0) {
 		const vt = impl13;
 		return err({
 			data: { 0: value } satisfies Rejected,
@@ -2681,11 +2741,22 @@ function check(value: number): Result<number, Dyn<ErrorVtable>> {
 			}
 		});
 	}
-	if ({
-		...I32.PartialEq,
-		isEq: true
-	}.eq(value, 0)) {
-		return err(Dyn.textError("zero is not allowed"));
+	if (value === 0) {
+		return err(Dyn.textError("zero is not allowed", {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}));
 	}
 	let v!: RustString;
 	let v2!: Arguments;
@@ -2711,12 +2782,27 @@ function check(value: number): Result<number, Dyn<ErrorVtable>> {
 		return err({ from: (value: ParseIntError) => {
 			return {
 				data: value,
-				layout: void 0,
+				layout: {
+					size: 1,
+					align: 1,
+					niche: {
+						offset: 0,
+						bytes: 1,
+						start: 0n,
+						end: 5n
+					},
+					copy: false,
+					freeze: true,
+					name: "core::num::error::ParseIntError",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt2,
 					Error: vt2,
 					Debug: ParseIntError.Debug,
-					Display: ParseIntError.Display
+					Display: ParseIntError.Display,
+					[Dyn.PLACED]: true
 				}
 			};
 		} }.from(try_.error));
@@ -2937,47 +3023,47 @@ export const impl7 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next(deref(arg0));
 } };
 export function impl8(supertrait0: {
-	readonly next: (iterator: Countdown) => Option<number>;
-	readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
-	readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
-	readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+	readonly next: (iterator: Countdown, caller0?: Location) => Option<number>;
+	readonly sizeHint?: ((iterator: Countdown, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Countdown, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: Countdown, caller0?: Location) => Option<number>) | undefined;
+	readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
 	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: Countdown, value: unknown): boolean;
-	"all"?(iterator: Countdown, value: unknown): boolean;
-	"find"?(iterator: Countdown, value: unknown): Option<number>;
-	"rfind"?(iterator: Countdown, value: unknown): Option<number>;
-	"position"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: Countdown, value: unknown): undefined;
-	"reduce"?(iterator: Countdown, value: unknown): Option<number>;
-	"maxBy"?(iterator: Countdown, value: unknown): Option<number>;
-	"minBy"?(iterator: Countdown, value: unknown): Option<number>;
-	"nthBack"?(iterator: Countdown, index: number | bigint): Option<number>;
-	"findMap"?<Mapped>(iterator: Countdown, value: unknown): Option<Mapped>;
+	"any"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+	"rfind"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+	"position"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: Countdown, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+	"maxBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+	"minBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+	"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: Location): Option<number>;
+	"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }): {
 	"sourceName"(arg0: Countdown): string;
 	readonly Iterator: {
-		readonly next: (iterator: Countdown) => Option<number>;
-		readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+		readonly next: (iterator: Countdown, caller0?: Location) => Option<number>;
+		readonly sizeHint?: ((iterator: Countdown, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Countdown, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: Countdown, caller0?: Location) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown): boolean;
-		"all"?(iterator: Countdown, value: unknown): boolean;
-		"find"?(iterator: Countdown, value: unknown): Option<number>;
-		"rfind"?(iterator: Countdown, value: unknown): Option<number>;
-		"position"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown): undefined;
-		"reduce"?(iterator: Countdown, value: unknown): Option<number>;
-		"maxBy"?(iterator: Countdown, value: unknown): Option<number>;
-		"minBy"?(iterator: Countdown, value: unknown): Option<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint): Option<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown): Option<Mapped>;
+		"any"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"rfind"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"position"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: Countdown, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"maxBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"minBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: Location): Option<number>;
+		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: Location): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
@@ -2993,24 +3079,24 @@ export function impl8(supertrait0: {
 export function impl9(supertrait0: {
 	"sourceName"(arg0: Countdown): string;
 	readonly Iterator: {
-		readonly next: (iterator: Countdown) => Option<number>;
-		readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+		readonly next: (iterator: Countdown, caller0?: Location) => Option<number>;
+		readonly sizeHint?: ((iterator: Countdown, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Countdown, caller0?: Location) => number | bigint) | undefined;
+		readonly last?: ((iterator: Countdown, caller0?: Location) => Option<number>) | undefined;
+		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
 		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown): boolean;
-		"all"?(iterator: Countdown, value: unknown): boolean;
-		"find"?(iterator: Countdown, value: unknown): Option<number>;
-		"rfind"?(iterator: Countdown, value: unknown): Option<number>;
-		"position"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown): undefined;
-		"reduce"?(iterator: Countdown, value: unknown): Option<number>;
-		"maxBy"?(iterator: Countdown, value: unknown): Option<number>;
-		"minBy"?(iterator: Countdown, value: unknown): Option<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint): Option<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown): Option<Mapped>;
+		"any"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+		"all"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+		"find"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"rfind"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"position"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+		"rposition"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+		"forEach"?(iterator: Countdown, value: unknown, caller0?: Location): undefined;
+		"reduce"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"maxBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"minBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: Location): Option<number>;
+		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: Location): Option<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
@@ -3018,24 +3104,24 @@ export function impl9(supertrait0: {
 	readonly source: {
 		"sourceName"(arg0: Countdown): string;
 		readonly Iterator: {
-			readonly next: (iterator: Countdown) => Option<number>;
-			readonly sizeHint?: ((iterator: Countdown) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Countdown) => number | bigint) | undefined;
-			readonly last?: ((iterator: Countdown) => Option<number>) | undefined;
-			readonly nth?: ((iterator: Countdown, index: number | bigint) => Option<number>) | undefined;
+			readonly next: (iterator: Countdown, caller0?: Location) => Option<number>;
+			readonly sizeHint?: ((iterator: Countdown, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Countdown, caller0?: Location) => number | bigint) | undefined;
+			readonly last?: ((iterator: Countdown, caller0?: Location) => Option<number>) | undefined;
+			readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
 			"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Countdown, value: unknown): boolean;
-			"all"?(iterator: Countdown, value: unknown): boolean;
-			"find"?(iterator: Countdown, value: unknown): Option<number>;
-			"rfind"?(iterator: Countdown, value: unknown): Option<number>;
-			"position"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-			"rposition"?(iterator: Countdown, value: unknown): Option<number | bigint>;
-			"forEach"?(iterator: Countdown, value: unknown): undefined;
-			"reduce"?(iterator: Countdown, value: unknown): Option<number>;
-			"maxBy"?(iterator: Countdown, value: unknown): Option<number>;
-			"minBy"?(iterator: Countdown, value: unknown): Option<number>;
-			"nthBack"?(iterator: Countdown, index: number | bigint): Option<number>;
-			"findMap"?<Mapped>(iterator: Countdown, value: unknown): Option<Mapped>;
+			"any"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+			"all"?(iterator: Countdown, value: unknown, caller0?: Location): boolean;
+			"find"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+			"rfind"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+			"position"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"rposition"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number | bigint>;
+			"forEach"?(iterator: Countdown, value: unknown, caller0?: Location): undefined;
+			"reduce"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+			"maxBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+			"minBy"?(iterator: Countdown, value: unknown, caller0?: Location): Option<number>;
+			"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: Location): Option<number>;
+			"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: Location): Option<Mapped>;
 		} & {
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
@@ -3058,4 +3144,19 @@ export const impl14 = { description: (arg0: {
 }["call"]) => {
 	return description(arg0);
 } };
-Island.registerValue("[crate]:6873", answer);
+Island.registerValue("[crate]:9474", answer);
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

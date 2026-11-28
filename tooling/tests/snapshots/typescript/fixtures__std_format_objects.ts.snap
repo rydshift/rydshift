@@ -132,7 +132,7 @@ function upperExp<Value>(value: Value, dictionary1: {
 }
 export function main(): undefined {
 	const vt = U8.Octal;
-	const octalObject: unknown = {
+	const octalObject: Dyn<unknown> = {
 		data: 10,
 		layout: {
 			size: 1,
@@ -145,14 +145,15 @@ export function main(): undefined {
 		},
 		vtable: {
 			...vt,
-			Octal: vt
+			Octal: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	{
 		let unwound6 = false;
 		try {
 			const vt2 = U8.LowerHex;
-			const lowerHexObject: unknown = {
+			const lowerHexObject: Dyn<unknown> = {
 				data: 26,
 				layout: {
 					size: 1,
@@ -165,14 +166,15 @@ export function main(): undefined {
 				},
 				vtable: {
 					...vt2,
-					LowerHex: vt2
+					LowerHex: vt2,
+					[Dyn.PLACED]: true
 				}
 			};
 			{
 				let unwound5 = false;
 				try {
 					const vt3 = U8.UpperHex;
-					const upperHexObject: unknown = {
+					const upperHexObject: Dyn<unknown> = {
 						data: 26,
 						layout: {
 							size: 1,
@@ -185,14 +187,15 @@ export function main(): undefined {
 						},
 						vtable: {
 							...vt3,
-							UpperHex: vt3
+							UpperHex: vt3,
+							[Dyn.PLACED]: true
 						}
 					};
 					{
 						let unwound4 = false;
 						try {
 							const vt4 = U8.Binary;
-							const binaryObject: unknown = {
+							const binaryObject: Dyn<unknown> = {
 								data: 10,
 								layout: {
 									size: 1,
@@ -205,14 +208,15 @@ export function main(): undefined {
 								},
 								vtable: {
 									...vt4,
-									Binary: vt4
+									Binary: vt4,
+									[Dyn.PLACED]: true
 								}
 							};
 							{
 								let unwound3 = false;
 								try {
 									const vt5 = F64.LowerExp;
-									const lowerExpObject: unknown = {
+									const lowerExpObject: Dyn<unknown> = {
 										data: 12.5,
 										layout: {
 											size: 8,
@@ -225,14 +229,15 @@ export function main(): undefined {
 										},
 										vtable: {
 											...vt5,
-											LowerExp: vt5
+											LowerExp: vt5,
+											[Dyn.PLACED]: true
 										}
 									};
 									{
 										let unwound2 = false;
 										try {
 											const vt6 = F64.UpperExp;
-											const upperExpObject: unknown = {
+											const upperExpObject: Dyn<unknown> = {
 												data: 12.5,
 												layout: {
 													size: 8,
@@ -245,7 +250,8 @@ export function main(): undefined {
 												},
 												vtable: {
 													...vt6,
-													UpperExp: vt6
+													UpperExp: vt6,
+													[Dyn.PLACED]: true
 												}
 											};
 											{

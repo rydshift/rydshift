@@ -36,7 +36,7 @@ function dropGlue5(value: Tick[]): void {
 type Ignored = {};
 export function fromIter<
 	I,
-	Associated0
+	Associated0 = unknown
 >(_iter: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -89,7 +89,7 @@ export function fromIter<
 }
 export function fromIter2<
 	I,
-	Associated0
+	Associated0 = unknown
 >(_iter: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -142,7 +142,7 @@ export function fromIter2<
 }
 export function fromIter3<
 	I,
-	Associated0
+	Associated0 = unknown
 >(_iter: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -198,7 +198,7 @@ type Head = {
 };
 export function fromIter4<
 	I,
-	Associated0
+	Associated0 = unknown
 >(iter: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -279,7 +279,7 @@ type Checked = {
 };
 export function fromIter5<
 	I,
-	Associated0
+	Associated0 = unknown
 >(iter: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -368,7 +368,7 @@ type Deaf = {
 };
 export function extend<
 	I,
-	Associated0
+	Associated0 = unknown
 >(self: Deaf, _iter: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -553,7 +553,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_35575();
+					s = closureOf$[crate]_60003();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -828,7 +828,7 @@ function collections(): undefined {
 		},
 		Item_drop: dropGlue0
 	}, dropGlue2);
-	const _ignored4: Ignored = fromIter3({ 0: louds(["w", "xy"] satisfies string[]) } satisfies Shelf, impl6, dropGlue1);
+	const _ignored4: Ignored = fromIter3<Shelf, ArrayIter<Loud>>({ 0: louds(["w", "xy"] satisfies string[]) } satisfies Shelf, impl6, dropGlue1);
 	const held: Loud[] = louds(["z"] satisfies string[]);
 	{
 		let unwound = false;
@@ -895,8 +895,8 @@ function collections(): undefined {
 				} },
 				IntoIter_drop: dropGlue3
 			}, dropGlue3);
-			const stacked: Head = fromIter4({ 0: 4 } satisfies Stack, impl9);
-			const _ignored7: Ignored = fromIter({ 0: 2 } satisfies Stack, impl9);
+			const stacked: Head = fromIter4<Stack, Countdown>({ 0: 4 } satisfies Stack, impl9);
+			const _ignored7: Ignored = fromIter<Stack, Countdown>({ 0: 2 } satisfies Stack, impl9);
 			extend(deaf, { 0: 2 } satisfies Countdown, {
 				intoIter: (value: Countdown) => {
 					return value;
@@ -1692,7 +1692,7 @@ export function panicCaseLoopBody(): undefined {
 }
 export const impl0 = { fromIter: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -1725,7 +1725,7 @@ export const impl0 = { fromIter: <
 } };
 export const impl1 = { fromIter: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -1758,7 +1758,7 @@ export const impl1 = { fromIter: <
 } };
 export const impl2 = { fromIter: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -1791,7 +1791,7 @@ export const impl2 = { fromIter: <
 } };
 export const impl3 = { fromIter: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -1824,7 +1824,7 @@ export const impl3 = { fromIter: <
 } };
 export const impl4 = { fromIter: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -1857,7 +1857,7 @@ export const impl4 = { fromIter: <
 } };
 export const impl5 = { extend: <
 	I,
-	Associated0
+	Associated0 = unknown
 >(arg0: Deaf | Ref<Deaf>, arg1: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -1922,10 +1922,10 @@ export const impl9 = {
 	IntoIter_drop: dropGlue3,
 	intoIter_0: impl7
 };
-const closureOf$[crate]_35575 = (): {
+const closureOf$[crate]_60003 = (): {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:35575", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:60003", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -1944,9 +1944,9 @@ const closureOf$[crate]_35575 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:35575", Island.of<[]>({
+Island.registerClosure("[crate]:60003", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_35575);
+}), closureOf$[crate]_60003);

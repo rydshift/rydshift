@@ -8,7 +8,7 @@ const panicSite0 = Location.at("fixtures/src/const_arguments.rs", 10, 9);
 const panicSite1 = Location.at("fixtures/src/const_arguments.rs", 43, 5);
 type Scaled = {};
 const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
-	return I32.Mul.mul(value, I32.cast(FACTOR, "i8"), panicSite0);
+	return I32.mul(value, I32.cast(FACTOR, "i8"), panicSite0);
 } };
 function byte(N: number): number {
 	return N;
@@ -36,7 +36,7 @@ function text(TEXT: string): string {
 	return TEXT;
 }
 function forwarded(N: number): number {
-	return U16.Add.add(U16.cast(byte(N), "u8"), 1, panicSite1);
+	return U16.add(U16.cast(byte(N), "u8"), 1, panicSite1);
 }
 function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, boolean, boolean, boolean] {
 	return [

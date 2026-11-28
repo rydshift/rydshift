@@ -81,10 +81,7 @@ export function next(self: DroppingIter): Option<number> {
 	const value: number = self[0];
 	const value2: number = U8.saturatingSub(self[0], 1);
 	self[0] = value2;
-	return Cmp.ne({
-		...U8.PartialEq,
-		isEq: true
-	}, value, 0) ? some(value) : null;
+	return value !== 0 ? some(value) : null;
 }
 export function drop_2(self: DroppingIter): undefined {
 	let v!: Arguments;
@@ -275,10 +272,7 @@ function iterators(): undefined {
 									const closure: {
 										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 									}["call"] = Closure.owning((value2: number): boolean => {
-										return {
-											...U8.PartialEq,
-											isEq: true
-										}.eq(value2, 2);
+										return value2 === 2;
 									}, (): void => {
 										if (owned2) {
 											dropGlue0(capture4);
@@ -442,10 +436,7 @@ function iterators(): undefined {
 															const closure2: {
 																"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
 															}["call"] = Closure.owning((value4: number): Loud => {
-																const c: boolean = {
-																	...I32.PartialEq,
-																	isEq: true
-																}.eq(value4, 1);
+																const c: boolean = value4 === 1;
 																let v6!: string;
 																if (c) {
 																	v6 = "key one";
@@ -1936,10 +1927,7 @@ export function panicCaseIteratorClosureCleanup(): undefined {
 					const closure: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((value: number): boolean => {
-						if ({
-							...U8.PartialEq,
-							isEq: true
-						}.eq(value, 1)) {
+						if (value === 1) {
 							panicArguments(Fmt.compose(["iterator closure"], [], []), panicSite5);
 						}
 						return false;

@@ -535,7 +535,7 @@ function replaceGeneric<T>(value: T | Ref<T>, replacement: T, drop0?: (value: T)
 type NumberSlot = {};
 function replaceProjected<
 	S,
-	Associated0
+	Associated0 = unknown
 >(_: S, value: Associated0 | Ref<Associated0>, replacement: Associated0, dictionary1: {
 	readonly Value_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: S) => void): Associated0 {
@@ -588,6 +588,7 @@ function changeObject(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	const dyn: Dyn<{
 		"add"(arg0: unknown, arg1: number): undefined;
@@ -600,8 +601,9 @@ function changeObject(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
-	dyn.vtable.add(dyn.data, 4);
+	dyn.vtable.add(Dyn.place(dyn), 4);
 	return;
 }
 function changeSlice(values: number[] | SliceMut<number>): undefined {
@@ -1508,6 +1510,7 @@ function inout(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {} satisfies Doubling,
 		layout: {
@@ -1535,6 +1538,7 @@ function inout(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
 	dyn.vtable.adjust(dyn.data, ref(() => {
 		return adjusted;
@@ -1889,5 +1893,5 @@ export const impl2 = {
 		return adjustTwice<Doubling>(arg0, arg1, impl2);
 	}
 };
-Island.registerValue("[crate]:4004", plusOne);
-Island.registerValue("[crate]:4005", plusTwo);
+Island.registerValue("[crate]:5781", plusOne);
+Island.registerValue("[crate]:5782", plusTwo);

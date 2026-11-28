@@ -41,10 +41,7 @@ export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
 export function eq(self: Loud, other: Loud): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
@@ -82,7 +79,7 @@ export function lt(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.lt(U32.PartialOrd, self[0], other[0]);
+	return self[0] < other[0];
 }
 export function le(self: Loud, other: Loud): boolean {
 	let v!: Arguments;
@@ -114,7 +111,7 @@ export function le(self: Loud, other: Loud): boolean {
 		debugHex: null
 	}]);
 	print(v);
-	return Cmp.le(U32.PartialOrd, self[0], other[0]);
+	return self[0] <= other[0];
 }
 export function cmp(self: Loud, other: Loud): OrderingType {
 	let v!: Arguments;
@@ -152,10 +149,7 @@ type Key = {
 	0: number;
 };
 export function eq2(self: Key, other: Key): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq2(self: Key): undefined {
 	return;
@@ -231,7 +225,7 @@ function scrambled(count: number): number[] {
 }
 function pairs(): [number, string][] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): [number, string] => {
-		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.Add.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
+		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
 	}), void 0, {
 		size: 8,
 		align: 4,
@@ -249,7 +243,7 @@ function pairs(): [number, string][] {
 	});
 }
 export function main(): undefined {
-	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(6), void 0, "positional"), pointed$[crate]_230412), void 0, {
+	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(6), void 0, "positional"), pointed$[crate]_284278), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -282,7 +276,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(24), void 0, "positional"), pointed$[crate]_230447), void 0, {
+	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(24), void 0, "positional"), pointed$[crate]_284313), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -828,7 +822,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_231112), void 0, {
+	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_284978), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -864,10 +858,7 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	const louds4: Loud[] = Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): Loud => {
-		const c: boolean = {
-			...U32.PartialEq,
-			isEq: true
-		}.eq(index, 3);
+		const c: boolean = index === 3;
 		let v18!: number;
 		if (c) {
 			v18 = 0;
@@ -1002,7 +993,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseComparisonPanics(): undefined {
-	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_231395), dropGlue1, {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_285261), dropGlue1, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1017,10 +1008,7 @@ export function panicCaseComparisonPanics(): undefined {
 			let calls: number = 0;
 			Vec.sortBy(values, (left: Noisy, right: Noisy): OrderingType => {
 				calls = I32.add(calls, 1, panicSite14);
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(calls, 70)) {
+				if (calls === 70) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -1062,7 +1050,7 @@ export function panicCaseComparisonPanics(): undefined {
 	}
 }
 export function panicCaseUnstableComparisonPanics(): undefined {
-	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_231459), dropGlue1, {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_285325), dropGlue1, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1077,10 +1065,7 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 			let calls: number = 0;
 			Vec.sortUnstableBy(values, (left: Noisy, right: Noisy): OrderingType => {
 				calls = I32.add(calls, 1, panicSite16);
-				if ({
-					...I32.PartialEq,
-					isEq: true
-				}.eq(calls, 90)) {
+				if (calls === 90) {
 					let v!: Arguments;
 					const args: [number] = [calls] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -1191,10 +1176,7 @@ export function panicCaseCachedKeyPanics(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByCachedKey(values, (value: number): Key => {
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(value, 9)) {
+		if (value === 9) {
 			panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite18);
 		}
 		return { 0: value } satisfies Key;
@@ -1255,33 +1237,33 @@ export const impl16 = { partialCmp: (arg0: Nothing, arg1: Nothing, _at?: Locatio
 export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing) => {
 	return cmp3(arg0, arg1);
 } };
-const pointed$[crate]_230412: {
+const pointed$[crate]_284278: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:230412", pointed$[crate]_230412);
-const pointed$[crate]_230447: {
+Island.registerValue("[crate]:284278", pointed$[crate]_284278);
+const pointed$[crate]_284313: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:230447", pointed$[crate]_230447);
-const pointed$[crate]_231112: {
+Island.registerValue("[crate]:284313", pointed$[crate]_284313);
+const pointed$[crate]_284978: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:231112", pointed$[crate]_231112);
-const pointed$[crate]_231395: {
+Island.registerValue("[crate]:284978", pointed$[crate]_284978);
+const pointed$[crate]_285261: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:231395", pointed$[crate]_231395);
-const pointed$[crate]_231459: {
+Island.registerValue("[crate]:285261", pointed$[crate]_285261);
+const pointed$[crate]_285325: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:231459", pointed$[crate]_231459);
+Island.registerValue("[crate]:285325", pointed$[crate]_285325);

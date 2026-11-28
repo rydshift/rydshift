@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Fmt, print, eprint, Cmp, panicArguments, panicLiteral, Unit, Location } from "@rydshift/mirror";
+import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/test_macros.rs", 2, 5);
 const panicSite1 = Location.at("fixtures/src/test_macros.rs", 6, 5);
@@ -15,19 +15,20 @@ const panicSite7 = Location.at("fixtures/src/test_macros.rs", 39, 5);
 const panicSite8 = Location.at("fixtures/src/test_macros.rs", 43, 24);
 export function panicCasePanicMacro(): undefined {
 	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
+	return Never.unreachable();
 }
 export function testAssertMacros(x: number, y: number): undefined {
-	if (!Cmp.gt(I32.PartialOrd, x, 0)) {
+	if (!(x > 0)) {
 		panicLiteral("assertion failed: x > 0", panicSite1);
 	}
-	if (!Cmp.lt(I32.PartialOrd, x, y)) {
+	if (!(x < y)) {
 		panicArguments(Fmt.compose(["x should be less than y"], [], []), panicSite2);
 	}
 	return;
 }
 export function testDbgMacros(value: number): number {
 	let v!: number;
-	let patternValue: number = I32.Mul.mul(value, 2, panicSite3);
+	let patternValue: number = I32.mul(value, 2, panicSite3);
 	let matched: boolean = false;
 	let tmp!: number;
 	if (!matched && (tmp = patternValue, true)) {
@@ -115,6 +116,7 @@ export function testUnreachableMacros(): undefined {
 		return;
 	}
 	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite5);
+	return Never.unreachable();
 }
 export function panicCaseAssertFailure(): undefined {
 	testAssertMacros(10, 5);
@@ -122,16 +124,17 @@ export function panicCaseAssertFailure(): undefined {
 }
 export function panicCaseUnreachableMacro(): undefined {
 	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite6);
+	return Never.unreachable();
 }
 export function main(): undefined {
 	const x: number = 5;
 	const y: number = 10;
-	if (!Cmp.gt(I32.PartialOrd, x, 0)) {
+	if (!(x > 0)) {
 		panicLiteral("assertion failed: x > 0", panicSite7);
 	}
 	testAssertMacros(x, y);
 	let v!: number;
-	let patternValue: number = I32.Mul.mul(x, 2, panicSite8);
+	let patternValue: number = I32.mul(x, 2, panicSite8);
 	let matched: boolean = false;
 	let tmp!: number;
 	if (!matched && (tmp = patternValue, true)) {

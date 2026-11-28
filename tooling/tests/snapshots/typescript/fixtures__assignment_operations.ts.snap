@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, F64, Str, RustString, Fmt, print, Vec, some, panicLiteral, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/assignment_operations.rs", 15, 5);
 const panicSite1 = Location.at("fixtures/src/assignment_operations.rs", 16, 5);
@@ -26,19 +26,19 @@ export function testAssignmentOperators(counterValue: number, incrementAmount: n
 	counterValue = I32.mul(counterValue, 3, panicSite2);
 	remainingLives = I32.div(remainingLives, 2, panicSite3);
 	totalScore = I32.rem(totalScore, 100, panicSite4);
-	totalScore = I32.add(totalScore, I32.Add.add(I32.Mul.mul(bonusPoints, 2, panicSite5), incrementAmount, panicSite5), panicSite6);
+	totalScore = I32.add(totalScore, I32.add(I32.mul(bonusPoints, 2, panicSite5), incrementAmount, panicSite5), panicSite6);
 	_multiplierRate = _multiplierRate * (counterValue / 10);
-	const _unusedBonus: number = I32.sub(bonusPoints, I32.Mul.mul(I32.Add.add(remainingLives, 1, panicSite7), 2, panicSite7), panicSite8);
+	const _unusedBonus: number = I32.sub(bonusPoints, I32.mul(I32.add(remainingLives, 1, panicSite7), 2, panicSite7), panicSite8);
 	return totalScore;
 }
 export function calculateComplexMath(baseValue: number, powerFactor: number, adjustmentRate: number): number {
-	const calculationStep: number = F64.Mul.mul(powerFactor, 2);
-	let resultValue: number = F64.Mul.mul(F64.Add.add(baseValue, calculationStep), adjustmentRate);
-	resultValue = resultValue + F64.Mul.mul(F64.sqrt(powerFactor), baseValue) / 3;
-	resultValue = resultValue - F64.Add.add(F64.powi(adjustmentRate, 2), calculationStep) / 2;
+	const calculationStep: number = powerFactor * 2;
+	let resultValue: number = (baseValue + calculationStep) * adjustmentRate;
+	resultValue = resultValue + F64.sqrt(powerFactor) * baseValue / 3;
+	resultValue = resultValue - (F64.powi(adjustmentRate, 2) + calculationStep) / 2;
 	const integerPart: number = I32.cast(resultValue, "f64");
 	const fractionalPart: number = resultValue - integerPart;
-	const finalAdjustment: number = F64.Add.add(F64.Mul.mul(integerPart, .1), F64.Mul.mul(fractionalPart, 2));
+	const finalAdjustment: number = integerPart * .1 + fractionalPart * 2;
 	resultValue = resultValue + finalAdjustment;
 	return resultValue;
 }
@@ -79,18 +79,15 @@ export const CalculationState = {
 		}
 		if (!matched && operationType === 4) {
 			matched = true;
-			if (Cmp.ne({
-				...F64.PartialEq,
-				isEq: false
-			}, inputValue, 0)) {
+			if (inputValue !== 0) {
 				self.currentValue = self.currentValue / inputValue;
 				self.currentValue = self.currentValue - .1;
 			}
 		}
 		if (!matched && true) {
 			matched = true;
-			const tempResult: number = F64.Add.add(previousValue, inputValue) / 2;
-			const value: number = F64.Add.add(F64.Mul.mul(tempResult, .9), F64.Mul.mul(self.operationCount, .01));
+			const tempResult: number = (previousValue + inputValue) / 2;
+			const value: number = tempResult * .9 + self.operationCount * .01;
 			self.currentValue = value;
 		}
 		if (!matched) {
@@ -101,12 +98,12 @@ export const CalculationState = {
 		return self.currentValue;
 	},
 	applyPercentageChange: function(self: CalculationState, percentageValue: number): undefined {
-		const changeAmount: number = F64.Mul.mul(self.currentValue, percentageValue / 100);
+		const changeAmount: number = self.currentValue * (percentageValue / 100);
 		self.currentValue = self.currentValue + changeAmount;
-		if (Cmp.gt(F64.PartialOrd, self.currentValue, 1e3)) {
+		if (self.currentValue > 1e3) {
 			self.currentValue = self.currentValue * .95;
 			return;
-		} else if (Cmp.lt(F64.PartialOrd, self.currentValue, 10)) {
+		} else if (self.currentValue < 10) {
 			self.currentValue = self.currentValue + 5;
 			return;
 		}
@@ -124,15 +121,15 @@ export const CalculationState = {
 			let value!: number;
 			const patternValue = item2;
 			true && (i = patternValue[0], true) && (value = patternValue[1], true);
-			if (Cmp.lt(Usize.PartialOrd, i, IntegerCrossing.wideHybrid(Vec.len(weightFactors)))) {
+			if (i < IntegerCrossing.wideHybrid(Vec.len(weightFactors))) {
 				const weight: number = Vec.index(weightFactors, i, panicSite10);
 				totalWeighted = totalWeighted + value * weight;
 				totalWeights = totalWeights + weight;
 			}
 		}
-		totalWeighted = totalWeighted + F64.Mul.mul(self.currentValue, 2);
+		totalWeighted = totalWeighted + self.currentValue * 2;
 		totalWeights = totalWeights + 2;
-		if (Cmp.gt(F64.PartialOrd, totalWeights, 0)) {
+		if (totalWeights > 0) {
 			return totalWeighted / totalWeights;
 		} else {
 			return self.currentValue;
@@ -152,10 +149,10 @@ export function processArrayOperations(inputNumbers: number[], scaleFactor: numb
 	let runningTotal: number = 0;
 	loop: for (const item of inputNumbers) {
 		const currentNumber: number = item;
-		const scaledValue: number = F64.Mul.mul(currentNumber, scaleFactor);
+		const scaledValue: number = currentNumber * scaleFactor;
 		runningTotal = runningTotal + scaledValue;
-		const processedValue: number = F64.Add.add(scaledValue, runningTotal) / 2;
-		const finalValue: number = F64.Add.add(F64.Mul.mul(processedValue, 1.1), F64.Mul.mul(currentNumber, .01));
+		const processedValue: number = (scaledValue + runningTotal) / 2;
+		const finalValue: number = processedValue * 1.1 + currentNumber * .01;
 		Vec.push(resultList, finalValue);
 	}
 	return resultList;
@@ -163,9 +160,9 @@ export function processArrayOperations(inputNumbers: number[], scaleFactor: numb
 export function demonstrateTypeCasting(integerValue: number, floatValue: number, stringValue: RustString): RustString {
 	const intToFloat: number = integerValue;
 	const floatToInt: number = I32.cast(floatValue, "f64");
-	const calculationResult: number = F64.Mul.mul(F64.Add.add(intToFloat, floatValue), 2);
-	const mixedCalculation: number = I32.Add.add(integerValue, floatToInt, panicSite11) / 3;
-	const percentageValue: number = F64.Mul.mul(mixedCalculation / calculationResult, 100);
+	const calculationResult: number = (intToFloat + floatValue) * 2;
+	const mixedCalculation: number = I32.add(integerValue, floatToInt, panicSite11) / 3;
+	const percentageValue: number = mixedCalculation / calculationResult * 100;
 	let v!: RustString;
 	let v2!: Arguments;
 	const args: [number, number, number, RustString] = [

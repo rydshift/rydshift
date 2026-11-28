@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Range, Discriminant, BTreeMap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Range, Never, Discriminant, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, VecDeque } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/destructor_panics.rs", 17, 13);
 const panicSite1 = Location.at("fixtures/src/destructor_panics.rs", 42, 9);
@@ -138,6 +138,7 @@ type Guarded = {
 export function drop_2(self: Guarded): undefined {
 	print(Fmt.compose(["drop guarded\n"], [], []));
 	panicArguments(Fmt.compose(["guarded"], [], []), panicSite1);
+	return Never.unreachable();
 }
 export function main(): undefined {
 	let tmp!: Bomb | undefined;
@@ -501,10 +502,7 @@ export function panicCaseLocalPanics(): undefined {
 }
 export function panicCaseCollectPanics(): undefined {
 	const _values: Bomb[] = Iter.collectVec(Iter.map(Range.new<number>(14, 18), (name: number): Bomb => {
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(name, 16)) {
+		if (name === 16) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -556,10 +554,7 @@ export function panicCaseCollectPanics(): undefined {
 }
 export function panicCaseCollectDequePanics(): undefined {
 	const _values: VecDeque<Bomb> = Iter.collectVecDeque(Iter.map(Range.new<number>(18, 21), (name: number): Bomb => {
-		if ({
-			...U32.PartialEq,
-			isEq: true
-		}.eq(name, 20)) {
+		if (name === 20) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -659,4 +654,5 @@ export function panicCaseDestructorPanicsWhileUnwinding(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }

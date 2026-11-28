@@ -49,8 +49,11 @@ function dropGlue1<T>(value: Expr<T>, drop0?: (value: T) => void): void {
 	let failure2!: unknown;
 	try {
 		if (value.tag === "Number") {
-			if (drop0 !== void 0) {
-				drop0(value[0]);
+			{
+				const dropped = value[0];
+				if (drop0 !== void 0) {
+					drop0(dropped);
+				}
 			}
 		}
 	} catch (error3) {
@@ -91,8 +94,11 @@ function dropGlue2<U>(value: Expr<U>, drop0?: (value: U) => void): void {
 	let failure2!: unknown;
 	try {
 		if (value.tag === "Number") {
-			if (drop0 !== void 0) {
-				drop0(value[0]);
+			{
+				const dropped = value[0];
+				if (drop0 !== void 0) {
+					drop0(dropped);
+				}
 			}
 		}
 	} catch (error3) {
@@ -129,16 +135,61 @@ function dropGlue2<U>(value: Expr<U>, drop0?: (value: U) => void): void {
 		throw continueUnwinding(failure2);
 	}
 }
-function dropGlue3(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue3<T>(value: Expr<T>, drop0?: (value: T) => void): void {
+	let failure2!: unknown;
+	try {
+		if (value.tag === "Number") {
+			{
+				const dropped = value[0];
+				if (drop0 !== void 0) {
+					drop0(dropped);
+				}
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		if (value.tag === "Add") {
+			let failure!: unknown;
+			try {
+				dropGlue3(value[0], drop0);
+			} catch (error) {
+				failure = continued(failure, error);
+			}
+			try {
+				dropGlue3(value[1], drop0);
+			} catch (error2) {
+				failure = continued(failure, error2);
+			}
+			if (failure !== void 0) {
+				throw continueUnwinding(failure);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	try {
+		if (value.tag === "Neg") {
+			dropGlue3(value[0], drop0);
+		}
+	} catch (error5) {
+		failure2 = continued(failure2, error5);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue4(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue4(value: Rc<number>): void {
+function dropGlue5(value: Rc<number>): void {
 	Rc.drop(value);
 }
-function dropGlue6(value: Rc<RefCell<RustString[]>>): void {
+function dropGlue7(value: Rc<RefCell<RustString[]>>): void {
 	Rc.drop(value);
 }
-function dropGlue5(value: Tracker): void {
+function dropGlue6(value: Tracker): void {
 	let failure2!: unknown;
 	try {
 		drop(value);
@@ -146,7 +197,7 @@ function dropGlue5(value: Tracker): void {
 		failure2 = continued(failure2, error3);
 	}
 	try {
-		dropGlue6(value.log);
+		dropGlue7(value.log);
 	} catch (error4) {
 		failure2 = continued(failure2, error4);
 	}
@@ -566,8 +617,11 @@ const Expr = {
 				unwinding(thrown5, () => {
 					if (self.tag === "Number") {
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(self[0]);
+							{
+								const dropped2 = self[0];
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
 					} else if (self.tag === "Add") {
@@ -590,8 +644,11 @@ const Expr = {
 				if (!unwound5) {
 					if (self.tag === "Number") {
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(self[0]);
+							{
+								const dropped2 = self[0];
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
 					} else if (self.tag === "Add") {
@@ -647,14 +704,14 @@ export function clone2<T>(self: Expr<T>, dictionary1: {
 				unwound = true;
 				unwinding(thrown, () => {
 					if (live) {
-						dropGlue1(held, drop0);
+						dropGlue3(held, drop0);
 					}
 				});
 				throw thrown;
 			} finally {
 				if (!unwound) {
 					if (live) {
-						dropGlue1(held, drop0);
+						dropGlue3(held, drop0);
 					}
 				}
 			}
@@ -722,7 +779,7 @@ export function item<T>(self: T[], index2: number | bigint, drop0?: (value: T) =
 }
 function describeContainer<
 	C,
-	Associated0
+	Associated0 = unknown
 >(container: C, dictionary1: {
 	"size"(arg0: C): number | bigint;
 	"item"(arg0: C, arg1: number | bigint): Option<Associated0>;
@@ -887,10 +944,10 @@ function longest(first: string, second: string): string {
 	}
 }
 function evenStrings(values: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$[crate]_176864());
+	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$[crate]_222210());
 }
 function evenNumbers(values: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_176884());
+	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_222230());
 }
 type Tracker = {
 	label: string;
@@ -950,14 +1007,14 @@ function critical(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (!operand.ok) {
-					dropGlue3(operand.error);
+					dropGlue4(operand.error);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (!operand.ok) {
-					dropGlue3(operand.error);
+					dropGlue4(operand.error);
 				}
 			}
 		}
@@ -1045,7 +1102,7 @@ function asyncChain(values: number[]): Future<number> {
 }
 function blockOn<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -1422,14 +1479,14 @@ function generics(): undefined {
 				let failure!: unknown;
 				try {
 					if (tmp2 !== void 0) {
-						dropGlue4(tmp2);
+						dropGlue5(tmp2);
 					}
 				} catch (error) {
 					failure = continued(failure, error);
 				}
 				try {
 					if (tmp !== void 0) {
-						dropGlue4(tmp);
+						dropGlue5(tmp);
 					}
 				} catch (error2) {
 					failure = continued(failure, error2);
@@ -1444,14 +1501,14 @@ function generics(): undefined {
 				let failure!: unknown;
 				try {
 					if (tmp2 !== void 0) {
-						dropGlue4(tmp2);
+						dropGlue5(tmp2);
 					}
 				} catch (error) {
 					failure = continued(failure, error);
 				}
 				try {
 					if (tmp !== void 0) {
-						dropGlue4(tmp);
+						dropGlue5(tmp);
 					}
 				} catch (error2) {
 					failure = continued(failure, error2);
@@ -1528,7 +1585,7 @@ function generics(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), I32.Display),
 		toOutput(7),
-		describeContainer(Vec.made(["a", "b"] satisfies string[], {
+		describeContainer<string[], string>(Vec.made(["a", "b"] satisfies string[], {
 			size: 16,
 			align: 8,
 			niche: {
@@ -2128,28 +2185,28 @@ function generics(): undefined {
 						try {} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
-								dropGlue5(_second);
+								dropGlue6(_second);
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
-								dropGlue5(_second);
+								dropGlue6(_second);
 							}
 						}
 					}
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
-						dropGlue5(_first);
+						dropGlue6(_first);
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
-						dropGlue5(_first);
+						dropGlue6(_first);
 					}
 				}
 			}
-			dropGlue5({
+			dropGlue6({
 				label: "outer",
 				log: Rc.Clone<RefCell<RustString[]>>().clone(log)
 			} satisfies Tracker);
@@ -2168,14 +2225,14 @@ function generics(): undefined {
 							unwound4 = true;
 							unwinding(thrown4, () => {
 								if (!operand.ok) {
-									dropGlue3(operand.error);
+									dropGlue4(operand.error);
 								}
 							});
 							throw thrown4;
 						} finally {
 							if (!unwound4) {
 								if (!operand.ok) {
-									dropGlue3(operand.error);
+									dropGlue4(operand.error);
 								}
 							}
 						}
@@ -2218,14 +2275,14 @@ function generics(): undefined {
 							unwound6 = true;
 							unwinding(thrown6, () => {
 								if (!operand2.ok) {
-									dropGlue3(operand2.error);
+									dropGlue4(operand2.error);
 								}
 							});
 							throw thrown6;
 						} finally {
 							if (!unwound6) {
 								if (!operand2.ok) {
-									dropGlue3(operand2.error);
+									dropGlue4(operand2.error);
 								}
 							}
 						}
@@ -2364,12 +2421,12 @@ function generics(): undefined {
 		} catch (thrown8) {
 			unwound8 = true;
 			unwinding(thrown8, () => {
-				dropGlue6(log);
+				dropGlue7(log);
 			});
 			throw thrown8;
 		} finally {
 			if (!unwound8) {
-				dropGlue6(log);
+				dropGlue7(log);
 			}
 		}
 	}
@@ -2578,29 +2635,29 @@ export function impl15<T>(dictionary0: {
 	} };
 	return record11;
 }
-const closureOf$[crate]_176864 = (): {
+const closureOf$[crate]_222210 = (): {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:176864", [], (value: RustString): boolean => {
+	return Island.closureMade("[crate]:222210", [], (value: RustString): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5) === 0;
 	});
 };
-Island.registerClosure("[crate]:176864", Island.of<[]>({
+Island.registerClosure("[crate]:222210", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_176864);
-const closureOf$[crate]_176884 = (): {
+}), closureOf$[crate]_222210);
+const closureOf$[crate]_222230 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:176884", [], (value: number): boolean => {
+	return Island.closureMade("[crate]:222230", [], (value: number): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6) === 0;
 	});
 };
-Island.registerClosure("[crate]:176884", Island.of<[]>({
+Island.registerClosure("[crate]:222230", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_176884);
+}), closureOf$[crate]_222230);

@@ -1,0 +1,111 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum const_destructor {
+        public struct Buffer {
+            public var label: RydshiftMirror.Str
+
+            public init(label: RydshiftMirror.Str) {
+                self.label = label
+            }
+
+            public static func _drop<ConstN: RydshiftMirror.ConstValue>(_ value: Self, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> () where ConstN.Value == Swift.UInt {
+                var place: Self = value
+                try crate.const_destructor.impl0<ConstN>.drop(&place)
+            }
+        }
+
+        public enum impl0<ConstN: RydshiftMirror.ConstValue> where ConstN.Value == Swift.UInt {
+            public typealias Value = crate.const_destructor.Buffer
+
+            public static func drop(_ this: inout crate.const_destructor.Buffer) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, Swift.UInt) = (this.label, ConstN.value())
+                    let value_1: RydshiftMirror.Str = args.0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_2: Swift.UInt = args.1
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func make<ConstN: RydshiftMirror.ConstValue>(_ label: RydshiftMirror.Str, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> crate.const_destructor.Buffer where ConstN.Value == Swift.UInt {
+            return crate.const_destructor.Buffer(label: label)
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let small: crate.const_destructor.Buffer = try crate.const_destructor.make(RydshiftMirror.Str("small"), crate.const_destructor.const_value_0.self)
+            var live_small: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let large: crate.const_destructor.Buffer = try crate.const_destructor.make(RydshiftMirror.Str("large"), crate.const_destructor.const_value_1.self)
+                var live_large: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        live_small = false
+                        let value: crate.const_destructor.Buffer = small
+                        try crate.const_destructor.Buffer._drop(value, crate.const_destructor.const_value_0.self)
+                    }
+                    do {
+                        live_large = false
+                        let value_1: crate.const_destructor.Buffer = large
+                        try crate.const_destructor.Buffer._drop(value_1, crate.const_destructor.const_value_1.self)
+                    }
+                    if RydshiftMirror.Live.holds(live_large) {
+                        live_large = false
+                        try crate.const_destructor.Buffer._drop(large, crate.const_destructor.const_value_1.self)
+                    }
+                    if RydshiftMirror.Live.holds(live_small) {
+                        live_small = false
+                        try crate.const_destructor.Buffer._drop(small, crate.const_destructor.const_value_0.self)
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_large) {
+                            try crate.const_destructor.Buffer._drop(large, crate.const_destructor.const_value_1.self)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_small) {
+                        try crate.const_destructor.Buffer._drop(small, crate.const_destructor.const_value_0.self)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                throw panic_1
+            }
+        }
+
+        public enum const_value_0: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (3 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_1: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (64 as Swift.UInt)
+            }
+        }
+    }
+}

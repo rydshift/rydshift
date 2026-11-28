@@ -25,8 +25,11 @@ const panicSite17 = Location.at("tooling/testground/src/tries.rs", 190, 47);
 const panicSite18 = Location.at("tooling/testground/src/tries.rs", 198, 29);
 function dropGlue1<T>(value: Result<T, number>, drop0?: (value: T) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} else {}
 }
@@ -294,8 +297,11 @@ export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<
 			unwinding(thrown2, () => {
 				if (self[0].ok) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0].value);
+						{
+							const dropped2 = self[0].value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
@@ -307,8 +313,11 @@ export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<
 			if (!unwound2) {
 				if (self[0].ok) {
 					if (!moved) {
-						if (drop0 !== void 0) {
-							drop0(self[0].value);
+						{
+							const dropped2 = self[0].value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
 						}
 					}
 				} else {
@@ -1216,7 +1225,7 @@ export function main(): undefined {
 		"+5",
 		"2147483648",
 		"-2147483649"
-	] satisfies string[], pointed$[crate]_232994)] satisfies [Result<number, ParseIntError>[]];
+	] satisfies string[], pointed$[crate]_283862)] satisfies [Result<number, ParseIntError>[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -1318,9 +1327,9 @@ export const impl5 = { fmt: (arg0: Code, arg1: Formatter) => {
 export const impl6 = { from: (arg0: number, _at?: Location) => {
 	return from2(arg0);
 } };
-const pointed$[crate]_232994: {
+const pointed$[crate]_283862: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, ParseIntError>;
 }["call"] = (argument0_: string): Result<number, ParseIntError> => {
 	return I32.fromStr(argument0_);
 };
-Island.registerValue("[crate]:232994", pointed$[crate]_232994);
+Island.registerValue("[crate]:283862", pointed$[crate]_283862);

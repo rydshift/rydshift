@@ -17,7 +17,9 @@ const panicSite9 = Location.at("fixtures/src/value_semantics.rs", 98, 46);
 const panicSite10 = Location.at("fixtures/src/value_semantics.rs", 99, 51);
 const panicSite11 = Location.at("fixtures/src/value_semantics.rs", 106, 9);
 const panicSite12 = Location.at("fixtures/src/value_semantics.rs", 114, 10);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite13 = Location.at("fixtures/src/value_semantics.rs", 133, 19);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite14 = Location.at("fixtures/src/value_semantics.rs", 137, 25);
 const panicSite15 = Location.at("fixtures/src/value_semantics.rs", 144, 11);
 const panicSite16 = Location.at("fixtures/src/value_semantics.rs", 144, 14);
@@ -37,13 +39,7 @@ export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["horizontal", "vertical"], [self.horizontal, self.vertical], [I32.Debug, I32.Debug]);
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.horizontal, other.horizontal) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.vertical, other.vertical);
+	return self.horizontal === other.horizontal && self.vertical === other.vertical;
 }
 export type Record = {
 	name: RustString;
@@ -59,10 +55,7 @@ export function fmt2(self: Record, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Record", ["name", "score"], [self.name, self.score], [RustString.Debug, I32.Debug]);
 }
 export function eq2(self: Record, other: Record): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.score, other.score) && {
+	return self.score === other.score && {
 		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.name, other.name);
@@ -201,7 +194,7 @@ export function swaps(): [number, number, Point] {
 		place.horizontal = value3;
 	}), 9);
 	const s: number = left;
-	const s2: number = I32.Add.add(right, old, panicSite3);
+	const s2: number = I32.add(right, old, panicSite3);
 	const copy: Point = point;
 	return [
 		s,
@@ -357,7 +350,7 @@ export function clonedVector(): [number[], number[]] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let clone3: number[] = Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(original);
+	let clone3: number[] = Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(original);
 	Vec.push(clone3, 3);
 	return [original, clone3] satisfies [number[], number[]];
 }
@@ -367,11 +360,11 @@ export function closureCaptures(): [number, number, number] {
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"]> => {
 		return Closure.remade((): number => {
-			return I32.Mul.mul(referenced, 2, panicSite13);
+			return I32.mul(referenced, 2, panicSite13);
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [] = Tuple.Clone<[]>([], [], Location.std().library.closureCloneCapture).clone([]);
+			const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 			return make();
 		});
 	};
@@ -385,7 +378,7 @@ export function closureCaptures(): [number, number, number] {
 	const moved: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"] = (): number => {
-		return I32.Add.add(copied2, 1, panicSite14);
+		return I32.add(copied2, 1, panicSite14);
 	};
 	referenced = 8;
 	return [
@@ -688,7 +681,7 @@ export function main(): undefined {
 	] satisfies number[][]) {
 		const values: number[] = item3;
 		let v11!: Arguments;
-		const args21: [number[], number[]] = [mutateAll(Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(values)), values] satisfies [number[], number[]];
+		const args21: [number[], number[]] = [mutateAll(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(values)), values] satisfies [number[], number[]];
 		const args22: Argument[] = [Fmt.arg(args21[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args21[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v11 = Fmt.compose([
 			"mutate_all(",

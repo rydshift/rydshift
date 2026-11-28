@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Str, RustString, Fmt, print, Cmp, ok, err, panicLiteral, Location } from "@rydshift/mirror";
+import { I32, Str, RustString, Fmt, print, ok, err, panicLiteral, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/constructor_fix_test.rs", 23, 9);
 const panicSite1 = Location.at("fixtures/src/constructor_fix_test.rs", 29, 9);
@@ -34,15 +34,15 @@ export const TestClass = {
 		return v;
 	},
 	validate: function(self: TestClass): Result<undefined, RustString> {
-		if (Cmp.ge(I32.PartialOrd, self.value, 0)) {
+		if (self.value >= 0) {
 			return ok(void 0);
 		} else {
 			return err(RustString.toString("Value cannot be negative", Str.Display));
 		}
 	},
 	getDoubled: function(self: TestClass): Result<number, RustString> {
-		if (Cmp.le(I32.PartialOrd, self.value, 1e3)) {
-			return ok(I32.Mul.mul(self.value, 2, panicSite2));
+		if (self.value <= 1e3) {
+			return ok(I32.mul(self.value, 2, panicSite2));
 		} else {
 			return err(RustString.toString("Value too large to double", Str.Display));
 		}

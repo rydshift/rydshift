@@ -1,0 +1,932 @@
+---
+source: tooling/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U8, U32, RustString, Fmt, Dyn, Closure, print, unwinding, deref, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, Formatter, SortLayout } from "@rydshift/mirror";
+import { impl0 as impl0_3, impl1, call } from "../program_values.ts";
+import { impl0 as impl0_2 } from "./described.ts";
+import type { Adder } from "../program_values.ts";
+const panicSite0 = Location.at("tooling/testground/src/program_values/objects.rs", 44, 29);
+const panicSite1 = Location.at("tooling/testground/src/program_values/objects.rs", 45, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite2 = Location.at("tooling/testground/src/program_values/objects.rs", 49, 9);
+function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+type Holder<F> = {
+	0: F;
+};
+export function shown<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, dictionary2: {
+	"fmt"(value: F, formatter: Formatter): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: F) => void): RustString {
+	let v!: RustString;
+	let v2!: Arguments;
+	const args: [F] = [self[0]] satisfies [F];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function described<
+	F extends {
+		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	}["call"],
+	Associated0 = unknown
+>(self: Holder<F>, dictionary2: {
+	"described"(arg0: F): RustString;
+	"part"(arg0: F): Associated0;
+	"bumped"(arg0: F | Ref<F>): undefined;
+	"doubled"(arg0: F): F;
+	"fresh"(): F;
+	"labelled"(arg0: F): RustString;
+	readonly KIND: () => string;
+	readonly Debug: {
+		"fmt"(value: F, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Part_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: F) => void): RustString {
+	return dictionary2.described(self[0]);
+}
+export function clonedApplied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, value: number, dictionary2: {
+	readonly clone: (value: F, at?: Location) => F;
+} & {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+}, drop0?: (value: F) => void): number {
+	const cloned: F = dictionary2.clone(self[0], panicSite0);
+	{
+		let unwound = false;
+		try {
+			return cloned(value, panicSite1, Location.stdAt(stdSite0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(cloned);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(cloned);
+				}
+			}
+		}
+	}
+}
+export function applied<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(self: Holder<F>, value: number, drop0?: (value: F) => void): number {
+	return self[0](value, panicSite2, Location.stdAt(stdSite0));
+}
+function made<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"shown"(arg0: unknown, dictionary4: {
+		"fmt"(value: F, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}): RustString;
+	"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+		"described"(arg0: F): RustString;
+		"part"(arg0: F): Associated0;
+		"bumped"(arg0: F | Ref<F>): undefined;
+		"doubled"(arg0: F): F;
+		"fresh"(): F;
+		"labelled"(arg0: F): RustString;
+		readonly KIND: () => string;
+		readonly Debug: {
+			"fmt"(value: F, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Associated0, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Part_drop?: ((value: Associated0) => void) | undefined;
+	}): RustString;
+	"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"applied"(arg0: unknown, arg1: number): number;
+} & {
+	readonly Shown: {
+		"shown"(arg0: unknown, dictionary4: {
+			"fmt"(value: F, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}): RustString;
+		"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+			"described"(arg0: F): RustString;
+			"part"(arg0: F): Associated0;
+			"bumped"(arg0: F | Ref<F>): undefined;
+			"doubled"(arg0: F): F;
+			"fresh"(): F;
+			"labelled"(arg0: F): RustString;
+			readonly KIND: () => string;
+			readonly Debug: {
+				"fmt"(value: F, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly part_0: {
+				"fmt"(value: Associated0, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Part_drop?: ((value: Associated0) => void) | undefined;
+		}): RustString;
+		"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}): number;
+		"applied"(arg0: unknown, arg1: number): number;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v!: Dyn<{
+				"shown"(arg0: unknown, dictionary4: {
+					"fmt"(value: F, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}): RustString;
+				"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+					"described"(arg0: F): RustString;
+					"part"(arg0: F): Associated0;
+					"bumped"(arg0: F | Ref<F>): undefined;
+					"doubled"(arg0: F): F;
+					"fresh"(): F;
+					"labelled"(arg0: F): RustString;
+					readonly KIND: () => string;
+					readonly Debug: {
+						"fmt"(value: F, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly part_0: {
+						"fmt"(value: Associated0, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly Part_drop?: ((value: Associated0) => void) | undefined;
+				}): RustString;
+				"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+					readonly clone: (value: F, at?: Location) => F;
+				} & {
+					"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+				}): number;
+				"applied"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Shown: {
+					"shown"(arg0: unknown, dictionary4: {
+						"fmt"(value: F, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}): RustString;
+					"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+						"described"(arg0: F): RustString;
+						"part"(arg0: F): Associated0;
+						"bumped"(arg0: F | Ref<F>): undefined;
+						"doubled"(arg0: F): F;
+						"fresh"(): F;
+						"labelled"(arg0: F): RustString;
+						readonly KIND: () => string;
+						readonly Debug: {
+							"fmt"(value: F, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly part_0: {
+							"fmt"(value: Associated0, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Part_drop?: ((value: Associated0) => void) | undefined;
+					}): RustString;
+					"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+						readonly clone: (value: F, at?: Location) => F;
+					} & {
+						"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+					}): number;
+					"applied"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			live = false;
+			const vt = impl0<F>(drop0);
+			v = {
+				data: { 0: function_ } satisfies Holder<F>,
+				layout: Layouts.structure([layout0], false, {
+					repr: {},
+					hidesNiche: false,
+					copy: false,
+					freeze: [layout0],
+					name: [
+						"testground::program_values::objects::Holder<",
+						layout0,
+						">"
+					]
+				}),
+				vtable: {
+					...vt,
+					Shown: vt,
+					[Dyn.DROP_GLUE]: (value: Holder<F>): void => {
+						dropGlue0(value, drop0);
+					}
+				}
+			};
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
+				}
+			}
+		}
+	}
+}
+export function madeIntoObjects(): undefined {
+	const held: Adder = {
+		step: 3,
+		calls: 2
+	} satisfies Adder;
+	const callable = Closure.callable((argument0: number) => {
+		return call(held, [argument0]);
+	}, held);
+	const made2: Dyn<{
+		"shown"(arg0: unknown, dictionary4: {
+			"fmt"(value: Adder, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}): RustString;
+		"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+			"described"(arg0: Adder): RustString;
+			"part"(arg0: Adder): Associated0;
+			"bumped"(arg0: Adder | Ref<Adder>): undefined;
+			"doubled"(arg0: Adder): Adder;
+			"fresh"(): Adder;
+			"labelled"(arg0: Adder): RustString;
+			readonly KIND: () => string;
+			readonly Debug: {
+				"fmt"(value: Adder, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly part_0: {
+				"fmt"(value: Associated0, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Part_drop?: ((value: Associated0) => void) | undefined;
+		}): RustString;
+		"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+			readonly clone: (value: Adder, at?: Location) => Adder;
+		} & {
+			"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+		}): number;
+		"applied"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Shown: {
+			"shown"(arg0: unknown, dictionary4: {
+				"fmt"(value: Adder, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}): RustString;
+			"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+				"described"(arg0: Adder): RustString;
+				"part"(arg0: Adder): Associated0;
+				"bumped"(arg0: Adder | Ref<Adder>): undefined;
+				"doubled"(arg0: Adder): Adder;
+				"fresh"(): Adder;
+				"labelled"(arg0: Adder): RustString;
+				readonly KIND: () => string;
+				readonly Debug: {
+					"fmt"(value: Adder, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				};
+				readonly part_0: {
+					"fmt"(value: Associated0, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				};
+				readonly Part_drop?: ((value: Associated0) => void) | undefined;
+			}): RustString;
+			"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+				readonly clone: (value: Adder, at?: Location) => Adder;
+			} & {
+				"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+			}): number;
+			"applied"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = (((made as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "testground::program_values::Adder",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as Dyn<{
+		"shown"(arg0: unknown, dictionary4: {
+			"fmt"(value: Adder, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}): RustString;
+		"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+			"described"(arg0: Adder): RustString;
+			"part"(arg0: Adder): Associated0;
+			"bumped"(arg0: Adder | Ref<Adder>): undefined;
+			"doubled"(arg0: Adder): Adder;
+			"fresh"(): Adder;
+			"labelled"(arg0: Adder): RustString;
+			readonly KIND: () => string;
+			readonly Debug: {
+				"fmt"(value: Adder, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly part_0: {
+				"fmt"(value: Associated0, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Part_drop?: ((value: Associated0) => void) | undefined;
+		}): RustString;
+		"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+			readonly clone: (value: Adder, at?: Location) => Adder;
+		} & {
+			"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+		}): number;
+		"applied"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Shown: {
+			"shown"(arg0: unknown, dictionary4: {
+				"fmt"(value: Adder, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}): RustString;
+			"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+				"described"(arg0: Adder): RustString;
+				"part"(arg0: Adder): Associated0;
+				"bumped"(arg0: Adder | Ref<Adder>): undefined;
+				"doubled"(arg0: Adder): Adder;
+				"fresh"(): Adder;
+				"labelled"(arg0: Adder): RustString;
+				readonly KIND: () => string;
+				readonly Debug: {
+					"fmt"(value: Adder, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				};
+				readonly part_0: {
+					"fmt"(value: Associated0, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				};
+				readonly Part_drop?: ((value: Associated0) => void) | undefined;
+			}): RustString;
+			"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+				readonly clone: (value: Adder, at?: Location) => Adder;
+			} & {
+				"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+			}): number;
+			"applied"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const dyn: Dyn<{
+				"shown"(arg0: unknown, dictionary4: {
+					"fmt"(value: Adder, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}): RustString;
+				"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+					"described"(arg0: Adder): RustString;
+					"part"(arg0: Adder): Associated0;
+					"bumped"(arg0: Adder | Ref<Adder>): undefined;
+					"doubled"(arg0: Adder): Adder;
+					"fresh"(): Adder;
+					"labelled"(arg0: Adder): RustString;
+					readonly KIND: () => string;
+					readonly Debug: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly part_0: {
+						"fmt"(value: Associated0, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly Part_drop?: ((value: Associated0) => void) | undefined;
+				}): RustString;
+				"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+					readonly clone: (value: Adder, at?: Location) => Adder;
+				} & {
+					"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+				}): number;
+				"applied"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Shown: {
+					"shown"(arg0: unknown, dictionary4: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}): RustString;
+					"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+						"described"(arg0: Adder): RustString;
+						"part"(arg0: Adder): Associated0;
+						"bumped"(arg0: Adder | Ref<Adder>): undefined;
+						"doubled"(arg0: Adder): Adder;
+						"fresh"(): Adder;
+						"labelled"(arg0: Adder): RustString;
+						readonly KIND: () => string;
+						readonly Debug: {
+							"fmt"(value: Adder, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly part_0: {
+							"fmt"(value: Associated0, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Part_drop?: ((value: Associated0) => void) | undefined;
+					}): RustString;
+					"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+						readonly clone: (value: Adder, at?: Location) => Adder;
+					} & {
+						"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+					}): number;
+					"applied"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(made2);
+			const s: RustString = dyn.vtable.shown(dyn.data, Closure.heldRecord(impl1, (value: unknown) => {
+				const held2: Adder = value as Adder;
+				const callable2 = Closure.callable((argument0: number) => {
+					return call(held2, [argument0]);
+				}, held2);
+				return callable2;
+			}, {}, {}, {}) as never);
+			const dyn2: Dyn<{
+				"shown"(arg0: unknown, dictionary4: {
+					"fmt"(value: Adder, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}): RustString;
+				"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+					"described"(arg0: Adder): RustString;
+					"part"(arg0: Adder): Associated0;
+					"bumped"(arg0: Adder | Ref<Adder>): undefined;
+					"doubled"(arg0: Adder): Adder;
+					"fresh"(): Adder;
+					"labelled"(arg0: Adder): RustString;
+					readonly KIND: () => string;
+					readonly Debug: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly part_0: {
+						"fmt"(value: Associated0, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly Part_drop?: ((value: Associated0) => void) | undefined;
+				}): RustString;
+				"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+					readonly clone: (value: Adder, at?: Location) => Adder;
+				} & {
+					"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+				}): number;
+				"applied"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Shown: {
+					"shown"(arg0: unknown, dictionary4: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}): RustString;
+					"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+						"described"(arg0: Adder): RustString;
+						"part"(arg0: Adder): Associated0;
+						"bumped"(arg0: Adder | Ref<Adder>): undefined;
+						"doubled"(arg0: Adder): Adder;
+						"fresh"(): Adder;
+						"labelled"(arg0: Adder): RustString;
+						readonly KIND: () => string;
+						readonly Debug: {
+							"fmt"(value: Adder, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly part_0: {
+							"fmt"(value: Associated0, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Part_drop?: ((value: Associated0) => void) | undefined;
+					}): RustString;
+					"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+						readonly clone: (value: Adder, at?: Location) => Adder;
+					} & {
+						"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+					}): number;
+					"applied"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(made2);
+			const s2: RustString = s;
+			const s3: RustString = dyn2.vtable.described(dyn2.data, Closure.heldRecord(impl0_2(impl1), (value2: unknown) => {
+				const held3: Adder = value2 as Adder;
+				const callable3 = Closure.callable((argument0: number) => {
+					return call(held3, [argument0]);
+				}, held3);
+				return callable3;
+			}, {
+				doubled: "held",
+				fresh: "held"
+			}, {}, {}) as never);
+			const dyn3: Dyn<{
+				"shown"(arg0: unknown, dictionary4: {
+					"fmt"(value: Adder, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}): RustString;
+				"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+					"described"(arg0: Adder): RustString;
+					"part"(arg0: Adder): Associated0;
+					"bumped"(arg0: Adder | Ref<Adder>): undefined;
+					"doubled"(arg0: Adder): Adder;
+					"fresh"(): Adder;
+					"labelled"(arg0: Adder): RustString;
+					readonly KIND: () => string;
+					readonly Debug: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly part_0: {
+						"fmt"(value: Associated0, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly Part_drop?: ((value: Associated0) => void) | undefined;
+				}): RustString;
+				"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+					readonly clone: (value: Adder, at?: Location) => Adder;
+				} & {
+					"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+				}): number;
+				"applied"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Shown: {
+					"shown"(arg0: unknown, dictionary4: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}): RustString;
+					"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+						"described"(arg0: Adder): RustString;
+						"part"(arg0: Adder): Associated0;
+						"bumped"(arg0: Adder | Ref<Adder>): undefined;
+						"doubled"(arg0: Adder): Adder;
+						"fresh"(): Adder;
+						"labelled"(arg0: Adder): RustString;
+						readonly KIND: () => string;
+						readonly Debug: {
+							"fmt"(value: Adder, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly part_0: {
+							"fmt"(value: Associated0, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Part_drop?: ((value: Associated0) => void) | undefined;
+					}): RustString;
+					"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+						readonly clone: (value: Adder, at?: Location) => Adder;
+					} & {
+						"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+					}): number;
+					"applied"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(made2);
+			const s4: RustString = s2;
+			const s5: RustString = s3;
+			const s6: number = dyn3.vtable.clonedApplied(dyn3.data, 4, Closure.heldRecord(impl0_3, (value3: unknown) => {
+				const held4: Adder = value3 as Adder;
+				const callable4 = Closure.callable((argument0: number) => {
+					return call(held4, [argument0]);
+				}, held4);
+				return callable4;
+			}, { clone: "held" }, {}, {}) as never);
+			const dyn4: Dyn<{
+				"shown"(arg0: unknown, dictionary4: {
+					"fmt"(value: Adder, formatter: Formatter): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}): RustString;
+				"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+					"described"(arg0: Adder): RustString;
+					"part"(arg0: Adder): Associated0;
+					"bumped"(arg0: Adder | Ref<Adder>): undefined;
+					"doubled"(arg0: Adder): Adder;
+					"fresh"(): Adder;
+					"labelled"(arg0: Adder): RustString;
+					readonly KIND: () => string;
+					readonly Debug: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly part_0: {
+						"fmt"(value: Associated0, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					};
+					readonly Part_drop?: ((value: Associated0) => void) | undefined;
+				}): RustString;
+				"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+					readonly clone: (value: Adder, at?: Location) => Adder;
+				} & {
+					"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+				}): number;
+				"applied"(arg0: unknown, arg1: number): number;
+			} & {
+				readonly Shown: {
+					"shown"(arg0: unknown, dictionary4: {
+						"fmt"(value: Adder, formatter: Formatter): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}): RustString;
+					"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
+						"described"(arg0: Adder): RustString;
+						"part"(arg0: Adder): Associated0;
+						"bumped"(arg0: Adder | Ref<Adder>): undefined;
+						"doubled"(arg0: Adder): Adder;
+						"fresh"(): Adder;
+						"labelled"(arg0: Adder): RustString;
+						readonly KIND: () => string;
+						readonly Debug: {
+							"fmt"(value: Adder, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly part_0: {
+							"fmt"(value: Associated0, formatter: Formatter): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						};
+						readonly Part_drop?: ((value: Associated0) => void) | undefined;
+					}): RustString;
+					"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
+						readonly clone: (value: Adder, at?: Location) => Adder;
+					} & {
+						"cloneFrom"?(target: Adder, source: Adder, at?: Location): undefined;
+					}): number;
+					"applied"(arg0: unknown, arg1: number): number;
+				};
+			} & {
+				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(made2);
+			const args: [RustString, RustString, number, number] = [
+				s4,
+				s5,
+				s6,
+				dyn4.vtable.applied(dyn4.data, 1)
+			] satisfies [RustString, RustString, number, number];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], RustString.Display.fmt),
+				Fmt.arg(args[1], RustString.Display.fmt),
+				Fmt.arg(args[2], U32.Display.fmt),
+				Fmt.arg(args[3], U32.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" | ",
+				" | ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(made2);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(made2);
+			}
+		}
+	}
+}
+export function impl0<F extends {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"]>(drop0?: (value: F) => void): {
+	"shown"(arg0: Holder<F>, dictionary4: {
+		"fmt"(value: F, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}): RustString;
+	"described"<Associated0 = unknown>(arg0: Holder<F>, dictionary4: {
+		"described"(arg0: F): RustString;
+		"part"(arg0: F): Associated0;
+		"bumped"(arg0: F | Ref<F>): undefined;
+		"doubled"(arg0: F): F;
+		"fresh"(): F;
+		"labelled"(arg0: F): RustString;
+		readonly KIND: () => string;
+		readonly Debug: {
+			"fmt"(value: F, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: Associated0, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Part_drop?: ((value: Associated0) => void) | undefined;
+	}): RustString;
+	"clonedApplied"(arg0: Holder<F>, arg1: number, dictionary4: {
+		readonly clone: (value: F, at?: Location) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	}): number;
+	"applied"(arg0: Holder<F>, arg1: number): number;
+} {
+	const record = {
+		shown: (arg0: Holder<F>, dictionary2: {
+			"fmt"(value: F, formatter: Formatter): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) => {
+			return shown<F>(arg0, dictionary2, drop0);
+		},
+		described: <Associated0 = unknown>(arg0: Holder<F>, dictionary2: {
+			"described"(arg0: F): RustString;
+			"part"(arg0: F): Associated0;
+			"bumped"(arg0: F | Ref<F>): undefined;
+			"doubled"(arg0: F): F;
+			"fresh"(): F;
+			"labelled"(arg0: F): RustString;
+			readonly KIND: () => string;
+			readonly Debug: {
+				"fmt"(value: F, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly part_0: {
+				"fmt"(value: Associated0, formatter: Formatter): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Part_drop?: ((value: Associated0) => void) | undefined;
+		}): RustString => {
+			return described<F, Associated0>(arg0, dictionary2, drop0);
+		},
+		clonedApplied: (arg0: Holder<F>, arg1: number, dictionary2: {
+			readonly clone: (value: F, at?: Location) => F;
+		} & {
+			"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+		}) => {
+			return clonedApplied<F>(arg0, arg1, dictionary2, drop0);
+		},
+		applied: (arg0: Holder<F>, arg1: number) => {
+			return applied<F>(arg0, arg1, drop0);
+		}
+	};
+	return record;
+}

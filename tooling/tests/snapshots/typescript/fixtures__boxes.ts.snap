@@ -5,10 +5,14 @@ import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, cell, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, Remade } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/boxes.rs", 21, 36);
+const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite1 = Location.at("fixtures/src/boxes.rs", 88, 5);
 const panicSite2 = Location.at("fixtures/src/boxes.rs", 105, 9);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite3 = Location.at("fixtures/src/boxes.rs", 135, 5);
 const panicSite4 = Location.at("fixtures/src/boxes.rs", 136, 16);
+const stdSite3 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite5 = Location.at("fixtures/src/boxes.rs", 157, 38);
 const panicSite6 = Location.at("fixtures/src/boxes.rs", 181, 9);
 function dropGlue1(value: Noisy): void {
@@ -109,18 +113,15 @@ export function clone(self: Tree): Tree {
 	return {
 		value: I32.Clone.clone(self.value),
 		left: Option.Clone({ clone: (value: Tree) => {
-			return impl2.clone(value, Location.std().library.boxCloneValue);
+			return impl2.clone(value, Location.stdAt(stdSite0));
 		} }).clone(self.left),
 		right: Option.Clone({ clone: (value: Tree) => {
-			return impl2.clone(value, Location.std().library.boxCloneValue);
+			return impl2.clone(value, Location.stdAt(stdSite0));
 		} }).clone(self.right)
 	} satisfies Tree;
 }
 export function eq(self: Tree, other: Tree): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.value, other.value) && {
+	return self.value === other.value && {
 		...Option.PartialEq({
 			...{
 				...impl4,
@@ -158,7 +159,7 @@ function insert(tree: Option<Tree>, value: number): Option<Tree> {
 		let right!: Option<Tree>;
 		const patternValue = node;
 		true && (here = patternValue.value, true) && (left = patternValue.left, true) && (right = patternValue.right, true);
-		const c: boolean = Cmp.lt(I32.PartialOrd, value, here);
+		const c: boolean = value < here;
 		let v3!: [Option<Tree>, Option<Tree>];
 		if (c) {
 			v3 = [insert(left, value), right] satisfies [Option<Tree>, Option<Tree>];
@@ -378,16 +379,16 @@ function leaked(): undefined {
 		}, (): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
-			const made: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.std().library.closureCloneCapture).clone([calls2]);
+			const made: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite1)).clone([calls2]);
 			return make(made[0]);
 		});
 	};
 	const counting: Ref<{
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"]> = cell(make(calls));
-	counting.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	counting.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 	let v5!: Arguments;
-	const args9: [number] = [counting.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut)] satisfies [number];
+	const args9: [number] = [counting.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2))] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["leaked ", "\n"], args10, [{
 		arg: 0,
@@ -421,8 +422,8 @@ function leaked(): undefined {
 function calledTwice(function_: Ref<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]>): number {
-	function_.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
-	return function_.v(Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut);
+	function_.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
+	return function_.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 }
 export function main(): undefined {
 	const numbers: List = list([
@@ -499,7 +500,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	const copy: Option<Tree> = Option.Clone({ clone: (value: Tree) => {
-		return impl2.clone(value, Location.std().library.boxCloneValue);
+		return impl2.clone(value, Location.stdAt(stdSite0));
 	} }).clone(tree);
 	let v4!: Arguments;
 	const args7: [boolean] = [{
@@ -554,7 +555,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let cloned: number[] = { clone: (value: number[]) => {
-		return Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement).clone(value, Location.std().library.boxCloneValue);
+		return Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite3)).clone(value, Location.stdAt(stdSite0));
 	} }.clone(original);
 	Vec.push(cloned, 3);
 	let v6!: Arguments;
@@ -690,7 +691,7 @@ export function main(): undefined {
 	print(v9);
 	const nested: number = -1;
 	let v10!: Arguments;
-	const args19: [number, number] = [nested, I32.Add.add(nested, 1, panicSite5)] satisfies [number, number];
+	const args19: [number, number] = [nested, I32.add(nested, 1, panicSite5)] satisfies [number, number];
 	const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt), Fmt.arg(args19[1], I32.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"nested ",
@@ -916,10 +917,7 @@ export function panicCaseBoxedValueDroppedWhileUnwinding(): undefined {
 		let unwound = false;
 		try {
 			const boxed: number = 3;
-			if ({
-				...I32.PartialEq,
-				isEq: true
-			}.eq(boxed, 3)) {
+			if (boxed === 3) {
 				let v!: Arguments;
 				const args: [number] = [boxed] satisfies [number];
 				const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];

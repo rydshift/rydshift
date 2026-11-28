@@ -4,6 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, ref, RefRecord, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite0 = Location.at("fixtures/src/cows.rs", 100, 34);
 const panicSite1 = Location.at("fixtures/src/cows.rs", 105, 56);
 function dropGlue0(value: Loud): void {
@@ -43,13 +45,7 @@ export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq(self: Point, other: Point): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.x, other.x) && {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self.y, other.y);
+	return self.x === other.x && self.y === other.y;
 }
 type Label = {
 	0: RustString;
@@ -193,7 +189,7 @@ export function drop(self: Loud): undefined {
 }
 export function kind<
 	B,
-	Associated0
+	Associated0 = unknown
 >(self: Cow<B, Associated0>, dictionary1: ({
 	readonly toOwned: (value: B) => Associated0;
 } & {
@@ -224,7 +220,7 @@ export function kind<
 }
 export function shown<
 	B,
-	Associated0
+	Associated0 = unknown
 >(self: Cow<B, Associated0>, dictionary1: ({
 	readonly toOwned: (value: B) => Associated0;
 } & {
@@ -412,7 +408,7 @@ export function main(): undefined {
 	print(v2);
 	const variant3: Cow<RustString[] | SliceMut<RustString>, RustString[]> = {
 		tag: "Owned",
-		0: Vec.Clone(RustString.Clone, void 0, Location.std().collections.vecCloneElement).clone(listed)
+		0: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)).clone(listed)
 	};
 	const same: Cow<RustString[] | SliceMut<RustString>, RustString[]> = variant3;
 	let v3!: Arguments;
@@ -421,7 +417,7 @@ export function main(): undefined {
 			...Vec.PartialEq({
 				...RustString.PartialEq,
 				isEq: true
-			}, Location.std().slices.sliceNeElement),
+			}, Location.stdAt(stdSite1)),
 			isEq: true
 		}, {
 			toOwned: (value: RustString[] | SliceMut<RustString>) => {
@@ -545,7 +541,7 @@ export function main(): undefined {
 	};
 	const cow: Cow<Point, Point> = variant4;
 	let v5!: Arguments;
-	const args9: [number, Cow<Point, Point>] = [I32.Add.add(Cow.deref(cow, {
+	const args9: [number, Cow<Point, Point>] = [I32.add(Cow.deref(cow, {
 		toOwned: (value: Point) => {
 			return impl0.clone(value);
 		},
@@ -1326,7 +1322,7 @@ export const impl16 = { clone: (arg0: Loud, _at?: Location) => {
 } };
 export function impl18<
 	B,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: ({
 	readonly toOwned: (value: B) => Associated0;
 } & {

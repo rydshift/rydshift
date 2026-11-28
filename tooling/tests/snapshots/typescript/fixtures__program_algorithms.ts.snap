@@ -13,6 +13,7 @@ const panicSite5 = Location.at("fixtures/src/program_algorithms.rs", 46, 21);
 const panicSite6 = Location.at("fixtures/src/program_algorithms.rs", 52, 61);
 const panicSite7 = Location.at("fixtures/src/program_algorithms.rs", 52, 60);
 const panicSite8 = Location.at("fixtures/src/program_algorithms.rs", 53, 17);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite9 = Location.at("fixtures/src/program_algorithms.rs", 86, 35);
 const panicSite10 = Location.at("fixtures/src/program_algorithms.rs", 120, 13);
 const panicSite11 = Location.at("fixtures/src/program_algorithms.rs", 143, 18);
@@ -91,6 +92,7 @@ const panicSite83 = Location.at("fixtures/src/program_algorithms.rs", 345, 49);
 const panicSite84 = Location.at("fixtures/src/program_algorithms.rs", 344, 13);
 const panicSite85 = Location.at("fixtures/src/program_algorithms.rs", 355, 36);
 const panicSite86 = Location.at("fixtures/src/program_algorithms.rs", 355, 54);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite87 = Location.at("fixtures/src/program_algorithms.rs", 359, 24);
 const panicSite88 = Location.at("fixtures/src/program_algorithms.rs", 359, 36);
 const panicSite89 = Location.at("fixtures/src/program_algorithms.rs", 359, 17);
@@ -204,7 +206,7 @@ function shiftAscii(character: string, amount: number): string {
 		return character;
 	}
 	const base: number = v4;
-	return Char.fromU8(U8.Add.add(base, U8.rem(U8.Add.add(U8.sub(byte, base, panicSite1), amount, panicSite2), 26, panicSite2), panicSite3));
+	return Char.fromU8(U8.add(base, U8.rem(U8.add(U8.sub(byte, base, panicSite1), amount, panicSite2), 26, panicSite2), panicSite3));
 }
 function caesar(text: string, amount: number): RustString {
 	return RustString.collectChars(Iter.map(Str.chars(text), (character: string): string => {
@@ -237,7 +239,7 @@ function vigenere(text: string, key: string): RustString {
 	}));
 }
 function normalizedCharacters(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$[crate]_189119, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$[crate]_237923, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -302,7 +304,7 @@ function anagram(left: string, right: string): boolean {
 		...Vec.PartialEq({
 			...Char.PartialEq,
 			isEq: true
-		}, Location.std().slices.sliceNeElement),
+		}, Location.stdAt(stdSite0)),
 		isEq: true
 	}.eq(left2, right2);
 }
@@ -325,7 +327,7 @@ function wordWrap(text: string, width: number | bigint): RustString[] {
 	let current: RustString = RustString.new();
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
-		if (!RustString.isEmpty(current) && Cmp.gt(Usize.PartialOrd, Usize.Add.add(Usize.Add.add(IntegerCrossing.wideHybrid(RustString.len(current)), IntegerCrossing.wideHybrid(Str.len(word)), panicSite9), 1, panicSite9), width)) {
+		if (!RustString.isEmpty(current) && Usize.add(Usize.add(IntegerCrossing.wideHybrid(RustString.len(current)), IntegerCrossing.wideHybrid(Str.len(word)), panicSite9), 1, panicSite9) > width) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
 			}, (value2: RustString) => {
@@ -376,7 +378,7 @@ function toRoman(value2: number): RustString {
 		const patternValue = item2;
 		true && (number_ = patternValue[0], true) && (symbol_ = patternValue[1], true);
 		loop2: while (true) {
-			if (Cmp.ge(U32.PartialOrd, value2, number_)) {
+			if (value2 >= number_) {
 				const string_: Ref<RustString> = ref(() => {
 					return result;
 				}, (value3: RustString) => {
@@ -408,8 +410,8 @@ function fromRoman(text: string): Option<number> {
 	let total: number = 0;
 	loop: for (const item of Range.new<number | bigint>(0, IntegerCrossing.wideHybrid(Vec.len(values)))) {
 		const index: number | bigint = item;
-		if (Option.isSomeAnd(Vec.get(values, IntegerCrossing.narrowHybrid(Usize.Add.add(index, 1, panicSite11))), (next: number): boolean => {
-			return Cmp.lt(U32.PartialOrd, Vec.index(values, index, panicSite12), next);
+		if (Option.isSomeAnd(Vec.get(values, IntegerCrossing.narrowHybrid(Usize.add(index, 1, panicSite11))), (next: number): boolean => {
+			return Vec.index(values, index, panicSite12) < next;
 		})) {
 			total = I32.sub(total, I32.cast(Vec.index(values, index, panicSite13), "u32"), panicSite14);
 		} else {
@@ -463,10 +465,7 @@ function value(character: string): Option<number> {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function convertBaseU64(value2: bigint, base: number): RustString {
-	if ({
-		...U64.PartialEq,
-		isEq: true
-	}.eq(value2, 0n)) {
+	if (value2 === 0n) {
 		return RustString.from("0");
 	}
 	let output: string[] = Vec.made(Vec.new(), {
@@ -485,7 +484,7 @@ function convertBaseU64(value2: bigint, base: number): RustString {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[];
 	loop: while (true) {
-		if (Cmp.gt(U64.PartialOrd, value2, 0n)) {
+		if (value2 > 0n) {
 			Vec.push(output, Char.fromU8(Vec.index(DIGITS(), IntegerCrossing.narrowHybrid(Usize.cast(U64.rem(value2, U64.cast(base, "u32"), panicSite17), "u64")), panicSite18)));
 			value2 = U64.div(value2, U64.cast(base, "u32"), panicSite19);
 		} else {
@@ -541,10 +540,7 @@ function DIGITS(): number[] | SliceMut<number> {
 	return DIGITSCell.v;
 }
 function convertBaseU128(value2: bigint, base: number): RustString {
-	if ({
-		...U128.PartialEq,
-		isEq: true
-	}.eq(value2, 0n)) {
+	if (value2 === 0n) {
 		return RustString.from("0");
 	}
 	let output: string[] = Vec.made(Vec.new(), {
@@ -563,7 +559,7 @@ function convertBaseU128(value2: bigint, base: number): RustString {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[];
 	loop: while (true) {
-		if (Cmp.gt(U128.PartialOrd, value2, 0n)) {
+		if (value2 > 0n) {
 			Vec.push(output, Char.fromU8(Vec.index(DIGITS2(), IntegerCrossing.narrowHybrid(Usize.cast(U128.rem(value2, U128.cast(base, "u32"), panicSite20), "u128")), panicSite21)));
 			value2 = U128.div(value2, U128.cast(base, "u32"), panicSite22);
 		} else {
@@ -619,7 +615,7 @@ function DIGITS2(): number[] | SliceMut<number> {
 	return DIGITS2Cell.v;
 }
 function sieve(limit: number | bigint): (number | bigint)[] {
-	let prime: boolean[] = Vec.made(Vec.fromElem(true, IntegerCrossing.narrowHybrid(Usize.Add.add(limit, 1, panicSite23)), Bool.Clone), {
+	let prime: boolean[] = Vec.made(Vec.fromElem(true, IntegerCrossing.narrowHybrid(Usize.add(limit, 1, panicSite23)), Bool.Clone), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -646,9 +642,9 @@ function sieve(limit: number | bigint): (number | bigint)[] {
 	}
 	let candidate: number | bigint = 2;
 	loop: while (true) {
-		if (Cmp.le(Usize.PartialOrd, Usize.Mul.mul(candidate, candidate, panicSite24), limit)) {
+		if (Usize.mul(candidate, candidate, panicSite24) <= limit) {
 			if (Vec.index(prime, candidate, panicSite25)) {
-				loop2: for (const item of Iter.stepBy(RangeInclusive.new<number | bigint>(Usize.Mul.mul(candidate, candidate, panicSite26), limit, Usize), IntegerCrossing.narrowHybrid(candidate))) {
+				loop2: for (const item of Iter.stepBy(RangeInclusive.new<number | bigint>(Usize.mul(candidate, candidate, panicSite26), limit, Usize), IntegerCrossing.narrowHybrid(candidate))) {
 					const multiple: number | bigint = item;
 					Vec.indexMut(prime, multiple, panicSite27).v = false;
 				}
@@ -680,10 +676,7 @@ function sieve(limit: number | bigint): (number | bigint)[] {
 }
 function gcd(left: bigint, right: bigint): bigint {
 	loop: while (true) {
-		if (Cmp.ne({
-			...U64.PartialEq,
-			isEq: true
-		}, right, 0n)) {
+		if (right !== 0n) {
 			let lhs!: bigint;
 			let lhs2!: bigint;
 			let patternValue: [bigint, bigint] = [right, U64.rem(left, right, panicSite29)] satisfies [bigint, bigint];
@@ -697,16 +690,13 @@ function gcd(left: bigint, right: bigint): bigint {
 	return left;
 }
 function lcm(left: bigint, right: bigint): bigint {
-	return U64.Mul.mul(U64.div(left, gcd(left, right), panicSite30), right, panicSite30);
+	return U64.mul(U64.div(left, gcd(left, right), panicSite30), right, panicSite30);
 }
 function wrappingPower(base: bigint, exponent: number): bigint {
 	let result: bigint = 1n;
 	loop: while (true) {
-		if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
-			if ({
-				...U32.PartialEq,
-				isEq: true
-			}.eq(U32.rem(exponent, 2, panicSite31), 1)) {
+		if (exponent > 0) {
+			if (U32.rem(exponent, 2, panicSite31) === 1) {
 				result = U64.wrappingMul(result, base);
 			}
 			base = U64.wrappingMul(base, base);
@@ -720,11 +710,8 @@ function wrappingPower(base: bigint, exponent: number): bigint {
 function checkedPower(base: bigint, exponent: number): Option<bigint> {
 	let result: bigint = 1n;
 	loop: while (true) {
-		if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
-			if ({
-				...U32.PartialEq,
-				isEq: true
-			}.eq(U32.rem(exponent, 2, panicSite33), 1)) {
+		if (exponent > 0) {
+			if (U32.rem(exponent, 2, panicSite33) === 1) {
 				const try_: Option<bigint> = U64.checkedMul(result, base);
 				if (try_ === null) {
 					return null;
@@ -732,7 +719,7 @@ function checkedPower(base: bigint, exponent: number): Option<bigint> {
 				result = unwrapSome<bigint>(try_);
 			}
 			exponent = U32.div(exponent, 2, panicSite34);
-			if (Cmp.gt(U32.PartialOrd, exponent, 0)) {
+			if (exponent > 0) {
 				const try_2: Option<bigint> = U64.checkedMul(base, base);
 				if (try_2 === null) {
 					return null;
@@ -749,14 +736,11 @@ function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
 	let result: bigint = U64.rem(1n, modulus, panicSite35);
 	base = U64.rem(base, modulus, panicSite36);
 	loop: while (true) {
-		if (Cmp.gt(U64.PartialOrd, exponent, 0n)) {
-			if ({
-				...U64.PartialEq,
-				isEq: true
-			}.eq(U64.rem(exponent, 2n, panicSite37), 1n)) {
-				result = U64.cast(U128.rem(U128.Mul.mul(U128.cast(result, "u64"), U128.cast(base, "u64"), panicSite38), U128.cast(modulus, "u64"), panicSite39), "u128");
+		if (exponent > 0n) {
+			if (U64.rem(exponent, 2n, panicSite37) === 1n) {
+				result = U64.cast(U128.rem(U128.mul(U128.cast(result, "u64"), U128.cast(base, "u64"), panicSite38), U128.cast(modulus, "u64"), panicSite39), "u128");
 			}
-			base = U64.cast(U128.rem(U128.Mul.mul(U128.cast(base, "u64"), U128.cast(base, "u64"), panicSite40), U128.cast(modulus, "u64"), panicSite41), "u128");
+			base = U64.cast(U128.rem(U128.mul(U128.cast(base, "u64"), U128.cast(base, "u64"), panicSite40), U128.cast(modulus, "u64"), panicSite41), "u128");
 			exponent = U64.div(exponent, 2n, panicSite42);
 		} else {
 			break loop;
@@ -783,8 +767,8 @@ function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 		let changed: boolean = false;
 		loop2: for (const item2 of Range.new<number | bigint>(0, end)) {
 			const index: number | bigint = item2;
-			if (Cmp.gt(dictionary2, Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite43), Vec.index(values, IntegerCrossing.narrowHybrid(Usize.Add.add(index, 1, panicSite44)), panicSite45), panicSite43)) {
-				Vec.swap(values, IntegerCrossing.narrowHybrid(index), IntegerCrossing.narrowHybrid(Usize.Add.add(index, 1, panicSite46)), panicSite47);
+			if (Cmp.gt(dictionary2, Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite43), Vec.index(values, IntegerCrossing.narrowHybrid(Usize.add(index, 1, panicSite44)), panicSite45), panicSite43)) {
+				Vec.swap(values, IntegerCrossing.narrowHybrid(index), IntegerCrossing.narrowHybrid(Usize.add(index, 1, panicSite46)), panicSite47);
 				changed = true;
 			}
 		}
@@ -800,7 +784,7 @@ function insertionSort(values: number[] | SliceMut<number>): undefined {
 		const value2: number = Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite48);
 		let position: number | bigint = index;
 		loop2: while (true) {
-			if (Cmp.gt(Usize.PartialOrd, position, 0) && Cmp.gt(I32.PartialOrd, Vec.index(values, IntegerCrossing.narrowHybrid(Usize.sub(position, 1, panicSite49)), panicSite50), value2)) {
+			if (position > 0 && Vec.index(values, IntegerCrossing.narrowHybrid(Usize.sub(position, 1, panicSite49)), panicSite50) > value2) {
 				const value3: number = Vec.index(values, IntegerCrossing.narrowHybrid(Usize.sub(position, 1, panicSite51)), panicSite52);
 				Vec.indexMut(values, IntegerCrossing.narrowHybrid(position), panicSite53).v = value3;
 				position = Usize.sub(position, 1, panicSite54);
@@ -825,7 +809,7 @@ function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
-	if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(values)), 2)) {
+	if (IntegerCrossing.wideHybrid(Vec.len(values)) < 2) {
 		return Vec.made(Vec.toVec(values, dictionary4, drop0), layout0);
 	}
 	const middle: number | bigint = Usize.div(IntegerCrossing.wideHybrid(Vec.len(values)), 2, panicSite56);
@@ -853,7 +837,7 @@ function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 						let unwound = false;
 						try {
 							loop: while (true) {
-								if (Cmp.lt(Usize.PartialOrd, leftIndex, IntegerCrossing.wideHybrid(Vec.len(left))) && Cmp.lt(Usize.PartialOrd, rightIndex, IntegerCrossing.wideHybrid(Vec.len(right)))) {
+								if (leftIndex < IntegerCrossing.wideHybrid(Vec.len(left)) && rightIndex < IntegerCrossing.wideHybrid(Vec.len(right))) {
 									if (Cmp.le(dictionary2, Vec.index(left, leftIndex, panicSite59), Vec.index(right, rightIndex, panicSite60), panicSite61)) {
 										Vec.push(merged, dictionary4.clone(Vec.index(left, leftIndex, panicSite62), panicSite63));
 										leftIndex = Usize.add(leftIndex, 1, panicSite64);
@@ -919,7 +903,7 @@ function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
-	if (Cmp.lt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Vec.len(values)), 2)) {
+	if (IntegerCrossing.wideHybrid(Vec.len(values)) < 2) {
 		return;
 	}
 	const pivot: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(Vec.len(values)), 1, panicSite70);
@@ -960,13 +944,13 @@ function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 	let patternValue: [number | bigint, number | bigint] = [0, IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint, number | bigint];
 	true && (low = patternValue[0], true) && (high = patternValue[1], true);
 	loop: while (true) {
-		if (Cmp.lt(Usize.PartialOrd, low, high)) {
-			const middle: number | bigint = Usize.Add.add(low, Usize.div(Usize.sub(high, low, panicSite78), 2, panicSite78), panicSite79);
+		if (low < high) {
+			const middle: number | bigint = Usize.add(low, Usize.div(Usize.sub(high, low, panicSite78), 2, panicSite78), panicSite79);
 			let patternValue2: OrderingType = dictionary1.cmp(Vec.index(values, IntegerCrossing.narrowHybrid(middle), panicSite80), target);
 			let matched: boolean = false;
 			if (!matched && true && patternValue2 === Ordering.Less) {
 				matched = true;
-				low = Usize.Add.add(middle, 1, panicSite81);
+				low = Usize.add(middle, 1, panicSite81);
 			}
 			if (!matched && true && patternValue2 === Ordering.Greater) {
 				matched = true;
@@ -998,7 +982,7 @@ function matrixMultiply(left: number[][], right: number[][]): number[][] {
 		loop2: for (const item2 of Range.new<number | bigint>(0, 2)) {
 			const column: number | bigint = item2;
 			const value2: number = Iter.sum(Iter.map(Range.new<number | bigint>(0, 3), (index: number | bigint): number => {
-				return I32.Mul.mul(Vec.index(Vec.index(left, IntegerCrossing.narrowHybrid(row), panicSite82), IntegerCrossing.narrowHybrid(index), panicSite82), Vec.index(Vec.index(right, IntegerCrossing.narrowHybrid(index), panicSite83), IntegerCrossing.narrowHybrid(column), panicSite83), panicSite82);
+				return I32.mul(Vec.index(Vec.index(left, IntegerCrossing.narrowHybrid(row), panicSite82), IntegerCrossing.narrowHybrid(index), panicSite82), Vec.index(Vec.index(right, IntegerCrossing.narrowHybrid(index), panicSite83), IntegerCrossing.narrowHybrid(column), panicSite83), panicSite82);
 			}), I32);
 			Vec.indexMut(Vec.indexMut(result, IntegerCrossing.narrowHybrid(row), panicSite84).v, IntegerCrossing.narrowHybrid(column), panicSite84).v = value2;
 		}
@@ -1038,7 +1022,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let lengths: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(Usize.Add.add(IntegerCrossing.wideHybrid(Vec.len(right2)), 1, panicSite85)), I32.Clone), {
+	let lengths: number[][] = Vec.made(Vec.fromElem(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(Usize.add(IntegerCrossing.wideHybrid(Vec.len(right2)), 1, panicSite85)), I32.Clone), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1046,7 +1030,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.narrowHybrid(Usize.Add.add(IntegerCrossing.wideHybrid(Vec.len(left2)), 1, panicSite86)), Vec.Clone(I32.Clone, void 0, Location.std().collections.vecCloneElement)), {
+	}), IntegerCrossing.narrowHybrid(Usize.add(IntegerCrossing.wideHybrid(Vec.len(left2)), 1, panicSite86)), Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite1))), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1090,11 +1074,11 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 			}.eq(leftCharacter, rightCharacter);
 			let v3!: number;
 			if (c) {
-				v3 = I32.Add.add(Vec.index(Vec.index(lengths, leftIndex, panicSite87), rightIndex, panicSite88), 1, panicSite89);
+				v3 = I32.add(Vec.index(Vec.index(lengths, leftIndex, panicSite87), rightIndex, panicSite88), 1, panicSite89);
 			} else {
-				v3 = I32.max(Vec.index(Vec.index(lengths, leftIndex, panicSite90), Usize.Add.add(rightIndex, 1, panicSite91), panicSite92), Vec.index(Vec.index(lengths, Usize.Add.add(leftIndex, 1, panicSite93), panicSite94), rightIndex, panicSite95));
+				v3 = I32.max(Vec.index(Vec.index(lengths, leftIndex, panicSite90), Usize.add(rightIndex, 1, panicSite91), panicSite92), Vec.index(Vec.index(lengths, Usize.add(leftIndex, 1, panicSite93), panicSite94), rightIndex, panicSite95));
 			}
-			Vec.indexMut(Vec.index(lengths, Usize.Add.add(leftIndex, 1, panicSite96), panicSite97), Usize.Add.add(rightIndex, 1, panicSite98), panicSite99).v = v3;
+			Vec.indexMut(Vec.index(lengths, Usize.add(leftIndex, 1, panicSite96), panicSite97), Usize.add(rightIndex, 1, panicSite98), panicSite99).v = v3;
 		}
 	}
 	let row!: number | bigint;
@@ -1117,7 +1101,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[];
 	loop3: while (true) {
-		if (Cmp.gt(Usize.PartialOrd, row, 0) && Cmp.gt(Usize.PartialOrd, column, 0)) {
+		if (row > 0 && column > 0) {
 			if ({
 				...Char.PartialEq,
 				isEq: true
@@ -1125,7 +1109,7 @@ function longestCommonSubsequence(left: string, right: string): RustString {
 				Vec.push(result, Vec.index(left2, Usize.sub(row, 1, panicSite104), panicSite105));
 				row = Usize.sub(row, 1, panicSite106);
 				column = Usize.sub(column, 1, panicSite107);
-			} else if (Cmp.ge(I32.PartialOrd, Vec.index(Vec.index(lengths, Usize.sub(row, 1, panicSite108), panicSite109), column, panicSite110), Vec.index(Vec.index(lengths, row, panicSite111), Usize.sub(column, 1, panicSite112), panicSite113))) {
+			} else if (Vec.index(Vec.index(lengths, Usize.sub(row, 1, panicSite108), panicSite109), column, panicSite110) >= Vec.index(Vec.index(lengths, row, panicSite111), Usize.sub(column, 1, panicSite112), panicSite113)) {
 				row = Usize.sub(row, 1, panicSite114);
 			} else {
 				column = Usize.sub(column, 1, panicSite115);
@@ -1151,7 +1135,7 @@ function nQueens(size: number | bigint): number | bigint {
 		name: "bool",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.Mul.mul(size, 2, panicSite116), 1, panicSite116)), Bool.Clone), {
+	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.mul(size, 2, panicSite116), 1, panicSite116)), Bool.Clone), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -1165,7 +1149,7 @@ function nQueens(size: number | bigint): number | bigint {
 		name: "bool",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.Mul.mul(size, 2, panicSite117), 1, panicSite117)), Bool.Clone), {
+	}), Vec.made(Vec.fromElem(false, IntegerCrossing.narrowHybrid(Usize.sub(Usize.mul(size, 2, panicSite117), 1, panicSite117)), Bool.Clone), {
 		size: 1,
 		align: 1,
 		niche: {
@@ -1182,22 +1166,19 @@ function nQueens(size: number | bigint): number | bigint {
 	}));
 }
 function place(row: number | bigint, size: number | bigint, columns: boolean[] | SliceMut<boolean>, down: boolean[] | SliceMut<boolean>, up: boolean[] | SliceMut<boolean>): number | bigint {
-	if ({
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(row, size)) {
+	if (row === size) {
 		return 1;
 	}
 	let total: number | bigint = 0;
 	loop: for (const item of Range.new<number | bigint>(0, size)) {
 		const column: number | bigint = item;
-		const downIndex: number | bigint = Usize.Add.add(row, column, panicSite118);
-		const upIndex: number | bigint = Usize.sub(Usize.sub(Usize.Add.add(row, size, panicSite119), 1, panicSite119), column, panicSite119);
+		const downIndex: number | bigint = Usize.add(row, column, panicSite118);
+		const upIndex: number | bigint = Usize.sub(Usize.sub(Usize.add(row, size, panicSite119), 1, panicSite119), column, panicSite119);
 		if (!Vec.index(columns, IntegerCrossing.narrowHybrid(column), panicSite120) && !Vec.index(down, IntegerCrossing.narrowHybrid(downIndex), panicSite121) && !Vec.index(up, IntegerCrossing.narrowHybrid(upIndex), panicSite122)) {
 			Vec.indexMut(columns, IntegerCrossing.narrowHybrid(column), panicSite123).v = true;
 			Vec.indexMut(down, IntegerCrossing.narrowHybrid(downIndex), panicSite124).v = true;
 			Vec.indexMut(up, IntegerCrossing.narrowHybrid(upIndex), panicSite125).v = true;
-			total = Usize.add(total, place(Usize.Add.add(row, 1, panicSite126), size, columns, down, up), panicSite127);
+			total = Usize.add(total, place(Usize.add(row, 1, panicSite126), size, columns, down, up), panicSite127);
 			Vec.indexMut(columns, IntegerCrossing.narrowHybrid(column), panicSite128).v = false;
 			Vec.indexMut(down, IntegerCrossing.narrowHybrid(downIndex), panicSite129).v = false;
 			Vec.indexMut(up, IntegerCrossing.narrowHybrid(upIndex), panicSite130).v = false;
@@ -1842,9 +1823,9 @@ export function panicCaseInvalidBase(): undefined {
 	}
 	return;
 }
-const pointed$[crate]_189119: {
+const pointed$[crate]_237923: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
 }["call"] = (argument0_: string): ToLowercase => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:189119", pointed$[crate]_189119);
+Island.registerValue("[crate]:237923", pointed$[crate]_237923);

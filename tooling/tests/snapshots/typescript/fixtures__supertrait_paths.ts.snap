@@ -160,10 +160,7 @@ export function fmt(self: Cube, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Cube", [self[0]], [I32.Debug]);
 }
 export function eq(self: Cube, other: Cube): boolean {
-	return {
-		...I32.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function name(self: Cube): RustString {
 	return RustString.from("cube");
@@ -172,7 +169,7 @@ export function size(self: Cube): number {
 	return self[0];
 }
 export function volume(self: Cube): number {
-	return I32.Mul.mul(I32.Mul.mul(self[0], self[0], panicSite0), self[0], panicSite0);
+	return I32.mul(I32.mul(self[0], self[0], panicSite0), self[0], panicSite0);
 }
 function secondSupertrait<T>(shape: T, dictionary1: {
 	"describe"(arg0: T): RustString;
@@ -378,7 +375,7 @@ function twoSteps<T>(solid: T, dictionary1: {
 }
 function inheritedProjection<
 	T,
-	Associated0
+	Associated0 = unknown
 >(part: Associated0, dictionary1: {
 	readonly parts: {
 		readonly part_0: {
@@ -424,7 +421,7 @@ function inheritedProjection<
 }
 function inheritedOrder<
 	Container,
-	Associated0
+	Associated0 = unknown
 >(left: Associated0, right: Associated0, dictionary1: {
 	readonly part_0: {
 		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;

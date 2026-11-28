@@ -1,0 +1,179 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum build_hasher_associated {
+        public struct NoisyHasher {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.build_hasher_associated.impl1.drop(&place)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.HasherWitness {
+            public typealias Value = crate.build_hasher_associated.NoisyHasher
+
+            public static func finish(_ this: crate.build_hasher_associated.NoisyHasher) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
+                return (0 as Swift.UInt64)
+            }
+
+            public static func write(_ this: RydshiftMirror.MutRef<crate.build_hasher_associated.NoisyHasher>, _ _bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                return try Self.write(&this.value, _bytes)
+            }
+
+            public static func write(_ this: inout crate.build_hasher_associated.NoisyHasher, _ _bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+                return
+            }
+        }
+
+        public enum impl1 {
+            public typealias Value = crate.build_hasher_associated.NoisyHasher
+
+            public static func drop(_ this: inout crate.build_hasher_associated.NoisyHasher) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Maker {
+            public init() {
+            }
+        }
+
+        public enum impl2: RydshiftMirror.BuildHasherWitness {
+            public typealias Value = crate.build_hasher_associated.Maker
+
+            public typealias Hashing = crate.build_hasher_associated.impl0
+
+            public static func buildHasher(_ this: crate.build_hasher_associated.Maker) throws(RydshiftMirror.Panic) -> crate.build_hasher_associated.NoisyHasher {
+                return crate.build_hasher_associated.NoisyHasher(RydshiftMirror.Str("custom hasher"))
+            }
+        }
+
+        public static func fixed<State, Witness1: RydshiftMirror.BuildHasherWitness, DropState: RydshiftMirror.DropGlue>(_ _state: State, _ witness1: Witness1.Type, _ dropState: DropState.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == State, Witness1.Hashing.Value == RydshiftMirror.DefaultHasher, DropState.Value == State {
+            var live__state: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("fixed hasher\n")))
+                if RydshiftMirror.Live.holds(live__state) {
+                    live__state = false
+                    try DropState.drop(_state)
+                }
+                return
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__state) {
+                        try DropState.drop(_state)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func same<State, Witness1: RydshiftMirror.BuildHasherWitness, DropState: RydshiftMirror.DropGlue, DropHasher1: RydshiftMirror.DropGlue>(_ hasher: Witness1.Hashing.Value, _ witness1: Witness1.Type, _ dropState: DropState.Type, _ dropHasher1: DropHasher1.Type) throws(RydshiftMirror.Panic) -> Witness1.Hashing.Value where Witness1.Value == State, DropState.Value == State, DropHasher1.Value == Witness1.Hashing.Value {
+            var live_hasher: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_hasher = false
+                let result: Witness1.Hashing.Value = hasher
+                if RydshiftMirror.Live.holds(live_hasher) {
+                    live_hasher = false
+                    try DropHasher1.drop(hasher)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_hasher) {
+                        try DropHasher1.drop(hasher)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func consume<State, Witness1: RydshiftMirror.BuildHasherWitness, DropState: RydshiftMirror.DropGlue, DropHasher1: RydshiftMirror.DropGlue>(_ _hasher: Witness1.Hashing.Value, _ witness1: Witness1.Type, _ dropState: DropState.Type, _ dropHasher1: DropHasher1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == State, DropState.Value == State, DropHasher1.Value == Witness1.Hashing.Value {
+            var live__hasher: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("consume hasher\n")))
+                if RydshiftMirror.Live.holds(live__hasher) {
+                    live__hasher = false
+                    try DropHasher1.drop(_hasher)
+                }
+                return
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__hasher) {
+                        try DropHasher1.drop(_hasher)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func finish<State, Witness1: RydshiftMirror.BuildHasherWitness, DropState: RydshiftMirror.DropGlue, DropHasher1: RydshiftMirror.DropGlue>(_ hasher: Witness1.Hashing.Value, _ witness1: Witness1.Type, _ dropState: DropState.Type, _ dropHasher1: DropHasher1.Type) throws(RydshiftMirror.Panic) -> Swift.UInt64 where Witness1.Value == State, DropState.Value == State, DropHasher1.Value == Witness1.Hashing.Value {
+            var live_hasher: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let result: Swift.UInt64 = try Witness1.Hashing.finish(hasher)
+                if RydshiftMirror.Live.holds(live_hasher) {
+                    live_hasher = false
+                    try DropHasher1.drop(hasher)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_hasher) {
+                        try DropHasher1.drop(hasher)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.build_hasher_associated.fixed(RydshiftMirror.RandomState(), RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>.self)
+            _ = try crate.build_hasher_associated.same(RydshiftMirror.DefaultHasher(), RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>.self, RydshiftMirror.NoGlue<RydshiftMirror.DefaultHasher>.self)
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("projected hasher\n")))
+            try crate.build_hasher_associated.consume(try crate.build_hasher_associated.impl2.buildHasher(crate.build_hasher_associated.Maker()), crate.build_hasher_associated.impl2.self, RydshiftMirror.NoGlue<crate.build_hasher_associated.Maker>.self, crate.build_hasher_associated.drop_glue_0.self)
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt64> = RydshiftMirror.Tuple1(try crate.build_hasher_associated.finish(try crate.build_hasher_associated.impl2.buildHasher(crate.build_hasher_associated.Maker()), crate.build_hasher_associated.impl2.self, RydshiftMirror.NoGlue<crate.build_hasher_associated.Maker>.self, crate.build_hasher_associated.drop_glue_0.self))
+                let value_1: Swift.UInt64 = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("finish "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = crate.build_hasher_associated.NoisyHasher
+
+            public static func drop(_ value: crate.build_hasher_associated.NoisyHasher) throws(RydshiftMirror.Panic) -> () {
+                try crate.build_hasher_associated.NoisyHasher._drop(value)
+            }
+        }
+    }
+}

@@ -52,6 +52,7 @@ function dropGlue1(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Wrap<unknown>>): void {
 	Dyn.drop({
 		data: value.data[0],
@@ -68,6 +69,7 @@ function dropGlue2(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, DroppingWrap<unknown>>): void {
 	let failure!: unknown;
 	try {
@@ -94,6 +96,7 @@ function dropGlue2(value: Dyn<{
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
 			Dyn.drop(value);
 		});
@@ -125,6 +128,7 @@ function dropGlue4(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<Wrap<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue1({
@@ -143,6 +147,7 @@ function dropGlue5(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Outer<unknown>>): void {
 	dropGlue1({
 		data: value.data.inner,
@@ -159,6 +164,7 @@ function dropGlue6(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Wrap<unknown>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue1(element);
@@ -173,6 +179,7 @@ function dropGlue7(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Labelled<unknown>>): void {
 	Dyn.drop({
 		data: value.data.value,
@@ -193,6 +200,7 @@ function dropGlue8(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -211,6 +219,7 @@ function dropGlue9(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -230,6 +239,7 @@ function dropGlue11(value: PoisonError<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, MutexGuard<unknown>>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value).data);
 }
@@ -244,6 +254,7 @@ function dropGlue12(value: PoisonError<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RwLockReadGuard<unknown>>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value).data);
 }
@@ -258,6 +269,7 @@ function dropGlue13(value: PoisonError<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RwLockWriteGuard<unknown>>>): void {
 	RwLockWriteGuard.drop(PoisonError.intoInner(value).data);
 }
@@ -272,6 +284,7 @@ function dropGlue15(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RwLock<unknown>>): void {
 	Dyn.drop({
 		data: RwLock.readValue(value.data),
@@ -290,6 +303,7 @@ function dropGlue14(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RwLock<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue15({
@@ -310,6 +324,7 @@ function dropGlue16(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Mutex<unknown>>): void {
 	Dyn.drop({
 		data: Mutex.readValue(value.data),
@@ -328,6 +343,7 @@ function dropGlue18(value: TryLockError<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, MutexGuard<unknown>>>): void {
 	if (value.tag === "Poisoned") {
 		dropGlue11(value[0]);
@@ -344,6 +360,7 @@ function dropGlue17(value: Result<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, MutexGuard<unknown>>, TryLockError<Dyn<{
 	"speak"(arg0: unknown): RustString;
 	"rename"(arg0: unknown, arg1: string): undefined;
@@ -355,6 +372,7 @@ function dropGlue17(value: Result<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, MutexGuard<unknown>>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value.data);
@@ -371,6 +389,7 @@ function dropGlue19(value: Result<never, Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -387,6 +406,7 @@ function dropGlue20(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<Mutex<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue16({
@@ -401,6 +421,7 @@ function dropGlue21(value: PoisonError<Dyn<ErasedIteratorRecord<number, number |
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, MutexGuard<unknown>>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value).data);
 }
@@ -414,6 +435,7 @@ function dropGlue22(value: PoisonError<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RwLockWriteGuard<unknown>>>): void {
 	RwLockWriteGuard.drop(PoisonError.intoInner(value).data);
 }
@@ -427,6 +449,7 @@ function dropGlue23(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RwLock<unknown>>): void {
 	Dyn.drop({
 		data: RwLock.readValue(value.data),
@@ -439,6 +462,7 @@ function dropGlue25(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Mutex<unknown>>): void {
 	Dyn.drop({
 		data: Mutex.readValue(value.data),
@@ -451,6 +475,7 @@ function dropGlue24(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<Mutex<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue25({
@@ -471,6 +496,7 @@ function dropGlue26(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	Rc.drop(value.data);
 }
@@ -495,6 +521,7 @@ function dropGlue29(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -515,6 +542,7 @@ function dropGlue30(value: Option<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>>): void {
 	if (value !== null) {
 		dropGlue29(value);
@@ -536,6 +564,7 @@ function dropGlue32(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Cell<unknown>>): void {
 	Dyn.drop({
 		data: Cell.intoInner(value.data),
@@ -656,6 +685,7 @@ function keepFuture(_future: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	return;
 }
@@ -678,6 +708,7 @@ function described(labelled: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Labelled<unknown>>): RustString {
 	let v!: RustString;
 	let v2!: Arguments;
@@ -692,6 +723,7 @@ function described(labelled: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Labelled<unknown>> = labelled;
 	const dyn: Dyn<{
 		"show"(arg0: unknown): RustString;
@@ -702,11 +734,8 @@ function described(labelled: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
-	}> = deref({
-		data: held2.data.value,
-		layout: held2.layout,
-		vtable: held2.vtable
-	});
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(Dyn.field(held2.data, "value", held2));
 	const args: [RustString, number, RustString] = [
 		s,
 		s2,
@@ -808,6 +837,7 @@ function held(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Wrap<unknown>> = {
 		data: { 0: 1 } satisfies Wrap<number>,
 		layout: {
@@ -821,7 +851,8 @@ function held(): undefined {
 		},
 		vtable: {
 			...vt,
-			Show: vt
+			Show: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	{
@@ -837,6 +868,7 @@ function held(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Wrap<unknown>> = {
 				data: { 0: { 0: "boxed" } satisfies Loud } satisfies Wrap<Loud>,
 				layout: {
@@ -874,6 +906,7 @@ function held(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Wrap<unknown>> = shown;
 					const dyn: Dyn<{
 						"show"(arg0: unknown): RustString;
@@ -884,11 +917,8 @@ function held(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
-					}> = deref({
-						data: held2.data[0],
-						layout: held2.layout,
-						vtable: held2.vtable
-					});
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(Dyn.field(held2.data, 0, held2));
 					const s: RustString = dyn.vtable.show(dyn.data);
 					const held3: Dyn<{
 						"show"(arg0: unknown): RustString;
@@ -899,6 +929,7 @@ function held(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Wrap<unknown>> = loud;
 					const dyn2: Dyn<{
 						"show"(arg0: unknown): RustString;
@@ -909,11 +940,8 @@ function held(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
-					}> = deref({
-						data: held3.data[0],
-						layout: held3.layout,
-						vtable: held3.vtable
-					});
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(Dyn.field(held3.data, 0, held3));
 					const args: [RustString, RustString] = [s, dyn2.vtable.show(dyn2.data)] satisfies [RustString, RustString];
 					const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose([
@@ -954,6 +982,7 @@ function held(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, DroppingWrap<unknown>> = {
 						data: {
 							label: "owned",
@@ -995,6 +1024,7 @@ function held(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, DroppingWrap<unknown>> = dropping;
 							const dyn3: Dyn<{
 								"show"(arg0: unknown): RustString;
@@ -1005,11 +1035,8 @@ function held(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
-							}> = deref({
-								data: held4.data.value,
-								layout: held4.layout,
-								vtable: held4.vtable
-							});
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(Dyn.field(held4.data, "value", held4));
 							const args3: [string, RustString] = [s2, dyn3.vtable.show(dyn3.data)] satisfies [string, RustString];
 							const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 							v2 = Fmt.compose([
@@ -1051,6 +1078,7 @@ function held(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Wrap<unknown>> = {
 								data: borrowed2,
 								layout: {
@@ -1064,7 +1092,8 @@ function held(): undefined {
 								},
 								vtable: {
 									...vt4,
-									Show: vt4
+									Show: vt4,
+									[Dyn.PLACED]: true
 								}
 							};
 							const passed: Wrap<Loud> = { 0: { 0: "passed" } satisfies Loud } satisfies Wrap<Loud>;
@@ -1082,6 +1111,7 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Wrap<unknown>> = viewed;
 									const dyn4: Dyn<{
 										"show"(arg0: unknown): RustString;
@@ -1092,11 +1122,8 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
-									}> = deref({
-										data: held5.data[0],
-										layout: held5.layout,
-										vtable: held5.vtable
-									});
+										readonly [Dyn.PLACED]?: boolean;
+									}> = deref(Dyn.field(held5.data, 0, held5));
 									const s4: RustString = dyn4.vtable.show(dyn4.data);
 									const held6: Dyn<{
 										"show"(arg0: unknown): RustString;
@@ -1107,6 +1134,7 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Wrap<unknown>> = viewed;
 									const s3: Dyn<{
 										"show"(arg0: unknown): RustString;
@@ -1117,11 +1145,8 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
-									}> = {
-										data: held6.data[0],
-										layout: held6.layout,
-										vtable: held6.vtable
-									};
+										readonly [Dyn.PLACED]?: boolean;
+									}> = Dyn.field(held6.data, 0, held6);
 									const vt5 = impl1;
 									const args5: [RustString, RustString] = [s4, shownTwice<Dyn<{
 										"show"(arg0: unknown): RustString;
@@ -1132,6 +1157,7 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>>(s3, {
 										data: passed[0],
 										layout: {
@@ -1162,6 +1188,7 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>): RustString => {
 										return arg0.vtable.show(arg0.data);
 									} }, (value: Dyn<{
@@ -1173,6 +1200,7 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}>): void => {
 										Dyn.drop(value);
 									})] satisfies [RustString, RustString];
@@ -1215,6 +1243,7 @@ function held(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Labelled<unknown>> = {
 										data: {
 											label: RustString.from("first"),
@@ -1279,6 +1308,7 @@ function held(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<Wrap<unknown>>> = {
 												data: Rc.new({ 0: { 0: "shared" } satisfies Loud } satisfies Wrap<Loud>),
 												layout: {
@@ -1315,6 +1345,7 @@ function held(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<Wrap<unknown>>> = shared;
 													const again: Dyn<{
 														"show"(arg0: unknown): RustString;
@@ -1325,6 +1356,7 @@ function held(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<Wrap<unknown>>> = {
 														data: Rc.Clone<Wrap<unknown>>().clone(fat.data),
 														layout: fat.layout,
@@ -1344,6 +1376,7 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<Wrap<unknown>>> = shared;
 															const held7: Dyn<{
 																"show"(arg0: unknown): RustString;
@@ -1354,6 +1387,7 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>> = {
 																data: fat2.data.value,
 																layout: fat2.layout,
@@ -1368,11 +1402,8 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
-															}> = deref({
-																data: held7.data[0],
-																layout: held7.layout,
-																vtable: held7.vtable
-															});
+																readonly [Dyn.PLACED]?: boolean;
+															}> = deref(Dyn.field(held7.data, 0, held7));
 															const s5: RustString = dyn5.vtable.show(dyn5.data);
 															const fat3: Dyn<{
 																"show"(arg0: unknown): RustString;
@@ -1383,6 +1414,7 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<Wrap<unknown>>> = again;
 															const args9: [RustString, number | bigint] = [s5, IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data))] satisfies [RustString, number | bigint];
 															const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1428,6 +1460,7 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>> = {
 																data: { 0: 2 } satisfies Wrap<number>,
 																layout: {
@@ -1441,7 +1474,8 @@ function held(): undefined {
 																},
 																vtable: {
 																	...vt8,
-																	Show: vt8
+																	Show: vt8,
+																	[Dyn.PLACED]: true
 																}
 															};
 															let s6!: Dyn<{
@@ -1453,6 +1487,7 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>>;
 															let live6 = true;
 															{
@@ -1508,6 +1543,7 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>>[] = Vec.made([held8, s6] satisfies Dyn<{
 																"show"(arg0: unknown): RustString;
 															} & {
@@ -1517,6 +1553,7 @@ function held(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: unknown): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Wrap<unknown>>[], {
 																size: 16,
 																align: 8,
@@ -1545,6 +1582,7 @@ function held(): undefined {
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
 																		}, Wrap<unknown>> = item;
 																		let v6!: Arguments;
 																		const held9: Dyn<{
@@ -1556,6 +1594,7 @@ function held(): undefined {
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
 																		}, Wrap<unknown>> = each;
 																		const dyn6: Dyn<{
 																			"show"(arg0: unknown): RustString;
@@ -1566,11 +1605,8 @@ function held(): undefined {
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
-																		}> = deref({
-																			data: held9.data[0],
-																			layout: held9.layout,
-																			vtable: held9.vtable
-																		});
+																			readonly [Dyn.PLACED]?: boolean;
+																		}> = deref(Dyn.field(held9.data, 0, held9));
 																		const args11: [RustString] = [dyn6.vtable.show(dyn6.data)] satisfies [RustString];
 																		const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 																		v6 = Fmt.compose(["", "\n"], args12, [{
@@ -1596,6 +1632,7 @@ function held(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: unknown): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}, Outer<unknown>> = {
 																		data: {
 																			tag: 9,
@@ -1639,6 +1676,7 @@ function held(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}, Outer<unknown>> = outer;
 																			const held11: Dyn<{
 																				"show"(arg0: unknown): RustString;
@@ -1649,11 +1687,8 @@ function held(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
-																			}, Wrap<unknown>> = {
-																				data: held10.data.inner,
-																				layout: held10.layout,
-																				vtable: held10.vtable
-																			};
+																				readonly [Dyn.PLACED]?: boolean;
+																			}, Wrap<unknown>> = Dyn.field(held10.data, "inner", held10);
 																			const dyn7: Dyn<{
 																				"show"(arg0: unknown): RustString;
 																			} & {
@@ -1663,11 +1698,8 @@ function held(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: unknown): void;
 																				readonly [Dyn.COPY_KEY]?: string;
-																			}> = deref({
-																				data: held11.data[0],
-																				layout: held11.layout,
-																				vtable: held11.vtable
-																			});
+																				readonly [Dyn.PLACED]?: boolean;
+																			}> = deref(Dyn.field(held11.data, 0, held11));
 																			const args13: [number, RustString] = [s8, dyn7.vtable.show(dyn7.data)] satisfies [number, RustString];
 																			const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
 																			v7 = Fmt.compose([
@@ -1698,7 +1730,21 @@ function held(): undefined {
 																			print(v7);
 																			live7 = false;
 																			dropGlue5(outer);
-																			const failure2: Dyn<ErrorVtable> = Dyn.textError("broken");
+																			const failure2: Dyn<ErrorVtable> = Dyn.textError("broken", {
+																				size: 24,
+																				align: 8,
+																				niche: {
+																					offset: 0,
+																					bytes: 8,
+																					start: 0n,
+																					end: 9223372036854775807n
+																				},
+																				copy: false,
+																				freeze: true,
+																				name: "alloc::string::String",
+																				identity: "[identity]",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			});
 																			{
 																				let unwound3 = false;
 																				try {
@@ -1714,6 +1760,7 @@ function held(): undefined {
 																					} & {
 																						[Dyn.DROP_GLUE]?(value: never): void;
 																						readonly [Dyn.COPY_KEY]?: string;
+																						readonly [Dyn.PLACED]?: boolean;
 																					}> = {
 																						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 																							return 4;
@@ -1729,7 +1776,8 @@ function held(): undefined {
 																						},
 																						vtable: {
 																							...vt11,
-																							Future: vt11
+																							Future: vt11,
+																							[Dyn.PLACED]: true
 																						}
 																					};
 																					{
@@ -1755,6 +1803,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>(pending, { poll: (value: Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1764,6 +1813,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> | Ref<Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1773,6 +1823,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>, right: Context) => {
 																								const object_ = deref(value);
 																								return object_.vtable.poll(object_.data, right);
@@ -1785,6 +1836,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>): void => {
 																								Dyn.drop(value);
 																							})] satisfies [RustString, Option<number>];
@@ -1826,6 +1878,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> = {
 																								data: immediate,
 																								layout: {
@@ -1852,6 +1905,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>;
 																							v10 = borrowedFuture;
 																							const args17: [Option<number>] = [polled<Dyn<{
@@ -1863,6 +1917,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>(v10, { poll: (value: Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1872,6 +1927,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}> | Ref<Dyn<{
 																								"poll"(value: unknown, right: Context): Poll<number>;
 																							} & {
@@ -1881,6 +1937,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>>, right: Context) => {
 																								const object_2 = deref(value);
 																								return object_2.vtable.poll(object_2.data, right);
@@ -1893,6 +1950,7 @@ function held(): undefined {
 																							} & {
 																								[Dyn.DROP_GLUE]?(value: never): void;
 																								readonly [Dyn.COPY_KEY]?: string;
+																								readonly [Dyn.PLACED]?: boolean;
 																							}>): void => {
 																								Dyn.drop(value);
 																							})] satisfies [Option<number>];
@@ -2204,6 +2262,7 @@ function wide(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): bigint {
 	const dyn: Dyn<{
 		"convert"(arg0: unknown): bigint;
@@ -2218,6 +2277,7 @@ function wide(value: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
 	return dyn.vtable.convert(dyn.data);
 }
@@ -2234,6 +2294,7 @@ function narrow(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	{
 		let unwound = false;
@@ -2251,6 +2312,7 @@ function narrow(value: Dyn<{
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(value);
 			return dyn.vtable.convert(dyn.data);
 		} catch (thrown) {
@@ -2280,7 +2342,7 @@ function through<C>(value: C, dictionary1: DynBound<C, {
 function lookup<
 	K,
 	T,
-	Associated0
+	Associated0 = unknown
 >(table: T, key: K, dictionary2: {
 	readonly clone: (value: K) => K;
 }, dictionary3: {
@@ -2374,6 +2436,7 @@ function genericObjects(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {} satisfies Seven,
 		layout: {
@@ -2403,6 +2466,7 @@ function genericObjects(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -2455,6 +2519,7 @@ function genericObjects(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held2, s2] satisfies Dyn<{
 		"convert"(arg0: unknown): bigint;
 		"name"(arg0: unknown): RustString;
@@ -2468,6 +2533,7 @@ function genericObjects(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -2500,6 +2566,7 @@ function genericObjects(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = item;
 				let v2!: Arguments;
 				const dyn: Dyn<{
@@ -2515,6 +2582,7 @@ function genericObjects(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
 				const s4: RustString = dyn.vtable.name(dyn.data);
 				const dyn2: Dyn<{
@@ -2530,6 +2598,7 @@ function genericObjects(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
 				const s5: RustString = s4;
 				const s6: bigint = dyn2.vtable.convert(dyn2.data);
@@ -2546,6 +2615,7 @@ function genericObjects(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
 				const args3: [RustString, bigint, [bigint, bigint]] = [
 					s5,
@@ -2613,6 +2683,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: {} satisfies Seven,
 				layout: {
@@ -2643,6 +2714,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
 			const s7: RustString = dyn4.vtable.name(dyn4.data);
 			const dyn5: Dyn<{
@@ -2658,6 +2730,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
 			const s8: RustString = s7;
 			const s9: number = dyn5.vtable.convert(dyn5.data);
@@ -2674,6 +2747,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
 			const args5: [RustString, number, [number, number], bigint] = [
 				s8,
@@ -2692,6 +2766,7 @@ function genericObjects(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>>(Vec.index(objects, 0, panicSite5), {
 					convert: (arg0: Dyn<{
 						"convert"(arg0: unknown): bigint;
@@ -2706,6 +2781,7 @@ function genericObjects(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>): bigint => {
 						return arg0.vtable.convert(arg0.data);
 					},
@@ -2722,6 +2798,7 @@ function genericObjects(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>): RustString => {
 						return arg0.vtable.name(arg0.data);
 					},
@@ -2738,6 +2815,7 @@ function genericObjects(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>): [bigint, bigint] => {
 						return arg0.vtable.pair(arg0.data);
 					}
@@ -2754,6 +2832,7 @@ function genericObjects(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}>): void => {
 					Dyn.drop(value);
 				})
@@ -2832,6 +2911,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: { 0: "label a" } satisfies Loud,
 				layout: {
@@ -2868,6 +2948,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live2 = true;
 			{
@@ -2927,6 +3008,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = Vec.made([held3, s10] satisfies Dyn<{
 				"convert"(arg0: unknown): RustString;
 				"name"(arg0: unknown): RustString;
@@ -2940,6 +3022,7 @@ function genericObjects(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -2972,6 +3055,7 @@ function genericObjects(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = item3;
 						const dyn7: Dyn<{
 							"convert"(arg0: unknown): RustString;
@@ -2986,6 +3070,7 @@ function genericObjects(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(label);
 						let first!: RustString;
 						let second!: RustString;
@@ -3005,6 +3090,7 @@ function genericObjects(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(label);
 						const args7: [RustString, RustString, RustString] = [
 							dyn8.vtable.convert(dyn8.data),
@@ -3068,6 +3154,7 @@ function genericObjects(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: { offset: 10 } satisfies Table,
 						layout: {
@@ -3097,6 +3184,7 @@ function genericObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(table);
 							const args9: [RustString, RustString] = [dyn9.vtable.get(dyn9.data, 1), lookup<number, Dyn<{
 								"get"(arg0: unknown, arg1: number): RustString;
@@ -3107,6 +3195,7 @@ function genericObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, RustString>(table, 5, U32.Clone, U32.Clone, { get: (arg0: Dyn<{
 								"get"(arg0: unknown, arg1: number): RustString;
 							} & {
@@ -3116,6 +3205,7 @@ function genericObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>, arg1: number): RustString => {
 								return arg0.vtable.get(arg0.data, arg1);
 							} }, (value: Dyn<{
@@ -3127,6 +3217,7 @@ function genericObjects(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}>): void => {
 								Dyn.drop(value);
 							})] satisfies [RustString, RustString];
@@ -3269,6 +3360,7 @@ function locked(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Mutex<unknown>> = {
 		data: Mutex.new({
 			name: "rex",
@@ -3309,6 +3401,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> | undefined;
 			{
 				let unwound2 = false;
@@ -3325,6 +3418,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Mutex<unknown>> = boxed;
 					const operand: Result<Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -3337,6 +3431,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>, PoisonError<Dyn<{
 						"speak"(arg0: unknown): RustString;
 						"rename"(arg0: unknown, arg1: string): undefined;
@@ -3348,6 +3443,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat.data), (data) => {
 						return {
 							data,
@@ -3374,6 +3470,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>;
 					{
 						let unwound = false;
@@ -3406,6 +3503,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = v2;
 					tmp = t;
 					const fat2: Dyn<{
@@ -3419,6 +3517,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = t;
 					const dyn: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -3431,6 +3530,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat2.data.v,
 						layout: fat2.layout,
@@ -3477,6 +3577,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> | undefined;
 			{
 				let unwound4 = false;
@@ -3492,6 +3593,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Mutex<unknown>> = boxed;
 					const operand2: Result<Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -3504,6 +3606,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>, PoisonError<Dyn<{
 						"speak"(arg0: unknown): RustString;
 						"rename"(arg0: unknown, arg1: string): undefined;
@@ -3515,6 +3618,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat3.data), (data4) => {
 						return {
 							data: data4,
@@ -3541,6 +3645,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>;
 					{
 						let unwound3 = false;
@@ -3573,6 +3678,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = v3;
 					tmp2 = t2;
 					const fat4: Dyn<{
@@ -3586,6 +3692,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = deref(t2);
 					const dyn2: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -3598,12 +3705,13 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat4.data.v,
 						layout: fat4.layout,
 						vtable: fat4.vtable
 					});
-					dyn2.vtable.rename(dyn2.data, "max");
+					dyn2.vtable.rename(Dyn.place(dyn2), "max");
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -3631,6 +3739,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> | undefined;
 			{
 				let unwound6 = false;
@@ -3647,6 +3756,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Mutex<unknown>> = boxed;
 					const operand3: Result<Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -3659,6 +3769,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>, PoisonError<Dyn<{
 						"speak"(arg0: unknown): RustString;
 						"rename"(arg0: unknown, arg1: string): undefined;
@@ -3670,6 +3781,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat5.data), (data7) => {
 						return {
 							data: data7,
@@ -3696,6 +3808,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>;
 					{
 						let unwound5 = false;
@@ -3728,6 +3841,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = v5;
 					tmp3 = t3;
 					const fat6: Dyn<{
@@ -3741,6 +3855,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = t3;
 					const dyn3: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -3753,6 +3868,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat6.data.v,
 						layout: fat6.layout,
@@ -3799,6 +3915,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Mutex<unknown>> = deref(ref(() => {
 				return boxed;
 			}, (value: Dyn<{
@@ -3812,6 +3929,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Mutex<unknown>>) => {
 				boxed = value;
 			}));
@@ -3826,6 +3944,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>, PoisonError<Dyn<{
 				"speak"(arg0: unknown): RustString;
 				"rename"(arg0: unknown, arg1: string): undefined;
@@ -3837,6 +3956,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>>> = Result.mapErr(Result.map(Mutex.getMut(fat7.data), (data10) => {
 				return {
 					data: data10,
@@ -3864,6 +3984,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			if (!matched && true && patternValue.ok && (dog = patternValue.value, true)) {
 				matched = true;
@@ -3878,8 +3999,9 @@ function locked(): undefined {
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
 					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(dog);
-				dyn4.vtable.rename(dyn4.data, "ace");
+				dyn4.vtable.rename(Dyn.place(dyn4), "ace");
 			}
 			if (!matched && true && !patternValue.ok && true) {
 				matched = true;
@@ -3899,6 +4021,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> | undefined;
 			{
 				let unwound8 = false;
@@ -3915,6 +4038,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Mutex<unknown>> = boxed;
 					const operand4: Result<Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -3927,6 +4051,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>, PoisonError<Dyn<{
 						"speak"(arg0: unknown): RustString;
 						"rename"(arg0: unknown, arg1: string): undefined;
@@ -3938,6 +4063,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat8.data), (data13) => {
 						return {
 							data: data13,
@@ -3964,6 +4090,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>;
 					{
 						let unwound7 = false;
@@ -3996,6 +4123,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = v7;
 					tmp4 = t4;
 					const fat9: Dyn<{
@@ -4009,6 +4137,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = t4;
 					const dyn5: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -4021,6 +4150,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat9.data.v,
 						layout: fat9.layout,
@@ -4038,6 +4168,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Mutex<unknown>> = boxed;
 					const args5: [RustString, boolean] = [s, Mutex.isPoisoned(fat10.data)] satisfies [RustString, boolean];
 					const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
@@ -4095,6 +4226,7 @@ function locked(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<RwLock<unknown>>> = {
 				data: Rc.new(RwLock.new({
 					name: "fido",
@@ -4119,7 +4251,7 @@ function locked(): undefined {
 					...vt3,
 					Speak: vt3,
 					[Dyn.DROP_GLUE]: dropGlue10,
-					[Dyn.COPY_KEY]: "[crate]:89024"
+					[Dyn.COPY_KEY]: "[crate]:127671"
 				}
 			};
 			{
@@ -4136,6 +4268,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RwLock<unknown>>> = shared;
 					const other: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -4148,6 +4281,7 @@ function locked(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<RwLock<unknown>>> = {
 						data: Rc.Clone<RwLock<unknown>>().clone(fat11.data),
 						layout: fat11.layout,
@@ -4167,6 +4301,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<RwLock<unknown>>> = shared;
 							const fat13: Dyn<{
 								"speak"(arg0: unknown): RustString;
@@ -4179,6 +4314,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLock<unknown>> = {
 								data: fat12.data.value,
 								layout: fat12.layout,
@@ -4195,6 +4331,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLockReadGuard<unknown>>, PoisonError<Dyn<{
 								"speak"(arg0: unknown): RustString;
 								"rename"(arg0: unknown, arg1: string): undefined;
@@ -4206,6 +4343,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLockReadGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.read(fat13.data), (data16) => {
 								return {
 									data: data16,
@@ -4232,6 +4370,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLockReadGuard<unknown>>;
 							{
 								let unwound9 = false;
@@ -4264,6 +4403,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLockReadGuard<unknown>> = v8;
 							{
 								let unwound12 = false;
@@ -4279,6 +4419,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RwLock<unknown>>> = other;
 									const fat15: Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -4291,6 +4432,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLock<unknown>> = {
 										data: fat14.data.value,
 										layout: fat14.layout,
@@ -4307,6 +4449,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>>, PoisonError<Dyn<{
 										"speak"(arg0: unknown): RustString;
 										"rename"(arg0: unknown, arg1: string): undefined;
@@ -4318,6 +4461,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.read(fat15.data), (data19) => {
 										return {
 											data: data19,
@@ -4344,6 +4488,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>>;
 									{
 										let unwound10 = false;
@@ -4376,6 +4521,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>> = v9;
 									{
 										let unwound11 = false;
@@ -4392,6 +4538,7 @@ function locked(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockReadGuard<unknown>> = first;
 											const dyn6: Dyn<{
 												"speak"(arg0: unknown): RustString;
@@ -4404,6 +4551,7 @@ function locked(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref({
 												data: fat16.data.v,
 												layout: fat16.layout,
@@ -4421,6 +4569,7 @@ function locked(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockReadGuard<unknown>> = second;
 											const dyn7: Dyn<{
 												"speak"(arg0: unknown): RustString;
@@ -4433,6 +4582,7 @@ function locked(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref({
 												data: fat17.data.v,
 												layout: fat17.layout,
@@ -4501,6 +4651,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLockWriteGuard<unknown>> | undefined;
 							{
 								let unwound14 = false;
@@ -4516,6 +4667,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RwLock<unknown>>> = other;
 									const fat19: Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -4528,6 +4680,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLock<unknown>> = {
 										data: fat18.data.value,
 										layout: fat18.layout,
@@ -4544,6 +4697,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>>, PoisonError<Dyn<{
 										"speak"(arg0: unknown): RustString;
 										"rename"(arg0: unknown, arg1: string): undefined;
@@ -4555,6 +4709,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.write(fat19.data), (data22) => {
 										return {
 											data: data22,
@@ -4581,6 +4736,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>>;
 									{
 										let unwound13 = false;
@@ -4613,6 +4769,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>> = v11;
 									tmp5 = t5;
 									const fat20: Dyn<{
@@ -4626,6 +4783,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>> = deref(t5);
 									const dyn8: Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -4638,12 +4796,13 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat20.data.v,
 										layout: fat20.layout,
 										vtable: fat20.vtable
 									});
-									dyn8.vtable.rename(dyn8.data, "odie");
+									dyn8.vtable.rename(Dyn.place(dyn8), "odie");
 								} catch (thrown14) {
 									unwound14 = true;
 									unwinding(thrown14, () => {
@@ -4671,6 +4830,7 @@ function locked(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLockReadGuard<unknown>> | undefined;
 							{
 								let unwound16 = false;
@@ -4687,6 +4847,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RwLock<unknown>>> = shared;
 									const fat22: Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -4699,6 +4860,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLock<unknown>> = {
 										data: fat21.data.value,
 										layout: fat21.layout,
@@ -4715,6 +4877,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>>, PoisonError<Dyn<{
 										"speak"(arg0: unknown): RustString;
 										"rename"(arg0: unknown, arg1: string): undefined;
@@ -4726,6 +4889,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.read(fat22.data), (data25) => {
 										return {
 											data: data25,
@@ -4752,6 +4916,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>>;
 									{
 										let unwound15 = false;
@@ -4784,6 +4949,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>> = v13;
 									tmp6 = t6;
 									const fat23: Dyn<{
@@ -4797,6 +4963,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockReadGuard<unknown>> = t6;
 									const dyn9: Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -4809,6 +4976,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat23.data.v,
 										layout: fat23.layout,
@@ -4826,6 +4994,7 @@ function locked(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RwLock<unknown>>> = shared;
 									const args9: [RustString, number | bigint] = [s3, IntegerCrossing.wideHybrid(Rc.strongCount(fat24.data))] satisfies [RustString, number | bigint];
 									const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
@@ -4922,6 +5091,7 @@ function poisoned(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<Mutex<unknown>>> = {
 		data: Rc.new(Mutex.new({
 			name: "spot",
@@ -4946,7 +5116,7 @@ function poisoned(): undefined {
 			...vt2,
 			Speak: vt2,
 			[Dyn.DROP_GLUE]: dropGlue10,
-			[Dyn.COPY_KEY]: "[crate]:89148"
+			[Dyn.COPY_KEY]: "[crate]:127795"
 		}
 	};
 	{
@@ -4963,6 +5133,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<Mutex<unknown>>> = shared;
 			const fat2: Dyn<{
 				"speak"(arg0: unknown): RustString;
@@ -4975,6 +5146,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Mutex<unknown>> = {
 				data: fat.data.value,
 				layout: fat.layout,
@@ -4991,6 +5163,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>>, PoisonError<Dyn<{
 				"speak"(arg0: unknown): RustString;
 				"rename"(arg0: unknown, arg1: string): undefined;
@@ -5002,6 +5175,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat2.data), (data) => {
 				return {
 					data,
@@ -5028,6 +5202,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>>;
 			{
 				let unwound = false;
@@ -5060,6 +5235,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> = v;
 			{
 				let unwound3 = false;
@@ -5075,6 +5251,7 @@ function poisoned(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>, TryLockError<Dyn<{
 						"speak"(arg0: unknown): RustString;
 						"rename"(arg0: unknown, arg1: string): undefined;
@@ -5086,6 +5263,7 @@ function poisoned(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>>> | undefined;
 					{
 						let unwound2 = false;
@@ -5101,6 +5279,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<Mutex<unknown>>> = shared;
 							const fat4: Dyn<{
 								"speak"(arg0: unknown): RustString;
@@ -5113,6 +5292,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Mutex<unknown>> = {
 								data: fat3.data.value,
 								layout: fat3.layout,
@@ -5129,6 +5309,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>, TryLockError<Dyn<{
 								"speak"(arg0: unknown): RustString;
 								"rename"(arg0: unknown, arg1: string): undefined;
@@ -5140,6 +5321,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.tryLock(fat4.data), (data4) => {
 								return {
 									data: data4,
@@ -5167,6 +5349,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>, TryLockError<Dyn<{
 								"speak"(arg0: unknown): RustString;
 								"rename"(arg0: unknown, arg1: string): undefined;
@@ -5178,6 +5361,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>>> = t;
 							let matched: boolean = false;
 							if (!matched && true && patternValue.ok && true) {
@@ -5198,6 +5382,7 @@ function poisoned(): undefined {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}, MutexGuard<unknown>> = held2;
 								const dyn: Dyn<{
 									"speak"(arg0: unknown): RustString;
@@ -5210,6 +5395,7 @@ function poisoned(): undefined {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}> = deref({
 									data: fat5.data.v,
 									layout: fat5.layout,
@@ -5276,6 +5462,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<Mutex<unknown>>> = shared;
 			const poisoning: Dyn<{
 				"speak"(arg0: unknown): RustString;
@@ -5288,6 +5475,7 @@ function poisoned(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<Mutex<unknown>>> = {
 				data: Rc.Clone<Mutex<unknown>>().clone(fat6.data),
 				layout: fat6.layout,
@@ -5305,6 +5493,7 @@ function poisoned(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
 						const fat7: Dyn<{
 							"speak"(arg0: unknown): RustString;
@@ -5317,6 +5506,7 @@ function poisoned(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}, Rc<Mutex<unknown>>> = poisoning;
 						const fat8: Dyn<{
 							"speak"(arg0: unknown): RustString;
@@ -5329,6 +5519,7 @@ function poisoned(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}, Mutex<unknown>> = {
 							data: fat7.data.value,
 							layout: fat7.layout,
@@ -5345,6 +5536,7 @@ function poisoned(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}, MutexGuard<unknown>>, PoisonError<Dyn<{
 							"speak"(arg0: unknown): RustString;
 							"rename"(arg0: unknown, arg1: string): undefined;
@@ -5356,6 +5548,7 @@ function poisoned(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat8.data), (data7) => {
 							return {
 								data: data7,
@@ -5382,6 +5575,7 @@ function poisoned(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}, MutexGuard<unknown>>;
 						{
 							let unwound4 = false;
@@ -5414,6 +5608,7 @@ function poisoned(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}, MutexGuard<unknown>> = v3;
 						{
 							let unwound5 = false;
@@ -5429,6 +5624,7 @@ function poisoned(): undefined {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}, MutexGuard<unknown>> = deref(guard);
 								const dyn2: Dyn<{
 									"speak"(arg0: unknown): RustString;
@@ -5441,12 +5637,13 @@ function poisoned(): undefined {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}> = deref({
 									data: fat9.data.v,
 									layout: fat9.layout,
 									vtable: fat9.vtable
 								});
-								dyn2.vtable.rename(dyn2.data, "lassie");
+								dyn2.vtable.rename(Dyn.place(dyn2), "lassie");
 								panicArguments(Fmt.compose(["poisoned while held"], [], []), panicSite16);
 							} catch (thrown5) {
 								unwound5 = true;
@@ -5462,7 +5659,37 @@ function poisoned(): undefined {
 						}
 					})[0], {
 						literal: "[identity]",
-						formatted: "[identity]"
+						formatted: "[identity]",
+						literalLayout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						formattedLayout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "alloc::string::String",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}
 					});
 					{
 						let unwound19 = false;
@@ -5480,6 +5707,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<Mutex<unknown>>> = shared;
 							const fat11: Dyn<{
 								"speak"(arg0: unknown): RustString;
@@ -5492,6 +5720,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Mutex<unknown>> = {
 								data: fat10.data.value,
 								layout: fat10.layout,
@@ -5536,6 +5765,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<Mutex<unknown>>> = shared;
 							const fat13: Dyn<{
 								"speak"(arg0: unknown): RustString;
@@ -5548,6 +5778,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Mutex<unknown>> = {
 								data: fat12.data.value,
 								layout: fat12.layout,
@@ -5564,6 +5795,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>, PoisonError<Dyn<{
 								"speak"(arg0: unknown): RustString;
 								"rename"(arg0: unknown, arg1: string): undefined;
@@ -5575,6 +5807,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat13.data), (data10) => {
 								return {
 									data: data10,
@@ -5602,6 +5835,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>;
 							if (!matched2 && true && patternValue2.ok && (guard2 = patternValue2.value, true)) {
 								{
@@ -5620,6 +5854,7 @@ function poisoned(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}, MutexGuard<unknown>> = guard2;
 										const dyn3: Dyn<{
 											"speak"(arg0: unknown): RustString;
@@ -5632,6 +5867,7 @@ function poisoned(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}> = deref({
 											data: fat14.data.v,
 											layout: fat14.layout,
@@ -5675,6 +5911,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>>;
 							let live = false;
 							if (!matched2 && true && !patternValue2.ok && (poison = patternValue2.error, live = true, true)) {
@@ -5693,6 +5930,7 @@ function poisoned(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}, MutexGuard<unknown>> | undefined;
 										{
 											let unwound7 = false;
@@ -5710,6 +5948,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, MutexGuard<unknown>> = PoisonError.intoInner(poison);
 												tmp2 = t2;
 												const fat15: Dyn<{
@@ -5723,6 +5962,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, MutexGuard<unknown>> = t2;
 												const dyn4: Dyn<{
 													"speak"(arg0: unknown): RustString;
@@ -5735,6 +5975,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}> = deref({
 													data: fat15.data.v,
 													layout: fat15.layout,
@@ -5801,6 +6042,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>, TryLockError<Dyn<{
 								"speak"(arg0: unknown): RustString;
 								"rename"(arg0: unknown, arg1: string): undefined;
@@ -5812,6 +6054,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>>>>;
 							let live2 = false;
 							{
@@ -5828,6 +6071,7 @@ function poisoned(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<Mutex<unknown>>> = shared;
 									const fat17: Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -5840,6 +6084,7 @@ function poisoned(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Mutex<unknown>> = {
 										data: fat16.data.value,
 										layout: fat16.layout,
@@ -5872,6 +6117,7 @@ function poisoned(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>, TryLockError<Dyn<{
 										"speak"(arg0: unknown): RustString;
 										"rename"(arg0: unknown, arg1: string): undefined;
@@ -5883,6 +6129,7 @@ function poisoned(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>>> = temporary;
 									let matched3: boolean = false;
 									if (!matched3 && true && patternValue3.ok && true) {
@@ -5904,6 +6151,7 @@ function poisoned(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>>;
 									if (!matched3 && true && !patternValue3.ok && true && patternValue3.error.tag === "Poisoned" && (poison2 = patternValue3.error[0], true)) {
 										{
@@ -5922,6 +6170,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, MutexGuard<unknown>> = PoisonError.getRef(poison2);
 												const dyn5: Dyn<{
 													"speak"(arg0: unknown): RustString;
@@ -5934,6 +6183,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}> = deref({
 													data: fat18.data.v,
 													layout: fat18.layout,
@@ -5997,6 +6247,7 @@ function poisoned(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Rc<RwLock<unknown>>> = {
 								data: Rc.new(RwLock.new({
 									name: "bolt",
@@ -6021,7 +6272,7 @@ function poisoned(): undefined {
 									...vt4,
 									Speak: vt4,
 									[Dyn.DROP_GLUE]: dropGlue10,
-									[Dyn.COPY_KEY]: "[crate]:89380"
+									[Dyn.COPY_KEY]: "[crate]:128027"
 								}
 							};
 							{
@@ -6038,6 +6289,7 @@ function poisoned(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RwLock<unknown>>> = locks;
 									const writer3: Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -6050,6 +6302,7 @@ function poisoned(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<RwLock<unknown>>> = {
 										data: Rc.Clone<RwLock<unknown>>().clone(fat19.data),
 										layout: fat19.layout,
@@ -6067,6 +6320,7 @@ function poisoned(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
 												const fat20: Dyn<{
 													"speak"(arg0: unknown): RustString;
@@ -6079,6 +6333,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, Rc<RwLock<unknown>>> = writer3;
 												const fat21: Dyn<{
 													"speak"(arg0: unknown): RustString;
@@ -6091,6 +6346,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, RwLock<unknown>> = {
 													data: fat20.data.value,
 													layout: fat20.layout,
@@ -6107,6 +6363,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, RwLockWriteGuard<unknown>>, PoisonError<Dyn<{
 													"speak"(arg0: unknown): RustString;
 													"rename"(arg0: unknown, arg1: string): undefined;
@@ -6118,6 +6375,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, RwLockWriteGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.write(fat21.data), (data16) => {
 													return {
 														data: data16,
@@ -6144,6 +6402,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, RwLockWriteGuard<unknown>>;
 												{
 													let unwound11 = false;
@@ -6176,6 +6435,7 @@ function poisoned(): undefined {
 												} & {
 													[Dyn.DROP_GLUE]?(value: unknown): void;
 													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
 												}, RwLockWriteGuard<unknown>> = v8;
 												{
 													let unwound12 = false;
@@ -6195,7 +6455,37 @@ function poisoned(): undefined {
 												}
 											})[0], {
 												literal: "[identity]",
-												formatted: "[identity]"
+												formatted: "[identity]",
+												literalLayout: {
+													size: 16,
+													align: 8,
+													niche: {
+														offset: 0,
+														bytes: 8,
+														start: 1n,
+														end: 18446744073709551615n
+													},
+													copy: true,
+													freeze: true,
+													name: "&str",
+													identity: "[identity]",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												},
+												formattedLayout: {
+													size: 24,
+													align: 8,
+													niche: {
+														offset: 0,
+														bytes: 8,
+														start: 0n,
+														end: 9223372036854775807n
+													},
+													copy: false,
+													freeze: true,
+													name: "alloc::string::String",
+													identity: "[identity]",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												}
 											});
 											{
 												let unwound16 = false;
@@ -6213,6 +6503,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<RwLock<unknown>>> = locks;
 													const fat23: Dyn<{
 														"speak"(arg0: unknown): RustString;
@@ -6225,6 +6516,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, RwLock<unknown>> = {
 														data: fat22.data.value,
 														layout: fat22.layout,
@@ -6269,6 +6561,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<RwLock<unknown>>> = locks;
 													const fat25: Dyn<{
 														"speak"(arg0: unknown): RustString;
@@ -6281,6 +6574,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, RwLock<unknown>> = {
 														data: fat24.data.value,
 														layout: fat24.layout,
@@ -6297,6 +6591,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, RwLockReadGuard<unknown>>, PoisonError<Dyn<{
 														"speak"(arg0: unknown): RustString;
 														"rename"(arg0: unknown, arg1: string): undefined;
@@ -6308,6 +6603,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, RwLockReadGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.read(fat25.data), (data19) => {
 														return {
 															data: data19,
@@ -6335,6 +6631,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, RwLockReadGuard<unknown>>;
 													if (!matched4 && true && patternValue4.ok && (guard3 = patternValue4.value, true)) {
 														{
@@ -6353,6 +6650,7 @@ function poisoned(): undefined {
 																} & {
 																	[Dyn.DROP_GLUE]?(value: unknown): void;
 																	readonly [Dyn.COPY_KEY]?: string;
+																	readonly [Dyn.PLACED]?: boolean;
 																}, RwLockReadGuard<unknown>> = guard3;
 																const dyn6: Dyn<{
 																	"speak"(arg0: unknown): RustString;
@@ -6365,6 +6663,7 @@ function poisoned(): undefined {
 																} & {
 																	[Dyn.DROP_GLUE]?(value: unknown): void;
 																	readonly [Dyn.COPY_KEY]?: string;
+																	readonly [Dyn.PLACED]?: boolean;
 																}> = deref({
 																	data: fat26.data.v,
 																	layout: fat26.layout,
@@ -6409,6 +6708,7 @@ function poisoned(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, RwLockReadGuard<unknown>>>;
 													let live3 = false;
 													if (!matched4 && true && !patternValue4.ok && (poison3 = patternValue4.error, live3 = true, true)) {
@@ -6427,6 +6727,7 @@ function poisoned(): undefined {
 																} & {
 																	[Dyn.DROP_GLUE]?(value: unknown): void;
 																	readonly [Dyn.COPY_KEY]?: string;
+																	readonly [Dyn.PLACED]?: boolean;
 																}, RwLockReadGuard<unknown>> | undefined;
 																{
 																	let unwound14 = false;
@@ -6444,6 +6745,7 @@ function poisoned(): undefined {
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
 																		}, RwLockReadGuard<unknown>> = PoisonError.intoInner(poison3);
 																		tmp3 = t3;
 																		const fat27: Dyn<{
@@ -6457,6 +6759,7 @@ function poisoned(): undefined {
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
 																		}, RwLockReadGuard<unknown>> = t3;
 																		const dyn7: Dyn<{
 																			"speak"(arg0: unknown): RustString;
@@ -6469,6 +6772,7 @@ function poisoned(): undefined {
 																		} & {
 																			[Dyn.DROP_GLUE]?(value: unknown): void;
 																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
 																		}> = deref({
 																			data: fat27.data.v,
 																			layout: fat27.layout,
@@ -6616,6 +6920,7 @@ function iterators(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Mutex<unknown>> = {
 		data: Mutex.new(Vec.intoIter<number>([
 			1,
@@ -6646,6 +6951,7 @@ function iterators(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> | undefined;
 			{
 				let unwound2 = false;
@@ -6655,17 +6961,20 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Mutex<unknown>> = boxed;
 					const operand: Result<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>, PoisonError<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat.data), (data) => {
 						return {
 							data,
@@ -6686,6 +6995,7 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>;
 					{
 						let unwound = false;
@@ -6712,6 +7022,7 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = v;
 					tmp = t;
 					const fat2: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -6719,18 +7030,20 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = deref(t);
 					const dyn: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat2.data.v,
 						layout: fat2.layout,
 						vtable: fat2.vtable
 					});
-					v2 = Iter.next(Iter.fromRecordHybrid(dyn.data, Iter.objectMembers(dyn.vtable.Iterator)));
+					v2 = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)));
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -6754,17 +7067,20 @@ function iterators(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Mutex<unknown>> = boxed;
 			const operand2: Result<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>>, PoisonError<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat3.data), (data4) => {
 				return {
 					data: data4,
@@ -6785,6 +7101,7 @@ function iterators(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>>;
 			{
 				let unwound3 = false;
@@ -6811,6 +7128,7 @@ function iterators(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> = v4;
 			{
 				let unwound4 = false;
@@ -6820,12 +7138,14 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = deref(guard);
 					const stepped: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: fat4.data.v,
 						layout: fat4.layout,
@@ -6836,8 +7156,9 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(stepped);
-					v3 = Iter.collectVec(Iter.map(Iter.byRef(Iter.fromRecordHybrid(dyn2.data, Iter.objectMembers(dyn2.vtable.Iterator))), (value: number): number => {
+					v3 = Iter.collectVec(Iter.map(Iter.byRef(Iter.fromRecordHybrid(Dyn.place(dyn2), Iter.objectMembers(dyn2.vtable.Iterator))), (value: number): number => {
 						return U8.mul(value, 10, panicSite21);
 					}), void 0, {
 						size: 1,
@@ -6866,6 +7187,7 @@ function iterators(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, MutexGuard<unknown>> | undefined;
 			{
 				let unwound6 = false;
@@ -6876,17 +7198,20 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Mutex<unknown>> = boxed;
 					const operand3: Result<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>, PoisonError<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat5.data), (data7) => {
 						return {
 							data: data7,
@@ -6907,6 +7232,7 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>>;
 					{
 						let unwound5 = false;
@@ -6933,6 +7259,7 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = v6;
 					tmp2 = t2;
 					const fat6: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -6940,19 +7267,21 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, MutexGuard<unknown>> = deref(t2);
 					const dyn3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat6.data.v,
 						layout: fat6.layout,
 						vtable: fat6.vtable
 					});
 					const args: [Option<number>, Option<number>, number[]] = [
-						Iter.next(Iter.fromRecordHybrid(dyn3.data, Iter.objectMembers(dyn3.vtable.Iterator))),
+						Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn3), Iter.objectMembers(dyn3.vtable.Iterator))),
 						first,
 						rest
 					] satisfies [Option<number>, Option<number>, number[]];
@@ -7037,8 +7366,9 @@ function iterators(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<Mutex<unknown>>> = {
-				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_89595()))),
+				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_128242()))),
 				layout: {
 					size: 2,
 					align: 1,
@@ -7051,7 +7381,7 @@ function iterators(): undefined {
 				vtable: {
 					...vt3,
 					Iterator: vt3,
-					[Dyn.COPY_KEY]: "[crate]:89606"
+					[Dyn.COPY_KEY]: "[crate]:128253"
 				}
 			};
 			{
@@ -7062,12 +7392,14 @@ function iterators(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<Mutex<unknown>>> = shared;
 					const other: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<Mutex<unknown>>> = {
 						data: Rc.Clone<Mutex<unknown>>().clone(fat7.data),
 						layout: fat7.layout,
@@ -7082,6 +7414,7 @@ function iterators(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>> | undefined;
 							{
 								let unwound8 = false;
@@ -7091,12 +7424,14 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<Mutex<unknown>>> = shared;
 									const fat9: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Mutex<unknown>> = {
 										data: fat8.data.value,
 										layout: fat8.layout,
@@ -7107,11 +7442,13 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>, PoisonError<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat9.data), (data10) => {
 										return {
 											data: data10,
@@ -7132,6 +7469,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>;
 									{
 										let unwound7 = false;
@@ -7158,6 +7496,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>> = v7;
 									tmp3 = t3;
 									const fat10: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -7165,18 +7504,20 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>> = deref(t3);
 									const dyn4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat10.data.v,
 										layout: fat10.layout,
 										vtable: fat10.vtable
 									});
-									v8 = Iter.next(Iter.fromRecordHybrid(dyn4.data, Iter.objectMembers(dyn4.vtable.Iterator)));
+									v8 = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn4), Iter.objectMembers(dyn4.vtable.Iterator)));
 								} catch (thrown8) {
 									unwound8 = true;
 									unwinding(thrown8, () => {
@@ -7200,6 +7541,7 @@ function iterators(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>> | undefined;
 							{
 								let unwound10 = false;
@@ -7209,12 +7551,14 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<Mutex<unknown>>> = other;
 									const fat12: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Mutex<unknown>> = {
 										data: fat11.data.value,
 										layout: fat11.layout,
@@ -7225,11 +7569,13 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>, PoisonError<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat12.data), (data13) => {
 										return {
 											data: data13,
@@ -7250,6 +7596,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>;
 									{
 										let unwound9 = false;
@@ -7276,6 +7623,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>> = v9;
 									tmp4 = t4;
 									const fat13: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -7283,18 +7631,20 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>> = deref(t4);
 									const dyn5: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat13.data.v,
 										layout: fat13.layout,
 										vtable: fat13.vtable
 									});
-									v10 = Iter.next(Iter.fromRecordHybrid(dyn5.data, Iter.objectMembers(dyn5.vtable.Iterator)));
+									v10 = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn5), Iter.objectMembers(dyn5.vtable.Iterator)));
 								} catch (thrown10) {
 									unwound10 = true;
 									unwinding(thrown10, () => {
@@ -7346,6 +7696,7 @@ function iterators(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, MutexGuard<unknown>> | undefined;
 							{
 								let unwound12 = false;
@@ -7356,12 +7707,14 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<Mutex<unknown>>> = shared;
 									const fat15: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Mutex<unknown>> = {
 										data: fat14.data.value,
 										layout: fat14.layout,
@@ -7372,11 +7725,13 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>, PoisonError<Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>>> = Result.mapErr(Result.map(Mutex.lock(fat15.data), (data16) => {
 										return {
 											data: data16,
@@ -7397,6 +7752,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>>;
 									{
 										let unwound11 = false;
@@ -7423,6 +7779,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>> = v13;
 									tmp5 = t5;
 									const fat16: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -7430,18 +7787,20 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, MutexGuard<unknown>> = t5;
 									const dyn6: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = deref({
 										data: fat16.data.v,
 										layout: fat16.layout,
 										vtable: fat16.vtable
 									});
-									const args5: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn6.data, Iter.objectMembers(dyn6.vtable.Iterator))), (crossed10) => {
+									const args5: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn6), Iter.objectMembers(dyn6.vtable.Iterator))), (crossed10) => {
 										return IntegerCrossing.wideHybrid(crossed10);
 									}, (crossed11) => {
 										return Option.map(crossed11, (crossed12) => {
@@ -7490,6 +7849,7 @@ function iterators(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, RwLock<unknown>> = {
 								data: RwLock.new(Str.chars("abc")),
 								layout: {
@@ -7540,6 +7900,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>> | undefined;
 									{
 										let unwound14 = false;
@@ -7554,6 +7915,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLock<unknown>> = written;
 											const operand7: Result<Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
@@ -7565,6 +7927,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>, PoisonError<Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
 											} & {
@@ -7575,6 +7938,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.write(fat17.data), (data19) => {
 												return {
 													data: data19,
@@ -7600,6 +7964,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>;
 											{
 												let unwound13 = false;
@@ -7631,6 +7996,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>> = v14;
 											tmp6 = t6;
 											const fat18: Dyn<{
@@ -7643,6 +8009,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>> = deref(t6);
 											const dyn7: Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
@@ -7654,12 +8021,13 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref({
 												data: fat18.data.v,
 												layout: fat18.layout,
 												vtable: fat18.vtable
 											});
-											v15 = Iter.nextBack(Iter.fromRecordHybrid(dyn7.data, Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator)));
+											v15 = Iter.nextBack(Iter.fromRecordHybrid(Dyn.place(dyn7), Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator)));
 										} catch (thrown14) {
 											unwound14 = true;
 											unwinding(thrown14, () => {
@@ -7688,6 +8056,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>> | undefined;
 									{
 										let unwound16 = false;
@@ -7702,6 +8071,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLock<unknown>> = written;
 											const operand8: Result<Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
@@ -7713,6 +8083,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>, PoisonError<Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
 											} & {
@@ -7723,6 +8094,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.write(fat19.data), (data22) => {
 												return {
 													data: data22,
@@ -7748,6 +8120,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>;
 											{
 												let unwound15 = false;
@@ -7779,6 +8152,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>> = v16;
 											tmp7 = t7;
 											const fat20: Dyn<{
@@ -7791,6 +8165,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>> = deref(t7);
 											const dyn8: Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
@@ -7802,12 +8177,13 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref({
 												data: fat20.data.v,
 												layout: fat20.layout,
 												vtable: fat20.vtable
 											});
-											v17 = Iter.next(Iter.fromRecordHybrid(dyn8.data, Iter.objectMembers(dyn8.vtable.Iterator, dyn8.vtable.DoubleEndedIterator)));
+											v17 = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn8), Iter.objectMembers(dyn8.vtable.Iterator, dyn8.vtable.DoubleEndedIterator)));
 										} catch (thrown16) {
 											unwound16 = true;
 											unwinding(thrown16, () => {
@@ -7836,6 +8212,7 @@ function iterators(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, RwLockWriteGuard<unknown>> | undefined;
 									{
 										let unwound18 = false;
@@ -7850,6 +8227,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLock<unknown>> = written;
 											const operand9: Result<Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
@@ -7861,6 +8239,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>, PoisonError<Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
 											} & {
@@ -7871,6 +8250,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>>> = Result.mapErr(Result.map(RwLock.write(fat21.data), (data25) => {
 												return {
 													data: data25,
@@ -7896,6 +8276,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>>;
 											{
 												let unwound17 = false;
@@ -7927,6 +8308,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>> = v18;
 											tmp8 = t8;
 											const fat22: Dyn<{
@@ -7939,6 +8321,7 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, RwLockWriteGuard<unknown>> = deref(t8);
 											const dyn9: Dyn<{
 												"nextBack"(iterator: unknown): Option<string>;
@@ -7950,12 +8333,13 @@ function iterators(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref({
 												data: fat22.data.v,
 												layout: fat22.layout,
 												vtable: fat22.vtable
 											});
-											v19 = Iter.next(Iter.fromRecordHybrid(dyn9.data, Iter.objectMembers(dyn9.vtable.Iterator, dyn9.vtable.DoubleEndedIterator)));
+											v19 = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn9), Iter.objectMembers(dyn9.vtable.Iterator, dyn9.vtable.DoubleEndedIterator)));
 										} catch (thrown18) {
 											unwound18 = true;
 											unwinding(thrown18, () => {
@@ -8088,6 +8472,7 @@ function undropped(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: {
 			name: "ghost",
@@ -8125,6 +8510,7 @@ function undropped(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(manual);
 	const args: [RustString] = [dyn.vtable.speak(dyn.data)] satisfies [RustString];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -8153,6 +8539,7 @@ function undropped(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<unknown>> = {
 		data: Rc.new({
 			name: "shade",
@@ -8176,7 +8563,7 @@ function undropped(): undefined {
 		vtable: {
 			...vt3,
 			Speak: vt3,
-			[Dyn.COPY_KEY]: "[crate]:89824"
+			[Dyn.COPY_KEY]: "[crate]:128471"
 		}
 	};
 	let live = true;
@@ -8194,6 +8581,7 @@ function undropped(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = counted;
 			const other: Dyn<{
 				"speak"(arg0: unknown): RustString;
@@ -8206,6 +8594,7 @@ function undropped(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -8229,6 +8618,7 @@ function undropped(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, Rc<unknown>> = other;
 					const dyn2: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -8241,6 +8631,7 @@ function undropped(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat2.data.value,
 						layout: fat2.layout,
@@ -8281,6 +8672,7 @@ function undropped(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: Vec.intoIter<number>([7, 8] satisfies number[], void 0, "positional"),
 						layout: {
@@ -8302,6 +8694,7 @@ function undropped(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = iterated;
 					let v3!: Arguments;
 					const dyn3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -8309,6 +8702,7 @@ function undropped(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ref(() => {
 						return iterated2;
 					}, (value2: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -8316,15 +8710,17 @@ function undropped(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
 						iterated2 = value2;
 					}));
-					const s: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn3.data, Iter.objectMembers(dyn3.vtable.Iterator)));
+					const s: Option<number> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn3), Iter.objectMembers(dyn3.vtable.Iterator)));
 					const dyn4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ref(() => {
 						return iterated2;
 					}, (value3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
@@ -8332,10 +8728,11 @@ function undropped(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
 						iterated2 = value3;
 					}));
-					const args5: [Option<number>, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(dyn4.data, Iter.objectMembers(dyn4.vtable.Iterator)))] satisfies [Option<number>, Option<number>];
+					const args5: [Option<number>, Option<number>] = [s, Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn4), Iter.objectMembers(dyn4.vtable.Iterator)))] satisfies [Option<number>, Option<number>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 					v3 = Fmt.compose([
 						"",
@@ -8417,6 +8814,7 @@ function borrowed(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, BorrowRef<unknown>> = {
 				data: RefCell.borrow(cell2, panicSite30),
 				layout: {
@@ -8453,6 +8851,7 @@ function borrowed(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRef<unknown>> = shared;
 					const again: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -8465,6 +8864,7 @@ function borrowed(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRef<unknown>> = {
 						data: BorrowRef.clone(fat.data),
 						layout: fat.layout,
@@ -8485,6 +8885,7 @@ function borrowed(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRef<unknown>> = shared;
 							const dyn: Dyn<{
 								"speak"(arg0: unknown): RustString;
@@ -8497,6 +8898,7 @@ function borrowed(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
 								data: fat2.data.v,
 								layout: fat2.layout,
@@ -8514,6 +8916,7 @@ function borrowed(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRef<unknown>> = again;
 							const dyn2: Dyn<{
 								"speak"(arg0: unknown): RustString;
@@ -8526,6 +8929,7 @@ function borrowed(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
 								data: fat3.data.v,
 								layout: fat3.layout,
@@ -8632,6 +9036,7 @@ function borrowed(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, BorrowRefMut<unknown>> = {
 				data: RefCell.borrowMut(cell2, panicSite31),
 				layout: {
@@ -8668,6 +9073,7 @@ function borrowed(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMut<unknown>> = deref(exclusive);
 					const dyn3: Dyn<{
 						"speak"(arg0: unknown): RustString;
@@ -8680,12 +9086,13 @@ function borrowed(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
 						data: fat4.data.v,
 						layout: fat4.layout,
 						vtable: fat4.vtable
 					});
-					dyn3.vtable.rename(dyn3.data, "rover");
+					dyn3.vtable.rename(Dyn.place(dyn3), "rover");
 					let tmp2!: Result<BorrowRef<Dog>, BorrowError> | undefined;
 					{
 						let unwound4 = false;
@@ -8702,6 +9109,7 @@ function borrowed(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, BorrowRefMut<unknown>> = exclusive;
 							const dyn4: Dyn<{
 								"speak"(arg0: unknown): RustString;
@@ -8714,6 +9122,7 @@ function borrowed(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
 								data: fat5.data.v,
 								layout: fat5.layout,
@@ -8841,6 +9250,7 @@ function borrowed(): undefined {
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
 							}, Weak<unknown>> = {
 								data: downgraded,
 								layout: {
@@ -8878,6 +9288,7 @@ function borrowed(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Weak<unknown>> = weak;
 									const held2: Option<Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -8890,6 +9301,7 @@ function borrowed(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<unknown>>> = Option.map(Weak.upgrade(fat6.data), (data) => {
 										return {
 											data,
@@ -8909,6 +9321,7 @@ function borrowed(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}, Rc<unknown>>, caller0?: Location, traitCaller?: Location): RustString;
 									}["call"];
 									let live3 = true;
@@ -8926,6 +9339,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<unknown>>): RustString => {
 												{
 													let unwound7 = false;
@@ -8941,6 +9355,7 @@ function borrowed(): undefined {
 														} & {
 															[Dyn.DROP_GLUE]?(value: unknown): void;
 															readonly [Dyn.COPY_KEY]?: string;
+															readonly [Dyn.PLACED]?: boolean;
 														}, Rc<unknown>> = dog;
 														const dyn5: Dyn<{
 															"speak"(arg0: unknown): RustString;
@@ -8953,6 +9368,7 @@ function borrowed(): undefined {
 														} & {
 															[Dyn.DROP_GLUE]?(value: unknown): void;
 															readonly [Dyn.COPY_KEY]?: string;
+															readonly [Dyn.PLACED]?: boolean;
 														}> = deref({
 															data: fat7.data.value,
 															layout: fat7.layout,
@@ -9017,6 +9433,7 @@ function borrowed(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Weak<unknown>> = weak;
 									const held3: Option<Dyn<{
 										"speak"(arg0: unknown): RustString;
@@ -9029,6 +9446,7 @@ function borrowed(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Rc<unknown>>> = Option.map(Weak.upgrade(fat8.data), (data2) => {
 										return {
 											data: data2,
@@ -9048,6 +9466,7 @@ function borrowed(): undefined {
 										} & {
 											[Dyn.DROP_GLUE]?(value: unknown): void;
 											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
 										}, Rc<unknown>>, caller0?: Location, traitCaller?: Location): RustString;
 									}["call"];
 									let live4 = true;
@@ -9065,6 +9484,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<unknown>>): RustString => {
 												{
 													let unwound9 = false;
@@ -9080,6 +9500,7 @@ function borrowed(): undefined {
 														} & {
 															[Dyn.DROP_GLUE]?(value: unknown): void;
 															readonly [Dyn.COPY_KEY]?: string;
+															readonly [Dyn.PLACED]?: boolean;
 														}, Rc<unknown>> = dog2;
 														const dyn6: Dyn<{
 															"speak"(arg0: unknown): RustString;
@@ -9092,6 +9513,7 @@ function borrowed(): undefined {
 														} & {
 															[Dyn.DROP_GLUE]?(value: unknown): void;
 															readonly [Dyn.COPY_KEY]?: string;
+															readonly [Dyn.PLACED]?: boolean;
 														}> = deref({
 															data: fat9.data.value,
 															layout: fat9.layout,
@@ -9154,6 +9576,7 @@ function borrowed(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Cell<unknown>> = {
 										data: Cell.new({
 											name: "kit",
@@ -9194,6 +9617,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Cell<unknown>> = deref(ref(() => {
 												return celled;
 											}, (value: Dyn<{
@@ -9207,6 +9631,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Cell<unknown>>) => {
 												celled = value;
 											}));
@@ -9221,12 +9646,13 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref({
 												data: Cell.getMut(fat10.data),
 												layout: fat10.layout,
 												vtable: fat10.vtable
 											});
-											dyn7.vtable.rename(dyn7.data, "kat");
+											dyn7.vtable.rename(Dyn.place(dyn7), "kat");
 											let v7!: Arguments;
 											const fat11: Dyn<{
 												"speak"(arg0: unknown): RustString;
@@ -9239,6 +9665,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Cell<unknown>> = deref(ref(() => {
 												return celled;
 											}, (value2: Dyn<{
@@ -9252,6 +9679,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Cell<unknown>>) => {
 												celled = value2;
 											}));
@@ -9266,6 +9694,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}> = deref({
 												data: Cell.getMut(fat11.data),
 												layout: fat11.layout,
@@ -9309,6 +9738,7 @@ function borrowed(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, BorrowRefMut<unknown>> = {
 												data: RefCell.borrowMut(steps, panicSite33),
 												layout: {
@@ -9334,35 +9764,39 @@ function borrowed(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, BorrowRefMut<unknown>> = deref(stepping);
 													const dyn9: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}> = deref({
 														data: fat12.data.v,
 														layout: fat12.layout,
 														vtable: fat12.vtable
 													});
-													const s5: Option<number> = Iter.next(Iter.fromRecordHybrid(dyn9.data, Iter.objectMembers(dyn9.vtable.Iterator)));
+													const s5: Option<number> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn9), Iter.objectMembers(dyn9.vtable.Iterator)));
 													const fat13: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, BorrowRefMut<unknown>> = stepping;
 													const dyn10: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}> = deref({
 														data: fat13.data.v,
 														layout: fat13.layout,
 														vtable: fat13.vtable
 													});
-													const args15: [Option<number>, [number | bigint, Option<number | bigint>]] = [s5, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(dyn10.data, Iter.objectMembers(dyn10.vtable.Iterator))), (crossed4) => {
+													const args15: [Option<number>, [number | bigint, Option<number | bigint>]] = [s5, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn10), Iter.objectMembers(dyn10.vtable.Iterator))), (crossed4) => {
 														return IntegerCrossing.wideHybrid(crossed4);
 													}, (crossed5) => {
 														return Option.map(crossed5, (crossed6) => {
@@ -9495,8 +9929,8 @@ export const impl0 = { show: (arg0: number) => {
 export const impl1 = { show: (arg0: Loud) => {
 	return show2(arg0);
 } };
-export const impl3 = { poll: (arg0: Immediate, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl3 = { poll: (arg0: Immediate | Ref<Immediate>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };
 export const impl4 = {
 	convert: (arg0: Seven) => {
@@ -9542,7 +9976,22 @@ export const impl8 = {
 		return rename(deref(arg0), arg1);
 	}
 };
-Island.registerObject("[crate]:89024", Island.of<Dog>({
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:127671", Island.of<Dog>({
 	encode: (writer, value2) => {
 		Island.text.encode(writer, value2.name);
 		Island.u8.encode(writer, value2.barks);
@@ -9559,7 +10008,7 @@ Island.registerObject("[crate]:89024", Island.of<Dog>({
 		...vt2,
 		Speak: vt2,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:89024"
+		[Dyn.COPY_KEY]: "[crate]:127671"
 	};
 }, {
 	size: 24,
@@ -9576,7 +10025,7 @@ Island.registerObject("[crate]:89024", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:89148", Island.of<Dog>({
+Island.registerObject("[crate]:127795", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -9593,7 +10042,7 @@ Island.registerObject("[crate]:89148", Island.of<Dog>({
 		...vt,
 		Speak: vt,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:89148"
+		[Dyn.COPY_KEY]: "[crate]:127795"
 	};
 }, {
 	size: 24,
@@ -9610,7 +10059,7 @@ Island.registerObject("[crate]:89148", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:89380", Island.of<Dog>({
+Island.registerObject("[crate]:128027", Island.of<Dog>({
 	encode: (writer2, value2) => {
 		Island.text.encode(writer2, value2.name);
 		Island.u8.encode(writer2, value2.barks);
@@ -9627,7 +10076,7 @@ Island.registerObject("[crate]:89380", Island.of<Dog>({
 		...vt3,
 		Speak: vt3,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:89380"
+		[Dyn.COPY_KEY]: "[crate]:128027"
 	};
 }, {
 	size: 24,
@@ -9644,20 +10093,20 @@ Island.registerObject("[crate]:89380", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const closureOf$[crate]_89595 = (): {
+const closureOf$[crate]_128242 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:89595", [], (value2: number): boolean => {
+	return Island.closureMade("[crate]:128242", [], (value2: number): boolean => {
 		return U8.rem(value2, 2, panicSite23) === 1;
 	});
 };
-Island.registerClosure("[crate]:89595", Island.of<[]>({
+Island.registerClosure("[crate]:128242", Island.of<[]>({
 	encode: (writer, value3) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_89595);
-Island.registerObject("[crate]:89606", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
+}), closureOf$[crate]_128242);
+Island.registerObject("[crate]:128253", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"]>(), void 0)])) as Wire<FilterIter<number>>, () => {
 	const vt2 = {
@@ -9677,7 +10126,7 @@ Island.registerObject("[crate]:89606", Island.steppedIter(Island.items(Island.u8
 	return {
 		...vt2,
 		Iterator: vt2,
-		[Dyn.COPY_KEY]: "[crate]:89606"
+		[Dyn.COPY_KEY]: "[crate]:128253"
 	};
 }, {
 	size: 2,
@@ -9688,7 +10137,7 @@ Island.registerObject("[crate]:89606", Island.steppedIter(Island.items(Island.u8
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:89824", Island.of<Dog>({
+Island.registerObject("[crate]:128471", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -9704,7 +10153,7 @@ Island.registerObject("[crate]:89824", Island.of<Dog>({
 	return {
 		...vt2,
 		Speak: vt2,
-		[Dyn.COPY_KEY]: "[crate]:89824"
+		[Dyn.COPY_KEY]: "[crate]:128471"
 	};
 }, {
 	size: 24,

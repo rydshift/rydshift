@@ -7,7 +7,7 @@ import type { Arguments, Argument } from "@rydshift/mirror";
 import { area as area2 } from "../shapes.ts";
 const panicSite0 = Location.at("fixtures/src/module_visibility.rs", 13, 13);
 export function area(radius: number): number {
-	return U32.Mul.mul(U32.Mul.mul(3, radius, panicSite0), radius, panicSite0);
+	return U32.mul(U32.mul(3, radius, panicSite0), radius, panicSite0);
 }
 export function describe(): RustString {
 	let v!: RustString;

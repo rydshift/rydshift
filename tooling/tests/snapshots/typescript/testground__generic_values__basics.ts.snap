@@ -36,6 +36,7 @@ function dropGlue0(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -630,7 +631,7 @@ export function partialCmp3(self: Priority, other: Priority): Option<OrderingTyp
 function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_81251(amount);
+	return closureOf$[crate]_118318(amount);
 }
 export function moreBasics(): undefined {
 	let v!: Arguments;
@@ -932,6 +933,7 @@ export function moreBasics(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 3 } satisfies Scalar,
 		layout: {
@@ -959,6 +961,7 @@ export function moreBasics(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live = true;
 	{
@@ -1009,6 +1012,7 @@ export function moreBasics(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies Dyn<{
 		"name"(arg0: unknown): string;
 		"description"(arg0: unknown): RustString;
@@ -1020,6 +1024,7 @@ export function moreBasics(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -1051,6 +1056,7 @@ export function moreBasics(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = shapes;
 			let taken = 0;
 			{
@@ -1069,6 +1075,7 @@ export function moreBasics(): undefined {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = item;
 						{
 							let unwound2 = false;
@@ -1085,6 +1092,7 @@ export function moreBasics(): undefined {
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
 								}> = deref(shape);
 								const args9: [RustString] = [dyn.vtable.description(dyn.data)] satisfies [RustString];
 								const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1436,6 +1444,7 @@ export function basics(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: scalar,
 		layout: {
@@ -1464,6 +1473,7 @@ export function basics(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 10 } satisfies Scalar,
 		layout: {
@@ -1497,6 +1507,7 @@ export function basics(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(described);
 			const s3: RustString = s;
 			const s4: Scalar = s2;
@@ -1512,6 +1523,7 @@ export function basics(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
 			const args9: [RustString, Scalar, RustString, RustString] = [
 				s3,
@@ -1771,19 +1783,19 @@ export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl32 = { cmp: (arg0: Priority, arg1: Priority) => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$[crate]_81251 = (amount2: number): {
+const closureOf$[crate]_118318 = (amount2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("[crate]:81251", [amount2], (value2: number): number => {
+	return Island.closureMade("[crate]:118318", [amount2], (value2: number): number => {
 		return I32.add(value2, amount3, panicSite12);
 	});
 };
-Island.registerClosure("[crate]:81251", Island.of<[number]>({
+Island.registerClosure("[crate]:118318", Island.of<[number]>({
 	encode: (writer, value3) => {
 		Island.i32.encode(writer, value3[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_81251);
+}), closureOf$[crate]_118318);

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, IntegerCrossing, Str, Fmt, print, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Location } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, Fmt, print, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Never, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/temporary_drops.rs", 52, 34);
 const panicSite1 = Location.at("fixtures/src/temporary_drops.rs", 79, 17);
@@ -74,7 +74,7 @@ const Noisy = {
 			debugHex: null
 		}]);
 		print(v);
-		return Cmp.gt(Usize.PartialOrd, IntegerCrossing.wideHybrid(Str.len(self[0])), than);
+		return IntegerCrossing.wideHybrid(Str.len(self[0])) > than;
 	}
 };
 export function drop(self: Noisy): undefined {
@@ -235,7 +235,7 @@ function inLoop(): undefined {
 			try {
 				const t: Noisy = make("looped");
 				tmp = t;
-				v = Noisy.longer(t, Usize.Add.add(round, 4, panicSite0));
+				v = Noisy.longer(t, Usize.add(round, 4, panicSite0));
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -270,10 +270,7 @@ function inLoop(): undefined {
 			print(v2);
 			continue loop;
 		}
-		if ({
-			...Usize.PartialEq,
-			isEq: true
-		}.eq(round, 2)) {
+		if (round === 2) {
 			break loop;
 		}
 		let v3!: Arguments;
@@ -428,7 +425,7 @@ function nestedCalls(): undefined {
 			const s = IntegerCrossing.wideHybrid(Str.len(Noisy.name(t)));
 			const t2: Noisy = make("inner");
 			tmp2 = t2;
-			v = Usize.Add.add(s, IntegerCrossing.wideHybrid(Str.len(Noisy.name(t2))), panicSite1);
+			v = Usize.add(s, IntegerCrossing.wideHybrid(Str.len(Noisy.name(t2))), panicSite1);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -657,7 +654,7 @@ function conditionChain(limit: number | bigint): undefined {
 			try {
 				const t3: Noisy = make("while");
 				tmp3 = t3;
-				v4 = Noisy.longer(t3, Usize.Add.add(limit, rounds, panicSite2));
+				v4 = Noisy.longer(t3, Usize.add(limit, rounds, panicSite2));
 			} catch (thrown3) {
 				unwound3 = true;
 				unwinding(thrown3, () => {
@@ -814,6 +811,7 @@ function destructuredTemporary(): undefined {
 function boom(): number | bigint {
 	print(Fmt.compose(["boom\n"], [], []));
 	panicArguments(Fmt.compose(["boom"], [], []), panicSite4);
+	return Never.unreachable();
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -929,7 +927,7 @@ export function panicCaseLaterOperand(): undefined {
 					let v!: Arguments;
 					const t: Noisy = make("panics");
 					tmp = t;
-					const args: [number | bigint] = [Usize.Add.add(Usize.Add.add(IntegerCrossing.wideHybrid(Str.len(Noisy.name(t))), boom(), panicSite5), IntegerCrossing.wideHybrid(Str.len(held[0])), panicSite5)] satisfies [number | bigint];
+					const args: [number | bigint] = [Usize.add(Usize.add(IntegerCrossing.wideHybrid(Str.len(Noisy.name(t))), boom(), panicSite5), IntegerCrossing.wideHybrid(Str.len(held[0])), panicSite5)] satisfies [number | bigint];
 					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,

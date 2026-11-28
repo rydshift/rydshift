@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Bool, Str, Fmt, print, some, ok, err, panicArguments, unwinding, Option, Result, ref, Iter, Location } from "@rydshift/mirror";
+import { Bool, Str, Fmt, print, some, ok, err, panicArguments, unwinding, Option, Result, ref, Never, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_drop_options.rs", 24, 13);
 const panicSite1 = Location.at("fixtures/src/std_drop_options.rs", 40, 9);
@@ -15,11 +15,19 @@ function dropGlue0<
 	Parameter1
 >(value: Result<Value, Parameter1>, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): void {
 	if (value.ok) {
-		if (drop0 !== void 0) {
-			drop0(value.value);
+		{
+			const dropped2 = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
 		}
-	} else if (drop1 !== void 0) {
-		drop1(value.error);
+	} else {
+		{
+			const dropped3 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped3);
+			}
+		}
 	}
 }
 function dropGlue1(value: Noisy): void {
@@ -104,6 +112,7 @@ export function default_(): Noisy {
 type PanickingDefault = {};
 export function default_2(): PanickingDefault {
 	panicArguments(Fmt.compose(["making the default panics"], [], []), panicSite1);
+	return Never.unreachable();
 }
 function unwrapDefault<
 	Value,
@@ -126,8 +135,11 @@ function unwrapDefault<
 					unwound = true;
 					unwinding(thrown, () => {
 						if (!operand.ok) {
-							if (drop1 !== void 0) {
-								drop1(operand.error);
+							{
+								const dropped = operand.error;
+								if (drop1 !== void 0) {
+									drop1(dropped);
+								}
 							}
 						}
 					});
@@ -135,8 +147,11 @@ function unwrapDefault<
 				} finally {
 					if (!unwound) {
 						if (!operand.ok) {
-							if (drop1 !== void 0) {
-								drop1(operand.error);
+							{
+								const dropped = operand.error;
+								if (drop1 !== void 0) {
+									drop1(dropped);
+								}
 							}
 						}
 					}

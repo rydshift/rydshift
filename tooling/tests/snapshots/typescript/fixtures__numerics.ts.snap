@@ -2,21 +2,21 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Char, Fmt, print, Island, Vec, Mem, Cmp, Option, Result, Tuple, ParseIntError, ParseFloatError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Char, Fmt, print, Island, Vec, Mem, unwinding, Option, Result, Tuple, ParseIntError, ParseFloatError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/numerics.rs", 2, 6);
 const panicSite1 = Location.at("fixtures/src/numerics.rs", 2, 20);
 const panicSite2 = Location.at("fixtures/src/numerics.rs", 2, 39);
 const panicSite3 = Location.at("fixtures/src/numerics.rs", 11, 20);
 const panicSite4 = Location.at("fixtures/src/numerics.rs", 15, 20);
-const panicSite5 = Location.at("fixtures/src/numerics.rs", 42, 30);
-const panicSite6 = Location.at("fixtures/src/numerics.rs", 43, 31);
-const panicSite7 = Location.at("fixtures/src/numerics.rs", 44, 31);
-const panicSite8 = Location.at("fixtures/src/numerics.rs", 45, 48);
-const panicSite9 = Location.at("fixtures/src/numerics.rs", 46, 48);
-const panicSite10 = Location.at("fixtures/src/numerics.rs", 150, 37);
-const panicSite11 = Location.at("fixtures/src/numerics.rs", 151, 35);
-const panicSite12 = Location.at("fixtures/src/numerics.rs", 152, 35);
+const panicSite5 = Location.at("fixtures/src/numerics.rs", 65, 30);
+const panicSite6 = Location.at("fixtures/src/numerics.rs", 66, 31);
+const panicSite7 = Location.at("fixtures/src/numerics.rs", 67, 31);
+const panicSite8 = Location.at("fixtures/src/numerics.rs", 68, 48);
+const panicSite9 = Location.at("fixtures/src/numerics.rs", 69, 48);
+const panicSite10 = Location.at("fixtures/src/numerics.rs", 173, 37);
+const panicSite11 = Location.at("fixtures/src/numerics.rs", 174, 35);
+const panicSite12 = Location.at("fixtures/src/numerics.rs", 175, 35);
 export function arithmetic(left: number, right: number): [number, number, number] {
 	return [
 		I32.div(left, right, panicSite0),
@@ -30,7 +30,7 @@ function pointedValue(): number {
 export function panicCaseAddOverflow(): undefined {
 	const maximum: number = 255;
 	let v!: Arguments;
-	const args: [number] = [U8.Add.add(maximum, 1, panicSite3)] satisfies [number];
+	const args: [number] = [U8.add(maximum, 1, panicSite3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -65,6 +65,46 @@ export function panicCaseDivisionByZero(): undefined {
 	print(v);
 	return;
 }
+function genericAddress<T>(function_: {
+	"call"(arg0: T, caller0?: Location, traitCaller?: Location): T;
+}["call"], drop0?: (value: T) => void): [boolean, boolean, boolean] {
+	const same: {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): T;
+	}["call"] = function_;
+	return [
+		Mem.functionAddressNumber(function_) === Mem.functionAddressNumber(same),
+		Mem.functionAddress(function_) === Mem.functionAddress(same),
+		Mem.functionAddress(function_) === Mem.functionAddress(same)
+	] satisfies [boolean, boolean, boolean];
+}
+function kept<T>(value: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
 export function main(): undefined {
 	const function_: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
@@ -75,13 +115,7 @@ export function main(): undefined {
 	const firstAddress: number | bigint = Mem.functionAddressNumber(function_);
 	const secondAddress: number | bigint = Mem.functionAddressNumber(function_);
 	let v!: Arguments;
-	const args: [[boolean, boolean]] = [[Cmp.ne({
-		...Usize.PartialEq,
-		isEq: true
-	}, firstAddress, 0), {
-		...Usize.PartialEq,
-		isEq: true
-	}.eq(firstAddress, secondAddress)] satisfies [boolean, boolean]] satisfies [[boolean, boolean]];
+	const args: [[boolean, boolean]] = [[firstAddress !== 0, firstAddress === secondAddress] satisfies [boolean, boolean]] satisfies [[boolean, boolean]];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[boolean, boolean]>([Bool.Debug, Bool.Debug]).fmt)] satisfies Argument[];
 	v = Fmt.compose(["function pointer address = ", "\n"], args2, [{
 		arg: 0,
@@ -118,24 +152,43 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	let v3!: Arguments;
+	const args5: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_209205)] satisfies [[boolean, boolean, boolean]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[boolean, boolean, boolean]>([
+		Bool.Debug,
+		Bool.Debug,
+		Bool.Debug
+	]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["generic function pointer identity = ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
 	loop: for (const item of [
 		[7, 2] satisfies [number, number],
 		[-7, 2] satisfies [number, number],
 		[7, -2] satisfies [number, number]
 	] satisfies [number, number][]) {
 		const pair: [number, number] = item;
-		let v3!: Arguments;
-		const args5: [[number, number, number], [number, number]] = [arithmetic(pair[0], pair[1]), pair] satisfies [[number, number, number], [number, number]];
-		const args6: Argument[] = [Fmt.arg(args5[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args5[0], Tuple.Debug<[number, number, number]>([
+		let v4!: Arguments;
+		const args7: [[number, number, number], [number, number]] = [arithmetic(pair[0], pair[1]), pair] satisfies [[number, number, number], [number, number]];
+		const args8: Argument[] = [Fmt.arg(args7[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args7[0], Tuple.Debug<[number, number, number]>([
 			I32.Debug,
 			I32.Debug,
 			I32.Debug
 		]).fmt)] satisfies Argument[];
-		v3 = Fmt.compose([
+		v4 = Fmt.compose([
 			"arithmetic(",
 			") = ",
 			"\n"
-		], args6, [{
+		], args8, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -156,27 +209,12 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		print(v3);
+		print(v4);
 	}
-	let v4!: Arguments;
-	const args7: [number] = [I32.div(7, 2, panicSite5)] satisfies [number];
-	const args8: Argument[] = [Fmt.arg(args7[0], I32.Debug.fmt)] satisfies Argument[];
-	v4 = Fmt.compose(["7 / 2 = ", "\n"], args8, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v4);
 	let v5!: Arguments;
-	const args9: [number] = [I32.div(-7, 2, panicSite6)] satisfies [number];
+	const args9: [number] = [I32.div(7, 2, panicSite5)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
-	v5 = Fmt.compose(["-7 / 2 = ", "\n"], args10, [{
+	v5 = Fmt.compose(["7 / 2 = ", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -189,9 +227,9 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number] = [I32.rem(-7, 2, panicSite7)] satisfies [number];
+	const args11: [number] = [I32.div(-7, 2, panicSite6)] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Debug.fmt)] satisfies Argument[];
-	v6 = Fmt.compose(["-7 % 2 = ", "\n"], args12, [{
+	v6 = Fmt.compose(["-7 / 2 = ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -204,9 +242,9 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number] = [I32.remEuclid(-7, 2, panicSite8)] satisfies [number];
+	const args13: [number] = [I32.rem(-7, 2, panicSite7)] satisfies [number];
 	const args14: Argument[] = [Fmt.arg(args13[0], I32.Debug.fmt)] satisfies Argument[];
-	v7 = Fmt.compose(["-7 rem_euclid 2 = ", "\n"], args14, [{
+	v7 = Fmt.compose(["-7 % 2 = ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -219,9 +257,9 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [number] = [I32.divEuclid(-7, 2, panicSite9)] satisfies [number];
+	const args15: [number] = [I32.remEuclid(-7, 2, panicSite8)] satisfies [number];
 	const args16: Argument[] = [Fmt.arg(args15[0], I32.Debug.fmt)] satisfies Argument[];
-	v8 = Fmt.compose(["-7 div_euclid 2 = ", "\n"], args16, [{
+	v8 = Fmt.compose(["-7 rem_euclid 2 = ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -234,9 +272,9 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Option<number>] = [U8.checkedAdd(255, 1)] satisfies [Option<number>];
-	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
-	v9 = Fmt.compose(["u8 checked = ", "\n"], args18, [{
+	const args17: [number] = [I32.divEuclid(-7, 2, panicSite9)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I32.Debug.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["-7 div_euclid 2 = ", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -249,9 +287,9 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [number] = [U8.wrappingAdd(255, 1)] satisfies [number];
-	const args20: Argument[] = [Fmt.arg(args19[0], U8.Debug.fmt)] satisfies Argument[];
-	v10 = Fmt.compose(["u8 wrapping = ", "\n"], args20, [{
+	const args19: [Option<number>] = [U8.checkedAdd(255, 1)] satisfies [Option<number>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["u8 checked = ", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -264,9 +302,9 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [number] = [U8.saturatingAdd(255, 1)] satisfies [number];
+	const args21: [number] = [U8.wrappingAdd(255, 1)] satisfies [number];
 	const args22: Argument[] = [Fmt.arg(args21[0], U8.Debug.fmt)] satisfies Argument[];
-	v11 = Fmt.compose(["u8 saturating = ", "\n"], args22, [{
+	v11 = Fmt.compose(["u8 wrapping = ", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -279,9 +317,9 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [[number, boolean]] = [U8.overflowingAdd(255, 1)] satisfies [[number, boolean]];
-	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug]).fmt)] satisfies Argument[];
-	v12 = Fmt.compose(["u8 overflowing = ", "\n"], args24, [{
+	const args23: [number] = [U8.saturatingAdd(255, 1)] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], U8.Debug.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["u8 saturating = ", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -294,19 +332,9 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [[Option<number>, number, number, [number, boolean]]] = [[
-		I8.checkedSub(-128, 1),
-		I8.wrappingSub(-128, 1),
-		I8.saturatingSub(-128, 1),
-		I8.overflowingSub(-128, 1)
-	] satisfies [Option<number>, number, number, [number, boolean]]] satisfies [[Option<number>, number, number, [number, boolean]]];
-	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[Option<number>, number, number, [number, boolean]]>([
-		Option.Debug(I8.Debug),
-		I8.Debug,
-		I8.Debug,
-		Tuple.Debug<[number, boolean]>([I8.Debug, Bool.Debug])
-	]).fmt)] satisfies Argument[];
-	v13 = Fmt.compose(["i8 operations = ", "\n"], args26, [{
+	const args25: [[number, boolean]] = [U8.overflowingAdd(255, 1)] satisfies [[number, boolean]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["u8 overflowing = ", "\n"], args26, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -320,18 +348,18 @@ export function main(): undefined {
 	print(v13);
 	let v14!: Arguments;
 	const args27: [[Option<number>, number, number, [number, boolean]]] = [[
-		I16.checkedMul(32767, 2),
-		I16.wrappingMul(32767, 2),
-		I16.saturatingMul(32767, 2),
-		I16.overflowingMul(32767, 2)
+		I8.checkedSub(-128, 1),
+		I8.wrappingSub(-128, 1),
+		I8.saturatingSub(-128, 1),
+		I8.overflowingSub(-128, 1)
 	] satisfies [Option<number>, number, number, [number, boolean]]] satisfies [[Option<number>, number, number, [number, boolean]]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Tuple.Debug<[Option<number>, number, number, [number, boolean]]>([
-		Option.Debug(I16.Debug),
-		I16.Debug,
-		I16.Debug,
-		Tuple.Debug<[number, boolean]>([I16.Debug, Bool.Debug])
+		Option.Debug(I8.Debug),
+		I8.Debug,
+		I8.Debug,
+		Tuple.Debug<[number, boolean]>([I8.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v14 = Fmt.compose(["i16 operations = ", "\n"], args28, [{
+	v14 = Fmt.compose(["i8 operations = ", "\n"], args28, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -345,18 +373,18 @@ export function main(): undefined {
 	print(v14);
 	let v15!: Arguments;
 	const args29: [[Option<number>, number, number, [number, boolean]]] = [[
-		U16.checkedAdd(65535, 2),
-		U16.wrappingAdd(65535, 2),
-		U16.saturatingAdd(65535, 2),
-		U16.overflowingAdd(65535, 2)
+		I16.checkedMul(32767, 2),
+		I16.wrappingMul(32767, 2),
+		I16.saturatingMul(32767, 2),
+		I16.overflowingMul(32767, 2)
 	] satisfies [Option<number>, number, number, [number, boolean]]] satisfies [[Option<number>, number, number, [number, boolean]]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Tuple.Debug<[Option<number>, number, number, [number, boolean]]>([
-		Option.Debug(U16.Debug),
-		U16.Debug,
-		U16.Debug,
-		Tuple.Debug<[number, boolean]>([U16.Debug, Bool.Debug])
+		Option.Debug(I16.Debug),
+		I16.Debug,
+		I16.Debug,
+		Tuple.Debug<[number, boolean]>([I16.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v15 = Fmt.compose(["u16 operations = ", "\n"], args30, [{
+	v15 = Fmt.compose(["i16 operations = ", "\n"], args30, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -370,18 +398,18 @@ export function main(): undefined {
 	print(v15);
 	let v16!: Arguments;
 	const args31: [[Option<number>, number, number, [number, boolean]]] = [[
-		I32.checkedAdd(2147483647, 1),
-		I32.wrappingAdd(2147483647, 1),
-		I32.saturatingAdd(2147483647, 1),
-		I32.overflowingAdd(2147483647, 1)
+		U16.checkedAdd(65535, 2),
+		U16.wrappingAdd(65535, 2),
+		U16.saturatingAdd(65535, 2),
+		U16.overflowingAdd(65535, 2)
 	] satisfies [Option<number>, number, number, [number, boolean]]] satisfies [[Option<number>, number, number, [number, boolean]]];
 	const args32: Argument[] = [Fmt.arg(args31[0], Tuple.Debug<[Option<number>, number, number, [number, boolean]]>([
-		Option.Debug(I32.Debug),
-		I32.Debug,
-		I32.Debug,
-		Tuple.Debug<[number, boolean]>([I32.Debug, Bool.Debug])
+		Option.Debug(U16.Debug),
+		U16.Debug,
+		U16.Debug,
+		Tuple.Debug<[number, boolean]>([U16.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v16 = Fmt.compose(["i32 operations = ", "\n"], args32, [{
+	v16 = Fmt.compose(["u16 operations = ", "\n"], args32, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -395,18 +423,18 @@ export function main(): undefined {
 	print(v16);
 	let v17!: Arguments;
 	const args33: [[Option<number>, number, number, [number, boolean]]] = [[
-		U32.checkedAdd(4294967295, 1),
-		U32.wrappingAdd(4294967295, 1),
-		U32.saturatingAdd(4294967295, 1),
-		U32.overflowingAdd(4294967295, 1)
+		I32.checkedAdd(2147483647, 1),
+		I32.wrappingAdd(2147483647, 1),
+		I32.saturatingAdd(2147483647, 1),
+		I32.overflowingAdd(2147483647, 1)
 	] satisfies [Option<number>, number, number, [number, boolean]]] satisfies [[Option<number>, number, number, [number, boolean]]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Tuple.Debug<[Option<number>, number, number, [number, boolean]]>([
-		Option.Debug(U32.Debug),
-		U32.Debug,
-		U32.Debug,
-		Tuple.Debug<[number, boolean]>([U32.Debug, Bool.Debug])
+		Option.Debug(I32.Debug),
+		I32.Debug,
+		I32.Debug,
+		Tuple.Debug<[number, boolean]>([I32.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v17 = Fmt.compose(["u32 operations = ", "\n"], args34, [{
+	v17 = Fmt.compose(["i32 operations = ", "\n"], args34, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -419,19 +447,19 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [[Option<bigint>, bigint, bigint, [bigint, boolean]]] = [[
-		I64.checkedAdd(9223372036854775807n, 1n),
-		I64.wrappingAdd(9223372036854775807n, 1n),
-		I64.saturatingAdd(9223372036854775807n, 1n),
-		I64.overflowingAdd(9223372036854775807n, 1n)
-	] satisfies [Option<bigint>, bigint, bigint, [bigint, boolean]]] satisfies [[Option<bigint>, bigint, bigint, [bigint, boolean]]];
-	const args36: Argument[] = [Fmt.arg(args35[0], Tuple.Debug<[Option<bigint>, bigint, bigint, [bigint, boolean]]>([
-		Option.Debug(I64.Debug),
-		I64.Debug,
-		I64.Debug,
-		Tuple.Debug<[bigint, boolean]>([I64.Debug, Bool.Debug])
+	const args35: [[Option<number>, number, number, [number, boolean]]] = [[
+		U32.checkedAdd(4294967295, 1),
+		U32.wrappingAdd(4294967295, 1),
+		U32.saturatingAdd(4294967295, 1),
+		U32.overflowingAdd(4294967295, 1)
+	] satisfies [Option<number>, number, number, [number, boolean]]] satisfies [[Option<number>, number, number, [number, boolean]]];
+	const args36: Argument[] = [Fmt.arg(args35[0], Tuple.Debug<[Option<number>, number, number, [number, boolean]]>([
+		Option.Debug(U32.Debug),
+		U32.Debug,
+		U32.Debug,
+		Tuple.Debug<[number, boolean]>([U32.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v18 = Fmt.compose(["i64 operations = ", "\n"], args36, [{
+	v18 = Fmt.compose(["u32 operations = ", "\n"], args36, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -445,18 +473,18 @@ export function main(): undefined {
 	print(v18);
 	let v19!: Arguments;
 	const args37: [[Option<bigint>, bigint, bigint, [bigint, boolean]]] = [[
-		U64.checkedAdd(18446744073709551615n, 1n),
-		U64.wrappingAdd(18446744073709551615n, 1n),
-		U64.saturatingAdd(18446744073709551615n, 1n),
-		U64.overflowingAdd(18446744073709551615n, 1n)
+		I64.checkedAdd(9223372036854775807n, 1n),
+		I64.wrappingAdd(9223372036854775807n, 1n),
+		I64.saturatingAdd(9223372036854775807n, 1n),
+		I64.overflowingAdd(9223372036854775807n, 1n)
 	] satisfies [Option<bigint>, bigint, bigint, [bigint, boolean]]] satisfies [[Option<bigint>, bigint, bigint, [bigint, boolean]]];
 	const args38: Argument[] = [Fmt.arg(args37[0], Tuple.Debug<[Option<bigint>, bigint, bigint, [bigint, boolean]]>([
-		Option.Debug(U64.Debug),
-		U64.Debug,
-		U64.Debug,
-		Tuple.Debug<[bigint, boolean]>([U64.Debug, Bool.Debug])
+		Option.Debug(I64.Debug),
+		I64.Debug,
+		I64.Debug,
+		Tuple.Debug<[bigint, boolean]>([I64.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v19 = Fmt.compose(["u64 operations = ", "\n"], args38, [{
+	v19 = Fmt.compose(["i64 operations = ", "\n"], args38, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -470,18 +498,18 @@ export function main(): undefined {
 	print(v19);
 	let v20!: Arguments;
 	const args39: [[Option<bigint>, bigint, bigint, [bigint, boolean]]] = [[
-		I128.checkedAdd(170141183460469231731687303715884105727n, 1n),
-		I128.wrappingAdd(170141183460469231731687303715884105727n, 1n),
-		I128.saturatingAdd(170141183460469231731687303715884105727n, 1n),
-		I128.overflowingAdd(170141183460469231731687303715884105727n, 1n)
+		U64.checkedAdd(18446744073709551615n, 1n),
+		U64.wrappingAdd(18446744073709551615n, 1n),
+		U64.saturatingAdd(18446744073709551615n, 1n),
+		U64.overflowingAdd(18446744073709551615n, 1n)
 	] satisfies [Option<bigint>, bigint, bigint, [bigint, boolean]]] satisfies [[Option<bigint>, bigint, bigint, [bigint, boolean]]];
 	const args40: Argument[] = [Fmt.arg(args39[0], Tuple.Debug<[Option<bigint>, bigint, bigint, [bigint, boolean]]>([
-		Option.Debug(I128.Debug),
-		I128.Debug,
-		I128.Debug,
-		Tuple.Debug<[bigint, boolean]>([I128.Debug, Bool.Debug])
+		Option.Debug(U64.Debug),
+		U64.Debug,
+		U64.Debug,
+		Tuple.Debug<[bigint, boolean]>([U64.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v20 = Fmt.compose(["i128 operations = ", "\n"], args40, [{
+	v20 = Fmt.compose(["u64 operations = ", "\n"], args40, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -495,18 +523,18 @@ export function main(): undefined {
 	print(v20);
 	let v21!: Arguments;
 	const args41: [[Option<bigint>, bigint, bigint, [bigint, boolean]]] = [[
-		U128.checkedAdd(340282366920938463463374607431768211455n, 1n),
-		U128.wrappingAdd(340282366920938463463374607431768211455n, 1n),
-		U128.saturatingAdd(340282366920938463463374607431768211455n, 1n),
-		U128.overflowingAdd(340282366920938463463374607431768211455n, 1n)
+		I128.checkedAdd(170141183460469231731687303715884105727n, 1n),
+		I128.wrappingAdd(170141183460469231731687303715884105727n, 1n),
+		I128.saturatingAdd(170141183460469231731687303715884105727n, 1n),
+		I128.overflowingAdd(170141183460469231731687303715884105727n, 1n)
 	] satisfies [Option<bigint>, bigint, bigint, [bigint, boolean]]] satisfies [[Option<bigint>, bigint, bigint, [bigint, boolean]]];
 	const args42: Argument[] = [Fmt.arg(args41[0], Tuple.Debug<[Option<bigint>, bigint, bigint, [bigint, boolean]]>([
-		Option.Debug(U128.Debug),
-		U128.Debug,
-		U128.Debug,
-		Tuple.Debug<[bigint, boolean]>([U128.Debug, Bool.Debug])
+		Option.Debug(I128.Debug),
+		I128.Debug,
+		I128.Debug,
+		Tuple.Debug<[bigint, boolean]>([I128.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v21 = Fmt.compose(["u128 operations = ", "\n"], args42, [{
+	v21 = Fmt.compose(["i128 operations = ", "\n"], args42, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -519,19 +547,19 @@ export function main(): undefined {
 	}]);
 	print(v21);
 	let v22!: Arguments;
-	const args43: [[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]] = [[
-		Usize.checkedAdd(18446744073709551615n, 1),
-		Usize.wrappingAdd(18446744073709551615n, 1),
-		Usize.saturatingAdd(18446744073709551615n, 1),
-		Usize.overflowingAdd(18446744073709551615n, 1)
-	] satisfies [Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]] satisfies [[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]];
-	const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]>([
-		Option.Debug(Usize.Debug),
-		Usize.Debug,
-		Usize.Debug,
-		Tuple.Debug<[number | bigint, boolean]>([Usize.Debug, Bool.Debug])
+	const args43: [[Option<bigint>, bigint, bigint, [bigint, boolean]]] = [[
+		U128.checkedAdd(340282366920938463463374607431768211455n, 1n),
+		U128.wrappingAdd(340282366920938463463374607431768211455n, 1n),
+		U128.saturatingAdd(340282366920938463463374607431768211455n, 1n),
+		U128.overflowingAdd(340282366920938463463374607431768211455n, 1n)
+	] satisfies [Option<bigint>, bigint, bigint, [bigint, boolean]]] satisfies [[Option<bigint>, bigint, bigint, [bigint, boolean]]];
+	const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[Option<bigint>, bigint, bigint, [bigint, boolean]]>([
+		Option.Debug(U128.Debug),
+		U128.Debug,
+		U128.Debug,
+		Tuple.Debug<[bigint, boolean]>([U128.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v22 = Fmt.compose(["usize operations = ", "\n"], args44, [{
+	v22 = Fmt.compose(["u128 operations = ", "\n"], args44, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -545,18 +573,18 @@ export function main(): undefined {
 	print(v22);
 	let v23!: Arguments;
 	const args45: [[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]] = [[
-		Isize.checkedAdd(9223372036854775807n, 1),
-		Isize.wrappingAdd(9223372036854775807n, 1),
-		Isize.saturatingAdd(9223372036854775807n, 1),
-		Isize.overflowingAdd(9223372036854775807n, 1)
+		Usize.checkedAdd(18446744073709551615n, 1),
+		Usize.wrappingAdd(18446744073709551615n, 1),
+		Usize.saturatingAdd(18446744073709551615n, 1),
+		Usize.overflowingAdd(18446744073709551615n, 1)
 	] satisfies [Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]] satisfies [[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]];
 	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]>([
-		Option.Debug(Isize.Debug),
-		Isize.Debug,
-		Isize.Debug,
-		Tuple.Debug<[number | bigint, boolean]>([Isize.Debug, Bool.Debug])
+		Option.Debug(Usize.Debug),
+		Usize.Debug,
+		Usize.Debug,
+		Tuple.Debug<[number | bigint, boolean]>([Usize.Debug, Bool.Debug])
 	]).fmt)] satisfies Argument[];
-	v23 = Fmt.compose(["isize operations = ", "\n"], args46, [{
+	v23 = Fmt.compose(["usize operations = ", "\n"], args46, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -569,9 +597,19 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args47: [number] = [U32.shr(4294967295, 1, panicSite10)] satisfies [number];
-	const args48: Argument[] = [Fmt.arg(args47[0], U32.Debug.fmt)] satisfies Argument[];
-	v24 = Fmt.compose(["u32 max >> 1 = ", "\n"], args48, [{
+	const args47: [[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]] = [[
+		Isize.checkedAdd(9223372036854775807n, 1),
+		Isize.wrappingAdd(9223372036854775807n, 1),
+		Isize.saturatingAdd(9223372036854775807n, 1),
+		Isize.overflowingAdd(9223372036854775807n, 1)
+	] satisfies [Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]] satisfies [[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]];
+	const args48: Argument[] = [Fmt.arg(args47[0], Tuple.Debug<[Option<number | bigint>, number | bigint, number | bigint, [number | bigint, boolean]]>([
+		Option.Debug(Isize.Debug),
+		Isize.Debug,
+		Isize.Debug,
+		Tuple.Debug<[number | bigint, boolean]>([Isize.Debug, Bool.Debug])
+	]).fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["isize operations = ", "\n"], args48, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -584,9 +622,9 @@ export function main(): undefined {
 	}]);
 	print(v24);
 	let v25!: Arguments;
-	const args49: [number] = [I32.shr(-1, 1, panicSite11)] satisfies [number];
-	const args50: Argument[] = [Fmt.arg(args49[0], I32.Debug.fmt)] satisfies Argument[];
-	v25 = Fmt.compose(["-1i32 >> 1 = ", "\n"], args50, [{
+	const args49: [number] = [U32.shr(4294967295, 1, panicSite10)] satisfies [number];
+	const args50: Argument[] = [Fmt.arg(args49[0], U32.Debug.fmt)] satisfies Argument[];
+	v25 = Fmt.compose(["u32 max >> 1 = ", "\n"], args50, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -599,9 +637,9 @@ export function main(): undefined {
 	}]);
 	print(v25);
 	let v26!: Arguments;
-	const args51: [number] = [U32.shl(1, 31, panicSite12)] satisfies [number];
-	const args52: Argument[] = [Fmt.arg(args51[0], U32.Debug.fmt)] satisfies Argument[];
-	v26 = Fmt.compose(["1u32 << 31 = ", "\n"], args52, [{
+	const args51: [number] = [I32.shr(-1, 1, panicSite11)] satisfies [number];
+	const args52: Argument[] = [Fmt.arg(args51[0], I32.Debug.fmt)] satisfies Argument[];
+	v26 = Fmt.compose(["-1i32 >> 1 = ", "\n"], args52, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -614,9 +652,9 @@ export function main(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [number] = [I32.cast(3.7, "f64")] satisfies [number];
-	const args54: Argument[] = [Fmt.arg(args53[0], I32.Debug.fmt)] satisfies Argument[];
-	v27 = Fmt.compose(["3.7 as i32 = ", "\n"], args54, [{
+	const args53: [number] = [U32.shl(1, 31, panicSite12)] satisfies [number];
+	const args54: Argument[] = [Fmt.arg(args53[0], U32.Debug.fmt)] satisfies Argument[];
+	v27 = Fmt.compose(["1u32 << 31 = ", "\n"], args54, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -629,9 +667,9 @@ export function main(): undefined {
 	}]);
 	print(v27);
 	let v28!: Arguments;
-	const args55: [number] = [U8.cast(-3.7, "f64")] satisfies [number];
-	const args56: Argument[] = [Fmt.arg(args55[0], U8.Debug.fmt)] satisfies Argument[];
-	v28 = Fmt.compose(["-3.7 as u8 = ", "\n"], args56, [{
+	const args55: [number] = [I32.cast(3.7, "f64")] satisfies [number];
+	const args56: Argument[] = [Fmt.arg(args55[0], I32.Debug.fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["3.7 as i32 = ", "\n"], args56, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -644,9 +682,9 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [number] = [U8.cast(300, "i32")] satisfies [number];
+	const args57: [number] = [U8.cast(-3.7, "f64")] satisfies [number];
 	const args58: Argument[] = [Fmt.arg(args57[0], U8.Debug.fmt)] satisfies Argument[];
-	v29 = Fmt.compose(["300i32 as u8 = ", "\n"], args58, [{
+	v29 = Fmt.compose(["-3.7 as u8 = ", "\n"], args58, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -659,9 +697,9 @@ export function main(): undefined {
 	}]);
 	print(v29);
 	let v30!: Arguments;
-	const args59: [number] = [U32.cast(-1, "i32")] satisfies [number];
-	const args60: Argument[] = [Fmt.arg(args59[0], U32.Debug.fmt)] satisfies Argument[];
-	v30 = Fmt.compose(["-1i32 as u32 = ", "\n"], args60, [{
+	const args59: [number] = [U8.cast(300, "i32")] satisfies [number];
+	const args60: Argument[] = [Fmt.arg(args59[0], U8.Debug.fmt)] satisfies Argument[];
+	v30 = Fmt.compose(["300i32 as u8 = ", "\n"], args60, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -674,9 +712,9 @@ export function main(): undefined {
 	}]);
 	print(v30);
 	let v31!: Arguments;
-	const args61: [number] = [I32.cast(4294967295, "u32")] satisfies [number];
-	const args62: Argument[] = [Fmt.arg(args61[0], I32.Debug.fmt)] satisfies Argument[];
-	v31 = Fmt.compose(["u32 max as i32 = ", "\n"], args62, [{
+	const args61: [number] = [U32.cast(-1, "i32")] satisfies [number];
+	const args62: Argument[] = [Fmt.arg(args61[0], U32.Debug.fmt)] satisfies Argument[];
+	v31 = Fmt.compose(["-1i32 as u32 = ", "\n"], args62, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -689,9 +727,9 @@ export function main(): undefined {
 	}]);
 	print(v31);
 	let v32!: Arguments;
-	const args63: [number] = [I32.cast(Number.NaN, "f64")] satisfies [number];
+	const args63: [number] = [I32.cast(4294967295, "u32")] satisfies [number];
 	const args64: Argument[] = [Fmt.arg(args63[0], I32.Debug.fmt)] satisfies Argument[];
-	v32 = Fmt.compose(["NaN as i32 = ", "\n"], args64, [{
+	v32 = Fmt.compose(["u32 max as i32 = ", "\n"], args64, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -704,9 +742,9 @@ export function main(): undefined {
 	}]);
 	print(v32);
 	let v33!: Arguments;
-	const args65: [number] = [I32.cast(0x56bc75e2d63100000, "f64")] satisfies [number];
+	const args65: [number] = [I32.cast(Number.NaN, "f64")] satisfies [number];
 	const args66: Argument[] = [Fmt.arg(args65[0], I32.Debug.fmt)] satisfies Argument[];
-	v33 = Fmt.compose(["1e20 as i32 = ", "\n"], args66, [{
+	v33 = Fmt.compose(["NaN as i32 = ", "\n"], args66, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -719,9 +757,9 @@ export function main(): undefined {
 	}]);
 	print(v33);
 	let v34!: Arguments;
-	const args67: [number] = [U32.cast("a", "char")] satisfies [number];
-	const args68: Argument[] = [Fmt.arg(args67[0], U32.Debug.fmt)] satisfies Argument[];
-	v34 = Fmt.compose(["char as u32 = ", "\n"], args68, [{
+	const args67: [number] = [I32.cast(0x56bc75e2d63100000, "f64")] satisfies [number];
+	const args68: Argument[] = [Fmt.arg(args67[0], I32.Debug.fmt)] satisfies Argument[];
+	v34 = Fmt.compose(["1e20 as i32 = ", "\n"], args68, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -734,9 +772,9 @@ export function main(): undefined {
 	}]);
 	print(v34);
 	let v35!: Arguments;
-	const args69: [string] = [Char.fromU8(97)] satisfies [string];
-	const args70: Argument[] = [Fmt.arg(args69[0], Char.Debug.fmt)] satisfies Argument[];
-	v35 = Fmt.compose(["u8 as char = ", "\n"], args70, [{
+	const args69: [number] = [U32.cast("a", "char")] satisfies [number];
+	const args70: Argument[] = [Fmt.arg(args69[0], U32.Debug.fmt)] satisfies Argument[];
+	v35 = Fmt.compose(["char as u32 = ", "\n"], args70, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -749,9 +787,9 @@ export function main(): undefined {
 	}]);
 	print(v35);
 	let v36!: Arguments;
-	const args71: [number] = [F64.fromBigInt(9223372036854775807n)] satisfies [number];
-	const args72: Argument[] = [Fmt.arg(args71[0], F64.Debug.fmt)] satisfies Argument[];
-	v36 = Fmt.compose(["i64 as f64 = ", "\n"], args72, [{
+	const args71: [string] = [Char.fromU8(97)] satisfies [string];
+	const args72: Argument[] = [Fmt.arg(args71[0], Char.Debug.fmt)] satisfies Argument[];
+	v36 = Fmt.compose(["u8 as char = ", "\n"], args72, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -764,9 +802,9 @@ export function main(): undefined {
 	}]);
 	print(v36);
 	let v37!: Arguments;
-	const args73: [number] = [I32.cast(true, "bool")] satisfies [number];
-	const args74: Argument[] = [Fmt.arg(args73[0], I32.Debug.fmt)] satisfies Argument[];
-	v37 = Fmt.compose(["bool as i32 = ", "\n"], args74, [{
+	const args73: [number] = [F64.fromBigInt(9223372036854775807n)] satisfies [number];
+	const args74: Argument[] = [Fmt.arg(args73[0], F64.Debug.fmt)] satisfies Argument[];
+	v37 = Fmt.compose(["i64 as f64 = ", "\n"], args74, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -779,9 +817,9 @@ export function main(): undefined {
 	}]);
 	print(v37);
 	let v38!: Arguments;
-	const args75: [number] = [U8.bitAnd(12, 10)] satisfies [number];
-	const args76: Argument[] = [Fmt.arg(args75[0], U8.Debug.fmt)] satisfies Argument[];
-	v38 = Fmt.compose(["bit and = ", "\n"], args76, [{
+	const args75: [number] = [I32.cast(true, "bool")] satisfies [number];
+	const args76: Argument[] = [Fmt.arg(args75[0], I32.Debug.fmt)] satisfies Argument[];
+	v38 = Fmt.compose(["bool as i32 = ", "\n"], args76, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -794,9 +832,9 @@ export function main(): undefined {
 	}]);
 	print(v38);
 	let v39!: Arguments;
-	const args77: [number] = [U8.bitOr(12, 3)] satisfies [number];
+	const args77: [number] = [U8.bitAnd(12, 10)] satisfies [number];
 	const args78: Argument[] = [Fmt.arg(args77[0], U8.Debug.fmt)] satisfies Argument[];
-	v39 = Fmt.compose(["bit or = ", "\n"], args78, [{
+	v39 = Fmt.compose(["bit and = ", "\n"], args78, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -809,9 +847,9 @@ export function main(): undefined {
 	}]);
 	print(v39);
 	let v40!: Arguments;
-	const args79: [number] = [U8.bitXor(12, 10)] satisfies [number];
+	const args79: [number] = [U8.bitOr(12, 3)] satisfies [number];
 	const args80: Argument[] = [Fmt.arg(args79[0], U8.Debug.fmt)] satisfies Argument[];
-	v40 = Fmt.compose(["bit xor = ", "\n"], args80, [{
+	v40 = Fmt.compose(["bit or = ", "\n"], args80, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -824,9 +862,9 @@ export function main(): undefined {
 	}]);
 	print(v40);
 	let v41!: Arguments;
-	const args81: [number] = [U8.not(240)] satisfies [number];
+	const args81: [number] = [U8.bitXor(12, 10)] satisfies [number];
 	const args82: Argument[] = [Fmt.arg(args81[0], U8.Debug.fmt)] satisfies Argument[];
-	v41 = Fmt.compose(["bit not = ", "\n"], args82, [{
+	v41 = Fmt.compose(["bit xor = ", "\n"], args82, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -839,9 +877,9 @@ export function main(): undefined {
 	}]);
 	print(v41);
 	let v42!: Arguments;
-	const args83: [number] = [U32.countOnes(11)] satisfies [number];
-	const args84: Argument[] = [Fmt.arg(args83[0], U32.Debug.fmt)] satisfies Argument[];
-	v42 = Fmt.compose(["count ones = ", "\n"], args84, [{
+	const args83: [number] = [U8.not(240)] satisfies [number];
+	const args84: Argument[] = [Fmt.arg(args83[0], U8.Debug.fmt)] satisfies Argument[];
+	v42 = Fmt.compose(["bit not = ", "\n"], args84, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -854,9 +892,9 @@ export function main(): undefined {
 	}]);
 	print(v42);
 	let v43!: Arguments;
-	const args85: [number] = [U16.leadingZeros(1)] satisfies [number];
+	const args85: [number] = [U32.countOnes(11)] satisfies [number];
 	const args86: Argument[] = [Fmt.arg(args85[0], U32.Debug.fmt)] satisfies Argument[];
-	v43 = Fmt.compose(["leading zeros = ", "\n"], args86, [{
+	v43 = Fmt.compose(["count ones = ", "\n"], args86, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -869,9 +907,9 @@ export function main(): undefined {
 	}]);
 	print(v43);
 	let v44!: Arguments;
-	const args87: [number] = [I32.pow(3, 4)] satisfies [number];
-	const args88: Argument[] = [Fmt.arg(args87[0], I32.Debug.fmt)] satisfies Argument[];
-	v44 = Fmt.compose(["pow = ", "\n"], args88, [{
+	const args87: [number] = [U16.leadingZeros(1)] satisfies [number];
+	const args88: Argument[] = [Fmt.arg(args87[0], U32.Debug.fmt)] satisfies Argument[];
+	v44 = Fmt.compose(["leading zeros = ", "\n"], args88, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -884,9 +922,9 @@ export function main(): undefined {
 	}]);
 	print(v44);
 	let v45!: Arguments;
-	const args89: [number] = [I32.abs(-9)] satisfies [number];
+	const args89: [number] = [I32.pow(3, 4)] satisfies [number];
 	const args90: Argument[] = [Fmt.arg(args89[0], I32.Debug.fmt)] satisfies Argument[];
-	v45 = Fmt.compose(["abs = ", "\n"], args90, [{
+	v45 = Fmt.compose(["pow = ", "\n"], args90, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -899,9 +937,9 @@ export function main(): undefined {
 	}]);
 	print(v45);
 	let v46!: Arguments;
-	const args91: [number] = [I32.signum(-9)] satisfies [number];
+	const args91: [number] = [I32.abs(-9)] satisfies [number];
 	const args92: Argument[] = [Fmt.arg(args91[0], I32.Debug.fmt)] satisfies Argument[];
-	v46 = Fmt.compose(["signum = ", "\n"], args92, [{
+	v46 = Fmt.compose(["abs = ", "\n"], args92, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -914,17 +952,9 @@ export function main(): undefined {
 	}]);
 	print(v46);
 	let v47!: Arguments;
-	const args93: [[number, number, number]] = [[
-		I32.min(3, 7),
-		I32.max(3, 7),
-		I32.clamp(12, 0, 10)
-	] satisfies [number, number, number]] satisfies [[number, number, number]];
-	const args94: Argument[] = [Fmt.arg(args93[0], Tuple.Debug<[number, number, number]>([
-		I32.Debug,
-		I32.Debug,
-		I32.Debug
-	]).fmt)] satisfies Argument[];
-	v47 = Fmt.compose(["min max clamp = ", "\n"], args94, [{
+	const args93: [number] = [I32.signum(-9)] satisfies [number];
+	const args94: Argument[] = [Fmt.arg(args93[0], I32.Debug.fmt)] satisfies Argument[];
+	v47 = Fmt.compose(["signum = ", "\n"], args94, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -937,9 +967,17 @@ export function main(): undefined {
 	}]);
 	print(v47);
 	let v48!: Arguments;
-	const args95: [number] = [F32.Add.add(.10000000149011612, .20000000298023224)] satisfies [number];
-	const args96: Argument[] = [Fmt.arg(args95[0], F32.Debug.fmt)] satisfies Argument[];
-	v48 = Fmt.compose(["f32 sum = ", "\n"], args96, [{
+	const args95: [[number, number, number]] = [[
+		I32.min(3, 7),
+		I32.max(3, 7),
+		I32.clamp(12, 0, 10)
+	] satisfies [number, number, number]] satisfies [[number, number, number]];
+	const args96: Argument[] = [Fmt.arg(args95[0], Tuple.Debug<[number, number, number]>([
+		I32.Debug,
+		I32.Debug,
+		I32.Debug
+	]).fmt)] satisfies Argument[];
+	v48 = Fmt.compose(["min max clamp = ", "\n"], args96, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -952,9 +990,9 @@ export function main(): undefined {
 	}]);
 	print(v48);
 	let v49!: Arguments;
-	const args97: [number] = [F64.round(2.5)] satisfies [number];
-	const args98: Argument[] = [Fmt.arg(args97[0], F64.Debug.fmt)] satisfies Argument[];
-	v49 = Fmt.compose(["round positive = ", "\n"], args98, [{
+	const args97: [number] = [Math.fround(.10000000149011612 + .20000000298023224)] satisfies [number];
+	const args98: Argument[] = [Fmt.arg(args97[0], F32.Debug.fmt)] satisfies Argument[];
+	v49 = Fmt.compose(["f32 sum = ", "\n"], args98, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -967,9 +1005,9 @@ export function main(): undefined {
 	}]);
 	print(v49);
 	let v50!: Arguments;
-	const args99: [number] = [F64.round(-2.5)] satisfies [number];
+	const args99: [number] = [F64.round(2.5)] satisfies [number];
 	const args100: Argument[] = [Fmt.arg(args99[0], F64.Debug.fmt)] satisfies Argument[];
-	v50 = Fmt.compose(["round negative = ", "\n"], args100, [{
+	v50 = Fmt.compose(["round positive = ", "\n"], args100, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -982,19 +1020,9 @@ export function main(): undefined {
 	}]);
 	print(v50);
 	let v51!: Arguments;
-	const args101: [[number, number, number, number]] = [[
-		F64.floor(2.9),
-		F64.sqrt(9),
-		F64.powi(2, 10),
-		F64.powf(9, .5)
-	] satisfies [number, number, number, number]] satisfies [[number, number, number, number]];
-	const args102: Argument[] = [Fmt.arg(args101[0], Tuple.Debug<[number, number, number, number]>([
-		F64.Debug,
-		F64.Debug,
-		F64.Debug,
-		F64.Debug
-	]).fmt)] satisfies Argument[];
-	v51 = Fmt.compose(["float methods = ", "\n"], args102, [{
+	const args101: [number] = [F64.round(-2.5)] satisfies [number];
+	const args102: Argument[] = [Fmt.arg(args101[0], F64.Debug.fmt)] satisfies Argument[];
+	v51 = Fmt.compose(["round negative = ", "\n"], args102, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1007,9 +1035,19 @@ export function main(): undefined {
 	}]);
 	print(v51);
 	let v52!: Arguments;
-	const args103: [[number, number]] = [[F64.hypot(3, 4), F64.toDegrees(3.141592653589793)] satisfies [number, number]] satisfies [[number, number]];
-	const args104: Argument[] = [Fmt.arg(args103[0], Tuple.Debug<[number, number]>([F64.Debug, F64.Debug]).fmt)] satisfies Argument[];
-	v52 = Fmt.compose(["hypot degrees = ", "\n"], args104, [{
+	const args103: [[number, number, number, number]] = [[
+		F64.floor(2.9),
+		F64.sqrt(9),
+		F64.powi(2, 10),
+		F64.powf(9, .5)
+	] satisfies [number, number, number, number]] satisfies [[number, number, number, number]];
+	const args104: Argument[] = [Fmt.arg(args103[0], Tuple.Debug<[number, number, number, number]>([
+		F64.Debug,
+		F64.Debug,
+		F64.Debug,
+		F64.Debug
+	]).fmt)] satisfies Argument[];
+	v52 = Fmt.compose(["float methods = ", "\n"], args104, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1021,6 +1059,21 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v52);
+	let v53!: Arguments;
+	const args105: [[number, number]] = [[F64.hypot(3, 4), F64.toDegrees(3.141592653589793)] satisfies [number, number]] satisfies [[number, number]];
+	const args106: Argument[] = [Fmt.arg(args105[0], Tuple.Debug<[number, number]>([F64.Debug, F64.Debug]).fmt)] satisfies Argument[];
+	v53 = Fmt.compose(["hypot degrees = ", "\n"], args106, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v53);
 	loop2: for (const item2 of [
 		1,
 		.1,
@@ -1033,14 +1086,14 @@ export function main(): undefined {
 		Number.POSITIVE_INFINITY
 	] satisfies number[]) {
 		const value: number = item2;
-		let v53!: Arguments;
-		const args105: [number, number] = [value, value] satisfies [number, number];
-		const args106: Argument[] = [Fmt.arg(args105[0], F64.Display.fmt), Fmt.arg(args105[1], F64.Debug.fmt)] satisfies Argument[];
-		v53 = Fmt.compose([
+		let v54!: Arguments;
+		const args107: [number, number] = [value, value] satisfies [number, number];
+		const args108: Argument[] = [Fmt.arg(args107[0], F64.Display.fmt), Fmt.arg(args107[1], F64.Debug.fmt)] satisfies Argument[];
+		v54 = Fmt.compose([
 			"float display/debug = ",
 			" ",
 			"\n"
-		], args106, [{
+		], args108, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -1061,28 +1114,28 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		print(v53);
+		print(v54);
 	}
-	let v54!: Arguments;
-	const args107: [bigint, bigint, bigint, number | bigint] = [
+	let v55!: Arguments;
+	const args109: [bigint, bigint, bigint, number | bigint] = [
 		9223372036854775807n,
 		18446744073709551615n,
 		-170141183460469231731687303715884105728n,
 		18446744073709551615n
 	] satisfies [bigint, bigint, bigint, number | bigint];
-	const args108: Argument[] = [
-		Fmt.arg(args107[0], I64.Display.fmt),
-		Fmt.arg(args107[1], U64.Display.fmt),
-		Fmt.arg(args107[2], I128.Display.fmt),
-		Fmt.arg(args107[3], Usize.Display.fmt)
+	const args110: Argument[] = [
+		Fmt.arg(args109[0], I64.Display.fmt),
+		Fmt.arg(args109[1], U64.Display.fmt),
+		Fmt.arg(args109[2], I128.Display.fmt),
+		Fmt.arg(args109[3], Usize.Display.fmt)
 	] satisfies Argument[];
-	v54 = Fmt.compose([
+	v55 = Fmt.compose([
 		"integer limits = ",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args108, [
+	], args110, [
 		{
 			arg: 0,
 			fill: " ",
@@ -1128,11 +1181,11 @@ export function main(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v54);
-	let v55!: Arguments;
-	const args109: [bigint] = [I64.max(1n, 2n)] satisfies [bigint];
-	const args110: Argument[] = [Fmt.arg(args109[0], I64.Debug.fmt)] satisfies Argument[];
-	v55 = Fmt.compose(["cmp max = ", "\n"], args110, [{
+	print(v55);
+	let v56!: Arguments;
+	const args111: [bigint] = [I64.max(1n, 2n)] satisfies [bigint];
+	const args112: Argument[] = [Fmt.arg(args111[0], I64.Debug.fmt)] satisfies Argument[];
+	v56 = Fmt.compose(["cmp max = ", "\n"], args112, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1143,9 +1196,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v55);
-	let v56!: Arguments;
-	const args111: [bigint] = [Iter.sum(Vec.iter(Vec.made([
+	print(v56);
+	let v57!: Arguments;
+	const args113: [bigint] = [Iter.sum(Vec.iter(Vec.made([
 		1n,
 		2n,
 		3n,
@@ -1159,23 +1212,8 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), I64)] satisfies [bigint];
-	const args112: Argument[] = [Fmt.arg(args111[0], I64.Debug.fmt)] satisfies Argument[];
-	v56 = Fmt.compose(["i64 sum = ", "\n"], args112, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v56);
-	let v57!: Arguments;
-	const args113: [Result<number, ParseIntError>] = [I8.fromStr("-8")] satisfies [Result<number, ParseIntError>];
-	const args114: Argument[] = [Fmt.arg(args113[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v57 = Fmt.compose(["parse i8 = ", "\n"], args114, [{
+	const args114: Argument[] = [Fmt.arg(args113[0], I64.Debug.fmt)] satisfies Argument[];
+	v57 = Fmt.compose(["i64 sum = ", "\n"], args114, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1188,9 +1226,9 @@ export function main(): undefined {
 	}]);
 	print(v57);
 	let v58!: Arguments;
-	const args115: [Result<number, ParseIntError>] = [I16.fromStr("-16")] satisfies [Result<number, ParseIntError>];
-	const args116: Argument[] = [Fmt.arg(args115[0], Result.Debug(I16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v58 = Fmt.compose(["parse i16 = ", "\n"], args116, [{
+	const args115: [Result<number, ParseIntError>] = [I8.fromStr("-8")] satisfies [Result<number, ParseIntError>];
+	const args116: Argument[] = [Fmt.arg(args115[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v58 = Fmt.compose(["parse i8 = ", "\n"], args116, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1203,9 +1241,9 @@ export function main(): undefined {
 	}]);
 	print(v58);
 	let v59!: Arguments;
-	const args117: [Result<number, ParseIntError>] = [I32.fromStr("-32")] satisfies [Result<number, ParseIntError>];
-	const args118: Argument[] = [Fmt.arg(args117[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v59 = Fmt.compose(["parse i32 = ", "\n"], args118, [{
+	const args117: [Result<number, ParseIntError>] = [I16.fromStr("-16")] satisfies [Result<number, ParseIntError>];
+	const args118: Argument[] = [Fmt.arg(args117[0], Result.Debug(I16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v59 = Fmt.compose(["parse i16 = ", "\n"], args118, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1218,9 +1256,9 @@ export function main(): undefined {
 	}]);
 	print(v59);
 	let v60!: Arguments;
-	const args119: [Result<bigint, ParseIntError>] = [I64.fromStr("-64")] satisfies [Result<bigint, ParseIntError>];
-	const args120: Argument[] = [Fmt.arg(args119[0], Result.Debug(I64.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v60 = Fmt.compose(["parse i64 = ", "\n"], args120, [{
+	const args119: [Result<number, ParseIntError>] = [I32.fromStr("-32")] satisfies [Result<number, ParseIntError>];
+	const args120: Argument[] = [Fmt.arg(args119[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v60 = Fmt.compose(["parse i32 = ", "\n"], args120, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1233,9 +1271,9 @@ export function main(): undefined {
 	}]);
 	print(v60);
 	let v61!: Arguments;
-	const args121: [Result<bigint, ParseIntError>] = [I128.fromStr("-128")] satisfies [Result<bigint, ParseIntError>];
-	const args122: Argument[] = [Fmt.arg(args121[0], Result.Debug(I128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v61 = Fmt.compose(["parse i128 = ", "\n"], args122, [{
+	const args121: [Result<bigint, ParseIntError>] = [I64.fromStr("-64")] satisfies [Result<bigint, ParseIntError>];
+	const args122: Argument[] = [Fmt.arg(args121[0], Result.Debug(I64.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v61 = Fmt.compose(["parse i64 = ", "\n"], args122, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1248,9 +1286,9 @@ export function main(): undefined {
 	}]);
 	print(v61);
 	let v62!: Arguments;
-	const args123: [Result<number | bigint, ParseIntError>] = [Isize.fromStr("-99")] satisfies [Result<number | bigint, ParseIntError>];
-	const args124: Argument[] = [Fmt.arg(args123[0], Result.Debug(Isize.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v62 = Fmt.compose(["parse isize = ", "\n"], args124, [{
+	const args123: [Result<bigint, ParseIntError>] = [I128.fromStr("-128")] satisfies [Result<bigint, ParseIntError>];
+	const args124: Argument[] = [Fmt.arg(args123[0], Result.Debug(I128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v62 = Fmt.compose(["parse i128 = ", "\n"], args124, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1263,9 +1301,9 @@ export function main(): undefined {
 	}]);
 	print(v62);
 	let v63!: Arguments;
-	const args125: [Result<number, ParseIntError>] = [U8.fromStr("8")] satisfies [Result<number, ParseIntError>];
-	const args126: Argument[] = [Fmt.arg(args125[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v63 = Fmt.compose(["parse u8 = ", "\n"], args126, [{
+	const args125: [Result<number | bigint, ParseIntError>] = [Isize.fromStr("-99")] satisfies [Result<number | bigint, ParseIntError>];
+	const args126: Argument[] = [Fmt.arg(args125[0], Result.Debug(Isize.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v63 = Fmt.compose(["parse isize = ", "\n"], args126, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1278,9 +1316,9 @@ export function main(): undefined {
 	}]);
 	print(v63);
 	let v64!: Arguments;
-	const args127: [Result<number, ParseIntError>] = [U16.fromStr("16")] satisfies [Result<number, ParseIntError>];
-	const args128: Argument[] = [Fmt.arg(args127[0], Result.Debug(U16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v64 = Fmt.compose(["parse u16 = ", "\n"], args128, [{
+	const args127: [Result<number, ParseIntError>] = [U8.fromStr("8")] satisfies [Result<number, ParseIntError>];
+	const args128: Argument[] = [Fmt.arg(args127[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v64 = Fmt.compose(["parse u8 = ", "\n"], args128, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1293,9 +1331,9 @@ export function main(): undefined {
 	}]);
 	print(v64);
 	let v65!: Arguments;
-	const args129: [Result<number, ParseIntError>] = [U32.fromStr("32")] satisfies [Result<number, ParseIntError>];
-	const args130: Argument[] = [Fmt.arg(args129[0], Result.Debug(U32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v65 = Fmt.compose(["parse u32 = ", "\n"], args130, [{
+	const args129: [Result<number, ParseIntError>] = [U16.fromStr("16")] satisfies [Result<number, ParseIntError>];
+	const args130: Argument[] = [Fmt.arg(args129[0], Result.Debug(U16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v65 = Fmt.compose(["parse u16 = ", "\n"], args130, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1308,9 +1346,9 @@ export function main(): undefined {
 	}]);
 	print(v65);
 	let v66!: Arguments;
-	const args131: [Result<bigint, ParseIntError>] = [U64.fromStr("64")] satisfies [Result<bigint, ParseIntError>];
-	const args132: Argument[] = [Fmt.arg(args131[0], Result.Debug(U64.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v66 = Fmt.compose(["parse u64 = ", "\n"], args132, [{
+	const args131: [Result<number, ParseIntError>] = [U32.fromStr("32")] satisfies [Result<number, ParseIntError>];
+	const args132: Argument[] = [Fmt.arg(args131[0], Result.Debug(U32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v66 = Fmt.compose(["parse u32 = ", "\n"], args132, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1323,9 +1361,9 @@ export function main(): undefined {
 	}]);
 	print(v66);
 	let v67!: Arguments;
-	const args133: [Result<bigint, ParseIntError>] = [U128.fromStr("128")] satisfies [Result<bigint, ParseIntError>];
-	const args134: Argument[] = [Fmt.arg(args133[0], Result.Debug(U128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v67 = Fmt.compose(["parse u128 = ", "\n"], args134, [{
+	const args133: [Result<bigint, ParseIntError>] = [U64.fromStr("64")] satisfies [Result<bigint, ParseIntError>];
+	const args134: Argument[] = [Fmt.arg(args133[0], Result.Debug(U64.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v67 = Fmt.compose(["parse u64 = ", "\n"], args134, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1338,9 +1376,9 @@ export function main(): undefined {
 	}]);
 	print(v67);
 	let v68!: Arguments;
-	const args135: [Result<number | bigint, ParseIntError>] = [Usize.fromStr("99")] satisfies [Result<number | bigint, ParseIntError>];
-	const args136: Argument[] = [Fmt.arg(args135[0], Result.Debug(Usize.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
-	v68 = Fmt.compose(["parse usize = ", "\n"], args136, [{
+	const args135: [Result<bigint, ParseIntError>] = [U128.fromStr("128")] satisfies [Result<bigint, ParseIntError>];
+	const args136: Argument[] = [Fmt.arg(args135[0], Result.Debug(U128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v68 = Fmt.compose(["parse u128 = ", "\n"], args136, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1353,9 +1391,9 @@ export function main(): undefined {
 	}]);
 	print(v68);
 	let v69!: Arguments;
-	const args137: [Result<number, ParseFloatError>] = [F32.fromStr("1.25")] satisfies [Result<number, ParseFloatError>];
-	const args138: Argument[] = [Fmt.arg(args137[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
-	v69 = Fmt.compose(["parse f32 = ", "\n"], args138, [{
+	const args137: [Result<number | bigint, ParseIntError>] = [Usize.fromStr("99")] satisfies [Result<number | bigint, ParseIntError>];
+	const args138: Argument[] = [Fmt.arg(args137[0], Result.Debug(Usize.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
+	v69 = Fmt.compose(["parse usize = ", "\n"], args138, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1368,9 +1406,9 @@ export function main(): undefined {
 	}]);
 	print(v69);
 	let v70!: Arguments;
-	const args139: [Result<number, ParseFloatError>] = [F64.fromStr("-2.5")] satisfies [Result<number, ParseFloatError>];
-	const args140: Argument[] = [Fmt.arg(args139[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
-	v70 = Fmt.compose(["parse f64 = ", "\n"], args140, [{
+	const args139: [Result<number, ParseFloatError>] = [F32.fromStr("1.25")] satisfies [Result<number, ParseFloatError>];
+	const args140: Argument[] = [Fmt.arg(args139[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
+	v70 = Fmt.compose(["parse f32 = ", "\n"], args140, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1382,6 +1420,27 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v70);
+	let v71!: Arguments;
+	const args141: [Result<number, ParseFloatError>] = [F64.fromStr("-2.5")] satisfies [Result<number, ParseFloatError>];
+	const args142: Argument[] = [Fmt.arg(args141[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
+	v71 = Fmt.compose(["parse f64 = ", "\n"], args142, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v71);
 	return;
 }
-Island.registerValue("[crate]:4248", pointedValue);
+Island.registerValue("[crate]:5929", pointedValue);
+const pointed$[crate]_209205: {
+	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+}["call"] = (argument0: number): number => {
+	return kept<number>(argument0);
+};
+Island.registerValue("[crate]:209205", pointed$[crate]_209205);

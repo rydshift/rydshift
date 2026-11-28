@@ -1,0 +1,212 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U16, U32, Usize, Char, Fmt, print, Tuple, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, TypeLambda, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("fixtures/src/associated_generic_defaults.rs", 27, 12);
+export type Triple<
+	Left,
+	Middle,
+	Other
+> = {
+	0: Left;
+	1: Middle;
+	2: Other;
+};
+export function pairLayout<
+	Left,
+	Middle,
+	Other,
+	Value
+>(self: Triple<Left, Middle, Other>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Left) => void, drop1?: (value: Middle) => void, drop2?: (value: Other) => void, drop3?: (value: Value) => void): number | bigint {
+	return Layouts.tuple([layout0, layout1]).size;
+}
+function pairSize<
+	Paired,
+	Tag,
+	Associated0 extends TypeLambda = TypeLambda
+>(dictionary2: {
+	"pairLayout"<Value>(arg0: Paired, required0: SortLayout, caller0?: Location, drop2?: (value: Value) => void): number | bigint;
+}, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
+	return layout0.size;
+}
+function layoutThrough<
+	Paired,
+	Tag,
+	Associated0 extends TypeLambda = TypeLambda
+>(paired: Paired, dictionary2: {
+	"pairLayout"<Value>(arg0: Paired, required0: SortLayout, caller0?: Location, drop2?: (value: Value) => void): number | bigint;
+}, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
+	return dictionary2.pairLayout(paired, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		name: "u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, panicSite0);
+}
+export function main(): undefined {
+	const triple: Triple<number, number, number> = {
+		0: 1,
+		1: 2,
+		2: 3
+	} satisfies Triple<number, number, number>;
+	const pair: [number, string] = [triple[0], "x"] satisfies [number, string];
+	let v!: Arguments;
+	const args: [number, number, number | bigint, number | bigint, number | bigint, [number, string]] = [
+		triple[1],
+		triple[2],
+		pairSize<Triple<number, number, number>, number, impl0_Pair<number, number, number>>(impl0<number, number, number>({
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), {
+			size: 16,
+			align: 8,
+			copy: true,
+			freeze: true,
+			name: "(u8, u64)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		layoutThrough<Triple<number, number, number>, number, impl0_Pair<number, number, number>>(triple, impl0<number, number, number>({
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})),
+		pairLayout<number, number, number, number>(triple, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		pair
+	] satisfies [number, number, number | bigint, number | bigint, number | bigint, [number, string]];
+	const args2: Argument[] = [
+		Fmt.arg(args[5], Tuple.Debug<[number, string]>([U8.Debug, Char.Debug]).fmt),
+		Fmt.arg(args[0], U16.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], Usize.Display.fmt),
+		Fmt.arg(args[3], Usize.Display.fmt),
+		Fmt.arg(args[4], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export interface impl0_Pair<
+	Left,
+	Middle,
+	Other
+> extends TypeLambda {
+	readonly target: [Left, this["arguments"][0]];
+}
+export function impl0<
+	Left,
+	Middle,
+	Other
+>(layout0: SortLayout, drop0?: (value: Left) => void, drop1?: (value: Middle) => void, drop2?: (value: Other) => void): {
+	"pairLayout"<Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: Location, drop2?: (value: Value) => void): number | bigint;
+} {
+	const record = { pairLayout: <Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: Location, drop3?: (value: Value) => void): number | bigint => {
+		return pairLayout(arg0, layout0, required0, drop0, drop1, drop2, drop3);
+	} };
+	return record;
+}

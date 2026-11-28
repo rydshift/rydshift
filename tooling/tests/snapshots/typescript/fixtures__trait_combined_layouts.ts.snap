@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, Fmt, print, Discriminant, Layouts } from "@rydshift/mirror";
-import type { Arguments, Argument, SortLayout, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, TypeLambda, SortLayout, Location } from "@rydshift/mirror";
 export type Holder<T> = {
 	0: T;
 };
@@ -46,6 +46,9 @@ export function main(): undefined {
 	}]);
 	print(v);
 	return;
+}
+export interface impl0_Output<T> extends TypeLambda {
+	readonly target: [T, this["arguments"][0]];
 }
 export function impl0<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 	"combinedLayout"<U>(arg0: Holder<T>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): number | bigint;

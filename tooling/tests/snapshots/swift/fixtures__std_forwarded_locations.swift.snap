@@ -1,0 +1,839 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum std_forwarded_locations {
+        public struct Tracked {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl0: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.std_forwarded_locations.Tracked
+
+            public static func _shim_clone(_ this: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked {
+                return try Self.clone(this, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+
+            public static func clone(_ this: crate.std_forwarded_locations.Tracked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, RydshiftMirror.Location) = (this._0, caller)
+                    let value_1: RydshiftMirror.Str = args.0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_2: RydshiftMirror.Location = args.1
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Location.Display>.fmt(value_2, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" clone at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return crate.std_forwarded_locations.Tracked(this._0)
+            }
+        }
+
+        public enum impl1: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.std_forwarded_locations.Tracked
+
+            public typealias Other = crate.std_forwarded_locations.Tracked
+
+            public static func eq(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+
+            public static func eq(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, RydshiftMirror.Location) = (this._0, caller)
+                    let value_1: RydshiftMirror.Str = args.0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_2: RydshiftMirror.Location = args.1
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Location.Display>.fmt(value_2, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" eq at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: caller)
+            }
+        }
+
+        public enum impl3: RydshiftMirror.PartialOrdWitness {
+            public typealias Value = crate.std_forwarded_locations.Tracked
+
+            public typealias Other = crate.std_forwarded_locations.Tracked
+
+            public static func partialCmp(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return try Self.partialCmp(this, other, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (33 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+
+            public static func partialCmp(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.Str, RydshiftMirror.Location) = (this._0, caller)
+                    let value_1: RydshiftMirror.Str = args.0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_2: RydshiftMirror.Location = args.1
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Location.Display>.fmt(value_2, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" partial_cmp at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return Swift.Optional<RydshiftMirror.Ordering>.`some`(try crate.std_forwarded_locations.impl4.cmp(this, other))
+            }
+        }
+
+        public enum impl4: RydshiftMirror.OrdWitness {
+            public typealias Value = crate.std_forwarded_locations.Tracked
+
+            public typealias Comparing = crate.std_forwarded_locations.impl3
+
+            public static func cmp(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering {
+                return try RydshiftMirror.Str.Ord.cmp(this._0, other._0)
+            }
+        }
+
+        public struct Values {
+            public init() {
+            }
+        }
+
+        public enum impl5: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.std_forwarded_locations.Values
+
+            public static func _shim_clone(_ this: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Values {
+                return try Self.clone(this, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (49 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+
+            public static func clone(_ this: crate.std_forwarded_locations.Values, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Values {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Location> = RydshiftMirror.Tuple1(caller)
+                    let value_1: RydshiftMirror.Location = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Unspecialized<RydshiftMirror.Location.Display>.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("iterator clone at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return crate.std_forwarded_locations.Values()
+            }
+        }
+
+        public enum impl6: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.std_forwarded_locations.Values
+
+            public typealias Item = crate.std_forwarded_locations.Tracked
+
+            public static func _dropItem(_ dropped: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func _dropValue(_ dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.std_forwarded_locations.Values>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> {
+                return try Self.next(&this.value)
+            }
+
+            public static func next(_ this: inout crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> {
+                return Swift.Optional<crate.std_forwarded_locations.Tracked>.none
+            }
+        }
+
+        public enum impl7: RydshiftMirror.DoubleEndedIteratorWitness {
+            public typealias Value = crate.std_forwarded_locations.Values
+
+            public typealias Bound0 = crate.std_forwarded_locations.impl6
+
+            public static func nextBack(_ this: RydshiftMirror.MutRef<crate.std_forwarded_locations.Values>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> {
+                return try Self.nextBack(&this.value)
+            }
+
+            public static func nextBack(_ this: inout crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> {
+                return Swift.Optional<crate.std_forwarded_locations.Tracked>.none
+            }
+        }
+
+        public static func wrapper_sites() throws(RydshiftMirror.Panic) -> () {
+            let temporary: RydshiftMirror.Box<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Box<crate.std_forwarded_locations.Tracked>(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("box")))
+            _ = try RydshiftMirror.Box<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>.clone(temporary, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (70 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            _ = try RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.PartialOrd<crate.std_forwarded_locations.impl3, crate.std_forwarded_locations.impl3>.partialCmp(RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result ok"))), RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result ok"))), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (72 as Swift.UInt32), column: (62 as Swift.UInt32)))
+            _ = try RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.PartialOrd<crate.std_forwarded_locations.impl3, crate.std_forwarded_locations.impl3>.partialCmp(RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.err(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result err"))), RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.err(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result err"))), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (74 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            let temporary_1: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("vec clone"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+            _ = try RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>.clone(temporary_1, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (75 as Swift.UInt32), column: (46 as Swift.UInt32)))
+            let boxed_slice: RydshiftMirror.Box<Swift.ArraySlice<crate.std_forwarded_locations.Tracked>> = RydshiftMirror.Box<Swift.ArraySlice<crate.std_forwarded_locations.Tracked>>(RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("slice clone"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).elements[...])
+            _ = try RydshiftMirror.Box<Swift.ArraySlice<crate.std_forwarded_locations.Tracked>>.SliceClone<crate.std_forwarded_locations.impl0>.clone(boxed_slice, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (77 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            let temporary_2: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("slice eq"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+            let value: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = temporary_2
+            let temporary_3: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("slice eq"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+            _ = try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>.PartialEq<RydshiftMirror.EqPartialEq<crate.std_forwarded_locations.impl1>>>.eq(value, temporary_3, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (78 as Swift.UInt32), column: (18 as Swift.UInt32)))
+            let set: RydshiftMirror.BTreeSet<crate.std_forwarded_locations.Tracked> = RydshiftMirror.BTreeSet<crate.std_forwarded_locations.Tracked>.new(crate.std_forwarded_locations.impl4.self)
+            let query: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("btree set"))
+            let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked = { (ignored: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked in
+                return crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("btree set"))
+            }
+            _ = try set.getOrInsertWith(query, called_closure_0, RydshiftMirror.EqPartialEq<crate.std_forwarded_locations.impl1>.self)
+            return
+        }
+
+        public static func owned_iterator_sites() throws(RydshiftMirror.Panic) -> () {
+            let _vector: RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>
+            var temporary: Swift.Optional<RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>> = nil
+            do throws(RydshiftMirror.Panic) {
+                temporary = .`some`(RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("vec into iter"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential))
+                _vector = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.VecCloneEach<crate.std_forwarded_locations.impl0>.clone(temporary!, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (85 as Swift.UInt32), column: (62 as Swift.UInt32)))
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try dropped.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+            var live__vector: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                if case .`some`(let dropped) = temporary {
+                    temporary = nil
+                    try dropped.drop()
+                }
+                let _array: RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>
+                var temporary_1: Swift.Optional<RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    temporary_1 = .`some`(RydshiftMirror.Elements([crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("array into iter"))], .sequential))
+                    _array = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.ArrayCloneEach<crate.std_forwarded_locations.impl0>.clone(temporary_1!, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (86 as Swift.UInt32), column: (59 as Swift.UInt32)))
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = temporary_1 {
+                            temporary_1 = nil
+                            try dropped_1.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+                var live__array: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    if case .`some`(let dropped_1) = temporary_1 {
+                        temporary_1 = nil
+                        try dropped_1.drop()
+                    }
+                    let _option: RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.OptionCloneEach<crate.std_forwarded_locations.impl0>.clone(RydshiftMirror.Elements(optional: Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("option into iter")))), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (87 as Swift.UInt32), column: (65 as Swift.UInt32)))
+                    var live__option: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let _result: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.OptionCloneEach<crate.std_forwarded_locations.impl0>>.clone(RydshiftMirror.Elements(optional: RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, ()>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result into iter"))).ok()), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (90 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                        var live__result: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            if RydshiftMirror.Live.holds(live__result) {
+                                live__result = false
+                                try _result.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live__option) {
+                                live__option = false
+                                try _option.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live__array) {
+                                live__array = false
+                                try _array.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live__vector) {
+                                live__vector = false
+                                try _vector.drop()
+                            }
+                            return
+                        } catch let panic_2 {
+                            let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live__result) {
+                                    try _result.drop()
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_2)
+                            throw panic_2
+                        }
+                    } catch let panic_3 {
+                        let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live__option) {
+                                try _option.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_3)
+                        throw panic_3
+                    }
+                } catch let panic_4 {
+                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live__array) {
+                            try _array.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_4)
+                    throw panic_4
+                }
+            } catch let panic_5 {
+                let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__vector) {
+                        try _vector.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_5, called_closure_5)
+                throw panic_5
+            }
+        }
+
+        public static func adapter_sites() throws(RydshiftMirror.Panic) -> () {
+            let value_2: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+            var value: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>
+            let capture: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("map closure"))
+            func make(_ taken: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> {
+                let capture_1: crate.std_forwarded_locations.Tracked = taken
+                let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked = { (value_1: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked in
+                    _ = capture_1
+                    return value_1
+                }
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> in
+                    let cloned: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                    return make(cloned)
+                }
+                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> in
+                    return make(capture_1)
+                }
+                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+            }
+            value = make(capture)
+            let called_closure_0: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+            }
+            let mapped: RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_2, called_closure_0).map(value)
+            var live_mapped: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let _mapped: RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = try RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(mapped, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (101 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                var live__mapped: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value_4: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+                    var value_3: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool>
+                    let capture_2: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("filter closure"))
+                    func make_1(_ taken_1: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> {
+                        let capture_3: crate.std_forwarded_locations.Tracked = taken_1
+                        let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool = { (ignored: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            _ = capture_3
+                            return true
+                        }
+                        let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                            let cloned_1: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_3, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                            return make_1(cloned_1)
+                        }
+                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                            return make_1(capture_3)
+                        }
+                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                    }
+                    value_3 = make_1(capture_2)
+                    let called_closure_1: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+                    }
+                    let filtered: RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_4, called_closure_1).filter(value_3)
+                    var live_filtered: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        let _filtered: RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(filtered, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (109 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                        var live__filtered: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            let value_7: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+                            var value_5: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>>
+                            let capture_4: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("filter map closure"))
+                            func make_2(_ taken_2: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> {
+                                let capture_5: crate.std_forwarded_locations.Tracked = taken_2
+                                let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> = { (value_6: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> in
+                                    _ = capture_5
+                                    return Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(value_6)
+                                }
+                                let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                    let cloned_2: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_5, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                    return make_2(cloned_2)
+                                }
+                                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                    return make_2(capture_5)
+                                }
+                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                            }
+                            value_5 = make_2(capture_4)
+                            let called_closure_2: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+                            }
+                            let filtered_map: RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_7, called_closure_2).filterMap(value_5)
+                            var live_filtered_map: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                let _filtered_map: RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = try RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(filtered_map, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (117 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                                var live__filtered_map: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    let value_9: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+                                    var value_8: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool>
+                                    let capture_6: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("take while closure"))
+                                    func make_3(_ taken_3: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> {
+                                        let capture_7: crate.std_forwarded_locations.Tracked = taken_3
+                                        let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool = { (ignored_1: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                            _ = capture_7
+                                            return true
+                                        }
+                                        let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                                            let cloned_3: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_7, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                            return make_3(cloned_3)
+                                        }
+                                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                                            return make_3(capture_7)
+                                        }
+                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                    }
+                                    value_8 = make_3(capture_6)
+                                    let called_closure_3: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+                                    }
+                                    let taken_4: RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_9, called_closure_3).takeWhile(value_8)
+                                    var live_taken_4: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        let _taken: RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(taken_4, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (125 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                        var live__taken: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            let value_11: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+                                            var value_10: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool>
+                                            let capture_8: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("skip while closure"))
+                                            func make_4(_ taken_5: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> {
+                                                let capture_9: crate.std_forwarded_locations.Tracked = taken_5
+                                                let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool = { (ignored_2: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                                    _ = capture_9
+                                                    return true
+                                                }
+                                                let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                                                    let cloned_4: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_9, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                                    return make_4(cloned_4)
+                                                }
+                                                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                                                    return make_4(capture_9)
+                                                }
+                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                            }
+                                            value_10 = make_4(capture_8)
+                                            let called_closure_4: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+                                            }
+                                            let skipped: RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_11, called_closure_4).skipWhile(value_10)
+                                            var live_skipped: Swift.Bool = true
+                                            do throws(RydshiftMirror.Panic) {
+                                                let _skipped: RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(skipped, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (133 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                                var live__skipped: Swift.Bool = true
+                                                do throws(RydshiftMirror.Panic) {
+                                                    let value_14: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+                                                    var value_12: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>>
+                                                    let capture_10: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("map while closure"))
+                                                    func make_5(_ taken_6: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> {
+                                                        let capture_11: crate.std_forwarded_locations.Tracked = taken_6
+                                                        let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> = { (value_13: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> in
+                                                            _ = capture_11
+                                                            return Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(value_13)
+                                                        }
+                                                        let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                            let cloned_5: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_11, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                                            return make_5(cloned_5)
+                                                        }
+                                                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                            return make_5(capture_11)
+                                                        }
+                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                    }
+                                                    value_12 = make_5(capture_10)
+                                                    let called_closure_5: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+                                                    }
+                                                    let mapped_while: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_14, called_closure_5).mapWhile(value_12)
+                                                    var live_mapped_while: Swift.Bool = true
+                                                    do throws(RydshiftMirror.Panic) {
+                                                        let _mapped_while: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.MapWhileIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>>.clone(mapped_while, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (141 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                                                        var live__mapped_while: Swift.Bool = true
+                                                        do throws(RydshiftMirror.Panic) {
+                                                            let value_17: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+                                                            let value_18: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("scan state"))
+                                                            var value_15: RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>>
+                                                            let capture_12: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("scan closure"))
+                                                            func make_6(_ taken_7: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> {
+                                                                let capture_13: crate.std_forwarded_locations.Tracked = taken_7
+                                                                let called_closure_0: (RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> = { (ignored_3: RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, value_16: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> in
+                                                                    _ = capture_13
+                                                                    return Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(value_16)
+                                                                }
+                                                                let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                    let cloned_6: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_13, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                                                    return make_6(cloned_6)
+                                                                }
+                                                                let called_closure_2: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                    return make_6(capture_13)
+                                                                }
+                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                            }
+                                                            value_15 = make_6(capture_12)
+                                                            let called_closure_6: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+                                                            }
+                                                            let scanned: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_17, called_closure_6).scan(value_18, value_15)
+                                                            var live_scanned: Swift.Bool = true
+                                                            do throws(RydshiftMirror.Panic) {
+                                                                let _scanned: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.ScanIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>, crate.std_forwarded_locations.impl0>>.clone(scanned, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (149 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                                                var live__scanned: Swift.Bool = true
+                                                                do throws(RydshiftMirror.Panic) {
+                                                                    let value_20: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
+                                                                    var value_19: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()>
+                                                                    let capture_14: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("inspect closure"))
+                                                                    func make_7(_ taken_8: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> {
+                                                                        let capture_15: crate.std_forwarded_locations.Tracked = taken_8
+                                                                        let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> () = { (ignored_4: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> () in
+                                                                            _ = capture_15
+                                                                            return
+                                                                        }
+                                                                        let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> in
+                                                                            let cloned_7: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_15, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                                                            return make_7(cloned_7)
+                                                                        }
+                                                                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> in
+                                                                            return make_7(capture_15)
+                                                                        }
+                                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                    }
+                                                                    value_19 = make_7(capture_14)
+                                                                    let called_closure_7: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
+                                                                    }
+                                                                    let inspected: RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_20, called_closure_7).inspect(value_19)
+                                                                    var live_inspected: Swift.Bool = true
+                                                                    do throws(RydshiftMirror.Panic) {
+                                                                        let _inspected: RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(inspected, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (156 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                                                                        var live__inspected: Swift.Bool = true
+                                                                        do throws(RydshiftMirror.Panic) {
+                                                                            let value_22: Swift.Optional<crate.std_forwarded_locations.Tracked> = Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("successors value")))
+                                                                            var value_21: RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>>
+                                                                            let capture_16: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("successors closure"))
+                                                                            func make_8(_ taken_9: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> {
+                                                                                let capture_17: crate.std_forwarded_locations.Tracked = taken_9
+                                                                                let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> = { (ignored_5: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> in
+                                                                                    _ = capture_17
+                                                                                    return Swift.Optional<crate.std_forwarded_locations.Tracked>.none
+                                                                                }
+                                                                                let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                                    let cloned_8: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_17, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                                                                    return make_8(cloned_8)
+                                                                                }
+                                                                                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                                    return make_8(capture_17)
+                                                                                }
+                                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                            }
+                                                                            value_21 = make_8(capture_16)
+                                                                            let successors: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Successors<crate.std_forwarded_locations.Tracked>(value_22, value_21)
+                                                                            var live_successors: Swift.Bool = true
+                                                                            do throws(RydshiftMirror.Panic) {
+                                                                                let _successors: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.Successors<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>>.clone(successors, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (164 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                                                                                var live__successors: Swift.Bool = true
+                                                                                do throws(RydshiftMirror.Panic) {
+                                                                                    var value_23: RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>>
+                                                                                    let capture_18: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("from fn closure"))
+                                                                                    func make_9(_ taken_10: crate.std_forwarded_locations.Tracked) -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> {
+                                                                                        let capture_19: crate.std_forwarded_locations.Tracked = taken_10
+                                                                                        let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_forwarded_locations.Tracked> in
+                                                                                            _ = capture_19
+                                                                                            return Swift.Optional<crate.std_forwarded_locations.Tracked>.none
+                                                                                        }
+                                                                                        let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                                            let cloned_9: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_19, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                                                                                            return make_9(cloned_9)
+                                                                                        }
+                                                                                        let called_closure_2: () -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                                            return make_9(capture_19)
+                                                                                        }
+                                                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                                    }
+                                                                                    value_23 = make_9(capture_18)
+                                                                                    let from_fn: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.FromFn<crate.std_forwarded_locations.Tracked>(value_23)
+                                                                                    var live_from_fn: Swift.Bool = true
+                                                                                    do throws(RydshiftMirror.Panic) {
+                                                                                        let _from_fn: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.FromFn<crate.std_forwarded_locations.Tracked>.Clone>.clone(from_fn, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (172 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                                                                        var live__from_fn: Swift.Bool = true
+                                                                                        do throws(RydshiftMirror.Panic) {
+                                                                                            if RydshiftMirror.Live.holds(live__from_fn) {
+                                                                                                live__from_fn = false
+                                                                                                try _from_fn.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_from_fn) {
+                                                                                                live_from_fn = false
+                                                                                                try from_fn.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__successors) {
+                                                                                                live__successors = false
+                                                                                                try _successors.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_successors) {
+                                                                                                live_successors = false
+                                                                                                try successors.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__inspected) {
+                                                                                                live__inspected = false
+                                                                                                try _inspected.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_inspected) {
+                                                                                                live_inspected = false
+                                                                                                try inspected.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__scanned) {
+                                                                                                live__scanned = false
+                                                                                                try _scanned.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_scanned) {
+                                                                                                live_scanned = false
+                                                                                                try scanned.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__mapped_while) {
+                                                                                                live__mapped_while = false
+                                                                                                try _mapped_while.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_mapped_while) {
+                                                                                                live_mapped_while = false
+                                                                                                try mapped_while.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__skipped) {
+                                                                                                live__skipped = false
+                                                                                                try _skipped.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_skipped) {
+                                                                                                live_skipped = false
+                                                                                                try skipped.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__taken) {
+                                                                                                live__taken = false
+                                                                                                try _taken.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_taken_4) {
+                                                                                                live_taken_4 = false
+                                                                                                try taken_4.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__filtered_map) {
+                                                                                                live__filtered_map = false
+                                                                                                try _filtered_map.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_filtered_map) {
+                                                                                                live_filtered_map = false
+                                                                                                try filtered_map.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__filtered) {
+                                                                                                live__filtered = false
+                                                                                                try _filtered.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_filtered) {
+                                                                                                live_filtered = false
+                                                                                                try filtered.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live__mapped) {
+                                                                                                live__mapped = false
+                                                                                                try _mapped.drop()
+                                                                                            }
+                                                                                            if RydshiftMirror.Live.holds(live_mapped) {
+                                                                                                live_mapped = false
+                                                                                                try mapped.drop()
+                                                                                            }
+                                                                                            return
+                                                                                        } catch let panic {
+                                                                                            let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                                if RydshiftMirror.Live.holds(live__from_fn) {
+                                                                                                    try _from_fn.drop()
+                                                                                                }
+                                                                                            }
+                                                                                            RydshiftMirror.Panics.unwinding(panic, called_closure_8)
+                                                                                            throw panic
+                                                                                        }
+                                                                                    } catch let panic_1 {
+                                                                                        let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                            if RydshiftMirror.Live.holds(live_from_fn) {
+                                                                                                try from_fn.drop()
+                                                                                            }
+                                                                                        }
+                                                                                        RydshiftMirror.Panics.unwinding(panic_1, called_closure_9)
+                                                                                        throw panic_1
+                                                                                    }
+                                                                                } catch let panic_2 {
+                                                                                    let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                        if RydshiftMirror.Live.holds(live__successors) {
+                                                                                            try _successors.drop()
+                                                                                        }
+                                                                                    }
+                                                                                    RydshiftMirror.Panics.unwinding(panic_2, called_closure_10)
+                                                                                    throw panic_2
+                                                                                }
+                                                                            } catch let panic_3 {
+                                                                                let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                    if RydshiftMirror.Live.holds(live_successors) {
+                                                                                        try successors.drop()
+                                                                                    }
+                                                                                }
+                                                                                RydshiftMirror.Panics.unwinding(panic_3, called_closure_11)
+                                                                                throw panic_3
+                                                                            }
+                                                                        } catch let panic_4 {
+                                                                            let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                                if RydshiftMirror.Live.holds(live__inspected) {
+                                                                                    try _inspected.drop()
+                                                                                }
+                                                                            }
+                                                                            RydshiftMirror.Panics.unwinding(panic_4, called_closure_12)
+                                                                            throw panic_4
+                                                                        }
+                                                                    } catch let panic_5 {
+                                                                        let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                            if RydshiftMirror.Live.holds(live_inspected) {
+                                                                                try inspected.drop()
+                                                                            }
+                                                                        }
+                                                                        RydshiftMirror.Panics.unwinding(panic_5, called_closure_13)
+                                                                        throw panic_5
+                                                                    }
+                                                                } catch let panic_6 {
+                                                                    let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                        if RydshiftMirror.Live.holds(live__scanned) {
+                                                                            try _scanned.drop()
+                                                                        }
+                                                                    }
+                                                                    RydshiftMirror.Panics.unwinding(panic_6, called_closure_14)
+                                                                    throw panic_6
+                                                                }
+                                                            } catch let panic_7 {
+                                                                let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                    if RydshiftMirror.Live.holds(live_scanned) {
+                                                                        try scanned.drop()
+                                                                    }
+                                                                }
+                                                                RydshiftMirror.Panics.unwinding(panic_7, called_closure_15)
+                                                                throw panic_7
+                                                            }
+                                                        } catch let panic_8 {
+                                                            let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                if RydshiftMirror.Live.holds(live__mapped_while) {
+                                                                    try _mapped_while.drop()
+                                                                }
+                                                            }
+                                                            RydshiftMirror.Panics.unwinding(panic_8, called_closure_16)
+                                                            throw panic_8
+                                                        }
+                                                    } catch let panic_9 {
+                                                        let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                            if RydshiftMirror.Live.holds(live_mapped_while) {
+                                                                try mapped_while.drop()
+                                                            }
+                                                        }
+                                                        RydshiftMirror.Panics.unwinding(panic_9, called_closure_17)
+                                                        throw panic_9
+                                                    }
+                                                } catch let panic_10 {
+                                                    let called_closure_18: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                        if RydshiftMirror.Live.holds(live__skipped) {
+                                                            try _skipped.drop()
+                                                        }
+                                                    }
+                                                    RydshiftMirror.Panics.unwinding(panic_10, called_closure_18)
+                                                    throw panic_10
+                                                }
+                                            } catch let panic_11 {
+                                                let called_closure_19: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                    if RydshiftMirror.Live.holds(live_skipped) {
+                                                        try skipped.drop()
+                                                    }
+                                                }
+                                                RydshiftMirror.Panics.unwinding(panic_11, called_closure_19)
+                                                throw panic_11
+                                            }
+                                        } catch let panic_12 {
+                                            let called_closure_20: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live__taken) {
+                                                    try _taken.drop()
+                                                }
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_12, called_closure_20)
+                                            throw panic_12
+                                        }
+                                    } catch let panic_13 {
+                                        let called_closure_21: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_taken_4) {
+                                                try taken_4.drop()
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_13, called_closure_21)
+                                        throw panic_13
+                                    }
+                                } catch let panic_14 {
+                                    let called_closure_22: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live__filtered_map) {
+                                            try _filtered_map.drop()
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_14, called_closure_22)
+                                    throw panic_14
+                                }
+                            } catch let panic_15 {
+                                let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_filtered_map) {
+                                        try filtered_map.drop()
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_15, called_closure_23)
+                                throw panic_15
+                            }
+                        } catch let panic_16 {
+                            let called_closure_24: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live__filtered) {
+                                    try _filtered.drop()
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_16, called_closure_24)
+                            throw panic_16
+                        }
+                    } catch let panic_17 {
+                        let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_filtered) {
+                                try filtered.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_17, called_closure_25)
+                        throw panic_17
+                    }
+                } catch let panic_18 {
+                    let called_closure_26: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live__mapped) {
+                            try _mapped.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_18, called_closure_26)
+                    throw panic_18
+                }
+            } catch let panic_19 {
+                let called_closure_27: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_mapped) {
+                        try mapped.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_19, called_closure_27)
+                throw panic_19
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.std_forwarded_locations.wrapper_sites()
+            try crate.std_forwarded_locations.owned_iterator_sites()
+            try crate.std_forwarded_locations.adapter_sites()
+            return
+        }
+    }
+}

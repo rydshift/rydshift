@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, Cmp, some, ok, err, Option, Result, Unit, ref, RefRecord, deref, RefCell, Discriminant, HashMap, BTreeMap, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, some, ok, err, Option, Result, Unit, ref, RefRecord, deref, RefCell, Discriminant, HashMap, BTreeMap, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromCharError, Formatter, FmtError, RandomState, Peekable, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("fixtures/src/std_sources.rs", 31, 5);
 const panicSite1 = Location.at("fixtures/src/std_sources.rs", 42, 9);
@@ -57,7 +57,7 @@ function cloneInto<T>(target: T | Ref<T>, source: T, dictionary1: {
 }
 function integerFromChar<
 	T,
-	Associated0
+	Associated0 = unknown
 >(value: string, dictionary1: {
 	readonly tryFrom: (value: string, at?: Location) => Result<T, Associated0>;
 }, drop0?: (value: T) => void): Result<T, Associated0> {
@@ -91,7 +91,7 @@ export function main(): undefined {
 	let count: number = 0;
 	const generated: number[] = Iter.collectVec(Iter.fromFn((): Option<number> => {
 		count = I32.add(count, 1, panicSite1);
-		return Cmp.lt(I32.PartialOrd, count, 4) ? some(I32.Mul.mul(count, count, panicSite2)) : null;
+		return count < 4 ? some(I32.mul(count, count, panicSite2)) : null;
 	}), void 0, {
 		size: 4,
 		align: 4,
@@ -221,7 +221,7 @@ export function main(): undefined {
 	loop: while (true) {
 		let value2!: number;
 		let patternValue: Option<number> = Iter.nextIf(peekable, (value3: number): boolean => {
-			return Cmp.lt(I32.PartialOrd, value3, 5);
+			return value3 < 5;
 		});
 		if (true && patternValue !== null && (value2 = patternValue, true)) {
 			Vec.push(small, value2);
@@ -293,7 +293,7 @@ export function main(): undefined {
 		3,
 		4
 	] satisfies number[]), (value4: number): Result<undefined, number> => {
-		if (Cmp.lt(I32.PartialOrd, value4, 3)) {
+		if (value4 < 3) {
 			return ok(void 0);
 		} else {
 			return err(value4);

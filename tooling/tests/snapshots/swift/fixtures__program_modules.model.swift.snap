@@ -53,7 +53,7 @@ extension crate.program_modules {
             public typealias Value = crate.program_modules.model.Level
 
             public static func fmt(_ this: crate.program_modules.model.Level, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
-                let value_2 = f
+                let value_2: RydshiftMirror.Formatter = f
                 var value: RydshiftMirror.Str
                 let value_1: crate.program_modules.model.Level = this
                 block: do {
@@ -87,6 +87,14 @@ extension crate.program_modules {
         public enum impl2: RydshiftMirror.CloneWitness {
             public typealias Value = crate.program_modules.model.Level
 
+            public static func clone(_ this: crate.program_modules.model.Level, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.program_modules.model.Level {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.program_modules.model.Level) throws(RydshiftMirror.Panic) -> crate.program_modules.model.Level {
+                return try Self.clone(this)
+            }
+
             public static func clone(_ this: crate.program_modules.model.Level, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.program_modules.model.Level {
                 return try Self.clone(this)
             }
@@ -98,6 +106,19 @@ extension crate.program_modules {
 
         public enum impl3: RydshiftMirror.CopyWitness {
             public typealias Value = crate.program_modules.model.Level
+
+            public static func copy(_ value: crate.program_modules.model.Level) -> crate.program_modules.model.Level {
+                let copied0: crate.program_modules.model.Level
+                switch value._variant {
+                    case 0:
+                        copied0 = crate.program_modules.model.Level.Low
+                    case 1:
+                        copied0 = crate.program_modules.model.Level.Medium
+                    default:
+                        copied0 = crate.program_modules.model.Level.High
+                }
+                return copied0
+            }
         }
 
         public protocol Summary {
@@ -129,13 +150,16 @@ extension crate.program_modules {
                 let value: RydshiftMirror.RustString = this.name
                 let value_1: Swift.Int32 = this.value
                 let value_2: crate.program_modules.model.Level = this.level
-                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Reading"), [(RydshiftMirror.Str("name"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Debug.fmt(value, formatter)
-                })), (RydshiftMirror.Str("value"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_1, formatter_1)
-                })), (RydshiftMirror.Str("level"), RydshiftMirror.DynDebug({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                }
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.program_modules.model.impl0.fmt(value_2, formatter_2)
-                }))])
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Reading"), [(RydshiftMirror.Str("name"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("value"), RydshiftMirror.DynDebug(called_closure_1)), (RydshiftMirror.Str("level"), RydshiftMirror.DynDebug(called_closure_2))])
             }
         }
 

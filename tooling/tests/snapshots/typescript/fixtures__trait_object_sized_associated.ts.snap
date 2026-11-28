@@ -19,6 +19,7 @@ function read(value2: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	const dyn: Dyn<{
 		"value"(arg0: unknown): number;
@@ -29,6 +30,7 @@ function read(value2: Dyn<{
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value2);
 	return dyn.vtable.value(dyn.data);
 }

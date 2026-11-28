@@ -35,8 +35,8 @@ function shown<T>(value: T, dictionary1: {
 }
 function extendedBy<
 	I,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(text: RustString, items: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {

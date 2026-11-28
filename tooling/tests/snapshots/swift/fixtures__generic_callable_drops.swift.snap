@@ -1,0 +1,481 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum generic_callable_drops {
+        public struct Loud {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.generic_callable_drops.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.generic_callable_drops.Loud
+
+            public static func drop(_ this: inout crate.generic_callable_drops.Loud) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Holder {
+            public var _0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>
+
+            public init(_ _0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try value._0.drop()
+            }
+        }
+
+        public struct DroppingHolder {
+            public var _0: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>>
+
+            public init(_ _0: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>>) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                do throws(RydshiftMirror.Panic) {
+                    try crate.generic_callable_drops.impl2.drop(&place)
+                } catch let dropping {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let payload) = place._0 {
+                            try payload.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                    throw dropping
+                }
+                if case .`some`(let payload) = place._0 {
+                    try payload.drop()
+                }
+            }
+        }
+
+        public enum impl2 {
+            public typealias Value = crate.generic_callable_drops.DroppingHolder
+
+            public static func drop(_ this_place: inout crate.generic_callable_drops.DroppingHolder) throws(RydshiftMirror.Panic) -> () {
+                var this_held: crate.generic_callable_drops.DroppingHolder = this_place
+                defer {
+                    this_place = this_held
+                }
+                let called_closure_0: () -> crate.generic_callable_drops.DroppingHolder = { () -> crate.generic_callable_drops.DroppingHolder in
+                    return this_held
+                }
+                let called_closure_1: (crate.generic_callable_drops.DroppingHolder) -> () = { (written: crate.generic_callable_drops.DroppingHolder) -> () in
+                    this_held = written
+                }
+                let this: RydshiftMirror.MutRef<crate.generic_callable_drops.DroppingHolder> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("dropping holder\n")))
+                block: do {
+                    block_1: do {
+                        let value = this
+                        let called_closure_2: () -> Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>> = { () -> Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>> in
+                            return value.value._0
+                        }
+                        let called_closure_3: (Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>>) -> () = { (written_1: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>>) -> () in
+                            value.value._0 = written_1
+                        }
+                        let value_1: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).take()
+                        if !(value_1 != nil) {
+                            break block_1
+                        }
+                        let call: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = value_1!
+                        var live_call: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                live_call = false
+                                let value_2 = call
+                                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    return try value_2.call(RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (27 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                                }
+                                let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try value_2.drop()
+                                }
+                                try RydshiftMirror.Panics.withCleanup(called_closure_4, called_closure_5)
+                            }
+                            if RydshiftMirror.Live.holds(live_call) {
+                                live_call = false
+                                try call.drop()
+                            }
+                            return
+                        } catch let panic {
+                            let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_call) {
+                                    try call.drop()
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic, called_closure_6)
+                            throw panic
+                        }
+                    }
+                    return
+                }
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let loud: crate.generic_callable_drops.Loud = crate.generic_callable_drops.Loud(RydshiftMirror.Str("normal"))
+            var live_loud: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    live_loud = false
+                    let loud_1: crate.generic_callable_drops.Loud = loud
+                    var owned_loud_1: Swift.Bool = true
+                    let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+                        owned_loud_1 = false
+                        let value: crate.generic_callable_drops.Loud = loud_1
+                        try crate.generic_callable_drops.Loud._drop(value)
+                        return
+                    }
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_loud_1) {
+                            owned_loud_1 = false
+                            try crate.generic_callable_drops.Loud._drop(loud_1)
+                        }
+                    }
+                    let value_2 = RydshiftMirror.Owning(value_1, drop: called_closure_0)
+                    let called_closure_1: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                            return try adapted.call()
+                        }
+                    }
+                    try crate.generic_callable_drops.Holder.run(crate.generic_callable_drops.Holder(value_2.adapted(called_closure_1)))
+                }
+                let ignored: crate.generic_callable_drops.Loud = crate.generic_callable_drops.Loud(RydshiftMirror.Str("ignored"))
+                var live_ignored: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        live_ignored = false
+                        let ignored_1: crate.generic_callable_drops.Loud = ignored
+                        var owned_ignored_1: Swift.Bool = true
+                        let value_4 = { () throws(RydshiftMirror.Panic) -> () in
+                            owned_ignored_1 = false
+                            let value_3: crate.generic_callable_drops.Loud = ignored_1
+                            try crate.generic_callable_drops.Loud._drop(value_3)
+                            return
+                        }
+                        let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(owned_ignored_1) {
+                                owned_ignored_1 = false
+                                try crate.generic_callable_drops.Loud._drop(ignored_1)
+                            }
+                        }
+                        let value_5 = RydshiftMirror.Owning(value_4, drop: called_closure_2)
+                        let called_closure_3: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_1: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                            return { (caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                                return try adapted_1.call()
+                            }
+                        }
+                        try crate.generic_callable_drops.Holder.ignore(crate.generic_callable_drops.Holder(value_5.adapted(called_closure_3)))
+                    }
+                    let dropped: crate.generic_callable_drops.Loud = crate.generic_callable_drops.Loud(RydshiftMirror.Str("destructor"))
+                    var live_dropped: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            live_dropped = false
+                            let dropped_1: crate.generic_callable_drops.Loud = dropped
+                            var owned_dropped_1: Swift.Bool = true
+                            let value_7 = { () throws(RydshiftMirror.Panic) -> () in
+                                owned_dropped_1 = false
+                                let value_6: crate.generic_callable_drops.Loud = dropped_1
+                                try crate.generic_callable_drops.Loud._drop(value_6)
+                                return
+                            }
+                            let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(owned_dropped_1) {
+                                    owned_dropped_1 = false
+                                    try crate.generic_callable_drops.Loud._drop(dropped_1)
+                                }
+                            }
+                            let called_closure_5: (RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = { (crossing: RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
+                                let value_8 = crossing
+                                let called_closure_0: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_2: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                                    return { (caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                                        return try adapted_2.call()
+                                    }
+                                }
+                                let crossed: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = value_8.adapted(called_closure_0)
+                                return crossed
+                            }
+                            let value_9: crate.generic_callable_drops.DroppingHolder = crate.generic_callable_drops.DroppingHolder(Swift.Optional<RydshiftMirror.Owning<()>>.`some`(RydshiftMirror.Owning(value_7, drop: called_closure_4)).map(called_closure_5))
+                            try crate.generic_callable_drops.DroppingHolder._drop(value_9)
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("ran\n")))
+                        if RydshiftMirror.Live.holds(live_dropped) {
+                            live_dropped = false
+                            try crate.generic_callable_drops.Loud._drop(dropped)
+                        }
+                        if RydshiftMirror.Live.holds(live_ignored) {
+                            live_ignored = false
+                            try crate.generic_callable_drops.Loud._drop(ignored)
+                        }
+                        if RydshiftMirror.Live.holds(live_loud) {
+                            live_loud = false
+                            try crate.generic_callable_drops.Loud._drop(loud)
+                        }
+                        return
+                    } catch let panic {
+                        let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_dropped) {
+                                try crate.generic_callable_drops.Loud._drop(dropped)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_6)
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_ignored) {
+                            try crate.generic_callable_drops.Loud._drop(ignored)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_7)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_loud) {
+                        try crate.generic_callable_drops.Loud._drop(loud)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_8)
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_generic_callable_drop() throws(RydshiftMirror.Panic) -> () {
+            let loud: crate.generic_callable_drops.Loud = crate.generic_callable_drops.Loud(RydshiftMirror.Str("panic"))
+            var live_loud: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    live_loud = false
+                    let loud_1: crate.generic_callable_drops.Loud = loud
+                    var owned_loud_1: Swift.Bool = true
+                    let value = { () throws(RydshiftMirror.Panic) -> () in
+                        owned_loud_1 = false
+                        let _held: crate.generic_callable_drops.Loud = loud_1
+                        do throws(RydshiftMirror.Panic) {
+                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic callable panic")), at: RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (46 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        } catch let panic {
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try crate.generic_callable_drops.Loud._drop(_held)
+                            }
+                            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                            throw panic
+                        }
+                    }
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_loud_1) {
+                            owned_loud_1 = false
+                            try crate.generic_callable_drops.Loud._drop(loud_1)
+                        }
+                    }
+                    let value_1 = RydshiftMirror.Owning(value, drop: called_closure_0)
+                    let called_closure_1: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                            return try adapted.call()
+                        }
+                    }
+                    try crate.generic_callable_drops.Holder.run(crate.generic_callable_drops.Holder(value_1.adapted(called_closure_1)))
+                }
+                if RydshiftMirror.Live.holds(live_loud) {
+                    live_loud = false
+                    try crate.generic_callable_drops.Loud._drop(loud)
+                }
+                return
+            } catch let panic_1 {
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_loud) {
+                        try crate.generic_callable_drops.Loud._drop(loud)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_2)
+                throw panic_1
+            }
+        }
+
+        public static func panic_case_generic_callable_holder_drop() throws(RydshiftMirror.Panic) -> () {
+            let loud: crate.generic_callable_drops.Loud = crate.generic_callable_drops.Loud(RydshiftMirror.Str("holder panic"))
+            var live_loud: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_loud = false
+                let loud_1: crate.generic_callable_drops.Loud = loud
+                var owned_loud_1: Swift.Bool = true
+                let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+                    owned_loud_1 = false
+                    let value: crate.generic_callable_drops.Loud = loud_1
+                    try crate.generic_callable_drops.Loud._drop(value)
+                    return
+                }
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(owned_loud_1) {
+                        owned_loud_1 = false
+                        try crate.generic_callable_drops.Loud._drop(loud_1)
+                    }
+                }
+                let value_2 = RydshiftMirror.Owning(value_1, drop: called_closure_0)
+                let called_closure_1: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return try adapted.call()
+                    }
+                }
+                let _holder: crate.generic_callable_drops.Holder = crate.generic_callable_drops.Holder(value_2.adapted(called_closure_1))
+                do throws(RydshiftMirror.Panic) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic holder panic")), at: RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                } catch let panic {
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try crate.generic_callable_drops.Holder._drop(_holder)
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_loud) {
+                        try crate.generic_callable_drops.Loud._drop(loud)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                throw panic_1
+            }
+        }
+
+        public static func panic_case_generic_callable_destructor() throws(RydshiftMirror.Panic) -> () {
+            let loud: crate.generic_callable_drops.Loud = crate.generic_callable_drops.Loud(RydshiftMirror.Str("destructor panic"))
+            var live_loud: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_loud = false
+                let loud_1: crate.generic_callable_drops.Loud = loud
+                var owned_loud_1: Swift.Bool = true
+                let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+                    owned_loud_1 = false
+                    let value: crate.generic_callable_drops.Loud = loud_1
+                    try crate.generic_callable_drops.Loud._drop(value)
+                    return
+                }
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(owned_loud_1) {
+                        owned_loud_1 = false
+                        try crate.generic_callable_drops.Loud._drop(loud_1)
+                    }
+                }
+                let called_closure_1: (RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = { (crossing: RydshiftMirror.Owning<()>) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> in
+                    let value_2 = crossing
+                    let called_closure_0: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                            return try adapted.call()
+                        }
+                    }
+                    let crossed: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()> = value_2.adapted(called_closure_0)
+                    return crossed
+                }
+                let _holder: crate.generic_callable_drops.DroppingHolder = crate.generic_callable_drops.DroppingHolder(Swift.Optional<RydshiftMirror.Owning<()>>.`some`(RydshiftMirror.Owning(value_1, drop: called_closure_0)).map(called_closure_1))
+                do throws(RydshiftMirror.Panic) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic destructor panic")), at: RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (60 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                } catch let panic {
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try crate.generic_callable_drops.DroppingHolder._drop(_holder)
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_loud) {
+                        try crate.generic_callable_drops.Loud._drop(loud)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                throw panic_1
+            }
+        }
+    }
+}
+
+extension crate.generic_callable_drops.Holder {
+    public static func run(_ this: crate.generic_callable_drops.Holder) throws(RydshiftMirror.Panic) -> () {
+        var holds_part: Swift.Bool = true
+        var live_this: Swift.Bool = true
+        do throws(RydshiftMirror.Panic) {
+            do {
+                holds_part = false
+                let value = this._0
+                let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, ()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    return { (caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return try adapted.call(caller, trait_caller)
+                    }
+                }
+                let value_1 = value.adapted(called_closure_0)
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    return try value_1.call(RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                }
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    try value_1.drop()
+                }
+                try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2)
+            }
+            if RydshiftMirror.Live.holds(live_this) {
+                live_this = false
+                if RydshiftMirror.Live.holds(holds_part) {
+                    try this._0.drop()
+                }
+            }
+            return
+        } catch let panic {
+            let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                if RydshiftMirror.Live.holds(live_this) {
+                    if RydshiftMirror.Live.holds(holds_part) {
+                        try this._0.drop()
+                    }
+                }
+            }
+            RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+            throw panic
+        }
+    }
+
+    public static func ignore(_ this: crate.generic_callable_drops.Holder) throws(RydshiftMirror.Panic) -> () {
+        var live_this: Swift.Bool = true
+        do throws(RydshiftMirror.Panic) {
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("ignored holder\n")))
+            if RydshiftMirror.Live.holds(live_this) {
+                live_this = false
+                try crate.generic_callable_drops.Holder._drop(this)
+            }
+            return
+        } catch let panic {
+            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                if RydshiftMirror.Live.holds(live_this) {
+                    try crate.generic_callable_drops.Holder._drop(this)
+                }
+            }
+            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+            throw panic
+        }
+    }
+}

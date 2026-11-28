@@ -803,7 +803,7 @@ function consumers(): undefined {
 }
 function show<
 	I,
-	Associated0
+	Associated0 = unknown
 >(label: string, iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;

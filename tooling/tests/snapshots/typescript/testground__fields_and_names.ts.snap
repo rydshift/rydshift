@@ -24,38 +24,25 @@ function dropGlue0<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	}
-}
-function dropGlue2<
-	I,
-	Associated0
->(value: Option<Chain<I, Associated0>>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
-	if (value !== null) {
-		dropGlue1(value, drop0, drop1);
 	}
 }
 function dropGlue1<
 	I,
 	Associated0
->(value: Chain<I, Associated0>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
-	let failure!: unknown;
-	try {
-		if (drop1 !== void 0) {
-			drop1(value.item);
+>(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
-	} catch (error) {
-		failure = continued(failure, error);
-	}
-	try {
-		dropGlue2(value.rest, drop0, drop1);
-	} catch (error2) {
-		failure = continued(failure, error2);
-	}
-	if (failure !== void 0) {
-		throw continueUnwinding(failure);
 	}
 }
 function dropGlue3<
@@ -63,37 +50,75 @@ function dropGlue3<
 	Associated0
 >(value: Option<Chain<I, Associated0>>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
 	if (value !== null) {
-		dropGlue1(value, drop0, drop1);
+		dropGlue2(value, drop0, drop1);
 	}
 }
-function dropGlue4<T>(value: Option<T>, drop0?: (value: T) => void): void {
+function dropGlue2<
+	I,
+	Associated0
+>(value: Chain<I, Associated0>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value.item;
+			if (drop1 !== void 0) {
+				drop1(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue3(value.rest, drop0, drop1);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue4<
+	I,
+	Associated0
+>(value: Option<Chain<I, Associated0>>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+		dropGlue2(value, drop0, drop1);
+	}
+}
+function dropGlue5<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
-function dropGlue5<T>(value: T[], drop0?: (value: T) => void): void {
+function dropGlue6<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue6<
+function dropGlue7<
 	I,
 	T
 >(value: Remembering<I, T>, drop0?: (value: I) => void, drop1?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.inner);
+		{
+			const dropped2 = value.inner;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue4(value.last, drop1);
+		dropGlue5(value.last, drop1);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -114,8 +139,8 @@ type Interleave<
 export function clone<
 	I,
 	J,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(self: Interleave<I, J, Associated0, Associated1>, dictionary2: {
 	readonly clone: (value: I, at?: Location) => I;
 } & {
@@ -184,9 +209,9 @@ export function clone<
 function interleave<
 	I,
 	J,
-	Associated0,
-	Associated1,
-	Associated2
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown
 >(left: I, right: J, dictionary2: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -343,7 +368,7 @@ function interleave<
 export function next<
 	I,
 	J,
-	Associated0
+	Associated0 = unknown
 >(self: Interleave<I, J, Associated0, Associated0>, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -470,7 +495,7 @@ type Remembering<
 const Remembering = {
 	make: function<
 		I,
-		Associated0
+		Associated0 = unknown
 	>(inner: I, dictionary1: {
 		readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 		readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -530,7 +555,7 @@ const Remembering = {
 	},
 	lastGiven: function<
 		I,
-		Associated0
+		Associated0 = unknown
 	>(self: Remembering<I, Associated0>, dictionary1: {
 		readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 		readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -562,7 +587,7 @@ const Remembering = {
 };
 export function fmt<
 	I,
-	Associated0
+	Associated0 = unknown
 >(self: Remembering<I, Associated0>, f: Formatter, dictionary1: {
 	"fmt"(value: I, formatter: Formatter): unknown;
 } & {
@@ -609,7 +634,7 @@ export function fmt<
 }
 export function next2<
 	I,
-	Associated0
+	Associated0 = unknown
 >(self: Remembering<I, Associated0>, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -648,7 +673,7 @@ export function next2<
 			const value: Option<Associated0> = some(dictionary2.clone(item, panicSite2));
 			const old: Option<Associated0> = self.last;
 			self.last = value;
-			dropGlue0(old, dictionary1.Item_drop);
+			dropGlue1(old, dictionary1.Item_drop);
 			self.taken = Usize.add(self.taken, 1, panicSite3);
 			live = false;
 			return some(item);
@@ -700,7 +725,7 @@ type Slot<
 };
 export function fmt3<
 	I,
-	Associated0
+	Associated0 = unknown
 >(self: Slot<I, Associated0>, f: Formatter, dictionary1: {
 	"fmt"(value: I, formatter: Formatter): unknown;
 } & {
@@ -745,7 +770,7 @@ export function fmt3<
 }
 function firstSlot<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -837,7 +862,7 @@ type Chain<
 };
 function chained<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -889,7 +914,7 @@ function chained<
 							{
 								let unwound2 = false;
 								try {
-									s = (Island.instanceValue("[crate]:58714:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+									s = (Island.instanceValue("[crate]:95755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 										return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 											let live3 = true;
 											{
@@ -901,14 +926,14 @@ function chained<
 													unwound = true;
 													unwinding(thrown, () => {
 														if (live3) {
-															dropGlue1(argument0_, drop0, dictionary1.Item_drop);
+															dropGlue2(argument0_, drop0, dictionary1.Item_drop);
 														}
 													});
 													throw thrown;
 												} finally {
 													if (!unwound) {
 														if (live3) {
-															dropGlue1(argument0_, drop0, dictionary1.Item_drop);
+															dropGlue2(argument0_, drop0, dictionary1.Item_drop);
 														}
 													}
 												}
@@ -922,14 +947,14 @@ function chained<
 									unwound2 = true;
 									unwinding(thrown2, () => {
 										if (live4) {
-											dropGlue3(held, drop0, dictionary1.Item_drop);
+											dropGlue4(held, drop0, dictionary1.Item_drop);
 										}
 									});
 									throw thrown2;
 								} finally {
 									if (!unwound2) {
 										if (live4) {
-											dropGlue3(held, drop0, dictionary1.Item_drop);
+											dropGlue4(held, drop0, dictionary1.Item_drop);
 										}
 									}
 								}
@@ -1003,7 +1028,7 @@ function chained<
 }
 function chainItems<
 	I,
-	Associated0
+	Associated0 = unknown
 >(chain: Chain<I, Associated0>, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -1118,14 +1143,14 @@ function remembered<
 									unwound = true;
 									unwinding(thrown, () => {
 										if (live3) {
-											dropGlue4(last, drop1);
+											dropGlue5(last, drop1);
 										}
 									});
 									throw thrown;
 								} finally {
 									if (!unwound) {
 										if (live3) {
-											dropGlue4(last, drop1);
+											dropGlue5(last, drop1);
 										}
 									}
 								}
@@ -1134,14 +1159,14 @@ function remembered<
 							unwound2 = true;
 							unwinding(thrown2, () => {
 								if (live2) {
-									dropGlue5(taken, drop1);
+									dropGlue6(taken, drop1);
 								}
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
 								if (live2) {
-									dropGlue5(taken, drop1);
+									dropGlue6(taken, drop1);
 								}
 							}
 						}
@@ -1149,12 +1174,12 @@ function remembered<
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
-						dropGlue6(remembering, drop0, drop1);
+						dropGlue7(remembering, drop0, drop1);
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
-						dropGlue6(remembering, drop0, drop1);
+						dropGlue7(remembering, drop0, drop1);
 					}
 				}
 			}
@@ -2303,8 +2328,8 @@ export function main(): undefined {
 export function impl0<
 	I,
 	J,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(dictionary2: {
 	readonly clone: (value: I, at?: Location) => I;
 } & {
@@ -2326,7 +2351,7 @@ export function impl0<
 export function impl1<
 	I,
 	J,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -2401,7 +2426,7 @@ export function impl1<
 }
 export function impl2<
 	I,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: {
 	"fmt"(value: I, formatter: Formatter): unknown;
 } & {
@@ -2443,7 +2468,7 @@ export function impl2<
 }
 export function impl4<
 	I,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -2507,7 +2532,7 @@ export const impl6 = { next: (arg0: Countdown | Ref<Countdown>) => {
 } };
 export function impl7<
 	I,
-	Associated0
+	Associated0 = unknown
 >(dictionary1: {
 	"fmt"(value: I, formatter: Formatter): unknown;
 } & {
@@ -2558,7 +2583,7 @@ export const impl11 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
 } };
 (function<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -2581,7 +2606,7 @@ export const impl11 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:58714:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:95755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{
@@ -2593,14 +2618,14 @@ export const impl11 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live) {
-							dropGlue1(argument0_, drop0, dictionary1.Item_drop);
+							dropGlue2(argument0_, drop0, dictionary1.Item_drop);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live) {
-							dropGlue1(argument0_, drop0, dictionary1.Item_drop);
+							dropGlue2(argument0_, drop0, dictionary1.Item_drop);
 						}
 					}
 				}
@@ -2637,9 +2662,9 @@ export const impl11 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:1398", function<
+Island.registerMaker("values:[crate]:2996", function<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -2662,7 +2687,7 @@ Island.registerMaker("values:[crate]:1398", function<
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:58714:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:95755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{
@@ -2674,14 +2699,14 @@ Island.registerMaker("values:[crate]:1398", function<
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live) {
-							dropGlue1(argument0_, drop0, dictionary1.Item_drop);
+							dropGlue2(argument0_, drop0, dictionary1.Item_drop);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live) {
-							dropGlue1(argument0_, drop0, dictionary1.Item_drop);
+							dropGlue2(argument0_, drop0, dictionary1.Item_drop);
 						}
 					}
 				}

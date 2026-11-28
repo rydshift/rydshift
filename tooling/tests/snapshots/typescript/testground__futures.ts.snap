@@ -63,6 +63,7 @@ function dropGlue2<T>(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -77,6 +78,7 @@ function dropGlue3(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -91,6 +93,7 @@ function dropGlue4(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
@@ -105,6 +108,7 @@ function dropGlue6(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -123,6 +127,7 @@ function dropGlue5(value: Option<Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>>): void {
 	if (value !== null) {
 		dropGlue6(value);
@@ -137,6 +142,7 @@ function dropGlue7(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
@@ -155,6 +161,7 @@ function dropGlue9(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RefCell<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
@@ -171,6 +178,7 @@ function dropGlue8(value: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, Rc<RefCell<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue9({
@@ -210,7 +218,7 @@ function later(remaining: number): Later {
 }
 function blockOn<
 	F,
-	Associated0
+	Associated0 = unknown
 >(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -1294,6 +1302,7 @@ type BoxFuture<T> = Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>;
 function countdown(name: string, remaining: number, value: number): Future<RustString> {
 	const name2: string = name;
@@ -1474,8 +1483,8 @@ function pipeline(value: number): Future<RustString> {
 function join<
 	A,
 	B,
-	Associated0,
-	Associated1
+	Associated0 = unknown,
+	Associated1 = unknown
 >(left: A, right: B, dictionary2: {
 	readonly poll: (value: A | (A | Ref<A>), right: Context, at?: Location) => Poll<Associated0>;
 } & {
@@ -1812,6 +1821,7 @@ function runAll<T>(futures: Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>[], layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	{
 		let unwound3 = false;
@@ -1836,6 +1846,7 @@ function runAll<T>(futures: Dyn<{
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}> = Vec.index(futures, index, panicSite19);
 									let patternValue: Poll<T> = dyn.vtable.poll(dyn.data, context);
 									let matched2: boolean = false;
@@ -1931,6 +1942,7 @@ function executor(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: countdown("slow", 3, 30),
 		layout: {
@@ -1944,7 +1956,8 @@ function executor(): undefined {
 		},
 		vtable: {
 			...vt,
-			Future: vt
+			Future: vt,
+			[Dyn.PLACED]: true
 		}
 	};
 	let s2!: Dyn<{
@@ -1956,6 +1969,7 @@ function executor(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let s3!: Dyn<{
 		"poll"(value: unknown, right: Context): Poll<RustString>;
@@ -1966,6 +1980,7 @@ function executor(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	let live2 = true;
 	{
@@ -1983,6 +1998,7 @@ function executor(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: countdown("fast", 0, 10),
 				layout: {
@@ -1996,7 +2012,8 @@ function executor(): undefined {
 				},
 				vtable: {
 					...vt2,
-					Future: vt2
+					Future: vt2,
+					[Dyn.PLACED]: true
 				}
 			};
 			let s!: Dyn<{
@@ -2008,6 +2025,7 @@ function executor(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live = true;
 			{
@@ -2029,7 +2047,8 @@ function executor(): undefined {
 						},
 						vtable: {
 							...vt3,
-							Future: vt3
+							Future: vt3,
+							[Dyn.PLACED]: true
 						}
 					};
 					live = false;
@@ -2077,6 +2096,7 @@ function executor(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([
 		held2,
 		s2,
@@ -2090,6 +2110,7 @@ function executor(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -2152,6 +2173,7 @@ function executor(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: pipeline(3),
 				layout: {
@@ -2165,7 +2187,8 @@ function executor(): undefined {
 				},
 				vtable: {
 					...vt4,
-					Future: vt4
+					Future: vt4,
+					[Dyn.PLACED]: true
 				}
 			};
 			let s6!: Dyn<{
@@ -2177,6 +2200,7 @@ function executor(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let s7!: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<RustString>;
@@ -2187,6 +2211,7 @@ function executor(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live5 = true;
 			{
@@ -2204,6 +2229,7 @@ function executor(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, RustString, Context> {
 							let patternValue: Later = later(1);
@@ -2237,7 +2263,8 @@ function executor(): undefined {
 						},
 						vtable: {
 							...vt5,
-							Future: vt5
+							Future: vt5,
+							[Dyn.PLACED]: true
 						}
 					};
 					let s5!: Dyn<{
@@ -2249,6 +2276,7 @@ function executor(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>;
 					let live4 = true;
 					{
@@ -2307,7 +2335,8 @@ function executor(): undefined {
 								},
 								vtable: {
 									...vt6,
-									Future: vt6
+									Future: vt6,
+									[Dyn.PLACED]: true
 								}
 							};
 							live4 = false;
@@ -2355,6 +2384,7 @@ function executor(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[] = Vec.made([
 				held4,
 				s6,
@@ -2368,6 +2398,7 @@ function executor(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
 				size: 16,
 				align: 8,
@@ -2430,6 +2461,7 @@ function executor(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = {
 						data: join(doubled(4), doubled(7), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
 							return Future.Future.poll(value, deref(right), at);
@@ -2447,7 +2479,8 @@ function executor(): undefined {
 						},
 						vtable: {
 							...vt7,
-							Future: vt7
+							Future: vt7,
+							[Dyn.PLACED]: true
 						}
 					};
 					let s9!: Dyn<{
@@ -2459,6 +2492,7 @@ function executor(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>;
 					let live7 = true;
 					{
@@ -2488,7 +2522,8 @@ function executor(): undefined {
 								},
 								vtable: {
 									...vt8,
-									Future: vt8
+									Future: vt8,
+									[Dyn.PLACED]: true
 								}
 							};
 							live7 = false;
@@ -2517,6 +2552,7 @@ function executor(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>[] = Vec.made([held5, s9] satisfies Dyn<{
 						"poll"(value: unknown, right: Context): Poll<[number, number]>;
 					} & {
@@ -2526,6 +2562,7 @@ function executor(): undefined {
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>[], {
 						size: 16,
 						align: 8,
@@ -2630,6 +2667,7 @@ function sharedFutures(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}, Rc<unknown>> = {
 		data: Rc.new(later(1)),
 		layout: {
@@ -2658,6 +2696,7 @@ function sharedFutures(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = counted;
 			const other: Dyn<{
 				"poll"(value: unknown, right: Context): Poll<number>;
@@ -2668,6 +2707,7 @@ function sharedFutures(): undefined {
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}, Rc<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
@@ -2696,6 +2736,7 @@ function sharedFutures(): undefined {
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
 									}, Weak<unknown>> = {
 										data: weakConcrete,
 										layout: {
@@ -2724,6 +2765,7 @@ function sharedFutures(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<unknown>>> | undefined;
 											{
 												let unwound = false;
@@ -2738,6 +2780,7 @@ function sharedFutures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<unknown>> = other;
 													const s: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat2.data));
 													const fat3: Dyn<{
@@ -2749,6 +2792,7 @@ function sharedFutures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Weak<unknown>> = weak;
 													const t: Option<Dyn<{
 														"poll"(value: unknown, right: Context): Poll<number>;
@@ -2759,6 +2803,7 @@ function sharedFutures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<unknown>>> = Option.map(Weak.upgrade(fat3.data), (data) => {
 														return {
 															data,
@@ -2821,6 +2866,7 @@ function sharedFutures(): undefined {
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
 												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
 											}, Rc<RefCell<unknown>>> = {
 												data: Rc.new(RefCell.new(later(0))),
 												layout: {
@@ -2851,6 +2897,7 @@ function sharedFutures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, BorrowRefMut<unknown>> | undefined;
 													{
 														let unwound2 = false;
@@ -2864,6 +2911,7 @@ function sharedFutures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<RefCell<unknown>>> = cell2;
 															const fat5: Dyn<{
 																"poll"(value: unknown, right: Context): Poll<number>;
@@ -2874,6 +2922,7 @@ function sharedFutures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, RefCell<unknown>> = {
 																data: fat4.data.value,
 																layout: fat4.layout,
@@ -2888,6 +2937,7 @@ function sharedFutures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, BorrowRefMut<unknown>> = {
 																data: RefCell.borrowMut(fat5.data, panicSite22),
 																layout: fat5.layout,
@@ -2903,6 +2953,7 @@ function sharedFutures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, BorrowRefMut<unknown>> = deref(t2);
 															const dyn: Dyn<{
 																"poll"(value: unknown, right: Context): Poll<number>;
@@ -2913,6 +2964,7 @@ function sharedFutures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}> = {
 																data: fat6.data.v,
 																layout: fat6.layout,
@@ -2948,6 +3000,7 @@ function sharedFutures(): undefined {
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
 													}, Rc<RefCell<unknown>>> = {
 														data: Rc.new(RefCell.new(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
 															return 4;
@@ -2963,7 +3016,8 @@ function sharedFutures(): undefined {
 														},
 														vtable: {
 															...vt4,
-															Future: vt4
+															Future: vt4,
+															[Dyn.PLACED]: true
 														}
 													};
 													{
@@ -2979,6 +3033,7 @@ function sharedFutures(): undefined {
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
+																readonly [Dyn.PLACED]?: boolean;
 															}, Rc<RefCell<unknown>>> = block;
 															const args3: [number | bigint, Poll<number>] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat7.data)), polled] satisfies [number | bigint, Poll<number>];
 															const args4: Argument[] = [Fmt.arg(args3[1], Poll.Debug(U8.Debug).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
@@ -3028,6 +3083,7 @@ function sharedFutures(): undefined {
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: never): void;
 																		readonly [Dyn.COPY_KEY]?: string;
+																		readonly [Dyn.PLACED]?: boolean;
 																	}, Rc<unknown>> = {
 																		data: Rc.new(Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, string, Context> {
 																			{
@@ -3086,7 +3142,8 @@ function sharedFutures(): undefined {
 																			Future: vt5,
 																			[Dyn.DROP_GLUE]: (value: Future<string>): void => {
 																				Future.drop(value);
-																			}
+																			},
+																			[Dyn.PLACED]: true
 																		}
 																	};
 																	let live3 = true;
@@ -3102,6 +3159,7 @@ function sharedFutures(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}, Rc<unknown>> = block2;
 																			const shared: Dyn<{
 																				"poll"(value: unknown, right: Context): Poll<string>;
@@ -3112,6 +3170,7 @@ function sharedFutures(): undefined {
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
 																				readonly [Dyn.COPY_KEY]?: string;
+																				readonly [Dyn.PLACED]?: boolean;
 																			}, Rc<unknown>> = {
 																				data: Rc.Clone<unknown>().clone(fat8.data),
 																				layout: fat8.layout,
@@ -4133,7 +4192,8 @@ export function panicCaseAsyncAssertion(): undefined {
 		},
 		vtable: {
 			...vt,
-			Future: vt
+			Future: vt,
+			[Dyn.PLACED]: true
 		}
 	}] satisfies Dyn<{
 		"poll"(value: unknown, right: Context): Poll<RustString>;
@@ -4144,6 +4204,7 @@ export function panicCaseAsyncAssertion(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
 		size: 16,
 		align: 8,
@@ -4195,6 +4256,6 @@ export function panicCaseAsyncAssertion(): undefined {
 	}
 	return;
 }
-export const impl0 = { poll: (arg0: Later, arg1: Context) => {
-	return poll(arg0, arg1);
+export const impl0 = { poll: (arg0: Later | Ref<Later>, arg1: Context) => {
+	return poll(deref(arg0), arg1);
 } };

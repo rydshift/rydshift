@@ -489,10 +489,7 @@ function retains(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 			}["call"] = Closure.owning((value: number): boolean => {
-				return {
-					...I32.PartialEq,
-					isEq: true
-				}.eq(I32.rem(value, 2, panicSite5), 1);
+				return I32.rem(value, 2, panicSite5) === 1;
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -555,10 +552,7 @@ function retains(): undefined {
 					const closure2: {
 						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 					}["call"] = Closure.owning((value2: number): boolean => {
-						return {
-							...I32.PartialEq,
-							isEq: true
-						}.eq(I32.rem(value2, 2, panicSite6), 1);
+						return I32.rem(value2, 2, panicSite6) === 1;
 					}, (): void => {
 						if (owned2) {
 							dropGlue0(held4);
@@ -620,10 +614,7 @@ function retains(): undefined {
 							const closure3: {
 								"call"(arg0: number, arg1: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
 							}["call"] = Closure.owning((key: number, _: Ref<number>): boolean => {
-								return {
-									...I32.PartialEq,
-									isEq: true
-								}.eq(I32.rem(key, 2, panicSite7), 1);
+								return I32.rem(key, 2, panicSite7) === 1;
 							}, (): void => {
 								if (owned3) {
 									dropGlue0(held6);
@@ -685,10 +676,7 @@ function retains(): undefined {
 									const closure4: {
 										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 									}["call"] = Closure.owning((key2: number): boolean => {
-										return {
-											...I32.PartialEq,
-											isEq: true
-										}.eq(I32.rem(key2, 2, panicSite8), 1);
+										return I32.rem(key2, 2, panicSite8) === 1;
 									}, (): void => {
 										if (owned4) {
 											dropGlue0(held8);
@@ -750,10 +738,7 @@ function retains(): undefined {
 											const closure5: {
 												"call"(arg0: number, arg1: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
 											}["call"] = Closure.owning((key3: number, _2: Ref<number>): boolean => {
-												return {
-													...I32.PartialEq,
-													isEq: true
-												}.eq(I32.rem(key3, 2, panicSite9), 1);
+												return I32.rem(key3, 2, panicSite9) === 1;
 											}, (): void => {
 												if (owned5) {
 													dropGlue0(held10);
@@ -815,10 +800,7 @@ function retains(): undefined {
 													const closure6: {
 														"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 													}["call"] = Closure.owning((key4: number): boolean => {
-														return {
-															...I32.PartialEq,
-															isEq: true
-														}.eq(I32.rem(key4, 2, panicSite10), 1);
+														return I32.rem(key4, 2, panicSite10) === 1;
 													}, (): void => {
 														if (owned6) {
 															dropGlue0(held12);
@@ -1044,7 +1026,7 @@ function cellsAndSlices(): undefined {
 			const closure: {
 				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
 			}["call"] = Closure.owning((value: Ref<number>): number => {
-				return I32.Add.add(value.v, 1, panicSite11);
+				return I32.add(value.v, 1, panicSite11);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -1501,7 +1483,7 @@ function cellsAndSlices(): undefined {
 																			const closure7: {
 																				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number | bigint;
 																			}["call"] = Closure.crossed(Closure.owning((index: number | bigint): number | bigint => {
-																				return Usize.Mul.mul(index, 2, panicSite19);
+																				return Usize.mul(index, 2, panicSite19);
 																			}, (): void => {
 																				if (owned7) {
 																					dropGlue0(held16);
@@ -1560,7 +1542,7 @@ function cellsAndSlices(): undefined {
 																					const closure8: {
 																						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 																					}["call"] = Closure.owning((value5: number): number => {
-																						return I32.Add.add(value5, 1, panicSite20);
+																						return I32.add(value5, 1, panicSite20);
 																					}, (): void => {
 																						if (owned8) {
 																							dropGlue0(held18);
@@ -2219,10 +2201,7 @@ export function panicCaseFromFnPanics(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number | bigint;
 			}["call"] = Closure.crossed(Closure.owning((index: number | bigint): number | bigint => {
-				if ({
-					...Usize.PartialEq,
-					isEq: true
-				}.eq(index, 1)) {
+				if (index === 1) {
 					panicArguments(Fmt.compose(["from_fn panics"], [], []), panicSite26);
 				}
 				return index;
