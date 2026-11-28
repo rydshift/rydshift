@@ -168,6 +168,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             layouts: call.layouts,
                             caller: call.caller,
                             type_arguments: &call.type_arguments,
+                            call: Some(call),
                         },
                         span,
                     );
@@ -188,6 +189,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         layouts: call.layouts,
                         caller: call.caller,
                         type_arguments: &call.type_arguments,
+                        call: Some(call),
                     },
                     span,
                 ));

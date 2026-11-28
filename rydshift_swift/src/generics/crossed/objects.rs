@@ -91,9 +91,6 @@ impl Lowering<'_, '_> {
                 vacant.push(method.method);
             }
         }
-        let crossing = self
-            .module
-            .crossed_object(symbol, Bounded::Slotted(vacant), span)?;
         let mut reached = Vec::new();
         let mut originals = Vec::new();
         for (_, member) in &members {
@@ -101,6 +98,15 @@ impl Lowering<'_, '_> {
             reached.push(to);
             originals.push(from);
         }
+        // Where both sides write each member alike the object crosses as itself, and its
+        // methods are handed the witnesses their callers hand, which no slot of the crossing's
+        // body holds where it cannot prove them.
+        if reached == originals {
+            return Some(value);
+        }
+        let crossing = self
+            .module
+            .crossed_object(symbol, Bounded::Slotted(vacant), span)?;
         let object = self.fresh("object");
         let mut handed = vec![Argument {
             label: Some(ORIGINAL.to_owned()),

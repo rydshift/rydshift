@@ -21,6 +21,9 @@ pub struct Call {
     /// The self type whose trait impl a direct trait-method call selected. Other calls have none.
     pub selected_self_ty: Option<Type>,
     pub const_arguments: Vec<ConstArgument>,
+    /// The proof of each of the callee's bounds that bears one. A call of a method of a trait of
+    /// the crate's on a trait object then holds the proof of each function-trait bound the trait
+    /// declares on one of its parameters, at the call's types.
     pub proofs: Vec<Proof>,
     /// The layouts the callee is handed: what a standard sort sorts, or what a function of a
     /// crate needs.

@@ -74,6 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 // Where the value's use says a method that tracks its caller reports a panic.
                 caller,
                 type_arguments: &own.type_arguments,
+                call: None,
             },
             span,
         ));

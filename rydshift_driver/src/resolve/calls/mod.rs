@@ -209,12 +209,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     const_arguments: self
                         .resolver
                         .own_const_arguments(def_id, generic_args, span),
-                    // The proof of the trait, then of each bound the method declares itself.
+                    // The proof of the trait, then of each bound the method declares itself, then,
+                    // on a trait object, of the trait's function-trait bounds of its parameters.
                     proofs: std::iter::once(self.selected_proof(
                         RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
                         span,
                     ))
                     .chain(self.own_proofs(def_id, generic_args, span))
+                    .chain(self.object_callable_proofs(trait_def, generic_args, span))
                     .collect(),
                     // What the method's own type parameters build, which the impl that meets it
                     // may sort by.

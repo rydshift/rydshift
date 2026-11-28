@@ -2,7 +2,7 @@
 //! generics the method declares itself, and the caller's location its calls hand.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{ConstArgument, Proof, TraitId};
+use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::item::{Item, RequirementCaller};
 use rydshift_ir::layout::LayoutSite;
@@ -25,6 +25,9 @@ pub(crate) struct OwnArguments<'c> {
     /// The caller's location the call hands, where the method's calls hand one.
     pub caller: Option<CallerLocation>,
     pub type_arguments: &'c [Type],
+    /// The call, whose proofs say which value of the program's generic code takes as a function,
+    /// where the call is one.
+    pub call: Option<&'c Call>,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -43,11 +46,19 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .map(|argument| self.const_argument(argument, span))
             .collect();
+        // A record of a value of the program's an object made by generic code may hold as the
+        // function made of it reads what that function holds.
         values.extend(
             own.proofs
                 .iter()
                 .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
-                .filter_map(|proof| self.trait_record(proof, span)),
+                .filter_map(|proof| {
+                    let record = self.trait_record(proof, span)?;
+                    Some(match own.call {
+                        Some(call) => self.held_callable_record(record, proof, call, span),
+                        None => record,
+                    })
+                }),
         );
         // What the method's own type parameters build that what meets it sorts by.
         values.extend(self.site_layouts(own.layouts, span));

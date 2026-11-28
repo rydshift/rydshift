@@ -1667,6 +1667,67 @@ pub fn nested_in_other_types() {
     println!("{:?}", spread(Spread { by: 2 }));
 }
 
+/// What shows the value of the program's an object holds, where it meets each bound.
+trait ShownProgram<F: Fn(u32) -> u32> {
+    fn shown(&self) -> String
+    where
+        F: Debug;
+    fn described(&self) -> String
+    where
+        F: Described;
+    fn cloned_applied(&self, value: u32) -> u32
+    where
+        F: Clone;
+    fn applied(&self, value: u32) -> u32;
+}
+
+struct ShownHolder<F>(F);
+
+impl<F: Fn(u32) -> u32> ShownProgram<F> for ShownHolder<F> {
+    fn shown(&self) -> String
+    where
+        F: Debug,
+    {
+        format!("{:?}", self.0)
+    }
+
+    fn described(&self) -> String
+    where
+        F: Described,
+    {
+        self.0.described()
+    }
+
+    fn cloned_applied(&self, value: u32) -> u32
+    where
+        F: Clone,
+    {
+        let cloned = self.0.clone();
+        cloned(value)
+    }
+
+    fn applied(&self, value: u32) -> u32 {
+        (self.0)(value)
+    }
+}
+
+fn made_shown<F: Fn(u32) -> u32 + 'static>(function: F) -> Box<dyn ShownProgram<F>> {
+    Box::new(ShownHolder(function))
+}
+
+/// A value of the program's handed to generic code that makes a trait object of it, whose methods
+/// bound it beyond its function trait, each called where the value the caller handed meets it.
+pub fn made_into_objects() {
+    let made = made_shown(Adder { step: 3, calls: 2 });
+    println!(
+        "{} | {} | {} {}",
+        made.shown(),
+        made.described(),
+        made.cloned_applied(4),
+        made.applied(1)
+    );
+}
+
 pub fn main() {
     called_directly();
     handed_to_generic_code();
@@ -1685,5 +1746,6 @@ pub fn main() {
     bound_by_operators();
     made_and_converted();
     nested_in_other_types();
+    made_into_objects();
     dropped_by_generic_code();
 }

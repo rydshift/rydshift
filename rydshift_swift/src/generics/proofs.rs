@@ -70,7 +70,9 @@ impl SwiftCodegen<'_> {
             .copied()
             .filter(|bound| self.proof_bearing(bound))
             .collect();
-        if proof_bounds.len() != proofs.len() {
+        // A call on a trait object holds, after these, the proofs of its trait's function-trait
+        // bounds, which no bound of the method's takes.
+        if proofs.len() < proof_bounds.len() {
             self.error(
                 span,
                 "rydshift: a call with other than a proof of each of its bounds",

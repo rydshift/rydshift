@@ -115,6 +115,41 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The proof of each bound that `def_id` declares itself.
+    /// Of a call of a method of the trait `trait_def` of the crate's on a trait object, at
+    /// `generic_args`, the proof at the call's types of each function-trait bound the trait
+    /// declares on one of its parameters: what a back end that holds a value of the program's
+    /// otherwise than as itself where generic code made the object makes it a function again by.
+    /// None for a call on any other receiver.
+    pub(in crate::resolve) fn object_callable_proofs(
+        &self,
+        trait_def: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        span: rustc_span::Span,
+    ) -> Vec<Proof> {
+        let tcx = self.resolver.tcx;
+        let Some(receiver) = generic_args.types().next() else {
+            return Vec::new();
+        };
+        if !matches!(receiver.kind(), TyKind::Dynamic(..)) {
+            return Vec::new();
+        }
+        let count = tcx.generics_of(trait_def).count();
+        let Some(trait_args) = generic_args.get(..count) else {
+            return Vec::new();
+        };
+        self.resolver
+            .clauses(trait_def, tcx.mk_args(trait_args))
+            .into_iter()
+            .filter_map(|clause| clause.as_trait_clause())
+            .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
+            .filter(|trait_ref| {
+                tcx.fn_trait_kind_from_def_id(trait_ref.def_id).is_some()
+                    && !matches!(trait_ref.self_ty().kind(), TyKind::Dynamic(..))
+            })
+            .map(|trait_ref| self.selected_proof(trait_ref, span))
+            .collect()
+    }
+
     pub(in crate::resolve) fn own_proofs(
         &self,
         def_id: DefId,
