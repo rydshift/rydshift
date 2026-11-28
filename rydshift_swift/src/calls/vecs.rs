@@ -259,6 +259,8 @@ impl<'ir> Lowering<'ir, '_> {
                     Some(held) if self.module.callable_signature(held).is_some() => {
                         if self.module.is_owning(held) {
                             value
+                        } else if crate::types::is_pointer(held) {
+                            crate::runtime::owning::owning_of_pointer(value)
                         } else {
                             crate::runtime::owning::owning_of(value)
                         }

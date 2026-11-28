@@ -18,6 +18,8 @@ impl SwiftCodegen<'_> {
         {
             if self.is_owning(held) {
                 value
+            } else if super::is_pointer(held) {
+                crate::runtime::owning::pointer_of_owning(&value)
             } else {
                 value.member("function")
             }
@@ -64,9 +66,11 @@ impl SwiftCodegen<'_> {
                     params: Vec::new(),
                     throws: None,
                     output: held_type.clone(),
-                    body: vec![Statement::Return(Some(
-                        value.clone().member("value").member("function"),
-                    ))],
+                    body: vec![Statement::Return(Some(if super::is_pointer(held) {
+                        crate::runtime::owning::pointer_of_owning(&value.clone().member("value"))
+                    } else {
+                        value.clone().member("value").member("function")
+                    }))],
                 },
             },
             Argument {
@@ -77,10 +81,30 @@ impl SwiftCodegen<'_> {
                     output: SwiftType::unit(),
                     body: vec![Statement::Assign {
                         target: value.member("value"),
-                        value: owning_of(SwiftExpression::Name(written)),
+                        value: if super::is_pointer(held) {
+                            crate::runtime::owning::owning_of_pointer(SwiftExpression::Name(
+                                written,
+                            ))
+                        } else {
+                            owning_of(SwiftExpression::Name(written))
+                        },
                     }],
                 },
             },
         ]))
     }
+}
+
+/// An `AssertUnwindSafe` of `ty` made of `values`, where it is of a function pointer: the `Owning`
+/// of its function, at its address.
+pub(crate) fn asserted_pointer(ty: &Type, values: &[SwiftExpression]) -> Option<SwiftExpression> {
+    let Type::Std(StdType::AssertUnwindSafe, held) = ty else {
+        return None;
+    };
+    if !held.first().is_some_and(super::is_pointer) {
+        return None;
+    }
+    Some(crate::runtime::owning::owning_of_pointer(
+        values.first()?.clone(),
+    ))
 }

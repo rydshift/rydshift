@@ -135,7 +135,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // A closure drops what it captured by move. What a `dyn Fn` owns is known only
             // to the closure behind it, which the runtime keeps a drop for.
             Type::Function { captures, .. } => match captures {
-                Captures::None => DropSupport::None,
+                Captures::None | Captures::Pointer => DropSupport::None,
                 Captures::Owned(owned) => self.parts_support(owned, visiting),
                 Captures::Unknown => DropSupport::Plain,
             },

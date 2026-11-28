@@ -41,14 +41,21 @@ impl SwiftCodegen<'_> {
             // The callee takes it with the locations a call hands, as `Owning` where it may drop
             // it, and the caller holds it with them only where it tracks its caller.
             Type::Parameter(_) if instantiation.asserted_callable(declared).is_some() => true,
+            // A function pointer is held beside its address, which the callee's function is not.
             Type::Parameter(param) => {
                 instantiation
                     .erased
                     .iter()
                     .any(|erased| erased.param == *param)
-                    && !(instantiation.owning.contains(param)
+                    && (matches!(
+                        instantiated(declared),
+                        Type::Function {
+                            captures: Captures::Pointer,
+                            ..
+                        }
+                    ) || !(instantiation.owning.contains(param)
                         == self.is_owning(&instantiated(declared))
-                        && tracks(&instantiated(declared)))
+                        && tracks(&instantiated(declared))))
             }
             // A box of a function is its `Owning` on both sides, which crosses only where the
             // callee calls it with the locations a call hands and the caller's takes none, or where
@@ -76,7 +83,7 @@ impl SwiftCodegen<'_> {
                                 *cloning,
                             )
                     }
-                    Captures::None | Captures::Unknown => false,
+                    Captures::None | Captures::Pointer | Captures::Unknown => false,
                 };
                 changed || params.iter().any(otherwise) || otherwise(output)
             }

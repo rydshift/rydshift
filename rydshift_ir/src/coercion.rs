@@ -17,6 +17,9 @@ pub enum CoercionKind {
         worker: Option<Box<super::host::web::workers::WorkerFunction>>,
     },
     UnsafeFunctionPointer,
+    /// A function pointer handed where the standard library takes a callable, which calls the
+    /// function it holds: that function.
+    PointerFunction,
     FunctionTraitObject {
         trait_id: super::std_item::StdTrait,
     },

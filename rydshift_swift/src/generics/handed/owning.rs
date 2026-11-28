@@ -3,7 +3,7 @@
 //! an `Owning` with nothing to drop.
 
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Captures, Type};
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -37,6 +37,16 @@ impl<'ir> Lowering<'ir, '_> {
                 "rydshift: an erased callable argument reached Swift lowering without a callable signature",
             );
             return None;
+        }
+        // A function pointer's `Owning` is of the function it holds.
+        if matches!(
+            ty,
+            Type::Function {
+                captures: Captures::Pointer,
+                ..
+            }
+        ) {
+            return Some(crate::runtime::owning::owning_of_pointer(value));
         }
         Some(owning_of(value))
     }

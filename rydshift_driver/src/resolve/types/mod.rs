@@ -135,7 +135,11 @@ impl<'tcx> Resolver<'tcx> {
                         .map(|input| self.resolve_type(*input, span))
                         .collect(),
                     output: Box::new(self.resolve_type(signature.output(), span)),
-                    captures: Captures::None,
+                    captures: if matches!(ty.kind(), TyKind::FnPtr(..)) {
+                        Captures::Pointer
+                    } else {
+                        Captures::None
+                    },
                     cloning: Cloning::Shares,
                     caller,
                 }

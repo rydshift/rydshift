@@ -174,6 +174,9 @@ impl<'ir> Lowering<'ir, '_> {
                 let boxed = self.value(inner, out)?;
                 Some(if self.module.is_owning(function) {
                     boxed
+                } else if crate::types::is_pointer(function) {
+                    let boxed = self.spill(boxed, out);
+                    crate::runtime::owning::pointer_of_owning(&boxed)
                 } else {
                     boxed.member("function")
                 })
@@ -278,6 +281,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let boxed = self.referent(inner, out)?;
                 Some(if self.module.is_owning(function) {
                     boxed
+                } else if crate::types::is_pointer(function) {
+                    self.owning_pointer_place(boxed, function, span, out)?
                 } else {
                     boxed.member("function")
                 })
@@ -365,5 +370,23 @@ fn object_mut_ref(target: SwiftExpression, ty: SwiftType, written: String) -> Sw
                 },
             },
         ],
+    }
+}
+
+impl Lowering<'_, '_> {
+    /// The place of the function pointer of `pointer` that `owning`, the `Owning` a box or an
+    /// assertion of one is, holds.
+    pub(crate) fn owning_pointer_place(
+        &mut self,
+        owning: SwiftExpression,
+        pointer: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let owning = self.spill(owning, out);
+        let pointer = self.ty(pointer, span)?;
+        Some(crate::runtime::owning::pointer_place_of_owning(
+            &owning, pointer,
+        ))
     }
 }

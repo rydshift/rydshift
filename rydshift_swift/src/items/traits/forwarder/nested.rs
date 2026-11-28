@@ -370,6 +370,10 @@ pub(crate) fn crossed(
                 (["RydshiftMirror", "Vec"], [part]) => {
                     Some(Some(value.member("crossed").call(vec![each(part)?])))
                 }
+                // A function pointer is the same pointer of its function crossed.
+                (["RydshiftMirror", "FnPointer"], [function]) => {
+                    Some(Some(value.member("adapted").call(vec![each(function)?])))
+                }
                 (["RydshiftMirror", "Box"], [part]) => {
                     let held = crossed(value.clone().member("value"), part, leaves, toward)?
                         .unwrap_or_else(|| value.member("value"));

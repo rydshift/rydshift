@@ -3,7 +3,7 @@
 
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Captures, Type};
 
 use super::super::Lowering;
 use crate::runtime::Runtime;
@@ -108,6 +108,18 @@ impl<'ir> Lowering<'ir, '_> {
             && !mutable_reference_is_object(pointee)
         {
             function.member("value")
+        } else {
+            function
+        };
+        // A function pointer calls the function it holds beside its address.
+        let function = if matches!(
+            called.ty.peel_references(),
+            Type::Function {
+                captures: Captures::Pointer,
+                ..
+            }
+        ) {
+            function.member("function")
         } else {
             function
         };

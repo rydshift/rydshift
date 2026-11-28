@@ -362,6 +362,14 @@ fn first_pointer<T: Copy>(values: &[T]) -> Option<T> {
     values.first().copied()
 }
 
+fn returned_pointer<F: Fn(i32) -> i32>(function: F) -> F {
+    function
+}
+
+fn applied_pointer<F: Fn(i32) -> i32>(function: &F, value: i32) -> i32 {
+    function(value)
+}
+
 /// A function pointer's identity where generic code holds it: in a vector and an option, compared
 /// by generic code, given back by it and compared with the caller's, and cast to an address.
 #[expect(
@@ -408,6 +416,14 @@ fn pointer_identity() {
         given == Some(function),
         given.is_some_and(|each| std::ptr::fn_addr_eq(each, function)),
         given.map_or(0, |each| each(5))
+    );
+    let back = returned_pointer(function);
+    println!(
+        "{} {} {} {}",
+        back == function,
+        back == other,
+        applied_pointer(&back, 4),
+        [3, 4].map(back).iter().sum::<i32>()
     );
 }
 

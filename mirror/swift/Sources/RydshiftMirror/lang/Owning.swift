@@ -12,6 +12,8 @@ public final class Owning<each Argument, Output> {
     /// The place of the program's value it was made of, where it is one of a type of the
     /// program's that implements a function trait (`OwningProgram.swift`).
     var program: AnyObject?
+    /// The address of the function pointer it was made of, where a box of one is.
+    public var address: Swift.UInt = 0
 
     public init(
         _ call: @escaping (repeat each Argument) throws(Panic) -> Output,
@@ -19,6 +21,13 @@ public final class Owning<each Argument, Output> {
     ) {
         self.function = call
         self.glue = glue
+    }
+
+    /// A box of a function pointer: its function, `call`, at its address.
+    public init(_ call: @escaping (repeat each Argument) throws(Panic) -> Output, address: Swift.UInt) {
+        self.function = call
+        self.glue = nil
+        self.address = address
     }
 
     /// Calls the function.
@@ -52,6 +61,7 @@ public final class Owning<each Argument, Output> {
         Swift.swap(&glue, &other.glue)
         Swift.swap(&remaking, &other.remaking)
         Swift.swap(&program, &other.program)
+        Swift.swap(&address, &other.address)
     }
 }
 

@@ -19,6 +19,14 @@ fn first<T: Copy>(values: &[T]) -> Option<T> {
     values.first().copied()
 }
 
+fn returned<F: Fn(i32) -> i32>(function: F) -> F {
+    function
+}
+
+fn applied<F: Fn(i32) -> i32>(function: &F, value: i32) -> i32 {
+    function(value)
+}
+
 #[expect(
     unpredictable_function_pointer_comparisons,
     reason = "the fixture holds function-pointer identity"
@@ -81,6 +89,14 @@ fn through_generics() {
         given == Some(function),
         given.is_some_and(|each| std::ptr::fn_addr_eq(each, function)),
         given.map_or(0, |each| each(5))
+    );
+    let back = returned(function);
+    println!(
+        "{} {} {} {}",
+        back == function,
+        back == other,
+        applied(&back, 4),
+        [3, 4].map(back).iter().sum::<i32>()
     );
 }
 

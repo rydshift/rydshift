@@ -370,7 +370,7 @@ fn untranslated_in(ty: &Type) -> Option<Untranslated> {
         } => {
             let owned: &[Type] = match captures {
                 Captures::Owned(owned) => owned.as_slice(),
-                Captures::None | Captures::Unknown => &[],
+                Captures::None | Captures::Pointer | Captures::Unknown => &[],
             };
             params
                 .iter()

@@ -167,6 +167,11 @@ impl<'ir> Lowering<'ir, '_> {
                             .is_some_and(|argument| self.module.is_owning(&argument.ty))
                         {
                             held
+                        } else if arguments
+                            .first()
+                            .is_some_and(|argument| crate::types::is_pointer(&argument.ty))
+                        {
+                            crate::runtime::owning::owning_of_pointer(held)
                         } else {
                             owning_of(held)
                         },

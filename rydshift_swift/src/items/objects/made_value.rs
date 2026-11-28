@@ -114,6 +114,15 @@ impl Lowering<'_, '_> {
                     self.toward_impl(place, HeldBy::Place, crossing, span, out)?,
                 )
             }
+            // A box of a function pointer holds its address beside the function.
+            (None, Pointer::Boxed) if boxed_function && crate::types::is_pointer(made.concrete) => {
+                (
+                    "Boxed",
+                    Runtime::Box
+                        .value()
+                        .call(vec![crate::runtime::owning::pointer_of_owning(&made.held)]),
+                )
+            }
             (None, Pointer::Boxed) if boxed_function => (
                 "Boxed",
                 Runtime::Box

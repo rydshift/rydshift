@@ -13,7 +13,7 @@ use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{Captures, IntType, Type};
 
 use super::plain::{Holds, plain};
 use super::threads::threaded;
@@ -408,6 +408,23 @@ impl SwiftCodegen<'_> {
                 }
                 parts.push(self.swift_type(output, span)?);
                 Runtime::Owning.ty(parts)
+            }
+            // A function pointer holds the address Rust compares it by beside its function.
+            Type::Function {
+                params,
+                output,
+                captures: Captures::Pointer,
+                caller,
+                ..
+            } => {
+                let mut function = self.function_type(params, output, span)?;
+                if caller.tracks()
+                    && let SwiftType::Function { params, .. } = &mut function
+                {
+                    params.push(Runtime::Location.ty(Vec::new()));
+                    params.push(Runtime::Location.ty(Vec::new()));
+                }
+                Runtime::FnPointer.ty(vec![function])
             }
             Type::Function {
                 params,

@@ -9,6 +9,11 @@ public enum Memory {
         return context == 0 ? code : context
     }
 
+    /// The address of `object`, a closure the runtime holds as an `Owning`.
+    public static func objectAddress(of object: AnyObject) -> Swift.UInt {
+        Swift.UInt(bitPattern: ObjectIdentifier(object))
+    }
+
     @inlinable
     public static func swap<T>(_ left: inout T, _ right: inout T) {
         Swift.swap(&left, &right)

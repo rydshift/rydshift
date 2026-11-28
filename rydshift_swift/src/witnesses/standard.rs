@@ -22,6 +22,7 @@ mod errors;
 mod iterator_debug;
 mod pin;
 mod plain;
+mod pointers;
 mod readers;
 mod references;
 mod runtime_values;
@@ -86,6 +87,9 @@ impl SwiftCodegen<'_> {
         }
         if let Some(kind) = RuntimeValueKind::of(ty) {
             return self.runtime_value_witness(kind, witnessed, span);
+        }
+        if let Some(pointer) = self.pointer_witness(witnessed, ty, span)? {
+            return Some(pointer);
         }
         Some(match ty {
             Type::Reference { .. } => return self.reference_witness(witnessed, ty, proof, span),

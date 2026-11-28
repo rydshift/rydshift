@@ -1,6 +1,6 @@
 //! Rust's types as Swift writes them.
 
-mod asserted;
+pub(crate) mod asserted;
 mod copied;
 pub(crate) use copied::holds_remade;
 pub(crate) mod iterators;
@@ -480,4 +480,15 @@ pub(crate) fn mutable_reference_is_object(ty: &Type) -> bool {
 /// Whether `reference`, a `&mut`, is the object it refers to rather than its `MutRef`.
 pub(crate) fn lends_object(reference: &Type) -> bool {
     matches!(reference, Type::Reference { mutable: true, pointee } if mutable_reference_is_object(pointee))
+}
+
+/// Whether `ty` is a function pointer, which the runtime's `FnPointer` holds beside its address.
+pub(crate) fn is_pointer(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Function {
+            captures: rydshift_ir::types::Captures::Pointer,
+            ..
+        }
+    )
 }

@@ -1,6 +1,7 @@
 //! Coercions, and `?` (`tries.rs`).
 
 mod functions;
+mod pointers;
 mod slices;
 mod tries;
 
@@ -220,11 +221,15 @@ impl<'ir> Lowering<'ir, '_> {
             | CoercionKind::ClosureFunctionPointer { .. }
                 if !matches!(&operand.ty, Type::Function { captures, cloning, .. } if self.module.owning_closure(captures, *cloning)) =>
             {
-                self.value(operand, out)
+                let value = self.value(operand, out)?;
+                let value = self.closure_held(value, &pointers::held_function(ty), span, out)?;
+                self.function_pointer(value, operand, ty, span)
             }
             // Swift's function representation does not distinguish whether calling it requires
             // an unsafe block in Rust.
             CoercionKind::UnsafeFunctionPointer => self.value(operand, out),
+            // A function pointer is handed as the function it holds.
+            CoercionKind::PointerFunction => Some(self.value(operand, out)?.member("function")),
             // Stable Rust unsizes an array to a slice and a value to a trait object, each above,
             // and reifies only what owns nothing.
             CoercionKind::Unsize

@@ -260,6 +260,25 @@ pub(crate) fn recast_crossing(
             )?))],
         });
     }
+    // A function pointer is the same pointer of its function recast, at the same address.
+    if let (Some([from]), Some([to])) = (
+        runtime_arguments(from, Runtime::FnPointer),
+        runtime_arguments(to, Runtime::FnPointer),
+    ) {
+        let function = recast_crossing(
+            Expression::name("function"),
+            (from, to),
+            leaf,
+            remade,
+            crossing,
+        )?;
+        return Some(value.member("adapted").call(vec![Expression::Closure {
+            params: vec![("function".to_owned(), from.clone())],
+            throws: None,
+            output: to.clone(),
+            body: vec![Statement::Return(Some(function))],
+        }]));
+    }
     // An optional and an array of Swift's map what they hold.
     for name in ["Optional", "Array"] {
         if let (Some([from]), Some([to])) = (swift_arguments(from, name), swift_arguments(to, name))

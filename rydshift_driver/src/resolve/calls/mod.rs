@@ -15,6 +15,7 @@ mod layouts;
 mod library_impls;
 mod non_zero;
 mod option_deref;
+mod pointers;
 mod proofs;
 mod provided;
 mod resolved;
@@ -134,6 +135,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
         let span = site.span;
         self.refuse_addressed_bounds(def_id, generic_args, span);
+        let operands = self.pointer_functions(def_id, generic_args, operands);
         let external_path =
             (!self.resolver.is_user(def_id)).then(|| std_key(self.resolver.tcx, def_id));
         let resolved_trait_method = self.resolved_trait_method(def_id, generic_args);

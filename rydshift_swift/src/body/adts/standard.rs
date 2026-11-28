@@ -58,6 +58,8 @@ impl<'ir> Lowering<'ir, '_> {
         {
             Some(if self.module.is_owning(held) {
                 place
+            } else if crate::types::is_pointer(held) {
+                self.owning_pointer_place(place, held, expression.span, out)?
             } else {
                 place.member("function")
             })
@@ -153,6 +155,11 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::AssertMatch => Some(comparison("matches")),
             // A `Wrapping` or a `Saturating` is the integer it holds.
             StdConstructor::Wrapping | StdConstructor::Saturating => values.into_iter().next(),
+            StdConstructor::AssertUnwindSafe
+                if let Some(made) = crate::types::asserted::asserted_pointer(ty, &values) =>
+            {
+                Some(made)
+            }
             StdConstructor::Reverse
             | StdConstructor::AssertUnwindSafe
             | StdConstructor::SendError

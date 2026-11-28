@@ -19,6 +19,7 @@ mod lent;
 pub(crate) mod made;
 mod objects;
 mod placed;
+mod pointers;
 mod remade;
 mod shared;
 mod sides;
@@ -202,6 +203,11 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(crossed) = self.crossed_erased(&value, declared, instantiation, toward, span) {
             return crossed;
         }
+        if let Some(crossed) =
+            self.crossed_pointer(&value, declared, instantiation, toward, span, out)?
+        {
+            return Some(crossed);
+        }
         let instantiated = instantiation.instantiated(declared);
         if let Some(crossed) =
             self.crossed_adapter(&value, declared, instantiation, toward, span, out)
@@ -261,6 +267,40 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Type::Parameter(_) => {
                 self.crossed_function(value, declared, instantiation, toward, span, out)
+            }
+            // A function pointer is the same pointer of its function crossed, at the same address.
+            Type::Function {
+                params,
+                output,
+                captures: Captures::Pointer,
+                cloning,
+                caller,
+            } => {
+                let function = Type::Function {
+                    params: params.clone(),
+                    output: output.clone(),
+                    captures: Captures::None,
+                    cloning: *cloning,
+                    caller: *caller,
+                };
+                let (from, to) = self.sides(&function, instantiation, toward, span)?;
+                let name = self.fresh("function");
+                let mut body = Vec::new();
+                let crossed = self.crossed(
+                    SwiftExpression::name(&name),
+                    &function,
+                    instantiation,
+                    toward,
+                    span,
+                    &mut body,
+                )?;
+                body.push(Statement::Return(Some(crossed)));
+                Some(value.member("adapted").call(vec![SwiftExpression::Closure {
+                    params: vec![(name, from)],
+                    throws: None,
+                    output: to,
+                    body,
+                }]))
             }
             Type::Function { params, output, .. }
                 if toward == Toward::Caller

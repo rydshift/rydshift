@@ -54,7 +54,7 @@ impl SwiftCodegen<'_> {
     /// a value with glue, or may.
     pub(crate) fn owns(&self, captures: &Captures) -> bool {
         match captures {
-            Captures::None => false,
+            Captures::None | Captures::Pointer => false,
             Captures::Owned(owned) => owned.iter().any(|part| self.glue(part) != Glue::Nothing),
             Captures::Unknown => true,
         }
@@ -179,7 +179,7 @@ impl SwiftCodegen<'_> {
             // A closure that owns a value with glue, and a `dyn Fn…`, is the runtime's `Owning`,
             // which drops what it owns.
             Type::Function { captures, .. } => match captures {
-                Captures::None => Glue::Nothing,
+                Captures::None | Captures::Pointer => Glue::Nothing,
                 Captures::Owned(owned) => self.parts_glue(owned, visiting),
                 Captures::Unknown => Glue::Runs,
             },

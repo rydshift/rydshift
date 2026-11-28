@@ -216,8 +216,11 @@ pub enum Cloning {
 /// What a callable value owns, and so drops when it is dropped.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Captures {
-    /// A function, or a closure that owns nothing with a destructor.
+    /// A function item, or a closure that owns nothing with a destructor.
     None,
+    /// A function pointer: it owns nothing, and is equal to another by the function's address,
+    /// which a back end keeps with it wherever generic code holds it.
+    Pointer,
     /// A closure that owns the values it captured by move: their types.
     Owned(Vec<Type>),
     /// `dyn Fn…`: what it owns is known only to the closure behind it.

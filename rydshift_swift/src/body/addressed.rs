@@ -4,7 +4,7 @@
 //! each place an address is read, generic at the generics of the function there.
 
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Captures, Type};
 
 use super::Lowering;
 use crate::SwiftCodegen;
@@ -27,7 +27,37 @@ impl SwiftCodegen<'_> {
         requirements: &[Requirement],
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        // A function pointer holds its address.
+        if matches!(
+            ty,
+            Type::Function {
+                captures: Captures::Pointer,
+                ..
+            }
+        ) {
+            return Some(value.member("address"));
+        }
         let field = self.swift_type(ty, Some(span))?;
+        Some(self.held_address(value, field, generics, requirements))
+    }
+
+    /// The address of `value`, a callable held as `field`, read where `generics` and
+    /// `requirements` are in scope: an `Owning`'s is the object's.
+    pub(crate) fn held_address(
+        &self,
+        value: SwiftExpression,
+        field: SwiftType,
+        generics: &[Generic],
+        requirements: &[Requirement],
+    ) -> SwiftExpression {
+        if let SwiftType::Named { arguments, .. } = &field
+            && Runtime::Owning.ty(arguments.clone()) == field
+        {
+            return Runtime::Memory
+                .value()
+                .member("objectAddress")
+                .call_labelled("of", value);
+        }
         let mut declarations = self.addressed_functions.borrow_mut();
         let name = format!("AddressedFunction{}", declarations.len());
         declarations.push(Declaration::GenericStruct {
@@ -49,10 +79,10 @@ impl SwiftCodegen<'_> {
                 .map(|generic| SwiftType::named(&generic.name, &[]))
                 .collect(),
         };
-        Some(Runtime::Memory.value().member("address").call_labelled(
+        Runtime::Memory.value().member("address").call_labelled(
             "of",
             SwiftExpression::TypeName(holder).call_labelled(FUNCTION, value),
-        ))
+        )
     }
 
     /// The holders the module's addresses are read from.
@@ -75,5 +105,15 @@ impl Lowering<'_, '_> {
         };
         self.module
             .function_address(value, ty, generics, requirements, span)
+    }
+
+    /// The address of `value`, a callable held as `field`, read in the function being lowered.
+    pub(crate) fn held_address(&self, value: SwiftExpression, field: SwiftType) -> SwiftExpression {
+        let (generics, requirements) = match &self.machine_scope {
+            Some(scope) => (scope.generics.as_slice(), scope.requirements.as_slice()),
+            None => (&[][..], &[][..]),
+        };
+        self.module
+            .held_address(value, field, generics, requirements)
     }
 }

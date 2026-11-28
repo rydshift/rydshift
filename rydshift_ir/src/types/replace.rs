@@ -40,6 +40,7 @@ impl Type {
                 captures: match captures {
                     Captures::Owned(owned) => Captures::Owned(each(owned)),
                     Captures::None => Captures::None,
+                    Captures::Pointer => Captures::Pointer,
                     Captures::Unknown => Captures::Unknown,
                 },
                 cloning: *cloning,
