@@ -1,6 +1,7 @@
-//! What makes the syntax tree's types and expressions, and what is asked of a type.
+//! What makes the syntax tree's types, expressions and arguments, and what is asked of a type and
+//! of a statement.
 
-use super::{Argument, Expression, Literal, Thrown, Type};
+use super::{Argument, Expression, Literal, Statement, Thrown, Type};
 
 impl Type {
     /// Whether an opaque type is in this one, which Swift infers where a value is bound and names
@@ -219,5 +220,37 @@ impl Expression {
             .fold(Expression::name(root), |expression, member| {
                 expression.member(member)
             })
+    }
+}
+
+impl Statement {
+    /// Whether the statement declares a name in the scope it is in.
+    pub fn declares(&self) -> bool {
+        match self {
+            Statement::Let { .. } | Statement::Var { .. } => true,
+            Statement::Expression(_)
+            | Statement::Assign { .. }
+            | Statement::Return(_)
+            | Statement::Throw(_)
+            | Statement::If { .. }
+            | Statement::Switch { .. }
+            | Statement::Loop { .. }
+            | Statement::ForIn { .. }
+            | Statement::WhileLet { .. }
+            | Statement::Break(_)
+            | Statement::Continue(_)
+            | Statement::IfCase { .. }
+            | Statement::IfAvailable { .. }
+            | Statement::Do { .. }
+            | Statement::Defer(_)
+            | Statement::Suspend { .. } => false,
+            Statement::Local(_) => true,
+        }
+    }
+}
+
+impl Argument {
+    pub fn unlabelled(value: Expression) -> Argument {
+        Argument { label: None, value }
     }
 }

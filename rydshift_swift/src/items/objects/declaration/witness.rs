@@ -7,6 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 pub(super) mod generics;
+mod omitted;
 
 use self::generics::{
     associated_bound_drop_generic, associated_bound_generic, associated_drop_generic,
@@ -28,11 +29,10 @@ use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::viewed::ViewForm;
 use crate::items::objects::vtable_witness::iterating_object;
 use crate::items::objects::{ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
-use crate::items::shims::requirement_shim;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Literal, Statement, Type as SwiftType,
+    Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
 };
 use crate::witnesses::associated::{associated_bound_member, bound_member};
 
@@ -474,38 +474,5 @@ impl<'ir> SwiftCodegen<'ir> {
             requirements,
             members,
         })
-    }
-
-    /// A method excluded from a Rust trait object's vtable still has to meet the full Swift
-    /// witness protocol, its shim too where only some impl tracks it. Rust permits the object
-    /// only when the method requires `Self: Sized`, so these bodies cannot be reached by a
-    /// well-typed Rust program.
-    fn omitted_object_method(
-        &self,
-        method: &'ir rydshift_ir::item::TraitMethod,
-        trait_item: &'ir rydshift_ir::item::Trait,
-    ) -> Option<Vec<Declaration>> {
-        let requirement = self.requirement(method, trait_item)?;
-        let shim = match method.caller {
-            RequirementCaller::ImplTracked => requirement_shim(&requirement),
-            RequirementCaller::Own | RequirementCaller::Tracked => None,
-        };
-        std::iter::once(requirement)
-            .chain(shim)
-            .map(|declared| {
-                let Declaration::Function(mut function) = declared else {
-                    return None;
-                };
-                function.body = Some(vec![Statement::Expression(
-                    Expression::path("Swift", &["fatalError"]).call(vec![Expression::Literal(
-                        Literal::String(
-                            "a Self: Sized method called through a trait object's witness"
-                                .to_owned(),
-                        ),
-                    )]),
-                )]);
-                Some(Declaration::Function(function))
-            })
-            .collect()
     }
 }

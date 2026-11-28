@@ -326,32 +326,6 @@ pub enum Statement {
     },
 }
 
-impl Statement {
-    /// Whether the statement declares a name in the scope it is in.
-    pub fn declares(&self) -> bool {
-        match self {
-            Statement::Let { .. } | Statement::Var { .. } => true,
-            Statement::Expression(_)
-            | Statement::Assign { .. }
-            | Statement::Return(_)
-            | Statement::Throw(_)
-            | Statement::If { .. }
-            | Statement::Switch { .. }
-            | Statement::Loop { .. }
-            | Statement::ForIn { .. }
-            | Statement::WhileLet { .. }
-            | Statement::Break(_)
-            | Statement::Continue(_)
-            | Statement::IfCase { .. }
-            | Statement::IfAvailable { .. }
-            | Statement::Do { .. }
-            | Statement::Defer(_)
-            | Statement::Suspend { .. } => false,
-            Statement::Local(_) => true,
-        }
-    }
-}
-
 /// What a `do` runs when what it holds throws: the error bound to `name`.
 #[derive(Clone, Debug)]
 pub struct Catch {
@@ -478,12 +452,6 @@ pub enum Cast {
 pub struct Argument {
     pub label: Option<String>,
     pub value: Expression,
-}
-
-impl Argument {
-    pub fn unlabelled(value: Expression) -> Argument {
-        Argument { label: None, value }
-    }
 }
 
 #[derive(Clone, Debug)]

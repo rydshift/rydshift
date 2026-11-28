@@ -434,31 +434,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_type_with_arguments(RuntimeType::BTreeEntry, vec![key, value])
             }
             Type::Std(StdType::RangeTo, arguments) => {
-                let element = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(RuntimeType::RangeTo, vec![element])
+                self.wrapper_type(RuntimeType::RangeTo, arguments)
             }
             Type::Std(StdType::RangeToInclusive, arguments) => {
-                let element = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(RuntimeType::RangeToInclusive, vec![element])
+                self.wrapper_type(RuntimeType::RangeToInclusive, arguments)
             }
             Type::Std(StdType::RangeFrom, arguments) => {
-                let element = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(RuntimeType::RangeFrom, vec![element])
+                self.wrapper_type(RuntimeType::RangeFrom, arguments)
             }
             Type::Std(StdType::PeekMut, arguments) => {
                 self.wrapper_type(RuntimeType::PeekMut, arguments)
             }
             Type::Std(StdType::Peekable, arguments) => {
-                let element = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |ty| self.compile_type(ty));
-                self.runtime_type_with_arguments(RuntimeType::Peekable, vec![element])
+                self.wrapper_type(RuntimeType::Peekable, arguments)
             }
             // The back end rejects each of these where an item declares it or a call makes it.
             Type::Std(
