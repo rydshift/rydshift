@@ -158,7 +158,7 @@ pub const SUITES: &[Suite] = &[
     // The fixture packages: each behavior on its own, for a targeted run.
     Suite {
         package: "fixtures",
-        directory: "fixtures",
+        directory: "tooling/fixtures",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -168,7 +168,7 @@ pub const SUITES: &[Suite] = &[
     // Functions set aside for an island; its `rydshift.toml` opts in to islands.
     Suite {
         package: "fixtures_islands",
-        directory: "fixtures/islands",
+        directory: "tooling/fixtures/islands",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -178,7 +178,7 @@ pub const SUITES: &[Suite] = &[
     // Functions that run threads, set aside for an island whose threads share its memory.
     Suite {
         package: "fixtures_threads",
-        directory: "fixtures/threads",
+        directory: "tooling/fixtures/threads",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -188,7 +188,7 @@ pub const SUITES: &[Suite] = &[
     // `isize` and `usize` as bigints, which hold their values past 2^53.
     Suite {
         package: "fixtures_bigint",
-        directory: "fixtures/bigint",
+        directory: "tooling/fixtures/bigint",
         run: Run::Compared,
         platform: None,
         decides: &["holding"],
@@ -199,7 +199,7 @@ pub const SUITES: &[Suite] = &[
     // carrying for.
     Suite {
         package: "fixtures_capacity",
-        directory: "fixtures/capacity",
+        directory: "tooling/fixtures/capacity",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -210,7 +210,7 @@ pub const SUITES: &[Suite] = &[
     // for both once it has seen the binary.
     Suite {
         package: "fixtures_capacity_binary",
-        directory: "fixtures/capacity_binary",
+        directory: "tooling/fixtures/capacity_binary",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -220,7 +220,7 @@ pub const SUITES: &[Suite] = &[
     // Every integer a number, its operators JavaScript's own, and none of them overflowing.
     Suite {
         package: "fixtures_numbers",
-        directory: "fixtures/numbers",
+        directory: "tooling/fixtures/numbers",
         run: Run::Compared,
         platform: None,
         decides: &["holding"],
@@ -230,7 +230,7 @@ pub const SUITES: &[Suite] = &[
     // Text measured in UTF-16 code units, which are Rust's bytes wherever it is ASCII.
     Suite {
         package: "fixtures_strings",
-        directory: "fixtures/strings",
+        directory: "tooling/fixtures/strings",
         run: Run::Compared,
         platform: None,
         decides: &["strings"],
@@ -240,7 +240,7 @@ pub const SUITES: &[Suite] = &[
     // A back end's own decisions, set for a module by its table and for an item by its attribute.
     Suite {
         package: "fixtures_decided",
-        directory: "fixtures/decided",
+        directory: "tooling/fixtures/decided",
         run: Run::Compared,
         platform: None,
         decides: &["formatting", "f32"],
@@ -250,7 +250,7 @@ pub const SUITES: &[Suite] = &[
     // What `[translation]`, its module tables and `#[rydshift_tool::translate(..)]` decide.
     Suite {
         package: "fixtures_translation",
-        directory: "fixtures/translation",
+        directory: "tooling/fixtures/translation",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -260,7 +260,7 @@ pub const SUITES: &[Suite] = &[
     // A profile that aborts on a panic, which the translation follows, an island too.
     Suite {
         package: "fixtures_abort",
-        directory: "fixtures/abort",
+        directory: "tooling/fixtures/abort",
         run: Run::Binaries,
         platform: None,
         decides: &[],
@@ -271,7 +271,7 @@ pub const SUITES: &[Suite] = &[
     // aside in the package's island.
     Suite {
         package: "fixtures_wide_atomics",
-        directory: "fixtures/wide_atomics",
+        directory: "tooling/fixtures/wide_atomics",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -281,7 +281,7 @@ pub const SUITES: &[Suite] = &[
     // Compiled without overflow checks, as a release build is.
     Suite {
         package: "fixtures_wrapping",
-        directory: "fixtures/wrapping",
+        directory: "tooling/fixtures/wrapping",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -291,7 +291,7 @@ pub const SUITES: &[Suite] = &[
     // Edition 2021, whose temporaries are dropped later than 2024's.
     Suite {
         package: "fixtures_edition2021",
-        directory: "fixtures/edition2021",
+        directory: "tooling/fixtures/edition2021",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -301,7 +301,7 @@ pub const SUITES: &[Suite] = &[
     // Reaches into two crates it depends on, one of which depends on the other.
     Suite {
         package: "fixtures_dependent",
-        directory: "fixtures/dependent",
+        directory: "tooling/fixtures/dependent",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -311,7 +311,7 @@ pub const SUITES: &[Suite] = &[
     // Supported operations reached through a dependency are retained instead of deferred.
     Suite {
         package: "fixtures_deferred_supported",
-        directory: "fixtures/deferred_supported",
+        directory: "tooling/fixtures/deferred_supported",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -321,7 +321,7 @@ pub const SUITES: &[Suite] = &[
     // Two source-distinct dependencies with one package name and version.
     Suite {
         package: "fixtures_dependency_same_version",
-        directory: "fixtures/dependency_same_version",
+        directory: "tooling/fixtures/dependency_same_version",
         run: Run::Compared,
         platform: None,
         decides: &[],
@@ -331,7 +331,7 @@ pub const SUITES: &[Suite] = &[
     // The browser's bindings, in a spread of what a page does with them.
     Suite {
         package: "fixtures_browser",
-        directory: "fixtures/browser",
+        directory: "tooling/fixtures/browser",
         run: Run::Never,
         platform: Some(HostPlatform::Web),
         decides: &[],
@@ -342,7 +342,7 @@ pub const SUITES: &[Suite] = &[
     // platform.
     Suite {
         package: "fixtures_apple",
-        directory: "fixtures/apple",
+        directory: "tooling/fixtures/apple",
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
         decides: &[],
@@ -352,7 +352,7 @@ pub const SUITES: &[Suite] = &[
     // AppKit's, on the Mac.
     Suite {
         package: "fixtures_appkit",
-        directory: "fixtures/appkit",
+        directory: "tooling/fixtures/appkit",
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
         decides: &[],
@@ -362,7 +362,7 @@ pub const SUITES: &[Suite] = &[
     // SwiftUI's views, over bindings of SwiftUI written by hand.
     Suite {
         package: "fixtures_swiftui",
-        directory: "fixtures/swiftui",
+        directory: "tooling/fixtures/swiftui",
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
         decides: &[],

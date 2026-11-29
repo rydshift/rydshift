@@ -30,7 +30,7 @@ pub(super) struct ProcessOutput {
 }
 
 fn is_root(path: &Path) -> bool {
-    path.join("rydshift_driver").is_dir() && path.join("fixtures").is_dir()
+    path.join("rydshift_driver").is_dir() && path.join("tooling/fixtures").is_dir()
 }
 
 pub(super) fn workspace_root() -> Result<PathBuf, RunnerError> {
@@ -38,7 +38,7 @@ pub(super) fn workspace_root() -> Result<PathBuf, RunnerError> {
         let path = PathBuf::from(value);
         if !is_root(&path) {
             return Err(RunnerError::Message(format!(
-                "RYDSHIFT_ROOT={} does not contain rydshift/ and fixtures/",
+                "RYDSHIFT_ROOT={} does not contain rydshift/ and tooling/fixtures/",
                 path.display()
             )));
         }

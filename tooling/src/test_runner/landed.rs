@@ -1,4 +1,4 @@
-//! What a back end that is still landing is held to: `fixtures/landed/<back end>.txt` lists it,
+//! What a back end that is still landing is held to: `tooling/fixtures/landed/<back end>.txt` lists it,
 //! one per line, as `<package>::<module>`, `<package>::bin::<binary>`,
 //! `<package>::published`, `fail::<fixture>` and `crates::<crate>`. A back end with no such file
 //! is held to everything.
@@ -19,7 +19,9 @@ pub(super) enum Landed {
 impl Landed {
     /// What the back end `name` is held to.
     pub(super) fn of(root: &Path, name: &str) -> Result<Landed, RunnerError> {
-        let path = root.join("fixtures/landed").join(format!("{name}.txt"));
+        let path = root
+            .join("tooling/fixtures/landed")
+            .join(format!("{name}.txt"));
         if !path.is_file() {
             return Ok(Landed::All);
         }

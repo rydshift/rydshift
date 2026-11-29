@@ -229,7 +229,7 @@ The parity suite is a conformance runner: for each back end it compiles each
 fixtures crate with rydshift, has the back end check the output (TypeScript
 type-checks it with TypeScript 7), then runs every `main` and `panic_case_*`
 entry both natively and through the back end (Deno, for TypeScript) and compares
-stdout and stderr byte for byte, the exit code, and the panic message. It also compiles each program in `fixtures/fail/`
+stdout and stderr byte for byte, the exit code, and the panic message. It also compiles each program in `tooling/fixtures/fail/`
 and checks that rydshift rejects it with exactly the diagnostics its `//~ ERROR`
 comments name, each at its line. Pass module names to run a subset:
 `./target/debug/test-runner strings iterators`, and `--backend <name>` for one back end.
@@ -249,11 +249,11 @@ mirror/typescript/   @rydshift/mirror, the runtime library
 rydshift_island/     the Rust every island is compiled with
 rydshift/            the platforms for translated Rust: web, the browser's API generated
                      from its WebIDL, with listeners, timers, fetch and storage
-fixtures/            the parity fixtures crate, islands/ for functions set aside,
-                     wrapping/ without overflow checks, edition2021/ for the
-                     older edition, and fail/ for rejected programs
 tooling/             conformance runner, the native fixture probe, and browser/, the
                      generator of the bindings of rydshift::web
+tooling/fixtures/    the parity fixtures crate, islands/ for functions set aside,
+                     wrapping/ without overflow checks, edition2021/ for the
+                     older edition, and fail/ for rejected programs
 tooling/testground/  the parity suite, and projects built as a user's would be: a page
                      in three browser engines, and Apple apps driven by XCUITest
 docs/                whitepaper and design notes

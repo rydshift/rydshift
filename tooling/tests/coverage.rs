@@ -8,9 +8,9 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-const FIXTURES: &str = "fixtures";
+const FIXTURES: &str = "tooling/fixtures";
 const TESTGROUND: &str = "tooling/testground";
-/// The directories of `fixtures/` that are no package of parity fixtures: the platform suites
+/// The directories of `tooling/fixtures/` that are no package of parity fixtures: the platform suites
 /// check bindings on their platforms, apart from the parity suite.
 const NOT_PACKAGES: [&str; 8] = [
     "fail", "crates", "landed", "src", "apple", "appkit", "browser", "swiftui",

@@ -78,7 +78,7 @@ its plain build, published and each strategy's, and nothing else of it is: a cha
 the build that aborts on a panic, say, without compiling the rest of the suite that way. Where
 their build stops at an error in no module named, that error is the suite's.
 
-With no modules named, it checks that every program in `fixtures/fail/` is rejected with
+With no modules named, it checks that every program in `tooling/fixtures/fail/` is rejected with
 exactly the diagnostics its comments name, each at the line of its comment; `fail/<name>` on
 the command line checks that one alone:
 
@@ -102,13 +102,13 @@ hands on) or `environment` (the machine, the toolchain or the build's configurat
 `tooling/tests/diagnostics.rs` fails on any other, and on a listed one a fixture expects or the
 compiler no longer has. A new diagnostic a program can reach gets a reject fixture.
 
-With no modules named, it also builds each package in `fixtures/crates/` through its manifest and
+With no modules named, it also builds each package in `tooling/fixtures/crates/` through its manifest and
 requires the files it writes to be exactly those its `layout/<back end>.txt` lists, one path per
 line from the output directory: a crate opted in to islands with nothing set aside, modules in files of
 their own, top-level modules named as the root, the binaries and the dependencies, and a library
 with binaries.
 
-Each program in `fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
+Each program in `tooling/fixtures/src/bin/` is a binary with its own `main`. With no modules named, the
 runner runs each natively and through the back end and compares stdout and stderr byte for byte and the
 exit status; for a program that panics it compares the panic message in place of stderr.
 
@@ -177,7 +177,7 @@ computes, under `generic_const_exprs`, which holds the whole crate to the trait 
 and `abort/` (a workspace whose profile
 aborts on a panic).
 
-## `fixtures/`
+## `tooling/fixtures/`
 
 The fixture packages: each behavior on its own, run when named. The parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
 module whose `pub fn main()` and `pub fn panic_case_*()` are test entries. An entry may be

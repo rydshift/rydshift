@@ -1,5 +1,5 @@
 //! Every diagnostic the compiler can give a program is pinned: each `"rydshift: …"` message in
-//! its source is either expected by a program of `fixtures/fail/`, or listed in
+//! its source is either expected by a program of `tooling/fixtures/fail/`, or listed in
 //! `diagnostics.txt` as one no program can reach (a defect of the compiler reported as one) or
 //! one the environment causes (a missing tool, an unreadable file).
 
@@ -39,7 +39,7 @@ fn every_diagnostic_is_expected_by_a_program_or_listed() -> Result<(), String> {
         messages.extend(literals(compiled));
     }
     let mut expected = Vec::new();
-    for file in files(&root.join("fixtures/fail"))? {
+    for file in files(&root.join("tooling/fixtures/fail"))? {
         let source = std::fs::read_to_string(&file).expect("a reject fixture is readable");
         expected.extend(expectations(&source));
     }

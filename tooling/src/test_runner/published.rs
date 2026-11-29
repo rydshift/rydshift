@@ -27,7 +27,7 @@ pub(super) struct Published {
 /// The crate the dependent fixtures reach into, one item of which cannot be translated.
 const DEPENDENCY_BASE: Published = Published {
     package: "fixtures_dependency_base",
-    directory: "fixtures/dependency_base",
+    directory: "tooling/fixtures/dependency_base",
     name: "@fixtures/dependency-base",
 };
 
@@ -37,7 +37,7 @@ const PUBLISHED: &[(&str, &[Published])] = &[
     ("fixtures_dependent", &[DEPENDENCY_BASE]),
 ];
 
-/// How a reject package of `fixtures/fail/` is compiled, when it is not built as it is.
+/// How a reject package of `tooling/fixtures/fail/` is compiled, when it is not built as it is.
 pub(super) enum Rejected {
     /// Built against these of its dependencies published.
     Against(&'static [Published]),

@@ -1,7 +1,7 @@
 //! Compilation checks for programs that the compiler must reject.
 //!
-//! A reject fixture is `fixtures/fail/<name>.rs`, compiled alone, or a package
-//! `fixtures/fail/<name>/` built through its manifest. Its sources say what the compiler must
+//! A reject fixture is `tooling/fixtures/fail/<name>.rs`, compiled alone, or a package
+//! `tooling/fixtures/fail/<name>/` built through its manifest. Its sources say what the compiler must
 //! report:
 //!
 //! - `//~ ERROR <text>`: an error whose message contains `<text>`, at this line.
@@ -257,7 +257,7 @@ fn judge(
     (!problems.is_empty()).then(|| problems.join("; "))
 }
 
-/// Compiles each program in `fixtures/fail/` that `back_end` is held to, several at a time, and
+/// Compiles each program in `tooling/fixtures/fail/` that `back_end` is held to, several at a time, and
 /// checks that the compiler rejects it with exactly the expected diagnostics.
 pub(super) fn check_rejections(
     root: &Path,
@@ -266,7 +266,7 @@ pub(super) fn check_rejections(
     config: &Config,
     checks: &Checks<'_>,
 ) -> Result<Vec<RejectReport>, RunnerError> {
-    let fixtures: Vec<_> = list_fixtures(&root.join("fixtures/fail"))?
+    let fixtures: Vec<_> = list_fixtures(&root.join("tooling/fixtures/fail"))?
         .into_iter()
         .filter(|fixture| {
             fixture.file_stem().is_some_and(|name| {

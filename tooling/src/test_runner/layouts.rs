@@ -1,4 +1,4 @@
-//! The layout suite: each crate under `fixtures/crates/` is built through its manifest, and must
+//! The layout suite: each crate under `tooling/fixtures/crates/` is built through its manifest, and must
 //! write exactly the files its `layout/<back end>.txt` lists, one path per line from the output
 //! directory.
 
@@ -30,7 +30,7 @@ pub(super) fn check_layouts(
     config: &Config,
     checks: &Checks<'_>,
 ) -> Result<Vec<LayoutReport>, RunnerError> {
-    let crates: Vec<_> = list_fixtures(&root.join("fixtures/crates"))?
+    let crates: Vec<_> = list_fixtures(&root.join("tooling/fixtures/crates"))?
         .into_iter()
         .filter(|fixture| {
             fixture.file_name().is_some_and(|name| {

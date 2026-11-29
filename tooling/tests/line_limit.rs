@@ -7,7 +7,7 @@ use std::process::Command;
 const LIMIT: usize = 500;
 const SOURCES: [&str; 6] = ["rs", "ts", "js", "mjs", "svelte", "swift"];
 /// A fixture is one program and stays one file.
-const FIXTURES: &str = "fixtures/";
+const FIXTURES: &str = "tooling/fixtures/";
 /// A class is not split: the iterator and the adapters that extend it.
 const ITERATOR: &str = "mirror/typescript/src/iter/iter.ts";
 /// The toolchain's own libm, copied as it is (`pixi run generate:libm`).

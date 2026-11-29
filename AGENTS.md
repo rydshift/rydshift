@@ -47,8 +47,8 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
   packages, which a run runs unless it names a suite or module, and the projects built as a
   user's would be: `web/`, a page in three browser engines, and `apple/`, apps driven by
   XCUITest (`docs/testing.md`, `docs/apple.md`).
-- `fixtures/`: the fixture packages, each behavior on its own and run when named, the reject
-  fixtures and the layout crates (`docs/testing.md`).
+- `tooling/fixtures/`: the fixture packages, each behavior on its own and run when named, the
+  reject fixtures and the layout crates (`docs/testing.md`).
 - `tooling/`: the conformance runner, the fixture probe, the generators and `measure/`
   (`docs/testing.md`, `docs/platforms.md`).
 
@@ -99,11 +99,11 @@ pixi run test:generator # the bindings generators' rules
 The runner builds the testground's packages, or the suites and modules named, with each back
 end, runs every entry natively and through the back end, and compares output, exit status and
 panic message byte for byte. With no modules named it also checks reject fixtures, layouts,
-binaries, island identity and published builds, and runs the testground's projects. `fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
+binaries, island identity and published builds, and runs the testground's projects. `tooling/fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
 Each run records what failed, and `--failed` runs exactly that again (`docs/testing.md`).
 How the runner works, how fixtures are written and what each suite is for is `docs/testing.md`.
 
-A reject fixture in `fixtures/fail/` names its diagnostics in comments, each at its line:
+A reject fixture in `tooling/fixtures/fail/` names its diagnostics in comments, each at its line:
 `//~ ERROR <text>` (this line), `//~^ ERROR <text>` (one line up per `^`), `//~? ERROR <text>`
 (no location), `HELP` for a help note; `//@ backend: <name>` holds only that back end to it.
 Every `"rydshift: …"` message in the compiler is expected by a reject fixture or listed in

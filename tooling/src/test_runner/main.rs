@@ -168,7 +168,7 @@ fn run_back_end(
             for module in &unrun {
                 let reason = if built {
                     format!(
-                        "`{module}` is not listed in fixtures/landed/{}.txt",
+                        "`{module}` is not listed in tooling/fixtures/landed/{}.txt",
                         tools.back_end.name
                     )
                 } else {
@@ -260,7 +260,7 @@ fn run_back_end(
                 config,
                 tools,
                 format!(
-                    "`fail/{rejection}` is not listed in fixtures/landed/{}.txt",
+                    "`fail/{rejection}` is not listed in tooling/fixtures/landed/{}.txt",
                     tools.back_end.name
                 ),
             )?;

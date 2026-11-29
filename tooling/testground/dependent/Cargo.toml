@@ -9,11 +9,11 @@ publish = false
 [dependencies]
 base16ct = "=1.0.0"
 either = "1.19"
-either_two = { package = "either", path = "../../../fixtures/either_two" }
-fixtures_dependency = { path = "../../../fixtures/dependency" }
-fixtures_dependency_base = { path = "../../../fixtures/dependency_base" }
-fixtures_dependency_derive = { path = "../../../fixtures/dependency_derive" }
-local_base16ct = { package = "base16ct", path = "../../../fixtures/dependency_same_version/local" }
+either_two = { package = "either", path = "../../fixtures/either_two" }
+fixtures_dependency = { path = "../../fixtures/dependency" }
+fixtures_dependency_base = { path = "../../fixtures/dependency_base" }
+fixtures_dependency_derive = { path = "../../fixtures/dependency_derive" }
+local_base16ct = { package = "base16ct", path = "../../fixtures/dependency_same_version/local" }
 
 # A case is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
 [lints.rust]

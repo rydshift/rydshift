@@ -160,7 +160,7 @@ pub(super) fn check_requests(
             )));
         }
     }
-    let failing = root.join("fixtures/fail");
+    let failing = root.join("tooling/fixtures/fail");
     for rejection in &config.requested_rejections {
         if !failing.join(format!("{rejection}.rs")).is_file() && !failing.join(rejection).is_dir() {
             return Err(RunnerError::Message(format!(
@@ -389,18 +389,21 @@ mod tests {
     fn only_errors_that_point_into_the_file_are_selected() {
         let stderr = "\
 warning: unused variable
- --> fixtures/src/strings.rs:4:9
+ --> tooling/fixtures/src/strings.rs:4:9
 error: rydshift: first
- --> fixtures/src/strings.rs:7:5
+ --> tooling/fixtures/src/strings.rs:7:5
 error: rydshift: elsewhere
- --> fixtures/src/issue_strings.rs:2:1
+ --> tooling/fixtures/src/issue_strings.rs:2:1
 error: could not compile `fixtures` (lib) due to 2 previous errors
 ";
         assert_eq!(
-            String::from_utf8_lossy(&errors_in(stderr.as_bytes(), "fixtures/src/strings.rs")),
-            "error: rydshift: first\n --> fixtures/src/strings.rs:7:5\n"
+            String::from_utf8_lossy(&errors_in(
+                stderr.as_bytes(),
+                "tooling/fixtures/src/strings.rs"
+            )),
+            "error: rydshift: first\n --> tooling/fixtures/src/strings.rs:7:5\n"
         );
-        assert!(errors_in(stderr.as_bytes(), "fixtures/src/vec_slices.rs").is_empty());
+        assert!(errors_in(stderr.as_bytes(), "tooling/fixtures/src/vec_slices.rs").is_empty());
     }
 
     #[test]
@@ -424,19 +427,19 @@ error: could not compile `testground` (lib) due to 1 previous error
     fn errors_that_point_into_no_covered_source_are_found_without_the_summary() {
         let stderr = "\
 error: rydshift: covered
- --> fixtures/src/strings.rs:7:5
+ --> tooling/fixtures/src/strings.rs:7:5
 error: rydshift: a module not named
- --> fixtures/src/peek_mut.rs:2:1
+ --> tooling/fixtures/src/peek_mut.rs:2:1
 error: could not compile `fixtures` (lib) due to 2 previous errors
 ";
         let elsewhere = errors_where(stderr.as_bytes(), |block| {
             !block.starts_with(SUMMARY)
                 && !primary_location(block)
-                    .is_some_and(|location| location.contains("fixtures/src/strings.rs"))
+                    .is_some_and(|location| location.contains("tooling/fixtures/src/strings.rs"))
         });
         assert_eq!(
             String::from_utf8_lossy(&elsewhere),
-            "error: rydshift: a module not named\n --> fixtures/src/peek_mut.rs:2:1\n"
+            "error: rydshift: a module not named\n --> tooling/fixtures/src/peek_mut.rs:2:1\n"
         );
     }
 }
