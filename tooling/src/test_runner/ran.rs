@@ -54,18 +54,20 @@ impl Ran {
             }
         }
         let ran_nothing = report.ran_nothing(no_run);
+        // A suite that failed as a whole passed nothing, though no failure names a module of it.
+        let kept = !no_run && !ran_nothing && part.variant.is_none() && report.global.is_empty();
         // A report lists what it was asked for, in order, named for its variant.
         for (module, reported) in selected.modules.iter().zip(&report.modules) {
             if !reported.passed(ran_nothing) {
                 self.failed.modules.insert((part.clone(), module.clone()));
-            } else if !no_run && !ran_nothing && part.variant.is_none() {
+            } else if kept {
                 self.passed.modules.insert((part.clone(), module.clone()));
             }
         }
         for (binary, reported) in selected.binaries.iter().zip(&report.binaries) {
             if !reported.passed(ran_nothing) {
                 self.failed.binaries.insert((part.clone(), binary.clone()));
-            } else if !no_run && !ran_nothing && part.variant.is_none() {
+            } else if kept {
                 self.passed.binaries.insert((part.clone(), binary.clone()));
             }
         }
@@ -104,5 +106,74 @@ impl Ran {
             };
             println!("{name:<40} {:>8.1}s", duration.as_secs_f64());
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use rydshift_ir::plugin::conformance::StrategyRun;
+
+    use super::Ran;
+    use crate::record::Part;
+    use crate::reports::ModuleReport;
+    use crate::selection::{Coverage, Selected};
+    use crate::suite::SuiteReport;
+
+    fn selected(modules: &[&str]) -> Selected {
+        Selected {
+            modules: modules.iter().map(|module| (*module).to_owned()).collect(),
+            binaries: Vec::new(),
+            coverage: Coverage::Whole,
+            gone_modules: Vec::new(),
+            gone_binaries: Vec::new(),
+        }
+    }
+
+    fn report(modules: &[&str], global: Vec<String>) -> SuiteReport {
+        SuiteReport {
+            modules: modules
+                .iter()
+                .map(|module| ModuleReport {
+                    name: (*module).to_owned(),
+                    compile_failure: None,
+                    type_errors: Vec::new(),
+                    entries: Vec::new(),
+                })
+                .collect(),
+            binaries: Vec::new(),
+            global,
+            run: StrategyRun::Run,
+        }
+    }
+
+    #[test]
+    fn a_suite_that_failed_whole_keeps_no_module_as_passed() {
+        let part = Part::plain("suite");
+        let mut ran = Ran::default();
+        ran.take(
+            &part,
+            &selected(&["first", "second"]),
+            report(&["first", "second"], vec!["no such module".to_owned()]),
+            false,
+            Duration::ZERO,
+        );
+        assert!(ran.passed.modules.is_empty());
+        assert!(ran.failed.wholes.contains(&part));
+    }
+
+    #[test]
+    fn a_suite_that_passed_keeps_its_modules() {
+        let part = Part::plain("suite");
+        let mut ran = Ran::default();
+        ran.take(
+            &part,
+            &selected(&["first"]),
+            report(&["first"], Vec::new()),
+            false,
+            Duration::ZERO,
+        );
+        assert!(ran.passed.modules.contains(&(part, "first".to_owned())));
     }
 }
