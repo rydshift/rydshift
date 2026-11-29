@@ -1,12 +1,16 @@
 # rydshift
 
-A Rust-to-TypeScript compiler. rydshift runs inside `rustc` as a compiler driver,
-reads each function's typed THIR after type checking and borrow checking, and
-lowers it to TypeScript. Generated code behaves like the Rust source: integer
-widths and overflow, value semantics, pattern matching, `Option`/`Result`,
-traits and generics, formatting, drops and panics all follow Rust. Where
-JavaScript has no equivalent, the generated code calls `@rydshift/mirror`, a typed
-runtime library.
+A compiler from Rust to other languages. rydshift runs inside `rustc` as a compiler
+driver, reads each function's typed THIR after type checking and borrow checking,
+resolves it to an IR of its own, and hands that IR to a back end, a plugin that
+writes an output language. Two back ends are complete: TypeScript and Swift.
+Kotlin and C# are stubs a build can name, which refuse every crate.
+
+Generated code behaves like the Rust source: integer widths and overflow, value
+semantics, pattern matching, `Option`/`Result`, traits and generics, formatting,
+drops and panics all follow Rust. Where the output language has no equivalent,
+the generated code calls the back end's runtime library. Anything that cannot be
+translated exactly is an error at its span, never an approximation.
 
 The design and the translation decisions are in
 [docs/whitepaper.md](docs/whitepaper.md).
@@ -39,11 +43,12 @@ pub fn parse_side(input: &str) -> Result<u32, String> {
 }
 ```
 
-compiles to (excerpt):
+compiles to TypeScript (excerpt):
 
 ```typescript
-import { U32, Str, Fmt, format, ok, err, panic, Result } from "@rydshift/mirror";
-import type { ParseIntError, Formatter, FmtError } from "@rydshift/mirror";
+import { U32, F64, Str, Fmt, format, ok, err, panicLiteral, Result, RefRecord, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, ParseIntError, Formatter, FmtError } from "@rydshift/mirror";
+const panicSite0 = Location.at("src/shapes.rs", 18, 8);
 export type Shape = {
 	readonly tag: "Circle";
 	radius: number;
@@ -53,17 +58,15 @@ export type Shape = {
 	height: number;
 };
 export const Shape = { area: function(self: Shape): number {
-	let patternValue: Shape = self;
 	let matched: boolean = false;
 	let radius!: number;
-	if (!matched && true && patternValue.tag === "Circle" && (radius = patternValue.radius, true)) {
+	if (!matched && true && self.tag === "Circle" && (radius = self.radius, true)) {
 		matched = true;
 		return 3.141592653589793 * radius * radius;
 	}
 	// ...
 } };
 export function parseSide(input: string): Result<number, string> {
-	Str.expect(input);
 	const try_: Result<number, string> = Result.mapErr(U32.fromStr(Str.trim(input)), (_: ParseIntError): string => {
 		// ... format!("bad side: {input:?}")
 	});
@@ -71,15 +74,71 @@ export function parseSide(input: string): Result<number, string> {
 		return err(try_.error);
 	}
 	const side: number = try_.value;
-	return ok(U32.Mul.mul(side, 2));
+	return ok(U32.mul(side, 2, panicSite0));
 }
 ```
 
-`u32` parsing rejects what Rust rejects, `side * 2` panics on overflow like a
-debug build, and the derived `Debug`, `Clone` and `PartialEq` impls are records
-that generic code receives as dictionaries.
+and to Swift (excerpt):
 
-## How Rust maps to TypeScript
+```swift
+import RydshiftMirror
+
+public enum crate {
+    public enum Shape {
+        case Circle(radius: Swift.Double)
+        case Rect(width: Swift.Double, height: Swift.Double)
+        // ...
+    }
+
+    public static func parse_side(_ input: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString> {
+        // ...
+        let value_3: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString> = try RydshiftMirror.Integer<Swift.UInt32>.fromStr(input.trim()).mapErr(called_closure_0)
+        if !value_3.isOk {
+            return .err(value_3.errValue)
+        }
+        let side: Swift.UInt32 = value_3.okValue
+        return RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.UInt32>.mul(side, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "src/shapes.rs", line: (18 as Swift.UInt32), column: (8 as Swift.UInt32))))
+    }
+}
+
+extension crate.Shape {
+    public static func area(_ this: crate.Shape) throws(RydshiftMirror.Panic) -> Swift.Double {
+        let value: crate.Shape = this
+        block: do {
+            block_1: do {
+                if !(value._variant == (0 as Swift.Int)) {
+                    break block_1
+                }
+                let radius: Swift.Double = value._Circle_radius
+                return ((3.141592653589793 as Swift.Double) * radius) * radius
+            }
+            // ...
+        }
+    }
+}
+```
+
+In both, `u32` parsing rejects what Rust rejects, `side * 2` panics on overflow
+like a debug build, at the location Rust reports, and the derived `Debug`,
+`Clone` and `PartialEq` impls are records (TypeScript) or witnesses (Swift) that
+generic code receives as dictionaries.
+
+## Back ends
+
+| | TypeScript | Swift |
+|---|---|---|
+| Output | one ES module per Rust module | one Swift module per crate, a file per Rust module |
+| Runtime | `@rydshift/mirror` (`mirror/typescript/`) | `RydshiftMirror` and `RydshiftApple`, SwiftPM (`mirror/swift/`), and a runtime for programs that abort on a panic (`mirror/swift-aborting/`) |
+| Checked with | TypeScript 7, `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` | `swiftc` 6.4, with a warning a failure |
+| Islands | WebAssembly, `wasm64-wasip1` | native static libraries the program links |
+| Platform | `rydshift::web`, the browser's API from its WebIDL | `rydshift::apple`: Foundation, AppKit, UIKit and SwiftUI on macOS, iOS and Mac Catalyst |
+
+How each lowers Rust is in [docs/typescript.md](docs/typescript.md) and
+[docs/swift.md](docs/swift.md); their runtimes in the same and
+[docs/swift-runtime.md](docs/swift-runtime.md); the platforms in
+[docs/platforms.md](docs/platforms.md) and [docs/apple.md](docs/apple.md).
+
+### How Rust maps to TypeScript
 
 | Rust | TypeScript |
 |---|---|
@@ -98,10 +157,22 @@ that generic code receives as dictionaries.
 | `panic!`, failed `unwrap`, out-of-bounds indexing | a thrown `RustPanic` with Rust's message |
 | modules | one TypeScript module per Rust module, with relative imports |
 
+### How Rust maps to Swift
+
+| Rust | Swift |
+|---|---|
+| integers and floats | Swift's own fixed-width types, with Rust's arithmetic, casts and overflow through the runtime (`Integer<UInt32>.mul`) |
+| structs, enums | Swift structs, and Swift enums whose variants' fields are reached through accessors (`_Circle_radius`) |
+| modules | caseless enums: Rust's `crate::a::b` is Swift's `crate.a.b` |
+| trait impls | witnesses (`impl0: DebugWitness`), passed to generic code for its bounds |
+| `&mut` whose borrow ends with the call | `inout`; otherwise the runtime's `MutRef` |
+| `panic!`, failed `unwrap`, out-of-bounds indexing | a typed `throws(Panic)` with Rust's message and location, or an abort under `panic = "abort"` |
+
 ## Requirements
 
 - [pixi](https://pixi.sh). The pixi environment provides rustup, Deno and a C
   toolchain.
+- For the Swift back end, Swift 6.4 or later; `.swift-version` pins it for swiftly.
 - `rust-toolchain.toml` pins the nightly and its `rustc-dev` component; rustup
   installs them on the first build. The driver links against that nightly's compiler
   crates, so it builds and runs only with that toolchain. `cargo rydshift`, the
@@ -120,82 +191,66 @@ Build:
 pixi run build
 ```
 
-Compile a crate, one TypeScript module per Rust module:
+Compile a crate, naming the back end with `--backend` or in a `rydshift.toml`
+beside the manifest (`backend = "swift"`); a build that names none is an error:
 
 ```bash
 pixi run rydshift build --backend typescript --manifest-path path/to/Cargo.toml --out out/
-pixi run rydshift build --backend typescript -p my_crate --out out/      # one package of a workspace
+pixi run rydshift build --backend swift -p my_crate --out out/      # one package of a workspace
 ```
 
-A library's root module is `out/index.ts`, and its module `a::b` is
-`out/a/b.ts`. A top-level library module named `index` or `bin`, followed by
-any underscores, takes one more (`index` is `index_.ts`), so it collides with
-neither. A binary's root module is
-`out/bin/<name>.ts`, which runs `main` when executed:
-
-```bash
-deno run -A out/bin/my_tool.ts
-```
-
-A binary's code calls into the library of its package as Rust does, and its
-generated code imports the library's modules from the same output.
+For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
+`out/a/b.ts`, and a binary's root module is `out/bin/<name>.ts`, which runs `main`
+when executed (`deno run -A out/bin/my_tool.ts`). For Swift a library's root module
+is `out/lib.swift`, its module `a::b` is `out/a.b.swift` (a Swift module rejects two
+files of one name), and a binary's root module is `out/bin/<name>.swift`. A
+top-level module whose name a root file takes, followed by any underscores, takes
+one more (`index` is `index_.ts`, `lib` is `lib_.swift`). A binary's code calls
+into the library of its package as Rust does, and imports it from the same
+output.
 
 Compile a single file, as a library or as a binary:
 
 ```bash
 pixi run rydshift compile --backend typescript src/shapes.rs --out out/
-pixi run rydshift compile --backend typescript --bin src/main.rs --out out/
+pixi run rydshift compile --backend swift --bin src/main.rs --out out/
 ```
 
-Rust that TypeScript cannot express exactly (raw pointers, unions, memory layout
-queries, `transmute`, SIMD, foreign functions) can only run as WebAssembly, which
-is opt-in: set `islands = true` in a `rydshift.toml` beside the package manifest or
-at the workspace root, or pass `--islands`. Without the opt-in such code is an error
+Package a library for the registry, as an npm package or a SwiftPM package:
+
+```bash
+pixi run rydshift package --backend typescript --manifest-path path/to/Cargo.toml --name @scope/name --out out/
+```
+
+What a build reads from `rydshift.toml`, the translation decisions it can set, how
+crates link and how dependencies and the registry work is
+[docs/building.md](docs/building.md).
+
+### Islands
+
+Rust that the output language cannot express exactly (raw pointers, unions,
+memory layout queries, `transmute`, SIMD, foreign functions) can only run as Rust
+compiled for a target of its own, which is opt-in: set `islands = true` in
+`rydshift.toml`, or pass `--islands`. Without the opt-in such code is an error
 that says so.
 
-With it, `rydshift build` sets each function that has such code aside, compiles
-the library once more with rustc for `wasm32-wasip1`, and writes the result
-beside the generated code as `<crate>.wasm`: an island. The function is still
-there in TypeScript, under its own name and signature, and calls into the
-island. A panic in the island unwinds there, with every destructor run, and
-goes on through the TypeScript as the panic it is; what the island prints
-keeps its place in the program's output.
+With it, `rydshift build` sets each function that has such code aside and
+compiles the library once more with rustc: for TypeScript to WebAssembly
+(`<crate>.wasm`, loaded by `<crate>.island.ts`), for Swift to a native static
+library (`<crate>.island.a`). The function is still there in the generated code,
+under its own name and signature, and calls into the island. A panic in the
+island unwinds there, with every destructor run, and goes on through the
+generated code as the panic it is; what the island prints keeps its place in the
+program's output.
 
-An island function is a function or a method of an impl that is not generic
-or `async`. What it takes and returns crosses the boundary by value: numbers,
-`bool`, `char`, `String`, `Vec`, arrays, tuples, `Option`, `Result`, `Box`, and
-structs and enums of the crate made of those that have no destructor. A
-parameter may be a shared borrow of any of them (`&str`, `&[T]`, `&T`,
-`Option<&T>`), or a mutable one (`&mut T`, `&mut [T]`): what the function
-changes through it is changed for the caller, also when the function panics.
-Closures, trait objects and other collections do not cross yet, and a function
-that needs an island and takes one is an error that says so. A private helper
-that only island code calls can take anything: it is compiled into the island
-and never called from TypeScript.
-
-A struct, enum or union with a raw pointer or a union in it keeps its values in
-the island. TypeScript holds each by a handle, and the island drops the value,
-running its destructor, when TypeScript lets go of it. Whatever reads or builds
-its fields is an island function; code that only moves the value, lends it or
-keeps it in a collection is translated. A handle crosses as `T`, `&T` or
-`&mut T`, and comes back as `T`, `&T`, or in an `Option` or a `Result`. A type
-like that which is `Copy` or generic keeps its values inside the island. Its
-`Debug` and `Display` run in the island, with the formatter's options.
-
-`usize` and `isize` do not cross, because a pointer is 32 bits in the island,
-and a layout query whose answer is different there stops the build. A binary's
-island is the program's: its library's island functions run in it too, so the
-program has one copy of each static. `rydshift compile` builds a file's island
-from a package it writes under `RYDSHIFT_COMPILE_DIR`, or `rydshift/compile`
-in the user's cache directory.
-
-The first island build of a target directory compiles the standard library for
-the island's target, which takes a minute and fetches its dependencies. The
-loader uses top-level `await` and WebAssembly exception handling, so an island
-needs a current browser or runtime.
-
-Functions that need no island can be put in one by path, for instance where
-Rust compiled to WebAssembly is faster than the translation:
+An island function is a function or a method of an impl that is not generic or
+`async`. What it takes and returns crosses by value: numbers, `bool`, `char`,
+`String`, `Vec`, arrays, tuples, `Option`, `Result`, `Box`, and structs and enums
+of the crate made of those that have no destructor, or borrows of them. A type
+with a raw pointer or a union in it keeps its values in the island, and the
+generated code holds each by a handle. Functions that need no island can be put
+in one by path, for instance where Rust compiled to WebAssembly is faster than
+the translation:
 
 ```toml
 backend = "typescript"
@@ -206,56 +261,68 @@ functions = ["codec::tables::decode", "codec::tables::Table::lookup"]
 modules = ["codec::simd"]
 ```
 
-A path that names nothing, names several items, or names a constant, a static
-or a generic function is an error.
+What crosses and how is [docs/islands.md](docs/islands.md); how an island is
+built, and the toolchain its first build makes, is
+[docs/building.md](docs/building.md).
 
 The compiler reports anything it cannot translate exactly as an error at the
 offending span. A crate whose island cannot be built has no output at all. A
-module with an error is left out of the output and the build
-fails; the modules without one are still written. Generated code
-imports `@rydshift/mirror` (from npm) and type-checks under TypeScript 7 with
-`strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
+module with an error is left out of the output and the build fails; the modules
+without one are still written.
 
 ## Testing
 
 ```bash
-pixi run test          # build, then the parity suite
+pixi run test          # build, then the parity suite for every back end
 pixi run test:verbose  # the same, with full diagnostics and diffs
-pixi run test:mirror   # the runtime library's own tests
-pixi run test:unit     # Rust unit tests
+pixi run test:mirror   # the TypeScript runtime's own tests
+pixi run test:mirror-swift # the Swift runtime's own tests
+pixi run test:unit     # Rust unit tests, and the gates on the tree
+pixi run verify        # every check
 ```
 
-The parity suite is a conformance runner: for each back end it compiles each
-fixtures crate with rydshift, has the back end check the output (TypeScript
-type-checks it with TypeScript 7), then runs every `main` and `panic_case_*`
-entry both natively and through the back end (Deno, for TypeScript) and compares
-stdout and stderr byte for byte, the exit code, and the panic message. It also compiles each program in `tooling/fixtures/fail/`
-and checks that rydshift rejects it with exactly the diagnostics its `//~ ERROR`
-comments name, each at its line. Pass module names to run a subset:
-`./target/debug/test-runner strings iterators`, and `--backend <name>` for one back end.
+The parity suite is a conformance runner: for each back end it compiles the
+testground's packages with rydshift, has the back end check the output, then runs
+every `main` and `panic_case_*` entry both natively and through the back end
+(Deno for TypeScript, a compiled Swift program for Swift) and compares stdout and
+stderr byte for byte, the exit code, and the panic message. It also compiles each
+program in `tooling/fixtures/fail/` and checks that rydshift rejects it with
+exactly the diagnostics its `//~ ERROR` comments name, each at its line, and runs
+the testground's projects: a page in Chromium, Firefox and WebKit, and Apple apps
+driven by XCUITest. Pass module names to run a subset:
+`./target/debug/test-runner strings iterators`, and `--backend <name>` for one
+back end. The rest is [docs/testing.md](docs/testing.md).
 
 ## Project structure
 
 ```
+cargo_rydshift/      cargo rydshift, the launcher: installs the toolchain, the driver
+                     and plugins, and runs the driver
 rydshift_driver/     the compiler: a rustc driver
   src/driver/        command line, cargo integration, rustc callbacks, island builds
   src/resolve/       rustc's THIR to the Rydshift IR, and what each item needs
-rydshift_ir/         the IR, independent of rustc and of the output language, and
-                     the contract a back end implements
-  src/island/        what a back end cannot express, what is set aside for it,
-                     and the exports that reach it
+rydshift_ir/         the IR, independent of rustc and of the output language, the
+                     contract a back end implements and the plugin protocol
 rydshift_typescript/ the TypeScript back end: prints the IR through an oxc AST
-mirror/typescript/   @rydshift/mirror, the runtime library
+rydshift_swift/      the Swift back end
+rydshift_kotlin/     stub back ends, which refuse every crate
+rydshift_csharp/
+mirror/typescript/   @rydshift/mirror, the TypeScript runtime
+mirror/runtime_kernels/ Rust's float functions compiled to WebAssembly for the
+                     TypeScript runtime
+mirror/swift/        RydshiftMirror and RydshiftApple, the Swift runtimes
+mirror/swift-aborting/ the Swift runtime of a program that aborts on a panic
 rydshift_island/     the Rust every island is compiled with
-rydshift/            the platforms for translated Rust: web, the browser's API generated
-                     from its WebIDL, with listeners, timers, fetch and storage
-tooling/             conformance runner, the native fixture probe, and browser/, the
-                     generator of the bindings of rydshift::web
-tooling/fixtures/    the parity fixtures crate, islands/ for functions set aside,
-                     wrapping/ without overflow checks, edition2021/ for the
-                     older edition, and fail/ for rejected programs
+rydshift/            the platforms for translated Rust: rydshift::web and
+                     rydshift::apple, much of them generated
+tooling/             conformance runner, the native fixture probe, and the
+                     generators of the platforms' bindings
+tooling/fixtures/    the fixture packages, each behavior on its own, and fail/ for
+                     rejected programs
 tooling/testground/  the parity suite, and projects built as a user's would be: a page
                      in three browser engines, and Apple apps driven by XCUITest
+tooling/oracles/     Rust's own standard library and libm, which the runtimes are held to
+tooling/island_probe/ a crate with islands written by hand, for testing island hosts
 docs/                whitepaper and design notes
 ```
 

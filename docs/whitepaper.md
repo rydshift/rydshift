@@ -598,9 +598,10 @@ one that keeps exact parity.
   program the crate was analysed as. A panic unwinds inside it, with every
   destructor run, and goes on through the TypeScript as the panic it is, so the
   island's standard library is built to unwind. What the island prints goes
-  through the program's own output, in order. A pointer is 32 bits there:
-  `usize` and `isize` do not cross, and a layout query whose answer differs
-  between the two targets stops the build at the query. What is written into the
+  through the program's own output, in order. A pointer is as wide there as
+  where the crate was analysed, so `usize` and `isize` cross as the values they
+  are, and a layout query whose answer differs between the two targets stops the
+  build at the query. What is written into the
   crate moves no line of it. Float functions the island computes are Rust's own
   `libm`, which is what the runtime ports.
 - **Rejection rule:** code that needs WebAssembly and whose signature cannot
