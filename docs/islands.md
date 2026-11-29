@@ -2,7 +2,7 @@
 
 What an island is compiled from, what crosses to it and how.
 
-## `mirror/island/`
+## `rydshift_island/`
 
 What a crate with islands stands on. `src/support.rs` runs an
 island function for an export, catches a panic with its message and every destructor run,

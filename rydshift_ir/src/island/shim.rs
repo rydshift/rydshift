@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use mirror_island::source;
+use rydshift_island::source;
 
 use super::classification::{
     Access, Crossing, Fields, Given, Home, Lend, Record, RecordShape, Safety,

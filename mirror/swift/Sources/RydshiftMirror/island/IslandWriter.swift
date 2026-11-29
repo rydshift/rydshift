@@ -1,5 +1,5 @@
 /// The bytes a call hands an island, written from the front in the order the island's half of
-/// the codec reads them (`mirror/island/src/wire/mod.rs`): a number is its bytes, least
+/// the codec reads them (`rydshift_island/src/wire/mod.rs`): a number is its bytes, least
 /// significant first; a length is a `u32` before what it counts.
 public struct IslandWriter {
     private(set) var bytes: [UInt8] = []

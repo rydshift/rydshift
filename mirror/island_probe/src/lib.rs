@@ -5,10 +5,10 @@
 #![feature(formatting_options)]
 
 /// The support source as a module of this crate, which is how a crate with islands has it.
-#[path = "../../island/src/support.rs"]
+#[path = "../../../rydshift_island/src/support.rs"]
 mod support;
 /// The island's half of the byte codec, likewise.
-#[path = "../../island/src/wire/mod.rs"]
+#[path = "../../../rydshift_island/src/wire/mod.rs"]
 mod wire;
 
 mod entries;

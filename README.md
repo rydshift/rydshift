@@ -246,7 +246,7 @@ rydshift_ir/         the IR, independent of rustc and of the output language, an
                      and the exports that reach it
 rydshift_typescript/ the TypeScript back end: prints the IR through an oxc AST
 mirror/typescript/   @rydshift/mirror, the runtime library
-mirror/island/       the Rust every island is compiled with
+rydshift_island/     the Rust every island is compiled with
 rydshift/            the platforms for translated Rust: web, the browser's API generated
                      from its WebIDL, with listeners, timers, fetch and storage
 fixtures/            the parity fixtures crate, islands/ for functions set aside,

@@ -9,7 +9,7 @@ import { RustString } from "../src/string/rust-string.ts";
 import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 
 /** The values and their bytes that both halves of the codec are held to. */
-const CORPUS = readFileSync(new URL("../../island/corpus.txt", import.meta.url), "utf-8")
+const CORPUS = readFileSync(new URL("../../../rydshift_island/corpus.txt", import.meta.url), "utf-8")
 	.split("\n")
 	.filter((line) => line.length > 0 && !line.startsWith("#"))
 	.map((line) => {

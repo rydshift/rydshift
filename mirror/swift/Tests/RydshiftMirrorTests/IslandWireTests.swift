@@ -7,7 +7,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-/// A line of `mirror/island/corpus.txt`: a name, a type and the bytes in hexadecimal.
+/// A line of `rydshift_island/corpus.txt`: a name, a type and the bytes in hexadecimal.
 private struct IslandCorpusLine {
     let name: Swift.String
     let type: Swift.String
@@ -20,13 +20,13 @@ private struct IslandCorpusFault: Error {
     let reason: Swift.String
 }
 
-/// The corpus both halves of the codec are held to, beside this runtime in the repository.
+/// The corpus both halves of the codec are held to, in the repository's `rydshift_island`.
 private func islandCorpus() throws -> [IslandCorpusLine] {
     let here: Swift.String = #filePath
     var components = here.split(separator: "/", omittingEmptySubsequences: false)
-    // This file, its test directory, `Tests` and the package's directory.
-    components.removeLast(4)
-    let path = (components + ["island", "corpus.txt"]).joined(separator: "/")
+    // This file, its test directory, `Tests`, the package's directory and `mirror`.
+    components.removeLast(5)
+    let path = (components + ["rydshift_island", "corpus.txt"]).joined(separator: "/")
     guard let file = fopen(path, "rb") else { throw IslandCorpusFault(reason: "cannot open \(path)") }
     var bytes: [UInt8] = []
     var chunk = [UInt8](repeating: 0, count: 4096)

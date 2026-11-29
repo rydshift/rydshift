@@ -35,7 +35,7 @@ an island is compiled for declares them (`driver/island/toolchain/spec.rs`, and
 `driver/island/target.rs` for a target of rustc's own), and the island toolchain is kept for
 each width. LLVM makes each operation of an
 `AtomicU128` or `AtomicI128` a call of an `__atomic_*_16` function, which the island's support
-implements behind one lock in the shared memory (`mirror/island/src/wide_atomics.rs`), each
+implements behind one lock in the shared memory (`rydshift_island/src/wide_atomics.rs`), each
 crate of the island writing them weakly. An operation behind a lock is as indivisible and as
 ordered as Rust says an atomic's is.
 

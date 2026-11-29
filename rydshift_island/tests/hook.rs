@@ -4,7 +4,7 @@ use std::panic::{self, PanicHookInfo};
 use std::sync::Mutex;
 use std::thread;
 
-use mirror_island::support::{PANICKED, guarded, outcome};
+use rydshift_island::support::{PANICKED, guarded, outcome};
 
 /// The names of the threads whose panics reached the hook the island found in place.
 static REPORTED: Mutex<Vec<String>> = Mutex::new(Vec::new());

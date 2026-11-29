@@ -24,7 +24,7 @@ public struct IslandCodec<Value> {
 }
 
 /// A value that stays in an island, held by the island's `usize` address of the box it was
-/// moved into (`mirror/island/src/wire/handle.rs`). Its type's drop glue hands it back to the
+/// moved into (`rydshift_island/src/wire/handle.rs`). Its type's drop glue hands it back to the
 /// island once, through `Island.release`, where Rust drops the value.
 public struct IslandHandle: Equatable, Sendable {
     public let address: Swift.UInt

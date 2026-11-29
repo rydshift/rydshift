@@ -1,4 +1,4 @@
-/// A formatter lent to an island (`mirror/island/src/wire/format.rs`): it crosses as how it
+/// A formatter lent to an island (`rydshift_island/src/wire/format.rs`): it crosses as how it
 /// formats, the island formats with a formatter of the same options into text of its own, and
 /// that text comes back to be written where this formatter writes.
 extension Island {

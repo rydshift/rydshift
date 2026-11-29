@@ -1,5 +1,5 @@
 /// What the support of one crate key exports beside the crate's own functions
-/// (`mirror/island/src/support.rs`): how the last call on this thread ended, its message and the
+/// (`rydshift_island/src/support.rs`): how the last call on this thread ended, its message and the
 /// location of its panic, and
 /// the bytes of a call's arguments and of its answer, and the island's standard output, which
 /// the program writes through once it calls into the island (`Io.route`), and what the program

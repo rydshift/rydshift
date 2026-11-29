@@ -3,7 +3,7 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::task::{Context, Poll, Waker};
 
-use mirror_island::support::message_of;
+use rydshift_island::support::message_of;
 
 /// One entry of a fixture module: `<package>::<module>::<name>`.
 struct Entry {

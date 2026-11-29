@@ -256,7 +256,7 @@ throw a panic the island caught as the program's own; `Island.lendSlice` and its
 (`IslandSlices.swift`) hand an export where a slice's elements are, a `MutSlice`'s those of what
 holds them in a program of one thread and otherwise a copy written back under their lock;
 `IslandCodecs` is the host's half of
-`mirror/island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
+`rydshift_island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
 as its options (`Island.formatter`, `Island.formatted`).
 `panic/AssertUnwindSafe.swift` holds the marked value and supplies the witnesses for its
 formatting, default, dereference and future impls; its mutable projection writes the field back

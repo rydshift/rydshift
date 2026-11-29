@@ -481,10 +481,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
-name = "mirror_island"
-version = "0.0.0"
-
-[[package]]
 name = "mirror_island_probe"
 version = "0.0.0"
 
@@ -947,10 +943,14 @@ dependencies = [
 name = "rydshift_ir"
 version = "0.1.0"
 dependencies = [
- "mirror_island",
+ "rydshift_island",
  "serde",
  "serde_json",
 ]
+
+[[package]]
+name = "rydshift_island"
+version = "0.1.0"
 
 [[package]]
 name = "rydshift_kotlin"
@@ -1270,9 +1270,9 @@ dependencies = [
  "fixtures_wide_atomics",
  "fixtures_wrapping",
  "insta",
- "mirror_island",
  "reference_math",
  "rydshift_ir",
+ "rydshift_island",
  "serde",
  "serde_json",
  "testground",

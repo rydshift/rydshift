@@ -13,7 +13,7 @@ Every site that may panic carries where Rust reports the panic (`symbol.rs`: `Pa
 and the `caller` of a checked operator or index), which the driver computes as rustc's
 `span_as_caller_location` does (`resolve/spans.rs`).
 Stable Rust: it knows neither rustc nor any output language, and depends on `serde` and on
-the text of `mirror/island`'s sources.
+the text of `rydshift_island`'s sources.
   - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
     language. `std_item/` holds the std library's items as enums, one file per family;
     functions whose operands and environment say everything, including `std::process::id`,
