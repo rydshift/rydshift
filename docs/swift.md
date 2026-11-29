@@ -900,7 +900,11 @@ makes of each object a body's values hold (`Body::objects`), found by the object
 types with each part a standard iterator's type names again that has no glue left out, as the
 driver names what an iterator owns only where it has glue (`objects/proved.rs`): toward the callee what a call of the
 method there hands, toward the caller what a call of generic code hands for a bound of the same
-type. Where a bound does not hold at the object, the method's entry in the vtable is vacant and
+type. Where both sides write each member of the object alike, the object crosses as itself and
+its methods are handed the witnesses their callers hand. Where a bound is a `Clone` or a `Copy`
+of a closure the caller holds as an `Owning`, which the body that made the object cannot prove,
+the slot is the runtime's `OwningClone` or `OwningCopy` (`crossed/remade.rs`). Where a bound does
+not hold at the object, the method's entry in the vtable is vacant and
 the conformer's requirement unreachable, so the module declares a conformer per trait and set of
 vacant methods, and one per trait whose methods adapt the witnesses their callers hand them
 instead, which a forwarding enum crosses an object by, by Swift's cast or by recasters. A trait whose own bound by a function trait erases a parameter takes it, in its
@@ -986,8 +990,11 @@ place, a panic's unwinding included (`crossed/method.rs`, `forwarded/functions.r
 which a `&mut` a requirement or a crossed conformer's method takes or gives refers to, as
 vectors nested in a vector, is made with each vector, deque or box it holds a view of the other
 side's, each of whose changes is made that one's too, in place, and which crosses back as that one
-(`Crossing::Placed` in `items/recast.rs`, `adts/objects.rs`, the runtime's `Placing.swift`): a vector the caller pushes to through a `&mut` the impl gives back, of what it
-was handed or of its own, is the one both hold, as Rust's `&mut` is one place. A bound by
+(`Crossing::Placed` in `items/recast/`, `adts/objects.rs`, the runtime's `Placing.swift`): a vector the caller pushes to through a `&mut` the impl gives back, of what it
+was handed or of its own, is the one both hold, as Rust's `&mut` is one place. A `&mut` of a
+vector, a deque, a box or a slice that generic code keeps, as what it gives back holds it, crosses
+the same way, a view of the place rather than a copy taken back as the call ends
+(`generics/handed.rs`, `crossed/placed.rs`). A bound by
 an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased witness,
 which forwards to the impl's where the bound fixes the items, as the impl's are then the same
 type, and, where it leaves them open, to the impl's read at the `Any` that holds them
@@ -1000,7 +1007,7 @@ witnesses are read through the enum the body's proof of the bound gives (`Body::
 `witnesses/associated/projections.rs`). An impl's member that meets a requirement reads such a value back as the impl's
 type, inside an option, an array, a tuple, a vector, a deque, a box, a result or a `&mut` too,
 and a place the requirement takes `inout` as a variable of the impl's type written back however
-the call ends (`items/recast.rs`); a place an impl's method takes is its requirement's at the
+the call ends (`items/recast/`); a place an impl's method takes is its requirement's at the
 impl's types (`adapted/mod.rs`'s `place_at_impl`). A call that knows the impl, by the proof of
 the callee's bound, hands such a value as itself and reads back what the callee gives
 (`crossed/erased.rs`), and generic code whose type parameter is held as an impl's `Self` holds a
@@ -1181,9 +1188,17 @@ name is in camel case (`calls/numbers.rs`), and a float's math that Rust asks th
 is the runtime's port of Rust's own `libm`, through `RustFloat` (`num/float/Libm.swift`,
 `num/libm/`), the same on every platform, which `pixi run test:float-swift` holds to the
 toolchain's. A
-function pointer cast to an integer, equality and `ptr::fn_addr_eq` read a stable address word through
-`Memory.functionAddress`, then truncates it to the destination width as Rust does
-(`body/casts.rs`). A
+function pointer is the runtime's `FnPointer`: its function beside the address Rust compares and
+casts it by, made where a function item or a closure is made a pointer, at the address the
+runtime's `FnAddresses` keeps for that function at its type arguments, so a function made a
+pointer twice is one pointer however generic code holds it, as Swift wraps a function value anew
+in a thunk wherever generic code takes it (`body/coercions/pointers.rs`). A cast to an integer,
+equality, `ptr::fn_addr_eq` and generic code's `PartialEq` (`FnPointerEq`) read that address, a
+cast truncating it to the destination width as Rust does (`body/casts.rs`). The standard
+library's callable parameters and generic code bounded by a function trait are handed the
+function; generic code gives back the pointer it was lent, by the address recorded against what
+it holds (`generics/crossed/pointers.rs`), and a box or an assertion of a pointer is an `Owning`
+holding the address beside the function (`runtime/owning.rs`). A
 literal reaches the back end only after the resolver has paired its kind with its rustc scalar
 type; a mismatched integer, Boolean, character or float literal is an internal diagnostic
 (`body/literals.rs`). A raw operator expression likewise reaches primitive lowering only for a

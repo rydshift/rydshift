@@ -108,7 +108,11 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
     types and THIR. Selection tells the resolver which needs the back end expresses
     (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
-    those is resolved as any other is (`calls/mod.rs`). A standard `FromIterator` proof keeps
+    those is resolved as any other is (`calls/mod.rs`). A function pointer handed to the standard
+    library where it takes a callable is marked as the function it holds (`calls/pointers.rs`), and
+    a call of a method of a trait of the crate's on a trait object is handed, after the method's
+    own proofs, those of its trait's function-trait bounds (`calls/proofs.rs`). A standard
+    `FromIterator` proof keeps
     the bounds of non-collection outputs and records the element-growth layout for vectors,
     boxed slices and cows of slices. A borrowed set operator likewise records the construction
     proofs and layout of the owned set it returns (`body/proofs/collections.rs`). Each proof

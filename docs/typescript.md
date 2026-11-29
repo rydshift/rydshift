@@ -91,7 +91,8 @@ Patterns of tagged standard enums, including both variants of `TryLockError`, co
 runtime object's `tag` and read its numeric payload where the variant holds one.
 A mutable reference to a function value uses the runtime reference object, so replacing a
 function pointer writes the caller's place. Function-pointer equality and `ptr::fn_addr_eq`
-compare the stable synthetic addresses used by pointer-to-integer casts. Shared function references remain the function
+compare the stable synthetic addresses used by pointer-to-integer casts, and so does generic
+code's `PartialEq` of one (`Mem.FunctionPartialEq`). Shared function references remain the function
 value itself. When a callable reference is handed through another callable bound, the call reads
 the referenced function and instantiates the receiving bound with that function's signature,
 while keeping the original place borrowed rather than transferring its drop glue.
@@ -354,7 +355,9 @@ of a `BufWriter`, `LineWriter`, `IntoInnerError`, `Bytes`, `Lines` or `Split`, w
 value while the function made of it stands in its place, so what it writes or reads through
 still reaches the value (`expressions/program_callables/`, `lang/closure.ts`,
 `io/held-values.ts`). Generic code calls it through a
-record that also answers the value's other traits (`Closure.heldRecord`). What a standard trait's
+record that also answers the value's other traits (`Closure.heldRecord`), and so does a call of
+a method of a trait object generic code made of such a value, whose own bounds' records read the
+value the function made of it holds. What a standard trait's
 method of the program's impl takes as its own type parameters crosses by the codecs a call of the
 program's names, `fold`'s and `try_fold`'s; any other call, the runtime's own among them, names
 none, and the method holds handles in their place (`Island.foldCodec`, `HANDLED`), as code generic

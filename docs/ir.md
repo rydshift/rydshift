@@ -66,6 +66,15 @@ the text of `mirror/island`'s sources.
     generic callee, the callee's declaration-form reference. The latter preserves representation
     decisions that depend on whether a trait argument was declared as a type parameter. It also
     keeps the selecting item's overflow decision for standard operator records.
+    A call of a method of a trait of the crate's on a trait object holds, after the proofs of the
+    method's own bounds, the proof at the call's types of each function-trait bound the trait
+    declares on one of its parameters (`Call::proofs`): what a back end that holds a value of the
+    program's as the function made of it, where generic code made the object, reads the value by.
+    A function type says what a value of it owns (`Captures`). A function pointer's is
+    `Captures::Pointer`, apart from a function item's and a closure's, as a back end may hold a
+    pointer beside the address Rust compares and casts it by; a pointer handed where the standard
+    library takes a callable, a parameter of a type parameter bounded by a function trait, is
+    marked `CoercionKind::PointerFunction`, the function it holds.
     A web
     feature-token conversion carries the token's Rust shape so an inbound proof can be rebuilt
     while outbound conversion erases the proof from the platform value. A web union records

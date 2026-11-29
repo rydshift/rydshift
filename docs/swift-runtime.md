@@ -17,7 +17,10 @@ impl's own of `Iterator` or a recasting witness that reads the impl's iterator a
 the same generator writes (`tooling/src/erased_forwards/`), an `Iterator` whose every requirement
 calls the impl's, each item it gives cast to `Any` and each it is handed cast back, a closure and
 an `Owning` called through one of the impl's items, made again as they are, an iterator of the
-runtime's it gives crossed (`CrossedAdapters.swift`), and each witness the requirement is handed
+runtime's it gives crossed (`CrossedAdapters.swift`: a crossing of a vector's or a slice's
+`Elements` writes each step and each element written through it into the iterator it crosses, so
+an object made of a `&mut` of that iterator, whose place reads a crossing each time, steps the
+caller's), and each witness the requirement is handed
 read at the impl's: one of the items through the `Erased<Trait>` whose `erased` is the witness
 handed (`HandedOrd`, `RecastClone`), `Try` and `IntoIterator` of the item alike, one of the
 iterator itself the impl's own or read so (`RecastDoubleEndedItems`, `RecastExactSize`), and one
@@ -261,7 +264,12 @@ through the wrapper's place. Its asserted-callable witnesses use `Owning`, gener
 callable's arguments and result, so no typed-throwing function type is a generic argument. The
 back end reads a non-owning callable through `Owning.function` and lends it through a proxy that
 replaces the enclosing `Owning` when written. `Owning.function` is mutable because a write
-through a box of a function pointer replaces that function without replacing its allocation.
+through a box of a function pointer replaces that function without replacing its allocation, and
+`Owning.address` holds that pointer's address beside it. A function pointer is `FnPointer`
+(`lang/FnPointer.swift`), its function beside its address: `FnAddresses` gives one address to each
+function at its type arguments, nonzero as Rust's are, and records the address of a pointer
+generic code is lent the function of against what that code holds, which gives the same pointer
+back. `FnPointerEq` is its `PartialEq` and `Eq`, by address.
 `OsStr`, `OsString`, `Path` and `PathBuf` are the runtime's `Vec<UInt8>` of their bytes, a box of
 one a `Box` of it, and a path's `Components` a port of Rust's state machine, as the TypeScript
 runtime's is (`path/`). `CStr` and `CString` are the runtime's `Vec<UInt8>` of their bytes, the
