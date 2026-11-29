@@ -15,6 +15,7 @@ mod layouts;
 mod pool;
 mod process;
 mod progress;
+mod projects;
 mod published;
 mod ran;
 mod reached;
@@ -37,6 +38,7 @@ use fixtures::{Entries, check_requests, declared_modules, list_entries, prepare,
 use layouts::check_layouts;
 use process::{BackEnd, Compiler, required_binary, workspace_root};
 use progress::Progress;
+use projects::{PROJECTS, reaches, run_projects};
 use published::Variant;
 use ran::Ran;
 use record::{Part, Record};
@@ -310,7 +312,15 @@ fn run_back_end(
             ran.failed.layouts.insert(layout.name.clone());
         }
     }
-    print_reports(&tools.back_end, &ran.reports, &rejections, &layouts, config);
+    let projects = run_back_end_projects(tools, config, &scope, &mut ran)?;
+    print_reports(
+        &tools.back_end,
+        &ran.reports,
+        &rejections,
+        &layouts,
+        &projects,
+        config,
+    );
     ran.print_slowest();
     let all_passed = ran
         .reports
@@ -319,7 +329,8 @@ fn run_back_end(
         && rejections
             .iter()
             .all(|rejection| rejection.problem.is_none())
-        && layouts.iter().all(|layout| layout.problem.is_none());
+        && layouts.iter().all(|layout| layout.problem.is_none())
+        && projects.iter().all(|project| project.problem.is_none());
     let Ran {
         covered, failed, ..
     } = ran;
@@ -334,6 +345,42 @@ fn run_back_end(
         );
     }
     Ok(all_passed)
+}
+
+/// Runs the projects of the back end of `tools` the run covers, and takes in what each did. A
+/// project the command line names that the back end does not reach is said not to be run.
+fn run_back_end_projects(
+    tools: &Tools,
+    config: &Config,
+    scope: &Scope<'_>,
+    ran: &mut Ran,
+) -> Result<Vec<projects::ProjectReport>, RunnerError> {
+    for name in &config.requested_projects {
+        if !PROJECTS
+            .iter()
+            .any(|project| project.name == name && reaches(&tools.back_end, project))
+        {
+            report_unrun(
+                config,
+                tools,
+                format!(
+                    "`project/{name}` is of a platform `{}` does not reach",
+                    tools.back_end.name
+                ),
+            )?;
+        }
+    }
+    let Some(checks) = scope.projects(config) else {
+        return Ok(Vec::new());
+    };
+    let reports = run_projects(&tools.root, &tools.back_end, config, &checks)?;
+    for report in &reports {
+        ran.covered.projects.insert(report.name.clone());
+        if report.problem.is_some() {
+            ran.failed.projects.insert(report.name.clone());
+        }
+    }
+    Ok(reports)
 }
 
 /// Whether a part of a suite has anything to run: a module, or a binary of a suite of binaries

@@ -1,0 +1,18 @@
+[package]
+name = "testground_swiftui"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+rydshift = { path = "../../../../../rydshift", features = ["swiftui"] }
+
+# The interface whose views SwiftUI hosts, which each platform's rydshift.toml enables.
+[features]
+appkit = ["rydshift/appkit"]
+uikit = ["rydshift/uikit"]
+
+# Keep this crate standalone (not part of parent workspace)
+[workspace]

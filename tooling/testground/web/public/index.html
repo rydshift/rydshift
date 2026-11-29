@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Rydshift web testground</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				font-family: system-ui, -apple-system, sans-serif;
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 2rem;
+				background: #f5f5f5;
+			}
+			h1 {
+				color: #333;
+			}
+			.card {
+				background: white;
+				border-radius: 8px;
+				padding: 1.5rem;
+				margin-bottom: 1rem;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			}
+			.card h2 {
+				margin-top: 0;
+				color: #444;
+			}
+			.result {
+				background: #f0f0f0;
+				padding: 0.5rem 1rem;
+				border-radius: 4px;
+				font-family: monospace;
+				margin: 0.5rem 0;
+			}
+			button {
+				background: #4a90d9;
+				color: white;
+				border: none;
+				padding: 0.5rem 1rem;
+				border-radius: 4px;
+				cursor: pointer;
+				margin-right: 0.5rem;
+				margin-bottom: 0.5rem;
+			}
+			button:hover {
+				background: #357abd;
+			}
+			input {
+				padding: 0.5rem;
+				border: 1px solid #ccc;
+				border-radius: 4px;
+				margin-right: 0.5rem;
+			}
+			.success {
+				color: #2e7d32;
+			}
+			.error {
+				color: #c62828;
+			}
+			#signup-form label {
+				display: block;
+				margin-top: 0.75rem;
+				font-weight: 600;
+			}
+			#signup-form label.inline {
+				font-weight: normal;
+			}
+			.field-error {
+				color: #c62828;
+				font-size: 0.9rem;
+				min-height: 1.2em;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Rydshift web testground</h1>
+		<p>Rust translated to TypeScript, bundled, and driven in the browser.</p>
+
+		<div class="card">
+			<h2>Counter</h2>
+			<div>
+				<button id="counter-increment">Increment</button>
+			</div>
+			<div class="result" id="counter-result">Counter: 0</div>
+		</div>
+
+		<div class="card">
+			<h2>Island (WebAssembly)</h2>
+			<div>
+				<input type="text" id="island-text" placeholder="Text" value="hello" />
+				<button id="island-checksum">Checksum</button>
+				<button id="island-counts">Count bytes</button>
+			</div>
+			<div class="result" id="island-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="number" id="island-index" placeholder="Index" value="0" />
+				<button id="island-byte">Byte at index</button>
+			</div>
+			<div class="result" id="island-byte-result">-</div>
+		</div>
+
+		<div class="card">
+			<h2>Float kernels (WebAssembly)</h2>
+			<div>
+				<input type="number" id="kernel-base" placeholder="Base" value="2" step="any" />
+				<input type="number" id="kernel-exponent" placeholder="Exponent" value="10" step="any" />
+				<button id="kernel-compute">Compute</button>
+			</div>
+			<div class="result" id="kernel-result">-</div>
+		</div>
+
+		<div class="card">
+			<h2>Browser</h2>
+			<div>
+				<button id="ping">Ping</button>
+				<button id="ping-detach">Stop listening</button>
+			</div>
+			<div class="result" id="ping-result">Pings: 0</div>
+			<div class="result" id="ping-status">Listening</div>
+			<div style="margin-top: 1rem">
+				<button id="timer-start">Start timer</button>
+				<button id="timer-cancel">Cancel timer</button>
+			</div>
+			<div class="result" id="timer-result">Timer: idle</div>
+			<div style="margin-top: 1rem">
+				<button id="fetch-run">Fetch /api/test</button>
+			</div>
+			<div class="result" id="fetch-result">-</div>
+			<div style="margin-top: 1rem">
+				<button id="promise-run">Await apiMessage()</button>
+				<button id="promise-method">Await Counter.reported()</button>
+			</div>
+			<div class="result" id="promise-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="text" id="note" placeholder="Note" />
+				<button id="note-save">Save note</button>
+				<button id="note-clear">Clear note</button>
+			</div>
+			<div class="result" id="note-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="text" id="tag-name" placeholder="Element name" value="li" />
+				<button id="tag-create">Create element</button>
+			</div>
+			<ul id="tag-list"></ul>
+			<div class="result" id="tag-result">-</div>
+			<div style="margin-top: 1rem">
+				<button id="pick-color">Pick a color</button>
+				<button id="share">Share</button>
+			</div>
+			<div class="result" id="eye-dropper-result">-</div>
+			<div class="result" id="share-result">-</div>
+			<div class="result" id="options-target">Options of operations only some engines read</div>
+			<div class="result" id="options-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="text" id="worker-text" placeholder="Words" value="one two three" />
+				<button id="worker-count">Count in a worker</button>
+			</div>
+			<div class="result" id="worker-result">-</div>
+			<div style="margin-top: 1rem">
+				<button id="ledger-send">Send a ledger to a worker</button>
+			</div>
+			<div class="result" id="ledger-result">-</div>
+			<div style="margin-top: 1rem">
+				<button id="crossing-send">Send iterators and closures to a worker</button>
+			</div>
+			<div class="result" id="crossing-result">-</div>
+			<div style="margin-top: 1rem">
+				<input type="text" id="threads-count" placeholder="Count" value="100" />
+				<button id="threads-sum">Sum squares in threads</button>
+				<button id="threads-on-page">Sum on the page's thread</button>
+			</div>
+			<div class="result" id="threads-result">-</div>
+			<div style="margin-top: 1rem">
+				<button id="panic-button">Panic</button>
+			</div>
+		</div>
+
+		<div class="card">
+			<h2>Sign-up Form</h2>
+			<form id="signup-form" novalidate>
+				<label for="signup-name">Name</label>
+				<input type="text" id="signup-name" name="name" autocomplete="off" />
+				<div class="field-error" id="signup-name-error" role="alert"></div>
+				<label for="signup-email">Email</label>
+				<input type="email" id="signup-email" name="email" autocomplete="off" />
+				<div class="field-error" id="signup-email-error" role="alert"></div>
+				<label for="signup-tickets">Tickets</label>
+				<input type="text" id="signup-tickets" name="tickets" value="1" />
+				<div class="field-error" id="signup-tickets-error" role="alert"></div>
+				<label for="signup-track">Track</label>
+				<select id="signup-track" name="track">
+					<option value="">Choose one</option>
+					<option value="rust">Rust</option>
+					<option value="web">Web</option>
+					<option value="tools">Tools</option>
+				</select>
+				<div class="field-error" id="signup-track-error" role="alert"></div>
+				<label class="inline">
+					<input type="checkbox" id="signup-newsletter" name="newsletter" />
+					Send me the newsletter
+				</label>
+				<button type="submit" id="signup-submit">Sign up</button>
+			</form>
+			<div class="result" id="signup-status" role="status">-</div>
+			<div class="result" id="signup-summary">-</div>
+			<ul id="signup-attendees"></ul>
+		</div>
+
+		<div class="card">
+			<h2>Test Results</h2>
+			<div id="test-results">Running tests...</div>
+		</div>
+
+		<script type="module" src="./app.js"></script>
+	</body>
+</html>

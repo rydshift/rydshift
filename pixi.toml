@@ -33,18 +33,18 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "generate:apple" = "deno run -A tooling/apple/generate.ts"
 "generate:erased-iterators" = "cargo run --quiet -p tooling --bin erased-iterators -- $PIXI_PROJECT_ROOT"
 "generate:aborting" = "swift run --package-path tooling/aborting --scratch-path target/swift/aborting -c release Aborting $PIXI_PROJECT_ROOT && cargo run --quiet -p tooling --bin aborting-sources -- $PIXI_PROJECT_ROOT"
-# The Apple playground: each app's crate translated and its Xcode project generated, then the app
+# The Apple testground: each app's crate translated and its Xcode project generated, then the app
 # driven through its interface by XCUITest: the AppKit app on the Mac, the UIKit app on the iOS
 # Simulator and Mac Catalyst.
-"apple:transpile:appkit" = { cmd = "deno run -A playground/apple/scripts/transpile.ts appkit", depends-on = ["build:compiler"] }
-"apple:transpile:uikit" = { cmd = "deno run -A playground/apple/scripts/transpile.ts uikit", depends-on = ["build:compiler"] }
-"apple:test:macos" = { cmd = "deno run -A playground/apple/scripts/test.ts macos", depends-on = ["apple:transpile:appkit"] }
-"apple:test:ios" = { cmd = "deno run -A playground/apple/scripts/test.ts ios", depends-on = ["apple:transpile:uikit"] }
-"apple:test:catalyst" = { cmd = "deno run -A playground/apple/scripts/test.ts catalyst", depends-on = ["apple:transpile:uikit"] }
-"apple:transpile:swiftui" = { cmd = "deno run -A playground/apple/scripts/transpile.ts swiftui", depends-on = ["build:compiler"] }
-"apple:test:swiftui:macos" = { cmd = "deno run -A playground/apple/scripts/test.ts swiftui-macos", depends-on = ["apple:transpile:swiftui"] }
-"apple:test:swiftui:ios" = { cmd = "deno run -A playground/apple/scripts/test.ts swiftui-ios", depends-on = ["apple:transpile:swiftui"] }
-"apple:test:swiftui:catalyst" = { cmd = "deno run -A playground/apple/scripts/test.ts swiftui-catalyst", depends-on = ["apple:transpile:swiftui"] }
+"apple:transpile:appkit" = { cmd = "deno run -A tooling/testground/apple/scripts/transpile.ts appkit", depends-on = ["build:compiler"] }
+"apple:transpile:uikit" = { cmd = "deno run -A tooling/testground/apple/scripts/transpile.ts uikit", depends-on = ["build:compiler"] }
+"apple:test:macos" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts macos", depends-on = ["apple:transpile:appkit"] }
+"apple:test:ios" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts ios", depends-on = ["apple:transpile:uikit"] }
+"apple:test:catalyst" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts catalyst", depends-on = ["apple:transpile:uikit"] }
+"apple:transpile:swiftui" = { cmd = "deno run -A tooling/testground/apple/scripts/transpile.ts swiftui", depends-on = ["build:compiler"] }
+"apple:test:swiftui:macos" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts swiftui-macos", depends-on = ["apple:transpile:swiftui"] }
+"apple:test:swiftui:ios" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts swiftui-ios", depends-on = ["apple:transpile:swiftui"] }
+"apple:test:swiftui:catalyst" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts swiftui-catalyst", depends-on = ["apple:transpile:swiftui"] }
 # The generator's rules on small samples of IDL and specification text.
 "test:generator" = "deno check tooling/bindings tooling/browser tooling/apple && npx vitest run --root tooling"
 "build:mirror" = { cmd = "deno run -A npm:typescript@7.0.2/tsc -p mirror/typescript", depends-on = ["build:kernels"] }
@@ -105,7 +105,7 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 [dependencies]
 # Toolchain pinned in rust-toolchain.toml. brads-forge: not on conda-forge.
 rustup = "*"
-# Supports the playground package scripts.
+# npm: packs the runtime for the web testground, and runs Playwright and Vitest.
 nodejs = ">=24"
 # Runs generated fixtures and the TypeScript runtime tests.
 deno = { version = "*", channel = "https://prefix.dev/github-releases" }
@@ -133,6 +133,6 @@ mold = ">=2.40"
 # The libraries headless WebKit needs and a Linux host may lack, from the global pixi environment
 # `webkit` (gtk4, libgraphene, libevent, gstreamer, gst-plugins-base, gst-plugins-bad, libavif,
 # harfbuzz, enchant, hyphen, libgles, and libmanette from prefix.dev/rymskip/theedstow), which the
-# playground's Playwright config starts WebKit with.
+# web testground's Playwright config starts WebKit with.
 [target.linux-64.activation.env]
 WEBKIT_LIBRARY_PATH = "$HOME/.pixi/envs/webkit/lib"

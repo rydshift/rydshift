@@ -119,7 +119,7 @@ The table is set by:
   replaced the hook;
 - an app whose own Swift code is its entry, which must call
   `StdLocations.set(<module>.crate._stdLocations)` before it runs anything translated. Each app
-  in `playground/apple/` does so in its `App/main.swift`.
+  in `tooling/testground/apple/` does so in its `App/main.swift`.
 
 In TypeScript, a function of the runtime that Rust tracks the caller of takes `at?: Location`
 last, and so do the methods of the runtime's records of the tracked traits; a call Rust hands a

@@ -35,7 +35,7 @@ pub(super) struct Selected {
     pub(super) gone_binaries: Vec<String>,
 }
 
-/// Which of a kind of check, rejections or layouts, a run covers.
+/// Which of a kind of check, rejections, layouts or projects, a run covers.
 pub(super) enum Checks<'record> {
     Every,
     Only(&'record BTreeSet<String>),
@@ -136,6 +136,23 @@ impl<'record> Scope<'record> {
             }
         }
     }
+
+    /// The projects the run runs, if any: those the command line names, or every one where it
+    /// covers everything.
+    pub(super) fn projects<'checks>(&self, config: &'checks Config) -> Option<Checks<'checks>>
+    where
+        'record: 'checks,
+    {
+        match self {
+            Self::Named if !config.requested_projects.is_empty() => {
+                Some(Checks::Only(&config.requested_projects))
+            }
+            Self::Named => everything(config).then_some(Checks::Every),
+            Self::Failed(record) => {
+                (!record.projects.is_empty()).then_some(Checks::Only(&record.projects))
+            }
+        }
+    }
 }
 
 /// Whether the command line names everything: no module and no suite.
@@ -176,6 +193,7 @@ mod tests {
             requested_suites: Vec::new(),
             requested_modules: modules.iter().map(|module| (*module).to_owned()).collect(),
             requested_rejections: std::collections::BTreeSet::new(),
+            requested_projects: std::collections::BTreeSet::new(),
             back_ends: Vec::new(),
             failed: false,
             requested_variants: Vec::new(),
@@ -214,6 +232,18 @@ mod tests {
                 .is_some_and(|checks| checks.covers("typescript_wrapping"))
         );
         assert!(!checks.is_some_and(|checks| checks.covers("type_error")));
+    }
+
+    #[test]
+    fn a_named_project_is_run_alone() {
+        let mut config = naming(&[]);
+        config.requested_projects.insert("web".to_owned());
+        assert!(!config.is_full());
+        assert!(Scope::Named.rejections(&config).is_none());
+        assert!(Scope::Named.layouts(&config).is_none());
+        let checks = Scope::Named.projects(&config);
+        assert!(checks.as_ref().is_some_and(|checks| checks.covers("web")));
+        assert!(!checks.is_some_and(|checks| checks.covers("apple/macos")));
     }
 
     #[test]

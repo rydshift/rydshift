@@ -1,12 +1,12 @@
 # Testing
 
-The conformance runner, the fixtures, the oracles that hold the runtimes to Rust's, and the playgrounds.
+The conformance runner, the fixtures, the oracles that hold the runtimes to Rust's, and the testground's projects.
 
 ## Verify
 
 `pixi run verify` runs every check the repository holds itself to as named steps, in order:
 `fmt`, `build`, `mirror`, `mirror-swift`, `mirror-swift-aborting`, `typescript`, `swift`,
-`snapshots`, `clippy`, `unit` and `playground` (`tooling/src/verify/`). It formats the code,
+`snapshots`, `clippy` and `unit` (`tooling/src/verify/`). It formats the code,
 writes the aborting runtime from the runtime and accepts the generated code's snapshots;
 `--check` changes nothing and only reports. Each run keeps its progress in `.verify/<id>.json`,
 saved as each step starts and ends, so a run stopped partway, by a failure
@@ -112,24 +112,29 @@ Each program in `fixtures/src/bin/` is a binary with its own `main`. With no mod
 runner runs each natively and through the back end and compares stdout and stderr byte for byte and the
 exit status; for a program that panics it compares the panic message in place of stderr.
 
-The parity suite runs under Deno only. The end-to-end check is the vanilla playground, whose
-Rust crate wires the page through `rydshift::web`. It compiles the crate, bundles the output
-for the browser and drives the page in Chromium, Firefox and WebKit:
+With no modules named, it also runs the testground's projects, or those named
+`project/<name>` (`test_runner/projects.rs`): programs built as a user's would be and driven
+through what a user drives. A project runs for a back end that reaches its platform, on a host
+that has what it runs on, and the record keeps each that failed. The parity suite runs under
+Deno only; `project/web` (TypeScript) is the end-to-end check. Its crate,
+`tooling/testground/web/`, wires a page through `rydshift::web`: listeners, timers, `fetch`,
+storage across a reload, platform exceptions, features only some engines ship, workers and the
+values sent to them, a form, and an island with its threads and the float kernels, the one
+check that an island runs in a browser. `scripts/transpile.ts` translates it, installs the
+runtime from the tarball `npm pack` makes of `mirror/typescript` rather than the workspace's
+link, so the bundle reads only what the published package holds, and bundles the output for
+the browser. Playwright then drives the page in Chromium, Firefox and WebKit, served
+cross-origin isolated so the island's threads share memory:
 
 ```bash
-cd playground/vanilla
-pixi run deno run -A scripts/transpile.ts
-pixi run npx playwright test
-pixi run npm run check      # translate, then type-check the specs and the generated code
+./target/debug/test-runner --backend typescript project/web
+pixi run deno run -A tooling/testground/web/scripts/transpile.ts   # or build it alone
 ```
 
-The playground's crate opts in to islands and has an island, which the page loads from
-`generated/` and calls: `e2e/islands.spec.ts` is the one check that an island runs in a
-browser.
-
-The tests use whatever already answers on port 3000 and start the playground only when
-nothing does, so with another program on that port they run against it.
-`PLAYGROUND_PORT=<port>` moves the server and the tests together.
+The runner serves the page on a free port (`TESTGROUND_WEB_PORT`). Run by hand, the specs use
+port 3000 and whatever already answers there, starting the server only when nothing does.
+`project/apple/<destination>` (Swift, on macOS) is an app of `tooling/testground/apple/`,
+driven by XCUITest (below).
 
 On Linux, headless WebKit needs libraries a host may lack. The global pixi environment `webkit`
 holds them, libmanette from `prefix.dev/rymskip/theedstow`, and `pixi.toml` points
@@ -140,16 +145,9 @@ pixi global install --environment webkit --channel conda-forge --channel https:/
   gtk4 libgraphene libevent gstreamer gst-plugins-base gst-plugins-bad libavif harfbuzz enchant hyphen libgles libmanette
 ```
 
-A change to the TypeScript back end or its runtime is not verified until that spec has run; a
-change to another back end, its runtime or its platform's bindings is verified by that back end's
-own suites and playground, not this one. The SvelteKit playground has a crate of its own, a
-widget a component hands its element to, and a smaller spec in the same three engines:
-
-```bash
-cd playground/sveltekit
-pixi run npm run test       # translate, then unit tests
-pixi run npm run test:e2e   # build, then the browser spec
-```
+A change to the TypeScript back end or its runtime is not verified until the web project has
+run; a change to another back end, its runtime or its platform's bindings is verified by that
+back end's own suites and projects.
 
 ## `tooling/testground/`
 
@@ -277,7 +275,7 @@ name, so whatever is read after the place stops the call (the runtime's `probe.t
 call can be stopped after it, a member is a plain field, since an engine ignores a member it
 does not know, and a value is left out where the platform never gives it, since an engine
 rejects one it does not know. What the engines were
-seen to do where no data says is in `observed.ts`, which the vanilla playground's
+seen to do where no data says is in `observed.ts`, which the web testground's
 `e2e/observed.spec.ts` checks in each engine.
 `apple/` generates `rydshift::apple`'s modules (`pixi run generate:apple`) from the symbol
 graphs Swift extracts from one Xcode's SDKs, for each platform (`inputs.ts`, cached under
@@ -292,13 +290,14 @@ binding and record is type-checked by Swift on each platform as a translation wr
 `bindings/`.
 `src/suites.rs` lists the fixture packages the runner compiles and runs.
 
-## `playground/`
+## `tooling/testground/apple/`
 
-SvelteKit and vanilla JavaScript demos, and `apple/`, apps made from Rust:
-`appkit/` on the Mac, `uikit/` on iOS and Mac Catalyst and `swiftui/` on all three, each a
-crate translated to a Swift package (`scripts/transpile.ts <app>`), an Xcode project xcodegen
-generates from its `project.yml`, and XCUITests (`pixi run apple:test:macos`, `apple:test:ios`,
-`apple:test:catalyst`, and `apple:test:swiftui:<macos | ios | catalyst>`).
+Apps made from Rust, the Apple projects: `appkit/` on the Mac, `uikit/` on iOS and Mac Catalyst
+and `swiftui/` on all three, each a crate translated to a Swift package
+(`scripts/transpile.ts <app>`), an Xcode project xcodegen generates from its `project.yml`, and
+XCUITests. The runner runs each as `project/apple/<destination>` on macOS, and each runs alone
+too (`pixi run apple:test:macos`, `apple:test:ios`, `apple:test:catalyst`, and
+`apple:test:swiftui:<macos | ios | catalyst>`).
 
 ## `mirror/kernel/`
 

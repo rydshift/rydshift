@@ -44,6 +44,7 @@ pub(super) struct Record {
     pub(super) wholes: BTreeSet<Part>,
     pub(super) rejections: BTreeSet<String>,
     pub(super) layouts: BTreeSet<String>,
+    pub(super) projects: BTreeSet<String>,
 }
 
 /// Where the records and a run's progress are kept, `target/test-runner` of the workspace by
@@ -81,6 +82,7 @@ impl Record {
                 .collect(),
             rejections: BTreeSet::new(),
             layouts: BTreeSet::new(),
+            projects: BTreeSet::new(),
         }
     }
 
@@ -123,6 +125,9 @@ impl Record {
                 ["layout", name] => {
                     record.layouts.insert((*name).to_owned());
                 }
+                ["project", name] => {
+                    record.projects.insert((*name).to_owned());
+                }
                 _ => {
                     return Err(RunnerError::Message(format!(
                         "{} holds a line the runner does not write: `{line}`",
@@ -161,6 +166,7 @@ impl Record {
                 .map(|name| format!("rejection\t{name}")),
         );
         lines.extend(self.layouts.iter().map(|name| format!("layout\t{name}")));
+        lines.extend(self.projects.iter().map(|name| format!("project\t{name}")));
         let mut text = lines.join("\n");
         text.push('\n');
         if let Some(directory) = path.parent() {
@@ -189,11 +195,14 @@ impl Record {
         self.rejections
             .retain(|name| !covered.rejections.contains(name));
         self.layouts.retain(|name| !covered.layouts.contains(name));
+        self.projects
+            .retain(|name| !covered.projects.contains(name));
         self.modules.extend(failed.modules);
         self.binaries.extend(failed.binaries);
         self.wholes.extend(failed.wholes);
         self.rejections.extend(failed.rejections);
         self.layouts.extend(failed.layouts);
+        self.projects.extend(failed.projects);
         self
     }
 
@@ -227,6 +236,7 @@ impl Record {
             self.wholes.len(),
             self.rejections.len(),
             self.layouts.len(),
+            self.projects.len(),
         ]
         .into_iter()
         .fold(0, usize::saturating_add)

@@ -40,13 +40,12 @@ pub(crate) enum Step {
     Snapshots,
     Clippy,
     Unit,
-    Playground,
 }
 
 impl Step {
     /// Every step, in the order a full run takes them: what builds before what uses it, and
     /// the snapshots after the suites, which keep the code they compare.
-    pub(crate) const ALL: [Step; 11] = [
+    pub(crate) const ALL: [Step; 10] = [
         Step::Fmt,
         Step::Build,
         Step::Mirror,
@@ -57,7 +56,6 @@ impl Step {
         Step::Snapshots,
         Step::Clippy,
         Step::Unit,
-        Step::Playground,
     ];
 
     /// The name `--pipeline` takes.
@@ -73,7 +71,6 @@ impl Step {
             Step::Snapshots => "snapshots",
             Step::Clippy => "clippy",
             Step::Unit => "unit",
-            Step::Playground => "playground",
         }
     }
 
@@ -89,8 +86,7 @@ impl Step {
             | Step::Swift
             | Step::Snapshots
             | Step::Clippy
-            | Step::Unit
-            | Step::Playground => false,
+            | Step::Unit => false,
         }
     }
 
@@ -105,12 +101,11 @@ impl Step {
             Step::Mirror => "the TypeScript runtime's tests",
             Step::MirrorSwift => "the Swift runtime's tests",
             Step::MirrorSwiftAborting => "the aborting Swift runtime's tests",
-            Step::Typescript => "the parity suite, TypeScript",
-            Step::Swift => "the parity suite, Swift",
+            Step::Typescript => "the parity suite and the web project, TypeScript",
+            Step::Swift => "the parity suite and the Apple projects, Swift",
             Step::Snapshots => "the generated code's snapshots",
             Step::Clippy => "clippy, every target and feature",
             Step::Unit => "unit tests and the gates on the tree",
-            Step::Playground => "the vanilla playground in Chromium, Firefox and WebKit",
         }
     }
 
@@ -160,21 +155,6 @@ impl Step {
                 ],
             )),
             Step::Unit => passes(pixi("test:unit")),
-            Step::Playground => {
-                let playground = root.join("playground/vanilla");
-                let in_playground = |arguments: &[&str]| {
-                    let mut made = Command::new("pixi");
-                    made.args(arguments).current_dir(&playground);
-                    made
-                };
-                passes(in_playground(&[
-                    "run",
-                    "deno",
-                    "run",
-                    "-A",
-                    "scripts/transpile.ts",
-                ])) && passes(in_playground(&["run", "npx", "playwright", "test"]))
-            }
         }
     }
 }

@@ -661,7 +661,7 @@ one that keeps exact parity.
   dispatches as a parent interface is typed as the parent, and so is what a member
   gives where an engine shipped the member before the subclass the specification
   now names. What the data cannot say and the engines were seen to do, such as a
-  member of a dictionary an engine leaves out, is a table the playground's tests
+  member of a dictionary an engine leaves out, is a table the web testground's tests
   check in each engine.
 - **Throwing:** a member returns `Result` of what its specification's algorithm
   throws or rejects with, read from webref's extracted algorithms through what

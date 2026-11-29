@@ -1,0 +1,19 @@
+[package]
+name = "testground_web"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+rydshift = { path = "../../../rydshift", features = ["web"] }
+fixtures_dependency_base = { path = "../../../fixtures/dependency_base" }
+
+# A page built and driven from Rust through `rydshift::web`, whose panics are part of what it shows.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }
+
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

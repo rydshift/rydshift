@@ -240,7 +240,7 @@ native code needs, are the builder's and not translated.
 Every conformer has what an extension of the protocol adds: a binding that is a method of the
 trait, with a body that runs nothing natively, is called on the value it is called on, which
 crosses as itself (`view.padding(..)`), or, a static method, on the conformer's type, the call's
-first type argument (`PlaygroundApp::main(main)` is `PlaygroundApp.main()`, which runs a SwiftUI
+first type argument (`TestgroundApp::main(main)` is `TestgroundApp.main()`, which runs a SwiftUI
 app). A requirement named `init()` is an initializer, the trait's function of the proofs alone
 that gives `Self`: the extension's `init()` sets `self` to what the impl's function makes,
 through `Boundary`, as SwiftUI makes an app as it launches.
@@ -290,7 +290,7 @@ the window of each scene that connects, which the scene's delegate keeps.
 `make` once it shows the view and `update` with it each time it updates the content it is in, as
 the Representable protocols do; a body that makes a new one each time hands the update what that
 body saw. A crate translated for the Mac and for iOS says which it is for with a feature of its
-own, which each platform's `rydshift.toml` enables (`features = ["appkit"]`), and the playground's
+own, which each platform's `rydshift.toml` enables (`features = ["appkit"]`), and the testground's
 script writes one package of every platform's translation, what differs under the platform's
 `#if`. Code for Apple's platforms, and not the web, matches on `cfg(rydshift_platform = "apple")`,
 which every crate a back end that reaches them compiles is given; a crate declares it to cargo
@@ -394,7 +394,8 @@ with `-swift-version 6 -warnings-as-errors` for macOS 15, the iOS 18 Simulator a
 
 A binding is tested by the app that uses it, driven through its interface by XCUITest:
 `xcodebuild test` on each platform's destination, finding controls by accessibility identifier.
-`playground/apple` has three: an AppKit app (`pixi run apple:test:macos`), a UIKit app, which
+`tooling/testground/apple` has three, which the test runner runs as `project/apple/<destination>`
+on macOS: an AppKit app (`pixi run apple:test:macos`), a UIKit app, which
 runs on iOS and Mac Catalyst (`pixi run apple:test:ios`, `apple:test:catalyst`), and a SwiftUI
 app, which runs on all three (`pixi run apple:test:swiftui:macos`, `apple:test:swiftui:ios`,
 `apple:test:swiftui:catalyst`), a target for the Mac and one for iOS and Catalyst. Each task
@@ -414,7 +415,7 @@ manager of its own Swift, so the runtime's manifest is of a version that one rea
 - **Mac Catalyst**: `-destination 'platform=macOS,variant=Mac Catalyst'`, from a target with
   `SUPPORTS_MACCATALYST = YES` whose platforms are `iphoneos iphonesimulator`. A target that also
   lists `macosx` builds natively for the Mac and offers no Catalyst destination, and a setting
-  passed to `xcodebuild` does not change the destinations a project offers. So the playground's
+  passed to `xcodebuild` does not change the destinations a project offers. So the testground's
   UIKit app, which runs on iOS and Catalyst, is a target apart from its AppKit one. Catalyst
   needs Automation Mode as macOS does. Xcode signs a Catalyst test runner with the hardened
   runtime, which loads only code of its own team, and code signed to run locally has none: the

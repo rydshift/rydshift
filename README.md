@@ -254,7 +254,8 @@ fixtures/            the parity fixtures crate, islands/ for functions set aside
                      older edition, and fail/ for rejected programs
 tooling/             conformance runner, the native fixture probe, and browser/, the
                      generator of the bindings of rydshift::web
-playground/          SvelteKit and vanilla JavaScript demos
+tooling/testground/  the parity suite, and projects built as a user's would be: a page
+                     in three browser engines, and Apple apps driven by XCUITest
 docs/                whitepaper and design notes
 ```
 

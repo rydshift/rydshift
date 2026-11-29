@@ -1,0 +1,69 @@
+# The UIKit app's Xcode project, which `scripts/transpile.ts uikit` generates with xcodegen once it
+# has translated the crate: the app is `App/` over the translation's package and the runtime's, and
+# runs on iOS and on Mac Catalyst.
+name: UIKitTestground
+options:
+  bundleIdPrefix: dev.rydshift.testground
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  Runtime:
+    path: ../../../../mirror/swift
+  Generated:
+    path: generated
+settings:
+  # Rust's borrow checker proved each access exclusive, so a release build checks none as it runs;
+  # a debug build, and the conformance suite, check each, as an oracle of aliasing.
+  configs:
+    Release:
+      OTHER_SWIFT_FLAGS: "$(inherited) -enforce-exclusivity=unchecked"
+  base:
+    SWIFT_VERSION: "6.0"
+    # The apps declare no App Intents, so there is no metadata to extract.
+    LM_SKIP_METADATA_EXTRACTION: YES
+    GENERATE_INFOPLIST_FILE: YES
+    # A scene manifest, so UIKit asks the application's delegate for each scene's.
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    SUPPORTS_MACCATALYST: YES
+    CODE_SIGN_STYLE: Manual
+    # Signed to run locally, which has no team: a test runner with the hardened runtime loads
+    # only code of its own team.
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+targets:
+  UIKitTestground:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    settings:
+      base:
+        # The iOS application's preset names a developer's identity, which this signing replaces.
+        CODE_SIGN_IDENTITY: "-"
+    dependencies:
+      - package: Runtime
+        product: RydshiftMirror
+      - package: Runtime
+        product: RydshiftApple
+      - package: Generated
+        product: testground_uikit
+  UIKitTestgroundUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "-"
+        TEST_TARGET_NAME: UIKitTestground
+    dependencies:
+      - target: UIKitTestground
+schemes:
+  UIKitTestground:
+    build:
+      targets:
+        UIKitTestground: all
+    test:
+      targets:
+        - UIKitTestgroundUITests

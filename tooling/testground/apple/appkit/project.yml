@@ -1,0 +1,62 @@
+# The AppKit app's Xcode project, which `scripts/transpile.ts appkit` generates with xcodegen once
+# it has translated the crate: the app is `App/` over the translation's package and the runtime's.
+name: AppKitTestground
+options:
+  bundleIdPrefix: dev.rydshift.testground
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  Runtime:
+    path: ../../../../mirror/swift
+  Generated:
+    path: generated
+settings:
+  # Rust's borrow checker proved each access exclusive, so a release build checks none as it runs;
+  # a debug build, and the conformance suite, check each, as an oracle of aliasing.
+  configs:
+    Release:
+      OTHER_SWIFT_FLAGS: "$(inherited) -enforce-exclusivity=unchecked"
+  base:
+    SWIFT_VERSION: "6.0"
+    # The apps declare no App Intents, so there is no metadata to extract.
+    LM_SKIP_METADATA_EXTRACTION: YES
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_STYLE: Manual
+    # Signed to run locally, which has no team: a test runner with the hardened runtime loads
+    # only code of its own team.
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+targets:
+  AppKitTestground:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    settings:
+      base:
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+    dependencies:
+      - package: Runtime
+        product: RydshiftMirror
+      - package: Runtime
+        product: RydshiftApple
+      - package: Generated
+        product: testground_appkit
+  AppKitTestgroundUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - UITests
+    settings:
+      base:
+        TEST_TARGET_NAME: AppKitTestground
+    dependencies:
+      - target: AppKitTestground
+schemes:
+  AppKitTestground:
+    build:
+      targets:
+        AppKitTestground: all
+    test:
+      targets:
+        - AppKitTestgroundUITests

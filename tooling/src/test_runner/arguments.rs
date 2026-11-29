@@ -52,6 +52,8 @@ pub(super) struct Config {
     pub(super) requested_modules: Vec<String>,
     /// The reject fixtures named `fail/<name>`, by name: each checked alone.
     pub(super) requested_rejections: BTreeSet<String>,
+    /// The projects named `project/<name>`, by name.
+    pub(super) requested_projects: BTreeSet<String>,
     /// The back ends to check, by name; every one of the repository when empty.
     pub(super) back_ends: Vec<String>,
     /// Whether the run covers only what the record of the last runs says failed.
@@ -79,9 +81,11 @@ impl Config {
     }
 
     /// Whether the run covers everything: only then do the checks that belong to no one
-    /// module (binaries, rejections) run.
+    /// module (binaries, rejections, layouts, projects) run.
     pub(super) fn is_full(&self) -> bool {
-        self.requested_modules.is_empty() && self.requested_rejections.is_empty()
+        self.requested_modules.is_empty()
+            && self.requested_rejections.is_empty()
+            && self.requested_projects.is_empty()
     }
 
     /// Whether the run covers the build of each suite named `variant`.
@@ -110,7 +114,7 @@ pub(super) enum Arguments {
     Help,
 }
 
-pub(super) const USAGE: &str = "usage: test-runner --resume | [-v|--verbose] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]";
+pub(super) const USAGE: &str = "usage: test-runner --resume | [-v|--verbose] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> | project/<project> ...]]";
 
 /// The command line this process was given.
 pub(super) fn command_line() -> Vec<String> {
@@ -134,6 +138,7 @@ pub(super) fn parse_arguments(arguments: &[String]) -> Result<Arguments, RunnerE
     let mut requested_suites = Vec::new();
     let mut requested_modules = Vec::new();
     let mut requested_rejections = BTreeSet::new();
+    let mut requested_projects = BTreeSet::new();
     let mut back_ends = Vec::new();
     let mut failed = false;
     let mut requested_variants = Vec::new();
@@ -171,18 +176,22 @@ pub(super) fn parse_arguments(arguments: &[String]) -> Result<Arguments, RunnerE
                     "unknown option `{argument}`; use --help for usage"
                 )));
             }
-            _ => match argument.strip_prefix("fail/") {
-                Some(rejection) => {
+            _ => {
+                if let Some(rejection) = argument.strip_prefix("fail/") {
                     requested_rejections.insert(rejection.trim_end_matches(".rs").to_owned());
+                } else if let Some(project) = argument.strip_prefix("project/") {
+                    requested_projects.insert(project.to_owned());
+                } else {
+                    requested_modules.push(argument);
                 }
-                None => requested_modules.push(argument),
-            },
+            }
         }
     }
     if failed
         && !(requested_suites.is_empty()
             && requested_modules.is_empty()
-            && requested_rejections.is_empty())
+            && requested_rejections.is_empty()
+            && requested_projects.is_empty())
     {
         return Err(RunnerError::Message(
             "--failed runs what the record names, with no suite or module".to_owned(),
@@ -201,6 +210,7 @@ pub(super) fn parse_arguments(arguments: &[String]) -> Result<Arguments, RunnerE
         requested_suites,
         requested_modules,
         requested_rejections,
+        requested_projects,
         back_ends,
         failed,
         requested_variants,

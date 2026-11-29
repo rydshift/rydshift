@@ -5,6 +5,7 @@ use super::compare::EntryReport;
 use super::fixtures::CompileFailure;
 use super::layouts::LayoutReport;
 use super::process::{BackEnd, text};
+use super::projects::ProjectReport;
 use super::rejections::RejectReport;
 use super::suite::SuiteReport;
 
@@ -144,6 +145,7 @@ pub(super) fn print_reports(
     suites: &[SuiteReport],
     rejections: &[RejectReport],
     layouts: &[LayoutReport],
+    projects: &[ProjectReport],
     config: &Config,
 ) {
     for suite in suites {
@@ -157,6 +159,11 @@ pub(super) fn print_reports(
     for layout in layouts {
         if let Some(problem) = &layout.problem {
             println!("crates/{}: {problem}", layout.name);
+        }
+    }
+    for project in projects {
+        if let Some(problem) = &project.problem {
+            println!("project/{}: {problem}", project.name);
         }
     }
     println!();
@@ -175,6 +182,10 @@ pub(super) fn print_reports(
     for layout in layouts {
         let name = format!("crates/{}", layout.name);
         println!("{name:<29}  {}", verdict(layout.problem.is_none()));
+    }
+    for project in projects {
+        let name = format!("project/{}", project.name);
+        println!("{name:<29}  {}", verdict(project.problem.is_none()));
     }
     let binary_verdicts = verdicts(suites, |suite| suite.binaries.as_slice(), config);
     let binaries = binary_verdicts.len();
@@ -210,6 +221,13 @@ pub(super) fn print_reports(
             .filter(|layout| layout.problem.is_none())
             .count();
         totals.push_str(&format!(", {laid_out}/{} layouts", layouts.len()));
+    }
+    if !projects.is_empty() {
+        let projects_passed = projects
+            .iter()
+            .filter(|project| project.problem.is_none())
+            .count();
+        totals.push_str(&format!(", {projects_passed}/{} projects", projects.len()));
     }
     println!("{totals}");
 }

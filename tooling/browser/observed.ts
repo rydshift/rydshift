@@ -1,5 +1,5 @@
 // What the engines were seen to do where neither the specifications nor browser-compat-data say.
-// The vanilla playground's `e2e/observed.spec.ts` checks every entry in each engine Playwright ships.
+// The web testground's `e2e/observed.spec.ts` checks every entry in each engine Playwright ships.
 
 /** The engines, by the names browser-compat-data's browsers map to. */
 export type Engine = "Blink" | "Gecko" | "WebKit";

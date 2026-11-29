@@ -14,6 +14,7 @@ use super::process::{
     BUILD_TIMEOUT, BackEnd, ProcessOutput, RUN_TIMEOUT, process_failure, remove_directory,
     require_success, run_command, text,
 };
+use super::projects::PROJECTS;
 use super::published::Variant;
 use super::suite::Tools;
 use super::suites::{Run, SUITES, Suite};
@@ -149,6 +150,13 @@ pub(super) fn check_requests(
         if !entries.values().any(|modules| modules.contains_key(module)) {
             return Err(RunnerError::Message(format!(
                 "unknown fixture module `{module}`"
+            )));
+        }
+    }
+    for project in &config.requested_projects {
+        if !PROJECTS.iter().any(|known| known.name == project) {
+            return Err(RunnerError::Message(format!(
+                "unknown project `project/{project}`"
             )));
         }
     }

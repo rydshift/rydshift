@@ -14,7 +14,7 @@ doc of the part you change, and keep detail there rather than here.
 
 pixi drives everything (`pixi run <task>`). Deno, from the pixi environment, installs the
 workspace's packages (`pixi run deno install`), runs the TypeScript compiler for `build:mirror`,
-and runs generated code in the parity suite and the vanilla playground. The TypeScript runtime's
+and runs generated code in the parity suite and the web testground. The TypeScript runtime's
 tests run on Vitest and bundles are built with Vite; new tests are Vitest tests. The Swift
 runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-version` pins.
 
@@ -44,13 +44,13 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
   runtimes are held to, and the kernels the TypeScript runtime calls (`docs/testing.md`,
   `docs/typescript.md`, `docs/panic-locations.md`).
 - `tooling/testground/`: the parity suite, every fixture package's behavior in the fewest
-  packages, which a run runs unless it names a suite or module (`docs/testing.md`).
+  packages, which a run runs unless it names a suite or module, and the projects built as a
+  user's would be: `web/`, a page in three browser engines, and `apple/`, apps driven by
+  XCUITest (`docs/testing.md`, `docs/apple.md`).
 - `fixtures/`: the fixture packages, each behavior on its own and run when named, the reject
   fixtures and the layout crates (`docs/testing.md`).
 - `tooling/`: the conformance runner, the fixture probe, the generators and `measure/`
   (`docs/testing.md`, `docs/platforms.md`).
-- `playground/`: the SvelteKit and vanilla web demos and the Apple apps (`docs/testing.md`,
-  `docs/apple.md`).
 
 ## Building
 
@@ -93,13 +93,13 @@ pixi run test:deques-swift # the Swift runtime's deque layouts, against Rust's
 pixi run test:unit     # Rust unit tests, and the gates on the tree (500 lines, diagnostics, unwinding)
 pixi run test:snapshots # the generated code of each module that passed parity, against its snapshot
 pixi run test:generator # the bindings generators' rules
-./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> ...]]
+./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> | project/<project> ...]]
 ```
 
 The runner builds the testground's packages, or the suites and modules named, with each back
 end, runs every entry natively and through the back end, and compares output, exit status and
 panic message byte for byte. With no modules named it also checks reject fixtures, layouts,
-binaries, island identity and published builds. `fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
+binaries, island identity and published builds, and runs the testground's projects. `fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
 Each run records what failed, and `--failed` runs exactly that again (`docs/testing.md`).
 How the runner works, how fixtures are written and what each suite is for is `docs/testing.md`.
 
@@ -110,10 +110,10 @@ Every `"rydshift: …"` message in the compiler is expected by a reject fixture 
 `tooling/tests/diagnostics.txt` as `internal` or `environment`; a new diagnostic a program can
 reach gets a reject fixture.
 
-The end-to-end check for TypeScript is the vanilla playground in Chromium, Firefox and WebKit
-(`docs/testing.md`); its tests use whatever answers on port 3000 (`PLAYGROUND_PORT` moves it).
-A change to the TypeScript back end or runtime is not verified until that spec has run; another
-back end is verified by its own suites and playground.
+The end-to-end check for TypeScript is the web project, `project/web`: the page of
+`tooling/testground/web/` built with the runtime installed from its packed tarball, in Chromium,
+Firefox and WebKit (`docs/testing.md`). A change to the TypeScript back end or runtime is not
+verified until it has run; another back end is verified by its own suites and projects.
 
 ## Conventions
 
@@ -157,5 +157,5 @@ back end is verified by its own suites and playground.
 - `docs/islands.md`: islands and what crosses to them.
 - `docs/multithreading.md`: threads in the TypeScript runtime.
 - `docs/panic-locations.md`: where a translated panic is reported.
-- `docs/testing.md`: the conformance runner, fixtures, oracles and playgrounds.
+- `docs/testing.md`: the conformance runner, fixtures, oracles and the testground's projects.
 - `docs/conventions.md`: the conventions above in full.

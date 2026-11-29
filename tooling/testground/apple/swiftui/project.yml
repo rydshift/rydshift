@@ -1,0 +1,99 @@
+# The SwiftUI app's Xcode project, which `scripts/transpile.ts swiftui` generates with xcodegen once
+# it has translated the crate: the app is `App/` over the translation's package and the runtime's,
+# built for the Mac, and for iOS and Mac Catalyst.
+name: SwiftUITestground
+options:
+  bundleIdPrefix: dev.rydshift.testground
+  deploymentTarget:
+    macOS: "15.0"
+    iOS: "18.0"
+packages:
+  Runtime:
+    path: ../../../../mirror/swift
+  Generated:
+    path: generated
+settings:
+  # Rust's borrow checker proved each access exclusive, so a release build checks none as it runs;
+  # a debug build, and the conformance suite, check each, as an oracle of aliasing.
+  configs:
+    Release:
+      OTHER_SWIFT_FLAGS: "$(inherited) -enforce-exclusivity=unchecked"
+  base:
+    SWIFT_VERSION: "6.0"
+    # The apps declare no App Intents, so there is no metadata to extract.
+    LM_SKIP_METADATA_EXTRACTION: YES
+    GENERATE_INFOPLIST_FILE: YES
+    # A scene manifest, so iOS runs the app's scenes.
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    CODE_SIGN_STYLE: Manual
+    # Signed to run locally, which has no team: a test runner with the hardened runtime loads
+    # only code of its own team.
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+targets:
+  SwiftUITestground:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: Runtime
+        product: RydshiftMirror
+      - package: Runtime
+        product: RydshiftApple
+      - package: Generated
+        product: testground_swiftui
+  SwiftUITestgroundMobile:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    settings:
+      base:
+        SUPPORTS_MACCATALYST: YES
+        # The iOS application's preset names a developer's identity, which this signing replaces.
+        CODE_SIGN_IDENTITY: "-"
+    dependencies:
+      - package: Runtime
+        product: RydshiftMirror
+      - package: Runtime
+        product: RydshiftApple
+      - package: Generated
+        product: testground_swiftui
+  SwiftUITestgroundUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - UITests
+    settings:
+      base:
+        TEST_TARGET_NAME: SwiftUITestground
+    dependencies:
+      - target: SwiftUITestground
+  SwiftUITestgroundMobileUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "-"
+        TEST_TARGET_NAME: SwiftUITestgroundMobile
+    dependencies:
+      - target: SwiftUITestgroundMobile
+schemes:
+  SwiftUITestground:
+    build:
+      targets:
+        SwiftUITestground: all
+    test:
+      targets:
+        - SwiftUITestgroundUITests
+  SwiftUITestgroundMobile:
+    build:
+      targets:
+        SwiftUITestgroundMobile: all
+    test:
+      targets:
+        - SwiftUITestgroundMobileUITests
