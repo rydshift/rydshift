@@ -435,7 +435,7 @@ extension crate {
                 let called_closure_1: (RydshiftMirror.Box<crate.program_structures.TreeNode<T>>) -> crate.program_structures.TreeNode<T> = { (held_1: RydshiftMirror.Box<crate.program_structures.TreeNode<T>>) -> crate.program_structures.TreeNode<T> in
                     return held_1.value
                 }
-                return try RydshiftMirror.Integer<Swift.UInt>.add((1 as Swift.UInt), try RydshiftMirror.Integer<Swift.UInt>.Ord.max(try crate.program_structures.height(node_1.left.map(called_closure_0), DropT.self), try crate.program_structures.height(node_1.right.map(called_closure_1), DropT.self)), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (180 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt>.add((1 as Swift.UInt), try RydshiftMirror.Integer<Swift.UInt>.Ord.max(try crate.program_structures.height(node_1.left.map(called_closure_0), DropT.self), try crate.program_structures.height(node_1.right.map(called_closure_1), DropT.self)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (180 as Swift.UInt32), column: (17 as Swift.UInt32)))
             }
             return try node.mapOr((0 as Swift.UInt), called_closure_0)
         }
@@ -457,7 +457,7 @@ extension crate {
             }
             if try link.value.isSomeAnd(called_closure_2) {
                 let operand: Swift.Optional<Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>>> = .`some`(link.take())
-                let node_1: RydshiftMirror.Box<crate.program_structures.TreeNode<T>> = try operand!.expect(RydshiftMirror.Str("minimum node exists"), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (205 as Swift.UInt32), column: (44 as Swift.UInt32)))
+                let node_1: RydshiftMirror.Box<crate.program_structures.TreeNode<T>> = try operand!.expect(RydshiftMirror.Str("minimum node exists"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (205 as Swift.UInt32), column: (44 as Swift.UInt32)))
                 var holds_part: Swift.Bool = true
                 var live_node_1: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -560,7 +560,7 @@ extension crate {
                     throw panic_1
                 }
             } else {
-                let value_3 = try link.value.expect(RydshiftMirror.Str("subtree exists"), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (209 as Swift.UInt32), column: (45 as Swift.UInt32)))
+                let value_3 = try link.value.expect(RydshiftMirror.Str("subtree exists"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (209 as Swift.UInt32), column: (45 as Swift.UInt32)))
                 let called_closure_8: () -> Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>> = { () -> Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>> in
                     return value_3.value.left
                 }
@@ -589,7 +589,7 @@ extension crate {
                 return false
             }
             let node: RydshiftMirror.Box<crate.program_structures.TreeNode<T>> = value_1.value!
-            if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.lt(value, node.value.value, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (215 as Swift.UInt32), column: (16 as Swift.UInt32))) {
+            if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.lt(value, node.value.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (215 as Swift.UInt32), column: (16 as Swift.UInt32))) {
                 do {
                     let value_2 = node
                     let called_closure_2: () -> Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>> = { () -> Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>> in
@@ -602,7 +602,7 @@ extension crate {
                     return try crate.program_structures.remove_node(&value_3.value, value, Witness1.self, Witness2.self, RydshiftMirror.EqPartialEq<Witness3>.self, DropT.self)
                 }
             }
-            if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.gt(value, node.value.value, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (218 as Swift.UInt32), column: (16 as Swift.UInt32))) {
+            if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.gt(value, node.value.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (218 as Swift.UInt32), column: (16 as Swift.UInt32))) {
                 do {
                     let value_4 = node
                     let called_closure_4: () -> Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>> = { () -> Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>> in
@@ -616,7 +616,7 @@ extension crate {
                 }
             }
             let operand: Swift.Optional<Swift.Optional<RydshiftMirror.Box<crate.program_structures.TreeNode<T>>>> = .`some`(link.take())
-            let removed: RydshiftMirror.Box<crate.program_structures.TreeNode<T>> = try operand!.expect(RydshiftMirror.Str("matched node exists"), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (221 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            let removed: RydshiftMirror.Box<crate.program_structures.TreeNode<T>> = try operand!.expect(RydshiftMirror.Str("matched node exists"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (221 as Swift.UInt32), column: (43 as Swift.UInt32)))
             var live_removed: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -901,7 +901,7 @@ extension crate {
                         let value: RydshiftMirror.Weak<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>> = RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.downgrade(parent)
                         var held: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            temporary = .`some`(try child.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (254 as Swift.UInt32), column: (11 as Swift.UInt32))))
+                            temporary = .`some`(try child.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (254 as Swift.UInt32), column: (11 as Swift.UInt32))))
                             let called_closure_0: () -> RydshiftMirror.RefMut<crate.program_structures.FamilyNode> = { () -> RydshiftMirror.RefMut<crate.program_structures.FamilyNode> in
                                 return temporary!
                             }
@@ -939,7 +939,7 @@ extension crate {
                 do {
                     var temporary_1: Swift.Optional<RydshiftMirror.RefMut<crate.program_structures.FamilyNode>> = nil
                     do throws(RydshiftMirror.Panic) {
-                        temporary_1 = .`some`(try parent.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (255 as Swift.UInt32), column: (12 as Swift.UInt32))))
+                        temporary_1 = .`some`(try parent.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (255 as Swift.UInt32), column: (12 as Swift.UInt32))))
                         let called_closure_4: () -> RydshiftMirror.RefMut<crate.program_structures.FamilyNode> = { () -> RydshiftMirror.RefMut<crate.program_structures.FamilyNode> in
                             return temporary_1!
                         }
@@ -988,7 +988,7 @@ extension crate {
 
         public static func path_to_root(_ start: RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
             let path: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
-            var current: Swift.Optional<RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>> = Swift.Optional<RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>>.`some`(try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(start, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (260 as Swift.UInt32), column: (28 as Swift.UInt32))))
+            var current: Swift.Optional<RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>> = Swift.Optional<RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>>.`some`(try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(start, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (260 as Swift.UInt32), column: (28 as Swift.UInt32))))
             var holds_part: Swift.Bool = true
             var live_current: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -1006,8 +1006,8 @@ extension crate {
                                     var temporary: Swift.Optional<RydshiftMirror.Ref<crate.program_structures.FamilyNode>> = nil
                                     do throws(RydshiftMirror.Panic) {
                                         let value_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = path
-                                        temporary = .`some`(try node.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (262 as Swift.UInt32), column: (24 as Swift.UInt32))))
-                                        try value_1.push(try RydshiftMirror.RustString.Clone.clone(temporary!.value.name, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (262 as Swift.UInt32), column: (38 as Swift.UInt32))))
+                                        temporary = .`some`(try node.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (262 as Swift.UInt32), column: (24 as Swift.UInt32))))
+                                        try value_1.push(try RydshiftMirror.RustString.Clone.clone(temporary!.value.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (262 as Swift.UInt32), column: (38 as Swift.UInt32))))
                                     } catch let panic {
                                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                             if case .`some`(let dropped) = temporary {
@@ -1026,7 +1026,7 @@ extension crate {
                                 do {
                                     var temporary_1: Swift.Optional<RydshiftMirror.Ref<crate.program_structures.FamilyNode>> = nil
                                     do throws(RydshiftMirror.Panic) {
-                                        temporary_1 = .`some`(try node.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (263 as Swift.UInt32), column: (24 as Swift.UInt32))))
+                                        temporary_1 = .`some`(try node.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (263 as Swift.UInt32), column: (24 as Swift.UInt32))))
                                         let value_2: Swift.Optional<RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>> = RydshiftMirror.Weak<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.upgrade(temporary_1!.value.parent)
                                         do throws(RydshiftMirror.Panic) {
                                             if case .`some`(let part0_1_0) = current {
@@ -1112,14 +1112,14 @@ extension crate {
         public static func sibling_count(_ node: RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>) throws(RydshiftMirror.Panic) -> Swift.UInt {
             var temporary: Swift.Optional<RydshiftMirror.Ref<crate.program_structures.FamilyNode>> = nil
             do throws(RydshiftMirror.Panic) {
-                temporary = .`some`(try node.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (269 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                temporary = .`some`(try node.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (269 as Swift.UInt32), column: (10 as Swift.UInt32))))
                 let operand: Swift.Optional<Swift.Optional<RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>>> = .`some`(RydshiftMirror.Weak<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.upgrade(temporary!.value.parent))
                 let called_closure_0: (RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>) throws(RydshiftMirror.Panic) -> Swift.UInt = { (parent: RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     var live_parent: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         var temporary_1: Swift.Optional<RydshiftMirror.Ref<crate.program_structures.FamilyNode>> = nil
                         do throws(RydshiftMirror.Panic) {
-                            temporary_1 = .`some`(try parent.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (272 as Swift.UInt32), column: (36 as Swift.UInt32))))
+                            temporary_1 = .`some`(try parent.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (272 as Swift.UInt32), column: (36 as Swift.UInt32))))
                             let result: Swift.UInt = RydshiftMirror.Integer<Swift.UInt>.saturatingSub(temporary_1!.value.children.len, (1 as Swift.UInt))
                             if case .`some`(let dropped) = temporary_1 {
                                 temporary_1 = nil
@@ -1214,7 +1214,7 @@ extension crate {
                 })) {
                     do {
                         let value_7 = value_6
-                        value_7.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_7.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (286 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_7.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_7.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (286 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
             }
@@ -1375,9 +1375,9 @@ extension crate {
                         let leaf: RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>> = try crate.program_structures.family_node(RydshiftMirror.Str("leaf"))
                         var live_leaf: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            try crate.program_structures.add_child(root, try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(left, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (317 as Swift.UInt32), column: (22 as Swift.UInt32))))
-                            try crate.program_structures.add_child(root, try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(right, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (318 as Swift.UInt32), column: (22 as Swift.UInt32))))
-                            try crate.program_structures.add_child(left, try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (319 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                            try crate.program_structures.add_child(root, try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(left, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (317 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                            try crate.program_structures.add_child(root, try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (318 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                            try crate.program_structures.add_child(left, try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (319 as Swift.UInt32), column: (22 as Swift.UInt32))))
                             do {
                                 var value_43: RydshiftMirror.Arguments
                                 let temporary_5: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.program_structures.path_to_root(leaf)
@@ -1430,14 +1430,14 @@ extension crate {
                             do {
                                 var temporary_6: Swift.Optional<RydshiftMirror.RefMut<crate.program_structures.FamilyNode>> = nil
                                 do throws(RydshiftMirror.Panic) {
-                                    temporary_6 = .`some`(try root.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (335 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                                    temporary_6 = .`some`(try root.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (335 as Swift.UInt32), column: (10 as Swift.UInt32))))
                                     let called_closure_26: () -> RydshiftMirror.RefMut<crate.program_structures.FamilyNode> = { () -> RydshiftMirror.RefMut<crate.program_structures.FamilyNode> in
                                         return temporary_6!
                                     }
                                     let called_closure_27: (RydshiftMirror.RefMut<crate.program_structures.FamilyNode>) -> () = { (written_2: RydshiftMirror.RefMut<crate.program_structures.FamilyNode>) -> () in
                                         temporary_6! = written_2
                                     }
-                                    let discarded: RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>> = try RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27).value.place.value.children.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (335 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                                    let discarded: RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>> = try RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27).value.place.value.children.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (335 as Swift.UInt32), column: (32 as Swift.UInt32)))
                                     let called_closure_28: (RydshiftMirror.RefCell<crate.program_structures.FamilyNode>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.RefCell<crate.program_structures.FamilyNode>) throws(RydshiftMirror.Panic) -> () in
                                         try crate.program_structures.FamilyNode._drop(dropped.value)
                                     }
@@ -1470,7 +1470,7 @@ extension crate {
                                 var temporary_8: Swift.Optional<Swift.Optional<RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>>> = nil
                                 do throws(RydshiftMirror.Panic) {
                                     var value_56: RydshiftMirror.Arguments
-                                    temporary_7 = .`some`(try leaf.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (339 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                                    temporary_7 = .`some`(try leaf.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (339 as Swift.UInt32), column: (14 as Swift.UInt32))))
                                     temporary_8 = .`some`(RydshiftMirror.Weak<RydshiftMirror.RefCell<crate.program_structures.FamilyNode>>.upgrade(temporary_7!.value.parent))
                                     let value_57: Swift.Bool = temporary_8!.isSome
                                     let temporary_9: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.program_structures.path_to_root(leaf)
@@ -1671,7 +1671,7 @@ extension crate.program_structures.List {
         }
         do {
             let value_5 = this
-            value_5.value.len = try RydshiftMirror.Integer<Swift.UInt>.add(value_5.value.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (22 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            value_5.value.len = try RydshiftMirror.Integer<Swift.UInt>.add(value_5.value.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (22 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         return
     }
@@ -1710,7 +1710,7 @@ extension crate.program_structures.List {
             }
             do {
                 let value_4 = this
-                value_4.value.len = try RydshiftMirror.Integer<Swift.UInt>.sub(value_4.value.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (28 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                value_4.value.len = try RydshiftMirror.Integer<Swift.UInt>.sub(value_4.value.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (28 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             return node.value.value
         }
@@ -1914,7 +1914,7 @@ extension crate.program_structures.SearchTree {
                         break block_2
                     }
                     let node: crate.program_structures.TreeNode<T> = value_1!
-                    if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.lt(value, node.value, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (153 as Swift.UInt32), column: (16 as Swift.UInt32))) {
+                    if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.lt(value, node.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (153 as Swift.UInt32), column: (16 as Swift.UInt32))) {
                         do {
                             let called_closure_1: (RydshiftMirror.Box<crate.program_structures.TreeNode<T>>) -> crate.program_structures.TreeNode<T> = { (held_1: RydshiftMirror.Box<crate.program_structures.TreeNode<T>>) -> crate.program_structures.TreeNode<T> in
                                 return held_1.value
@@ -1923,7 +1923,7 @@ extension crate.program_structures.SearchTree {
                             link = value_2
                         }
                     } else {
-                        if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.gt(value, node.value, at: RydshiftMirror.Location(file: "fixtures/src/program_structures.rs", line: (155 as Swift.UInt32), column: (23 as Swift.UInt32))) {
+                        if try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness2>.gt(value, node.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_structures.rs", line: (155 as Swift.UInt32), column: (23 as Swift.UInt32))) {
                             do {
                                 let called_closure_2: (RydshiftMirror.Box<crate.program_structures.TreeNode<T>>) -> crate.program_structures.TreeNode<T> = { (held_2: RydshiftMirror.Box<crate.program_structures.TreeNode<T>>) -> crate.program_structures.TreeNode<T> in
                                     return held_2.value

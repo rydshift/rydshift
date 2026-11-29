@@ -256,7 +256,7 @@ extension crate {
                     let value_2 = this
                     value_2.value._0 = value_1
                 }
-                return Swift.Optional<crate.inherent_projection_drops.Noisy>.`some`(crate.inherent_projection_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add((20 as Swift.UInt8), this.value._0, at: RydshiftMirror.Location(file: "fixtures/src/inherent_projection_drops.rs", line: (61 as Swift.UInt32), column: (20 as Swift.UInt32)))))
+                return Swift.Optional<crate.inherent_projection_drops.Noisy>.`some`(crate.inherent_projection_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add((20 as Swift.UInt8), this.value._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inherent_projection_drops.rs", line: (61 as Swift.UInt32), column: (20 as Swift.UInt32)))))
             }
         }
 
@@ -480,7 +480,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15195016765883393816, high: 14924675790886087019)
+                return RydshiftMirror.TypeId(low: 8980561906807410200, high: 3535944720065771398)
             }
         }
     }
@@ -649,7 +649,7 @@ extension crate.inherent_projection_drops.Pulled {
             let called_closure_3: (S) -> () = { (written_1: S) -> () in
                 value.value.source = written_1
             }
-            let value_1: Swift.Optional<_Projected0> = try Witness1.out(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), RydshiftMirror.Location(file: "fixtures/src/inherent_projection_drops.rs", line: (72 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            let value_1: Swift.Optional<_Projected0> = try Witness1.out(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), RydshiftMirror.Location(file: "tooling/fixtures/src/inherent_projection_drops.rs", line: (72 as Swift.UInt32), column: (33 as Swift.UInt32)))
             let value_2 = this
             do throws(RydshiftMirror.Panic) {
                 if case .`some`(let payload) = value_2.value.last {

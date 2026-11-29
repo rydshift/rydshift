@@ -56,7 +56,7 @@ extension crate {
             }
 
             public static func fold<B>(_ this: crate.tracked_folds.Folds, _ _init: B, _ _f: RydshiftMirror.Owning<B, Swift.UInt32, B>) throws(RydshiftMirror.Panic) -> B {
-                return try Self.fold(this, _init, _f, at: RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (26 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.fold(this, _init, _f, at: RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (26 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func fold<B>(_ this: crate.tracked_folds.Folds, _ _init: B, _ _f: RydshiftMirror.Owning<B, Swift.UInt32, B>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> B {
@@ -72,11 +72,11 @@ extension crate {
             }
 
             public static func tryFold<B, R>(_ this: inout crate.tracked_folds.Folds, _ _init: B, _ _f: (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> {
-                return try Self.tryFold(&this, _init, _f, at: RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (35 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.tryFold(&this, _init, _f, at: RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (35 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func tryFold<B, R>(_ this: RydshiftMirror.MutRef<crate.tracked_folds.Folds>, _ _init: B, _ _f: (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> {
-                return try Self.tryFold(this, _init, _f, at: RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (35 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.tryFold(this, _init, _f, at: RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (35 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func tryFold<B, R>(_ this: RydshiftMirror.MutRef<crate.tracked_folds.Folds>, _ _init: B, _ _f: (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> {
@@ -120,11 +120,11 @@ extension crate {
             }
 
             public static func tryRfold<B, R>(_ this: inout crate.tracked_folds.Folds, _ _init: B, _ _f: (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> {
-                return try Self.tryRfold(&this, _init, _f, at: RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.tryRfold(&this, _init, _f, at: RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func tryRfold<B, R>(_ this: RydshiftMirror.MutRef<crate.tracked_folds.Folds>, _ _init: B, _ _f: (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> {
-                return try Self.tryRfold(this, _init, _f, at: RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.tryRfold(this, _init, _f, at: RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func tryRfold<B, R>(_ this: RydshiftMirror.MutRef<crate.tracked_folds.Folds>, _ _init: B, _ _f: (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> {
@@ -154,7 +154,7 @@ extension crate {
                 }
                 let value = RydshiftMirror.SteppedOwning<Witness1>(items, called_closure_0).dropping(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (66 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (66 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()
@@ -188,7 +188,7 @@ extension crate {
                 }
                 let value = RydshiftMirror.SteppedOwning<Witness1>(items, called_closure_0).dropping(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> in
-                    return try value.last(at: RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (70 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    return try value.last(at: RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (70 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()
@@ -274,7 +274,7 @@ extension crate {
                             return try adapted.call(argument)
                         }
                     }
-                    provided = try Witness1.partition(operand_1!, value_3.adapted(called_closure_1), RydshiftMirror.Vec<Swift.UInt32>.Default<RydshiftMirror.TableItems.Of<crate.tracked_folds._Layout0>>.self, RydshiftMirror.Vec<Swift.UInt32>.Extend.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (78 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness1.partition(operand_1!, value_3.adapted(called_closure_1), RydshiftMirror.Vec<Swift.UInt32>.Default<RydshiftMirror.TableItems.Of<crate.tracked_folds._Layout0>>.self, RydshiftMirror.Vec<Swift.UInt32>.Extend.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (78 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     live_items = false
                     let operand: Swift.Optional<I> = .`some`(items)
@@ -666,7 +666,7 @@ extension crate {
                             return try adapted.call(argument)
                         }
                     }
-                    provided = try Witness1.rfind(RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2), value_2.adapted(called_closure_3), RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (126 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness1.rfind(RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2), value_2.adapted(called_closure_3), RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (126 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     let called_closure_4: () -> I = { () -> I in
                         return items_1
@@ -717,7 +717,7 @@ extension crate {
                             return try adapted.call(argument)
                         }
                     }
-                    provided = try Witness2.rposition(RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2), value_2.adapted(called_closure_3), Witness3.self, Witness2.self, Witness1.self, RydshiftMirror.Location(file: "fixtures/src/tracked_folds.rs", line: (132 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness2.rposition(RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2), value_2.adapted(called_closure_3), Witness3.self, Witness2.self, Witness1.self, RydshiftMirror.Location(file: "tooling/fixtures/src/tracked_folds.rs", line: (132 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     let called_closure_4: () -> I = { () -> I in
                         return items_1
@@ -904,7 +904,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7238690855081345085, high: 13846424552554410662)
+                return RydshiftMirror.TypeId(low: 3653356314166110563, high: 12920106119014760583)
             }
         }
     }

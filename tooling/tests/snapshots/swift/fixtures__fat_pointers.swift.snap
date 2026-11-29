@@ -154,7 +154,7 @@ extension crate {
                 do {
                     let value = this.value.by
                     let value_1 = this
-                    value_1.value.total = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.total, value, at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (16 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value_1.value.total = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.total, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (16 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return this.value.total
             }
@@ -376,14 +376,14 @@ extension crate {
                     }
                     return cell.value.unsized(called_closure_0)
                 }
-                let shared: RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.fat_pointers.Object_Counter>> = (try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.fat_pointers.Step>>.Clone.clone(concrete, at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (58 as Swift.UInt32), column: (53 as Swift.UInt32)))).unsized(called_closure_0)
+                let shared: RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.fat_pointers.Object_Counter>> = (try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.fat_pointers.Step>>.Clone.clone(concrete, at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (58 as Swift.UInt32), column: (53 as Swift.UInt32)))).unsized(called_closure_0)
                 var live_shared: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var temporary: Swift.Optional<RydshiftMirror.RefMut<any crate.fat_pointers.Object_Counter>> = nil
                         do throws(RydshiftMirror.Panic) {
                             var value_1: RydshiftMirror.Arguments
-                            temporary = .`some`(try shared.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (59 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                            temporary = .`some`(try shared.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (59 as Swift.UInt32), column: (27 as Swift.UInt32))))
                             let called_closure_1: () -> RydshiftMirror.RefMut<any crate.fat_pointers.Object_Counter> = { () -> RydshiftMirror.RefMut<any crate.fat_pointers.Object_Counter> in
                                 return temporary!
                             }
@@ -417,7 +417,7 @@ extension crate {
                         var temporary_1: Swift.Optional<RydshiftMirror.RefMut<any crate.fat_pointers.Object_Counter>> = nil
                         do throws(RydshiftMirror.Panic) {
                             var value_3: RydshiftMirror.Arguments
-                            temporary_1 = .`some`(try shared.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (60 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                            temporary_1 = .`some`(try shared.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (60 as Swift.UInt32), column: (27 as Swift.UInt32))))
                             let called_closure_5: () -> RydshiftMirror.RefMut<any crate.fat_pointers.Object_Counter> = { () -> RydshiftMirror.RefMut<any crate.fat_pointers.Object_Counter> in
                                 return temporary_1!
                             }
@@ -452,10 +452,10 @@ extension crate {
                         var temporary_4: Swift.Optional<RydshiftMirror.Ref<crate.fat_pointers.Step>> = nil
                         do throws(RydshiftMirror.Panic) {
                             var value_5: RydshiftMirror.Arguments
-                            temporary_2 = .`some`(try shared.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (61 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                            temporary_2 = .`some`(try shared.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (61 as Swift.UInt32), column: (30 as Swift.UInt32))))
                             let temporary_3: RydshiftMirror.RustString = try temporary_2!.value.Counter_name()
                             let value_6: RydshiftMirror.RustString = temporary_3
-                            temporary_4 = .`some`(try concrete.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (61 as Swift.UInt32), column: (56 as Swift.UInt32))))
+                            temporary_4 = .`some`(try concrete.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (61 as Swift.UInt32), column: (56 as Swift.UInt32))))
                             let args_4: (RydshiftMirror.RustString, Swift.Int32) = (value_6, temporary_4!.value.total)
                             let value_7: RydshiftMirror.RustString = args_4.0
                             let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -503,7 +503,7 @@ extension crate {
                         value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("count "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                         try RydshiftMirror.Io.print(value_10)
                     }
-                    let again: RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.fat_pointers.Object_Counter>> = try RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.fat_pointers.Object_Counter>>.Clone.clone(shared, at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (63 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    let again: RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.fat_pointers.Object_Counter>> = try RydshiftMirror.Rc<RydshiftMirror.RefCell<any crate.fat_pointers.Object_Counter>>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (63 as Swift.UInt32), column: (17 as Swift.UInt32)))
                     var live_again: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -562,7 +562,7 @@ extension crate {
                                 }
                                 return (crate.fat_pointers.Dyn_Observer.Placed<crate.fat_pointers.impl2>(place_1, crate.fat_pointers._Layout1.rust, value_19) as any crate.fat_pointers.Object_Observer)
                             }
-                            let observers: RydshiftMirror.Vec<RydshiftMirror.Rc<any crate.fat_pointers.Object_Observer>> = RydshiftMirror.Vec<RydshiftMirror.Rc<any crate.fat_pointers.Object_Observer>>(elements: [(try RydshiftMirror.Rc<crate.fat_pointers.Log>.Clone.clone(log, at: RydshiftMirror.Location(file: "fixtures/src/fat_pointers.rs", line: (72 as Swift.UInt32), column: (57 as Swift.UInt32)))).unsized(called_closure_18)], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                            let observers: RydshiftMirror.Vec<RydshiftMirror.Rc<any crate.fat_pointers.Object_Observer>> = RydshiftMirror.Vec<RydshiftMirror.Rc<any crate.fat_pointers.Object_Observer>>(elements: [(try RydshiftMirror.Rc<crate.fat_pointers.Log>.Clone.clone(log, at: RydshiftMirror.Location(file: "tooling/fixtures/src/fat_pointers.rs", line: (72 as Swift.UInt32), column: (57 as Swift.UInt32)))).unsized(called_closure_18)], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                             var live_observers: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let called_closure_19: (RydshiftMirror.MutRef<crate.fat_pointers.Log>) -> any crate.fat_pointers.Object_Observer = { (place_2: RydshiftMirror.MutRef<crate.fat_pointers.Log>) -> any crate.fat_pointers.Object_Observer in
@@ -729,7 +729,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12924596560124159091, high: 13406822802719746846)
+                return RydshiftMirror.TypeId(low: 13594021051394122757, high: 5679346561056801426)
             }
         }
 
@@ -751,7 +751,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7472267714104658323, high: 5131686552962394157)
+                return RydshiftMirror.TypeId(low: 2161794142852953644, high: 17691552148417559984)
             }
         }
     }

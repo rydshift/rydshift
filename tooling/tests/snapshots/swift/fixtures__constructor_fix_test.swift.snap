@@ -236,7 +236,7 @@ extension crate.constructor_fix_test.TestClass {
         var value: RydshiftMirror.MutRef<crate.constructor_fix_test.TestClass>
         do {
             let value_1 = this
-            value_1.value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/constructor_fix_test.rs", line: (23 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            value_1.value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/constructor_fix_test.rs", line: (23 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         value = this
         return value
@@ -247,7 +247,7 @@ extension crate.constructor_fix_test.TestClass {
         do {
             let value_1 = factor
             let value_2 = this
-            value_2.value.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_2.value.value, value_1, at: RydshiftMirror.Location(file: "fixtures/src/constructor_fix_test.rs", line: (29 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            value_2.value.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_2.value.value, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constructor_fix_test.rs", line: (29 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         value = this
         return value
@@ -263,7 +263,7 @@ extension crate.constructor_fix_test.TestClass {
 
     public static func get_doubled(_ this: crate.constructor_fix_test.TestClass) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> {
         if this.value <= (1000 as Swift.Int32) {
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul(this.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/constructor_fix_test.rs", line: (45 as Swift.UInt32), column: (16 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul(this.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/constructor_fix_test.rs", line: (45 as Swift.UInt32), column: (16 as Swift.UInt32))))
         } else {
             return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Value too large to double")))
         }

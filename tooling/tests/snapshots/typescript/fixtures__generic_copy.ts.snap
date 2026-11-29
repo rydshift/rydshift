@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/generic_copy.rs", 49, 11);
-const panicSite1 = Location.at("fixtures/src/generic_copy.rs", 84, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/generic_copy.rs", 49, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/generic_copy.rs", 84, 5);
 export type Point = {
 	x: number;
 	y: number;

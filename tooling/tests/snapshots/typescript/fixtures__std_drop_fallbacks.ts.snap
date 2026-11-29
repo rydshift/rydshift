@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Bool, Str, Fmt, Closure, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Ordering, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_drop_fallbacks.rs", 28, 13);
-const panicSite1 = Location.at("fixtures/src/std_drop_fallbacks.rs", 149, 44);
-const panicSite2 = Location.at("fixtures/src/std_drop_fallbacks.rs", 155, 45);
-const panicSite3 = Location.at("fixtures/src/std_drop_fallbacks.rs", 243, 9);
-const panicSite4 = Location.at("fixtures/src/std_drop_fallbacks.rs", 268, 9);
-const panicSite5 = Location.at("fixtures/src/std_drop_fallbacks.rs", 307, 9);
-const panicSite6 = Location.at("fixtures/src/std_drop_fallbacks.rs", 305, 53);
-const panicSite7 = Location.at("fixtures/src/std_drop_fallbacks.rs", 321, 13);
-const panicSite8 = Location.at("fixtures/src/std_drop_fallbacks.rs", 330, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 28, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 149, 44);
+const panicSite2 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 155, 45);
+const panicSite3 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 243, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 268, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 307, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 305, 53);
+const panicSite7 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 321, 13);
+const panicSite8 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 330, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }

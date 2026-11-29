@@ -62,7 +62,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (24 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_options.rs", line: (24 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return
@@ -88,7 +88,7 @@ extension crate {
             public typealias Value = crate.std_drop_options.PanickingDefault
 
             public static func `default`() throws(RydshiftMirror.Panic) -> crate.std_drop_options.PanickingDefault {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("making the default panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (40 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("making the default panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_options.rs", line: (40 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -657,7 +657,7 @@ extension crate {
                 let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.std_drop_options.Noisy._drop(dropped)
                 }
-                let discarded: crate.std_drop_options.Noisy = try failed.unwrap(crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (114 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let discarded: crate.std_drop_options.Noisy = try failed.unwrap(crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_options.rs", line: (114 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 try crate.std_drop_options.Noisy._drop(discarded)
                 if RydshiftMirror.Live.holds(live_failed) {
                     live_failed = false
@@ -694,7 +694,7 @@ extension crate {
                 let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.std_drop_options.Noisy._drop(dropped)
                 }
-                let discarded: crate.std_drop_options.Noisy = try operand_1!.expect(RydshiftMirror.Str("expected a value"), crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (119 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let discarded: crate.std_drop_options.Noisy = try operand_1!.expect(RydshiftMirror.Str("expected a value"), crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_options.rs", line: (119 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 try crate.std_drop_options.Noisy._drop(discarded)
                 if RydshiftMirror.Live.holds(live_failed) {
                     live_failed = false
@@ -730,7 +730,7 @@ extension crate {
                 let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.std_drop_options.Noisy._drop(dropped)
                 }
-                let discarded: crate.std_drop_options.Noisy = try succeeded.unwrapErr(crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (124 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                let discarded: crate.std_drop_options.Noisy = try succeeded.unwrapErr(crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_options.rs", line: (124 as Swift.UInt32), column: (23 as Swift.UInt32)))
                 try crate.std_drop_options.Noisy._drop(discarded)
                 if RydshiftMirror.Live.holds(live_succeeded) {
                     live_succeeded = false
@@ -767,7 +767,7 @@ extension crate {
                 let called_closure_0: (crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_options.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.std_drop_options.Noisy._drop(dropped)
                 }
-                let discarded: crate.std_drop_options.Noisy = try operand_1!.expectErr(RydshiftMirror.Str("expected an error"), crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_options.rs", line: (129 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                let discarded: crate.std_drop_options.Noisy = try operand_1!.expectErr(RydshiftMirror.Str("expected an error"), crate.std_drop_options.impl0.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_options.rs", line: (129 as Swift.UInt32), column: (23 as Swift.UInt32)))
                 try crate.std_drop_options.Noisy._drop(discarded)
                 if RydshiftMirror.Live.holds(live_succeeded) {
                     live_succeeded = false

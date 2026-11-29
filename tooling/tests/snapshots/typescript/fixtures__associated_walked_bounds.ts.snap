@@ -4,20 +4,20 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter, SkipIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_walked_bounds.rs", 17, 21);
-const panicSite1 = Location.at("fixtures/src/associated_walked_bounds.rs", 23, 21);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 17, 21);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 23, 21);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite2 = Location.at("fixtures/src/associated_walked_bounds.rs", 49, 25);
-const panicSite3 = Location.at("fixtures/src/associated_walked_bounds.rs", 96, 61);
-const panicSite4 = Location.at("fixtures/src/associated_walked_bounds.rs", 103, 26);
-const panicSite5 = Location.at("fixtures/src/associated_walked_bounds.rs", 118, 34);
-const panicSite6 = Location.at("fixtures/src/associated_walked_bounds.rs", 118, 54);
-const panicSite7 = Location.at("fixtures/src/associated_walked_bounds.rs", 119, 50);
-const panicSite8 = Location.at("fixtures/src/associated_walked_bounds.rs", 134, 33);
-const panicSite9 = Location.at("fixtures/src/associated_walked_bounds.rs", 136, 28);
-const panicSite10 = Location.at("fixtures/src/associated_walked_bounds.rs", 136, 36);
-const panicSite11 = Location.at("fixtures/src/associated_walked_bounds.rs", 139, 18);
-const panicSite12 = Location.at("fixtures/src/associated_walked_bounds.rs", 174, 17);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 49, 25);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 96, 61);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 103, 26);
+const panicSite5 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 118, 34);
+const panicSite6 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 118, 54);
+const panicSite7 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 119, 50);
+const panicSite8 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 134, 33);
+const panicSite9 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 136, 28);
+const panicSite10 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 136, 36);
+const panicSite11 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 139, 18);
+const panicSite12 = Location.at("tooling/fixtures/src/associated_walked_bounds.rs", 174, 17);
 function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

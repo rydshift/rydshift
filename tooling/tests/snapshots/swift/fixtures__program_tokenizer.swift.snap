@@ -196,14 +196,14 @@ extension crate {
                             break block_1
                         }
                         let __self_0: Swift.Int64 = value._Number_0
-                        return crate.program_tokenizer.Token.Number(try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (5 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.Token.Number(try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (5 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
                             break block_2
                         }
                         let __self_0_1: RydshiftMirror.RustString = value._Name_0
-                        return crate.program_tokenizer.Token.Name(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (5 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.Token.Name(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (5 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -276,7 +276,7 @@ extension crate {
                             }
                             let __self_0_1: RydshiftMirror.RustString = value_1.0._Name_0
                             let __arg1_0_1: RydshiftMirror.RustString = value_1.1._Name_0
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (5 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (5 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_3: do {
@@ -513,7 +513,7 @@ extension crate {
                         }
                         let __self_0: Swift.Unicode.Scalar = value._UnexpectedCharacter_ch
                         let __self_1: Swift.UInt = value._UnexpectedCharacter_position
-                        return crate.program_tokenizer.ParseError.UnexpectedCharacter(ch: try RydshiftMirror.Copied<Swift.Unicode.Scalar>.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))), position: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.ParseError.UnexpectedCharacter(ch: try RydshiftMirror.Copied<Swift.Unicode.Scalar>.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))), position: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
@@ -526,14 +526,14 @@ extension crate {
                             break block_3
                         }
                         let __self_0_1: RydshiftMirror.RustString = value._UnexpectedToken_0
-                        return crate.program_tokenizer.ParseError.UnexpectedToken(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.ParseError.UnexpectedToken(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_4: do {
                         if !(value._variant == (3 as Swift.Int)) {
                             break block_4
                         }
                         let __self_0_2: RydshiftMirror.RustString = value._TrailingToken_0
-                        return crate.program_tokenizer.ParseError.TrailingToken(try RydshiftMirror.RustString.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.ParseError.TrailingToken(try RydshiftMirror.RustString.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_5: do {
                         if !(value._variant == (4 as Swift.Int)) {
@@ -546,7 +546,7 @@ extension crate {
                             break block_6
                         }
                         let __self_0_3: RydshiftMirror.RustString = value._UnknownVariable_0
-                        return crate.program_tokenizer.ParseError.UnknownVariable(try RydshiftMirror.RustString.Clone.clone(__self_0_3, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.ParseError.UnknownVariable(try RydshiftMirror.RustString.Clone.clone(__self_0_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     RydshiftMirror.Panics.unmatched()
                 }
@@ -585,7 +585,7 @@ extension crate {
                             }
                             let __self_0_1: RydshiftMirror.RustString = value_1.0._UnexpectedToken_0
                             let __arg1_0_1: RydshiftMirror.RustString = value_1.1._UnexpectedToken_0
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_3: do {
@@ -594,7 +594,7 @@ extension crate {
                             }
                             let __self_0_2: RydshiftMirror.RustString = value_1.0._TrailingToken_0
                             let __arg1_0_2: RydshiftMirror.RustString = value_1.1._TrailingToken_0
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_2, __arg1_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_2, __arg1_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_4: do {
@@ -603,7 +603,7 @@ extension crate {
                             }
                             let __self_0_3: RydshiftMirror.RustString = value_1.0._UnknownVariable_0
                             let __arg1_0_3: RydshiftMirror.RustString = value_1.1._UnknownVariable_0
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_3, __arg1_0_3, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_3, __arg1_0_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_5: do {
@@ -733,7 +733,7 @@ extension crate {
                         break block_2
                     }
                     let name: RydshiftMirror.RustString = value._Name_0
-                    return try RydshiftMirror.RustString.Clone.clone(name, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (47 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                    return try RydshiftMirror.RustString.Clone.clone(name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (47 as Swift.UInt32), column: (35 as Swift.UInt32)))
                 }
                 block_3: do {
                     if !(value._variant == (2 as Swift.Int)) {
@@ -782,10 +782,10 @@ extension crate {
             block: while true {
                 if position < characters.len {
                     let value = characters
-                    let value_1 = try RydshiftMirror.Bounds.checked(position, value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (62 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                    let value_1 = try RydshiftMirror.Bounds.checked(position, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (62 as Swift.UInt32), column: (28 as Swift.UInt32)))
                     let ch: Swift.Unicode.Scalar = value.elements[value_1]
                     if RydshiftMirror.Char.isWhitespace(ch) {
-                        position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (64 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (64 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     } else {
                         if RydshiftMirror.Char.isAsciiDigit(ch) {
                             let start: Swift.UInt = position
@@ -793,18 +793,18 @@ extension crate {
                                 var decided: Swift.Bool = position < characters.len
                                 if decided {
                                     let value_2 = characters
-                                    let value_3 = try RydshiftMirror.Bounds.checked(position, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (67 as Swift.UInt32), column: (60 as Swift.UInt32)))
+                                    let value_3 = try RydshiftMirror.Bounds.checked(position, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (67 as Swift.UInt32), column: (60 as Swift.UInt32)))
                                     decided = RydshiftMirror.Char.isAsciiDigit(value_2.elements[value_3])
                                 }
                                 if decided {
-                                    position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (68 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                                    position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (68 as Swift.UInt32), column: (17 as Swift.UInt32)))
                                 } else {
                                     break block_1
                                 }
                             }
-                            let digits: RydshiftMirror.RustString = try RydshiftMirror.Elements(try RydshiftMirror.Slices<Swift.Unicode.Scalar>.range(characters.elements[...], start, position, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (70 as Swift.UInt32), column: (44 as Swift.UInt32))), .coercible).collectString()
+                            let digits: RydshiftMirror.RustString = try RydshiftMirror.Elements(try RydshiftMirror.Slices<Swift.Unicode.Scalar>.range(characters.elements[...], start, position, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (70 as Swift.UInt32), column: (44 as Swift.UInt32))), .coercible).collectString()
                             let called_closure_0: (RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> crate.program_tokenizer.ParseError = { (ignored: RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> crate.program_tokenizer.ParseError in
-                                return crate.program_tokenizer.ParseError.UnexpectedToken(try RydshiftMirror.RustString.Clone.clone(digits, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (73 as Swift.UInt32), column: (65 as Swift.UInt32))))
+                                return crate.program_tokenizer.ParseError.UnexpectedToken(try RydshiftMirror.RustString.Clone.clone(digits, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (73 as Swift.UInt32), column: (65 as Swift.UInt32))))
                             }
                             let value_4: RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError> = try RydshiftMirror.Integer<Swift.Int64>.fromStr(digits.str).mapErr(called_closure_0)
                             if !value_4.isOk {
@@ -819,22 +819,22 @@ extension crate {
                                     var decided_2: Swift.Bool = position < characters.len
                                     if decided_2 {
                                         let value_6 = characters
-                                        let value_7 = try RydshiftMirror.Bounds.checked(position, value_6.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (78 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                                        let value_7 = try RydshiftMirror.Bounds.checked(position, value_6.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (78 as Swift.UInt32), column: (31 as Swift.UInt32)))
                                         var decided_1: Swift.Bool = RydshiftMirror.Char.isAlphanumeric(value_6.elements[value_7])
                                         if !decided_1 {
                                             let value_8 = characters
-                                            let value_9 = try RydshiftMirror.Bounds.checked(position, value_8.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (78 as Swift.UInt32), column: (73 as Swift.UInt32)))
+                                            let value_9 = try RydshiftMirror.Bounds.checked(position, value_8.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (78 as Swift.UInt32), column: (73 as Swift.UInt32)))
                                             decided_1 = value_8.elements[value_9] == ("_" as Swift.Unicode.Scalar)
                                         }
                                         decided_2 = decided_1
                                     }
                                     if decided_2 {
-                                        position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (80 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                                        position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (80 as Swift.UInt32), column: (17 as Swift.UInt32)))
                                     } else {
                                         break block_2
                                     }
                                 }
-                                try tokens.push(crate.program_tokenizer.Token.Name(try RydshiftMirror.Elements(try RydshiftMirror.Slices<Swift.Unicode.Scalar>.range(characters.elements[...], start_1, position, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (82 as Swift.UInt32), column: (47 as Swift.UInt32))), .coercible).collectString()))
+                                try tokens.push(crate.program_tokenizer.Token.Name(try RydshiftMirror.Elements(try RydshiftMirror.Slices<Swift.Unicode.Scalar>.range(characters.elements[...], start_1, position, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (82 as Swift.UInt32), column: (47 as Swift.UInt32))), .coercible).collectString()))
                             } else {
                                 var value_10: crate.program_tokenizer.Token
                                 let value_11: Swift.Unicode.Scalar = ch
@@ -887,7 +887,7 @@ extension crate {
                                 }
                                 let token: crate.program_tokenizer.Token = value_10
                                 try tokens.push(token)
-                                position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (96 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                position = try RydshiftMirror.Integer<Swift.UInt>.add(position, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (96 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             }
                         }
                     }
@@ -1113,21 +1113,21 @@ extension crate {
                             break block_1
                         }
                         let __self_0: Swift.Int64 = value._Number_0
-                        return crate.program_tokenizer.Expr.Number(try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.Expr.Number(try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
                             break block_2
                         }
                         let __self_0_1: RydshiftMirror.RustString = value._Variable_0
-                        return crate.program_tokenizer.Expr.Variable(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.Expr.Variable(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
                             break block_3
                         }
                         let __self_0_2: RydshiftMirror.Box<crate.program_tokenizer.Expr> = value._Negate_0
-                        return crate.program_tokenizer.Expr.Negate(try RydshiftMirror.Box<crate.program_tokenizer.Expr>.Clone<crate.program_tokenizer.impl11>.clone(__self_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.Expr.Negate(try RydshiftMirror.Box<crate.program_tokenizer.Expr>.Clone<crate.program_tokenizer.impl11>.clone(__self_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_4: do {
                         if !(value._variant == (3 as Swift.Int)) {
@@ -1136,7 +1136,7 @@ extension crate {
                         let __self_0_3: RydshiftMirror.Box<crate.program_tokenizer.Expr> = value._Binary_left
                         let __self_1: crate.program_tokenizer.Token = value._Binary_operator
                         let __self_2: RydshiftMirror.Box<crate.program_tokenizer.Expr> = value._Binary_right
-                        return crate.program_tokenizer.Expr.Binary(left: try RydshiftMirror.Box<crate.program_tokenizer.Expr>.Clone<crate.program_tokenizer.impl11>.clone(__self_0_3, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))), operator: try crate.program_tokenizer.impl1.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))), right: try RydshiftMirror.Box<crate.program_tokenizer.Expr>.Clone<crate.program_tokenizer.impl11>.clone(__self_2, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_tokenizer.Expr.Binary(left: try RydshiftMirror.Box<crate.program_tokenizer.Expr>.Clone<crate.program_tokenizer.impl11>.clone(__self_0_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))), operator: try crate.program_tokenizer.impl1.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))), right: try RydshiftMirror.Box<crate.program_tokenizer.Expr>.Clone<crate.program_tokenizer.impl11>.clone(__self_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     RydshiftMirror.Panics.unmatched()
                 }
@@ -1173,7 +1173,7 @@ extension crate {
                             }
                             let __self_0_1: RydshiftMirror.RustString = value_1.0._Variable_0
                             let __arg1_0_1: RydshiftMirror.RustString = value_1.1._Variable_0
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_3: do {
@@ -1182,7 +1182,7 @@ extension crate {
                             }
                             let __self_0_2: RydshiftMirror.Box<crate.program_tokenizer.Expr> = value_1.0._Negate_0
                             let __arg1_0_2: RydshiftMirror.Box<crate.program_tokenizer.Expr> = value_1.1._Negate_0
-                            value = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_tokenizer.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_tokenizer.Expr>.PartialEq<crate.program_tokenizer.impl13>>.eq(__self_0_2, __arg1_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_tokenizer.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_tokenizer.Expr>.PartialEq<crate.program_tokenizer.impl13>>.eq(__self_0_2, __arg1_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_4: do {
@@ -1195,13 +1195,13 @@ extension crate {
                             let __arg1_0_3: RydshiftMirror.Box<crate.program_tokenizer.Expr> = value_1.1._Binary_left
                             let __arg1_1: crate.program_tokenizer.Token = value_1.1._Binary_operator
                             let __arg1_2: RydshiftMirror.Box<crate.program_tokenizer.Expr> = value_1.1._Binary_right
-                            var decided: Swift.Bool = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_tokenizer.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_tokenizer.Expr>.PartialEq<crate.program_tokenizer.impl13>>.eq(__self_0_3, __arg1_0_3, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            var decided: Swift.Bool = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_tokenizer.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_tokenizer.Expr>.PartialEq<crate.program_tokenizer.impl13>>.eq(__self_0_3, __arg1_0_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             if decided {
-                                decided = try RydshiftMirror.Referred<crate.program_tokenizer.Token, RydshiftMirror.SharedReference>.PartialEq<crate.program_tokenizer.impl3>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                decided = try RydshiftMirror.Referred<crate.program_tokenizer.Token, RydshiftMirror.SharedReference>.PartialEq<crate.program_tokenizer.impl3>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             }
                             var decided_1: Swift.Bool = decided
                             if decided_1 {
-                                decided_1 = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_tokenizer.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_tokenizer.Expr>.PartialEq<crate.program_tokenizer.impl13>>.eq(__self_2, __arg1_2, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                decided_1 = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_tokenizer.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_tokenizer.Expr>.PartialEq<crate.program_tokenizer.impl13>>.eq(__self_2, __arg1_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (102 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             }
                             value = decided_1
                             break block
@@ -1245,7 +1245,7 @@ extension crate {
                     let value_3: Swift.Optional<Swift.Int64> = try environment.getBorrowed(name, RydshiftMirror.Itself<RydshiftMirror.RustString>.self, RydshiftMirror.RustString.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self)
                     let name_1: RydshiftMirror.RustString = name
                     let value_2 = { () throws(RydshiftMirror.Panic) -> crate.program_tokenizer.ParseError in
-                        return crate.program_tokenizer.ParseError.UnknownVariable(try RydshiftMirror.RustString.Clone.clone(name_1, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (205 as Swift.UInt32), column: (61 as Swift.UInt32))))
+                        return crate.program_tokenizer.ParseError.UnknownVariable(try RydshiftMirror.RustString.Clone.clone(name_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (205 as Swift.UInt32), column: (61 as Swift.UInt32))))
                     }
                     return try value_3.okOrElse(value_2)
                 }
@@ -1258,7 +1258,7 @@ extension crate {
                     if !value_4.isOk {
                         return .err(value_4.errValue)
                     }
-                    return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.neg(value_4.okValue, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (206 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.neg(value_4.okValue, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (206 as Swift.UInt32), column: (35 as Swift.UInt32))))
                 }
                 block_4: do {
                     if !(value._variant == (3 as Swift.Int)) {
@@ -1283,19 +1283,19 @@ extension crate {
                             if !(value_7._variant == (2 as Swift.Int)) {
                                 break block_6
                             }
-                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.add(left_value, right_value, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (215 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.add(left_value, right_value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (215 as Swift.UInt32), column: (35 as Swift.UInt32))))
                         }
                         block_7: do {
                             if !(value_7._variant == (3 as Swift.Int)) {
                                 break block_7
                             }
-                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.sub(left_value, right_value, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (216 as Swift.UInt32), column: (36 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.sub(left_value, right_value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (216 as Swift.UInt32), column: (36 as Swift.UInt32))))
                         }
                         block_8: do {
                             if !(value_7._variant == (4 as Swift.Int)) {
                                 break block_8
                             }
-                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.mul(left_value, right_value, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (217 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.mul(left_value, right_value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (217 as Swift.UInt32), column: (35 as Swift.UInt32))))
                         }
                         block_9: do {
                             if !(value_7._variant == (5 as Swift.Int)) {
@@ -1310,10 +1310,10 @@ extension crate {
                             if !(value_7._variant == (5 as Swift.Int)) {
                                 break block_10
                             }
-                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.div(left_value, right_value, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (219 as Swift.UInt32), column: (36 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.Int64, crate.program_tokenizer.ParseError>.ok(try RydshiftMirror.Integer<Swift.Int64>.div(left_value, right_value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (219 as Swift.UInt32), column: (36 as Swift.UInt32))))
                         }
                         block_11: do {
-                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("internal error: entered unreachable code: parser only builds binary operator nodes")), at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (220 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("internal error: entered unreachable code: parser only builds binary operator nodes")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (220 as Swift.UInt32), column: (22 as Swift.UInt32)))
                         }
                     }
                 }
@@ -1382,7 +1382,7 @@ extension crate {
 
         public static func panic_case_parse_error() throws(RydshiftMirror.Panic) -> () {
             let environment: RydshiftMirror.HashMap<RydshiftMirror.RustString, Swift.Int64, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<RydshiftMirror.RustString, Swift.Int64, RydshiftMirror.RandomState>.new(RydshiftMirror.RustString.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide)
-            let error: crate.program_tokenizer.ParseError = try (try crate.program_tokenizer.calculate(RydshiftMirror.Str("(1 + 2"), environment)).unwrapErr(RydshiftMirror.Integer<Swift.Int64>.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (253 as Swift.UInt32), column: (51 as Swift.UInt32)))
+            let error: crate.program_tokenizer.ParseError = try (try crate.program_tokenizer.calculate(RydshiftMirror.Str("(1 + 2"), environment)).unwrapErr(RydshiftMirror.Integer<Swift.Int64>.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (253 as Swift.UInt32), column: (51 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<crate.program_tokenizer.ParseError> = RydshiftMirror.Tuple1(error)
@@ -1392,7 +1392,7 @@ extension crate {
                 }
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (254 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (254 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
         }
     }
@@ -1620,7 +1620,7 @@ extension crate.program_tokenizer.Parser {
         let token: Swift.Optional<crate.program_tokenizer.Token> = try RydshiftMirror.Slices<crate.program_tokenizer.Token>.get(this.tokens.elements[...], this.position).cloned(crate.program_tokenizer.impl1.self)
         do {
             let value = RydshiftMirror.Integer<Swift.UInt>.of(token.isSome)
-            this.position = try RydshiftMirror.Integer<Swift.UInt>.add(this.position, value, at: RydshiftMirror.Location(file: "fixtures/src/program_tokenizer.rs", line: (194 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            this.position = try RydshiftMirror.Integer<Swift.UInt>.add(this.position, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_tokenizer.rs", line: (194 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         return token
     }

@@ -111,7 +111,7 @@ extension crate {
             let moved: RydshiftMirror.Vec<crate.cycle_repeats.Point> = try operand_5!.take((3 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value_4 = moved
-                let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/cycle_repeats.rs", line: (35 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cycle_repeats.rs", line: (35 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 let called_closure_3: () -> crate.cycle_repeats.Point = { () -> crate.cycle_repeats.Point in
                     return value_4.elements[value_5]
                 }

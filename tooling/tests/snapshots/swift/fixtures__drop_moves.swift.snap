@@ -566,7 +566,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var round: Swift.Int32 = (0 as Swift.Int32)
                 block: while true {
-                    round = try RydshiftMirror.Integer<Swift.Int32>.add(round, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/drop_moves.rs", line: (108 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    round = try RydshiftMirror.Integer<Swift.Int32>.add(round, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_moves.rs", line: (108 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if round == (2 as Swift.Int32) {
                         live_value = false
                         try crate.drop_moves.consume(value)

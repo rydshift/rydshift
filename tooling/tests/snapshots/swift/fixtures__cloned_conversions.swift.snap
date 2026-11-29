@@ -52,7 +52,7 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                return crate.cloned_conversions.Noisy(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (17 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                return crate.cloned_conversions.Noisy(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (17 as Swift.UInt32), column: (15 as Swift.UInt32))))
             }
         }
 
@@ -61,7 +61,7 @@ extension crate {
             let copied: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.Vec<Swift.Int32>.cloned(array, RydshiftMirror.Integer<Swift.Int32>.Clone.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try copied.push((4 as Swift.Int32))
             do {
-                let value = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), array.count, at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), array.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 array[value] = (0 as Swift.Int32)
             }
             do {
@@ -630,7 +630,7 @@ extension crate {
                     let value_3: RydshiftMirror.MutRef<Swift.Int32> = value_2!
                     do {
                         let value_4 = value_3
-                        value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (112 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (112 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block
                 }
@@ -686,9 +686,9 @@ extension crate {
         public static func panic_case_boxed_slice_clone() throws(RydshiftMirror.Panic) -> () {
             let cells: Swift.Array<RydshiftMirror.RefCell<Swift.Int32>> = [RydshiftMirror.RefCell<Swift.Int32>((1 as Swift.Int32)), RydshiftMirror.RefCell<Swift.Int32>((2 as Swift.Int32))]
             let value = cells
-            let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (134 as Swift.UInt32), column: (21 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (134 as Swift.UInt32), column: (21 as Swift.UInt32)))
             let borrowed: RydshiftMirror.RefCell<Swift.Int32> = value[value_1]
-            let _borrow: RydshiftMirror.RefMut<Swift.Int32> = try borrowed.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (135 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            let _borrow: RydshiftMirror.RefMut<Swift.Int32> = try borrowed.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (135 as Swift.UInt32), column: (28 as Swift.UInt32)))
             var live__borrow: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 _ = RydshiftMirror.Box<Swift.ArraySlice<RydshiftMirror.RefCell<Swift.Int32>>>((try RydshiftMirror.Vec<RydshiftMirror.RefCell<Swift.Int32>>.clonedElements(cells[...], RydshiftMirror.RefCell<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self, at: RydshiftMirror.StdLocations.current.library.boxFromSliceElement))[...])
@@ -711,9 +711,9 @@ extension crate {
         public static func panic_case_shared_slice_clone() throws(RydshiftMirror.Panic) -> () {
             let cells: Swift.Array<RydshiftMirror.RefCell<Swift.Int32>> = [RydshiftMirror.RefCell<Swift.Int32>((1 as Swift.Int32))]
             let value = cells
-            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (142 as Swift.UInt32), column: (21 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (142 as Swift.UInt32), column: (21 as Swift.UInt32)))
             let borrowed: RydshiftMirror.RefCell<Swift.Int32> = value[value_1]
-            let _borrow: RydshiftMirror.RefMut<Swift.Int32> = try borrowed.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (143 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            let _borrow: RydshiftMirror.RefMut<Swift.Int32> = try borrowed.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (143 as Swift.UInt32), column: (28 as Swift.UInt32)))
             var live__borrow: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let _shared: RydshiftMirror.Rc<Swift.ArraySlice<RydshiftMirror.RefCell<Swift.Int32>>> = RydshiftMirror.Rc<Swift.ArraySlice<RydshiftMirror.RefCell<Swift.Int32>>>((try RydshiftMirror.Vec<RydshiftMirror.RefCell<Swift.Int32>>.clonedElements(cells[...], RydshiftMirror.RefCell<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self, at: RydshiftMirror.StdLocations.current.collections.clonedIteratorElement))[...])
@@ -751,9 +751,9 @@ extension crate {
         public static func panic_case_vector_clone() throws(RydshiftMirror.Panic) -> () {
             let cells: Swift.Array<RydshiftMirror.RefCell<Swift.Int32>> = [RydshiftMirror.RefCell<Swift.Int32>((1 as Swift.Int32))]
             let value = cells
-            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (150 as Swift.UInt32), column: (21 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (150 as Swift.UInt32), column: (21 as Swift.UInt32)))
             let borrowed: RydshiftMirror.RefCell<Swift.Int32> = value[value_1]
-            let _borrow: RydshiftMirror.RefMut<Swift.Int32> = try borrowed.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/cloned_conversions.rs", line: (151 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            let _borrow: RydshiftMirror.RefMut<Swift.Int32> = try borrowed.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/cloned_conversions.rs", line: (151 as Swift.UInt32), column: (28 as Swift.UInt32)))
             var live__borrow: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 _ = try RydshiftMirror.Vec<RydshiftMirror.RefCell<Swift.Int32>>.cloned(cells, RydshiftMirror.RefCell<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))

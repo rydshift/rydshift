@@ -195,7 +195,7 @@ extension crate {
                 }
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("formatted panic: code="), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/formatting.rs", line: (28 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/formatting.rs", line: (28 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
         }
 
@@ -655,7 +655,7 @@ extension crate {
                 let called_closure_41: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_41: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_108, formatter_41)
                 }
-                let args_77: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_41), try RydshiftMirror.Argument(count: args_76.1, at: RydshiftMirror.Location(file: "fixtures/src/formatting.rs", line: (59 as Swift.UInt32), column: (34 as Swift.UInt32)))]
+                let args_77: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_41), try RydshiftMirror.Argument(count: args_76.1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/formatting.rs", line: (59 as Swift.UInt32), column: (34 as Swift.UInt32)))]
                 value_107 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .argument((1 as Swift.Int)), precision: nil))], args_77)
                 value_106 = try RydshiftMirror.RustString.format(value_107)
                 let temporary_20: RydshiftMirror.RustString = value_106
@@ -677,7 +677,7 @@ extension crate {
                 let called_closure_43: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_43: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_113, formatter_43)
                 }
-                let args_81: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_43), try RydshiftMirror.Argument(count: args_80.0, at: RydshiftMirror.Location(file: "fixtures/src/formatting.rs", line: (60 as Swift.UInt32), column: (38 as Swift.UInt32)))]
+                let args_81: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_43), try RydshiftMirror.Argument(count: args_80.0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/formatting.rs", line: (60 as Swift.UInt32), column: (38 as Swift.UInt32)))]
                 value_112 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .argument((1 as Swift.Int))))], args_81)
                 value_111 = try RydshiftMirror.RustString.format(value_112)
                 let temporary_21: RydshiftMirror.RustString = value_111
@@ -700,7 +700,7 @@ extension crate {
                 let called_closure_45: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_45: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_118, formatter_45)
                 }
-                let args_85: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_45), try RydshiftMirror.Argument(count: args_84.1, at: RydshiftMirror.Location(file: "fixtures/src/formatting.rs", line: (62 as Swift.UInt32), column: (39 as Swift.UInt32)))]
+                let args_85: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_45), try RydshiftMirror.Argument(count: args_84.1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/formatting.rs", line: (62 as Swift.UInt32), column: (39 as Swift.UInt32)))]
                 value_117 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .argument((1 as Swift.Int)), precision: nil))], args_85)
                 value_116 = try RydshiftMirror.RustString.format(value_117)
                 let temporary_22: RydshiftMirror.RustString = value_116
@@ -853,7 +853,7 @@ extension crate {
                 }
                 let args_109: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_59)]
                 value_145 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_109)
-                try (try value_147.writeFmt(value_145)).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/formatting.rs", line: (84 as Swift.UInt32), column: (64 as Swift.UInt32)))
+                try (try value_147.writeFmt(value_145)).unwrap(RydshiftMirror.FmtError.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/formatting.rs", line: (84 as Swift.UInt32), column: (64 as Swift.UInt32)))
             }
             do {
                 var value_148: RydshiftMirror.Arguments

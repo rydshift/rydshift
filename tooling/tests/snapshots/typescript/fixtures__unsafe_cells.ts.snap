@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, Str, RustString, Fmt, Dyn, print, Vec, unwinding, ref, deref, Discriminant, UnsafeCell, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/unsafe_cells.rs", 27, 5);
-const panicSite1 = Location.at("fixtures/src/unsafe_cells.rs", 36, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/unsafe_cells.rs", 27, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/unsafe_cells.rs", 36, 5);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

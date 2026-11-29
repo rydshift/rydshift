@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, IntegerCrossing, Fmt, Closure, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, FlatMapIter, CycleIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_iterator_arguments.rs", 34, 14);
+const panicSite0 = Location.at("tooling/fixtures/src/program_iterator_arguments.rs", 34, 14);
 function dropGlue0(value: Countdown): void {
 	drop(value);
 }

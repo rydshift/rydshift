@@ -3,9 +3,9 @@ source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { I32, Location } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/advanced_features.rs", 232, 9);
-const panicSite1 = Location.at("fixtures/src/advanced_features.rs", 236, 9);
-const panicSite2 = Location.at("fixtures/src/advanced_features.rs", 240, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/advanced_features.rs", 232, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/advanced_features.rs", 236, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/advanced_features.rs", 240, 9);
 export function add(a: number, b: number): number {
 	return I32.add(a, b, panicSite0);
 }

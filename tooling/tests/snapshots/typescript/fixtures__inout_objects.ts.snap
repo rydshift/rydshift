@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, U32, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, Cmp, some, panicLiteral, unwinding, Option, ref, RefRecord, deref, Ordering, Discriminant, HashMap, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/inout_objects.rs", 65, 9);
-const panicSite1 = Location.at("fixtures/src/inout_objects.rs", 92, 9);
-const panicSite2 = Location.at("fixtures/src/inout_objects.rs", 129, 9);
-const panicSite3 = Location.at("fixtures/src/inout_objects.rs", 146, 15);
-const panicSite4 = Location.at("fixtures/src/inout_objects.rs", 146, 27);
-const panicSite5 = Location.at("fixtures/src/inout_objects.rs", 174, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/inout_objects.rs", 65, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/inout_objects.rs", 92, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/inout_objects.rs", 129, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/inout_objects.rs", 146, 15);
+const panicSite4 = Location.at("tooling/fixtures/src/inout_objects.rs", 146, 27);
+const panicSite5 = Location.at("tooling/fixtures/src/inout_objects.rs", 174, 17);
 function dropGlue0(value: Dyn<{
 	"bump"(arg0: unknown, arg1: number): undefined;
 	"total"(arg0: unknown): number;

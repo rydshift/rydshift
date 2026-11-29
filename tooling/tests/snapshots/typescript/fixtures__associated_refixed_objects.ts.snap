@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, deref, Discriminant, Layouts, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_refixed_objects.rs", 10, 17);
-const panicSite1 = Location.at("fixtures/src/associated_refixed_objects.rs", 10, 24);
-const panicSite2 = Location.at("fixtures/src/associated_refixed_objects.rs", 31, 15);
-const panicSite3 = Location.at("fixtures/src/associated_refixed_objects.rs", 31, 29);
-const panicSite4 = Location.at("fixtures/src/associated_refixed_objects.rs", 52, 25);
-const panicSite5 = Location.at("fixtures/src/associated_refixed_objects.rs", 53, 38);
-const panicSite6 = Location.at("fixtures/src/associated_refixed_objects.rs", 90, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_refixed_objects.rs", 10, 17);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_refixed_objects.rs", 10, 24);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_refixed_objects.rs", 31, 15);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_refixed_objects.rs", 31, 29);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_refixed_objects.rs", 52, 25);
+const panicSite5 = Location.at("tooling/fixtures/src/associated_refixed_objects.rs", 53, 38);
+const panicSite6 = Location.at("tooling/fixtures/src/associated_refixed_objects.rs", 90, 17);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 function dropGlue0<V>(value: V[], drop0?: (value: V) => void): void {

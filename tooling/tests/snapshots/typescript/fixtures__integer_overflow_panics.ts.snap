@@ -4,16 +4,16 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, I64, I128, U8, U16, U32, U64, Usize, IntegerCrossing, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/integer_overflow_panics.rs", 5, 6);
-const panicSite1 = Location.at("fixtures/src/integer_overflow_panics.rs", 5, 17);
-const panicSite2 = Location.at("fixtures/src/integer_overflow_panics.rs", 10, 20);
-const panicSite3 = Location.at("fixtures/src/integer_overflow_panics.rs", 15, 20);
-const panicSite4 = Location.at("fixtures/src/integer_overflow_panics.rs", 20, 20);
-const panicSite5 = Location.at("fixtures/src/integer_overflow_panics.rs", 25, 20);
-const panicSite6 = Location.at("fixtures/src/integer_overflow_panics.rs", 30, 20);
-const panicSite7 = Location.at("fixtures/src/integer_overflow_panics.rs", 35, 20);
-const panicSite8 = Location.at("fixtures/src/integer_overflow_panics.rs", 50, 20);
-const panicSite9 = Location.at("fixtures/src/integer_overflow_panics.rs", 55, 20);
+const panicSite0 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 5, 6);
+const panicSite1 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 5, 17);
+const panicSite2 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 10, 20);
+const panicSite3 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 15, 20);
+const panicSite4 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 20, 20);
+const panicSite5 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 25, 20);
+const panicSite6 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 30, 20);
+const panicSite7 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 35, 20);
+const panicSite8 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 50, 20);
+const panicSite9 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 55, 20);
 function operands<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {

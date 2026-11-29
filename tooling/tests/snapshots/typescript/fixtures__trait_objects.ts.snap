@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, ErrorVtable, Result, Arguments, Argument, ErasedIteratorRecord, Ref, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_objects.rs", 13, 34);
-const panicSite1 = Location.at("fixtures/src/trait_objects.rs", 89, 9);
-const panicSite2 = Location.at("fixtures/src/trait_objects.rs", 161, 34);
-const panicSite3 = Location.at("fixtures/src/trait_objects.rs", 162, 33);
-const panicSite4 = Location.at("fixtures/src/trait_objects.rs", 165, 18);
-const panicSite5 = Location.at("fixtures/src/trait_objects.rs", 168, 49);
-const panicSite6 = Location.at("fixtures/src/trait_objects.rs", 172, 35);
+const panicSite0 = Location.at("tooling/fixtures/src/trait_objects.rs", 13, 34);
+const panicSite1 = Location.at("tooling/fixtures/src/trait_objects.rs", 89, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/trait_objects.rs", 161, 34);
+const panicSite3 = Location.at("tooling/fixtures/src/trait_objects.rs", 162, 33);
+const panicSite4 = Location.at("tooling/fixtures/src/trait_objects.rs", 165, 18);
+const panicSite5 = Location.at("tooling/fixtures/src/trait_objects.rs", 168, 49);
+const panicSite6 = Location.at("tooling/fixtures/src/trait_objects.rs", 172, 35);
 function dropGlue0(value: Person): void {
 	drop(value);
 }

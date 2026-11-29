@@ -2,9 +2,10 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, IntegerCrossing, F32, F64, Str, RustString, Fmt, print, Island, Vec, unwinding, Option, Range, Discriminant, Iter } from "@rydshift/mirror";
+import { U8, IntegerCrossing, F32, F64, Str, RustString, Fmt, print, Island, Vec, unwinding, Option, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import { Kernels } from "@rydshift/mirror/kernels";
-import type { Arguments, Argument, Formatter, ArrayIter, MapIter, StepByIter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Formatter, ArrayIter, MapIter, StepByIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/runtime_kernels.rs", 35, 10);
 function inputs(): number[] {
 	let values: number[] = Vec.made([
 		0,
@@ -46,100 +47,176 @@ function shown<
 >(values: Parameter1, dictionary2: {
 	"fmt"(value: T, formatter: Formatter): unknown;
 }, dictionary3: {
-	readonly next: (iterator: Parameter1) => Option<T>;
-	readonly sizeHint?: ((iterator: Parameter1) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Parameter1) => number | bigint) | undefined;
-	readonly last?: ((iterator: Parameter1) => Option<T>) | undefined;
-	readonly nth?: ((iterator: Parameter1, index: number | bigint) => Option<T>) | undefined;
+	readonly next: (iterator: Parameter1, caller0?: Location) => Option<T>;
+	readonly sizeHint?: ((iterator: Parameter1, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter1, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter1, caller0?: Location) => Option<T>) | undefined;
+	readonly nth?: ((iterator: Parameter1, index: number | bigint, caller0?: Location) => Option<T>) | undefined;
 	"fold"?<Folded>(iterator: Parameter1, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
-	"any"?(iterator: Parameter1, value: unknown): boolean;
-	"all"?(iterator: Parameter1, value: unknown): boolean;
-	"find"?(iterator: Parameter1, value: unknown): Option<T>;
-	"rfind"?(iterator: Parameter1, value: unknown): Option<T>;
-	"position"?(iterator: Parameter1, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: Parameter1, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: Parameter1, value: unknown): undefined;
-	"reduce"?(iterator: Parameter1, value: unknown): Option<T>;
-	"maxBy"?(iterator: Parameter1, value: unknown): Option<T>;
-	"minBy"?(iterator: Parameter1, value: unknown): Option<T>;
-	"nthBack"?(iterator: Parameter1, index: number | bigint): Option<T>;
-	"findMap"?<Mapped>(iterator: Parameter1, value: unknown): Option<Mapped>;
+	"any"?(iterator: Parameter1, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: Parameter1, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"rfind"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"position"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: Parameter1, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"maxBy"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"minBy"?(iterator: Parameter1, value: unknown, caller0?: Location): Option<T>;
+	"nthBack"?(iterator: Parameter1, index: number | bigint, caller0?: Location): Option<T>;
+	"findMap"?<Mapped>(iterator: Parameter1, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): RustString {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound5 = false;
 		try {
-			live = false;
-			const held: Parameter1 = values;
-			let s!: {
-				"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (value: T): RustString => {
-						{
-							let unwound = false;
-							try {
-								let v!: RustString;
-								let v2!: Arguments;
-								const args: [T] = [value] satisfies [T];
-								const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
-								v2 = Fmt.compose(["", ""], args2, [{
-									arg: 0,
-									fill: " ",
-									align: null,
-									sign: null,
-									alternate: false,
-									zeroPad: false,
-									width: null,
-									precision: 4,
-									debugHex: null
-								}]);
-								v = RustString.format(v2);
-								return v;
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(value);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(value);
+			const impl = dictionary3;
+			let provided!: MapIter<T, RustString>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: Parameter1 = values;
+				let s2!: {
+					"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound4 = false;
+					try {
+						s2 = (value2: T): RustString => {
+							{
+								let unwound3 = false;
+								try {
+									let v3!: RustString;
+									let v4!: Arguments;
+									const args3: [T] = [value2] satisfies [T];
+									const args4: Argument[] = [Fmt.arg(args3[0], dictionary2.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["", ""], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: 4,
+										debugHex: null
+									}]);
+									v3 = RustString.format(v4);
+									return v3;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (drop0 !== void 0) {
+											drop0(value2);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (drop0 !== void 0) {
+											drop0(value2);
+										}
 									}
 								}
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							if (drop1 !== void 0) {
-								drop1(held);
+						};
+						live3 = false;
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live3) {
+								if (drop1 !== void 0) {
+									drop1(held2);
+								}
 							}
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							if (drop1 !== void 0) {
-								drop1(held);
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (live3) {
+								if (drop1 !== void 0) {
+									drop1(held2);
+								}
 							}
 						}
 					}
 				}
+				provided = own(held2, s2, panicSite0);
+			} else {
+				live = false;
+				const held: Parameter1 = values;
+				let s!: {
+					"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+				}["call"];
+				let live2 = true;
+				{
+					let unwound2 = false;
+					try {
+						s = (value: T): RustString => {
+							{
+								let unwound = false;
+								try {
+									let v!: RustString;
+									let v2!: Arguments;
+									const args: [T] = [value] satisfies [T];
+									const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+									v2 = Fmt.compose(["", ""], args2, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: 4,
+										debugHex: null
+									}]);
+									v = RustString.format(v2);
+									return v;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (drop0 !== void 0) {
+											drop0(value);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (drop0 !== void 0) {
+											drop0(value);
+										}
+									}
+								}
+							}
+						};
+						live2 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
+								if (drop1 !== void 0) {
+									drop1(held);
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live2) {
+								if (drop1 !== void 0) {
+									drop1(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s);
 			}
-			return RustString.joinBorrowed(Iter.collectVec(Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s), void 0, {
+			return RustString.joinBorrowed(Iter.collectVec(provided, void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -156,18 +233,18 @@ function shown<
 			}), " ", { borrow: (value: RustString) => {
 				return value.text;
 			} });
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(values);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown5;
 		} finally {
-			if (!unwound3) {
+			if (!unwound5) {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(values);
@@ -394,7 +471,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	const wide: number[] = Iter.collectVec(Iter.map(Vec.iter(values), (value7: number): number => {
-		return F64.Mul.mul(value7, 1.75);
+		return value7 * 1.75;
 	}), void 0, {
 		size: 8,
 		align: 8,

@@ -9,9 +9,10 @@ import { EventListener, drop as drop_2 } from "./deps/rydshift-0.1.0-[crate]/web
 import { onMessage, onMessage2 } from "./deps/rydshift-0.1.0-[crate]/web/worker.ts";
 import { impl1 as impl1_2 } from "./deps/rydshift-0.1.0-[crate]/web/worker/sides.ts";
 import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
-const panicSite0 = Location.at("fixtures/browser/src/workers.rs", 82, 66);
-const panicSite1 = Location.at("fixtures/browser/src/workers.rs", 560, 20);
-const panicSite2 = Location.at("fixtures/browser/src/workers.rs", 560, 43);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite0 = Location.at("tooling/fixtures/browser/src/workers.rs", 82, 66);
+const panicSite1 = Location.at("tooling/fixtures/browser/src/workers.rs", 568, 20);
+const panicSite2 = Location.at("tooling/fixtures/browser/src/workers.rs", 568, 43);
 function dropGlue0(value: Envelope<string>): void {
 	drop(value);
 }
@@ -61,12 +62,12 @@ export function answer(scope: WorkerScope<Job, Answer>): undefined {
 			let values!: number[];
 			if (!matched && true && job.tag === "Sum" && (values = job[0], true)) {
 				matched = true;
-				v = Fmt.display(Iter.fold(Iter.copied(Vec.iter(values)), 0, pointed$[crate]_2635), U32.Display.fmt);
+				v = Fmt.display(Iter.fold(Iter.copied(Vec.iter(values)), 0, pointed$[crate]_2737), U32.Display.fmt);
 			}
 			let values2!: HashMap<string, number, RandomState>;
 			if (!matched && true && job.tag === "SumMap" && (values2 = job[0], true)) {
 				matched = true;
-				v = Fmt.display(Iter.fold(Iter.copied(HashMap.values(values2)), 0, pointed$[crate]_2649), U8.Display.fmt);
+				v = Fmt.display(Iter.fold(Iter.copied(HashMap.values(values2)), 0, pointed$[crate]_2751), U8.Display.fmt);
 			}
 			let text!: string;
 			if (!matched && true && job.tag === "Echo" && (text = job[0], true)) {
@@ -93,7 +94,7 @@ export function answer(scope: WorkerScope<Job, Answer>): undefined {
 		}, (): Remade<{
 			"call"(arg0: Job, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [number, WorkerScope<Job, Answer>] = Tuple.Clone<[number, WorkerScope<Job, Answer>]>([U32.Clone, impl1_2<Job, Answer>()], [void 0, void 0], Location.std().library.closureCloneCapture).clone([asked2, replying2]);
+			const made: [number, WorkerScope<Job, Answer>] = Tuple.Clone<[number, WorkerScope<Job, Answer>]>([U32.Clone, impl1_2<Job, Answer>()], [void 0, void 0], Location.stdAt(stdSite0)).clone([asked2, replying2]);
 			return make(made[0], made[1]);
 		});
 	};
@@ -189,7 +190,7 @@ export function echoEnvelope(scope: WorkerScope<Envelope<string>, Envelope<strin
 		}, (): Remade<{
 			"call"(arg0: Envelope<string>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<Envelope<string>, Envelope<string>>] = Tuple.Clone<[WorkerScope<Envelope<string>, Envelope<string>>]>([impl1_2<Envelope<string>, Envelope<string>>(dropGlue0, dropGlue0)], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<Envelope<string>, Envelope<string>>] = Tuple.Clone<[WorkerScope<Envelope<string>, Envelope<string>>]>([impl1_2<Envelope<string>, Envelope<string>>(dropGlue0, dropGlue0)], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -357,7 +358,7 @@ export function ask(scope: Host.Global, last: Rc<RefCell<string>>): Result<[Spaw
 				}), (): Remade<{
 					"call"(arg0: Answer, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Rc<RefCell<string>>] = Tuple.Clone<[Rc<RefCell<string>>]>([Rc.Clone<RefCell<string>>()], [dropGlue1], Location.std().library.closureCloneCapture).clone([last2]);
+					const made: [Rc<RefCell<string>>] = Tuple.Clone<[Rc<RefCell<string>>]>([Rc.Clone<RefCell<string>>()], [dropGlue1], Location.stdAt(stdSite0)).clone([last2]);
 					return make(made[0]);
 				});
 			};
@@ -479,7 +480,7 @@ export function ask(scope: Host.Global, last: Rc<RefCell<string>>): Result<[Spaw
 					} satisfies Job) as Job);
 					Browser.postMessage(worker, ({
 						tag: "Apply",
-						0: pointed$[crate]_2815,
+						0: pointed$[crate]_2917,
 						1: 41
 					} satisfies Job) as Job);
 					const s2: SpawnedWorker<Job, Answer> = worker;
@@ -616,8 +617,8 @@ export function askChosenDrop(scope: Host.Global, discard2: boolean): Result<Spa
 		"call"(arg0: WorkerScope<Job, Answer>, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"];
 	if (c) {
-		v3 = Browser.workerEntry(pointed$[crate]_2858, () => {
-			return new Worker(new URL("./workers.worker.made2858.ts", import.meta.url), { type: "module" });
+		v3 = Browser.workerEntry(pointed$[crate]_2960, () => {
+			return new Worker(new URL("./workers.worker.made2960.ts", import.meta.url), { type: "module" });
 		});
 	} else {
 		v3 = Browser.workerEntry(answer, () => {
@@ -729,8 +730,8 @@ export function askGeneric(scope: Host.Global): Result<SpawnedWorker<Envelope<st
 }
 export function discardFmtError(scope: Host.Global): Result<SpawnedWorker<FmtError, FmtError>, Error_> {
 	const try_: Result<SpawnedWorker<FmtError, FmtError>, unknown> = Browser.attempt(() => {
-		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_2894, () => {
-			return new Worker(new URL("./workers.worker.made2894.ts", import.meta.url), { type: "module" });
+		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_2996, () => {
+			return new Worker(new URL("./workers.worker.made2996.ts", import.meta.url), { type: "module" });
 		}), Island.fmtError, Island.fmtError);
 	});
 	if (!try_.ok) {
@@ -740,8 +741,8 @@ export function discardFmtError(scope: Host.Global): Result<SpawnedWorker<FmtErr
 }
 export function discard(scope: Host.Global): Result<SpawnedWorker<Job, Answer>, Error_> {
 	const try_: Result<SpawnedWorker<Job, Answer>, unknown> = Browser.attempt(() => {
-		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_2908, () => {
-			return new Worker(new URL("./workers.worker.made2908.ts", import.meta.url), { type: "module" });
+		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_3010, () => {
+			return new Worker(new URL("./workers.worker.made3010.ts", import.meta.url), { type: "module" });
 		}), Island.of<Job>({
 			encode: (writer, value) => {
 				if (value.tag === "Sum") {
@@ -927,7 +928,7 @@ export function askClosure(scope: Host.Global): Result<SpawnedWorker<number, num
 				}, (): Remade<{
 					"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [WorkerScope<number, number>] = Tuple.Clone<[WorkerScope<number, number>]>([impl1_2<number, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+					const made: [WorkerScope<number, number>] = Tuple.Clone<[WorkerScope<number, number>]>([impl1_2<number, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 					return make(made[0]);
 				});
 			};
@@ -961,7 +962,7 @@ export function askClosure(scope: Host.Global): Result<SpawnedWorker<number, num
 			}));
 			return;
 		}, () => {
-			return new Worker(new URL("./workers.worker.made2960.ts", import.meta.url), { type: "module" });
+			return new Worker(new URL("./workers.worker.made3062.ts", import.meta.url), { type: "module" });
 		}), Island.u32, Island.u32);
 	});
 	if (!try_.ok) {
@@ -983,7 +984,7 @@ export function askBoundClosure(scope: Host.Global): Result<SpawnedWorker<number
 			}, (): Remade<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]> => {
-				const made: [WorkerScope<number, number>] = Tuple.Clone<[WorkerScope<number, number>]>([impl1_2<number, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+				const made: [WorkerScope<number, number>] = Tuple.Clone<[WorkerScope<number, number>]>([impl1_2<number, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 				return make(made[0]);
 			});
 		};
@@ -1029,7 +1030,7 @@ export function askBoundClosure(scope: Host.Global): Result<SpawnedWorker<number
 				}, (): Remade<{
 					"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made2: [WorkerScope<number, number>] = Tuple.Clone<[WorkerScope<number, number>]>([impl1_2<number, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying4]);
+					const made2: [WorkerScope<number, number>] = Tuple.Clone<[WorkerScope<number, number>]>([impl1_2<number, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying4]);
 					return make2(made2[0]);
 				});
 			};
@@ -1063,7 +1064,7 @@ export function askBoundClosure(scope: Host.Global): Result<SpawnedWorker<number
 			}));
 			return;
 		}, () => {
-			return new Worker(new URL("./workers.worker.made3020.ts", import.meta.url), { type: "module" });
+			return new Worker(new URL("./workers.worker.made3122.ts", import.meta.url), { type: "module" });
 		}), Island.u32, Island.u32);
 	});
 	if (!try_.ok) {
@@ -1073,8 +1074,8 @@ export function askBoundClosure(scope: Host.Global): Result<SpawnedWorker<number
 }
 export function discardDiscriminant(scope: Host.Global): Result<SpawnedWorker<DiscriminantObject, DiscriminantObject>, Error_> {
 	const try_: Result<SpawnedWorker<DiscriminantObject, DiscriminantObject>, unknown> = Browser.attempt(() => {
-		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_3057, () => {
-			return new Worker(new URL("./workers.worker.made3057.ts", import.meta.url), { type: "module" });
+		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_3159, () => {
+			return new Worker(new URL("./workers.worker.made3159.ts", import.meta.url), { type: "module" });
 		}), Island.discriminant, Island.discriminant);
 	});
 	if (!try_.ok) {
@@ -1085,7 +1086,7 @@ export function discardDiscriminant(scope: Host.Global): Result<SpawnedWorker<Di
 export function discardArray(scope: Host.Global, LENGTH: number | bigint): Result<SpawnedWorker<number[], number[]>, Error_> {
 	const try_: Result<SpawnedWorker<number[], number[]>, unknown> = Browser.attempt(() => {
 		return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<number[], number[]>) => {
-			return ((Island.instanceValue("[crate]:3076:" + Browser.instanceKey([], [LENGTH]), () => {
+			return ((Island.instanceValue("[crate]:3178:" + Browser.instanceKey([], [LENGTH]), () => {
 				return (argument0_: WorkerScope<number[], number[]>): undefined => {
 					return;
 				};
@@ -1093,7 +1094,7 @@ export function discardArray(scope: Host.Global, LENGTH: number | bigint): Resul
 				"call"(arg0: WorkerScope<number[], number[]>, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"])(scope2);
 		}, Browser.instanceKey([], [LENGTH]), [[Browser.instanceKey([], [2]), () => {
-			return new Worker(new URL("./workers.worker.made3076.0.ts", import.meta.url), { type: "module" });
+			return new Worker(new URL("./workers.worker.made3178.0.ts", import.meta.url), { type: "module" });
 		}]]), Island.array(Island.u8, IntegerCrossing.narrowHybrid(LENGTH)), Island.array(Island.u8, IntegerCrossing.narrowHybrid(LENGTH)));
 	});
 	if (!try_.ok) {
@@ -1127,12 +1128,12 @@ export function countWith(scope: WorkerScope<LocalKey<Cell<number>>, number>): u
 			LocalKey.with(key, (count: Cell<number>): undefined => {
 				return Cell.set(count, U32.saturatingAdd(Cell.get(count), 1));
 			});
-			Browser.postMessage(replying2, LocalKey.with(key, pointed$[crate]_3129));
+			Browser.postMessage(replying2, LocalKey.with(key, pointed$[crate]_3231));
 			return;
 		}, (): Remade<{
 			"call"(arg0: LocalKey<Cell<number>>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<LocalKey<Cell<number>>, number>] = Tuple.Clone<[WorkerScope<LocalKey<Cell<number>>, number>]>([impl1_2<LocalKey<Cell<number>>, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<LocalKey<Cell<number>>, number>] = Tuple.Clone<[WorkerScope<LocalKey<Cell<number>>, number>]>([impl1_2<LocalKey<Cell<number>>, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -1192,90 +1193,98 @@ export function area(self: Square): number {
 	return U32.saturatingMul(self.side, self.side);
 }
 export function measure(scope: WorkerScope<Dyn<{
-	"area"(arg0: unknown): number;
+	"area"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Shape: {
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, number>): undefined {
 	const replying: WorkerScope<Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, number> = scope;
 	const s2: WorkerScope<Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, number> = scope;
 	const make = (replying2: WorkerScope<Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, number>): Remade<{
 		"call"(arg0: Dyn<{
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		} & {
 			readonly Shape: {
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"]> => {
 		return Closure.remade((shape: Dyn<{
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		} & {
 			readonly Shape: {
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>): undefined => {
 			{
 				let unwound = false;
 				try {
 					const s: WorkerScope<Dyn<{
-						"area"(arg0: unknown): number;
+						"area"(arg0: unknown, caller0?: Location): number;
 					} & {
 						readonly Shape: {
-							"area"(arg0: unknown): number;
+							"area"(arg0: unknown, caller0?: Location): number;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}>, number> = replying2;
 					const dyn: Dyn<{
-						"area"(arg0: unknown): number;
+						"area"(arg0: unknown, caller0?: Location): number;
 					} & {
 						readonly Shape: {
-							"area"(arg0: unknown): number;
+							"area"(arg0: unknown, caller0?: Location): number;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(shape);
-					return Browser.postMessage(s, dyn.vtable.area(dyn.data));
+					return Browser.postMessage(s, dyn.vtable.area(dyn.data, void 0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1290,77 +1299,84 @@ export function measure(scope: WorkerScope<Dyn<{
 			}
 		}, (): Remade<{
 			"call"(arg0: Dyn<{
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
 			const made: [WorkerScope<Dyn<{
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>, number>] = Tuple.Clone<[WorkerScope<Dyn<{
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>, number>]>([impl1_2<Dyn<{
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>, number>((value: Dyn<{
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown): number;
+					"area"(arg0: unknown, caller0?: Location): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
-			})], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			})], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
 	EventListener.forget(onMessage2<Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, number, Remade<{
 		"call"(arg0: Dyn<{
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		} & {
 			readonly Shape: {
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"]>>(s2, make(replying), {
 		size: 16,
@@ -1394,75 +1410,81 @@ export function measure(scope: WorkerScope<Dyn<{
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, (value: Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>): void => {
 		Dyn.drop(value);
 	}));
 	return;
 }
 export function measureThrough(scope: Host.Global): Result<SpawnedWorker<Dyn<{
-	"area"(arg0: unknown): number;
+	"area"(arg0: unknown, caller0?: Location): number;
 } & {
 	readonly Shape: {
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>, number>, Error_> {
 	const try_: Result<SpawnedWorker<Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, number>, unknown> = Browser.attempt(() => {
 		return Browser.spawnWorker(Browser.workerEntry(measure, () => {
 			return new Worker(new URL("./workers.worker.measure.ts", import.meta.url), { type: "module" });
 		}), Island.dynObject<Dyn<{
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		} & {
 			readonly Shape: {
-				"area"(arg0: unknown): number;
+				"area"(arg0: unknown, caller0?: Location): number;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}>>(), Island.u32);
 	});
 	if (!try_.ok) {
 		return err(impl0_2.from(try_.error));
 	}
 	const worker: SpawnedWorker<Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>, number> = try_.value;
 	const vt2 = impl1;
 	const shape: Dyn<{
-		"area"(arg0: unknown): number;
+		"area"(arg0: unknown, caller0?: Location): number;
 	} & {
 		readonly Shape: {
-			"area"(arg0: unknown): number;
+			"area"(arg0: unknown, caller0?: Location): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { side: 4 } satisfies Square,
 		layout: {
@@ -1477,7 +1499,7 @@ export function measureThrough(scope: Host.Global): Result<SpawnedWorker<Dyn<{
 		vtable: {
 			...vt2,
 			Shape: vt2,
-			[Dyn.COPY_KEY]: "[crate]:3206"
+			[Dyn.COPY_KEY]: "[crate]:3308"
 		}
 	};
 	{
@@ -1533,7 +1555,7 @@ export function describe(scope: WorkerScope<IoError, string>): undefined {
 		}, (): Remade<{
 			"call"(arg0: IoError, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<IoError, string>] = Tuple.Clone<[WorkerScope<IoError, string>]>([impl1_2<IoError, string>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<IoError, string>] = Tuple.Clone<[WorkerScope<IoError, string>]>([impl1_2<IoError, string>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -1646,7 +1668,7 @@ export function describeThrough(scope: Host.Global): Result<SpawnedWorker<IoErro
 			Error: vt2,
 			Debug: impl2,
 			Display: impl3,
-			[Dyn.COPY_KEY]: "[crate]:3308"
+			[Dyn.COPY_KEY]: "[crate]:3410"
 		}
 	};
 	let live = true;
@@ -1662,13 +1684,21 @@ export function describeThrough(scope: Host.Global): Result<SpawnedWorker<IoErro
 			const vt4 = impl4;
 			const converted: Dyn<ErrorVtable> = {
 				data: { code: 8 } satisfies Failure,
-				layout: void 0,
+				layout: {
+					size: 4,
+					align: 4,
+					copy: false,
+					freeze: true,
+					name: "fixtures_browser::workers::Failure",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
 				vtable: {
 					...vt4,
 					Error: vt4,
 					Debug: impl2,
 					Display: impl3,
-					[Dyn.COPY_KEY]: "[crate]:3330"
+					[Dyn.COPY_KEY]: "[crate]:3432"
 				}
 			};
 			let live2 = true;
@@ -1681,7 +1711,21 @@ export function describeThrough(scope: Host.Global): Result<SpawnedWorker<IoErro
 						return value;
 					} }.from(converted)));
 					Browser.postMessage(worker, Io.other({ from: (value: string) => {
-						return Dyn.textError(value);
+						return Dyn.textError(value, {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							name: "alloc::string::String",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
 					} }.from("out of room")));
 					return ok(worker);
 				} catch (thrown2) {
@@ -1754,7 +1798,7 @@ export function readLine(scope: WorkerScope<BufReader<Cursor<number[]>>, string>
 		}, (): Remade<{
 			"call"(arg0: BufReader<Cursor<number[]>>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<BufReader<Cursor<number[]>>, string>] = Tuple.Clone<[WorkerScope<BufReader<Cursor<number[]>>, string>]>([impl1_2<BufReader<Cursor<number[]>>, string>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<BufReader<Cursor<number[]>>, string>] = Tuple.Clone<[WorkerScope<BufReader<Cursor<number[]>>, string>]>([impl1_2<BufReader<Cursor<number[]>>, string>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -1856,7 +1900,7 @@ export function sent<
 }>, layout0: SortLayout, layout1: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Self) => void, drop1?: (value: Message) => void): Result<SpawnedWorker<Message, number>, Error_> {
 	const try_: Result<SpawnedWorker<Message, number>, unknown> = Browser.attempt(() => {
 		return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<Message, number>) => {
-			return ((Island.instanceValue("[crate]:3441:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+			return ((Island.instanceValue("[crate]:3543:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 				return (argument0: WorkerScope<Message, number>): undefined => {
 					return runSending<Message>(argument0, layout1, drop1);
 				};
@@ -1864,7 +1908,7 @@ export function sent<
 				"call"(arg0: WorkerScope<Message, number>, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"])(scope2);
 		}, Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [[Browser.instanceKey(["[identity]", "[identity]"], []), () => {
-			return new Worker(new URL("./workers.worker.made3441.0.ts", import.meta.url), { type: "module" });
+			return new Worker(new URL("./workers.worker.made3543.0.ts", import.meta.url), { type: "module" });
 		}]]), codec0.wire, Island.u8);
 	});
 	if (!try_.ok) {
@@ -1902,7 +1946,7 @@ export function runSending<Message>(scope: WorkerScope<Message, number>, layout0
 		}, (): Remade<{
 			"call"(arg0: Message, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<Message, number>] = Tuple.Clone<[WorkerScope<Message, number>]>([impl1_2<Message, number>(drop0)], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<Message, number>] = Tuple.Clone<[WorkerScope<Message, number>]>([impl1_2<Message, number>(drop0)], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -1969,11 +2013,11 @@ export function sumLeft(scope: WorkerScope<ArrayIter<number>, number>): undefine
 		"call"(arg0: ArrayIter<number>, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"]> => {
 		return Closure.remade((left: ArrayIter<number>): undefined => {
-			return Browser.postMessage(replying2, Iter.fold(left, 0, pointed$[crate]_3511));
+			return Browser.postMessage(replying2, Iter.fold(left, 0, pointed$[crate]_3613));
 		}, (): Remade<{
 			"call"(arg0: ArrayIter<number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<ArrayIter<number>, number>] = Tuple.Clone<[WorkerScope<ArrayIter<number>, number>]>([impl1_2<ArrayIter<number>, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<ArrayIter<number>, number>] = Tuple.Clone<[WorkerScope<ArrayIter<number>, number>]>([impl1_2<ArrayIter<number>, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -2059,7 +2103,7 @@ export function sumCounted(scope: WorkerScope<MapIter<[number, number], [number 
 		}, (): Remade<{
 			"call"(arg0: MapIter<[number, number], [number | bigint, number]>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<MapIter<[number, number], [number | bigint, number]>, number>] = Tuple.Clone<[WorkerScope<MapIter<[number, number], [number | bigint, number]>, number>]>([impl1_2<MapIter<[number, number], [number | bigint, number]>, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<MapIter<[number, number], [number | bigint, number]>, number>] = Tuple.Clone<[WorkerScope<MapIter<[number, number], [number | bigint, number]>, number>]>([impl1_2<MapIter<[number, number], [number | bigint, number]>, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -2176,7 +2220,7 @@ export function sumMixed(scope: WorkerScope<TakeIter<[number, number]>, number>)
 		}, (): Remade<{
 			"call"(arg0: TakeIter<[number, number]>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<TakeIter<[number, number]>, number>] = Tuple.Clone<[WorkerScope<TakeIter<[number, number]>, number>]>([impl1_2<TakeIter<[number, number]>, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<TakeIter<[number, number]>, number>] = Tuple.Clone<[WorkerScope<TakeIter<[number, number]>, number>]>([impl1_2<TakeIter<[number, number]>, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -2290,7 +2334,7 @@ export function measureLabels(scope: WorkerScope<TakeIter<[number | bigint, stri
 		}, (): Remade<{
 			"call"(arg0: TakeIter<[number | bigint, string]>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<TakeIter<[number | bigint, string]>, number>] = Tuple.Clone<[WorkerScope<TakeIter<[number | bigint, string]>, number>]>([impl1_2<TakeIter<[number | bigint, string]>, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<TakeIter<[number | bigint, string]>, number>] = Tuple.Clone<[WorkerScope<TakeIter<[number | bigint, string]>, number>]>([impl1_2<TakeIter<[number | bigint, string]>, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -2352,7 +2396,7 @@ export function labelThrough(scope: Host.Global): Result<SpawnedWorker<TakeIter<
 		return err(impl0_2.from(try_.error));
 	}
 	const worker: SpawnedWorker<TakeIter<[number | bigint, string]>, number> = try_.value;
-	const owned: string[] | SliceMut<string> = Vec.made(Vec.toVec(Vec.map(LABELS().slice(), pointed$[crate]_3815), Str.Clone), {
+	const owned: string[] | SliceMut<string> = Vec.made(Vec.toVec(Vec.map(LABELS().slice(), pointed$[crate]_3917), Str.Clone), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2435,7 +2479,7 @@ export function weighLent(scope: WorkerScope<ZipIter<[number | bigint, string], 
 		}, (): Remade<{
 			"call"(arg0: ZipIter<[number | bigint, string], number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<ZipIter<[number | bigint, string], number>, number>] = Tuple.Clone<[WorkerScope<ZipIter<[number | bigint, string], number>, number>]>([impl1_2<ZipIter<[number | bigint, string], number>, number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<ZipIter<[number | bigint, string], number>, number>] = Tuple.Clone<[WorkerScope<ZipIter<[number | bigint, string], number>, number>]>([impl1_2<ZipIter<[number | bigint, string], number>, number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -2565,7 +2609,7 @@ export function foldMapped(scope: WorkerScope<[Iter<string>, ZipIter<[number, nu
 		}, (): Remade<{
 			"call"(arg0: [Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>], caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<[Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>], number>] = Tuple.Clone<[WorkerScope<[Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>], number>]>([impl1_2<[Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<[Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>], number>] = Tuple.Clone<[WorkerScope<[Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>], number>]>([impl1_2<[Iter<string>, ZipIter<[number, number], number[] | SliceMut<number>>, ChainIter<number>], number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -2830,7 +2874,7 @@ export function measureSplits(scope: WorkerScope<[Iter<string>, SkipIter<string>
 		}, (): Remade<{
 			"call"(arg0: [Iter<string>, SkipIter<string>, Iter<string>, Iter<string>], caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<[Iter<string>, SkipIter<string>, Iter<string>, Iter<string>], number>] = Tuple.Clone<[WorkerScope<[Iter<string>, SkipIter<string>, Iter<string>, Iter<string>], number>]>([impl1_2<[Iter<string>, SkipIter<string>, Iter<string>, Iter<string>], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<[Iter<string>, SkipIter<string>, Iter<string>, Iter<string>], number>] = Tuple.Clone<[WorkerScope<[Iter<string>, SkipIter<string>, Iter<string>, Iter<string>], number>]>([impl1_2<[Iter<string>, SkipIter<string>, Iter<string>, Iter<string>], number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -2950,7 +2994,7 @@ export function measureSearched(scope: WorkerScope<[ZipIter<[number | bigint, st
 		}, (): Remade<{
 			"call"(arg0: [ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>], caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<[ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>], number>] = Tuple.Clone<[WorkerScope<[ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>], number>]>([impl1_2<[ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<[ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>], number>] = Tuple.Clone<[WorkerScope<[ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>], number>]>([impl1_2<[ZipIter<[number | bigint, string], string>, Iter<string>, Iter<string>, Iter<string>], number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -3147,32 +3191,32 @@ export const impl5 = { sent: (arg0: TextSender, arg1: Host.Global, caller0: Loca
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, requiredCodec0);
 } };
-Island.registerValue("[crate]:113", answer);
-Island.registerValue("[crate]:114", doubled);
-Island.registerValue("[crate]:115", answerAlso);
-Island.registerValue("[crate]:116", echoEnvelope);
-Island.registerValue("[crate]:132", countWith);
-Island.registerValue("[crate]:139", measure);
-Island.registerValue("[crate]:147", describe);
-Island.registerValue("[crate]:149", readLine);
-Island.registerValue("[crate]:157", sumLeft);
-Island.registerValue("[crate]:159", sumCounted);
-Island.registerValue("[crate]:163", sumMixed);
-Island.registerValue("[crate]:167", measureLabels);
-Island.registerValue("[crate]:172", weighLent);
-Island.registerValue("[crate]:175", foldMapped);
-Island.registerValue("[crate]:177", endsField);
-Island.registerValue("[crate]:179", measureSplits);
-Island.registerValue("[crate]:182", measureSearched);
-Island.registerValue("[crate]:131", COUNTED());
+Island.registerValue("[crate]:137", answer);
+Island.registerValue("[crate]:138", doubled);
+Island.registerValue("[crate]:139", answerAlso);
+Island.registerValue("[crate]:140", echoEnvelope);
+Island.registerValue("[crate]:156", countWith);
+Island.registerValue("[crate]:163", measure);
+Island.registerValue("[crate]:171", describe);
+Island.registerValue("[crate]:173", readLine);
+Island.registerValue("[crate]:181", sumLeft);
+Island.registerValue("[crate]:183", sumCounted);
+Island.registerValue("[crate]:187", sumMixed);
+Island.registerValue("[crate]:191", measureLabels);
+Island.registerValue("[crate]:196", weighLent);
+Island.registerValue("[crate]:199", foldMapped);
+Island.registerValue("[crate]:201", endsField);
+Island.registerValue("[crate]:203", measureSplits);
+Island.registerValue("[crate]:206", measureSearched);
+Island.registerValue("[crate]:155", COUNTED());
 (function(scope: Host.Global, LENGTH: number | bigint): unknown {
-	return [(Island.instanceValue("[crate]:3076:" + Browser.instanceKey([], [LENGTH]), () => {
+	return [(Island.instanceValue("[crate]:3178:" + Browser.instanceKey([], [LENGTH]), () => {
 		return (argument0_: WorkerScope<number[], number[]>): undefined => {
 			return;
 		};
 	}) as unknown) as {
 		"call"(arg0: WorkerScope<number[], number[]>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("[crate]:3071:" + Browser.instanceKey([], [LENGTH]), () => {
+	}["call"], (Island.instanceValue("[crate]:3173:" + Browser.instanceKey([], [LENGTH]), () => {
 		return (argument0_2: WorkerScope<number[], number[]>): undefined => {
 			return;
 		};
@@ -3180,14 +3224,14 @@ Island.registerValue("[crate]:131", COUNTED());
 		"call"(arg0: WorkerScope<number[], number[]>, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"]];
 })(void 0 as never, 2);
-Island.registerMaker("values:[crate]:129", function(scope: Host.Global, LENGTH: number | bigint): unknown {
-	return [(Island.instanceValue("[crate]:3076:" + Browser.instanceKey([], [LENGTH]), () => {
+Island.registerMaker("values:[crate]:153", function(scope: Host.Global, LENGTH: number | bigint): unknown {
+	return [(Island.instanceValue("[crate]:3178:" + Browser.instanceKey([], [LENGTH]), () => {
 		return (argument0_: WorkerScope<number[], number[]>): undefined => {
 			return;
 		};
 	}) as unknown) as {
 		"call"(arg0: WorkerScope<number[], number[]>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("[crate]:3071:" + Browser.instanceKey([], [LENGTH]), () => {
+	}["call"], (Island.instanceValue("[crate]:3173:" + Browser.instanceKey([], [LENGTH]), () => {
 		return (argument0_2: WorkerScope<number[], number[]>): undefined => {
 			return;
 		};
@@ -3203,13 +3247,13 @@ Island.registerMaker("values:[crate]:129", function(scope: Host.Global, LENGTH: 
 }, {
 	"sent"(arg0: Self, arg1: Host.Global, caller0: Location | undefined, requiredCodec0: MessageCodec<Message>): Result<SpawnedWorker<Message, number>, Error_>;
 }>, layout0: SortLayout, layout1: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Self) => void, drop1?: (value: Message) => void): unknown {
-	return [(Island.instanceValue("[crate]:3441:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:3543:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<Message, number>): undefined => {
 			return runSending<Message>(argument0, layout1, drop1);
 		};
 	}) as unknown) as {
 		"call"(arg0: WorkerScope<Message, number>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("[crate]:3440:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:3542:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<string, number>): undefined => {
 			return runSending<string>(argument0, {
 				size: 24,
@@ -3256,7 +3300,7 @@ Island.registerMaker("values:[crate]:129", function(scope: Host.Global, LENGTH: 
 	...Str.PartialEq,
 	isEq: true
 }, Str.Ord, Str.PartialOrd, void 0));
-Island.registerMaker("values:[crate]:152", function<
+Island.registerMaker("values:[crate]:176", function<
 	Self,
 	Message
 >(self: Self, scope: Host.Global, dictionary2: DynBound<Self, {
@@ -3264,13 +3308,13 @@ Island.registerMaker("values:[crate]:152", function<
 }, {
 	"sent"(arg0: Self, arg1: Host.Global, caller0: Location | undefined, requiredCodec0: MessageCodec<Message>): Result<SpawnedWorker<Message, number>, Error_>;
 }>, layout0: SortLayout, layout1: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Self) => void, drop1?: (value: Message) => void): unknown {
-	return [(Island.instanceValue("[crate]:3441:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:3543:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<Message, number>): undefined => {
 			return runSending<Message>(argument0, layout1, drop1);
 		};
 	}) as unknown) as {
 		"call"(arg0: WorkerScope<Message, number>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("[crate]:3440:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:3542:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<string, number>): undefined => {
 			return runSending<string>(argument0, {
 				size: 24,
@@ -3292,55 +3336,55 @@ Island.registerMaker("values:[crate]:152", function<
 		"call"(arg0: WorkerScope<string, number>, caller0?: Location, traitCaller?: Location): undefined;
 	}["call"]];
 } as never);
-const pointed$[crate]_2635: {
+const pointed$[crate]_2737: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number, argument1_: number): number => {
 	return U32.saturatingAdd(argument0_, argument1_);
 };
-Island.registerValue("[crate]:2635", pointed$[crate]_2635);
-const pointed$[crate]_2649: {
+Island.registerValue("[crate]:2737", pointed$[crate]_2737);
+const pointed$[crate]_2751: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_2: number, argument1_2: number): number => {
 	return U8.saturatingAdd(argument0_2, argument1_2);
 };
-Island.registerValue("[crate]:2649", pointed$[crate]_2649);
-const pointed$[crate]_2815: {
+Island.registerValue("[crate]:2751", pointed$[crate]_2751);
+const pointed$[crate]_2917: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (value3: number): number => {
 	return U32.saturatingAdd(value3, 1);
 };
-Island.registerValue("[crate]:2815", pointed$[crate]_2815);
-const pointed$[crate]_2858: {
+Island.registerValue("[crate]:2917", pointed$[crate]_2917);
+const pointed$[crate]_2960: {
 	"call"(arg0: WorkerScope<Job, Answer>, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0_: WorkerScope<Job, Answer>): undefined => {
 	return;
 };
-Island.registerValue("[crate]:2858", pointed$[crate]_2858);
-const pointed$[crate]_2894: {
+Island.registerValue("[crate]:2960", pointed$[crate]_2960);
+const pointed$[crate]_2996: {
 	"call"(arg0: WorkerScope<FmtError, FmtError>, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0_: WorkerScope<FmtError, FmtError>): undefined => {
 	return;
 };
-Island.registerValue("[crate]:2894", pointed$[crate]_2894);
-const pointed$[crate]_2908: {
+Island.registerValue("[crate]:2996", pointed$[crate]_2996);
+const pointed$[crate]_3010: {
 	"call"(arg0: WorkerScope<Job, Answer>, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0_: WorkerScope<Job, Answer>): undefined => {
 	return;
 };
-Island.registerValue("[crate]:2908", pointed$[crate]_2908);
-const pointed$[crate]_3057: {
+Island.registerValue("[crate]:3010", pointed$[crate]_3010);
+const pointed$[crate]_3159: {
 	"call"(arg0: WorkerScope<DiscriminantObject, DiscriminantObject>, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0_: WorkerScope<DiscriminantObject, DiscriminantObject>): undefined => {
 	return;
 };
-Island.registerValue("[crate]:3057", pointed$[crate]_3057);
-const pointed$[crate]_3129: {
+Island.registerValue("[crate]:3159", pointed$[crate]_3159);
+const pointed$[crate]_3231: {
 	"call"(arg0: Cell<number>, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: Cell<number>): number => {
 	return Cell.get(argument0_);
 };
-Island.registerValue("[crate]:3129", pointed$[crate]_3129);
-Island.registerObject("[crate]:3206", Island.of<Square>({
+Island.registerValue("[crate]:3231", pointed$[crate]_3231);
+Island.registerObject("[crate]:3308", Island.of<Square>({
 	encode: (writer, value) => {
 		Island.u32.encode(writer, value.side);
 	},
@@ -3352,7 +3396,7 @@ Island.registerObject("[crate]:3206", Island.of<Square>({
 	return {
 		...vt,
 		Shape: vt,
-		[Dyn.COPY_KEY]: "[crate]:3206"
+		[Dyn.COPY_KEY]: "[crate]:3308"
 	};
 }, {
 	size: 4,
@@ -3363,7 +3407,7 @@ Island.registerObject("[crate]:3206", Island.of<Square>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:3308", Island.of<Failure>({
+Island.registerObject("[crate]:3410", Island.of<Failure>({
 	encode: (writer, value) => {
 		Island.u32.encode(writer, value.code);
 	},
@@ -3377,7 +3421,7 @@ Island.registerObject("[crate]:3308", Island.of<Failure>({
 		Error: vt,
 		Debug: impl2,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:3308"
+		[Dyn.COPY_KEY]: "[crate]:3410"
 	};
 }, {
 	size: 4,
@@ -3388,7 +3432,7 @@ Island.registerObject("[crate]:3308", Island.of<Failure>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:3330", Island.of<Failure>({
+Island.registerObject("[crate]:3432", Island.of<Failure>({
 	encode: (writer2, value2) => {
 		Island.u32.encode(writer2, value2.code);
 	},
@@ -3402,18 +3446,41 @@ Island.registerObject("[crate]:3330", Island.of<Failure>({
 		Error: vt3,
 		Debug: impl2,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:3330"
+		[Dyn.COPY_KEY]: "[crate]:3432"
 	};
-}, void 0);
-const pointed$[crate]_3511: {
+}, {
+	size: 4,
+	align: 4,
+	copy: false,
+	freeze: true,
+	name: "fixtures_browser::workers::Failure",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+const pointed$[crate]_3613: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number, argument1_: number): number => {
 	return U32.saturatingAdd(argument0_, argument1_);
 };
-Island.registerValue("[crate]:3511", pointed$[crate]_3511);
-const pointed$[crate]_3815: {
+Island.registerValue("[crate]:3613", pointed$[crate]_3613);
+const pointed$[crate]_3917: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };
-Island.registerValue("[crate]:3815", pointed$[crate]_3815);
+Island.registerValue("[crate]:3917", pointed$[crate]_3917);

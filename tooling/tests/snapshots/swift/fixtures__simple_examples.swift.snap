@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum simple_examples {
         public static func add(_ a: Swift.Int32, _ b: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "fixtures/src/simple_examples.rs", line: (2 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/simple_examples.rs", line: (2 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public struct Person {
@@ -145,7 +145,7 @@ extension crate {
             let operand: Swift.Optional<RydshiftMirror.FilterIter<Swift.Int32>> = .`some`(RydshiftMirror.Elements(numbers.elements[...], .coercible).filter(called_closure_0))
             let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (parameter_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 let x_1: Swift.Int32 = parameter_1
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(x_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/simple_examples.rs", line: (42 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(x_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/simple_examples.rs", line: (42 as Swift.UInt32), column: (49 as Swift.UInt32)))
             }
             return try operand!.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }

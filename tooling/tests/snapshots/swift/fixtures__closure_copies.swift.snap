@@ -123,7 +123,7 @@ extension crate {
             func make(_ taken: Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32> {
                 var count_1: Swift.Int32 = taken
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    count_1 = try RydshiftMirror.Integer<Swift.Int32>.add(count_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (29 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    count_1 = try RydshiftMirror.Integer<Swift.Int32>.add(count_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (29 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     return count_1
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> in
@@ -139,7 +139,7 @@ extension crate {
             func make_1(_ taken_1: Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32> {
                 var count_2: Swift.Int32 = taken_1
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    count_2 = try RydshiftMirror.Integer<Swift.Int32>.add(count_2, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    count_2 = try RydshiftMirror.Integer<Swift.Int32>.add(count_2, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     return count_2
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> in
@@ -195,7 +195,7 @@ extension crate {
                 value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("outer "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_8)
             }
-            count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (39 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (39 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_10: RydshiftMirror.Arguments
                 let args_6: (Swift.Int32, Swift.Int32) = (try first.call(), count)
@@ -232,7 +232,7 @@ extension crate {
                 return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
             }
             let read: RydshiftMirror.Owning<Swift.Int32> = make(value)
-            value = try RydshiftMirror.Integer<Swift.Int32>.add(value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (46 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            value = try RydshiftMirror.Integer<Swift.Int32>.add(value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (46 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args: (Swift.Int32, Swift.Int32) = (try read.call(), value)
@@ -290,7 +290,7 @@ extension crate {
             func make(_ taken: Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32> {
                 var point_1: Swift.Int32 = taken
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    point_1 = try RydshiftMirror.Integer<Swift.Int32>.add(point_1, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    point_1 = try RydshiftMirror.Integer<Swift.Int32>.add(point_1, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     return point_1
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> in
@@ -319,7 +319,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("shift "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            point.y = try RydshiftMirror.Integer<Swift.Int32>.add(point.y, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (61 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            point.y = try RydshiftMirror.Integer<Swift.Int32>.add(point.y, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (61 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_4: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<crate.closure_copies.Point> = RydshiftMirror.Tuple1(point)
@@ -335,7 +335,7 @@ extension crate {
             func make_1(_ taken_1: Swift.UInt32) -> RydshiftMirror.Owning<Swift.UInt32> {
                 var named_1: Swift.UInt32 = taken_1
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                    named_1 = try RydshiftMirror.Integer<Swift.UInt32>.add(named_1, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (68 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    named_1 = try RydshiftMirror.Integer<Swift.UInt32>.add(named_1, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (68 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     return named_1
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32> in
@@ -385,7 +385,7 @@ extension crate {
                 var point_1: Swift.Int32 = taken
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     let inner: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                        point_1 = try RydshiftMirror.Integer<Swift.Int32>.add(point_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (79 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                        point_1 = try RydshiftMirror.Integer<Swift.Int32>.add(point_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (79 as Swift.UInt32), column: (28 as Swift.UInt32)))
                         return
                     }
                     do {
@@ -442,7 +442,7 @@ extension crate {
                     func make_2(_ taken_2: Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32> {
                         var counter_2: Swift.Int32 = taken_2
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                            counter_2 = try RydshiftMirror.Integer<Swift.Int32>.add(counter_2, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (89 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            counter_2 = try RydshiftMirror.Integer<Swift.Int32>.add(counter_2, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (89 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             return counter_2
                         }
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> in
@@ -456,7 +456,7 @@ extension crate {
                     }
                     let deeper: RydshiftMirror.Owning<Swift.Int32> = make_2(counter_1)
                     let seen: Swift.Int32 = try deeper.call()
-                    counter_1 = try RydshiftMirror.Integer<Swift.Int32>.add(counter_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (93 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    counter_1 = try RydshiftMirror.Integer<Swift.Int32>.add(counter_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (93 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     return (seen, try deeper.call(), counter_1)
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<(Swift.Int32, Swift.Int32, Swift.Int32)> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<(Swift.Int32, Swift.Int32, Swift.Int32)> in
@@ -496,7 +496,7 @@ extension crate {
                     func make_4(_ taken_4: Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32> {
                         var point_3: Swift.Int32 = taken_4
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                            point_3 = try RydshiftMirror.Integer<Swift.Int32>.add(point_3, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (99 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            point_3 = try RydshiftMirror.Integer<Swift.Int32>.add(point_3, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (99 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             return point_3
                         }
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> in
@@ -510,7 +510,7 @@ extension crate {
                     }
                     let again: RydshiftMirror.Owning<Swift.Int32> = make_4(point_2)
                     let first: Swift.Int32 = try again.call()
-                    point_2 = try RydshiftMirror.Integer<Swift.Int32>.add(point_2, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (103 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    point_2 = try RydshiftMirror.Integer<Swift.Int32>.add(point_2, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (103 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     return (first, try again.call(), point_2)
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<(Swift.Int32, Swift.Int32, Swift.Int32)> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<(Swift.Int32, Swift.Int32, Swift.Int32)> in
@@ -579,7 +579,7 @@ extension crate {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     do {
                         let value_8 = point_1
-                        value_8.value.x = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value.x, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (121 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_8.value.x = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value.x, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (121 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     return point_1.value.x
                 }
@@ -738,14 +738,14 @@ extension crate {
 
             private func after_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.Int32> {
                 let value_4 = self.value!!
-                self.total_1 = try RydshiftMirror.Integer<Swift.Int32>.add(self.total_1!, value_4, at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (139 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                self.total_1 = try RydshiftMirror.Integer<Swift.Int32>.add(self.total_1!, value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (139 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return RydshiftMirror.StepEnd<Swift.Int32>.fell
             }
 
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.Int32> {
                 do {
                     var value_1: Swift.Optional<RydshiftMirror.Poll<Swift.Int32>> = nil
-                    value_1 = try self.__awaitee!.poll(self._task_context_1!, at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (139 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                    value_1 = try self.__awaitee!.poll(self._task_context_1!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (139 as Swift.UInt32), column: (27 as Swift.UInt32)))
                     let value_2: RydshiftMirror.Poll<Swift.Int32> = value_1!
                     block_1: do {
                         block_2: do {
@@ -879,7 +879,7 @@ extension crate {
                 self.total = (1 as Swift.Int32)
                 let total_1: Swift.Int32 = self.total!
                 self.future = crate.closure_copies.Future_1(total_1)
-                self.total = try RydshiftMirror.Integer<Swift.Int32>.add(self.total!, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (142 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                self.total = try RydshiftMirror.Integer<Swift.Int32>.add(self.total!, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (142 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 let ended_12: RydshiftMirror.StepEnd<()>
                 ended_12 = try part_2()
                 if case .fell = ended_12 {
@@ -939,7 +939,7 @@ extension crate {
             private func iteration_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_8: Swift.Optional<RydshiftMirror.Poll<Swift.Int32>> = nil
-                    value_8 = try self.__awaitee_1!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/closure_copies.rs", line: (143 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                    value_8 = try self.__awaitee_1!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_copies.rs", line: (143 as Swift.UInt32), column: (47 as Swift.UInt32)))
                     let value_9: RydshiftMirror.Poll<Swift.Int32> = value_8!
                     block_5: do {
                         block_6: do {

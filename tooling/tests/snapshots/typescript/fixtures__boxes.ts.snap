@@ -4,17 +4,17 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, cell, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/boxes.rs", 21, 36);
+const panicSite0 = Location.at("tooling/fixtures/src/boxes.rs", 21, 36);
 const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
-const panicSite1 = Location.at("fixtures/src/boxes.rs", 88, 5);
-const panicSite2 = Location.at("fixtures/src/boxes.rs", 105, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/boxes.rs", 88, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/boxes.rs", 105, 9);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite3 = Location.at("fixtures/src/boxes.rs", 135, 5);
-const panicSite4 = Location.at("fixtures/src/boxes.rs", 136, 16);
+const panicSite3 = Location.at("tooling/fixtures/src/boxes.rs", 135, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/boxes.rs", 136, 16);
 const stdSite3 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite5 = Location.at("fixtures/src/boxes.rs", 157, 38);
-const panicSite6 = Location.at("fixtures/src/boxes.rs", 181, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/boxes.rs", 157, 38);
+const panicSite6 = Location.at("tooling/fixtures/src/boxes.rs", 181, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }

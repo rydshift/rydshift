@@ -5,18 +5,18 @@ import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, Closure, print, Vec, panicArguments, unwinding, Tuple, ref, RefRecord, Rc, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Remade } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite0 = Location.at("fixtures/src/owning_closures.rs", 27, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/owning_closures.rs", 27, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("fixtures/src/owning_closures.rs", 31, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/owning_closures.rs", 31, 5);
 const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite2 = Location.at("fixtures/src/owning_closures.rs", 41, 59);
-const panicSite3 = Location.at("fixtures/src/owning_closures.rs", 43, 65);
+const panicSite2 = Location.at("tooling/fixtures/src/owning_closures.rs", 41, 59);
+const panicSite3 = Location.at("tooling/fixtures/src/owning_closures.rs", 43, 65);
 const stdSite3 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite4 = Location.at("fixtures/src/owning_closures.rs", 59, 13);
-const panicSite5 = Location.at("fixtures/src/owning_closures.rs", 60, 13);
-const panicSite6 = Location.at("fixtures/src/owning_closures.rs", 85, 41);
-const panicSite7 = Location.at("fixtures/src/owning_closures.rs", 88, 13);
-const panicSite8 = Location.at("fixtures/src/owning_closures.rs", 118, 13);
+const panicSite4 = Location.at("tooling/fixtures/src/owning_closures.rs", 59, 13);
+const panicSite5 = Location.at("tooling/fixtures/src/owning_closures.rs", 60, 13);
+const panicSite6 = Location.at("tooling/fixtures/src/owning_closures.rs", 85, 41);
+const panicSite7 = Location.at("tooling/fixtures/src/owning_closures.rs", 88, 13);
+const panicSite8 = Location.at("tooling/fixtures/src/owning_closures.rs", 118, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

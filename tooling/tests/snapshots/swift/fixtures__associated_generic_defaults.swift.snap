@@ -87,7 +87,7 @@ extension crate {
         }
 
         public static func layout_through<Paired, Tag, Witness2: crate.associated_generic_defaults.Pairing, DropPaired: RydshiftMirror.DropGlue, DropTag: RydshiftMirror.DropGlue>(_ paired: Paired, _ witness2: Witness2.Type, _ dropPaired: DropPaired.Type, _ dropTag: DropTag.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == Paired, Witness2.Tag == Tag, DropPaired.Value == Paired, DropTag.Value == Tag {
-            return try Witness2.pair_layout(paired, crate.associated_generic_defaults._Layout0.self, RydshiftMirror.NoGlue<Swift.UInt16>.self, RydshiftMirror.Location(file: "fixtures/src/associated_generic_defaults.rs", line: (27 as Swift.UInt32), column: (12 as Swift.UInt32)))
+            return try Witness2.pair_layout(paired, crate.associated_generic_defaults._Layout0.self, RydshiftMirror.NoGlue<Swift.UInt16>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/associated_generic_defaults.rs", line: (27 as Swift.UInt32), column: (12 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/simple_macro_test.rs", 2, 5);
-const panicSite1 = Location.at("fixtures/src/simple_macro_test.rs", 6, 5);
-const panicSite2 = Location.at("fixtures/src/simple_macro_test.rs", 11, 10);
-const panicSite3 = Location.at("fixtures/src/simple_macro_test.rs", 15, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 2, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 6, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 11, 10);
+const panicSite3 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 15, 5);
 export function panicCasePanicMacro(): undefined {
 	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
 	return Never.unreachable();
@@ -28,7 +28,7 @@ export function testDbg(): number {
 		let v!: Arguments;
 		const args: [number] = [tmp] satisfies [unknown];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
-		v = Fmt.compose(["[fixtures/src/simple_macro_test.rs:11:5] x * 2 = ", "\n"], args2, [{
+		v = Fmt.compose(["[tooling/fixtures/src/simple_macro_test.rs:11:5] x * 2 = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
 			align: null,

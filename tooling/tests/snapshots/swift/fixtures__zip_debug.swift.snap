@@ -52,7 +52,7 @@ extension crate {
                     return Swift.Optional<Swift.UInt8>.none
                 }
                 let value: Swift.UInt8 = this.next
-                this.next = try RydshiftMirror.Integer<Swift.UInt8>.add(this.next, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/zip_debug.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                this.next = try RydshiftMirror.Integer<Swift.UInt8>.add(this.next, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/zip_debug.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return Swift.Optional<Swift.UInt8>.`some`(value)
             }
         }

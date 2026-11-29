@@ -53,7 +53,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.trait_self_bounds.Square) throws(RydshiftMirror.Panic) -> crate.trait_self_bounds.Square {
-                return crate.trait_self_bounds.Square(try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/trait_self_bounds.rs", line: (25 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.trait_self_bounds.Square(try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_self_bounds.rs", line: (25 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -84,7 +84,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.trait_self_bounds.Rectangle) throws(RydshiftMirror.Panic) -> crate.trait_self_bounds.Rectangle {
-                return crate.trait_self_bounds.Rectangle(try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/trait_self_bounds.rs", line: (28 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/trait_self_bounds.rs", line: (28 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.trait_self_bounds.Rectangle(try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_self_bounds.rs", line: (28 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_self_bounds.rs", line: (28 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -97,7 +97,7 @@ extension crate {
             }
 
             public static func area(_ this: crate.trait_self_bounds.Square) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, this._0, at: RydshiftMirror.Location(file: "fixtures/src/trait_self_bounds.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_self_bounds.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func name(_ this: crate.trait_self_bounds.Square) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -124,7 +124,7 @@ extension crate {
             }
 
             public static func area(_ this: crate.trait_self_bounds.Rectangle) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, this._1, at: RydshiftMirror.Location(file: "fixtures/src/trait_self_bounds.rs", line: (43 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_self_bounds.rs", line: (43 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func name(_ this: crate.trait_self_bounds.Rectangle) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {

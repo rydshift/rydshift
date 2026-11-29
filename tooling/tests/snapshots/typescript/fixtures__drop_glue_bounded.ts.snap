@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, F64, Char, Str, RustString, Fmt, Destructor, print, Island, Vec, panicLiteral, unwinding, continued, continueUnwinding, Range, fieldRef, RefRecord, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/drop_glue_bounded.rs", 42, 25);
+const panicSite0 = Location.at("tooling/fixtures/src/drop_glue_bounded.rs", 42, 25);
 function dropGlue0<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {

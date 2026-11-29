@@ -471,7 +471,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("process_user_registration(invalid).is_err() = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            var user: crate.user_management.UserAccount = try (try crate.user_management.process_user_registration(RydshiftMirror.RustString(RydshiftMirror.Str("ada")), RydshiftMirror.RustString(RydshiftMirror.Str("ada@example.com")), RydshiftMirror.RustString(RydshiftMirror.Str("Ada")), RydshiftMirror.RustString(RydshiftMirror.Str("Lovelace")))).unwrap(RydshiftMirror.RustString.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/user_management.rs", line: (245 as Swift.UInt32), column: (6 as Swift.UInt32)))
+            var user: crate.user_management.UserAccount = try (try crate.user_management.process_user_registration(RydshiftMirror.RustString(RydshiftMirror.Str("ada")), RydshiftMirror.RustString(RydshiftMirror.Str("ada@example.com")), RydshiftMirror.RustString(RydshiftMirror.Str("Ada")), RydshiftMirror.RustString(RydshiftMirror.Str("Lovelace")))).unwrap(RydshiftMirror.RustString.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/user_management.rs", line: (245 as Swift.UInt32), column: (6 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let temporary: RydshiftMirror.RustString = try crate.user_management.UserAccount.get_full_name(user)

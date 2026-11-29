@@ -173,7 +173,7 @@ extension crate {
                     _ = owned_1
                     var temporary: Swift.Optional<RydshiftMirror.Ref<crate.std_drop_hooks.Noisy>> = nil
                     do throws(RydshiftMirror.Panic) {
-                        temporary = .`some`(try held_1.borrow(at: RydshiftMirror.Location(file: "fixtures/src/std_drop_hooks.rs", line: (44 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                        temporary = .`some`(try held_1.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_hooks.rs", line: (44 as Swift.UInt32), column: (14 as Swift.UInt32))))
                         let result: RydshiftMirror.Str = temporary!.value._0
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
@@ -233,7 +233,7 @@ extension crate {
                             var owned_owned_3: Swift.Bool = true
                             let value_8 = { (count: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 _ = owned_3
-                                return try RydshiftMirror.Integer<Swift.UInt32>.add(count, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_hooks.rs", line: (52 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                return try RydshiftMirror.Integer<Swift.UInt32>.add(count, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_hooks.rs", line: (52 as Swift.UInt32), column: (9 as Swift.UInt32)))
                             }
                             let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(owned_owned_3) {

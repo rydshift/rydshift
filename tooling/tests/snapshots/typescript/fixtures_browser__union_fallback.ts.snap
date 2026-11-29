@@ -4,7 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { U64, Usize, IntegerCrossing, F64, Bool, Str, Fmt, Closure, format, Vec, panicLiteral, unwinding, Option, Tuple, Rc, RefCell, BorrowRefMut, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Host, HostFunction, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/browser/src/union_fallback.rs", 45, 48);
+const panicSite0 = Location.at("tooling/fixtures/browser/src/union_fallback.rs", 45, 48);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function dropGlue0(value: Rc<RefCell<string[]>>): void {
 	Rc.drop(value);
 }
@@ -145,7 +146,7 @@ export function observe(target: Host.EventTarget, seen: Rc<RefCell<string[]>>): 
 				}), (): Remade<{
 					"call"(arg0: Value, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([seen2]);
+					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue0], Location.stdAt(stdSite0)).clone([seen2]);
 					return make(made[0]);
 				});
 			};

@@ -207,11 +207,11 @@ extension crate {
                                 iterator = written
                             })) {
                                 if item == (0 as Swift.UInt) {
-                                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a zero")), at: RydshiftMirror.Location(file: "fixtures/src/from_iterator_drops.rs", line: (58 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a zero")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/from_iterator_drops.rs", line: (58 as Swift.UInt32), column: (17 as Swift.UInt32)))
                                 }
                                 do {
                                     let value = item
-                                    total = try RydshiftMirror.Integer<Swift.UInt>.add(total, value, at: RydshiftMirror.Location(file: "fixtures/src/from_iterator_drops.rs", line: (60 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    total = try RydshiftMirror.Integer<Swift.UInt>.add(total, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/from_iterator_drops.rs", line: (60 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
                         } catch let panic {
@@ -261,7 +261,7 @@ extension crate {
             public static func extend<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: inout crate.from_iterator_drops.Deaf, _ _iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == I, Witness1.Item == Swift.UInt {
                 var live__iter: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    this._0 = try RydshiftMirror.Integer<Swift.UInt>.add(this._0, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/from_iterator_drops.rs", line: (71 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this._0 = try RydshiftMirror.Integer<Swift.UInt>.add(this._0, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/from_iterator_drops.rs", line: (71 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live__iter) {
                         live__iter = false
                         try RydshiftMirror.IntoIteratedGlue<Witness1>.drop(_iter)
@@ -381,7 +381,7 @@ extension crate {
                 if this._0 == (0 as Swift.UInt) {
                     return Swift.Optional<Swift.UInt>.none
                 } else {
-                    this._0 = try RydshiftMirror.Integer<Swift.UInt>.sub(this._0, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/from_iterator_drops.rs", line: (98 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    this._0 = try RydshiftMirror.Integer<Swift.UInt>.sub(this._0, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/from_iterator_drops.rs", line: (98 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     return Swift.Optional<Swift.UInt>.`some`(this._0)
                 }
             }

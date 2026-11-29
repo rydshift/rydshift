@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, panicLiteral, unwinding, Range, deref, Discriminant, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, SliceMut, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/object_placed_rows.rs", 30, 20);
-const panicSite1 = Location.at("fixtures/src/object_placed_rows.rs", 31, 14);
-const panicSite2 = Location.at("fixtures/src/object_placed_rows.rs", 44, 14);
-const panicSite3 = Location.at("fixtures/src/object_placed_rows.rs", 52, 46);
+const panicSite0 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 30, 20);
+const panicSite1 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 31, 14);
+const panicSite2 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 44, 14);
+const panicSite3 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 52, 46);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite4 = Location.at("fixtures/src/object_placed_rows.rs", 88, 37);
-const panicSite5 = Location.at("fixtures/src/object_placed_rows.rs", 96, 15);
-const panicSite6 = Location.at("fixtures/src/object_placed_rows.rs", 102, 37);
+const panicSite4 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 88, 37);
+const panicSite5 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 96, 15);
+const panicSite6 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 102, 37);
 function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

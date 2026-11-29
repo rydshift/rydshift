@@ -151,14 +151,14 @@ extension crate {
                         }
                         let __self_0: Swift.UInt32 = value._Click_tag
                         let __self_1: Swift.Int32 = value._Click_x
-                        return crate.issue_enum_tag_field.Event.Click(tag: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (17 as Swift.UInt32))), x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.issue_enum_tag_field.Event.Click(tag: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (17 as Swift.UInt32))), x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
                             break block_2
                         }
                         let __self_0_1: RydshiftMirror.RustString = value._Key_tag
-                        return crate.issue_enum_tag_field.Event.Key(tag: try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.issue_enum_tag_field.Event.Key(tag: try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -203,7 +203,7 @@ extension crate {
                             }
                             let __self_0_1: RydshiftMirror.RustString = value_1.0._Key_tag
                             let __arg1_0_1: RydshiftMirror.RustString = value_1.1._Key_tag
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (3 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_3: do {
@@ -292,8 +292,8 @@ extension crate {
                 }
             }
             let value_4 = events
-            let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (29 as Swift.UInt32), column: (29 as Swift.UInt32)))
-            var changed: crate.issue_enum_tag_field.Event = try crate.issue_enum_tag_field.impl1.clone(value_4.elements[value_5], at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (29 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (29 as Swift.UInt32), column: (29 as Swift.UInt32)))
+            var changed: crate.issue_enum_tag_field.Event = try crate.issue_enum_tag_field.impl1.clone(value_4.elements[value_5], at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (29 as Swift.UInt32), column: (33 as Swift.UInt32)))
             block_1: do {
                 block_2: do {
                     let called_closure_2: () -> crate.issue_enum_tag_field.Event = { () -> crate.issue_enum_tag_field.Event in
@@ -315,7 +315,7 @@ extension crate {
                     let tag: RydshiftMirror.MutRef<Swift.UInt32> = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
                     do {
                         let value_7 = tag
-                        value_7.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_7.value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (31 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_7.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_7.value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (31 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block_1
                 }
@@ -325,7 +325,7 @@ extension crate {
                 let value_12: crate.issue_enum_tag_field.Event = changed
                 let value_11: crate.issue_enum_tag_field.Event = changed
                 let value_9 = events
-                let value_10 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_9.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/issue_enum_tag_field.rs", line: (33 as Swift.UInt32), column: (51 as Swift.UInt32)))
+                let value_10 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_9.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (33 as Swift.UInt32), column: (51 as Swift.UInt32)))
                 let args_2: (crate.issue_enum_tag_field.Event, Swift.Bool) = (value_12, try crate.issue_enum_tag_field.impl3.eq(value_11, value_9.elements[value_10]))
                 let value_13: crate.issue_enum_tag_field.Event = args_2.0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

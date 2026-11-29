@@ -406,7 +406,7 @@ extension crate.static_vs_instance_methods.Calculator {
         let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
             return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_3, formatter_1)
         }
-        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1), try RydshiftMirror.Argument(count: args.2, at: RydshiftMirror.Location(file: "fixtures/src/static_vs_instance_methods.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))]
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1), try RydshiftMirror.Argument(count: args.2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/static_vs_instance_methods.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))]
         value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .argument((2 as Swift.Int))))], args_1)
         value = try RydshiftMirror.RustString.format(value_1)
         return value

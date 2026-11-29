@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Io, Vec, Option, Result, Unit, RangeFrom, ref, Discriminant, Location } from "@rydshift/mirror";
 import type { ErrorKind, IoError, Arguments, Argument, Ref, SliceMut, IoWriteRecord } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/slice_writer.rs", 26, 44);
+const panicSite0 = Location.at("tooling/fixtures/src/slice_writer.rs", 26, 44);
 function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
 	return Result.unwrapOr(dictionary1.write(out, [
 		97,

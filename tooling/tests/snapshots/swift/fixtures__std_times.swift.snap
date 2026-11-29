@@ -80,7 +80,7 @@ extension crate {
             }
             do {
                 var value_15: RydshiftMirror.Arguments
-                let args_8: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Add.add(total, RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (26 as Swift.UInt32), column: (27 as Swift.UInt32))), try RydshiftMirror.RustDuration.Mul.mul(total, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (26 as Swift.UInt32), column: (59 as Swift.UInt32))))
+                let args_8: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Add.add(total, RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (26 as Swift.UInt32), column: (27 as Swift.UInt32))), try RydshiftMirror.RustDuration.Mul.mul(total, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (26 as Swift.UInt32), column: (59 as Swift.UInt32))))
                 let value_16: RydshiftMirror.RustDuration = args_8.0
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustDuration.Debug.fmt(value_16, formatter_7)
@@ -96,7 +96,7 @@ extension crate {
             }
             do {
                 var value_19: RydshiftMirror.Arguments
-                let args_10: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Sub.sub(total, RydshiftMirror.RustDuration.fromMillis((500 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (27 as Swift.UInt32), column: (27 as Swift.UInt32))), try RydshiftMirror.RustDuration.Div.div(total, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (27 as Swift.UInt32), column: (63 as Swift.UInt32))))
+                let args_10: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Sub.sub(total, RydshiftMirror.RustDuration.fromMillis((500 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (27 as Swift.UInt32), column: (27 as Swift.UInt32))), try RydshiftMirror.RustDuration.Div.div(total, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (27 as Swift.UInt32), column: (63 as Swift.UInt32))))
                 let value_20: RydshiftMirror.RustDuration = args_10.0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustDuration.Debug.fmt(value_20, formatter_9)
@@ -111,13 +111,13 @@ extension crate {
                 try RydshiftMirror.Io.print(value_19)
             }
             var running: RydshiftMirror.RustDuration = RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64))
-            running = try RydshiftMirror.RustDuration.Add.add(running, RydshiftMirror.RustDuration.fromMillis((250 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (29 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            running = try RydshiftMirror.RustDuration.Sub.sub(running, RydshiftMirror.RustDuration.fromMillis((50 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            running = try RydshiftMirror.RustDuration.Mul.mul(running, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (31 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            running = try RydshiftMirror.RustDuration.Div.div(running, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (32 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            running = try RydshiftMirror.RustDuration.Add.add(running, RydshiftMirror.RustDuration.fromMillis((250 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (29 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            running = try RydshiftMirror.RustDuration.Sub.sub(running, RydshiftMirror.RustDuration.fromMillis((50 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            running = try RydshiftMirror.RustDuration.Mul.mul(running, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (31 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            running = try RydshiftMirror.RustDuration.Div.div(running, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (32 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_23: RydshiftMirror.Arguments
-                let args_12: (Swift.Bool, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.PartialOrd.gt(running, total, at: RydshiftMirror.Location(file: "fixtures/src/std_times.rs", line: (33 as Swift.UInt32), column: (32 as Swift.UInt32))), running)
+                let args_12: (Swift.Bool, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.PartialOrd.gt(running, total, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_times.rs", line: (33 as Swift.UInt32), column: (32 as Swift.UInt32))), running)
                 let value_24: RydshiftMirror.RustDuration = args_12.1
                 let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustDuration.Debug.fmt(value_24, formatter_11)

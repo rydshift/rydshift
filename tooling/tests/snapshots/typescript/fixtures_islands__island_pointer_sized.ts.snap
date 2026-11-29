@@ -5,8 +5,8 @@ import "./fixtures_islands.std-locations.ts";
 import { Isize, U8, U64, Usize, Fmt, print, Island, Vec, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_pointer_sized.rs", 74, 9);
-const panicSite1 = Location.at("fixtures/islands/src/island_pointer_sized.rs", 86, 9);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_pointer_sized.rs", 74, 9);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_pointer_sized.rs", 86, 9);
 function bump(value: number | bigint): number | bigint {
 	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:337", Island.usize.lower(value)));
 }
@@ -141,7 +141,7 @@ export function main(): undefined {
 	}
 	const signed: (number | bigint)[] = [
 		-9223372036854775808n,
-		Isize.Add.add(-9223372036854775808n, 1, panicSite1),
+		Isize.add(-9223372036854775808n, 1, panicSite1),
 		-9007199254740993n,
 		-1,
 		0,

@@ -82,7 +82,7 @@ extension crate {
                 if this.value._0.isEmpty {
                     return Swift.Optional<crate.sum_drops.Noisy>.none
                 } else {
-                    return Swift.Optional<crate.sum_drops.Noisy>.`some`(crate.sum_drops.Noisy(try this.value._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/sum_drops.rs", line: (26 as Swift.UInt32), column: (31 as Swift.UInt32)))))
+                    return Swift.Optional<crate.sum_drops.Noisy>.`some`(crate.sum_drops.Noisy(try this.value._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sum_drops.rs", line: (26 as Swift.UInt32), column: (31 as Swift.UInt32)))))
                 }
             }
         }
@@ -173,7 +173,7 @@ extension crate {
                     }
                     let value = RydshiftMirror.SteppedOwning<Witness1>(iter, called_closure_0)
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                        return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/sum_drops.rs", line: (50 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                        return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/sum_drops.rs", line: (50 as Swift.UInt32), column: (20 as Swift.UInt32)))
                     }
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value.drop()
@@ -223,11 +223,11 @@ extension crate {
                                 iterator = written
                             })) {
                                 if item == (0 as Swift.UInt) {
-                                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a zero")), at: RydshiftMirror.Location(file: "fixtures/src/sum_drops.rs", line: (62 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a zero")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sum_drops.rs", line: (62 as Swift.UInt32), column: (17 as Swift.UInt32)))
                                 }
                                 do {
                                     let value = item
-                                    total = try RydshiftMirror.Integer<Swift.UInt>.mul(total, value, at: RydshiftMirror.Location(file: "fixtures/src/sum_drops.rs", line: (64 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    total = try RydshiftMirror.Integer<Swift.UInt>.mul(total, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sum_drops.rs", line: (64 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
                         } catch let panic {

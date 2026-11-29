@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/slice_chunks_exact_mut.rs", 9, 25);
-const panicSite1 = Location.at("fixtures/src/slice_chunks_exact_mut.rs", 24, 20);
+const panicSite0 = Location.at("tooling/fixtures/src/slice_chunks_exact_mut.rs", 9, 25);
+const panicSite1 = Location.at("tooling/fixtures/src/slice_chunks_exact_mut.rs", 24, 20);
 export function main(): undefined {
 	let values: number[] = [
 		1,

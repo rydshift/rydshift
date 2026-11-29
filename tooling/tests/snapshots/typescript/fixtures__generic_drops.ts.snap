@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Discriminant, Iter, Layouts, Location, Future, Waker, Context, Browser } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, Poll, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/generic_drops.rs", 202, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/generic_drops.rs", 202, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite1 = Location.at("fixtures/src/generic_drops.rs", 250, 9);
-const panicSite2 = Location.at("fixtures/src/generic_drops.rs", 272, 9);
-const panicSite3 = Location.at("fixtures/src/generic_drops.rs", 289, 16);
-const panicSite4 = Location.at("fixtures/src/generic_drops.rs", 297, 53);
-const panicSite5 = Location.at("fixtures/src/generic_drops.rs", 340, 9);
-const panicSite6 = Location.at("fixtures/src/generic_drops.rs", 414, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/generic_drops.rs", 250, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/generic_drops.rs", 272, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/generic_drops.rs", 289, 16);
+const panicSite4 = Location.at("tooling/fixtures/src/generic_drops.rs", 297, 53);
+const panicSite5 = Location.at("tooling/fixtures/src/generic_drops.rs", 340, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/generic_drops.rs", 414, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

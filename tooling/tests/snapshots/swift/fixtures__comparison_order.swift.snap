@@ -344,7 +344,7 @@ extension crate {
         }
 
         public static func below<T, Witness1: RydshiftMirror.PartialOrdWitness, Witness2: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ left: T, _ right: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == T, Witness1.Other == T, Witness2.Value == T, Witness2.Other == T, DropT.Value == T {
-            return try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness1>.lt(left, right, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (81 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness1>.lt(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (81 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func differ<T, Witness1: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ left: T, _ right: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == T, Witness1.Other == T, DropT.Value == T {
@@ -352,7 +352,7 @@ extension crate {
         }
 
         public static func shared_equal<T, Witness1: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ left: RydshiftMirror.Rc<T>, _ right: RydshiftMirror.Rc<T>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == T, Witness1.Other == T, DropT.Value == T {
-            return try RydshiftMirror.Referred<RydshiftMirror.Rc<T>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Rc<T>.PartialEqAdaptive<Witness1>>.eq(left, right, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (89 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Referred<RydshiftMirror.Rc<T>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Rc<T>.PartialEqAdaptive<Witness1>>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (89 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func largest<T, Witness1: RydshiftMirror.OrdWitness, Witness2: RydshiftMirror.PartialOrdWitness, Witness3: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ left: T, _ right: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness2.Value == T, Witness2.Other == T, Witness3.Value == T, Witness3.Other == T, DropT.Value == T {
@@ -418,7 +418,7 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<crate.comparison_order.Loud> = RydshiftMirror.Tuple1(try crate.comparison_order.impl4.clamp(crate.comparison_order.Loud((5 as Swift.UInt32), ("a" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((1 as Swift.UInt32), ("b" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((3 as Swift.UInt32), ("c" as Swift.Unicode.Scalar)), at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (99 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                let args_4: RydshiftMirror.Tuple1<crate.comparison_order.Loud> = RydshiftMirror.Tuple1(try crate.comparison_order.impl4.clamp(crate.comparison_order.Loud((5 as Swift.UInt32), ("a" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((1 as Swift.UInt32), ("b" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((3 as Swift.UInt32), ("c" as Swift.Unicode.Scalar)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (99 as Swift.UInt32), column: (35 as Swift.UInt32))))
                 let value_5: crate.comparison_order.Loud = args_4._0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.comparison_order.impl0.fmt(value_5, formatter_2)
@@ -429,7 +429,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_6: RydshiftMirror.Tuple1<crate.comparison_order.Loud> = RydshiftMirror.Tuple1(try crate.comparison_order.impl4.clamp(crate.comparison_order.Loud((0 as Swift.UInt32), ("a" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((1 as Swift.UInt32), ("b" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((3 as Swift.UInt32), ("c" as Swift.Unicode.Scalar)), at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (100 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                let args_6: RydshiftMirror.Tuple1<crate.comparison_order.Loud> = RydshiftMirror.Tuple1(try crate.comparison_order.impl4.clamp(crate.comparison_order.Loud((0 as Swift.UInt32), ("a" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((1 as Swift.UInt32), ("b" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((3 as Swift.UInt32), ("c" as Swift.Unicode.Scalar)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (100 as Swift.UInt32), column: (35 as Swift.UInt32))))
                 let value_7: crate.comparison_order.Loud = args_6._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.comparison_order.impl0.fmt(value_7, formatter_3)
@@ -709,7 +709,7 @@ extension crate {
                     var value_30: RydshiftMirror.Arguments
                     let operand_8: Swift.Optional<crate.comparison_order.Noisy> = .`some`(crate.comparison_order.Noisy((9 as Swift.UInt32)))
                     let operand_9: Swift.Optional<crate.comparison_order.Noisy> = .`some`(crate.comparison_order.Noisy((1 as Swift.UInt32)))
-                    temporary_4 = .`some`(try crate.comparison_order.impl10.clampDropping(operand_8!, operand_9!, crate.comparison_order.Noisy((4 as Swift.UInt32)), crate.comparison_order.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (108 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                    temporary_4 = .`some`(try crate.comparison_order.impl10.clampDropping(operand_8!, operand_9!, crate.comparison_order.Noisy((4 as Swift.UInt32)), crate.comparison_order.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (108 as Swift.UInt32), column: (31 as Swift.UInt32))))
                     let args_22: RydshiftMirror.Tuple1<crate.comparison_order.Noisy> = RydshiftMirror.Tuple1(temporary_4!)
                     let value_31: crate.comparison_order.Noisy = args_22._0
                     let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -819,7 +819,7 @@ extension crate {
             }
             do {
                 var value_42: RydshiftMirror.Arguments
-                let args_34: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Slices<crate.comparison_order.Loud>.PartialEqArray<RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>>>.eq(values[...], [crate.comparison_order.Loud((1 as Swift.UInt32), ("x" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((2 as Swift.UInt32), ("y" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((3 as Swift.UInt32), ("z" as Swift.Unicode.Scalar))], at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (124 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args_34: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Slices<crate.comparison_order.Loud>.PartialEqArray<RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>>>.eq(values[...], [crate.comparison_order.Loud((1 as Swift.UInt32), ("x" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((2 as Swift.UInt32), ("y" as Swift.Unicode.Scalar)), crate.comparison_order.Loud((3 as Swift.UInt32), ("z" as Swift.Unicode.Scalar))], at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (124 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_43: Swift.Bool = args_34._0
                 let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_43, formatter_17)
@@ -974,8 +974,8 @@ extension crate {
                     do throws(RydshiftMirror.Panic) {
                         var value_63: RydshiftMirror.Arguments
                         let value_64: RydshiftMirror.Rc<Swift.Double> = nan
-                        temporary_8 = .`some`(try RydshiftMirror.Rc<Swift.Double>.Clone.clone(nan, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (148 as Swift.UInt32), column: (27 as Swift.UInt32))))
-                        let args_54: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Rc<Swift.Double>.PartialEq<RydshiftMirror.Floating<Swift.Double>.PartialEq>.eq(value_64, temporary_8!, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (148 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                        temporary_8 = .`some`(try RydshiftMirror.Rc<Swift.Double>.Clone.clone(nan, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (148 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                        let args_54: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.Rc<Swift.Double>.PartialEq<RydshiftMirror.Floating<Swift.Double>.PartialEq>.eq(value_64, temporary_8!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (148 as Swift.UInt32), column: (20 as Swift.UInt32))))
                         let value_65: Swift.Bool = args_54._0
                         let called_closure_42: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_27: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Boolean.Display.fmt(value_65, formatter_27)
@@ -1007,10 +1007,10 @@ extension crate {
                         do throws(RydshiftMirror.Panic) {
                             var value_66: RydshiftMirror.Arguments
                             let value_67: RydshiftMirror.Rc<crate.comparison_order.Loud> = loud_1
-                            temporary_9 = .`some`(try RydshiftMirror.Rc<crate.comparison_order.Loud>.Clone.clone(loud_1, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (150 as Swift.UInt32), column: (31 as Swift.UInt32))))
-                            let value_69: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Rc<crate.comparison_order.Loud>.PartialEqIdentity<RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>>>.eq(value_67, temporary_9!, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (150 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                            temporary_9 = .`some`(try RydshiftMirror.Rc<crate.comparison_order.Loud>.Clone.clone(loud_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (150 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                            let value_69: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Rc<crate.comparison_order.Loud>.PartialEqIdentity<RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>>>.eq(value_67, temporary_9!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (150 as Swift.UInt32), column: (23 as Swift.UInt32)))
                             let value_68: RydshiftMirror.Rc<crate.comparison_order.Loud> = loud_1
-                            temporary_10 = .`some`(try RydshiftMirror.Rc<crate.comparison_order.Loud>.Clone.clone(loud_1, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (150 as Swift.UInt32), column: (57 as Swift.UInt32))))
+                            temporary_10 = .`some`(try RydshiftMirror.Rc<crate.comparison_order.Loud>.Clone.clone(loud_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (150 as Swift.UInt32), column: (57 as Swift.UInt32))))
                             let args_56: (Swift.Bool, Swift.Bool) = (value_69, try RydshiftMirror.EqPartialEq<RydshiftMirror.Rc<crate.comparison_order.Loud>.PartialEqIdentity<RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>>>.ne(value_68, temporary_10!))
                             let value_70: Swift.Bool = args_56.0
                             let called_closure_44: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_28: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1064,7 +1064,7 @@ extension crate {
                             var value_73: RydshiftMirror.Arguments
                             let value_74: RydshiftMirror.Rc<crate.comparison_order.Loud> = loud_1
                             temporary_11 = .`some`(RydshiftMirror.Rc<crate.comparison_order.Loud>(crate.comparison_order.Loud((1 as Swift.UInt32), ("b" as Swift.Unicode.Scalar))))
-                            let args_58: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Rc<crate.comparison_order.Loud>.PartialEqIdentity<RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>>>.eq(value_74, temporary_11!, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (151 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                            let args_58: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Rc<crate.comparison_order.Loud>.PartialEqIdentity<RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>>>.eq(value_74, temporary_11!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (151 as Swift.UInt32), column: (20 as Swift.UInt32))))
                             let value_75: Swift.Bool = args_58._0
                             let called_closure_48: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_30: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Boolean.Display.fmt(value_75, formatter_30)
@@ -1092,7 +1092,7 @@ extension crate {
                         do throws(RydshiftMirror.Panic) {
                             var value_76: RydshiftMirror.Arguments
                             let value_77: RydshiftMirror.Rc<crate.comparison_order.Loud> = loud_1
-                            temporary_12 = .`some`(try RydshiftMirror.Rc<crate.comparison_order.Loud>.Clone.clone(loud_1, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (152 as Swift.UInt32), column: (41 as Swift.UInt32))))
+                            temporary_12 = .`some`(try RydshiftMirror.Rc<crate.comparison_order.Loud>.Clone.clone(loud_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (152 as Swift.UInt32), column: (41 as Swift.UInt32))))
                             let args_60: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.comparison_order.shared_equal(value_77, temporary_12!, RydshiftMirror.EqPartialEq<crate.comparison_order.impl1>.self, RydshiftMirror.NoGlue<crate.comparison_order.Loud>.self))
                             let value_78: Swift.Bool = args_60._0
                             let called_closure_50: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_31: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1150,7 +1150,7 @@ extension crate {
                         do throws(RydshiftMirror.Panic) {
                             var value_82: RydshiftMirror.Arguments
                             let value_83: RydshiftMirror.Rc<Swift.Double> = nan
-                            temporary_14 = .`some`(try RydshiftMirror.Rc<Swift.Double>.Clone.clone(nan, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (154 as Swift.UInt32), column: (40 as Swift.UInt32))))
+                            temporary_14 = .`some`(try RydshiftMirror.Rc<Swift.Double>.Clone.clone(nan, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (154 as Swift.UInt32), column: (40 as Swift.UInt32))))
                             let args_64: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.comparison_order.shared_equal(value_83, temporary_14!, RydshiftMirror.Floating<Swift.Double>.PartialEq.self, RydshiftMirror.NoGlue<Swift.Double>.self))
                             let value_84: Swift.Bool = args_64._0
                             let called_closure_54: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_33: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1210,7 +1210,7 @@ extension crate {
                     var value: RydshiftMirror.Arguments
                     let operand: Swift.Optional<crate.comparison_order.Noisy> = .`some`(crate.comparison_order.Noisy((2 as Swift.UInt32)))
                     let operand_1: Swift.Optional<crate.comparison_order.Noisy> = .`some`(crate.comparison_order.Noisy((5 as Swift.UInt32)))
-                    temporary = .`some`(try crate.comparison_order.impl10.clampDropping(operand!, operand_1!, crate.comparison_order.Noisy((3 as Swift.UInt32)), crate.comparison_order.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/comparison_order.rs", line: (158 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                    temporary = .`some`(try crate.comparison_order.impl10.clampDropping(operand!, operand_1!, crate.comparison_order.Noisy((3 as Swift.UInt32)), crate.comparison_order.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comparison_order.rs", line: (158 as Swift.UInt32), column: (31 as Swift.UInt32))))
                     let args: RydshiftMirror.Tuple1<crate.comparison_order.Noisy> = RydshiftMirror.Tuple1(temporary!)
                     let value_1: crate.comparison_order.Noisy = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

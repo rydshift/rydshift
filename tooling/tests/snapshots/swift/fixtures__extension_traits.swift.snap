@@ -336,7 +336,7 @@ extension crate {
                                                     break block_2
                                                 }
                                                 let current: Witness1.Item = value_1!
-                                                if !(try Witness2.gt(current, item, at: RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (80 as Swift.UInt32), column: (30 as Swift.UInt32)))) {
+                                                if !(try Witness2.gt(current, item, at: RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (80 as Swift.UInt32), column: (30 as Swift.UInt32)))) {
                                                     break block_2
                                                 }
                                                 var live_current: Swift.Bool = true
@@ -444,7 +444,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.extension_traits.Noisy, _ other: crate.extension_traits.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (89 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (89 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -458,7 +458,7 @@ extension crate {
             }
 
             public static func partialCmp(_ this: crate.extension_traits.Noisy, _ other: crate.extension_traits.Noisy) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
-                return try RydshiftMirror.Str.PartialOrd.partialCmp(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (95 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                return try RydshiftMirror.Str.PartialOrd.partialCmp(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (95 as Swift.UInt32), column: (16 as Swift.UInt32)))
             }
         }
 
@@ -501,7 +501,7 @@ extension crate {
                 if this.value._0.isEmpty {
                     return Swift.Optional<crate.extension_traits.Noisy>.none
                 } else {
-                    return Swift.Optional<crate.extension_traits.Noisy>.`some`(crate.extension_traits.Noisy(try this.value._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (109 as Swift.UInt32), column: (31 as Swift.UInt32)))))
+                    return Swift.Optional<crate.extension_traits.Noisy>.`some`(crate.extension_traits.Noisy(try this.value._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (109 as Swift.UInt32), column: (31 as Swift.UInt32)))))
                 }
             }
         }
@@ -859,7 +859,7 @@ extension crate {
         public static func total<S, Witness1: crate.extension_traits.Source, DropS: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ source: S, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == S, DropS.Value == S {
             let provided: RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt32>
             if Witness1._Associated2896_BytesBound0.owns(.map) {
-                let operand_1: Swift.Optional<Witness1._Associated2896_Bytes> = .`some`(try Witness1.bytes(source, RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (148 as Swift.UInt32), column: (12 as Swift.UInt32))))
+                let operand_1: Swift.Optional<Witness1._Associated2896_Bytes> = .`some`(try Witness1.bytes(source, RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (148 as Swift.UInt32), column: (12 as Swift.UInt32))))
                 let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument0_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     return Swift.UInt32(argument0_1)
                 }
@@ -869,9 +869,9 @@ extension crate {
                         return try adapted.call(argument)
                     }
                 }
-                provided = try Witness1._Associated2896_BytesBound0.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (148 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                provided = try Witness1._Associated2896_BytesBound0.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (148 as Swift.UInt32), column: (20 as Swift.UInt32)))
             } else {
-                let operand: Swift.Optional<Witness1._Associated2896_Bytes> = .`some`(try Witness1.bytes(source, RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (148 as Swift.UInt32), column: (12 as Swift.UInt32))))
+                let operand: Swift.Optional<Witness1._Associated2896_Bytes> = .`some`(try Witness1.bytes(source, RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (148 as Swift.UInt32), column: (12 as Swift.UInt32))))
                 let called_closure_2: (Witness1._Associated2896_Bytes) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1._Associated2896_Bytes) throws(RydshiftMirror.Panic) -> () in
                     try Witness1._drop_Associated2896_Bytes(dropped)
                 }
@@ -1256,7 +1256,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3560111398002345501, high: 10736771173465956722)
+                return RydshiftMirror.TypeId(low: 12072450985074581078, high: 10334333692179893305)
             }
         }
     }
@@ -1442,7 +1442,7 @@ extension crate.extension_traits.Extra {
                 let provided: RydshiftMirror.EnumerateIter<Self.Bound1.Item>
                 if Self.Bound1.owns(.enumerate) {
                     live_this = false
-                    provided = try Self.Bound1.enumerate(this, RydshiftMirror.Location(file: "fixtures/src/extension_traits.rs", line: (61 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                    provided = try Self.Bound1.enumerate(this, RydshiftMirror.Location(file: "tooling/fixtures/src/extension_traits.rs", line: (61 as Swift.UInt32), column: (35 as Swift.UInt32)))
                 } else {
                     live_this = false
                     let called_closure_0: (Value) throws(RydshiftMirror.Panic) -> () = { (dropped: Value) throws(RydshiftMirror.Panic) -> () in

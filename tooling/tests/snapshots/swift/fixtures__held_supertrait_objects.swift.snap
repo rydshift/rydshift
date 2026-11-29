@@ -273,7 +273,7 @@ extension crate {
             public static func neg(_ this: crate.held_supertrait_objects.Loud) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                 var live_this: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.neg(this._0, at: RydshiftMirror.Location(file: "fixtures/src/held_supertrait_objects.rs", line: (42 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.neg(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_supertrait_objects.rs", line: (42 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_this) {
                         live_this = false
                         try crate.held_supertrait_objects.Loud._drop(this)
@@ -432,7 +432,7 @@ extension crate {
             public typealias Bound1 = RydshiftMirror.Integer<Swift.Int32>.Add
 
             public static func twice(_ this: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(this, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/held_supertrait_objects.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(this, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_supertrait_objects.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -952,7 +952,7 @@ extension crate {
                 let provided: RydshiftMirror.Vec<Swift.UInt8>
                 if Witness1.IntoIterBound0.owns(.collect) {
                     live_iterator = false
-                    provided = try Witness1.IntoIterBound0.collect(iterator, RydshiftMirror.Vec<Swift.UInt8>.FromIterator<RydshiftMirror.TableItems.Of<crate.held_supertrait_objects._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt8>>.self, RydshiftMirror.Location(file: "fixtures/src/held_supertrait_objects.rs", line: (141 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    provided = try Witness1.IntoIterBound0.collect(iterator, RydshiftMirror.Vec<Swift.UInt8>.FromIterator<RydshiftMirror.TableItems.Of<crate.held_supertrait_objects._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt8>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/held_supertrait_objects.rs", line: (141 as Swift.UInt32), column: (14 as Swift.UInt32)))
                 } else {
                     live_iterator = false
                     let called_closure_0: (Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1.IntoIter) throws(RydshiftMirror.Panic) -> () in
@@ -1176,7 +1176,7 @@ extension crate {
                             }
                             return RydshiftMirror.DynAuto(called_closure_0, place_1.value.rustLayout())
                         }
-                        let shared_up: RydshiftMirror.Rc<RydshiftMirror.DynAuto> = (try RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated>.Clone.clone(shared, at: RydshiftMirror.Location(file: "fixtures/src/held_supertrait_objects.rs", line: (175 as Swift.UInt32), column: (55 as Swift.UInt32)))).unsized(called_closure_9)
+                        let shared_up: RydshiftMirror.Rc<RydshiftMirror.DynAuto> = (try RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_supertrait_objects.rs", line: (175 as Swift.UInt32), column: (55 as Swift.UInt32)))).unsized(called_closure_9)
                         var live_shared_up: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
@@ -1717,7 +1717,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14871988386899243157, high: 3505936861733540374)
+                return RydshiftMirror.TypeId(low: 9589121589837382712, high: 5133201426634565914)
             }
         }
 
@@ -1783,7 +1783,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3173974456796234408, high: 3271110972751334095)
+                return RydshiftMirror.TypeId(low: 1448705580051466574, high: 9787299005205690277)
             }
         }
 
@@ -1827,7 +1827,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17496684799365795703, high: 2184867885063005595)
+                return RydshiftMirror.TypeId(low: 2514259679036149380, high: 17489072522553037167)
             }
         }
 
@@ -1849,7 +1849,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9443089369080956268, high: 13081092277369548110)
+                return RydshiftMirror.TypeId(low: 16608154109984391893, high: 14662005620840215463)
             }
         }
 
@@ -1915,7 +1915,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7937665868244085568, high: 5636024506315735154)
+                return RydshiftMirror.TypeId(low: 9890792177830652644, high: 7431684684354977765)
             }
         }
 
@@ -1981,7 +1981,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6279931647252729394, high: 6489674969837231321)
+                return RydshiftMirror.TypeId(low: 11754560424014650691, high: 10980695078369353437)
             }
         }
 
@@ -2047,7 +2047,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14137879748264878195, high: 4348095152873509173)
+                return RydshiftMirror.TypeId(low: 11896595297136882461, high: 2524567548035465915)
             }
         }
 
@@ -2091,7 +2091,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6976004367619620918, high: 7164903187632735281)
+                return RydshiftMirror.TypeId(low: 710946854961357131, high: 5975768988137624521)
             }
         }
     }

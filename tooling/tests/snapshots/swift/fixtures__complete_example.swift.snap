@@ -7,7 +7,7 @@ extension crate {
     public enum complete_example {
         public static func calculate_user_score(_ base_points: Swift.Int32, _ bonus_multiplier: Swift.Double, _ time_factor: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let calculated_bonus: Swift.Int32 = RydshiftMirror.Floating<Swift.Double>.saturated((Swift.Double(base_points) * bonus_multiplier) * time_factor, Swift.Int32.self)
-            return try RydshiftMirror.Integer<Swift.Int32>.add(base_points, calculated_bonus, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(base_points, calculated_bonus, at: RydshiftMirror.Location(file: "tooling/fixtures/src/complete_example.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func validate_email_address(_ email_input: RydshiftMirror.RustString, _ require_domain: Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool {
@@ -588,7 +588,7 @@ extension crate {
         }
 
         public static func send_notification_email(_ recipient_email: RydshiftMirror.RustString, _ email_subject: RydshiftMirror.RustString, _ email_body: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.Bool {
-            let is_valid_email: Swift.Bool = try crate.complete_example.validate_email_address(try RydshiftMirror.RustString.Clone.clone(recipient_email, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (289 as Swift.UInt32), column: (65 as Swift.UInt32))), true)
+            let is_valid_email: Swift.Bool = try crate.complete_example.validate_email_address(try RydshiftMirror.RustString.Clone.clone(recipient_email, at: RydshiftMirror.Location(file: "tooling/fixtures/src/complete_example.rs", line: (289 as Swift.UInt32), column: (65 as Swift.UInt32))), true)
             if is_valid_email {
                 do {
                     var value: RydshiftMirror.Arguments
@@ -634,13 +634,13 @@ extension crate {
             let email_address: RydshiftMirror.RustString = registration_data.email_address
             let first_name: RydshiftMirror.RustString = registration_data.first_name
             let last_name: RydshiftMirror.RustString = registration_data.last_name
-            if !(try crate.complete_example.validate_email_address(try RydshiftMirror.RustString.Clone.clone(email_address, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (310 as Swift.UInt32), column: (46 as Swift.UInt32))), true)) {
+            if !(try crate.complete_example.validate_email_address(try RydshiftMirror.RustString.Clone.clone(email_address, at: RydshiftMirror.Location(file: "tooling/fixtures/src/complete_example.rs", line: (310 as Swift.UInt32), column: (46 as Swift.UInt32))), true)) {
                 return RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Invalid email address format")))
             }
             if user_name.len < (3 as Swift.UInt) {
                 return RydshiftMirror.RustResult<crate.complete_example.UserAccount, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(RydshiftMirror.Str("Username too short")))
             }
-            var new_account: crate.complete_example.UserAccount = try crate.complete_example.UserAccount.new(user_name, try RydshiftMirror.RustString.Clone.clone(email_address, at: RydshiftMirror.Location(file: "fixtures/src/complete_example.rs", line: (319 as Swift.UInt32), column: (69 as Swift.UInt32))), first_name, last_name)
+            var new_account: crate.complete_example.UserAccount = try crate.complete_example.UserAccount.new(user_name, try RydshiftMirror.RustString.Clone.clone(email_address, at: RydshiftMirror.Location(file: "tooling/fixtures/src/complete_example.rs", line: (319 as Swift.UInt32), column: (69 as Swift.UInt32))), first_name, last_name)
             block: do {
                 block_1: do {
                     let value: Swift.Optional<RydshiftMirror.RustString> = registration_data.phone_number

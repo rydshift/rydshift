@@ -248,7 +248,7 @@ extension crate {
             public typealias Bound2 = crate.formatted_objects.impl1
 
             public static func name(_ this: crate.formatted_objects.Tag) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                return try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/formatted_objects.rs", line: (26 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                return try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/formatted_objects.rs", line: (26 as Swift.UInt32), column: (16 as Swift.UInt32)))
             }
 
             public static func shared_name(_ this: RydshiftMirror.Rc<crate.formatted_objects.Tag>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -501,7 +501,7 @@ extension crate {
                     do {
                         var value_14: RydshiftMirror.Arguments
                         let value_16: Swift.UInt = try pinned_dyn.value.Named_pinned()
-                        let value_15 = try RydshiftMirror.Rc<any crate.formatted_objects.Object_Named>.Clone.clone(shared, at: RydshiftMirror.Location(file: "fixtures/src/formatted_objects.rs", line: (74 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        let value_15 = try RydshiftMirror.Rc<any crate.formatted_objects.Object_Named>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/formatted_objects.rs", line: (74 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         let temporary_3: RydshiftMirror.RustString = try value_15.value.Named_shared_name(value_15)
                         let args_2: (Swift.UInt, RydshiftMirror.RustString) = (value_16, temporary_3)
                         let value_17: Swift.UInt = args_2.0
@@ -578,7 +578,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15965763582807885953, high: 3494729973174906383)
+                return RydshiftMirror.TypeId(low: 18154081448614802932, high: 16539885321879474911)
             }
         }
     }

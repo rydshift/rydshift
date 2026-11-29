@@ -53,7 +53,7 @@ extension crate.issue_cross_module_impl {
 extension crate.issue_cross_module_impl.shapes.Meter {
     public static func level(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.elsewhere.Level {
         if this.reading > (10 as Swift.Int64) {
-            return crate.issue_cross_module_impl.elsewhere.Level.High(try RydshiftMirror.Integer<Swift.Int64>.sub(this.reading, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (66 as Swift.UInt32), column: (29 as Swift.UInt32))))
+            return crate.issue_cross_module_impl.elsewhere.Level.High(try RydshiftMirror.Integer<Swift.Int64>.sub(this.reading, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_cross_module_impl.rs", line: (66 as Swift.UInt32), column: (29 as Swift.UInt32))))
         } else {
             return crate.issue_cross_module_impl.elsewhere.Level.Low
         }

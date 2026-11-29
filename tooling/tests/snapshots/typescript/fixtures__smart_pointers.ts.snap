@@ -4,17 +4,17 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/smart_pointers.rs", 13, 40);
-const panicSite1 = Location.at("fixtures/src/smart_pointers.rs", 29, 39);
-const panicSite2 = Location.at("fixtures/src/smart_pointers.rs", 30, 44);
-const panicSite3 = Location.at("fixtures/src/smart_pointers.rs", 53, 12);
-const panicSite4 = Location.at("fixtures/src/smart_pointers.rs", 53, 5);
-const panicSite5 = Location.at("fixtures/src/smart_pointers.rs", 54, 25);
-const panicSite6 = Location.at("fixtures/src/smart_pointers.rs", 71, 24);
-const panicSite7 = Location.at("fixtures/src/smart_pointers.rs", 72, 25);
-const panicSite8 = Location.at("fixtures/src/smart_pointers.rs", 125, 48);
-const panicSite9 = Location.at("fixtures/src/smart_pointers.rs", 126, 14);
-const panicSite10 = Location.at("fixtures/src/smart_pointers.rs", 127, 48);
+const panicSite0 = Location.at("tooling/fixtures/src/smart_pointers.rs", 13, 40);
+const panicSite1 = Location.at("tooling/fixtures/src/smart_pointers.rs", 29, 39);
+const panicSite2 = Location.at("tooling/fixtures/src/smart_pointers.rs", 30, 44);
+const panicSite3 = Location.at("tooling/fixtures/src/smart_pointers.rs", 53, 12);
+const panicSite4 = Location.at("tooling/fixtures/src/smart_pointers.rs", 53, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/smart_pointers.rs", 54, 25);
+const panicSite6 = Location.at("tooling/fixtures/src/smart_pointers.rs", 71, 24);
+const panicSite7 = Location.at("tooling/fixtures/src/smart_pointers.rs", 72, 25);
+const panicSite8 = Location.at("tooling/fixtures/src/smart_pointers.rs", 125, 48);
+const panicSite9 = Location.at("tooling/fixtures/src/smart_pointers.rs", 126, 14);
+const panicSite10 = Location.at("tooling/fixtures/src/smart_pointers.rs", 127, 48);
 function dropGlue0(value: Rc<RefCell<number>>): void {
 	Rc.drop(value);
 }

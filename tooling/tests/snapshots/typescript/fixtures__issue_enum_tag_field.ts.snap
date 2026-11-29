@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U32, Bool, RustString, Fmt, Formatter, print, Vec, panicLiteral, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/issue_enum_tag_field.rs", 29, 29);
-const panicSite1 = Location.at("fixtures/src/issue_enum_tag_field.rs", 31, 9);
-const panicSite2 = Location.at("fixtures/src/issue_enum_tag_field.rs", 33, 51);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_enum_tag_field.rs", 29, 29);
+const panicSite1 = Location.at("tooling/fixtures/src/issue_enum_tag_field.rs", 31, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/issue_enum_tag_field.rs", 33, 51);
 type Event = {
 	readonly tag: "Click";
 	tag2: number;

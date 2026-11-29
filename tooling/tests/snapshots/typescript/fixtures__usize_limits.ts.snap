@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Option, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/usize_limits.rs", 10, 27);
-const panicSite1 = Location.at("fixtures/src/usize_limits.rs", 22, 26);
-const panicSite2 = Location.at("fixtures/src/usize_limits.rs", 25, 29);
-const panicSite3 = Location.at("fixtures/src/usize_limits.rs", 25, 20);
+const panicSite0 = Location.at("tooling/fixtures/src/usize_limits.rs", 10, 27);
+const panicSite1 = Location.at("tooling/fixtures/src/usize_limits.rs", 22, 26);
+const panicSite2 = Location.at("tooling/fixtures/src/usize_limits.rs", 25, 29);
+const panicSite3 = Location.at("tooling/fixtures/src/usize_limits.rs", 25, 20);
 export function main(): undefined {
 	const below: number | bigint = 9007199254740990;
 	let v!: Arguments;

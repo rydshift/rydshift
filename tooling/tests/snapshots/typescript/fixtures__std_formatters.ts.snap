@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I64, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, err, panicLiteral, Option, Result, ref, FmtError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Alignment } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_formatters.rs", 60, 33);
-const panicSite1 = Location.at("fixtures/src/std_formatters.rs", 61, 25);
-const panicSite2 = Location.at("fixtures/src/std_formatters.rs", 62, 26);
-const panicSite3 = Location.at("fixtures/src/std_formatters.rs", 63, 29);
+const panicSite0 = Location.at("tooling/fixtures/src/std_formatters.rs", 60, 33);
+const panicSite1 = Location.at("tooling/fixtures/src/std_formatters.rs", 61, 25);
+const panicSite2 = Location.at("tooling/fixtures/src/std_formatters.rs", 62, 26);
+const panicSite3 = Location.at("tooling/fixtures/src/std_formatters.rs", 63, 29);
 type Flags = {};
 export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
 	const s2: Formatter = formatter;

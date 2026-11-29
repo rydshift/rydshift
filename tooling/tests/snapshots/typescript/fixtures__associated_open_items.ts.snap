@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, some, unwrapSome, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter, MapIter, RevIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_open_items.rs", 135, 35);
-const panicSite1 = Location.at("fixtures/src/associated_open_items.rs", 136, 53);
-const panicSite2 = Location.at("fixtures/src/associated_open_items.rs", 139, 10);
-const panicSite3 = Location.at("fixtures/src/associated_open_items.rs", 141, 58);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_open_items.rs", 135, 35);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_open_items.rs", 136, 53);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_open_items.rs", 139, 10);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_open_items.rs", 141, 58);
 const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3334, 46);
-const panicSite4 = Location.at("fixtures/src/associated_open_items.rs", 156, 10);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_open_items.rs", 156, 10);
 type Line<V> = {
 	value: V;
 	number_: number | bigint;

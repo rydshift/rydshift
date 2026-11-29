@@ -129,7 +129,7 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                return crate.iterator_clones.Loud(try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (19 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.iterator_clones.Loud(try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (19 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -194,7 +194,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.iterator_clones.Countdown) throws(RydshiftMirror.Panic) -> crate.iterator_clones.Countdown {
-                return crate.iterator_clones.Countdown(left: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.left, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (30 as Swift.UInt32), column: (10 as Swift.UInt32))), name: try RydshiftMirror.Copied<RydshiftMirror.Str>.clone(this.name, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (30 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.iterator_clones.Countdown(left: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.left, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (30 as Swift.UInt32), column: (10 as Swift.UInt32))), name: try RydshiftMirror.Copied<RydshiftMirror.Str>.clone(this.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (30 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -254,13 +254,13 @@ extension crate {
         public static func halves<I, Witness1: RydshiftMirror.IteratorWitness, Witness2: RydshiftMirror.CloneWitness, DropI: RydshiftMirror.DropGlue>(_ iterator: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) where Witness1.Value == I, Witness1.Item == Swift.Int32, Witness2.Value == I, DropI.Value == I {
             var live_iterator: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let copy: I = try Witness2.clone(iterator, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (51 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                let copy: I = try Witness2.clone(iterator, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (51 as Swift.UInt32), column: (25 as Swift.UInt32)))
                 var live_copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let provided: RydshiftMirror.Vec<Swift.Int32>
                     if Witness1.owns(.collect) {
                         live_iterator = false
-                        provided = try Witness1.collect(iterator, RydshiftMirror.Vec<Swift.Int32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_clones._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (52 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                        provided = try Witness1.collect(iterator, RydshiftMirror.Vec<Swift.Int32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_clones._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (52 as Swift.UInt32), column: (15 as Swift.UInt32)))
                     } else {
                         live_iterator = false
                         let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
@@ -272,7 +272,7 @@ extension crate {
                     let provided_1: RydshiftMirror.Vec<Swift.Int32>
                     if Witness1.owns(.collect) {
                         live_copy = false
-                        provided_1 = try Witness1.collect(copy, RydshiftMirror.Vec<Swift.Int32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_clones._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (52 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                        provided_1 = try Witness1.collect(copy, RydshiftMirror.Vec<Swift.Int32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_clones._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (52 as Swift.UInt32), column: (31 as Swift.UInt32)))
                     } else {
                         live_copy = false
                         let called_closure_1: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
@@ -324,7 +324,7 @@ extension crate {
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("map "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value_1)
                 }
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (61 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (61 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             let operand_1: Swift.Optional<RydshiftMirror.Iter<Swift.Int32>> = .`some`(try RydshiftMirror.Elements(values[...], .coercible).map(called_closure_0).cycle(RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>>>.self))
             let doubled: RydshiftMirror.Vec<Swift.Int32> = try operand_1!.take((5 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
@@ -344,8 +344,8 @@ extension crate {
             func make(_ taken: Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32, Swift.Int32> {
                 var count_1: Swift.Int32 = taken
                 let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_5: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    count_1 = try RydshiftMirror.Integer<Swift.Int32>.add(count_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (70 as Swift.UInt32), column: (13 as Swift.UInt32)))
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(value_5, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (71 as Swift.UInt32), column: (13 as Swift.UInt32))), count_1, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (71 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    count_1 = try RydshiftMirror.Integer<Swift.Int32>.add(count_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (70 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(value_5, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (71 as Swift.UInt32), column: (13 as Swift.UInt32))), count_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (71 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32, Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32, Swift.Int32> in
                     let cloned: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(count_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
@@ -462,17 +462,17 @@ extension crate {
         public static func clones() throws(RydshiftMirror.Panic) -> () {
             let values: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32), (6 as Swift.Int32)]
             let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (100 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (100 as Swift.UInt32), column: (22 as Swift.UInt32)))
             }
             let operand: Swift.Optional<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>> = .`some`(RydshiftMirror.Elements(values[...], .coercible).map(called_closure_0))
             let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return (try RydshiftMirror.Integer<Swift.Int32>.rem(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (101 as Swift.UInt32), column: (25 as Swift.UInt32)))) == (0 as Swift.Int32)
+                return (try RydshiftMirror.Integer<Swift.Int32>.rem(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (101 as Swift.UInt32), column: (25 as Swift.UInt32)))) == (0 as Swift.Int32)
             }
             let iterator: RydshiftMirror.FilterIter<Swift.Int32> = operand!.filter(called_closure_1)
             var live_iterator: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 _ = try iterator.next()
-                let copy: RydshiftMirror.FilterIter<Swift.Int32> = try RydshiftMirror.FilterIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>>>>.clone(iterator, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (103 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                let copy: RydshiftMirror.FilterIter<Swift.Int32> = try RydshiftMirror.FilterIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>>>>.clone(iterator, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (103 as Swift.UInt32), column: (25 as Swift.UInt32)))
                 var live_copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -509,7 +509,7 @@ extension crate {
                             let temporary_2: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = try crate.iterator_clones.halves(operand_3!.map({ (parameter: (Swift.UInt, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                 let index: Swift.UInt = parameter.0
                                 let value_8: Swift.Int32 = parameter.1
-                                return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(Swift.Int32(truncatingIfNeeded: index), (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (113 as Swift.UInt32), column: (48 as Swift.UInt32))), value_8, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (113 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                                return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(Swift.Int32(truncatingIfNeeded: index), (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (113 as Swift.UInt32), column: (48 as Swift.UInt32))), value_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (113 as Swift.UInt32), column: (48 as Swift.UInt32)))
                             }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.MapIter<(Swift.UInt, Swift.Int32), Swift.Int32>>.self, RydshiftMirror.MapIter<(Swift.UInt, Swift.Int32), Swift.Int32>.Clone<RydshiftMirror.IterClone<(Swift.UInt, Swift.Int32), RydshiftMirror.StepByIter<(Swift.UInt, Swift.Int32)>.Clone<RydshiftMirror.IterClone<(Swift.UInt, Swift.Int32), RydshiftMirror.SkipIter<(Swift.UInt, Swift.Int32)>.Clone<RydshiftMirror.IterClone<(Swift.UInt, Swift.Int32), RydshiftMirror.EnumerateIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>>>>>>>>.self, crate.iterator_clones.drop_glue_0.self)
                             let args_2: RydshiftMirror.Tuple1<(RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>)> = RydshiftMirror.Tuple1(temporary_2)
                             let value_9: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = args_2._0
@@ -532,7 +532,7 @@ extension crate {
                                 let temporary_3: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = try crate.iterator_clones.halves(operand_7!.map({ (parameter_1: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                     let left: Swift.Int32 = parameter_1.0
                                     let right: Swift.Int32 = parameter_1.1
-                                    return try RydshiftMirror.Integer<Swift.Int32>.mul(left, right, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (117 as Swift.UInt32), column: (56 as Swift.UInt32)))
+                                    return try RydshiftMirror.Integer<Swift.Int32>.mul(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (117 as Swift.UInt32), column: (56 as Swift.UInt32)))
                                 }), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.MapIter<(Swift.Int32, Swift.Int32), Swift.Int32>>.self, RydshiftMirror.MapIter<(Swift.Int32, Swift.Int32), Swift.Int32>.Clone<RydshiftMirror.IterClone<(Swift.Int32, Swift.Int32), RydshiftMirror.TakeIter<(Swift.Int32, Swift.Int32)>.Clone<RydshiftMirror.IterClone<(Swift.Int32, Swift.Int32), RydshiftMirror.ZipIter<Swift.Int32, Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>, RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.RevIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>>>>>>>>.self, crate.iterator_clones.drop_glue_1.self)
                                 let args_4: RydshiftMirror.Tuple1<(RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>)> = RydshiftMirror.Tuple1(temporary_3)
                                 let value_11: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = args_4._0
@@ -566,7 +566,7 @@ extension crate {
                                 var live_peekable: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
                                     _ = try peekable.peek()
-                                    let copy_1: RydshiftMirror.Peekable<Swift.Int32> = try RydshiftMirror.Peekable<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.CopiedIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>>>, RydshiftMirror.Integer<Swift.Int32>.Clone>.clone(peekable, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (125 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                                    let copy_1: RydshiftMirror.Peekable<Swift.Int32> = try RydshiftMirror.Peekable<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.CopiedIter<Swift.Int32>.Clone<RydshiftMirror.IterClone<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>.Clone>>>, RydshiftMirror.Integer<Swift.Int32>.Clone>.clone(peekable, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (125 as Swift.UInt32), column: (25 as Swift.UInt32)))
                                     var live_copy_1: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
                                         do {
@@ -594,7 +594,7 @@ extension crate {
                                         let called_closure_9: (RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> = { (inner: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
                                             return inner.intoIter(.positional)
                                         }
-                                        let flat: RydshiftMirror.Iter<Swift.Int32> = (try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(nested, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (132 as Swift.UInt32), column: (27 as Swift.UInt32)))).intoIter(.sequential).flatten(called_closure_9, RydshiftMirror.Holds.many, keeps: true)
+                                        let flat: RydshiftMirror.Iter<Swift.Int32> = (try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(nested, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (132 as Swift.UInt32), column: (27 as Swift.UInt32)))).intoIter(.sequential).flatten(called_closure_9, RydshiftMirror.Holds.many, keeps: true)
                                         var live_flat: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
                                             _ = try flat.next()
@@ -639,7 +639,7 @@ extension crate {
                                                     do {
                                                         let value_24 = value_23
                                                         let value_25 = total
-                                                        value_25.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_25.value, value_24, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (140 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                                        value_25.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_25.value, value_24, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (140 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                                     }
                                                     return Swift.Optional<Swift.Int32>.`some`(total.value)
                                                 }
@@ -719,7 +719,7 @@ extension crate {
                                                                 try RydshiftMirror.Io.print(value_35)
                                                             }
                                                             let called_closure_21: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> = { (value_37: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
-                                                                return (value_37 < (50 as Swift.Int32)).thenSome(try RydshiftMirror.Integer<Swift.Int32>.mul(value_37, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (160 as Swift.UInt32), column: (89 as Swift.UInt32))))
+                                                                return (value_37 < (50 as Swift.Int32)).thenSome(try RydshiftMirror.Integer<Swift.Int32>.mul(value_37, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (160 as Swift.UInt32), column: (89 as Swift.UInt32))))
                                                             }
                                                             let successors: RydshiftMirror.Iter<Swift.Int32> = RydshiftMirror.Successors<Swift.Int32>(Swift.Optional<Swift.Int32>.`some`((1 as Swift.Int32)), called_closure_21)
                                                             var live_successors: Swift.Bool = true
@@ -957,7 +957,7 @@ extension crate {
             let text: RydshiftMirror.Str = RydshiftMirror.Str("h\u{e9}llo w\u{f6}rld")
             let characters: RydshiftMirror.Chars = RydshiftMirror.Chars(text)
             _ = try characters.next()
-            let copy: RydshiftMirror.Chars = try RydshiftMirror.Chars.Clone.clone(characters, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (173 as Swift.UInt32), column: (27 as Swift.UInt32)))
+            let copy: RydshiftMirror.Chars = try RydshiftMirror.Chars.Clone.clone(characters, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (173 as Swift.UInt32), column: (27 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let temporary: RydshiftMirror.RustString = try characters.collectString()
@@ -981,7 +981,7 @@ extension crate {
             _ = try indices.nextBack()
             do {
                 var value_5: RydshiftMirror.Arguments
-                let args_2: RydshiftMirror.Tuple1<Swift.Optional<(Swift.UInt, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(try (try RydshiftMirror.CharIndices.Clone.clone(indices, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (181 as Swift.UInt32), column: (30 as Swift.UInt32)))).last())
+                let args_2: RydshiftMirror.Tuple1<Swift.Optional<(Swift.UInt, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(try (try RydshiftMirror.CharIndices.Clone.clone(indices, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (181 as Swift.UInt32), column: (30 as Swift.UInt32)))).last())
                 let value_6: Swift.Optional<(Swift.UInt, Swift.Unicode.Scalar)> = args_2._0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<(Swift.UInt, Swift.Unicode.Scalar)>.Debug<RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Char.Debug>>.fmt(value_6, formatter_2)
@@ -994,7 +994,7 @@ extension crate {
             _ = try words.next()
             do {
                 var value_7: RydshiftMirror.Arguments
-                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.Str> = try (try RydshiftMirror.IterClone<RydshiftMirror.Str, RydshiftMirror.StrSplit.Clone>.clone(words, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (186 as Swift.UInt32), column: (15 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                let temporary_2: RydshiftMirror.Vec<RydshiftMirror.Str> = try (try RydshiftMirror.IterClone<RydshiftMirror.Str, RydshiftMirror.StrSplit.Clone>.clone(words, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (186 as Swift.UInt32), column: (15 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let value_8: RydshiftMirror.Vec<RydshiftMirror.Str> = temporary_2
                 let temporary_3: RydshiftMirror.Vec<RydshiftMirror.Str> = try words.collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_4: (RydshiftMirror.Vec<RydshiftMirror.Str>, RydshiftMirror.Vec<RydshiftMirror.Str>) = (value_8, temporary_3)
@@ -1014,7 +1014,7 @@ extension crate {
             let lower: RydshiftMirror.Elements<Swift.Unicode.Scalar> = RydshiftMirror.Char.toLowercase(("\u{130}" as Swift.Unicode.Scalar))
             do {
                 var value_12: RydshiftMirror.Arguments
-                let args_6: (Swift.UInt, Swift.UInt) = (try (try RydshiftMirror.Elements<Swift.Unicode.Scalar>.Clone.clone(lower, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (190 as Swift.UInt32), column: (29 as Swift.UInt32)))).count(), try lower.count())
+                let args_6: (Swift.UInt, Swift.UInt) = (try (try RydshiftMirror.Elements<Swift.Unicode.Scalar>.Clone.clone(lower, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (190 as Swift.UInt32), column: (29 as Swift.UInt32)))).count(), try lower.count())
                 let value_13: Swift.UInt = args_6.0
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_13, formatter_5)
@@ -1035,7 +1035,7 @@ extension crate {
             _ = try range.next()
             do {
                 var value_18: RydshiftMirror.Arguments
-                let temporary_4: RydshiftMirror.Vec<(Swift.UInt32, RydshiftMirror.Str)> = try (try RydshiftMirror.IterClone<(Swift.UInt32, RydshiftMirror.Str), RydshiftMirror.Listed<(Swift.UInt32, RydshiftMirror.Str)>.Clone>.clone(range, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (196 as Swift.UInt32), column: (15 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                let temporary_4: RydshiftMirror.Vec<(Swift.UInt32, RydshiftMirror.Str)> = try (try RydshiftMirror.IterClone<(Swift.UInt32, RydshiftMirror.Str), RydshiftMirror.Listed<(Swift.UInt32, RydshiftMirror.Str)>.Clone>.clone(range, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (196 as Swift.UInt32), column: (15 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let value_19: RydshiftMirror.Vec<(Swift.UInt32, RydshiftMirror.Str)> = temporary_4
                 let temporary_5: RydshiftMirror.Vec<(Swift.UInt32, RydshiftMirror.Str)> = try range.collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_8: (RydshiftMirror.Vec<(Swift.UInt32, RydshiftMirror.Str)>, RydshiftMirror.Vec<(Swift.UInt32, RydshiftMirror.Str)>) = (value_19, temporary_5)
@@ -1058,10 +1058,10 @@ extension crate {
             let hashed: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([((1 as Swift.UInt32), (10 as Swift.UInt32))], .positional), called_closure_9, RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 var value_23: RydshiftMirror.Arguments
-                let value_25 = (try RydshiftMirror.IterClone<(Swift.UInt32, Swift.UInt32), RydshiftMirror.Listed<(Swift.UInt32, Swift.UInt32)>.Clone>.clone(hashed.iter(), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (204 as Swift.UInt32), column: (14 as Swift.UInt32)))).map({ (parameter: (Swift.UInt32, Swift.UInt32)) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                let value_25 = (try RydshiftMirror.IterClone<(Swift.UInt32, Swift.UInt32), RydshiftMirror.Listed<(Swift.UInt32, Swift.UInt32)>.Clone>.clone(hashed.iter(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (204 as Swift.UInt32), column: (14 as Swift.UInt32)))).map({ (parameter: (Swift.UInt32, Swift.UInt32)) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     let key: Swift.UInt32 = parameter.0
                     let value_24: Swift.UInt32 = parameter.1
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(key, value_24, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (205 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt32>.add(key, value_24, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (205 as Swift.UInt32), column: (33 as Swift.UInt32)))
                 })
                 let called_closure_10: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     return try value_25.accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
@@ -1082,12 +1082,12 @@ extension crate {
             let iterator: RydshiftMirror.Iter<crate.iterator_clones.Point> = points.intoIter()
             var live_iterator: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let first: RydshiftMirror.Vec<crate.iterator_clones.Point> = try (try RydshiftMirror.IterClone<crate.iterator_clones.Point, RydshiftMirror.Elements<crate.iterator_clones.Point>.VecDequeCloneEach<crate.iterator_clones.impl2>>.clone(iterator, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (210 as Swift.UInt32), column: (42 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let first: RydshiftMirror.Vec<crate.iterator_clones.Point> = try (try RydshiftMirror.IterClone<crate.iterator_clones.Point, RydshiftMirror.Elements<crate.iterator_clones.Point>.VecDequeCloneEach<crate.iterator_clones.impl2>>.clone(iterator, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (210 as Swift.UInt32), column: (42 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 live_iterator = false
                 let second: RydshiftMirror.Vec<crate.iterator_clones.Point> = try iterator.collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 do {
                     let value_27 = first
-                    let value_28 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_27.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (212 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    let value_28 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_27.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (212 as Swift.UInt32), column: (10 as Swift.UInt32)))
                     let called_closure_13: () -> crate.iterator_clones.Point = { () -> crate.iterator_clones.Point in
                         return value_27.elements[value_28]
                     }
@@ -1119,7 +1119,7 @@ extension crate {
                 let owned: RydshiftMirror.Elements<crate.iterator_clones.Loud> = RydshiftMirror.Vec<crate.iterator_clones.Loud>(elements: [crate.iterator_clones.Loud((7 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).dropping(called_closure_17)
                 var live_owned: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let copy_1: RydshiftMirror.Elements<crate.iterator_clones.Loud> = try RydshiftMirror.Elements<crate.iterator_clones.Loud>.VecCloneEach<crate.iterator_clones.impl7>.clone(owned, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (215 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                    let copy_1: RydshiftMirror.Elements<crate.iterator_clones.Loud> = try RydshiftMirror.Elements<crate.iterator_clones.Loud>.VecCloneEach<crate.iterator_clones.impl7>.clone(owned, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (215 as Swift.UInt32), column: (22 as Swift.UInt32)))
                     var live_copy_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("cloned owned\n")))
@@ -1182,7 +1182,7 @@ extension crate {
             let copied: RydshiftMirror.Vec<crate.iterator_clones.Point> = try operand!.take(points.len).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = copied
-                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (225 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (225 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_0: () -> crate.iterator_clones.Point = { () -> crate.iterator_clones.Point in
                     return value.elements[value_1]
                 }
@@ -1345,7 +1345,7 @@ extension crate {
                             }
                             let operand_5: Swift.Optional<Swift.Optional<crate.iterator_clones.Loud>> = .`some`(Swift.Optional<crate.iterator_clones.Loud>.`some`(crate.iterator_clones.Loud((1 as Swift.UInt32))))
                             let called_closure_17: (crate.iterator_clones.Loud) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_clones.Loud> = { (loud: crate.iterator_clones.Loud) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_clones.Loud> in
-                                return Swift.Optional<crate.iterator_clones.Loud>.`some`(crate.iterator_clones.Loud(try RydshiftMirror.Integer<Swift.UInt32>.add(loud._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (257 as Swift.UInt32), column: (77 as Swift.UInt32)))))
+                                return Swift.Optional<crate.iterator_clones.Loud>.`some`(crate.iterator_clones.Loud(try RydshiftMirror.Integer<Swift.UInt32>.add(loud._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (257 as Swift.UInt32), column: (77 as Swift.UInt32)))))
                             }
                             let called_closure_18: (crate.iterator_clones.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_clones.Loud) throws(RydshiftMirror.Panic) -> () in
                                 try crate.iterator_clones.Loud._drop(dropped)
@@ -1464,7 +1464,7 @@ extension crate {
                 _ = try owned_result.next()
                 do {
                     var value: RydshiftMirror.Arguments
-                    let temporary: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.OptionCloneEach<RydshiftMirror.Integer<Swift.UInt8>.Clone>>.clone(owned_result, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (271 as Swift.UInt32), column: (22 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
+                    let temporary: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.OptionCloneEach<RydshiftMirror.Integer<Swift.UInt8>.Clone>>.clone(owned_result, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (271 as Swift.UInt32), column: (22 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary)
                     let value_1: RydshiftMirror.Vec<Swift.UInt8> = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1477,7 +1477,7 @@ extension crate {
                 let result: RydshiftMirror.RustResult<Swift.UInt8, ()> = RydshiftMirror.RustResult<Swift.UInt8, ()>.ok((4 as Swift.UInt8))
                 do {
                     var value_2: RydshiftMirror.Arguments
-                    let args_2: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.Clone>.clone(RydshiftMirror.Elements(optional: result.ok()), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (274 as Swift.UInt32), column: (52 as Swift.UInt32)))).next())
+                    let args_2: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>.Clone>.clone(RydshiftMirror.Elements(optional: result.ok()), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (274 as Swift.UInt32), column: (52 as Swift.UInt32)))).next())
                     let value_3: Swift.Optional<Swift.UInt8> = args_2._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_3, formatter_1)
@@ -1487,13 +1487,13 @@ extension crate {
                     try RydshiftMirror.Io.print(value_2)
                 }
                 let values: Swift.Array<Swift.Int32> = [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32), (5 as Swift.Int32)]
-                let chunks: RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>> = try RydshiftMirror.Slices<Swift.Int32>.chunksExact(values[...], (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (277 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                let chunks: RydshiftMirror.Iter<Swift.ArraySlice<Swift.Int32>> = try RydshiftMirror.Slices<Swift.Int32>.chunksExact(values[...], (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (277 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 var live_chunks: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     _ = try chunks.next()
                     do {
                         var value_4: RydshiftMirror.Arguments
-                        let temporary_1: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = try (try RydshiftMirror.IterClone<Swift.ArraySlice<Swift.Int32>, RydshiftMirror.ChunksExact<Swift.Int32>.Clone>.clone(chunks, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (279 as Swift.UInt32), column: (36 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                        let temporary_1: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = try (try RydshiftMirror.IterClone<Swift.ArraySlice<Swift.Int32>, RydshiftMirror.ChunksExact<Swift.Int32>.Clone>.clone(chunks, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (279 as Swift.UInt32), column: (36 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                         let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>>> = RydshiftMirror.Tuple1(temporary_1)
                         let value_5: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = args_4._0
                         let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1512,7 +1512,7 @@ extension crate {
                         _ = try pieces.next()
                         do {
                             var value_6: RydshiftMirror.Arguments
-                            let temporary_2: RydshiftMirror.Vec<(Swift.UInt, RydshiftMirror.Str)> = try (try RydshiftMirror.IterClone<(Swift.UInt, RydshiftMirror.Str), RydshiftMirror.StrMatchIndices.Clone>.clone(pieces, at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (282 as Swift.UInt32), column: (37 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+                            let temporary_2: RydshiftMirror.Vec<(Swift.UInt, RydshiftMirror.Str)> = try (try RydshiftMirror.IterClone<(Swift.UInt, RydshiftMirror.Str), RydshiftMirror.StrMatchIndices.Clone>.clone(pieces, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (282 as Swift.UInt32), column: (37 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                             let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(Swift.UInt, RydshiftMirror.Str)>> = RydshiftMirror.Tuple1(temporary_2)
                             let value_7: RydshiftMirror.Vec<(Swift.UInt, RydshiftMirror.Str)> = args_6._0
                             let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1553,31 +1553,31 @@ extension crate {
                         }
                         do {
                             let value_12 = shown
-                            try value_12(RydshiftMirror.Str("difference"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.FilterIter<Swift.UInt8>.Clone<RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Listed<Swift.UInt8>.Clone>>>.clone(left_hash.difference(right_hash), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (293 as Swift.UInt32), column: (43 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+                            try value_12(RydshiftMirror.Str("difference"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.FilterIter<Swift.UInt8>.Clone<RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Listed<Swift.UInt8>.Clone>>>.clone(left_hash.difference(right_hash), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (293 as Swift.UInt32), column: (43 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                         }
                         do {
                             let value_13 = shown
-                            try value_13(RydshiftMirror.Str("intersection"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.FilterIter<Swift.UInt8>.Clone<RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Listed<Swift.UInt8>.Clone>>>.clone(left_hash.intersection(right_hash), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (299 as Swift.UInt32), column: (14 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+                            try value_13(RydshiftMirror.Str("intersection"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.FilterIter<Swift.UInt8>.Clone<RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.Listed<Swift.UInt8>.Clone>>>.clone(left_hash.intersection(right_hash), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (299 as Swift.UInt32), column: (14 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                         }
                         do {
                             let value_14 = shown
-                            try value_14(RydshiftMirror.Str("union"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.ChainIter<Swift.UInt8>.Clone<RydshiftMirror.HashSetPartClone<Swift.UInt8>, RydshiftMirror.HashSetPartClone<Swift.UInt8>>>.clone(left_hash.union(right_hash), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (305 as Swift.UInt32), column: (38 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+                            try value_14(RydshiftMirror.Str("union"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.ChainIter<Swift.UInt8>.Clone<RydshiftMirror.HashSetPartClone<Swift.UInt8>, RydshiftMirror.HashSetPartClone<Swift.UInt8>>>.clone(left_hash.union(right_hash), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (305 as Swift.UInt32), column: (38 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                         }
                         do {
                             let value_15 = shown
-                            try value_15(RydshiftMirror.Str("symmetric"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.ChainIter<Swift.UInt8>.Clone<RydshiftMirror.HashSetPartClone<Swift.UInt8>, RydshiftMirror.HashSetPartClone<Swift.UInt8>>>.clone(left_hash.symmetricDifference(right_hash), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (311 as Swift.UInt32), column: (14 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+                            try value_15(RydshiftMirror.Str("symmetric"), try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.ChainIter<Swift.UInt8>.Clone<RydshiftMirror.HashSetPartClone<Swift.UInt8>, RydshiftMirror.HashSetPartClone<Swift.UInt8>>>.clone(left_hash.symmetricDifference(right_hash), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (311 as Swift.UInt32), column: (14 as Swift.UInt32)))).copied().collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                         }
                         let left_tree: RydshiftMirror.BTreeSet<Swift.UInt8> = try RydshiftMirror.BTreeSet<Swift.UInt8>.gathered(RydshiftMirror.Elements([(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)], .positional), RydshiftMirror.Integer<Swift.UInt8>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.self, RydshiftMirror.SortLayout(size: (1 as Swift.Int), copy: true, freeze: true))
                         let right_tree: RydshiftMirror.BTreeSet<Swift.UInt8> = try RydshiftMirror.BTreeSet<Swift.UInt8>.gathered(RydshiftMirror.Elements([(2 as Swift.UInt8), (3 as Swift.UInt8), (4 as Swift.UInt8)], .positional), RydshiftMirror.Integer<Swift.UInt8>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.self, RydshiftMirror.SortLayout(size: (1 as Swift.Int), copy: true, freeze: true))
                         do {
                             var value_16: RydshiftMirror.Arguments
-                            let temporary_3: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetDifference<Swift.UInt8>.Clone>.clone(try left_tree.difference(right_tree), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (322 as Swift.UInt32), column: (14 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                            let temporary_3: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetDifference<Swift.UInt8>.Clone>.clone(try left_tree.difference(right_tree), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (322 as Swift.UInt32), column: (14 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                             let value_17: RydshiftMirror.Vec<Swift.UInt8> = temporary_3
-                            let temporary_4: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetIntersection<Swift.UInt8>.Clone>.clone(try left_tree.intersection(right_tree), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (326 as Swift.UInt32), column: (14 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                            let temporary_4: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetIntersection<Swift.UInt8>.Clone>.clone(try left_tree.intersection(right_tree), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (326 as Swift.UInt32), column: (14 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                             let value_18: RydshiftMirror.Vec<Swift.UInt8> = temporary_4
-                            let temporary_5: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetUnion<Swift.UInt8>.Clone>.clone(left_tree.union(right_tree), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (328 as Swift.UInt32), column: (38 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                            let temporary_5: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetUnion<Swift.UInt8>.Clone>.clone(left_tree.union(right_tree), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (328 as Swift.UInt32), column: (38 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                             let value_19: RydshiftMirror.Vec<Swift.UInt8> = temporary_5
-                            let temporary_6: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetSymmetricDifference<Swift.UInt8>.Clone>.clone(left_tree.symmetricDifference(right_tree), at: RydshiftMirror.Location(file: "fixtures/src/iterator_clones.rs", line: (331 as Swift.UInt32), column: (14 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                            let temporary_6: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.IterClone<Swift.UInt8, RydshiftMirror.SetSymmetricDifference<Swift.UInt8>.Clone>.clone(left_tree.symmetricDifference(right_tree), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_clones.rs", line: (331 as Swift.UInt32), column: (14 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                             let args_10: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>) = (value_17, value_18, value_19, temporary_6)
                             let value_20: RydshiftMirror.Vec<Swift.UInt8> = args_10.0
                             let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

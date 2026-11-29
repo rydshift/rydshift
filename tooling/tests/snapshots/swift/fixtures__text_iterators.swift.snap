@@ -255,7 +255,7 @@ extension crate {
                     do {
                         var value_20: RydshiftMirror.Arguments
                         let value_22: Swift.Optional<Swift.Unicode.Scalar> = try stepped.next()
-                        let value_21 = try RydshiftMirror.StrEscape.Clone.clone(stepped, at: RydshiftMirror.Location(file: "fixtures/src/text_iterators.rs", line: (47 as Swift.UInt32), column: (51 as Swift.UInt32)))
+                        let value_21 = try RydshiftMirror.StrEscape.Clone.clone(stepped, at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_iterators.rs", line: (47 as Swift.UInt32), column: (51 as Swift.UInt32)))
                         let called_closure_10: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
                             return try value_21.count()
                         }
@@ -429,8 +429,8 @@ extension crate {
         public static func made() throws(RydshiftMirror.Panic) -> () {
             var calls: Swift.UInt32 = (0 as Swift.UInt32)
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                calls = try RydshiftMirror.Integer<Swift.UInt32>.add(calls, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/text_iterators.rs", line: (72 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(calls, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/text_iterators.rs", line: (73 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                calls = try RydshiftMirror.Integer<Swift.UInt32>.add(calls, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_iterators.rs", line: (72 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(calls, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_iterators.rs", line: (73 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
             let once: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.OnceWith<Swift.UInt32>(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
@@ -451,7 +451,7 @@ extension crate {
             }
             var next: Swift.UInt32 = (1 as Swift.UInt32)
             let called_closure_3: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                next = try RydshiftMirror.Integer<Swift.UInt32>.mul(next, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/text_iterators.rs", line: (79 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                next = try RydshiftMirror.Integer<Swift.UInt32>.mul(next, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_iterators.rs", line: (79 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return next
             }
             let operand: Swift.Optional<RydshiftMirror.Iter<Swift.UInt32>> = .`some`(RydshiftMirror.RepeatWith<Swift.UInt32>(called_closure_3))
@@ -475,7 +475,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value_6: RydshiftMirror.Arguments
-                    let operand_1: Swift.Optional<RydshiftMirror.Iter<Swift.Unicode.Scalar>> = .`some`(try RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.RepeatWith<Swift.Unicode.Scalar>.Clone>.clone(source, at: RydshiftMirror.Location(file: "fixtures/src/text_iterators.rs", line: (86 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                    let operand_1: Swift.Optional<RydshiftMirror.Iter<Swift.Unicode.Scalar>> = .`some`(try RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.RepeatWith<Swift.Unicode.Scalar>.Clone>.clone(source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_iterators.rs", line: (86 as Swift.UInt32), column: (29 as Swift.UInt32))))
                     let temporary: RydshiftMirror.RustString = try operand_1!.take((2 as Swift.UInt)).collectString()
                     let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                     let value_7: RydshiftMirror.RustString = args_4._0

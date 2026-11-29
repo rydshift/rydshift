@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Bool, Str, Fmt, print, Option, Discriminant, HashMap, HashSet, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/hash_key_comparisons.rs", 41, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/hash_key_comparisons.rs", 41, 5);
 type Key = {
 	value: number;
 	label: string;

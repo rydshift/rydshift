@@ -14,7 +14,7 @@ extension crate {
                         return .err(value.errValue)
                     }
                     let value_1 = value.okValue
-                    sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_1, at: RydshiftMirror.Location(file: "fixtures/src/bin/binary_result_question_mark.rs", line: (9 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bin/binary_result_question_mark.rs", line: (9 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
             }
             return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(sum)

@@ -21,7 +21,7 @@ extension crate {
             let original: RydshiftMirror.Rc<Swift.UInt32> = RydshiftMirror.Rc<Swift.UInt32>((9 as Swift.UInt32))
             var live_original: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let value: RydshiftMirror.Box<RydshiftMirror.Rc<Swift.UInt32>> = RydshiftMirror.Box<RydshiftMirror.Rc<Swift.UInt32>>(try RydshiftMirror.Rc<Swift.UInt32>.Clone.clone(original, at: RydshiftMirror.Location(file: "fixtures/src/owned_dyn_debug.rs", line: (10 as Swift.UInt32), column: (51 as Swift.UInt32))))
+                let value: RydshiftMirror.Box<RydshiftMirror.Rc<Swift.UInt32>> = RydshiftMirror.Box<RydshiftMirror.Rc<Swift.UInt32>>(try RydshiftMirror.Rc<Swift.UInt32>.Clone.clone(original, at: RydshiftMirror.Location(file: "tooling/fixtures/src/owned_dyn_debug.rs", line: (10 as Swift.UInt32), column: (51 as Swift.UInt32))))
                 let value_1 = { () throws(RydshiftMirror.Panic) -> () in
                     try value.value.release()
                 }
@@ -80,7 +80,7 @@ extension crate {
                             }
                             return RydshiftMirror.DynDebug(called_closure_0, value_9, crate.owned_dyn_debug._Layout1.rust)
                         }
-                        let counted: RydshiftMirror.Rc<RydshiftMirror.DynDebug> = (try RydshiftMirror.Rc<Swift.UInt32>.Clone.clone(counted_source, at: RydshiftMirror.Location(file: "fixtures/src/owned_dyn_debug.rs", line: (17 as Swift.UInt32), column: (49 as Swift.UInt32)))).unsized(called_closure_4)
+                        let counted: RydshiftMirror.Rc<RydshiftMirror.DynDebug> = (try RydshiftMirror.Rc<Swift.UInt32>.Clone.clone(counted_source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/owned_dyn_debug.rs", line: (17 as Swift.UInt32), column: (49 as Swift.UInt32)))).unsized(called_closure_4)
                         var live_counted: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
@@ -116,7 +116,7 @@ extension crate {
                             let fielded_source: RydshiftMirror.Rc<crate.owned_dyn_debug.Wrapped<Swift.UInt32>> = RydshiftMirror.Rc<crate.owned_dyn_debug.Wrapped<Swift.UInt32>>(crate.owned_dyn_debug.Wrapped<Swift.UInt32>((13 as Swift.UInt32)))
                             var live_fielded_source: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                let value_15: RydshiftMirror.Rc<crate.owned_dyn_debug.Wrapped<Swift.UInt32>> = try RydshiftMirror.Rc<crate.owned_dyn_debug.Wrapped<Swift.UInt32>>.Clone.clone(fielded_source, at: RydshiftMirror.Location(file: "fixtures/src/owned_dyn_debug.rs", line: (23 as Swift.UInt32), column: (58 as Swift.UInt32)))
+                                let value_15: RydshiftMirror.Rc<crate.owned_dyn_debug.Wrapped<Swift.UInt32>> = try RydshiftMirror.Rc<crate.owned_dyn_debug.Wrapped<Swift.UInt32>>.Clone.clone(fielded_source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/owned_dyn_debug.rs", line: (23 as Swift.UInt32), column: (58 as Swift.UInt32)))
                                 let called_closure_8: (RydshiftMirror.MutRef<crate.owned_dyn_debug.Wrapped<Swift.UInt32>>) -> crate.owned_dyn_debug.Wrapped<RydshiftMirror.DynDebug> = { (place_1: RydshiftMirror.MutRef<crate.owned_dyn_debug.Wrapped<Swift.UInt32>>) -> crate.owned_dyn_debug.Wrapped<RydshiftMirror.DynDebug> in
                                     let value_16 = { () throws(RydshiftMirror.Panic) -> () in
                                     }

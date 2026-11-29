@@ -713,7 +713,7 @@ extension crate {
             public typealias Bound1 = crate.associated_kept_destructors.impl2<V, Witness1, DropV>
 
             public static func noisy(_ this: crate.associated_kept_destructors.Bell<V>, _ count: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_kept_destructors.Noisy<RydshiftMirror.Vec<V>> {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_kept_destructors.rs", line: (73 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_kept_destructors.rs", line: (73 as Swift.UInt32), column: (31 as Swift.UInt32))))
                 let called_closure_0: (V) throws(RydshiftMirror.Panic) -> () = { (dropped: V) throws(RydshiftMirror.Panic) -> () in
                     try DropV.drop(dropped)
                 }
@@ -765,7 +765,7 @@ extension crate {
                     let called_closure_0: (RydshiftMirror.MutRef<crate.associated_kept_destructors.Signal<RydshiftMirror.Vec<V>>>) throws(RydshiftMirror.Panic) -> () = { (place: RydshiftMirror.MutRef<crate.associated_kept_destructors.Signal<RydshiftMirror.Vec<V>>>) throws(RydshiftMirror.Panic) -> () in
                         try crate.associated_kept_destructors.impl1<RydshiftMirror.Vec<V>, RydshiftMirror.Vec<V>.Debug<Witness1>>.drop(&place.value, crate.associated_kept_destructors.drop_glue_0<V, DropV>.self)
                     }
-                    return crate.associated_kept_destructors.Signal<RydshiftMirror.Vec<V>>.Loud(RydshiftMirror.Vec<V>(elements: [try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_kept_destructors.rs", line: (92 as Swift.UInt32), column: (38 as Swift.UInt32)))], growth: RydshiftMirror.VecGrowth(Layout0.self)), _destructor: called_closure_0)
+                    return crate.associated_kept_destructors.Signal<RydshiftMirror.Vec<V>>.Loud(RydshiftMirror.Vec<V>(elements: [try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_kept_destructors.rs", line: (92 as Swift.UInt32), column: (38 as Swift.UInt32)))], growth: RydshiftMirror.VecGrowth(Layout0.self)), _destructor: called_closure_0)
                 } else {
                     let called_closure_1: (RydshiftMirror.MutRef<crate.associated_kept_destructors.Signal<RydshiftMirror.Vec<V>>>) throws(RydshiftMirror.Panic) -> () = { (place: RydshiftMirror.MutRef<crate.associated_kept_destructors.Signal<RydshiftMirror.Vec<V>>>) throws(RydshiftMirror.Panic) -> () in
                         try crate.associated_kept_destructors.impl1<RydshiftMirror.Vec<V>, RydshiftMirror.Vec<V>.Debug<Witness1>>.drop(&place.value, crate.associated_kept_destructors.drop_glue_0<V, DropV>.self)

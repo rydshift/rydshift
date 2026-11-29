@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, RustString, Fmt, Closure, print, Island, Vec, panicArguments, unwinding, ref, deref, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/track_caller_closures.rs", 8, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 8, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("fixtures/src/track_caller_closures.rs", 12, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 12, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite2 = Location.at("fixtures/src/track_caller_closures.rs", 35, 5);
-const panicSite3 = Location.at("fixtures/src/track_caller_closures.rs", 37, 5);
-const panicSite4 = Location.at("fixtures/src/track_caller_closures.rs", 39, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 35, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 37, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 39, 5);
 function throughFn<F extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"]>(function_: F, drop0?: (value: F) => void): undefined {

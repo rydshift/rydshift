@@ -16,7 +16,7 @@ extension crate {
             }
             let value = try RydshiftMirror.Vec<Swift.Int32>.AsMutSlice.asMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
             do {
-                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/mutable_reference_views.rs", line: (10 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_reference_views.rs", line: (10 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 value[value_1] = (9 as Swift.Int32)
             }
             do {
@@ -45,7 +45,7 @@ extension crate {
                 held = written_2
             }
             let value_4 = try RydshiftMirror.LentThrough<Swift.Int32>.borrowMut(RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6))
-            value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_reference_views.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_reference_views.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_5: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(number)

@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, print, panicArguments, panicLiteral, unwinding, Result, ref, deref, Location, Future, Waker } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_async_entries.rs", 27, 9);
-const panicSite1 = Location.at("fixtures/src/program_async_entries.rs", 31, 13);
-const panicSite2 = Location.at("fixtures/src/program_async_entries.rs", 49, 5);
-const panicSite3 = Location.at("fixtures/src/program_async_entries.rs", 57, 29);
-const panicSite4 = Location.at("fixtures/src/program_async_entries.rs", 64, 32);
-const panicSite5 = Location.at("fixtures/src/program_async_entries.rs", 73, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/program_async_entries.rs", 27, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/program_async_entries.rs", 31, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/program_async_entries.rs", 49, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/program_async_entries.rs", 57, 29);
+const panicSite4 = Location.at("tooling/fixtures/src/program_async_entries.rs", 64, 32);
+const panicSite5 = Location.at("tooling/fixtures/src/program_async_entries.rs", 73, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

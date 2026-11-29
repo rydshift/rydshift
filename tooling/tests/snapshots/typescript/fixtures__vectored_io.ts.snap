@@ -4,18 +4,18 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, Island, Vec, ok, err, unwinding, Result, Unit, ref, cell, deref, RangeFull, Discriminant, VecDeque, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { IoError, ReadCursor, Arguments, Argument, Ref, SliceMut, Cursor, IoEmpty, IoChain } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/vectored_io.rs", 17, 9);
-const panicSite1 = Location.at("fixtures/src/vectored_io.rs", 19, 47);
-const panicSite2 = Location.at("fixtures/src/vectored_io.rs", 36, 15);
-const panicSite3 = Location.at("fixtures/src/vectored_io.rs", 36, 51);
-const panicSite4 = Location.at("fixtures/src/vectored_io.rs", 36, 25);
-const panicSite5 = Location.at("fixtures/src/vectored_io.rs", 58, 5);
-const panicSite6 = Location.at("fixtures/src/vectored_io.rs", 60, 5);
-const panicSite7 = Location.at("fixtures/src/vectored_io.rs", 131, 70);
-const panicSite8 = Location.at("fixtures/src/vectored_io.rs", 138, 30);
-const panicSite9 = Location.at("fixtures/src/vectored_io.rs", 138, 48);
-const panicSite10 = Location.at("fixtures/src/vectored_io.rs", 153, 48);
-const panicSite11 = Location.at("fixtures/src/vectored_io.rs", 168, 66);
+const panicSite0 = Location.at("tooling/fixtures/src/vectored_io.rs", 17, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/vectored_io.rs", 19, 47);
+const panicSite2 = Location.at("tooling/fixtures/src/vectored_io.rs", 36, 15);
+const panicSite3 = Location.at("tooling/fixtures/src/vectored_io.rs", 36, 51);
+const panicSite4 = Location.at("tooling/fixtures/src/vectored_io.rs", 36, 25);
+const panicSite5 = Location.at("tooling/fixtures/src/vectored_io.rs", 58, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/vectored_io.rs", 60, 5);
+const panicSite7 = Location.at("tooling/fixtures/src/vectored_io.rs", 131, 70);
+const panicSite8 = Location.at("tooling/fixtures/src/vectored_io.rs", 138, 30);
+const panicSite9 = Location.at("tooling/fixtures/src/vectored_io.rs", 138, 48);
+const panicSite10 = Location.at("tooling/fixtures/src/vectored_io.rs", 153, 48);
+const panicSite11 = Location.at("tooling/fixtures/src/vectored_io.rs", 168, 66);
 function dropGlue0(value: LineWriter<number[]>): void {
 	LineWriter.flushOnDrop(value);
 }

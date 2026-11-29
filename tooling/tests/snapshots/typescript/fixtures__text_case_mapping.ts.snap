@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, ToLowercase, ref, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/text_case_mapping.rs", 10, 36);
+const panicSite0 = Location.at("tooling/fixtures/src/text_case_mapping.rs", 10, 36);
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [RustString] = [RustString.toUppercase("straße")] satisfies [RustString];

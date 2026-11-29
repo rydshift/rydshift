@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, Fmt, print, LocalKey, Island, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/thread_locals.rs", 34, 28);
-const panicSite1 = Location.at("fixtures/src/thread_locals.rs", 39, 36);
-const panicSite2 = Location.at("fixtures/src/thread_locals.rs", 42, 21);
-const panicSite3 = Location.at("fixtures/src/thread_locals.rs", 43, 9);
-const panicSite4 = Location.at("fixtures/src/thread_locals.rs", 53, 23);
-const panicSite5 = Location.at("fixtures/src/thread_locals.rs", 54, 13);
-const panicSite6 = Location.at("fixtures/src/thread_locals.rs", 63, 34);
-const panicSite7 = Location.at("fixtures/src/thread_locals.rs", 70, 35);
+const panicSite0 = Location.at("tooling/fixtures/src/thread_locals.rs", 34, 28);
+const panicSite1 = Location.at("tooling/fixtures/src/thread_locals.rs", 39, 36);
+const panicSite2 = Location.at("tooling/fixtures/src/thread_locals.rs", 42, 21);
+const panicSite3 = Location.at("tooling/fixtures/src/thread_locals.rs", 43, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/thread_locals.rs", 53, 23);
+const panicSite5 = Location.at("tooling/fixtures/src/thread_locals.rs", 54, 13);
+const panicSite6 = Location.at("tooling/fixtures/src/thread_locals.rs", 63, 34);
+const panicSite7 = Location.at("tooling/fixtures/src/thread_locals.rs", 70, 35);
 var COUNTERCell: {
 	v: LocalKey<Cell<number>>;
 } | undefined;

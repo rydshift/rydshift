@@ -2,15 +2,15 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_translation.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/translation/src/bounds.rs", 23, 31);
-const panicSite1 = Location.at("fixtures/translation/src/bounds.rs", 71, 5);
+const panicSite0 = Location.at("tooling/fixtures/translation/src/bounds.rs", 23, 31);
+const panicSite1 = Location.at("tooling/fixtures/translation/src/bounds.rs", 71, 5);
 function scaled(values: number[] | SliceMut<number>, factor: number): number {
 	let total: number = 0;
 	let index: number | bigint = 0;
 	loop: while (true) {
-		if (Cmp.lt(Usize.PartialOrd, index, IntegerCrossing.wideHybrid(Vec.len(values)))) {
+		if (index < IntegerCrossing.wideHybrid(Vec.len(values))) {
 			const index2 = Vec.indexMutUnchecked(values, IntegerCrossing.narrowHybrid(index));
 			index2.v = U32.wrappingMul(index2.v, factor);
 			total = U32.wrappingAdd(total, Vec.indexUnchecked(values, IntegerCrossing.narrowHybrid(index)));

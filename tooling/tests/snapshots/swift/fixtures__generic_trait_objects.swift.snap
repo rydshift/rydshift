@@ -423,7 +423,7 @@ extension crate {
             public static func get(_ this: crate.generic_trait_objects.Table, _ key: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 var value: RydshiftMirror.RustString
                 var value_1: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt32>.add(key, this.offset, at: RydshiftMirror.Location(file: "fixtures/src/generic_trait_objects.rs", line: (58 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt32>.add(key, this.offset, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_trait_objects.rs", line: (58 as Swift.UInt32), column: (27 as Swift.UInt32))))
                 let value_2: Swift.UInt32 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
@@ -460,7 +460,7 @@ extension crate {
         }
 
         public static func through<C, Witness1: crate.generic_trait_objects.Convert, DropC: RydshiftMirror.DropGlue>(_ value: C, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> Swift.UInt64 where Witness1.Value == C, Witness1.T == Swift.UInt64, DropC.Value == C {
-            return try RydshiftMirror.Integer<Swift.UInt64>.add(try Witness1.convert(value), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/generic_trait_objects.rs", line: (71 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt64>.add(try Witness1.convert(value), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_trait_objects.rs", line: (71 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func lookup<K, T, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, Witness4: crate.generic_trait_objects.Keyed, DropT: RydshiftMirror.DropGlue>(_ table: T, _ key: K, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness4._Associated3542_Value where Witness2.Value == K, Witness3.Value == K, Witness4.Value == T, Witness4.K == K, DropT.Value == T {
@@ -561,7 +561,7 @@ extension crate {
                 do {
                     var value_27: RydshiftMirror.Arguments
                     let value_28 = objects
-                    let value_29 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_28.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/generic_trait_objects.rs", line: (93 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                    let value_29 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_28.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_trait_objects.rs", line: (93 as Swift.UInt32), column: (35 as Swift.UInt32)))
                     let args_8: RydshiftMirror.Tuple1<Swift.UInt64> = RydshiftMirror.Tuple1(try crate.generic_trait_objects.through(try RydshiftMirror.Box<any crate.generic_trait_objects.Object_Convert<Swift.UInt64>>.Contents.asRef(value_28.elements[value_29]), crate.generic_trait_objects.Dyn_Convert.Witness<Swift.UInt64, RydshiftMirror.NoGlue<Swift.UInt64>>.self, crate.generic_trait_objects.drop_glue_0.self))
                     let value_30: Swift.UInt64 = args_8._0
                     let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -727,7 +727,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8762859371755474226, high: 14329858935886443549)
+                return RydshiftMirror.TypeId(low: 14068321282663861374, high: 9965358578219453655)
             }
         }
 
@@ -749,7 +749,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15686906982110991029, high: 5087575265485774793)
+                return RydshiftMirror.TypeId(low: 6609273484161997171, high: 7135267967222504586)
             }
         }
 
@@ -771,7 +771,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17523944553299973379, high: 135268896312493712)
+                return RydshiftMirror.TypeId(low: 12608165122109038637, high: 15239170790699984951)
             }
         }
     }

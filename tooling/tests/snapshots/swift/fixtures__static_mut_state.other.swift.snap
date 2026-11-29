@@ -10,7 +10,7 @@ extension crate.static_mut_state {
         })
 
         public static func bump() throws(RydshiftMirror.Panic) -> Swift.Int64 {
-            crate.static_mut_state.other.SHARED = try RydshiftMirror.Integer<Swift.Int64>.add(crate.static_mut_state.other.SHARED, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/static_mut_state.rs", line: (13 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            crate.static_mut_state.other.SHARED = try RydshiftMirror.Integer<Swift.Int64>.add(crate.static_mut_state.other.SHARED, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/static_mut_state.rs", line: (13 as Swift.UInt32), column: (13 as Swift.UInt32)))
             return crate.static_mut_state.other.SHARED
         }
     }

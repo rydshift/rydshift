@@ -29,7 +29,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.std_sources.Label) throws(RydshiftMirror.Panic) -> crate.std_sources.Label {
-                return crate.std_sources.Label(try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (6 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.std_sources.Label(try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (6 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -122,12 +122,12 @@ extension crate {
         }
 
         public static func clone_into<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ target: RydshiftMirror.MutRef<T>, _ source: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness2.Value == T {
-            try Witness2.cloneFrom(target, Witness1.copy(source), at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (27 as Swift.UInt32), column: (12 as Swift.UInt32)))
+            try Witness2.cloneFrom(target, Witness1.copy(source), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (27 as Swift.UInt32), column: (12 as Swift.UInt32)))
             return
         }
 
         public static func integer_from_char<T, Witness1: RydshiftMirror.TryFromWitness, DropT: RydshiftMirror.DropGlue>(_ value: Swift.Unicode.Scalar, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<T, Witness1.Error> where Witness1.Value == T, Witness1.Source == Swift.Unicode.Scalar, DropT.Value == T {
-            return try Witness1.tryFrom(value, at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (31 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try Witness1.tryFrom(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (31 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -147,8 +147,8 @@ extension crate {
             }
             var count: Swift.Int32 = (0 as Swift.Int32)
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
-                count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (42 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                return (count < (4 as Swift.Int32)).thenSome(try RydshiftMirror.Integer<Swift.Int32>.mul(count, count, at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (43 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (42 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return (count < (4 as Swift.Int32)).thenSome(try RydshiftMirror.Integer<Swift.Int32>.mul(count, count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (43 as Swift.UInt32), column: (31 as Swift.UInt32))))
             }
             let generated: RydshiftMirror.Vec<Swift.Int32> = try RydshiftMirror.FromFn<Swift.Int32>(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
@@ -357,7 +357,7 @@ extension crate {
                     }
                     let value_36: RydshiftMirror.MutRef<crate.std_sources.Label> = RydshiftMirror.MutRef(get: called_closure_22, set: called_closure_23)
                     let temporary_1: crate.std_sources.Label = crate.std_sources.Label(RydshiftMirror.RustString(RydshiftMirror.Str("second")))
-                    value_36.value = try crate.std_sources.impl0.clone(temporary_1, at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (90 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    value_36.value = try crate.std_sources.impl0.clone(temporary_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (90 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 var number: Swift.Int32 = (3 as Swift.Int32)
                 do {
@@ -368,7 +368,7 @@ extension crate {
                         number = written_1
                     }
                     let value_37 = RydshiftMirror.MutRef(get: called_closure_24, set: called_closure_25)
-                    value_37.value = try RydshiftMirror.Integer<Swift.Int32>.Clone.clone((8 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (92 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                    value_37.value = try RydshiftMirror.Integer<Swift.Int32>.Clone.clone((8 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (92 as Swift.UInt32), column: (12 as Swift.UInt32)))
                 }
                 do {
                     var value_38: RydshiftMirror.Arguments
@@ -423,7 +423,7 @@ extension crate {
                             _ = value_46.replace(with: written_3)
                         }
                     }
-                    try RydshiftMirror.VecDeque<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_32, set: called_closure_33), temporary_2, at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (99 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    try RydshiftMirror.VecDeque<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_32, set: called_closure_33), temporary_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (99 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 do {
                     var value_47: RydshiftMirror.Arguments
@@ -454,7 +454,7 @@ extension crate {
                             _ = value_51.replace(with: written_4)
                         }
                     }
-                    try RydshiftMirror.BinaryHeap<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_36, set: called_closure_37), temporary_3, at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (103 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    try RydshiftMirror.BinaryHeap<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_36, set: called_closure_37), temporary_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (103 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 }
                 do {
                     var value_52: RydshiftMirror.Arguments
@@ -483,7 +483,7 @@ extension crate {
                         _ = cell.replace(with: written_5)
                     }
                 }
-                try RydshiftMirror.RefCell<crate.std_sources.CloneCounter>.Clone<crate.std_sources.impl4>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_40, set: called_closure_41), RydshiftMirror.RefCell<crate.std_sources.CloneCounter>(crate.std_sources.CloneCounter((4 as Swift.UInt8))), at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (106 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                try RydshiftMirror.RefCell<crate.std_sources.CloneCounter>.Clone<crate.std_sources.impl4>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_40, set: called_closure_41), RydshiftMirror.RefCell<crate.std_sources.CloneCounter>(crate.std_sources.CloneCounter((4 as Swift.UInt8))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (106 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 do {
                     var value_57: RydshiftMirror.Arguments
                     let args_34: RydshiftMirror.Tuple1<crate.std_sources.CloneCounter> = RydshiftMirror.Tuple1(cell.intoInner())
@@ -511,7 +511,7 @@ extension crate {
                         pinned = written_7
                     }
                     let value_59 = RydshiftMirror.MutRef(get: called_closure_45, set: called_closure_46).value
-                    value_59.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_59.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (110 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_59.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_59.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (110 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 do {
                     let called_closure_47: () -> RydshiftMirror.MutRef<Swift.Int32> = { () -> RydshiftMirror.MutRef<Swift.Int32> in
@@ -521,7 +521,7 @@ extension crate {
                         pinned = written_8
                     }
                     let value_60 = RydshiftMirror.MutRef(get: called_closure_47, set: called_closure_48).value
-                    value_60.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_60.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_sources.rs", line: (111 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_60.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_60.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_sources.rs", line: (111 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 do {
                     var value_61: RydshiftMirror.Arguments

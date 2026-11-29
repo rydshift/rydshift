@@ -2,11 +2,11 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I32, I64, Isize, U8, U16, U32, IntegerCrossing, F64, Bool, RustString, Fmt, Formatter, print, Island, Vec, some, ok, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, assignInPlace, Discriminant, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U16, U32, IntegerCrossing, F64, Bool, RustString, Fmt, Formatter, print, Island, Vec, some, ok, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, assignInPlace, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_mutable_borrows.rs", 177, 24);
-const panicSite1 = Location.at("fixtures/islands/src/island_mutable_borrows.rs", 191, 15);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_mutable_borrows.rs", 177, 24);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_mutable_borrows.rs", 191, 15);
 function dropGlue0(value: Holder): void {
 	drop(value);
 }
@@ -56,10 +56,7 @@ export function eq(self: Direction, other: Direction): boolean {
 	const enum_: Direction = self;
 	const s: number | bigint = enum_ === "North" ? 0 : enum_ === "East" ? 1 : enum_ === "South" ? 2 : 3;
 	const enum_2: Direction = other;
-	return {
-		...Isize.PartialEq,
-		isEq: true
-	}.eq(s, enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
+	return s === (enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
 type Shape = {
 	readonly tag: "Empty";

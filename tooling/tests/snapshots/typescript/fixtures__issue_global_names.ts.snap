@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Usize, IntegerCrossing, Str, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/issue_global_names.rs", 8, 5);
-const panicSite1 = Location.at("fixtures/src/issue_global_names.rs", 20, 16);
-const panicSite2 = Location.at("fixtures/src/issue_global_names.rs", 24, 19);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_global_names.rs", 8, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/issue_global_names.rs", 20, 16);
+const panicSite2 = Location.at("tooling/fixtures/src/issue_global_names.rs", 24, 19);
 type Generator = {
 	value: number;
 };

@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, RangeFull, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/bound_views.rs", 33, 20);
-const panicSite1 = Location.at("fixtures/src/bound_views.rs", 41, 46);
+const panicSite0 = Location.at("tooling/fixtures/src/bound_views.rs", 33, 20);
+const panicSite1 = Location.at("tooling/fixtures/src/bound_views.rs", 41, 46);
 function dropGlue0(value: Rc<string>): void {
 	Rc.drop(value);
 }

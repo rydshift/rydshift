@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, I64, Isize, U8, IntegerCrossing, RustString, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Ordering, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/enum_copies.rs", 112, 5);
-const panicSite1 = Location.at("fixtures/src/enum_copies.rs", 121, 26);
-const panicSite2 = Location.at("fixtures/src/enum_copies.rs", 125, 27);
-const panicSite3 = Location.at("fixtures/src/enum_copies.rs", 130, 57);
-const panicSite4 = Location.at("fixtures/src/enum_copies.rs", 143, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/enum_copies.rs", 112, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/enum_copies.rs", 121, 26);
+const panicSite2 = Location.at("tooling/fixtures/src/enum_copies.rs", 125, 27);
+const panicSite3 = Location.at("tooling/fixtures/src/enum_copies.rs", 130, 57);
+const panicSite4 = Location.at("tooling/fixtures/src/enum_copies.rs", 143, 5);
 export type Point = {
 	x: number;
 	y: number;

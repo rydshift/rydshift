@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, Option, RangeInclusive, Range, RangeFrom, deref, RangeFull, Discriminant, RangeTo, RangeToInclusive, Location, Bound } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SliceMut, SliceIndexRecord } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/slice_index_bounds.rs", 20, 15);
-const panicSite1 = Location.at("fixtures/src/slice_index_bounds.rs", 30, 14);
-const panicSite2 = Location.at("fixtures/src/slice_index_bounds.rs", 64, 24);
-const panicSite3 = Location.at("fixtures/src/slice_index_bounds.rs", 73, 37);
+const panicSite0 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 20, 15);
+const panicSite1 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 30, 14);
+const panicSite2 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 64, 24);
+const panicSite3 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 73, 37);
 function got<
 	I,
 	Associated0 = unknown

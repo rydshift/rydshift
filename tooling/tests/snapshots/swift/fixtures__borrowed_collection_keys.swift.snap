@@ -44,7 +44,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.borrowed_collection_keys.Key, _ other: crate.borrowed_collection_keys.Key) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/borrowed_collection_keys.rs", line: (7 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/borrowed_collection_keys.rs", line: (7 as Swift.UInt32), column: (23 as Swift.UInt32)))
             }
         }
 
@@ -110,7 +110,7 @@ extension crate {
                     let value_5: RydshiftMirror.MutRef<Swift.Int32> = value_4!
                     do {
                         let value_6 = value_5
-                        value_6.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/borrowed_collection_keys.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_6.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/borrowed_collection_keys.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block
                 }
@@ -183,7 +183,7 @@ extension crate {
                     let value_20: RydshiftMirror.MutRef<Swift.Int32> = value_19!
                     do {
                         let value_21 = value_20
-                        value_21.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_21.value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/borrowed_collection_keys.rs", line: (44 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_21.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_21.value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/borrowed_collection_keys.rs", line: (44 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block_2
                 }
@@ -250,7 +250,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3450579927631891226, high: 10840937414533415522)
+                return RydshiftMirror.TypeId(low: 7310491082985376586, high: 13011851544487299676)
             }
         }
 
@@ -272,7 +272,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15863630581934448903, high: 9377172526977078949)
+                return RydshiftMirror.TypeId(low: 17804429910798460488, high: 14659875575839506846)
             }
         }
     }

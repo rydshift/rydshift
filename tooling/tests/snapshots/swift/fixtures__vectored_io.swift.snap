@@ -37,10 +37,10 @@ extension crate {
                 let this: RydshiftMirror.MutRef<crate.vectored_io.Counting> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
                 do {
                     let value = this
-                    value.value.calls = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value.calls, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/vectored_io.rs", line: (17 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value.value.calls = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value.calls, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/vectored_io.rs", line: (17 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 let taken: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.Ord.min(Swift.UInt(buffer.count), (3 as Swift.UInt))
-                try this.value.written.extendFromSlice(try RydshiftMirror.Slices<Swift.UInt8>.to(buffer, taken, at: RydshiftMirror.Location(file: "fixtures/src/vectored_io.rs", line: (19 as Swift.UInt32), column: (47 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)
+                try this.value.written.extendFromSlice(try RydshiftMirror.Slices<Swift.UInt8>.to(buffer, taken, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vectored_io.rs", line: (19 as Swift.UInt32), column: (47 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)
                 return RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError>.ok(taken)
             }
 
@@ -81,7 +81,7 @@ extension crate {
                 }
                 let this: RydshiftMirror.MutRef<crate.vectored_io.Trickle> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
                 let count: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.Ord.min(try RydshiftMirror.Integer<Swift.UInt>.Ord.min(Swift.UInt(buffer.shared.count), (2 as Swift.UInt)), this.value.left.len)
-                try (try buffer.to(count, at: RydshiftMirror.Location(file: "fixtures/src/vectored_io.rs", line: (36 as Swift.UInt32), column: (15 as Swift.UInt32)))).copyFromSlice(try RydshiftMirror.Slices<Swift.UInt8>.to(this.value.left.elements[...], count, at: RydshiftMirror.Location(file: "fixtures/src/vectored_io.rs", line: (36 as Swift.UInt32), column: (51 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/vectored_io.rs", line: (36 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                try (try buffer.to(count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vectored_io.rs", line: (36 as Swift.UInt32), column: (15 as Swift.UInt32)))).copyFromSlice(try RydshiftMirror.Slices<Swift.UInt8>.to(this.value.left.elements[...], count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vectored_io.rs", line: (36 as Swift.UInt32), column: (51 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/vectored_io.rs", line: (36 as Swift.UInt32), column: (25 as Swift.UInt32)))
                 do {
                     let discarded: RydshiftMirror.Iter<Swift.UInt8> = try this.value.left.drain(RydshiftMirror.RustRangeTo<Swift.UInt>(count))
                     try discarded.drop()
@@ -180,7 +180,7 @@ extension crate {
                     mutable = written_4
                 }
                 let value_11 = RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15).value
-                let value_12 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_11.count, at: RydshiftMirror.Location(file: "fixtures/src/vectored_io.rs", line: (58 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_12 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_11.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vectored_io.rs", line: (58 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 value_11[value_12] = (9 as Swift.UInt8)
             }
             let called_closure_16: () -> RydshiftMirror.MutSlice<Swift.UInt8> = { () -> RydshiftMirror.MutSlice<Swift.UInt8> in
@@ -198,7 +198,7 @@ extension crate {
                     mutable = written_6
                 }
                 let value_13 = RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19).value
-                let value_14 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_13.count, at: RydshiftMirror.Location(file: "fixtures/src/vectored_io.rs", line: (60 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_14 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_13.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vectored_io.rs", line: (60 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 value_13[value_14] = (7 as Swift.UInt8)
             }
             do {

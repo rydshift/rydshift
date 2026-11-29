@@ -8,58 +8,6 @@ Layouts.setTabled([
 		"[identity]",
 		["[identity]", "[identity]"],
 		{
-			size: 10,
-			align: 2,
-			copy: true,
-			freeze: true,
-			name: "[u16; 5]",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}
-	],
-	[
-		"[identity]",
-		["[identity]", "[identity]"],
-		{
-			size: 6,
-			align: 2,
-			copy: true,
-			freeze: true,
-			name: "[u16; 3]",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}
-	],
-	[
-		"[identity]",
-		["[identity]", "[identity]"],
-		{
-			size: 12,
-			align: 4,
-			copy: true,
-			freeze: true,
-			name: "([u8; 5], u32)",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}
-	],
-	[
-		"[identity]",
-		["[identity]", "[identity]"],
-		{
-			size: 8,
-			align: 4,
-			copy: true,
-			freeze: true,
-			name: "([u8; 3], u32)",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}
-	],
-	[
-		"[identity]",
-		["[identity]", "[identity]"],
-		{
 			size: 16,
 			align: 8,
 			copy: true,
@@ -130,6 +78,58 @@ Layouts.setTabled([
 				name: "Some",
 				value: 1
 			}], Isize.Debug, Isize.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 10,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "[u16; 5]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 6,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "[u16; 3]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 12,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "([u8; 5], u32)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 8,
+			align: 4,
+			copy: true,
+			freeze: true,
+			name: "([u8; 3], u32)",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}
 	],
 	[

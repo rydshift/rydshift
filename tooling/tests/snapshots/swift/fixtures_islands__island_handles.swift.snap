@@ -14,7 +14,7 @@ extension crate {
             }
 
             public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
-                try RydshiftMirror.Island.release(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), value._handle, rydshift_lib_fixtures_islands_drop_89)
+                try RydshiftMirror.Island.release(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), value._handle, rydshift_lib_fixtures_islands_drop_92)
             }
 
             public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_handles.Cell> {
@@ -46,9 +46,10 @@ extension crate {
                 func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
                     try RydshiftMirror.Island.formatted(formatter, try RydshiftMirror.IslandCodecs.text.decode(&changed))
                 }
-                var reader = try RydshiftMirror.Island.sendChanging(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-                    rydshift_lib_fixtures_islands_island_105()
-                }, receive)
+                let called_closure_0: () -> () = { () -> () in
+                    rydshift_lib_fixtures_islands_island_108()
+                }
+                var reader = try RydshiftMirror.Island.sendChanging(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0, receive)
                 let value: RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> = try RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.unit, RydshiftMirror.IslandCodecs.fmtError).decode(&reader)
                 try reader.finish()
                 return value
@@ -65,9 +66,10 @@ extension crate {
                 func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
                     try RydshiftMirror.Island.formatted(formatter, try RydshiftMirror.IslandCodecs.text.decode(&changed))
                 }
-                var reader = try RydshiftMirror.Island.sendChanging(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-                    rydshift_lib_fixtures_islands_island_107()
-                }, receive)
+                let called_closure_0: () -> () = { () -> () in
+                    rydshift_lib_fixtures_islands_island_110()
+                }
+                var reader = try RydshiftMirror.Island.sendChanging(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0, receive)
                 let value: RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> = try RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.unit, RydshiftMirror.IslandCodecs.fmtError).decode(&reader)
                 try reader.finish()
                 return value
@@ -105,54 +107,74 @@ extension crate {
                         return result_1
                     }
                 } catch let panic {
-                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_right) {
                             try crate.island_handles.Cell._drop(right)
                         }
-                    })
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
             } catch let panic_1 {
-                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_left) {
                         try crate.island_handles.Cell._drop(left)
                     }
-                })
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                 throw panic_1
             }
         }
 
         public static func parse(_ label: RydshiftMirror.Str, _ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.island_handles.Cell, RydshiftMirror.RustString> {
-            return try (try RydshiftMirror.Integer<Swift.Int64>.fromStr(text).map({ (value: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.island_handles.Cell in
-                return try crate.island_handles.Cell.new(label, value)
-            })).mapErr({ (error: RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                var value_1: RydshiftMirror.RustString
-                var value_2: RydshiftMirror.Arguments
+            let value_2: RydshiftMirror.RustResult<Swift.Int64, RydshiftMirror.ParseIntError> = RydshiftMirror.Integer<Swift.Int64>.fromStr(text)
+            let label_1: RydshiftMirror.Str = label
+            let value_1 = { (value: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.island_handles.Cell in
+                return try crate.island_handles.Cell.new(label_1, value)
+            }
+            let operand: Swift.Optional<RydshiftMirror.RustResult<crate.island_handles.Cell, RydshiftMirror.ParseIntError>> = .`some`(try value_2.map(value_1))
+            let called_closure_0: (RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (error: RydshiftMirror.ParseIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                var value_3: RydshiftMirror.RustString
+                var value_4: RydshiftMirror.Arguments
                 let args: (RydshiftMirror.Str, RydshiftMirror.ParseIntError) = (text, error)
-                let value_3: RydshiftMirror.Str = args.0
-                let value_5 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
-                })
-                let value_4: RydshiftMirror.ParseIntError = args.1
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try RydshiftMirror.ParseIntError.Display.fmt(value_4, formatter_1)
-                })]
-                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("`"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("` is no number: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                value_1 = try RydshiftMirror.RustString.format(value_2)
-                return value_1
-            })
+                let value_5: RydshiftMirror.Str = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_5, formatter)
+                }
+                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_6: RydshiftMirror.ParseIntError = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.ParseIntError.Display.fmt(value_6, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument(called_closure_1)]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("`"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("` is no number: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value_3 = try RydshiftMirror.RustString.format(value_4)
+                return value_3
+            }
+            return try operand!.mapErr(called_closure_0)
         }
 
         public static func holding(_ label: RydshiftMirror.Str, _ value: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.island_handles.Cell> {
-            return try (value != (0 as Swift.Int64)).then({ () throws(RydshiftMirror.Panic) -> crate.island_handles.Cell in
-                return try crate.island_handles.Cell.new(label, value)
-            })
+            let value_2: Swift.Bool = value != (0 as Swift.Int64)
+            let label_1: RydshiftMirror.Str = label
+            let value_1 = { () throws(RydshiftMirror.Panic) -> crate.island_handles.Cell in
+                return try crate.island_handles.Cell.new(label_1, value)
+            }
+            return try value_2.then(value_1)
         }
 
         public static func total(_ cells: Swift.ArraySlice<crate.island_handles.Cell>) throws(RydshiftMirror.Panic) -> Swift.Int64 {
-            return try RydshiftMirror.Elements(cells, .coercible).map({ (cell: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+            let called_closure_0: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (cell: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 in
                 return try crate.island_handles.Cell.get(cell)
-            }).accumulate((0 as Swift.Int64), RydshiftMirror.Integer<Swift.Int64>.sumAdd)
+            }
+            let value = RydshiftMirror.Elements(cells, .coercible).map(called_closure_0)
+            let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Int64 = { () throws(RydshiftMirror.Panic) -> Swift.Int64 in
+                return try value.accumulate((0 as Swift.Int64), RydshiftMirror.Integer<Swift.Int64>.sumAdd)
+            }
+            let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                try value.drop()
+            }
+            return try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2)
         }
 
         public static func replace(_ slot: inout crate.island_handles.Cell, _ with: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () {
@@ -175,19 +197,21 @@ extension crate {
                 }
                 return
             } catch let panic_1 {
-                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_with) {
                         try crate.island_handles.Cell._drop(with)
                     }
-                })
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_0)
                 throw panic_1
             }
         }
 
         public static func largest(_ cells: Swift.ArraySlice<crate.island_handles.Cell>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.island_handles.Cell> {
-            return try RydshiftMirror.Elements(cells, .coercible).maxByKey({ (cell: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+            let called_closure_0: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (cell: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 in
                 return try crate.island_handles.Cell.get(cell)
-            }, RydshiftMirror.Integer<Swift.Int64>.Ord.self)
+            }
+            return try RydshiftMirror.Elements(cells, .coercible).maxByKey(called_closure_0, RydshiftMirror.Integer<Swift.Int64>.Ord.self)
         }
 
         public struct Pair {
@@ -204,9 +228,10 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     try crate.island_handles.Cell._drop(value.left)
                 } catch let dropping {
-                    RydshiftMirror.Panics.unwinding(dropping, { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try crate.island_handles.Cell._drop(value.right)
-                    })
+                    }
+                    RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
                     throw dropping
                 }
                 try crate.island_handles.Cell._drop(value.right)
@@ -221,7 +246,7 @@ extension crate {
             }
 
             public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
-                try RydshiftMirror.Island.release(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), value._handle, rydshift_lib_fixtures_islands_drop_115)
+                try RydshiftMirror.Island.release(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), value._handle, rydshift_lib_fixtures_islands_drop_118)
             }
 
             public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_handles.Text> {
@@ -238,6 +263,24 @@ extension crate {
         public enum impl7: RydshiftMirror.CloneWitness {
             public typealias Value = crate.island_handles.Text
 
+            public static func cloneFrom(_ value: inout crate.island_handles.Text, _ source: crate.island_handles.Text, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.island_handles.Text) throws(RydshiftMirror.Panic) -> () in
+                    try crate.island_handles.Text._drop(dropped)
+                }
+                try dropping(held)
+            }
+
+            public static func clone(_ this: crate.island_handles.Text, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_handles.Text {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.island_handles.Text) throws(RydshiftMirror.Panic) -> crate.island_handles.Text {
+                return try Self.clone(this)
+            }
+
             public static func clone(_ this: crate.island_handles.Text, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_handles.Text {
                 return try Self.clone(this)
             }
@@ -245,9 +288,10 @@ extension crate {
             public static func clone(_ this: crate.island_handles.Text) throws(RydshiftMirror.Panic) -> crate.island_handles.Text {
                 var writer = RydshiftMirror.Island.begin()
                 try crate.island_handles.Text._islandCodec().encode(this, &writer)
-                var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-                    rydshift_lib_fixtures_islands_island_117()
-                })
+                let called_closure_0: () -> () = { () -> () in
+                    rydshift_lib_fixtures_islands_island_120()
+                }
+                var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
                 let value: crate.island_handles.Text = try crate.island_handles.Text._islandCodec().decode(&reader)
                 try reader.finish()
                 return value
@@ -267,9 +311,10 @@ extension crate {
                 var writer = RydshiftMirror.Island.begin()
                 try crate.island_handles.Text._islandCodec().encode(this, &writer)
                 try crate.island_handles.Text._islandCodec().encode(other, &writer)
-                var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-                    rydshift_lib_fixtures_islands_island_120()
-                })
+                let called_closure_0: () -> () = { () -> () in
+                    rydshift_lib_fixtures_islands_island_123()
+                }
+                var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
                 let value: Swift.Bool = try RydshiftMirror.IslandCodecs.bool.decode(&reader)
                 try reader.finish()
                 return value
@@ -284,7 +329,7 @@ extension crate {
             }
 
             public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
-                try RydshiftMirror.Island.release(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), value._handle, rydshift_lib_fixtures_islands_drop_124)
+                try RydshiftMirror.Island.release(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), value._handle, rydshift_lib_fixtures_islands_drop_127)
             }
 
             public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_handles.Bits> {
@@ -304,13 +349,15 @@ extension crate {
                 let temporary: RydshiftMirror.RustString = try crate.island_handles.Cell.label(cell)
                 let args: (RydshiftMirror.RustString, Swift.Int64) = (temporary, try crate.island_handles.Cell.get(cell))
                 let value_1: RydshiftMirror.RustString = args.0
-                let value_3 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
-                })
+                }
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
                 let value_2: Swift.Int64 = args.1
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_2, formatter_1)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
@@ -330,29 +377,33 @@ extension crate {
                         try crate.island_handles.show(second)
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("leaving the block\n")))
                     } catch let panic {
-                        RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             try crate.island_handles.Cell._drop(second)
-                        })
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                         throw panic
                     }
                     try crate.island_handles.Cell._drop(second)
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after the block\n")))
-                let cells: RydshiftMirror.Vec<crate.island_handles.Cell> = try RydshiftMirror.RustRangeInclusive<Swift.Int64>((1 as Swift.Int64), (3 as Swift.Int64)).map({ (index: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.island_handles.Cell in
+                let called_closure_1: (Swift.Int64) throws(RydshiftMirror.Panic) -> crate.island_handles.Cell = { (index: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.island_handles.Cell in
                     var value: RydshiftMirror.RustString
                     var value_1: RydshiftMirror.Arguments
                     let args: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(index)
                     let value_2: Swift.Int64 = args._0
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_2, formatter)
-                    })]
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("cell"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                     value = try RydshiftMirror.RustString.format(value_1)
                     let temporary: RydshiftMirror.RustString = value
-                    return try crate.island_handles.Cell.new(temporary.str, try RydshiftMirror.Integer<Swift.Int64>.mul(index, (11 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_handles.rs", line: (178 as Swift.UInt32), column: (57 as Swift.UInt32))))
-                }).dropping({ (dropped: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
+                    return try crate.island_handles.Cell.new(temporary.str, try RydshiftMirror.Integer<Swift.Int64>.mul(index, (11 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_handles.rs", line: (178 as Swift.UInt32), column: (57 as Swift.UInt32))))
+                }
+                let called_closure_2: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                     try crate.island_handles.Cell._drop(dropped)
-                }).collectVec(RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
+                }
+                let cells: RydshiftMirror.Vec<crate.island_handles.Cell> = try RydshiftMirror.RustRangeInclusive<Swift.Int64>((1 as Swift.Int64), (3 as Swift.Int64)).map(called_closure_1).dropping(called_closure_2).collectVec(RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
                 var live_cells: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     try cells.push(try crate.island_handles.Cell.new(RydshiftMirror.Str("pushed"), (5 as Swift.Int64)))
@@ -360,9 +411,10 @@ extension crate {
                         var value_3: RydshiftMirror.Arguments
                         let args_2: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try crate.island_handles.total(cells.elements[...]))
                         let value_4: Swift.Int64 = args_2._0
-                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_4, formatter_1)
-                        })]
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
                         value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("total "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                         try RydshiftMirror.Io.print(value_3)
                     }
@@ -378,32 +430,36 @@ extension crate {
                                 let temporary_1: RydshiftMirror.RustString = try crate.island_handles.Cell.label(most)
                                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
                                 let value_7: RydshiftMirror.RustString = args_4._0
-                                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.RustString.Display.fmt(value_7, formatter_2)
-                                })]
+                                }
+                                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
                                 value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("largest is "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                                 try RydshiftMirror.Io.print(value_6)
                             }
                             break block
                         }
                     }
-                    try RydshiftMirror.Sorts.sortByKey(&cells.elements, { (cell: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+                    let called_closure_5: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (cell: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 in
                         return try crate.island_handles.Cell.get(cell)
-                    }, RydshiftMirror.Integer<Swift.Int64>.PartialOrd.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))
-                    let order: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Elements(cells.elements[...], .coercible).map({ (cell_1: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                    }
+                    try RydshiftMirror.Sorts.sortByKey(&cells.elements, called_closure_5, RydshiftMirror.Integer<Swift.Int64>.PartialOrd.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))
+                    let called_closure_6: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (cell_1: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                         return try crate.island_handles.Cell.label(cell_1)
-                    }).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+                    }
+                    let order: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Elements(cells.elements[...], .coercible).map(called_closure_6).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                     do {
                         var value_8: RydshiftMirror.Arguments
                         let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(order)
                         let value_9: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_6._0
-                        let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_9, formatter_3)
-                        })]
+                        }
+                        let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_7)]
                         value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("sorted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                         try RydshiftMirror.Io.print(value_8)
                     }
-                    let removed: crate.island_handles.Cell = try cells.remove((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_handles.rs", line: (188 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    let removed: crate.island_handles.Cell = try cells.remove((1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_handles.rs", line: (188 as Swift.UInt32), column: (25 as Swift.UInt32)))
                     var live_removed: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -411,68 +467,76 @@ extension crate {
                             let temporary_2: RydshiftMirror.RustString = try crate.island_handles.Cell.label(removed)
                             let args_8: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
                             let value_11: RydshiftMirror.RustString = args_8._0
-                            let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.RustString.Display.fmt(value_11, formatter_4)
-                            })]
+                            }
+                            let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_8)]
                             value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("removed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                             try RydshiftMirror.Io.print(value_10)
                         }
                         do {
                             live_cells = false
                             let value_12: RydshiftMirror.Vec<crate.island_handles.Cell> = cells
-                            try RydshiftMirror.Panics.dropAll(value_12.elements, { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_9: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () = { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                                 try crate.island_handles.Cell._drop(element)
-                            })
+                            }
+                            try RydshiftMirror.Panics.dropAll(value_12.elements, called_closure_9)
                         }
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("cells dropped\n")))
                         live_removed = false
-                        let value_13 = removed
-                        var value_14: crate.island_handles.Cell
+                        var operand_1: Swift.Optional<crate.island_handles.Cell> = .`some`(removed)
+                        var value_13: crate.island_handles.Cell
                         do throws(RydshiftMirror.Panic) {
-                            value_14 = try crate.island_handles.Cell.new(RydshiftMirror.Str("small"), (1 as Swift.Int64))
+                            value_13 = try crate.island_handles.Cell.new(RydshiftMirror.Str("small"), (1 as Swift.Int64))
                         } catch let panic_1 {
-                            RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
-                                try crate.island_handles.Cell._drop(value_13)
-                            })
+                            let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if case .`some`(let dropped) = operand_1 {
+                                    operand_1 = nil
+                                    try crate.island_handles.Cell._drop(dropped)
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_1, called_closure_10)
                             throw panic_1
                         }
-                        let kept: crate.island_handles.Cell = try crate.island_handles.larger(value_13, value_14)
+                        let kept: crate.island_handles.Cell = try crate.island_handles.larger(operand_1!, value_13)
                         var live_kept: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             try crate.island_handles.show(kept)
                             do {
-                                let value_15: RydshiftMirror.RustResult<crate.island_handles.Cell, RydshiftMirror.RustString> = try crate.island_handles.parse(RydshiftMirror.Str("parsed"), RydshiftMirror.Str("-12"))
+                                let value_14: RydshiftMirror.RustResult<crate.island_handles.Cell, RydshiftMirror.RustString> = try crate.island_handles.parse(RydshiftMirror.Str("parsed"), RydshiftMirror.Str("-12"))
                                 block_2: do {
                                     block_3: do {
-                                        if !value_15.isOk {
+                                        if !value_14.isOk {
                                             break block_3
                                         }
-                                        let cell_2: crate.island_handles.Cell = value_15.okValue
+                                        let cell_2: crate.island_handles.Cell = value_14.okValue
                                         do throws(RydshiftMirror.Panic) {
                                             try crate.island_handles.show(cell_2)
                                         } catch let panic_2 {
-                                            RydshiftMirror.Panics.unwinding(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                                            let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                 try crate.island_handles.Cell._drop(cell_2)
-                                            })
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_11)
                                             throw panic_2
                                         }
                                         try crate.island_handles.Cell._drop(cell_2)
                                         break block_2
                                     }
                                     block_4: do {
-                                        if !(!value_15.isOk) {
+                                        if !(!value_14.isOk) {
                                             break block_4
                                         }
-                                        let message: RydshiftMirror.RustString = value_15.errValue
+                                        let message: RydshiftMirror.RustString = value_14.errValue
                                         do {
-                                            var value_16: RydshiftMirror.Arguments
+                                            var value_15: RydshiftMirror.Arguments
                                             let args_10: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(message)
-                                            let value_17: RydshiftMirror.RustString = args_10._0
-                                            let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                return try RydshiftMirror.RustString.Display.fmt(value_17, formatter_5)
-                                            })]
-                                            value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
-                                            try RydshiftMirror.Io.print(value_16)
+                                            let value_16: RydshiftMirror.RustString = args_10._0
+                                            let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.RustString.Display.fmt(value_16, formatter_5)
+                                            }
+                                            let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_12)]
+                                            value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                                            try RydshiftMirror.Io.print(value_15)
                                         }
                                         break block_2
                                     }
@@ -480,76 +544,80 @@ extension crate {
                                 }
                             }
                             do {
-                                let value_18: RydshiftMirror.RustResult<crate.island_handles.Cell, RydshiftMirror.RustString> = try crate.island_handles.parse(RydshiftMirror.Str("unparsed"), RydshiftMirror.Str("twelve"))
+                                let value_17: RydshiftMirror.RustResult<crate.island_handles.Cell, RydshiftMirror.RustString> = try crate.island_handles.parse(RydshiftMirror.Str("unparsed"), RydshiftMirror.Str("twelve"))
                                 block_5: do {
                                     block_6: do {
-                                        if !value_18.isOk {
+                                        if !value_17.isOk {
                                             break block_6
                                         }
-                                        let cell_3: crate.island_handles.Cell = value_18.okValue
+                                        let cell_3: crate.island_handles.Cell = value_17.okValue
                                         do throws(RydshiftMirror.Panic) {
                                             try crate.island_handles.show(cell_3)
                                         } catch let panic_3 {
-                                            RydshiftMirror.Panics.unwinding(panic_3, { () throws(RydshiftMirror.Panic) -> () in
+                                            let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                 try crate.island_handles.Cell._drop(cell_3)
-                                            })
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_3, called_closure_13)
                                             throw panic_3
                                         }
                                         try crate.island_handles.Cell._drop(cell_3)
                                         break block_5
                                     }
                                     block_7: do {
-                                        if !(!value_18.isOk) {
+                                        if !(!value_17.isOk) {
                                             break block_7
                                         }
-                                        let message_1: RydshiftMirror.RustString = value_18.errValue
+                                        let message_1: RydshiftMirror.RustString = value_17.errValue
                                         do {
-                                            var value_19: RydshiftMirror.Arguments
+                                            var value_18: RydshiftMirror.Arguments
                                             let args_12: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(message_1)
-                                            let value_20: RydshiftMirror.RustString = args_12._0
-                                            let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                return try RydshiftMirror.RustString.Display.fmt(value_20, formatter_6)
-                                            })]
-                                            value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
-                                            try RydshiftMirror.Io.print(value_19)
+                                            let value_19: RydshiftMirror.RustString = args_12._0
+                                            let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.RustString.Display.fmt(value_19, formatter_6)
+                                            }
+                                            let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_14)]
+                                            value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                                            try RydshiftMirror.Io.print(value_18)
                                         }
                                         break block_5
                                     }
                                     RydshiftMirror.Panics.unmatched()
                                 }
                             }
-                            block_8: for value_21: Swift.Int64 in [(0 as Swift.Int64), (4 as Swift.Int64)] {
-                                let value_22: Swift.Optional<crate.island_handles.Cell> = try crate.island_handles.holding(RydshiftMirror.Str("held"), value_21)
+                            block_8: for value_20: Swift.Int64 in [(0 as Swift.Int64), (4 as Swift.Int64)] {
+                                let value_21: Swift.Optional<crate.island_handles.Cell> = try crate.island_handles.holding(RydshiftMirror.Str("held"), value_20)
                                 block_9: do {
                                     block_10: do {
-                                        if !(value_22 != nil) {
+                                        if !(value_21 != nil) {
                                             break block_10
                                         }
-                                        let cell_4: crate.island_handles.Cell = value_22!
+                                        let cell_4: crate.island_handles.Cell = value_21!
                                         do throws(RydshiftMirror.Panic) {
                                             try crate.island_handles.show(cell_4)
                                         } catch let panic_4 {
-                                            RydshiftMirror.Panics.unwinding(panic_4, { () throws(RydshiftMirror.Panic) -> () in
+                                            let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                 try crate.island_handles.Cell._drop(cell_4)
-                                            })
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_4, called_closure_15)
                                             throw panic_4
                                         }
                                         try crate.island_handles.Cell._drop(cell_4)
                                         break block_9
                                     }
                                     block_11: do {
-                                        if !(value_22 == nil) {
+                                        if !(value_21 == nil) {
                                             break block_11
                                         }
                                         do {
-                                            var value_23: RydshiftMirror.Arguments
-                                            let args_14: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(value_21)
-                                            let value_24: Swift.Int64 = args_14._0
-                                            let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_24, formatter_7)
-                                            })]
-                                            value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("nothing held for "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
-                                            try RydshiftMirror.Io.print(value_23)
+                                            var value_22: RydshiftMirror.Arguments
+                                            let args_14: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(value_20)
+                                            let value_23: Swift.Int64 = args_14._0
+                                            let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_23, formatter_7)
+                                            }
+                                            let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_16)]
+                                            value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("nothing held for "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                                            try RydshiftMirror.Io.print(value_22)
                                         }
                                         break block_9
                                     }
@@ -560,219 +628,248 @@ extension crate {
                             var live_slot: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 do {
-                                    let value_25 = RydshiftMirror.MutRef(get: { () -> crate.island_handles.Cell in
+                                    let called_closure_17: () -> crate.island_handles.Cell = { () -> crate.island_handles.Cell in
                                         return slot
-                                    }, set: { (written: crate.island_handles.Cell) -> () in
+                                    }
+                                    let called_closure_18: (crate.island_handles.Cell) -> () = { (written: crate.island_handles.Cell) -> () in
                                         slot = written
-                                    })
-                                    try crate.island_handles.replace(&value_25.value, try crate.island_handles.Cell.new(RydshiftMirror.Str("replacement"), (2 as Swift.Int64)))
+                                    }
+                                    let value_24 = RydshiftMirror.MutRef(get: called_closure_17, set: called_closure_18)
+                                    try crate.island_handles.replace(&value_24.value, try crate.island_handles.Cell.new(RydshiftMirror.Str("replacement"), (2 as Swift.Int64)))
                                 }
                                 try crate.island_handles.show(slot)
                                 var other: crate.island_handles.Cell = try crate.island_handles.Cell.new(RydshiftMirror.Str("other"), (3 as Swift.Int64))
                                 var live_other: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
                                     do {
-                                        let value_26 = RydshiftMirror.MutRef(get: { () -> crate.island_handles.Cell in
+                                        let called_closure_19: () -> crate.island_handles.Cell = { () -> crate.island_handles.Cell in
                                             return slot
-                                        }, set: { (written_1: crate.island_handles.Cell) -> () in
+                                        }
+                                        let called_closure_20: (crate.island_handles.Cell) -> () = { (written_1: crate.island_handles.Cell) -> () in
                                             slot = written_1
-                                        })
-                                        let value_27 = RydshiftMirror.MutRef(get: { () -> crate.island_handles.Cell in
+                                        }
+                                        let value_25 = RydshiftMirror.MutRef(get: called_closure_19, set: called_closure_20)
+                                        let called_closure_21: () -> crate.island_handles.Cell = { () -> crate.island_handles.Cell in
                                             return other
-                                        }, set: { (written_2: crate.island_handles.Cell) -> () in
+                                        }
+                                        let called_closure_22: (crate.island_handles.Cell) -> () = { (written_2: crate.island_handles.Cell) -> () in
                                             other = written_2
-                                        })
-                                        RydshiftMirror.Memory.swap(&value_26.value, &value_27.value)
+                                        }
+                                        let value_26 = RydshiftMirror.MutRef(get: called_closure_21, set: called_closure_22)
+                                        RydshiftMirror.Memory.swap(&value_25.value, &value_26.value)
                                     }
                                     try crate.island_handles.show(slot)
                                     try crate.island_handles.show(other)
-                                    let value_28 = try crate.island_handles.Cell.new(RydshiftMirror.Str("left"), (100 as Swift.Int64))
-                                    var value_29: crate.island_handles.Cell
+                                    var operand_4: Swift.Optional<crate.island_handles.Cell> = .`some`(try crate.island_handles.Cell.new(RydshiftMirror.Str("left"), (100 as Swift.Int64)))
+                                    var value_27: crate.island_handles.Cell
                                     do throws(RydshiftMirror.Panic) {
-                                        value_29 = try crate.island_handles.Cell.new(RydshiftMirror.Str("right"), (200 as Swift.Int64))
+                                        value_27 = try crate.island_handles.Cell.new(RydshiftMirror.Str("right"), (200 as Swift.Int64))
                                     } catch let panic_5 {
-                                        RydshiftMirror.Panics.unwinding(panic_5, { () throws(RydshiftMirror.Panic) -> () in
-                                            try crate.island_handles.Cell._drop(value_28)
-                                        })
+                                        let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_1) = operand_4 {
+                                                operand_4 = nil
+                                                try crate.island_handles.Cell._drop(dropped_1)
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_5, called_closure_23)
                                         throw panic_5
                                     }
-                                    let pair: crate.island_handles.Pair = crate.island_handles.Pair(left: value_28, right: value_29)
+                                    let pair: crate.island_handles.Pair = crate.island_handles.Pair(left: operand_4!, right: value_27)
                                     var live_pair: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
                                         do {
-                                            var value_30: RydshiftMirror.Arguments
-                                            let args_16: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int64>.add(try crate.island_handles.Cell.get(pair.left), try crate.island_handles.Cell.get(pair.right), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_handles.rs", line: (223 as Swift.UInt32), column: (31 as Swift.UInt32))))
-                                            let value_31: Swift.Int64 = args_16._0
-                                            let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_31, formatter_8)
-                                            })]
-                                            value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("pair holds "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
-                                            try RydshiftMirror.Io.print(value_30)
+                                            var value_28: RydshiftMirror.Arguments
+                                            let args_16: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int64>.add(try crate.island_handles.Cell.get(pair.left), try crate.island_handles.Cell.get(pair.right), at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_handles.rs", line: (223 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                                            let value_29: Swift.Int64 = args_16._0
+                                            let called_closure_24: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_29, formatter_8)
+                                            }
+                                            let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_24)]
+                                            value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("pair holds "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                                            try RydshiftMirror.Io.print(value_28)
                                         }
                                         do {
                                             live_pair = false
-                                            let value_32: crate.island_handles.Pair = pair
-                                            try crate.island_handles.Pair._drop(value_32)
+                                            let value_30: crate.island_handles.Pair = pair
+                                            try crate.island_handles.Pair._drop(value_30)
                                         }
                                         let shown: crate.island_handles.Cell = try crate.island_handles.Cell.new(RydshiftMirror.Str("shown"), (7 as Swift.Int64))
                                         var live_shown: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
                                             do {
-                                                var value_33: RydshiftMirror.Arguments
+                                                var value_31: RydshiftMirror.Arguments
                                                 let args_18: RydshiftMirror.Tuple1<crate.island_handles.Cell> = RydshiftMirror.Tuple1(shown)
-                                                let value_34: crate.island_handles.Cell = args_18._0
-                                                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                    return try crate.island_handles.impl6.fmt(value_34, formatter_9)
-                                                })]
-                                                value_33 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("] ["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: .right, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .literal((12 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal("] ["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: "*", align: .left, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .literal((12 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal("] ["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: .center, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .literal((11 as Swift.Int)), precision: .literal((4 as Swift.Int)))), RydshiftMirror.Piece.literal("]\n")], args_19)
+                                                let value_32: crate.island_handles.Cell = args_18._0
+                                                let called_closure_25: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try crate.island_handles.impl6.fmt(value_32, formatter_9)
+                                                }
+                                                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_25)]
+                                                value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("] ["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: .right, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .literal((12 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal("] ["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: "*", align: .left, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .literal((12 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal("] ["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: .center, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .literal((11 as Swift.Int)), precision: .literal((4 as Swift.Int)))), RydshiftMirror.Piece.literal("]\n")], args_19)
+                                                try RydshiftMirror.Io.print(value_31)
+                                            }
+                                            do {
+                                                var value_33: RydshiftMirror.Arguments
+                                                let args_20: RydshiftMirror.Tuple1<crate.island_handles.Cell> = RydshiftMirror.Tuple1(shown)
+                                                let value_34: crate.island_handles.Cell = args_20._0
+                                                let called_closure_26: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try crate.island_handles.impl5.fmt(value_34, formatter_10)
+                                                }
+                                                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_26)]
+                                                value_33 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
                                                 try RydshiftMirror.Io.print(value_33)
                                             }
                                             do {
                                                 var value_35: RydshiftMirror.Arguments
-                                                let args_20: RydshiftMirror.Tuple1<crate.island_handles.Cell> = RydshiftMirror.Tuple1(shown)
-                                                let value_36: crate.island_handles.Cell = args_20._0
-                                                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                    return try crate.island_handles.impl5.fmt(value_36, formatter_10)
-                                                })]
-                                                value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                                                let args_22: RydshiftMirror.Tuple1<crate.island_handles.Cell> = RydshiftMirror.Tuple1(shown)
+                                                let value_36: crate.island_handles.Cell = args_22._0
+                                                let called_closure_27: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try crate.island_handles.impl5.fmt(value_36, formatter_11)
+                                                }
+                                                let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_27)]
+                                                value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
                                                 try RydshiftMirror.Io.print(value_35)
                                             }
-                                            do {
-                                                var value_37: RydshiftMirror.Arguments
-                                                let args_22: RydshiftMirror.Tuple1<crate.island_handles.Cell> = RydshiftMirror.Tuple1(shown)
-                                                let value_38: crate.island_handles.Cell = args_22._0
-                                                let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                    return try crate.island_handles.impl5.fmt(value_38, formatter_11)
-                                                })]
-                                                value_37 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
-                                                try RydshiftMirror.Io.print(value_37)
-                                            }
-                                            let value_39 = try crate.island_handles.Cell.new(RydshiftMirror.Str("a"), (1 as Swift.Int64))
-                                            var value_40: crate.island_handles.Cell
+                                            let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.island_handles.Cell>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.island_handles.Cell>>>(nil)
+                                            var operand_6: Swift.Optional<crate.island_handles.Cell> = .`some`(try crate.island_handles.Cell.new(RydshiftMirror.Str("a"), (1 as Swift.Int64)))
+                                            var value_37: crate.island_handles.Cell
                                             do throws(RydshiftMirror.Panic) {
-                                                value_40 = try crate.island_handles.Cell.new(RydshiftMirror.Str("b"), (-2 as Swift.Int64))
+                                                value_37 = try crate.island_handles.Cell.new(RydshiftMirror.Str("b"), (-2 as Swift.Int64))
                                             } catch let panic_6 {
-                                                RydshiftMirror.Panics.unwinding(panic_6, { () throws(RydshiftMirror.Panic) -> () in
-                                                    try crate.island_handles.Cell._drop(value_39)
-                                                })
+                                                let called_closure_28: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                    if case .`some`(let dropped_2) = operand_6 {
+                                                        operand_6 = nil
+                                                        try crate.island_handles.Cell._drop(dropped_2)
+                                                    }
+                                                }
+                                                RydshiftMirror.Panics.unwinding(panic_6, called_closure_28)
                                                 throw panic_6
                                             }
-                                            let several: RydshiftMirror.Vec<crate.island_handles.Cell> = RydshiftMirror.Vec<crate.island_handles.Cell>(elements: [value_39, value_40], growth: RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
+                                            let several: RydshiftMirror.Vec<crate.island_handles.Cell> = RydshiftMirror.Vec<crate.island_handles.Cell>(elements: [operand_6!, value_37], growth: RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
                                             var live_several: Swift.Bool = true
                                             do throws(RydshiftMirror.Panic) {
                                                 do {
-                                                    var value_41: RydshiftMirror.Arguments
+                                                    var value_39: RydshiftMirror.Arguments
                                                     let args_24: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.island_handles.Cell>> = RydshiftMirror.Tuple1(several)
-                                                    let value_42: RydshiftMirror.Vec<crate.island_handles.Cell> = args_24._0
-                                                    let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                        return try RydshiftMirror.Vec<crate.island_handles.Cell>.Debug<crate.island_handles.impl5>.fmt(value_42, formatter_12)
-                                                    })]
-                                                    value_41 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                                                    let value_40: RydshiftMirror.Vec<crate.island_handles.Cell> = args_24._0
+                                                    let called_closure_29: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                        return try RydshiftMirror.Vec<crate.island_handles.Cell>.Debug<crate.island_handles.impl5>.fmt(value_40, formatter_12)
+                                                    }
+                                                    let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_29)]
+                                                    value_39 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                                                    try RydshiftMirror.Io.print(value_39)
+                                                }
+                                                do {
+                                                    var value_41: RydshiftMirror.Arguments
+                                                    let args_26: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.island_handles.Cell>> = RydshiftMirror.Tuple1(several)
+                                                    let value_42: RydshiftMirror.Vec<crate.island_handles.Cell> = args_26._0
+                                                    let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                        return try RydshiftMirror.Vec<crate.island_handles.Cell>.Debug<crate.island_handles.impl5>.fmt(value_42, formatter_13)
+                                                    }
+                                                    let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_30)]
+                                                    value_41 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
                                                     try RydshiftMirror.Io.print(value_41)
                                                 }
                                                 do {
                                                     var value_43: RydshiftMirror.Arguments
-                                                    let args_26: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.island_handles.Cell>> = RydshiftMirror.Tuple1(several)
-                                                    let value_44: RydshiftMirror.Vec<crate.island_handles.Cell> = args_26._0
-                                                    let args_27: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                        return try RydshiftMirror.Vec<crate.island_handles.Cell>.Debug<crate.island_handles.impl5>.fmt(value_44, formatter_13)
-                                                    })]
-                                                    value_43 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_27)
+                                                    let args_28: RydshiftMirror.Tuple1<Swift.Optional<crate.island_handles.Cell>> = RydshiftMirror.Tuple1(Swift.Optional<crate.island_handles.Cell>.`some`(shown))
+                                                    let value_44: Swift.Optional<crate.island_handles.Cell> = args_28._0
+                                                    let called_closure_31: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                        return try RydshiftMirror.Option<crate.island_handles.Cell>.Debug<crate.island_handles.impl5>.fmt(value_44, formatter_14)
+                                                    }
+                                                    let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_31)]
+                                                    value_43 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
                                                     try RydshiftMirror.Io.print(value_43)
                                                 }
                                                 do {
-                                                    var value_45: RydshiftMirror.Arguments
-                                                    let args_28: RydshiftMirror.Tuple1<Swift.Optional<crate.island_handles.Cell>> = RydshiftMirror.Tuple1(Swift.Optional<crate.island_handles.Cell>.`some`(shown))
-                                                    let value_46: Swift.Optional<crate.island_handles.Cell> = args_28._0
-                                                    let args_29: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                        return try RydshiftMirror.Option<crate.island_handles.Cell>.Debug<crate.island_handles.impl5>.fmt(value_46, formatter_14)
-                                                    })]
-                                                    value_45 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
-                                                    try RydshiftMirror.Io.print(value_45)
-                                                }
-                                                do {
                                                     live_several = false
-                                                    let value_47: RydshiftMirror.Vec<crate.island_handles.Cell> = several
-                                                    try RydshiftMirror.Panics.dropAll(value_47.elements, { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
+                                                    let value_45: RydshiftMirror.Vec<crate.island_handles.Cell> = several
+                                                    let called_closure_32: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () = { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                                                         try crate.island_handles.Cell._drop(element)
-                                                    })
+                                                    }
+                                                    try RydshiftMirror.Panics.dropAll(value_45.elements, called_closure_32)
                                                 }
                                                 do {
                                                     live_shown = false
-                                                    let value_48: crate.island_handles.Cell = shown
-                                                    try crate.island_handles.Cell._drop(value_48)
+                                                    let value_46: crate.island_handles.Cell = shown
+                                                    try crate.island_handles.Cell._drop(value_46)
                                                 }
                                                 let hello: crate.island_handles.Text = try crate.island_handles.Text.of(RydshiftMirror.Str("hello"))
                                                 var live_hello: Swift.Bool = true
                                                 do throws(RydshiftMirror.Panic) {
-                                                    let copy: crate.island_handles.Text = try crate.island_handles.impl7.clone(hello, at: RydshiftMirror.Location(file: "fixtures/islands/src/island_handles.rs", line: (238 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                                                    let copy: crate.island_handles.Text = try crate.island_handles.impl7.clone(hello, at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_handles.rs", line: (238 as Swift.UInt32), column: (22 as Swift.UInt32)))
                                                     var live_copy: Swift.Bool = true
                                                     do throws(RydshiftMirror.Panic) {
                                                         do {
-                                                            var value_49: RydshiftMirror.Arguments
+                                                            var value_47: RydshiftMirror.Arguments
                                                             let temporary_3: RydshiftMirror.RustString = try crate.island_handles.Text.text(copy)
                                                             let args_30: (RydshiftMirror.RustString, Swift.Bool) = (temporary_3, try crate.island_handles.impl9.eq(copy, hello))
-                                                            let value_50: RydshiftMirror.RustString = args_30.0
-                                                            let value_52 = RydshiftMirror.Argument({ (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                return try RydshiftMirror.RustString.Display.fmt(value_50, formatter_15)
-                                                            })
-                                                            let value_51: Swift.Bool = args_30.1
-                                                            let args_31: Swift.Array<RydshiftMirror.Argument> = [value_52, RydshiftMirror.Argument({ (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                return try RydshiftMirror.Boolean.Display.fmt(value_51, formatter_16)
-                                                            })]
-                                                            value_49 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" equal "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_31)
-                                                            try RydshiftMirror.Io.print(value_49)
+                                                            let value_48: RydshiftMirror.RustString = args_30.0
+                                                            let called_closure_33: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                return try RydshiftMirror.RustString.Display.fmt(value_48, formatter_15)
+                                                            }
+                                                            let value_50: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_33)
+                                                            let value_49: Swift.Bool = args_30.1
+                                                            let called_closure_34: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                return try RydshiftMirror.Boolean.Display.fmt(value_49, formatter_16)
+                                                            }
+                                                            let args_31: Swift.Array<RydshiftMirror.Argument> = [value_50, RydshiftMirror.Argument(called_closure_34)]
+                                                            value_47 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" equal "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_31)
+                                                            try RydshiftMirror.Io.print(value_47)
                                                         }
                                                         do {
                                                             var temporary_4: Swift.Optional<crate.island_handles.Text> = nil
                                                             do throws(RydshiftMirror.Panic) {
-                                                                var value_53: RydshiftMirror.Arguments
-                                                                let value_54 = hello
+                                                                var value_51: RydshiftMirror.Arguments
+                                                                let value_52: crate.island_handles.Text = hello
                                                                 temporary_4 = .`some`(try crate.island_handles.Text.of(RydshiftMirror.Str("world")))
-                                                                let args_32: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.island_handles.impl9.ne(value_54, temporary_4!))
-                                                                let value_55: Swift.Bool = args_32._0
-                                                                let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                    return try RydshiftMirror.Boolean.Display.fmt(value_55, formatter_17)
-                                                                })]
-                                                                value_53 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hello differs from world "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
-                                                                try RydshiftMirror.Io.print(value_53)
+                                                                let args_32: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.island_handles.impl9.ne(value_52, temporary_4!))
+                                                                let value_53: Swift.Bool = args_32._0
+                                                                let called_closure_35: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                    return try RydshiftMirror.Boolean.Display.fmt(value_53, formatter_17)
+                                                                }
+                                                                let args_33: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_35)]
+                                                                value_51 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hello differs from world "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_33)
+                                                                try RydshiftMirror.Io.print(value_51)
                                                             } catch let panic_7 {
-                                                                RydshiftMirror.Panics.unwinding(panic_7, { () throws(RydshiftMirror.Panic) -> () in
-                                                                    if case .`some`(let dropped) = temporary_4 {
+                                                                let called_closure_36: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                                    if case .`some`(let dropped_3) = temporary_4 {
                                                                         temporary_4 = nil
-                                                                        try crate.island_handles.Text._drop(dropped)
+                                                                        try crate.island_handles.Text._drop(dropped_3)
                                                                     }
-                                                                })
+                                                                }
+                                                                RydshiftMirror.Panics.unwinding(panic_7, called_closure_36)
                                                                 throw panic_7
                                                             }
-                                                            if case .`some`(let dropped) = temporary_4 {
+                                                            if case .`some`(let dropped_3) = temporary_4 {
                                                                 temporary_4 = nil
-                                                                try crate.island_handles.Text._drop(dropped)
+                                                                try crate.island_handles.Text._drop(dropped_3)
                                                             }
                                                         }
                                                         let bits: crate.island_handles.Bits = try crate.island_handles.Bits.of((1.5 as Swift.Float))
                                                         var live_bits: Swift.Bool = true
                                                         do throws(RydshiftMirror.Panic) {
                                                             do {
-                                                                var value_56: RydshiftMirror.Arguments
+                                                                var value_54: RydshiftMirror.Arguments
                                                                 let args_34: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.island_handles.Bits.integer(bits))
-                                                                let value_57: Swift.UInt32 = args_34._0
-                                                                let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                    return try RydshiftMirror.Integer<Swift.UInt32>.LowerHex.fmt(value_57, formatter_18)
-                                                                })]
-                                                                value_56 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("1.5 is "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: true, debugHex: nil, width: .literal((10 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
-                                                                try RydshiftMirror.Io.print(value_56)
+                                                                let value_55: Swift.UInt32 = args_34._0
+                                                                let called_closure_37: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                    return try RydshiftMirror.Integer<Swift.UInt32>.LowerHex.fmt(value_55, formatter_18)
+                                                                }
+                                                                let args_35: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_37)]
+                                                                value_54 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("1.5 is "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: true, debugHex: nil, width: .literal((10 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal("\n")], args_35)
+                                                                try RydshiftMirror.Io.print(value_54)
                                                             }
                                                             do {
-                                                                var value_58: RydshiftMirror.Arguments
+                                                                var value_56: RydshiftMirror.Arguments
                                                                 live_first = false
                                                                 let args_36: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try crate.island_handles.Cell.into_value(first))
-                                                                let value_59: Swift.Int64 = args_36._0
-                                                                let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                                                    return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_59, formatter_19)
-                                                                })]
-                                                                value_58 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first gives "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
-                                                                try RydshiftMirror.Io.print(value_58)
+                                                                let value_57: Swift.Int64 = args_36._0
+                                                                let called_closure_38: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                                    return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_57, formatter_19)
+                                                                }
+                                                                let args_37: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_38)]
+                                                                value_56 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first gives "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_37)
+                                                                try RydshiftMirror.Io.print(value_56)
                                                             }
                                                             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end of main\n")))
                                                             if RydshiftMirror.Live.holds(live_bits) {
@@ -789,9 +886,10 @@ extension crate {
                                                             }
                                                             if RydshiftMirror.Live.holds(live_several) {
                                                                 live_several = false
-                                                                try RydshiftMirror.Panics.dropAll(several.elements, { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
+                                                                let called_closure_39: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () = { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                                                                     try crate.island_handles.Cell._drop(element)
-                                                                })
+                                                                }
+                                                                try RydshiftMirror.Panics.dropAll(several.elements, called_closure_39)
                                                             }
                                                             if RydshiftMirror.Live.holds(live_shown) {
                                                                 live_shown = false
@@ -819,9 +917,10 @@ extension crate {
                                                             }
                                                             if RydshiftMirror.Live.holds(live_cells) {
                                                                 live_cells = false
-                                                                try RydshiftMirror.Panics.dropAll(cells.elements, { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
+                                                                let called_closure_40: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () = { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                                                                     try crate.island_handles.Cell._drop(element)
-                                                                })
+                                                                }
+                                                                try RydshiftMirror.Panics.dropAll(cells.elements, called_closure_40)
                                                             }
                                                             if RydshiftMirror.Live.holds(live_first) {
                                                                 live_first = false
@@ -829,103 +928,117 @@ extension crate {
                                                             }
                                                             return
                                                         } catch let panic_8 {
-                                                            RydshiftMirror.Panics.unwinding(panic_8, { () throws(RydshiftMirror.Panic) -> () in
+                                                            let called_closure_41: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                                 if RydshiftMirror.Live.holds(live_bits) {
                                                                     try crate.island_handles.Bits._drop(bits)
                                                                 }
-                                                            })
+                                                            }
+                                                            RydshiftMirror.Panics.unwinding(panic_8, called_closure_41)
                                                             throw panic_8
                                                         }
                                                     } catch let panic_9 {
-                                                        RydshiftMirror.Panics.unwinding(panic_9, { () throws(RydshiftMirror.Panic) -> () in
+                                                        let called_closure_42: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                             if RydshiftMirror.Live.holds(live_copy) {
                                                                 try crate.island_handles.Text._drop(copy)
                                                             }
-                                                        })
+                                                        }
+                                                        RydshiftMirror.Panics.unwinding(panic_9, called_closure_42)
                                                         throw panic_9
                                                     }
                                                 } catch let panic_10 {
-                                                    RydshiftMirror.Panics.unwinding(panic_10, { () throws(RydshiftMirror.Panic) -> () in
+                                                    let called_closure_43: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                         if RydshiftMirror.Live.holds(live_hello) {
                                                             try crate.island_handles.Text._drop(hello)
                                                         }
-                                                    })
+                                                    }
+                                                    RydshiftMirror.Panics.unwinding(panic_10, called_closure_43)
                                                     throw panic_10
                                                 }
                                             } catch let panic_11 {
-                                                RydshiftMirror.Panics.unwinding(panic_11, { () throws(RydshiftMirror.Panic) -> () in
+                                                let called_closure_44: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                     if RydshiftMirror.Live.holds(live_several) {
-                                                        try RydshiftMirror.Panics.dropAll(several.elements, { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
+                                                        let called_closure_0: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () = { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                                                             try crate.island_handles.Cell._drop(element)
-                                                        })
+                                                        }
+                                                        try RydshiftMirror.Panics.dropAll(several.elements, called_closure_0)
                                                     }
-                                                })
+                                                }
+                                                RydshiftMirror.Panics.unwinding(panic_11, called_closure_44)
                                                 throw panic_11
                                             }
                                         } catch let panic_12 {
-                                            RydshiftMirror.Panics.unwinding(panic_12, { () throws(RydshiftMirror.Panic) -> () in
+                                            let called_closure_45: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                 if RydshiftMirror.Live.holds(live_shown) {
                                                     try crate.island_handles.Cell._drop(shown)
                                                 }
-                                            })
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_12, called_closure_45)
                                             throw panic_12
                                         }
                                     } catch let panic_13 {
-                                        RydshiftMirror.Panics.unwinding(panic_13, { () throws(RydshiftMirror.Panic) -> () in
+                                        let called_closure_46: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                             if RydshiftMirror.Live.holds(live_pair) {
                                                 try crate.island_handles.Pair._drop(pair)
                                             }
-                                        })
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_13, called_closure_46)
                                         throw panic_13
                                     }
                                 } catch let panic_14 {
-                                    RydshiftMirror.Panics.unwinding(panic_14, { () throws(RydshiftMirror.Panic) -> () in
+                                    let called_closure_47: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                         if RydshiftMirror.Live.holds(live_other) {
                                             try crate.island_handles.Cell._drop(other)
                                         }
-                                    })
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_14, called_closure_47)
                                     throw panic_14
                                 }
                             } catch let panic_15 {
-                                RydshiftMirror.Panics.unwinding(panic_15, { () throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_48: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(live_slot) {
                                         try crate.island_handles.Cell._drop(slot)
                                     }
-                                })
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_15, called_closure_48)
                                 throw panic_15
                             }
                         } catch let panic_16 {
-                            RydshiftMirror.Panics.unwinding(panic_16, { () throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_49: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(live_kept) {
                                     try crate.island_handles.Cell._drop(kept)
                                 }
-                            })
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_16, called_closure_49)
                             throw panic_16
                         }
                     } catch let panic_17 {
-                        RydshiftMirror.Panics.unwinding(panic_17, { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_50: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_removed) {
                                 try crate.island_handles.Cell._drop(removed)
                             }
-                        })
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_17, called_closure_50)
                         throw panic_17
                     }
                 } catch let panic_18 {
-                    RydshiftMirror.Panics.unwinding(panic_18, { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_51: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_cells) {
-                            try RydshiftMirror.Panics.dropAll(cells.elements, { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_0: (crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () = { (element: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> () in
                                 try crate.island_handles.Cell._drop(element)
-                            })
+                            }
+                            try RydshiftMirror.Panics.dropAll(cells.elements, called_closure_0)
                         }
-                    })
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_18, called_closure_51)
                     throw panic_18
                 }
             } catch let panic_19 {
-                RydshiftMirror.Panics.unwinding(panic_19, { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_52: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_first) {
                         try crate.island_handles.Cell._drop(first)
                     }
-                })
+                }
+                RydshiftMirror.Panics.unwinding(panic_19, called_closure_52)
                 throw panic_19
             }
         }
@@ -939,9 +1052,10 @@ extension crate {
                     let temporary: RydshiftMirror.RustString = try crate.island_handles.Cell.label(boom)
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                     let value_1: RydshiftMirror.RustString = args._0
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
-                    })]
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("made "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
@@ -957,11 +1071,12 @@ extension crate {
                 }
                 return
             } catch let panic {
-                RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_boom) {
                         try crate.island_handles.Cell._drop(boom)
                     }
-                })
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_1)
                 throw panic
             }
         }
@@ -973,9 +1088,10 @@ extension crate.island_handles.Cell {
         var writer = RydshiftMirror.Island.begin()
         try RydshiftMirror.IslandCodecs.text.encode(label, &writer)
         try RydshiftMirror.IslandCodecs.i64.encode(value, &writer)
-        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_96()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_99()
+        }
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         let value_1: crate.island_handles.Cell = try crate.island_handles.Cell._islandCodec().decode(&reader)
         try reader.finish()
         return value_1
@@ -984,9 +1100,10 @@ extension crate.island_handles.Cell {
     public static func get(_ this: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> Swift.Int64 {
         var writer = RydshiftMirror.Island.begin()
         try crate.island_handles.Cell._islandCodec().encode(this, &writer)
-        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_98()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_101()
+        }
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         let value: Swift.Int64 = try RydshiftMirror.IslandCodecs.i64.decode(&reader)
         try reader.finish()
         return value
@@ -996,18 +1113,20 @@ extension crate.island_handles.Cell {
         var writer = RydshiftMirror.Island.begin()
         try crate.island_handles.Cell._islandCodec().encode(this, &writer)
         try RydshiftMirror.IslandCodecs.i64.encode(value, &writer)
-        let reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_99()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_102()
+        }
+        let reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         try reader.finish()
     }
 
     public static func label(_ this: crate.island_handles.Cell) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
         var writer = RydshiftMirror.Island.begin()
         try crate.island_handles.Cell._islandCodec().encode(this, &writer)
-        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_100()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_103()
+        }
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
         try reader.finish()
         return value
@@ -1023,11 +1142,12 @@ extension crate.island_handles.Cell {
             }
             return result
         } catch let panic {
-            RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
+            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 if RydshiftMirror.Live.holds(live_this) {
                     try crate.island_handles.Cell._drop(this)
                 }
-            })
+            }
+            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
             throw panic
         }
     }
@@ -1037,9 +1157,10 @@ extension crate.island_handles.Text {
     public static func of(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.island_handles.Text {
         var writer = RydshiftMirror.Island.begin()
         try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
-        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_122()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_125()
+        }
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         let value: crate.island_handles.Text = try crate.island_handles.Text._islandCodec().decode(&reader)
         try reader.finish()
         return value
@@ -1048,9 +1169,10 @@ extension crate.island_handles.Text {
     public static func text(_ this: crate.island_handles.Text) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
         var writer = RydshiftMirror.Island.begin()
         try crate.island_handles.Text._islandCodec().encode(this, &writer)
-        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_123()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_126()
+        }
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
         try reader.finish()
         return value
@@ -1061,9 +1183,10 @@ extension crate.island_handles.Bits {
     public static func of(_ float: Swift.Float) throws(RydshiftMirror.Panic) -> crate.island_handles.Bits {
         var writer = RydshiftMirror.Island.begin()
         try RydshiftMirror.IslandCodecs.f32.encode(float, &writer)
-        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_126()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_129()
+        }
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         let value: crate.island_handles.Bits = try crate.island_handles.Bits._islandCodec().decode(&reader)
         try reader.finish()
         return value
@@ -1072,9 +1195,10 @@ extension crate.island_handles.Bits {
     public static func integer(_ this: crate.island_handles.Bits) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
         var writer = RydshiftMirror.Island.begin()
         try crate.island_handles.Bits._islandCodec().encode(this, &writer)
-        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-            rydshift_lib_fixtures_islands_island_127()
-        })
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_fixtures_islands_island_130()
+        }
+        var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
         let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
         try reader.finish()
         return value

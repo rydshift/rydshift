@@ -4,21 +4,23 @@ source: tooling/tests/generated.rs
 import "./fixtures_capacity.std-locations.ts";
 import { U8, U16, U32, U64, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwrapSome, unwinding, Tuple, Unit, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/capacity/src/vec_capacity.rs", 12, 27);
-const panicSite1 = Location.at("fixtures/capacity/src/vec_capacity.rs", 24, 23);
-const panicSite2 = Location.at("fixtures/capacity/src/vec_capacity.rs", 33, 12);
-const panicSite3 = Location.at("fixtures/capacity/src/vec_capacity.rs", 45, 40);
-const panicSite4 = Location.at("fixtures/capacity/src/vec_capacity.rs", 47, 57);
-const panicSite5 = Location.at("fixtures/capacity/src/vec_capacity.rs", 49, 24);
-const panicSite6 = Location.at("fixtures/capacity/src/vec_capacity.rs", 52, 35);
-const panicSite7 = Location.at("fixtures/capacity/src/vec_capacity.rs", 56, 29);
-const panicSite8 = Location.at("fixtures/capacity/src/vec_capacity.rs", 60, 38);
-const panicSite9 = Location.at("fixtures/capacity/src/vec_capacity.rs", 68, 46);
-const panicSite10 = Location.at("fixtures/capacity/src/vec_capacity.rs", 69, 65);
-const panicSite11 = Location.at("fixtures/capacity/src/vec_capacity.rs", 73, 44);
-const panicSite12 = Location.at("fixtures/capacity/src/vec_capacity.rs", 91, 60);
-const panicSite13 = Location.at("fixtures/capacity/src/vec_capacity.rs", 105, 29);
-const panicSite14 = Location.at("fixtures/capacity/src/vec_capacity.rs", 105, 44);
+const panicSite0 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 12, 27);
+const panicSite1 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 24, 23);
+const panicSite2 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 33, 12);
+const panicSite3 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 45, 40);
+const panicSite4 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 47, 57);
+const panicSite5 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 49, 24);
+const panicSite6 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 52, 35);
+const panicSite7 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 56, 29);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const panicSite8 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 60, 38);
+const panicSite9 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 68, 46);
+const panicSite10 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 69, 65);
+const panicSite11 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 73, 44);
+const panicSite12 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 91, 60);
+const panicSite13 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 105, 29);
+const panicSite14 = Location.at("tooling/fixtures/capacity/src/vec_capacity.rs", 105, 44);
+const stdSite1 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -33,12 +35,43 @@ function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue2<T>(value: Option<T>, drop0?: (value: T) => void): void {
-	if (value !== null) {
+function dropGlue2<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as T);
+			drop0(element);
+		}
+	});
+}
+function dropGlue3<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue4<T>(value: Option<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
+}
+function dropGlue5<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue6<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
 }
 function pushed<T>(value: T, count: number | bigint, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
@@ -140,12 +173,12 @@ function reserved<T>(value: T, dictionary1: {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue0(vector, drop0);
+						dropGlue1(vector, drop0);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue0(vector, drop0);
+						dropGlue1(vector, drop0);
 					}
 				}
 			}
@@ -251,21 +284,21 @@ function changed<T>(value: T, dictionary1: {
 										let unwound2 = false;
 										try {
 											const s2: (number | bigint)[] = caps;
-											const t: T[] = Vec.Clone(dictionary1, drop0, Location.std().collections.vecCloneElement).clone(vector);
+											const t: T[] = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(vector);
 											tmp = t;
 											Vec.push(s2, IntegerCrossing.wideHybrid(Vec.capacity(t)));
 										} catch (thrown2) {
 											unwound2 = true;
 											unwinding(thrown2, () => {
 												if (tmp !== void 0) {
-													dropGlue0(tmp, drop0);
+													dropGlue2(tmp, drop0);
 												}
 											});
 											throw thrown2;
 										} finally {
 											if (!unwound2) {
 												if (tmp !== void 0) {
-													dropGlue0(tmp, drop0);
+													dropGlue2(tmp, drop0);
 												}
 											}
 										}
@@ -284,14 +317,14 @@ function changed<T>(value: T, dictionary1: {
 											unwound3 = true;
 											unwinding(thrown3, () => {
 												if (tmp2 !== void 0) {
-													dropGlue1(tmp2, drop0);
+													dropGlue3(tmp2, drop0);
 												}
 											});
 											throw thrown3;
 										} finally {
 											if (!unwound3) {
 												if (tmp2 !== void 0) {
-													dropGlue1(tmp2, drop0);
+													dropGlue3(tmp2, drop0);
 												}
 											}
 										}
@@ -301,36 +334,36 @@ function changed<T>(value: T, dictionary1: {
 								} catch (thrown4) {
 									unwound4 = true;
 									unwinding(thrown4, () => {
-										dropGlue0(appended, drop0);
+										dropGlue2(appended, drop0);
 									});
 									throw thrown4;
 								} finally {
 									if (!unwound4) {
-										dropGlue0(appended, drop0);
+										dropGlue2(appended, drop0);
 									}
 								}
 							}
 						} catch (thrown5) {
 							unwound5 = true;
 							unwinding(thrown5, () => {
-								dropGlue0(other, drop0);
+								dropGlue2(other, drop0);
 							});
 							throw thrown5;
 						} finally {
 							if (!unwound5) {
-								dropGlue0(other, drop0);
+								dropGlue2(other, drop0);
 							}
 						}
 					}
 				} catch (thrown6) {
 					unwound6 = true;
 					unwinding(thrown6, () => {
-						dropGlue0(vector, drop0);
+						dropGlue2(vector, drop0);
 					});
 					throw thrown6;
 				} finally {
 					if (!unwound6) {
-						dropGlue0(vector, drop0);
+						dropGlue2(vector, drop0);
 					}
 				}
 			}
@@ -418,14 +451,14 @@ function collected<T>(value: T, dictionary1: {
 															unwound = true;
 															unwinding(thrown, () => {
 																if (tmp !== void 0) {
-																	dropGlue2(tmp, drop0);
+																	dropGlue4(tmp, drop0);
 																}
 															});
 															throw thrown;
 														} finally {
 															if (!unwound) {
 																if (tmp !== void 0) {
-																	dropGlue2(tmp, drop0);
+																	dropGlue4(tmp, drop0);
 																}
 															}
 														}
@@ -440,12 +473,12 @@ function collected<T>(value: T, dictionary1: {
 													} catch (thrown2) {
 														unwound2 = true;
 														unwinding(thrown2, () => {
-															dropGlue0(kept, drop0);
+															dropGlue5(kept, drop0);
 														});
 														throw thrown2;
 													} finally {
 														if (!unwound2) {
-															dropGlue0(kept, drop0);
+															dropGlue5(kept, drop0);
 														}
 													}
 												}
@@ -469,14 +502,14 @@ function collected<T>(value: T, dictionary1: {
 										unwound4 = true;
 										unwinding(thrown4, () => {
 											if (live) {
-												dropGlue0(source, drop0);
+												dropGlue5(source, drop0);
 											}
 										});
 										throw thrown4;
 									} finally {
 										if (!unwound4) {
 											if (live) {
-												dropGlue0(source, drop0);
+												dropGlue5(source, drop0);
 											}
 										}
 									}
@@ -486,24 +519,24 @@ function collected<T>(value: T, dictionary1: {
 						} catch (thrown5) {
 							unwound5 = true;
 							unwinding(thrown5, () => {
-								dropGlue0(inexact, drop0);
+								dropGlue5(inexact, drop0);
 							});
 							throw thrown5;
 						} finally {
 							if (!unwound5) {
-								dropGlue0(inexact, drop0);
+								dropGlue5(inexact, drop0);
 							}
 						}
 					}
 				} catch (thrown6) {
 					unwound6 = true;
 					unwinding(thrown6, () => {
-						dropGlue0(exact, drop0);
+						dropGlue5(exact, drop0);
 					});
 					throw thrown6;
 				} finally {
 					if (!unwound6) {
-						dropGlue0(exact, drop0);
+						dropGlue5(exact, drop0);
 					}
 				}
 			}
@@ -565,10 +598,7 @@ function inPlace(): (number | bigint)[] {
 	});
 	Vec.extend(values, Range.new<bigint>(0n, 6n));
 	const kept: bigint[] = Iter.collectVec(Iter.filter(Vec.intoIter<bigint>(values, void 0, "positional"), (value: bigint): boolean => {
-		return {
-			...U64.PartialEq,
-			isEq: true
-		}.eq(U64.rem(value, 2n, panicSite12), 0n);
+		return U64.rem(value, 2n, panicSite12) === 0n;
 	}), void 0, {
 		size: 8,
 		align: 8,
@@ -677,36 +707,36 @@ function made<T>(value: T, dictionary1: {
 								} catch (thrown2) {
 									unwound2 = true;
 									unwinding(thrown2, () => {
-										dropGlue0(defaulted, drop0);
+										dropGlue6(defaulted, drop0);
 									});
 									throw thrown2;
 								} finally {
 									if (!unwound2) {
-										dropGlue0(defaulted, drop0);
+										dropGlue6(defaulted, drop0);
 									}
 								}
 							}
 						} catch (thrown3) {
 							unwound3 = true;
 							unwinding(thrown3, () => {
-								dropGlue0(listed, drop0);
+								dropGlue6(listed, drop0);
 							});
 							throw thrown3;
 						} finally {
 							if (!unwound3) {
-								dropGlue0(listed, drop0);
+								dropGlue6(listed, drop0);
 							}
 						}
 					}
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
-						dropGlue0(empty, drop0);
+						dropGlue6(empty, drop0);
 					});
 					throw thrown4;
 				} finally {
 					if (!unwound4) {
-						dropGlue0(empty, drop0);
+						dropGlue6(empty, drop0);
 					}
 				}
 			}
@@ -805,7 +835,7 @@ export function main(): undefined {
 	const repeat: number = 0;
 	const args7: [(number | bigint)[]] = [pushed<number[]>(Array.from({ length: 2e3 }, () => {
 		return repeat;
-	}), 5, Vec.Clone(U8.Clone, void 0, Location.std().slices.arrayCloneElement), {
+	}), 5, Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite1)), {
 		size: 2e3,
 		align: 1,
 		copy: true,
@@ -863,7 +893,7 @@ export function main(): undefined {
 	const repeat2: number = 0;
 	const args11: [(number | bigint)[], (number | bigint)[]] = [s, reserved<number[]>(Array.from({ length: 600 }, () => {
 		return repeat2;
-	}), Vec.Clone(U16.Clone, void 0, Location.std().slices.arrayCloneElement), {
+	}), Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite1)), {
 		size: 1200,
 		align: 2,
 		copy: true,

@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Str, Fmt, Closure, print, unwinding, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_callable_parameter.rs", 8, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs", 8, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("fixtures/src/trait_callable_parameter.rs", 29, 52);
-const panicSite2 = Location.at("fixtures/src/trait_callable_parameter.rs", 35, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs", 29, 52);
+const panicSite2 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs", 35, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

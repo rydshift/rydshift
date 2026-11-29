@@ -4,19 +4,19 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U32, Usize, IntegerCrossing, RustString, Fmt, Closure, print, panicArguments, unwinding, Tuple, ref, deref, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/closure_clones.rs", 14, 13);
-const panicSite1 = Location.at("fixtures/src/closure_clones.rs", 17, 14);
-const panicSite2 = Location.at("fixtures/src/closure_clones.rs", 28, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/closure_clones.rs", 14, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/closure_clones.rs", 17, 14);
+const panicSite2 = Location.at("tooling/fixtures/src/closure_clones.rs", 28, 17);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite3 = Location.at("fixtures/src/closure_clones.rs", 29, 25);
-const panicSite4 = Location.at("fixtures/src/closure_clones.rs", 30, 13);
-const panicSite5 = Location.at("fixtures/src/closure_clones.rs", 30, 21);
-const panicSite6 = Location.at("fixtures/src/closure_clones.rs", 35, 10);
-const panicSite7 = Location.at("fixtures/src/closure_clones.rs", 42, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/closure_clones.rs", 29, 25);
+const panicSite4 = Location.at("tooling/fixtures/src/closure_clones.rs", 30, 13);
+const panicSite5 = Location.at("tooling/fixtures/src/closure_clones.rs", 30, 21);
+const panicSite6 = Location.at("tooling/fixtures/src/closure_clones.rs", 35, 10);
+const panicSite7 = Location.at("tooling/fixtures/src/closure_clones.rs", 42, 9);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite8 = Location.at("fixtures/src/closure_clones.rs", 51, 13);
-const panicSite9 = Location.at("fixtures/src/closure_clones.rs", 73, 20);
-const panicSite10 = Location.at("fixtures/src/closure_clones.rs", 85, 9);
+const panicSite8 = Location.at("tooling/fixtures/src/closure_clones.rs", 51, 13);
+const panicSite9 = Location.at("tooling/fixtures/src/closure_clones.rs", 73, 20);
+const panicSite10 = Location.at("tooling/fixtures/src/closure_clones.rs", 85, 9);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

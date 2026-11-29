@@ -164,7 +164,7 @@ extension crate {
             do {
                 var value: RydshiftMirror.Arguments
                 let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/trait_callable_parameter.rs", line: (29 as Swift.UInt32), column: (52 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_callable_parameter.rs", line: (29 as Swift.UInt32), column: (52 as Swift.UInt32)))
                 }
                 let value_2 = RydshiftMirror.Owning(called_closure_0, drop: nil)
                 let called_closure_1: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -201,7 +201,7 @@ extension crate {
                             value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("call "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                             try RydshiftMirror.Io.print(value_6)
                         }
-                        return try RydshiftMirror.Integer<Swift.Int32>.add(value_5, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/trait_callable_parameter.rs", line: (35 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        return try RydshiftMirror.Integer<Swift.Int32>.add(value_5, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_callable_parameter.rs", line: (35 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(owned_noisy_1) {
@@ -247,7 +247,7 @@ extension crate.trait_callable_parameter.Apply {
         var live_function: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
             let operand: Swift.Optional<RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = .`some`(function)
-            let result: Swift.Int32 = try operand!.call((1 as Swift.Int32), RydshiftMirror.Location(file: "fixtures/src/trait_callable_parameter.rs", line: (8 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+            let result: Swift.Int32 = try operand!.call((1 as Swift.Int32), RydshiftMirror.Location(file: "tooling/fixtures/src/trait_callable_parameter.rs", line: (8 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
             if RydshiftMirror.Live.holds(live_function) {
                 live_function = false
                 try function.drop()

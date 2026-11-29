@@ -469,7 +469,7 @@ extension crate {
                                     let called_closure_33: (RydshiftMirror.Future<crate.collect_fallible.Noisy>) -> () = { (written: RydshiftMirror.Future<crate.collect_fallible.Noisy>) -> () in
                                         future = written
                                     }
-                                    let polled: RydshiftMirror.Poll<crate.collect_fallible.Noisy> = try RydshiftMirror.MutRef(get: called_closure_32, set: called_closure_33).value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/collect_fallible.rs", line: (107 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                                    let polled: RydshiftMirror.Poll<crate.collect_fallible.Noisy> = try RydshiftMirror.MutRef(get: called_closure_32, set: called_closure_33).value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collect_fallible.rs", line: (107 as Swift.UInt32), column: (34 as Swift.UInt32)))
                                     var live_polled: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
                                         do {
@@ -748,7 +748,7 @@ extension crate {
                 let called_closure_1: (RydshiftMirror.Future<Swift.Int32>) -> () = { (written: RydshiftMirror.Future<Swift.Int32>) -> () in
                     future = written
                 }
-                let first: RydshiftMirror.Poll<Swift.Int32> = try RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/collect_fallible.rs", line: (118 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                let first: RydshiftMirror.Poll<Swift.Int32> = try RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collect_fallible.rs", line: (118 as Swift.UInt32), column: (33 as Swift.UInt32)))
                 do {
                     var value_12: Swift.Optional<RydshiftMirror.Arguments> = nil
                     var value_13: Swift.Optional<Swift.Bool> = nil
@@ -781,7 +781,7 @@ extension crate {
                 let called_closure_4: (RydshiftMirror.Future<Swift.Int32>) -> () = { (written_1: RydshiftMirror.Future<Swift.Int32>) -> () in
                     future = written_1
                 }
-                _ = try RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4).value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/collect_fallible.rs", line: (120 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                _ = try RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4).value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collect_fallible.rs", line: (120 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 return RydshiftMirror.StepEnd<()>.ready(())
             }
 
@@ -818,7 +818,7 @@ extension crate {
             private func iteration_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_2: Swift.Optional<RydshiftMirror.Poll<Swift.Int32>> = nil
-                    value_2 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/collect_fallible.rs", line: (115 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                    value_2 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collect_fallible.rs", line: (115 as Swift.UInt32), column: (29 as Swift.UInt32)))
                     let value_3: RydshiftMirror.Poll<Swift.Int32> = value_2!
                     block_1: do {
                         block_2: do {
@@ -875,7 +875,7 @@ extension crate {
             }
 
             private func after_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
-                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int32>.add(self.value_9!, self.value_5!!, at: RydshiftMirror.Location(file: "fixtures/src/collect_fallible.rs", line: (115 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int32>.add(self.value_9!, self.value_5!!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collect_fallible.rs", line: (115 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_10: Swift.Int32 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_10, formatter)
@@ -889,7 +889,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_6: Swift.Optional<RydshiftMirror.Poll<Swift.Int32>> = nil
-                    value_6 = try self.__awaitee_1!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/collect_fallible.rs", line: (115 as Swift.UInt32), column: (46 as Swift.UInt32)))
+                    value_6 = try self.__awaitee_1!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collect_fallible.rs", line: (115 as Swift.UInt32), column: (46 as Swift.UInt32)))
                     let value_7: RydshiftMirror.Poll<Swift.Int32> = value_6!
                     block_5: do {
                         block_6: do {

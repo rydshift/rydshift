@@ -56,7 +56,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.mem_places.Pair) throws(RydshiftMirror.Panic) -> crate.mem_places.Pair {
-                return crate.mem_places.Pair(left: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.left, at: RydshiftMirror.Location(file: "fixtures/src/mem_places.rs", line: (13 as Swift.UInt32), column: (26 as Swift.UInt32))), right: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.right, at: RydshiftMirror.Location(file: "fixtures/src/mem_places.rs", line: (13 as Swift.UInt32), column: (26 as Swift.UInt32))))
+                return crate.mem_places.Pair(left: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.left, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_places.rs", line: (13 as Swift.UInt32), column: (26 as Swift.UInt32))), right: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_places.rs", line: (13 as Swift.UInt32), column: (26 as Swift.UInt32))))
             }
         }
 
@@ -466,7 +466,7 @@ extension crate {
             let old_rc: RydshiftMirror.Rc<RydshiftMirror.RustString> = RydshiftMirror.Rc<RydshiftMirror.RustString>(RydshiftMirror.RustString(RydshiftMirror.Str("old rc")))
             var live_old_rc: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let retained_rc: RydshiftMirror.Rc<RydshiftMirror.RustString> = try RydshiftMirror.Rc<RydshiftMirror.RustString>.Clone.clone(old_rc, at: RydshiftMirror.Location(file: "fixtures/src/mem_places.rs", line: (112 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                let retained_rc: RydshiftMirror.Rc<RydshiftMirror.RustString> = try RydshiftMirror.Rc<RydshiftMirror.RustString>.Clone.clone(old_rc, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_places.rs", line: (112 as Swift.UInt32), column: (23 as Swift.UInt32)))
                 var live_retained_rc: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_old_rc = false

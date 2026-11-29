@@ -8,14 +8,14 @@ import { width } from "./island_modules/inner.ts";
 import { width as width2, shown } from "./island_modules/inner/deeper.ts";
 import { width as width4 } from "./island_modules/of_one_line.ts";
 import { width as width3 } from "./island_modules/sibling.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_modules.rs", 50, 5);
-const panicSite1 = Location.at("fixtures/islands/src/island_modules.rs", 57, 13);
-const panicSite2 = Location.at("fixtures/islands/src/island_modules.rs", 65, 5);
-const panicSite3 = Location.at("fixtures/islands/src/island_modules.rs", 72, 5);
-const panicSite4 = Location.at("fixtures/islands/src/island_modules.rs", 76, 5);
-const panicSite5 = Location.at("fixtures/islands/src/island_modules.rs", 81, 9);
-const panicSite6 = Location.at("fixtures/islands/src/island_modules.rs", 88, 5);
-const panicSite7 = Location.at("fixtures/islands/src/island_modules.rs", 99, 5);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 50, 5);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 57, 13);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 65, 5);
+const panicSite3 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 72, 5);
+const panicSite4 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 76, 5);
+const panicSite5 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 81, 9);
+const panicSite6 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 88, 5);
+const panicSite7 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 99, 5);
 function fromAMacro(): number {
 	return U32.cast({
 		size: 10,
@@ -28,7 +28,7 @@ function fromAMacro(): number {
 	}.size, "usize");
 }
 function aroundAFunction(): number {
-	return U32.Add.add(within(), 100, panicSite0);
+	return U32.add(within(), 100, panicSite0);
 }
 function within(): number {
 	return U32.cast({
@@ -48,7 +48,7 @@ type Within = {
 	0: number;
 };
 const Within = { measured: function(self: Within): number {
-	return U32.Mul.mul(self[0], U32.cast({
+	return U32.mul(self[0], U32.cast({
 		size: 2,
 		align: 2,
 		copy: true,
@@ -72,10 +72,10 @@ function aroundAClosure(scale: number): number {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}.align, "usize");
 	};
-	return U32.Mul.mul(measure(), scale, panicSite2);
+	return U32.mul(measure(), scale, panicSite2);
 }
 export function unchecked(value: number): number {
-	return U32.Add.add(value, U32.cast({
+	return U32.add(value, U32.cast({
 		size: 1,
 		align: 1,
 		copy: true,
@@ -86,7 +86,7 @@ export function unchecked(value: number): number {
 	}.size, "usize"), panicSite3);
 }
 function loop(type: number): number {
-	return U32.Add.add(type, U32.cast({
+	return U32.add(type, U32.cast({
 		size: 2,
 		align: 2,
 		copy: true,
@@ -112,7 +112,7 @@ export function exported(value: number, flag: boolean): number {
 	}
 }
 function withTheCConvention(value: number): number {
-	return U32.Mul.mul(value, U32.cast({
+	return U32.mul(value, U32.cast({
 		size: 8,
 		align: 8,
 		copy: true,
@@ -134,7 +134,7 @@ function withAttributes(): number {
 	}.size, "usize");
 }
 function constant(value: number): number {
-	return U32.Add.add(value, U32.cast({
+	return U32.add(value, U32.cast({
 		size: 4,
 		align: 4,
 		copy: true,

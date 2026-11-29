@@ -173,7 +173,7 @@ extension crate {
                     let called_closure_0: (V) throws(RydshiftMirror.Panic) -> () = { (dropped: V) throws(RydshiftMirror.Panic) -> () in
                         try DropV.drop(dropped)
                     }
-                    try held.extend(RydshiftMirror.Elements([try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_laid_bounds.rs", line: (27 as Swift.UInt32), column: (29 as Swift.UInt32)))], .sequential).dropping(called_closure_0))
+                    try held.extend(RydshiftMirror.Elements([try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_laid_bounds.rs", line: (27 as Swift.UInt32), column: (29 as Swift.UInt32)))], .sequential).dropping(called_closure_0))
                     let result: Swift.UInt = held.capacity
                     if RydshiftMirror.Live.holds(live_held) {
                         live_held = false
@@ -198,7 +198,7 @@ extension crate {
             }
 
             public static func same(_ this: crate.associated_laid_bounds.Held<V>, _ other: RydshiftMirror.TypeId) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(RydshiftMirror.Identified<V, Layout0>.typeId(), other, at: RydshiftMirror.Location(file: "fixtures/src/associated_laid_bounds.rs", line: (32 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(RydshiftMirror.Identified<V, Layout0>.typeId(), other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_laid_bounds.rs", line: (32 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -409,7 +409,7 @@ extension crate {
             public static func hold<V, Witness3: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ this: crate.associated_laid_bounds.Tagged<Tag>, _ value: V, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> crate.associated_laid_bounds.Held<(Tag, V)> where Witness3.Value == V, DropV.Value == V {
                 var live_value: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let operand: Swift.Optional<Tag> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_laid_bounds.rs", line: (80 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                    let operand: Swift.Optional<Tag> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_laid_bounds.rs", line: (80 as Swift.UInt32), column: (22 as Swift.UInt32))))
                     live_value = false
                     let result: crate.associated_laid_bounds.Held<(Tag, V)> = crate.associated_laid_bounds.Held<(Tag, V)>((operand!, value))
                     if RydshiftMirror.Live.holds(live_value) {
@@ -596,7 +596,7 @@ extension crate {
                 var temporary_2: Swift.Optional<Any> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_2: RydshiftMirror.Arguments
-                    temporary = .`some`(try Witness3.hold(holder, try Witness4.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/associated_laid_bounds.rs", line: (113 as Swift.UInt32), column: (34 as Swift.UInt32))), Witness4.self, DropValue_2.self))
+                    temporary = .`some`(try Witness3.hold(holder, try Witness4.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_laid_bounds.rs", line: (113 as Swift.UInt32), column: (34 as Swift.UInt32))), Witness4.self, DropValue_2.self))
                     let temporary_1: RydshiftMirror.RustString = try crate.associated_laid_bounds.shown(temporary!, crate.associated_laid_bounds.Holder__Associated551_Holding_Bound0<Witness3, Value_2, DropValue_2, Witness4, crate.associated_laid_bounds._Composed2<Layout0, Layout1>, crate.associated_laid_bounds._Composed3<Layout1, Layout0>>.self, crate.associated_laid_bounds.Holder__Associated551_Holding_Glue<Witness3, Value_2, DropValue_2>.self)
                     let value_4: RydshiftMirror.RustString = temporary_1
                     let value_3: H = holder

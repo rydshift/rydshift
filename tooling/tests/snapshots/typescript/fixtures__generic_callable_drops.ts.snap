@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, Closure, print, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/generic_callable_drops.rs", 13, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 13, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite1 = Location.at("fixtures/src/generic_callable_drops.rs", 27, 13);
-const panicSite2 = Location.at("fixtures/src/generic_callable_drops.rs", 46, 9);
-const panicSite3 = Location.at("fixtures/src/generic_callable_drops.rs", 54, 5);
-const panicSite4 = Location.at("fixtures/src/generic_callable_drops.rs", 60, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 27, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 46, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 54, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 60, 5);
 function dropGlue0<Call extends {
 	"call"(caller0?: Location, traitCaller?: Location): undefined;
 }["call"]>(value: Holder<Call>, drop0?: (value: Call) => void): void {

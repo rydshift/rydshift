@@ -5,7 +5,7 @@ import "../fixtures.std-locations.ts";
 import { U32, RustString, Fmt, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { OFFSET, describeShort } from "./second.ts";
-const panicSite0 = Location.at("fixtures/src/issue_module_cycles.rs", 6, 30);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_module_cycles.rs", 6, 30);
 var BASECell: {
 	v: number;
 } | undefined;

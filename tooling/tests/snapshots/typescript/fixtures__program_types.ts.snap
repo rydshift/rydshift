@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseIntError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromIntError, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_types.rs", 23, 14);
-const panicSite1 = Location.at("fixtures/src/program_types.rs", 31, 14);
-const panicSite2 = Location.at("fixtures/src/program_types.rs", 220, 35);
-const panicSite3 = Location.at("fixtures/src/program_types.rs", 324, 55);
-const panicSite4 = Location.at("fixtures/src/program_types.rs", 346, 10);
+const panicSite0 = Location.at("tooling/fixtures/src/program_types.rs", 23, 14);
+const panicSite1 = Location.at("tooling/fixtures/src/program_types.rs", 31, 14);
+const panicSite2 = Location.at("tooling/fixtures/src/program_types.rs", 220, 35);
+const panicSite3 = Location.at("tooling/fixtures/src/program_types.rs", 324, 55);
+const panicSite4 = Location.at("tooling/fixtures/src/program_types.rs", 346, 10);
 type Meters = {
 	0: number;
 };

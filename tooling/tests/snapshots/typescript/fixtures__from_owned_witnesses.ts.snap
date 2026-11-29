@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Bool, RustString, Fmt, print, Io, Vec, unwinding, Discriminant, VecDeque, BinaryHeap, ExitCode, Iter, Location } from "@rydshift/mirror";
 import type { ErrorKind, IoError, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/from_owned_witnesses.rs", 9, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/from_owned_witnesses.rs", 9, 5);
 function convert<
 	S,
 	T

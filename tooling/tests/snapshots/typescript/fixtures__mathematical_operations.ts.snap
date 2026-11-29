@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U32, F64, Bool, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/mathematical_operations.rs", 2, 5);
-const panicSite1 = Location.at("fixtures/src/mathematical_operations.rs", 10, 5);
-const panicSite2 = Location.at("fixtures/src/mathematical_operations.rs", 30, 5);
-const panicSite3 = Location.at("fixtures/src/mathematical_operations.rs", 86, 9);
-const panicSite4 = Location.at("fixtures/src/mathematical_operations.rs", 87, 9);
-const panicSite5 = Location.at("fixtures/src/mathematical_operations.rs", 94, 42);
-const panicSite6 = Location.at("fixtures/src/mathematical_operations.rs", 94, 28);
+const panicSite0 = Location.at("tooling/fixtures/src/mathematical_operations.rs", 2, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/mathematical_operations.rs", 10, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/mathematical_operations.rs", 30, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/mathematical_operations.rs", 86, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/mathematical_operations.rs", 87, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/mathematical_operations.rs", 94, 42);
+const panicSite6 = Location.at("tooling/fixtures/src/mathematical_operations.rs", 94, 28);
 export function add(a: number, b: number): number {
 	return I32.add(a, b, panicSite0);
 }

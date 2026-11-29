@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/inherent_projection_drops.rs", 61, 20);
-const panicSite1 = Location.at("fixtures/src/inherent_projection_drops.rs", 72, 33);
+const panicSite0 = Location.at("tooling/fixtures/src/inherent_projection_drops.rs", 61, 20);
+const panicSite1 = Location.at("tooling/fixtures/src/inherent_projection_drops.rs", 72, 33);
 function dropGlue0<
 	I,
 	Associated0

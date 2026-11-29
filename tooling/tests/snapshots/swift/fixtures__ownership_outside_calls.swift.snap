@@ -365,7 +365,7 @@ extension crate {
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("panic pinned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value_1)
             }
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic in pinned call")), at: RydshiftMirror.Location(file: "fixtures/src/ownership_outside_calls.rs", line: (45 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic in pinned call")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/ownership_outside_calls.rs", line: (45 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func super_let_temporary_scope() throws(RydshiftMirror.Panic) -> () {
@@ -592,7 +592,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value: Swift.Optional<RydshiftMirror.Poll<()>> = nil
-                    value = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/ownership_outside_calls.rs", line: (56 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                    value = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/ownership_outside_calls.rs", line: (56 as Swift.UInt32), column: (15 as Swift.UInt32)))
                     let value_1: RydshiftMirror.Poll<()> = value!
                     block_1: do {
                         block_2: do {
@@ -776,7 +776,7 @@ extension crate {
 
             private func after_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 try crate.ownership_outside_calls.read_loud(self.borrowed!)
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic with async temporary")), at: RydshiftMirror.Location(file: "fixtures/src/ownership_outside_calls.rs", line: (64 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic with async temporary")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/ownership_outside_calls.rs", line: (64 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 return RydshiftMirror.StepEnd<()>.fell
             }
 
@@ -796,7 +796,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value: Swift.Optional<RydshiftMirror.Poll<()>> = nil
-                    value = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/ownership_outside_calls.rs", line: (62 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                    value = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/ownership_outside_calls.rs", line: (62 as Swift.UInt32), column: (15 as Swift.UInt32)))
                     let value_1: RydshiftMirror.Poll<()> = value!
                     block_1: do {
                         block_2: do {
@@ -990,7 +990,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value: Swift.Optional<RydshiftMirror.Poll<()>> = nil
-                    value = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/ownership_outside_calls.rs", line: (71 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    value = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/ownership_outside_calls.rs", line: (71 as Swift.UInt32), column: (25 as Swift.UInt32)))
                     let value_1: RydshiftMirror.Poll<()> = value!
                     block_1: do {
                         block_2: do {
@@ -1181,7 +1181,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value: Swift.Optional<RydshiftMirror.Poll<()>> = nil
-                    value = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/ownership_outside_calls.rs", line: (75 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                    value = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/ownership_outside_calls.rs", line: (75 as Swift.UInt32), column: (27 as Swift.UInt32)))
                     let value_1: RydshiftMirror.Poll<()> = value!
                     block_1: do {
                         block_2: do {

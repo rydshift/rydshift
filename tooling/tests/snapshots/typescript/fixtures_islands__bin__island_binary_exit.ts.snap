@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./island_binary_exit.std-locations.ts";
-import { I32, U8, Fmt, print, Io, Process, unwinding, Discriminant } from "@rydshift/mirror";
+import { I32, U8, Fmt, print, Io, Process, unwinding, Never, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Guard): void {
 	drop(value);
@@ -38,6 +38,7 @@ function leave(status: number): undefined {
 	}]);
 	print(v);
 	Io.exit(status);
+	return Never.unreachable();
 }
 function main(): undefined {
 	const _guard: Guard = {} satisfies Guard;

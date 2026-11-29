@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate.module_visibility {
     public enum shapes {
         public static func area(_ width: Swift.UInt32, _ height: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Integer<Swift.UInt32>.mul(width, height, at: RydshiftMirror.Location(file: "fixtures/src/module_visibility.rs", line: (6 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(width, height, at: RydshiftMirror.Location(file: "tooling/fixtures/src/module_visibility.rs", line: (6 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
 
         nonisolated(unsafe) public static var UNIT: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in

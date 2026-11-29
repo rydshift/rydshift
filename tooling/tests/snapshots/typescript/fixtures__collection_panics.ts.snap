@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, IntegerCrossing, Str, RustString, Fmt, print, Vec, Option, Range, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/collection_panics.rs", 16, 26);
-const panicSite1 = Location.at("fixtures/src/collection_panics.rs", 21, 12);
-const panicSite2 = Location.at("fixtures/src/collection_panics.rs", 26, 12);
-const panicSite3 = Location.at("fixtures/src/collection_panics.rs", 36, 24);
-const panicSite4 = Location.at("fixtures/src/collection_panics.rs", 47, 29);
-const panicSite5 = Location.at("fixtures/src/collection_panics.rs", 52, 25);
-const panicSite6 = Location.at("fixtures/src/collection_panics.rs", 58, 23);
-const panicSite7 = Location.at("fixtures/src/collection_panics.rs", 63, 23);
-const panicSite8 = Location.at("fixtures/src/collection_panics.rs", 68, 25);
+const panicSite0 = Location.at("tooling/fixtures/src/collection_panics.rs", 16, 26);
+const panicSite1 = Location.at("tooling/fixtures/src/collection_panics.rs", 21, 12);
+const panicSite2 = Location.at("tooling/fixtures/src/collection_panics.rs", 26, 12);
+const panicSite3 = Location.at("tooling/fixtures/src/collection_panics.rs", 36, 24);
+const panicSite4 = Location.at("tooling/fixtures/src/collection_panics.rs", 47, 29);
+const panicSite5 = Location.at("tooling/fixtures/src/collection_panics.rs", 52, 25);
+const panicSite6 = Location.at("tooling/fixtures/src/collection_panics.rs", 58, 23);
+const panicSite7 = Location.at("tooling/fixtures/src/collection_panics.rs", 63, 23);
+const panicSite8 = Location.at("tooling/fixtures/src/collection_panics.rs", 68, 25);
 function sized(length: number | bigint): number[] {
 	return Iter.collectVec(Iter.map(Range.new<number | bigint>(0, length), (index: number | bigint): number => {
 		return U32.cast(index, "usize");

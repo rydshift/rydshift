@@ -77,7 +77,7 @@ extension crate {
 
         public static func items(_ base: Swift.UInt32, _ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.iterator_consumers.Noisy> {
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.iterator_consumers.Noisy = { (offset: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.iterator_consumers.Noisy in
-                return crate.iterator_consumers.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(base, offset, at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers.rs", line: (11 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                return crate.iterator_consumers.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(base, offset, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers.rs", line: (11 as Swift.UInt32), column: (35 as Swift.UInt32))))
             }
             let called_closure_1: (crate.iterator_consumers.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_consumers.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_consumers.Noisy._drop(dropped)

@@ -89,7 +89,7 @@ extension crate {
             public static func addAssign(_ this: inout crate.operand_order_places.Meters, _ other: crate.operand_order_places.Meters) throws(RydshiftMirror.Panic) -> () {
                 do {
                     let value = other._0
-                    this._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, value, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return
             }
@@ -107,7 +107,7 @@ extension crate {
         }
 
         public static func sum3(_ first: Swift.UInt32, _ second: Swift.UInt32, _ third: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.add(first, second, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32))), third, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.add(first, second, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32))), third, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -116,8 +116,8 @@ extension crate {
             var cells: Swift.Array<Swift.UInt32> = Swift.Array<Swift.UInt32>(repeating: value, count: (4 as Swift.Int))
             do {
                 let value_1 = try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("value"), (5 as Swift.UInt32), RydshiftMirror.NoGlue<Swift.UInt32>.self)
-                let value_2 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("index"), (1 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), cells.count, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                cells[value_2] = try RydshiftMirror.Integer<Swift.UInt32>.add(cells[value_2], value_1, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_2 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("index"), (1 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), cells.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                cells[value_2] = try RydshiftMirror.Integer<Swift.UInt32>.add(cells[value_2], value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_3: RydshiftMirror.Arguments
@@ -138,7 +138,7 @@ extension crate {
             }
             var lengths: Swift.Array<crate.operand_order_places.Meters> = [crate.operand_order_places.Meters((0 as Swift.UInt32)), crate.operand_order_places.Meters((0 as Swift.UInt32))]
             do {
-                let value_7 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("index"), (0 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), lengths.count, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (46 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_7 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("index"), (0 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), lengths.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (46 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 let called_closure_2: () -> crate.operand_order_places.Meters = { () -> crate.operand_order_places.Meters in
                     return lengths[value_7]
                 }
@@ -167,7 +167,7 @@ extension crate {
             }
             do {
                 let value_13: Swift.UInt32 = try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("value"), (7 as Swift.UInt32), RydshiftMirror.NoGlue<Swift.UInt32>.self)
-                let value_14 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("index"), (2 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), cells.count, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_14 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("index"), (2 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), cells.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 cells[value_14] = value_13
             }
             do {
@@ -187,7 +187,7 @@ extension crate {
                 value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("assignment: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_15)
             }
-            let total: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("left"), (1 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self), try RydshiftMirror.Integer<Swift.Int32>.mul(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("right"), (2 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self), try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("factor"), (3 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self), at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (50 as Swift.UInt32), column: (39 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (50 as Swift.UInt32), column: (17 as Swift.UInt32)))
+            let total: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("left"), (1 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self), try RydshiftMirror.Integer<Swift.Int32>.mul(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("right"), (2 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self), try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("factor"), (3 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (50 as Swift.UInt32), column: (39 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (50 as Swift.UInt32), column: (17 as Swift.UInt32)))
             do {
                 var value_19: RydshiftMirror.Arguments
                 let temporary_3: RydshiftMirror.RustString = try crate.operand_order_places.Log.take(log)
@@ -312,9 +312,9 @@ extension crate {
             var grid: Swift.Array<Swift.Array<Swift.UInt32>> = Swift.Array<Swift.Array<Swift.UInt32>>(repeating: value_48, count: (2 as Swift.Int))
             do {
                 let value_49 = try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("amount"), (4 as Swift.UInt32), RydshiftMirror.NoGlue<Swift.UInt32>.self)
-                let value_50 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("row"), (1 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), grid.count, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                let value_51 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("column"), (0 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), grid[value_50].count, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                grid[value_50][value_51] = try RydshiftMirror.Integer<Swift.UInt32>.add(grid[value_50][value_51], value_49, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_50 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("row"), (1 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), grid.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_51 = try RydshiftMirror.Bounds.checked(try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("column"), (0 as Swift.UInt), RydshiftMirror.NoGlue<Swift.UInt>.self), grid[value_50].count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                grid[value_50][value_51] = try RydshiftMirror.Integer<Swift.UInt32>.add(grid[value_50][value_51], value_49, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_52: RydshiftMirror.Arguments
@@ -336,11 +336,11 @@ extension crate {
             var shift: Swift.UInt32 = (1 as Swift.UInt32)
             do {
                 let value_56 = try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("shift"), (3 as Swift.Int32), RydshiftMirror.NoGlue<Swift.Int32>.self)
-                shift = try RydshiftMirror.Integer<Swift.UInt32>.shl(shift, value_56, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (75 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                shift = try RydshiftMirror.Integer<Swift.UInt32>.shl(shift, value_56, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (75 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 let value_57 = try crate.operand_order_places.Log.note(log, RydshiftMirror.Str("minus"), (2 as Swift.UInt32), RydshiftMirror.NoGlue<Swift.UInt32>.self)
-                shift = try RydshiftMirror.Integer<Swift.UInt32>.sub(shift, value_57, at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (76 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                shift = try RydshiftMirror.Integer<Swift.UInt32>.sub(shift, value_57, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (76 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_58: RydshiftMirror.Arguments
@@ -371,7 +371,7 @@ extension crate.operand_order_places.Log {
             do {
                 var temporary: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>>> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary = .`some`(try this._0.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (11 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                    temporary = .`some`(try this._0.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (11 as Swift.UInt32), column: (16 as Swift.UInt32))))
                     let called_closure_0: () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>> in
                         return temporary!
                     }
@@ -416,7 +416,7 @@ extension crate.operand_order_places.Log {
         let joined: RydshiftMirror.RustString
         var temporary: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<RydshiftMirror.Str>>> = nil
         do throws(RydshiftMirror.Panic) {
-            temporary = .`some`(try this._0.borrow(at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (16 as Swift.UInt32), column: (29 as Swift.UInt32))))
+            temporary = .`some`(try this._0.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (16 as Swift.UInt32), column: (29 as Swift.UInt32))))
             joined = try RydshiftMirror.Str.join(temporary!.value.elements[...], RydshiftMirror.Str(" "))
         } catch let panic {
             let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -435,7 +435,7 @@ extension crate.operand_order_places.Log {
         do {
             var temporary_1: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>>> = nil
             do throws(RydshiftMirror.Panic) {
-                temporary_1 = .`some`(try this._0.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/operand_order_places.rs", line: (17 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                temporary_1 = .`some`(try this._0.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order_places.rs", line: (17 as Swift.UInt32), column: (16 as Swift.UInt32))))
                 let called_closure_1: () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Str>> in
                     return temporary_1!
                 }

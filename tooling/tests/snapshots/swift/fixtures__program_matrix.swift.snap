@@ -75,7 +75,7 @@ extension crate {
                 let called_closure_0: (T) throws(RydshiftMirror.Panic) -> () = { (dropped: T) throws(RydshiftMirror.Panic) -> () in
                     try DropT.drop(dropped)
                 }
-                return crate.program_matrix.Matrix<T>(rows: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.rows, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), columns: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.columns, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), values: try this.values.clone(Witness1.self, called_closure_0))
+                return crate.program_matrix.Matrix<T>(rows: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.rows, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), columns: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.columns, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), values: try this.values.clone(Witness1.self, called_closure_0))
             }
         }
 
@@ -91,7 +91,7 @@ extension crate {
             public static func eq(_ this: crate.program_matrix.Matrix<T>, _ other: crate.program_matrix.Matrix<T>) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = (this.rows == other.rows) && (this.columns == other.columns)
                 if decided {
-                    decided = try RydshiftMirror.Vec<T>.PartialEq<Witness1>.eq(this.values, other.values, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try RydshiftMirror.Vec<T>.PartialEq<Witness1>.eq(this.values, other.values, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (4 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -174,7 +174,7 @@ extension crate {
                         block_1: do {
                             let left_val: (Swift.UInt, Swift.UInt) = value.0
                             let right_val: (Swift.UInt, Swift.UInt) = value.1
-                            if !(try RydshiftMirror.EqPartialEq<RydshiftMirror.TuplePartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>>>.eq(left_val, right_val, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (88 as Swift.UInt32), column: (9 as Swift.UInt32)))) {
+                            if !(try RydshiftMirror.EqPartialEq<RydshiftMirror.TuplePartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>>>.eq(left_val, right_val, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (88 as Swift.UInt32), column: (9 as Swift.UInt32)))) {
                                 let kind: Swift.StaticString = ("==" as Swift.StaticString)
                                 do {
                                     let value_1: (Swift.UInt, Swift.UInt) = left_val
@@ -185,7 +185,7 @@ extension crate {
                                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_2, formatter_1)
                                     }
-                                    try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("matrix addition shape mismatch"))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (88 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("matrix addition shape mismatch"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (88 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                 }
                             }
                             break block
@@ -197,7 +197,7 @@ extension crate {
                 let values: RydshiftMirror.Vec<T> = try operand_1!.map({ (parameter: (T, T)) throws(RydshiftMirror.Panic) -> T in
                     let left: T = parameter.0
                     let right_1: T = parameter.1
-                    return try Witness2.add(Witness0.copy(left), Witness0.copy(right_1), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (97 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                    return try Witness2.add(Witness0.copy(left), Witness0.copy(right_1), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (97 as Swift.UInt32), column: (34 as Swift.UInt32)))
                 }).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
                 return try crate.program_matrix.Matrix.new(this.rows, this.columns, values, RydshiftMirror.NoGlue<T>.self)
             }
@@ -243,14 +243,14 @@ extension crate {
                                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Integer<Swift.UInt>.Debug.fmt(value_2, formatter_1)
                                     }
-                                    try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("matrix multiplication shape mismatch"))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (110 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("matrix multiplication shape mismatch"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (110 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                 }
                             }
                             break block
                         }
                     }
                 }
-                let values: RydshiftMirror.Vec<T> = try RydshiftMirror.Vec<T>.withCapacity(try RydshiftMirror.Integer<Swift.UInt>.mul(this.rows, right.columns, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (114 as Swift.UInt32), column: (45 as Swift.UInt32))), RydshiftMirror.VecGrowth(Layout0.self))
+                let values: RydshiftMirror.Vec<T> = try RydshiftMirror.Vec<T>.withCapacity(try RydshiftMirror.Integer<Swift.UInt>.mul(this.rows, right.columns, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (114 as Swift.UInt32), column: (45 as Swift.UInt32))), RydshiftMirror.VecGrowth(Layout0.self))
                 do {
                     let value_3 = (0 as Swift.UInt)
                     let value_4 = this.rows
@@ -270,7 +270,7 @@ extension crate {
                                 block_4: while let offset: Swift.UInt = next_2 {
                                     next_2 = RydshiftMirror.Integer<Swift.UInt>.rangeNext(offset, value_8)
                                     do {
-                                        let value_9: T = try Witness0.add(Witness3.copy(total), try Witness2.mul(Witness3.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, offset), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (41 as Swift.UInt32)))), Witness3.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(right, (offset, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (64 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (37 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                                        let value_9: T = try Witness0.add(Witness3.copy(total), try Witness2.mul(Witness3.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, offset), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (41 as Swift.UInt32)))), Witness3.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(right, (offset, column), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (64 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (37 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (119 as Swift.UInt32), column: (29 as Swift.UInt32)))
                                         total = value_9
                                     }
                                 }
@@ -316,7 +316,7 @@ extension crate {
                                 do {
                                     let value_8: RydshiftMirror.Formatter = formatter
                                     var value_6: RydshiftMirror.Arguments
-                                    let args: RydshiftMirror.Tuple1<T> = RydshiftMirror.Tuple1(try crate.program_matrix.impl6<T, DropT>.index(this, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (149 as Swift.UInt32), column: (45 as Swift.UInt32))))
+                                    let args: RydshiftMirror.Tuple1<T> = RydshiftMirror.Tuple1(try crate.program_matrix.impl6<T, DropT>.index(this, (row, column), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (149 as Swift.UInt32), column: (45 as Swift.UInt32))))
                                     let value_7: T = args._0
                                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try Witness1.fmt(value_7, formatter_1)
@@ -336,7 +336,7 @@ extension crate {
                                 return .err(value_10.errValue)
                             }
                         }
-                        if (try RydshiftMirror.Integer<Swift.UInt>.add(row, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (152 as Swift.UInt32), column: (16 as Swift.UInt32)))) < this.rows {
+                        if (try RydshiftMirror.Integer<Swift.UInt>.add(row, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (152 as Swift.UInt32), column: (16 as Swift.UInt32)))) < this.rows {
                             do {
                                 let value_11: RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> = try formatter.writeFmt(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
                                 if !value_11.isOk {
@@ -368,7 +368,7 @@ extension crate {
                                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt>.Debug.fmt(value_2, formatter_1)
                                 }
-                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("trace requires a square matrix"))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (164 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("trace requires a square matrix"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (164 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             }
                         }
                         break block
@@ -379,7 +379,7 @@ extension crate {
             let value_5: T = try Witness5.`default`()
             let matrix_1: crate.program_matrix.Matrix<T> = matrix
             let value_3 = { (total: T, index: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
-                return try Witness3.add(Witness1.copy(total), Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(matrix_1, (index, index), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (168 as Swift.UInt32), column: (70 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (168 as Swift.UInt32), column: (56 as Swift.UInt32)))
+                return try Witness3.add(Witness1.copy(total), Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(matrix_1, (index, index), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (168 as Swift.UInt32), column: (70 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (168 as Swift.UInt32), column: (56 as Swift.UInt32)))
             }
             return try value_4.fold(value_5, value_3)
         }
@@ -406,7 +406,7 @@ extension crate {
                 let value_3 = operand!
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> T = { () throws(RydshiftMirror.Panic) -> T in
                     let called_closure_0: (T, T) throws(RydshiftMirror.Panic) -> T = { (total: T, value_2: T) throws(RydshiftMirror.Panic) -> T in
-                        return try Witness3.add(Witness1.copy(total), Witness1.copy(value_2), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (180 as Swift.UInt32), column: (52 as Swift.UInt32)))
+                        return try Witness3.add(Witness1.copy(total), Witness1.copy(value_2), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (180 as Swift.UInt32), column: (52 as Swift.UInt32)))
                     }
                     return try value_3.fold(value_1, called_closure_0)
                 }
@@ -436,7 +436,7 @@ extension crate {
                                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt>.Debug.fmt(value_2, formatter_1)
                                 }
-                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("dot product shape mismatch"))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (189 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("dot product shape mismatch"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (189 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             }
                         }
                         break block
@@ -464,7 +464,7 @@ extension crate {
                 return try value_5.fold(value_4, { (total: T, parameter: (T, T)) throws(RydshiftMirror.Panic) -> T in
                     let left_1: T = parameter.0
                     let right_1: T = parameter.1
-                    return try Witness3.add(Witness1.copy(total), try Witness4.mul(Witness1.copy(left_1), Witness1.copy(right_1), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (193 as Swift.UInt32), column: (60 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (193 as Swift.UInt32), column: (52 as Swift.UInt32)))
+                    return try Witness3.add(Witness1.copy(total), try Witness4.mul(Witness1.copy(left_1), Witness1.copy(right_1), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (193 as Swift.UInt32), column: (60 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (193 as Swift.UInt32), column: (52 as Swift.UInt32)))
                 })
             }
             let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -476,7 +476,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let left: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (3 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(1 as Swift.Int64), (2 as Swift.Int64), (3 as Swift.Int64), (4 as Swift.Int64), (5 as Swift.Int64), (6 as Swift.Int64)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Int64>.self)
             let right: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.Matrix.new((3 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Int64>(elements: [(7 as Swift.Int64), (8 as Swift.Int64), (9 as Swift.Int64), (10 as Swift.Int64), (11 as Swift.Int64), (12 as Swift.Int64)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Int64>.self)
-            let product: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(left, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (199 as Swift.UInt32), column: (24 as Swift.UInt32))), right)
+            let product: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(left, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (199 as Swift.UInt32), column: (24 as Swift.UInt32))), right)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (Swift.UInt, Swift.UInt, crate.program_matrix.Matrix<Swift.Int64>) = (left.rows, left.columns, left)
@@ -584,7 +584,7 @@ extension crate {
             }
             do {
                 var value_21: RydshiftMirror.Arguments
-                let temporary_5: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(product, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (48 as Swift.UInt32))), try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(identity, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (67 as Swift.UInt32))))
+                let temporary_5: crate.program_matrix.Matrix<Swift.Int64> = try crate.program_matrix.impl9<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Add, RydshiftMirror.Integer<Swift.Int64>.Mul, RydshiftMirror.Integer<Swift.Int64>.Copy, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.Integer<Swift.Int64>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout0>>.mul(try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(product, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (48 as Swift.UInt32))), try crate.program_matrix.impl1<Swift.Int64, RydshiftMirror.Integer<Swift.Int64>.Clone, RydshiftMirror.NoGlue<Swift.Int64>>.clone(identity, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (210 as Swift.UInt32), column: (67 as Swift.UInt32))))
                 let args_16: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Int64>> = RydshiftMirror.Tuple1(temporary_5)
                 let value_22: crate.program_matrix.Matrix<Swift.Int64> = args_16._0
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -608,7 +608,7 @@ extension crate {
             }
             let floats: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Double>(elements: [(1.5 as Swift.Double), (2.0 as Swift.Double), (-0.5 as Swift.Double), (4.0 as Swift.Double)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Double>.self)
             let scale: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.Matrix.new((2 as Swift.UInt), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.Double>(elements: [(2.0 as Swift.Double), (0.0 as Swift.Double), (0.0 as Swift.Double), (0.5 as Swift.Double)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))), RydshiftMirror.NoGlue<Swift.Double>.self)
-            let transformed: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.impl9<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Add, RydshiftMirror.Floating<Swift.Double>.Mul, RydshiftMirror.Floating<Swift.Double>.Copy, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.Floating<Swift.Double>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout1>>.mul(try crate.program_matrix.impl1<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.NoGlue<Swift.Double>>.clone(floats, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (215 as Swift.UInt32), column: (30 as Swift.UInt32))), scale)
+            let transformed: crate.program_matrix.Matrix<Swift.Double> = try crate.program_matrix.impl9<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Add, RydshiftMirror.Floating<Swift.Double>.Mul, RydshiftMirror.Floating<Swift.Double>.Copy, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.Floating<Swift.Double>.Default, RydshiftMirror.TableItems.Of<crate.program_matrix._Layout1>>.mul(try crate.program_matrix.impl1<Swift.Double, RydshiftMirror.Floating<Swift.Double>.Clone, RydshiftMirror.NoGlue<Swift.Double>>.clone(floats, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (215 as Swift.UInt32), column: (30 as Swift.UInt32))), scale)
             do {
                 var value_25: RydshiftMirror.Arguments
                 let args_20: RydshiftMirror.Tuple1<crate.program_matrix.Matrix<Swift.Double>> = RydshiftMirror.Tuple1(floats)
@@ -671,7 +671,7 @@ extension crate {
                 let called_closure_19: (crate.program_matrix.Matrix<Swift.Double>) -> () = { (written: crate.program_matrix.Matrix<Swift.Double>) -> () in
                     edited = written
                 }
-                let value_34 = try crate.program_matrix.impl7<Swift.Double, RydshiftMirror.NoGlue<Swift.Double>>.indexMut(RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19), ((0 as Swift.UInt), (2 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (222 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_34 = try crate.program_matrix.impl7<Swift.Double, RydshiftMirror.NoGlue<Swift.Double>>.indexMut(RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19), ((0 as Swift.UInt), (2 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (222 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 value_34.value = (2.5 as Swift.Double)
             }
             do {
@@ -681,7 +681,7 @@ extension crate {
                 let called_closure_21: (crate.program_matrix.Matrix<Swift.Double>) -> () = { (written_1: crate.program_matrix.Matrix<Swift.Double>) -> () in
                     edited = written_1
                 }
-                let value_35 = try crate.program_matrix.impl7<Swift.Double, RydshiftMirror.NoGlue<Swift.Double>>.indexMut(RydshiftMirror.MutRef(get: called_closure_20, set: called_closure_21), ((2 as Swift.UInt), (0 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (223 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_35 = try crate.program_matrix.impl7<Swift.Double, RydshiftMirror.NoGlue<Swift.Double>>.indexMut(RydshiftMirror.MutRef(get: called_closure_20, set: called_closure_21), ((2 as Swift.UInt), (0 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (223 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 value_35.value = (-1.25 as Swift.Double)
             }
             do {
@@ -762,7 +762,7 @@ extension crate.program_matrix.Matrix {
         var live_values: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
             do {
-                let value: (Swift.UInt, Swift.UInt) = (try RydshiftMirror.Integer<Swift.UInt>.mul(rows, columns, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (13 as Swift.UInt32), column: (20 as Swift.UInt32))), values.len)
+                let value: (Swift.UInt, Swift.UInt) = (try RydshiftMirror.Integer<Swift.UInt>.mul(rows, columns, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (13 as Swift.UInt32), column: (20 as Swift.UInt32))), values.len)
                 block: do {
                     block_1: do {
                         let left_val: Swift.UInt = value.0
@@ -778,7 +778,7 @@ extension crate.program_matrix.Matrix {
                                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt>.Debug.fmt(value_2, formatter_1)
                                 }
-                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("matrix shape mismatch"))), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("matrix shape mismatch"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
                             }
                         }
                         break block
@@ -830,7 +830,7 @@ extension crate.program_matrix.Matrix {
                 var next_1: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value_2, value_3)
                 block_1: while let row: Swift.UInt = next_1 {
                     next_1 = RydshiftMirror.Integer<Swift.UInt>.rangeNext(row, value_3)
-                    try values.push(Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (31 as Swift.UInt32), column: (33 as Swift.UInt32)))))
+                    try values.push(Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(this, (row, column), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (31 as Swift.UInt32), column: (33 as Swift.UInt32)))))
                 }
             }
         }
@@ -841,7 +841,7 @@ extension crate.program_matrix.Matrix {
         let value_1: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), this.columns)
         let `self`: crate.program_matrix.Matrix<T> = this
         let value = { (column: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
-            return Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(`self`, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (39 as Swift.UInt32), column: (31 as Swift.UInt32))))
+            return Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(`self`, (row, column), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (39 as Swift.UInt32), column: (31 as Swift.UInt32))))
         }
         return try value_1.map(value).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
     }
@@ -850,7 +850,7 @@ extension crate.program_matrix.Matrix {
         let value_1: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), this.rows)
         let `self`: crate.program_matrix.Matrix<T> = this
         let value = { (row: Swift.UInt) throws(RydshiftMirror.Panic) -> T in
-            return Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(`self`, (row, column), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (44 as Swift.UInt32), column: (38 as Swift.UInt32))))
+            return Witness1.copy(try crate.program_matrix.impl6<T, RydshiftMirror.NoGlue<T>>.index(`self`, (row, column), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (44 as Swift.UInt32), column: (38 as Swift.UInt32))))
         }
         return try value_1.map(value).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
     }
@@ -899,7 +899,7 @@ extension crate.program_matrix.Matrix {
 
 extension crate.program_matrix.Matrix {
     public static func identity<Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.FromWitness, Layout0: RydshiftMirror.TableItemsKind>(_ size: Swift.UInt, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> crate.program_matrix.Matrix<T> where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T, Witness4.Value == T, Witness4.Source == Swift.UInt8 {
-        var matrix: crate.program_matrix.Matrix<T> = try crate.program_matrix.Matrix.new(size, size, try RydshiftMirror.Vec<T>.fromElem(try Witness3.`default`(), try RydshiftMirror.Integer<Swift.UInt>.mul(size, size, at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (133 as Swift.UInt32), column: (67 as Swift.UInt32))), Witness2.self, RydshiftMirror.VecGrowth(Layout0.self)), RydshiftMirror.NoGlue<T>.self)
+        var matrix: crate.program_matrix.Matrix<T> = try crate.program_matrix.Matrix.new(size, size, try RydshiftMirror.Vec<T>.fromElem(try Witness3.`default`(), try RydshiftMirror.Integer<Swift.UInt>.mul(size, size, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (133 as Swift.UInt32), column: (67 as Swift.UInt32))), Witness2.self, RydshiftMirror.VecGrowth(Layout0.self)), RydshiftMirror.NoGlue<T>.self)
         do {
             let value = (0 as Swift.UInt)
             let value_1 = size
@@ -907,14 +907,14 @@ extension crate.program_matrix.Matrix {
             block: while let index: Swift.UInt = next {
                 next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(index, value_1)
                 do {
-                    let value_2: T = try Witness4.from((1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (135 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                    let value_2: T = try Witness4.from((1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (135 as Swift.UInt32), column: (38 as Swift.UInt32)))
                     let called_closure_0: () -> crate.program_matrix.Matrix<T> = { () -> crate.program_matrix.Matrix<T> in
                         return matrix
                     }
                     let called_closure_1: (crate.program_matrix.Matrix<T>) -> () = { (written: crate.program_matrix.Matrix<T>) -> () in
                         matrix = written
                     }
-                    let value_3 = try crate.program_matrix.impl7<T, RydshiftMirror.NoGlue<T>>.indexMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (index, index), at: RydshiftMirror.Location(file: "fixtures/src/program_matrix.rs", line: (135 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                    let value_3 = try crate.program_matrix.impl7<T, RydshiftMirror.NoGlue<T>>.indexMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (index, index), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_matrix.rs", line: (135 as Swift.UInt32), column: (19 as Swift.UInt32)))
                     value_3.value = value_2
                 }
             }

@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/copy_not_clone.rs", 15, 22);
-const panicSite1 = Location.at("fixtures/src/copy_not_clone.rs", 15, 31);
-const panicSite2 = Location.at("fixtures/src/copy_not_clone.rs", 23, 15);
-const panicSite3 = Location.at("fixtures/src/copy_not_clone.rs", 27, 10);
+const panicSite0 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 15, 22);
+const panicSite1 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 15, 31);
+const panicSite2 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 23, 15);
+const panicSite3 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 27, 10);
 const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
-const panicSite4 = Location.at("fixtures/src/copy_not_clone.rs", 42, 11);
-const panicSite5 = Location.at("fixtures/src/copy_not_clone.rs", 50, 12);
-const panicSite6 = Location.at("fixtures/src/copy_not_clone.rs", 50, 27);
-const panicSite7 = Location.at("fixtures/src/copy_not_clone.rs", 77, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 42, 11);
+const panicSite5 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 50, 12);
+const panicSite6 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 50, 27);
+const panicSite7 = Location.at("tooling/fixtures/src/copy_not_clone.rs", 77, 5);
 type Tally<T> = {
 	0: T;
 	1: number;

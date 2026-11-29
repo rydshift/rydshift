@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I32, I64, U8, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Option, RangeInclusive, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/inclusive_ranges.rs", 4, 35);
-const panicSite1 = Location.at("fixtures/src/inclusive_ranges.rs", 13, 22);
-const panicSite2 = Location.at("fixtures/src/inclusive_ranges.rs", 24, 23);
+const panicSite0 = Location.at("tooling/fixtures/src/inclusive_ranges.rs", 4, 35);
+const panicSite1 = Location.at("tooling/fixtures/src/inclusive_ranges.rs", 13, 22);
+const panicSite2 = Location.at("tooling/fixtures/src/inclusive_ranges.rs", 24, 23);
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.new<number>(250, 255, U8), void 0, panicSite0))] satisfies [number | bigint];

@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Island, Vec, panicArguments, unwinding, Option, Result, Unit, RefRecord, OnceCell, OnceLock, LazyCell, LazyLock, Discriminant, AssertUnwindSafe, Unwind, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/lazy_cells.rs", 67, 48);
+const panicSite0 = Location.at("tooling/fixtures/src/lazy_cells.rs", 67, 48);
 function dropGlue0(value: Result<number, Dyn<{
 	readonly typeId: string;
 } & {

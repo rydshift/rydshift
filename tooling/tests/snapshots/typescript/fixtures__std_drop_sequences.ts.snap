@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, ArrayIter, RepeatIter, RepeatNIter, MapIter, TakeIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_drop_sequences.rs", 37, 13);
-const panicSite1 = Location.at("fixtures/src/std_drop_sequences.rs", 89, 76);
-const panicSite2 = Location.at("fixtures/src/std_drop_sequences.rs", 91, 70);
-const panicSite3 = Location.at("fixtures/src/std_drop_sequences.rs", 256, 21);
-const panicSite4 = Location.at("fixtures/src/std_drop_sequences.rs", 264, 69);
+const panicSite0 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 37, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 89, 76);
+const panicSite2 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 91, 70);
+const panicSite3 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 256, 21);
+const panicSite4 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 264, 69);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

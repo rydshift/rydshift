@@ -27,12 +27,12 @@ extension crate {
             }
 
             public static func read(_ this: inout crate.buffered_io.Chunked, _ buffer: RydshiftMirror.MutSlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError> {
-                this.reads = try RydshiftMirror.Integer<Swift.UInt>.add(this.reads, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (17 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                let count: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.Ord.min(try RydshiftMirror.Integer<Swift.UInt>.Ord.min(Swift.UInt(buffer.shared.count), (3 as Swift.UInt)), try RydshiftMirror.Integer<Swift.UInt>.sub(this.data.len, this.position, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (18 as Swift.UInt32), column: (45 as Swift.UInt32))))
-                try (try buffer.to(count, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (15 as Swift.UInt32)))).copyFromSlice(try RydshiftMirror.Slices<Swift.UInt8>.range(this.data.elements[...], this.position, try RydshiftMirror.Integer<Swift.UInt>.add(this.position, count, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (67 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (51 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                this.reads = try RydshiftMirror.Integer<Swift.UInt>.add(this.reads, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (17 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let count: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.Ord.min(try RydshiftMirror.Integer<Swift.UInt>.Ord.min(Swift.UInt(buffer.shared.count), (3 as Swift.UInt)), try RydshiftMirror.Integer<Swift.UInt>.sub(this.data.len, this.position, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (18 as Swift.UInt32), column: (45 as Swift.UInt32))))
+                try (try buffer.to(count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (15 as Swift.UInt32)))).copyFromSlice(try RydshiftMirror.Slices<Swift.UInt8>.range(this.data.elements[...], this.position, try RydshiftMirror.Integer<Swift.UInt>.add(this.position, count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (67 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (51 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (19 as Swift.UInt32), column: (25 as Swift.UInt32)))
                 do {
                     let value = count
-                    this.position = try RydshiftMirror.Integer<Swift.UInt>.add(this.position, value, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.position = try RydshiftMirror.Integer<Swift.UInt>.add(this.position, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError>.ok(count)
             }
@@ -814,7 +814,7 @@ extension crate {
                 let count: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.Ord.min(Swift.UInt(buffer.count), this.accepted)
                 do {
                     let value = count
-                    this.accepted = try RydshiftMirror.Integer<Swift.UInt>.sub(this.accepted, value, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (135 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.accepted = try RydshiftMirror.Integer<Swift.UInt>.sub(this.accepted, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (135 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError>.ok(count)
             }
@@ -983,7 +983,7 @@ extension crate {
                     let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Noted>.writeAll(RydshiftMirror.MutRef.of(writer), [(102 as Swift.UInt8), (108 as Swift.UInt8), (117 as Swift.UInt8), (115 as Swift.UInt8), (104 as Swift.UInt8), (101 as Swift.UInt8), (100 as Swift.UInt8), (32 as Swift.UInt8), (97 as Swift.UInt8), (115 as Swift.UInt8), (32 as Swift.UInt8), (105 as Swift.UInt8), (116 as Swift.UInt8), (32 as Swift.UInt8), (100 as Swift.UInt8), (114 as Swift.UInt8), (111 as Swift.UInt8), (112 as Swift.UInt8), (115 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (179 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                    try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Noted>.writeAll(RydshiftMirror.MutRef.of(writer), [(102 as Swift.UInt8), (108 as Swift.UInt8), (117 as Swift.UInt8), (115 as Swift.UInt8), (104 as Swift.UInt8), (101 as Swift.UInt8), (100 as Swift.UInt8), (32 as Swift.UInt8), (97 as Swift.UInt8), (115 as Swift.UInt8), (32 as Swift.UInt8), (105 as Swift.UInt8), (116 as Swift.UInt8), (32 as Swift.UInt8), (100 as Swift.UInt8), (114 as Swift.UInt8), (111 as Swift.UInt8), (112 as Swift.UInt8), (115 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (179 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("before the drop\n")))
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -1002,7 +1002,7 @@ extension crate {
                     let called_closure_2: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    try (try RydshiftMirror.LineWriterWrite<crate.buffered_io.Noted>.writeAll(RydshiftMirror.MutRef.of(lines), [(111 as Swift.UInt8), (110 as Swift.UInt8), (101 as Swift.UInt8), (10 as Swift.UInt8), (116 as Swift.UInt8), (119 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (187 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                    try (try RydshiftMirror.LineWriterWrite<crate.buffered_io.Noted>.writeAll(RydshiftMirror.MutRef.of(lines), [(111 as Swift.UInt8), (110 as Swift.UInt8), (101 as Swift.UInt8), (10 as Swift.UInt8), (116 as Swift.UInt8), (119 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (187 as Swift.UInt32), column: (37 as Swift.UInt32)))
                     do {
                         var value: RydshiftMirror.Arguments
                         let args: RydshiftMirror.Tuple1<RydshiftMirror.LineWriter<crate.buffered_io.Noted>> = RydshiftMirror.Tuple1(lines)
@@ -1031,9 +1031,9 @@ extension crate {
                 let called_closure_5: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Failing>.writeAll(RydshiftMirror.MutRef.of(writer_1), [(97 as Swift.UInt8), (98 as Swift.UInt8), (99 as Swift.UInt8), (100 as Swift.UInt8), (101 as Swift.UInt8), (102 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_5, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (191 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Failing>.writeAll(RydshiftMirror.MutRef.of(writer_1), [(97 as Swift.UInt8), (98 as Swift.UInt8), (99 as Swift.UInt8), (100 as Swift.UInt8), (101 as Swift.UInt8), (102 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_5, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (191 as Swift.UInt32), column: (33 as Swift.UInt32)))
                 live_writer_1 = false
-                let error: RydshiftMirror.IntoInnerError<RydshiftMirror.BufWriter<crate.buffered_io.Failing>> = try (try writer_1.intoInner()).unwrapErr(crate.buffered_io.impl2.self, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (192 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                let error: RydshiftMirror.IntoInnerError<RydshiftMirror.BufWriter<crate.buffered_io.Failing>> = try (try writer_1.intoInner()).unwrapErr(crate.buffered_io.impl2.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (192 as Swift.UInt32), column: (37 as Swift.UInt32)))
                 var live_error: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -1087,13 +1087,13 @@ extension crate {
                         let called_closure_10: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
                         }
-                        try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Failing>.writeAll(RydshiftMirror.MutRef.of(writer_2), [(97 as Swift.UInt8), (98 as Swift.UInt8), (99 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (196 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                        try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Failing>.writeAll(RydshiftMirror.MutRef.of(writer_2), [(97 as Swift.UInt8), (98 as Swift.UInt8), (99 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (196 as Swift.UInt32), column: (30 as Swift.UInt32)))
                         live_writer_2 = false
                         let operand_12: Swift.Optional<RydshiftMirror.RustResult<crate.buffered_io.Failing, RydshiftMirror.IoError>> = .`some`(try crate.buffered_io.converted(writer_2))
                         let called_closure_11: (crate.buffered_io.Failing) throws(RydshiftMirror.Panic) -> () = { (ignored: crate.buffered_io.Failing) throws(RydshiftMirror.Panic) -> () in
                             return
                         }
-                        let failed: RydshiftMirror.IoError = try (try operand_12!.map(called_closure_11)).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (197 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                        let failed: RydshiftMirror.IoError = try (try operand_12!.map(called_closure_11)).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (197 as Swift.UInt32), column: (48 as Swift.UInt32)))
                         var live_failed: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
@@ -1118,7 +1118,7 @@ extension crate {
                                 let called_closure_14: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try (try RydshiftMirror.BufWriterWrite<RydshiftMirror.Vec<Swift.UInt8>>.writeAll(RydshiftMirror.MutRef.of(writer_3), [(120 as Swift.UInt8), (121 as Swift.UInt8), (122 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_14, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (200 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                                try (try RydshiftMirror.BufWriterWrite<RydshiftMirror.Vec<Swift.UInt8>>.writeAll(RydshiftMirror.MutRef.of(writer_3), [(120 as Swift.UInt8), (121 as Swift.UInt8), (122 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (200 as Swift.UInt32), column: (30 as Swift.UInt32)))
                                 try writer_3.getRef().push((33 as Swift.UInt8))
                                 do {
                                     var value_12: RydshiftMirror.Arguments
@@ -1137,7 +1137,7 @@ extension crate {
                                     let called_closure_16: (RydshiftMirror.IntoInnerError<RydshiftMirror.BufWriter<RydshiftMirror.Vec<Swift.UInt8>>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IntoInnerError<RydshiftMirror.BufWriter<RydshiftMirror.Vec<Swift.UInt8>>>) throws(RydshiftMirror.Panic) -> () in
                                         try dropped.writer.flushOnDrop()
                                     }
-                                    let temporary_1: RydshiftMirror.Vec<Swift.UInt8> = try (try writer_3.intoInner()).unwrap(RydshiftMirror.IntoInnerErrorDebug<RydshiftMirror.BufWriterDebug<RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>.self, called_closure_16, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (203 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                                    let temporary_1: RydshiftMirror.Vec<Swift.UInt8> = try (try writer_3.intoInner()).unwrap(RydshiftMirror.IntoInnerErrorDebug<RydshiftMirror.BufWriterDebug<RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>>.self, called_closure_16, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (203 as Swift.UInt32), column: (42 as Swift.UInt32)))
                                     let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary_1)
                                     let value_15: RydshiftMirror.Vec<Swift.UInt8> = args_10._0
                                     let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1159,7 +1159,7 @@ extension crate {
                                 let called_closure_20: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try (try RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>.readExact(RydshiftMirror.MutRef.of(reader), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_20, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (206 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                                try (try RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>.readExact(RydshiftMirror.MutRef.of(reader), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_20, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (206 as Swift.UInt32), column: (33 as Swift.UInt32)))
                                 do {
                                     var value_17: RydshiftMirror.Arguments
                                     let args_12: (RydshiftMirror.BufReader<Swift.ArraySlice<Swift.UInt8>>, Swift.ArraySlice<Swift.UInt8>) = (reader, reader.buffer())
@@ -1180,7 +1180,7 @@ extension crate {
                                 let called_closure_23: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                _ = try (try RydshiftMirror.TakeRead<RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>>.readToEnd(RydshiftMirror.MutRef.of(RydshiftMirror.IoTake(reader, (100 as Swift.UInt64))), rest)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_23, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (209 as Swift.UInt32), column: (52 as Swift.UInt32)))
+                                _ = try (try RydshiftMirror.TakeRead<RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>>.readToEnd(RydshiftMirror.MutRef.of(RydshiftMirror.IoTake(reader, (100 as Swift.UInt64))), rest)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_23, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (209 as Swift.UInt32), column: (52 as Swift.UInt32)))
                                 do {
                                     var value_21: RydshiftMirror.Arguments
                                     let temporary_2: RydshiftMirror.Cow<RydshiftMirror.Str, RydshiftMirror.RustString> = try RydshiftMirror.RustString.fromUtf8Lossy(rest.elements[...])
@@ -1208,14 +1208,14 @@ extension crate {
                                 let called_closure_28: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try (try RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>.readExact(RydshiftMirror.MutRef.of(reader_1), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_28, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (212 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                                try (try RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>.readExact(RydshiftMirror.MutRef.of(reader_1), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_28, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (212 as Swift.UInt32), column: (33 as Swift.UInt32)))
                                 let taken: RydshiftMirror.Vec<Swift.UInt8> = RydshiftMirror.Vec<Swift.UInt8>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                                 do {
                                     let temporary_3: RydshiftMirror.IoTake<RydshiftMirror.BufReader<Swift.ArraySlice<Swift.UInt8>>> = RydshiftMirror.IoTake(reader_1, (5 as Swift.UInt64))
                                     let called_closure_29: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                         try dropped.drop()
                                     }
-                                    _ = try (try RydshiftMirror.TakeRead<RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>>.readToEnd(RydshiftMirror.MutRef.of(temporary_3), taken)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_29, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (214 as Swift.UInt32), column: (44 as Swift.UInt32)))
+                                    _ = try (try RydshiftMirror.TakeRead<RydshiftMirror.BufReaderRead<RydshiftMirror.SliceRead>>.readToEnd(RydshiftMirror.MutRef.of(temporary_3), taken)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_29, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (214 as Swift.UInt32), column: (44 as Swift.UInt32)))
                                 }
                                 do {
                                     var value_25: RydshiftMirror.Arguments
@@ -1305,11 +1305,11 @@ extension crate {
             let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try (try crate.buffered_io.readers()).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (219 as Swift.UInt32), column: (15 as Swift.UInt32)))
+            try (try crate.buffered_io.readers()).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (219 as Swift.UInt32), column: (15 as Swift.UInt32)))
             let called_closure_1: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try (try crate.buffered_io.writers()).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (220 as Swift.UInt32), column: (15 as Swift.UInt32)))
+            try (try crate.buffered_io.writers()).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (220 as Swift.UInt32), column: (15 as Swift.UInt32)))
             try crate.buffered_io.dropping()
             return
         }
@@ -1330,7 +1330,7 @@ extension crate {
             }
 
             public static func read(_ this: inout crate.buffered_io.Lying, _ buffer: RydshiftMirror.MutSlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError> {
-                this.reads = try RydshiftMirror.Integer<Swift.UInt>.add(this.reads, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (231 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                this.reads = try RydshiftMirror.Integer<Swift.UInt>.add(this.reads, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (231 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 try buffer.fillCloned((120 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)
                 return RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError>.ok(Swift.UInt(buffer.shared.count))
             }
@@ -1361,7 +1361,7 @@ extension crate {
             let called_closure_2: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try (try RydshiftMirror.BufReaderRead<crate.buffered_io.impl8>.readExact(RydshiftMirror.MutRef.of(reader), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (246 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            try (try RydshiftMirror.BufReaderRead<crate.buffered_io.impl8>.readExact(RydshiftMirror.MutRef.of(reader), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (246 as Swift.UInt32), column: (33 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(reader.getRef().reads)
@@ -1420,7 +1420,7 @@ extension crate {
             }
 
             public static func write(_ this: inout crate.buffered_io.Panicking, _ ignored: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError> {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the writer panicked")), at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (257 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the writer panicked")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (257 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func flush(_ this: RydshiftMirror.MutRef<crate.buffered_io.Panicking>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.IoError> {
@@ -1439,7 +1439,7 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Panicking>.writeAll(RydshiftMirror.MutRef.of(writer), [(104 as Swift.UInt8), (101 as Swift.UInt8), (108 as Swift.UInt8), (100 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (266 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Panicking>.writeAll(RydshiftMirror.MutRef.of(writer), [(104 as Swift.UInt8), (101 as Swift.UInt8), (108 as Swift.UInt8), (100 as Swift.UInt8)][...])).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (266 as Swift.UInt32), column: (31 as Swift.UInt32)))
                 do {
                     var value: RydshiftMirror.Arguments
                     let args: RydshiftMirror.Tuple1<Swift.ArraySlice<Swift.UInt8>> = RydshiftMirror.Tuple1(writer.buffer())
@@ -1454,7 +1454,7 @@ extension crate {
                 let called_closure_2: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Panicking>.flush(RydshiftMirror.MutRef.of(writer))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "fixtures/src/buffered_io.rs", line: (268 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                try (try RydshiftMirror.BufWriterWrite<crate.buffered_io.Panicking>.flush(RydshiftMirror.MutRef.of(writer))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/buffered_io.rs", line: (268 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_writer) {
                     live_writer = false
                     try writer.flushOnDrop()

@@ -12,16 +12,16 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let numbers: RydshiftMirror.Vec<Swift.Float> = try crate.float_single_precision.values()
             let value = numbers
-            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (46 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (46 as Swift.UInt32)))
             let value_4: Swift.Float = value.elements[value_1]
             let value_2 = numbers
-            let value_3 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (58 as Swift.UInt32)))
+            let value_3 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (58 as Swift.UInt32)))
             let value_7: Swift.Float = value_2.elements[value_3]
             let value_5 = numbers
-            let value_6 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (70 as Swift.UInt32)))
+            let value_6 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (70 as Swift.UInt32)))
             let value_10: Swift.Float = value_5.elements[value_6]
             let value_8 = numbers
-            let value_9 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), value_8.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (82 as Swift.UInt32)))
+            let value_9 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), value_8.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (22 as Swift.UInt32), column: (82 as Swift.UInt32)))
             let value_11: (Swift.Float, Swift.Float, Swift.Float, Swift.Float) = (value_4, value_7, value_10, value_8.elements[value_9])
             let tenth: Swift.Float = value_11.0
             let fifth: Swift.Float = value_11.1
@@ -106,16 +106,16 @@ extension crate {
             do {
                 var value_33: RydshiftMirror.Arguments
                 let value_34 = numbers
-                let value_35 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_34.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (32 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                let value_35 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_34.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (32 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 let value_41: Swift.Float = value_34.elements[value_35] * (2.0 as Swift.Float)
                 let value_36 = numbers
-                let value_37 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_36.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (33 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                let value_37 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_36.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (33 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 let value_40: Swift.Float = value_36.elements[value_37]
                 let value_38 = numbers
-                let value_39 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_38.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (33 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                let value_39 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_38.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (33 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 let value_44: Swift.Float = value_40 + (value_38.elements[value_39] / (2.0 as Swift.Float))
                 let value_42 = numbers
-                let value_43 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_42.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                let value_43 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_42.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 let args_6: (Swift.Float, Swift.Float, Swift.Float) = (value_41, value_44, (-value_42.elements[value_43]) * (2.0 as Swift.Float))
                 let value_45: Swift.Float = args_6.0
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -138,13 +138,13 @@ extension crate {
             do {
                 var value_50: RydshiftMirror.Arguments
                 let value_51 = numbers
-                let value_52 = try RydshiftMirror.Bounds.checked((5 as Swift.UInt), value_51.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (38 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                let value_52 = try RydshiftMirror.Bounds.checked((5 as Swift.UInt), value_51.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (38 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 let value_55: Swift.Float = value_51.elements[value_52] / (2.0 as Swift.Float)
                 let value_53 = numbers
-                let value_54 = try RydshiftMirror.Bounds.checked((7 as Swift.UInt), value_53.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (39 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                let value_54 = try RydshiftMirror.Bounds.checked((7 as Swift.UInt), value_53.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (39 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 let value_58: Swift.Float = value_53.elements[value_54]
                 let value_56 = numbers
-                let value_57 = try RydshiftMirror.Bounds.checked((7 as Swift.UInt), value_56.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (40 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                let value_57 = try RydshiftMirror.Bounds.checked((7 as Swift.UInt), value_56.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (40 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 let args_8: (Swift.Float, Swift.Float, Swift.Float) = (value_55, value_58, value_56.elements[value_57] / (2.0 as Swift.Float))
                 let value_59: Swift.Float = args_8.0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -167,10 +167,10 @@ extension crate {
             do {
                 var value_64: RydshiftMirror.Arguments
                 let value_65 = numbers
-                let value_66 = try RydshiftMirror.Bounds.checked((6 as Swift.UInt), value_65.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (42 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                let value_66 = try RydshiftMirror.Bounds.checked((6 as Swift.UInt), value_65.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (42 as Swift.UInt32), column: (36 as Swift.UInt32)))
                 let value_69: Swift.Float = (1.0 as Swift.Float) + value_65.elements[value_66]
                 let value_67 = numbers
-                let value_68 = try RydshiftMirror.Bounds.checked((6 as Swift.UInt), value_67.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (42 as Swift.UInt32), column: (54 as Swift.UInt32)))
+                let value_68 = try RydshiftMirror.Bounds.checked((6 as Swift.UInt), value_67.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (42 as Swift.UInt32), column: (54 as Swift.UInt32)))
                 let args_10: (Swift.Float, Swift.Float) = (value_69, (1.0 as Swift.Float) + (value_67.elements[value_68] / (2.0 as Swift.Float)))
                 let value_70: Swift.Float = args_10.0
                 let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -291,7 +291,7 @@ extension crate {
                 let value_102: Swift.Float = third
                 let value_103: Swift.Float = third
                 let value_100 = numbers
-                let value_101 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_100.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (58 as Swift.UInt32), column: (57 as Swift.UInt32)))
+                let value_101 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_100.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (58 as Swift.UInt32), column: (57 as Swift.UInt32)))
                 let args_24: (Swift.Float, Swift.Float, Swift.Float) = (value_102, value_103, value_100.elements[value_101])
                 let value_104: Swift.Float = args_24.0
                 let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_30: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -314,16 +314,16 @@ extension crate {
             do {
                 var value_109: RydshiftMirror.Arguments
                 let value_110 = numbers
-                let value_111 = try RydshiftMirror.Bounds.checked((8 as Swift.UInt), value_110.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (61 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                let value_111 = try RydshiftMirror.Bounds.checked((8 as Swift.UInt), value_110.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (61 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 let value_117: Swift.Float = value_110.elements[value_111]
                 let value_112 = numbers
-                let value_113 = try RydshiftMirror.Bounds.checked((9 as Swift.UInt), value_112.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (62 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                let value_113 = try RydshiftMirror.Bounds.checked((9 as Swift.UInt), value_112.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (62 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 let value_116: Swift.Float = value_112.elements[value_113]
                 let value_114 = numbers
-                let value_115 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_114.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (62 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                let value_115 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), value_114.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (62 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 let value_120: Swift.Float = value_116 - value_114.elements[value_115]
                 let value_118 = numbers
-                let value_119 = try RydshiftMirror.Bounds.checked((8 as Swift.UInt), value_118.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/float_single_precision.rs", line: (63 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                let value_119 = try RydshiftMirror.Bounds.checked((8 as Swift.UInt), value_118.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/float_single_precision.rs", line: (63 as Swift.UInt32), column: (22 as Swift.UInt32)))
                 let args_26: (Swift.Float, Swift.Float, Swift.Float) = (value_117, value_120, (1.0 as Swift.Float) / value_118.elements[value_119])
                 let value_121: Swift.Float = args_26.0
                 let called_closure_33: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_33: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

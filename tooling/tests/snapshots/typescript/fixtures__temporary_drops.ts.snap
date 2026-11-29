@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Str, Fmt, print, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Never, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/temporary_drops.rs", 52, 34);
-const panicSite1 = Location.at("fixtures/src/temporary_drops.rs", 79, 17);
-const panicSite2 = Location.at("fixtures/src/temporary_drops.rs", 89, 32);
-const panicSite3 = Location.at("fixtures/src/temporary_drops.rs", 90, 9);
-const panicSite4 = Location.at("fixtures/src/temporary_drops.rs", 106, 5);
-const panicSite5 = Location.at("fixtures/src/temporary_drops.rs", 129, 20);
+const panicSite0 = Location.at("tooling/fixtures/src/temporary_drops.rs", 52, 34);
+const panicSite1 = Location.at("tooling/fixtures/src/temporary_drops.rs", 79, 17);
+const panicSite2 = Location.at("tooling/fixtures/src/temporary_drops.rs", 89, 32);
+const panicSite3 = Location.at("tooling/fixtures/src/temporary_drops.rs", 90, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/temporary_drops.rs", 106, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/temporary_drops.rs", 129, 20);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

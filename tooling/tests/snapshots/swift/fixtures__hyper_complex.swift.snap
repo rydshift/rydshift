@@ -147,7 +147,7 @@ extension crate {
             }
 
             public static func add(_ this: crate.hyper_complex.Cents, _ rhs: crate.hyper_complex.Cents) throws(RydshiftMirror.Panic) -> crate.hyper_complex.Cents {
-                return crate.hyper_complex.Cents(try RydshiftMirror.Integer<Swift.UInt64>.add(this._0, rhs._0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (33 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                return crate.hyper_complex.Cents(try RydshiftMirror.Integer<Swift.UInt64>.add(this._0, rhs._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (33 as Swift.UInt32), column: (15 as Swift.UInt32))))
             }
         }
 
@@ -192,10 +192,10 @@ extension crate {
             }
 
             public static func clone(_ this: crate.hyper_complex.Tagged<T>) throws(RydshiftMirror.Panic) -> crate.hyper_complex.Tagged<T> {
-                var operand: Swift.Optional<T> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                var operand: Swift.Optional<T> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (10 as Swift.UInt32))))
                 var value: RydshiftMirror.Str
                 do throws(RydshiftMirror.Panic) {
-                    value = try RydshiftMirror.Copied<RydshiftMirror.Str>.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    value = try RydshiftMirror.Copied<RydshiftMirror.Str>.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -236,9 +236,9 @@ extension crate {
             }
 
             public static func eq(_ this: crate.hyper_complex.Tagged<T>, _ other: crate.hyper_complex.Tagged<T>) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                var decided: Swift.Bool = try Witness1.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                var decided: Swift.Bool = try Witness1.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._1, other._1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._1, other._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (37 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -718,7 +718,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.hyper_complex.Matrix<T>) throws(RydshiftMirror.Panic) -> crate.hyper_complex.Matrix<T> {
-                return crate.hyper_complex.Matrix<T>(try RydshiftMirror.Arrays<Swift.Array<T>>.Clone<RydshiftMirror.Arrays<T>.Clone<Witness1>>.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (65 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.hyper_complex.Matrix<T>(try RydshiftMirror.Arrays<Swift.Array<T>>.Clone<RydshiftMirror.Arrays<T>.Clone<Witness1>>.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (65 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -744,7 +744,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.hyper_complex.Matrix<T>, _ other: crate.hyper_complex.Matrix<T>) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.Arrays<Swift.Array<T>>.PartialEq<RydshiftMirror.Arrays<T>.PartialEq<Witness1>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (65 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                return try RydshiftMirror.Arrays<Swift.Array<T>>.PartialEq<RydshiftMirror.Arrays<T>.PartialEq<Witness1>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (65 as Swift.UInt32), column: (24 as Swift.UInt32)))
             }
         }
 
@@ -830,7 +830,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.hyper_complex.User) throws(RydshiftMirror.Panic) -> crate.hyper_complex.User {
-                return crate.hyper_complex.User(id: try RydshiftMirror.Integer<Swift.UInt128>.Clone.clone(this.id, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), name: try RydshiftMirror.RustString.Clone.clone(this.name, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), age: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.age, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), balance: try crate.hyper_complex.impl1.clone(this.balance, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), tags: try RydshiftMirror.Vec<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(this.tags, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), prefs: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone, RydshiftMirror.RustString.Clone>.clone(this.prefs, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.hyper_complex.User(id: try RydshiftMirror.Integer<Swift.UInt128>.Clone.clone(this.id, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), name: try RydshiftMirror.RustString.Clone.clone(this.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), age: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.age, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), balance: try crate.hyper_complex.impl1.clone(this.balance, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), tags: try RydshiftMirror.Vec<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(this.tags, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))), prefs: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone, RydshiftMirror.RustString.Clone>.clone(this.prefs, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -897,7 +897,7 @@ extension crate {
             public static func eq(_ this: crate.hyper_complex.User, _ other: crate.hyper_complex.User) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = (this.age == other.age) && (this.id == other.id)
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.name, other.name, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.name, other.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 var decided_1: Swift.Bool = decided
                 if decided_1 {
@@ -905,11 +905,11 @@ extension crate {
                 }
                 var decided_2: Swift.Bool = decided_1
                 if decided_2 {
-                    decided_2 = try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(this.tags, other.tags, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided_2 = try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(this.tags, other.tags, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 var decided_3: Swift.Bool = decided_2
                 if decided_3 {
-                    decided_3 = try RydshiftMirror.EqPartialEq<RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(this.prefs, other.prefs, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided_3 = try RydshiftMirror.EqPartialEq<RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(this.prefs, other.prefs, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (92 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided_3
             }
@@ -950,7 +950,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.hyper_complex.Point) throws(RydshiftMirror.Panic) -> crate.hyper_complex.Point {
-                return crate.hyper_complex.Point(try RydshiftMirror.Floating<Swift.Double>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (102 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Floating<Swift.Double>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (102 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.hyper_complex.Point(try RydshiftMirror.Floating<Swift.Double>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (102 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Floating<Swift.Double>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (102 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -1393,14 +1393,14 @@ extension crate {
                         }
                         let __self_0: Swift.Int32 = value._Move_x
                         let __self_1: Swift.Int32 = value._Move_y
-                        return crate.hyper_complex.Message.Move(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                        return crate.hyper_complex.Message.Move(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
                             break block_3
                         }
                         let __self_0_1: RydshiftMirror.RustString = value._Write_0
-                        return crate.hyper_complex.Message.Write(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                        return crate.hyper_complex.Message.Write(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))))
                     }
                     block_4: do {
                         if !(value._variant == (3 as Swift.Int)) {
@@ -1409,7 +1409,7 @@ extension crate {
                         let __self_0_2: Swift.UInt8 = value._ChangeColor_0
                         let __self_1_1: Swift.UInt8 = value._ChangeColor_1
                         let __self_2: Swift.UInt8 = value._ChangeColor_2
-                        return crate.hyper_complex.Message.ChangeColor(try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_1_1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_2, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                        return crate.hyper_complex.Message.ChangeColor(try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (10 as Swift.UInt32))))
                     }
                     RydshiftMirror.Panics.unmatched()
                 }
@@ -1513,7 +1513,7 @@ extension crate {
                             }
                             let __self_0_1: RydshiftMirror.RustString = value_1.0._Write_0
                             let __arg1_0_1: RydshiftMirror.RustString = value_1.1._Write_0
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (137 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_3: do {
@@ -1647,7 +1647,7 @@ extension crate {
                             break block_2
                         }
                         let __self_0: RydshiftMirror.RustString = value._Invalid_0
-                        return crate.hyper_complex.AppError.Invalid(try RydshiftMirror.RustString.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                        return crate.hyper_complex.AppError.Invalid(try RydshiftMirror.RustString.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (10 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -1655,7 +1655,7 @@ extension crate {
                         }
                         let __self_0_1: Swift.Int32 = value._Io_code
                         let __self_1: RydshiftMirror.RustString = value._Io_reason
-                        return crate.hyper_complex.AppError.Io(code: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (10 as Swift.UInt32))), reason: try RydshiftMirror.RustString.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                        return crate.hyper_complex.AppError.Io(code: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (10 as Swift.UInt32))), reason: try RydshiftMirror.RustString.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (10 as Swift.UInt32))))
                     }
                     RydshiftMirror.Panics.unmatched()
                 }
@@ -1727,7 +1727,7 @@ extension crate {
                             }
                             let __self_0: RydshiftMirror.RustString = value_1.0._Invalid_0
                             let __arg1_0: RydshiftMirror.RustString = value_1.1._Invalid_0
-                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_2: do {
@@ -1740,7 +1740,7 @@ extension crate {
                             let __arg1_1: RydshiftMirror.RustString = value_1.1._Io_reason
                             var decided: Swift.Bool = __self_0_1 == __arg1_0_1
                             if decided {
-                                decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (145 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             }
                             value = decided
                             break block
@@ -1849,7 +1849,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.hyper_complex.RefHolder, _ other: crate.hyper_complex.RefHolder) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this.s, other.s, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (165 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this.s, other.s, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (165 as Swift.UInt32), column: (17 as Swift.UInt32)))
             }
         }
 
@@ -1866,7 +1866,7 @@ extension crate {
         }
 
         public static func add_generic<T, Witness1: RydshiftMirror.AddWitness, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness>(_ a: T, _ b: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Rhs == T, Witness1.Output == T, Witness2.Value == T, Witness3.Value == T, Witness4.Value == T {
-            let value: T = try Witness1.add(Witness2.copy(a), Witness2.copy(b), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (188 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            let value: T = try Witness1.add(Witness2.copy(a), Witness2.copy(b), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (188 as Swift.UInt32), column: (10 as Swift.UInt32)))
             block: do {
                 block_1: do {
                     let tmp: T = value
@@ -1878,7 +1878,7 @@ extension crate {
                             return try Witness4.fmt(value_2, formatter)
                         }
                         let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
-                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[fixtures/src/hyper_complex.rs:188:5] a + b = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[tooling/fixtures/src/hyper_complex.rs:188:5] a + b = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                         try RydshiftMirror.Io.eprint(value_1)
                     }
                     return Witness2.copy(tmp)
@@ -1890,8 +1890,8 @@ extension crate {
             let map: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt> = RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt>.new(RydshiftMirror.RustString.Ord.self)
             block: for w: RydshiftMirror.RustString in words {
                 do {
-                    let value = try (try map.entry(try RydshiftMirror.RustString.Clone.clone(w, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (196 as Swift.UInt32), column: (22 as Swift.UInt32))))).orInsert((0 as Swift.UInt))
-                    value.value = try RydshiftMirror.Integer<Swift.UInt>.add(value.value, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (196 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let value = try (try map.entry(try RydshiftMirror.RustString.Clone.clone(w, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (196 as Swift.UInt32), column: (22 as Swift.UInt32))))).orInsert((0 as Swift.UInt))
+                    value.value = try RydshiftMirror.Integer<Swift.UInt>.add(value.value, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (196 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             return map
@@ -1901,11 +1901,11 @@ extension crate {
             let operand: Swift.Optional<RydshiftMirror.EnumerateIter<Swift.Int64>> = .`some`(RydshiftMirror.Elements(nums, .coercible).enumerate())
             let operand_1: Swift.Optional<RydshiftMirror.FilterIter<(Swift.UInt, Swift.Int64)>> = .`some`(operand!.filter({ (parameter: (Swift.UInt, Swift.Int64)) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let i: Swift.UInt = parameter.0
-                return (try RydshiftMirror.Integer<Swift.UInt>.rem(i, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (204 as Swift.UInt32), column: (26 as Swift.UInt32)))) == (0 as Swift.UInt)
+                return (try RydshiftMirror.Integer<Swift.UInt>.rem(i, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (204 as Swift.UInt32), column: (26 as Swift.UInt32)))) == (0 as Swift.UInt)
             }))
             let operand_2: Swift.Optional<RydshiftMirror.MapIter<(Swift.UInt, Swift.Int64), Swift.Int128>> = .`some`(operand_1!.map({ (parameter_1: (Swift.UInt, Swift.Int64)) throws(RydshiftMirror.Panic) -> Swift.Int128 in
                 let n: Swift.Int64 = parameter_1.1
-                return try RydshiftMirror.Integer<Swift.Int128>.mul(Swift.Int128(n), (2 as Swift.Int128), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (205 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int128>.mul(Swift.Int128(n), (2 as Swift.Int128), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (205 as Swift.UInt32), column: (23 as Swift.UInt32)))
             }))
             return try operand_2!.take((10 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (16 as Swift.Int)))
         }
@@ -1948,7 +1948,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.hyper_complex.Boxed<T>) throws(RydshiftMirror.Panic) -> crate.hyper_complex.Boxed<T> {
-                return crate.hyper_complex.Boxed<T>(try RydshiftMirror.Box<T>.Clone<Witness1>.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (212 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.hyper_complex.Boxed<T>(try RydshiftMirror.Box<T>.Clone<Witness1>.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (212 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -1975,7 +1975,7 @@ extension crate {
         }
 
         public static func shared_users(_ u: crate.hyper_complex.User) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Rc<crate.hyper_complex.User>, RydshiftMirror.Rc<crate.hyper_complex.User>) {
-            let operand: Swift.Optional<RydshiftMirror.Rc<crate.hyper_complex.User>> = .`some`(RydshiftMirror.Rc<crate.hyper_complex.User>(try crate.hyper_complex.impl25.clone(u, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (222 as Swift.UInt32), column: (16 as Swift.UInt32)))))
+            let operand: Swift.Optional<RydshiftMirror.Rc<crate.hyper_complex.User>> = .`some`(RydshiftMirror.Rc<crate.hyper_complex.User>(try crate.hyper_complex.impl25.clone(u, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (222 as Swift.UInt32), column: (16 as Swift.UInt32)))))
             return (operand!, RydshiftMirror.Rc<crate.hyper_complex.User>(u))
         }
 
@@ -2113,13 +2113,13 @@ extension crate {
 
         public static func first_even(_ nums: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
             let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (n: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return (try RydshiftMirror.Integer<Swift.Int32>.rem(n, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (250 as Swift.UInt32), column: (35 as Swift.UInt32)))) == (0 as Swift.Int32)
+                return (try RydshiftMirror.Integer<Swift.Int32>.rem(n, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (250 as Swift.UInt32), column: (35 as Swift.UInt32)))) == (0 as Swift.Int32)
             }
             return try RydshiftMirror.Elements(nums, .coercible).cloned(RydshiftMirror.Integer<Swift.Int32>.Clone.self).find(called_closure_0)
         }
 
         public static func tri(_ n: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
-            return try RydshiftMirror.Integer<Swift.UInt>.div(try RydshiftMirror.Integer<Swift.UInt>.mul(n, try RydshiftMirror.Integer<Swift.UInt>.add(n, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (256 as Swift.UInt32), column: (9 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (256 as Swift.UInt32), column: (5 as Swift.UInt32))), (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (256 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt>.div(try RydshiftMirror.Integer<Swift.UInt>.mul(n, try RydshiftMirror.Integer<Swift.UInt>.add(n, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (256 as Swift.UInt32), column: (9 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (256 as Swift.UInt32), column: (5 as Swift.UInt32))), (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (256 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public struct Id<T> {
@@ -2167,8 +2167,8 @@ extension crate {
                 let called_closure_1: (crate.hyper_complex.Matrix<Swift.Int32>) -> () = { (written: crate.hyper_complex.Matrix<Swift.Int32>) -> () in
                     m = written
                 }
-                let value = try crate.hyper_complex.impl24<Swift.Int32, crate.hyper_complex.const_value_0, crate.hyper_complex.const_value_1, RydshiftMirror.NoGlue<Swift.Int32>>.indexMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), ((1 as Swift.UInt), (2 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (302 as Swift.UInt32), column: (6 as Swift.UInt32)))
-                value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (302 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value = try crate.hyper_complex.impl24<Swift.Int32, crate.hyper_complex.const_value_0, crate.hyper_complex.const_value_1, RydshiftMirror.NoGlue<Swift.Int32>>.indexMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), ((1 as Swift.UInt), (2 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (302 as Swift.UInt32), column: (6 as Swift.UInt32)))
+                value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (302 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             let called_closure_2: (Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> = { (inner: Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
                 return RydshiftMirror.Elements(inner, .coercible)
@@ -2249,7 +2249,7 @@ extension crate {
             }
             let u: crate.hyper_complex.User = crate.hyper_complex.User(id: (7 as Swift.UInt128), name: RydshiftMirror.RustString(RydshiftMirror.Str("Jakob")), age: (25 as Swift.UInt32), balance: crate.hyper_complex.Cents((2500 as Swift.UInt64)), tags: RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("dev")), RydshiftMirror.RustString(RydshiftMirror.Str("rust"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))), prefs: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustString(RydshiftMirror.Str("theme")), RydshiftMirror.RustString(RydshiftMirror.Str("dark")))], .sequential), RydshiftMirror.RustString.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.SortLayout(size: (48 as Swift.Int), copy: false, freeze: true)))
             if !(u.age > (18 as Swift.UInt32)) {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("must be adult")), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (336 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("must be adult")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (336 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_16: RydshiftMirror.Arguments
@@ -2334,7 +2334,7 @@ extension crate {
                                 return try crate.hyper_complex.impl57.fmt(value_31, formatter_14)
                             }
                             let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_14)]
-                            value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[fixtures/src/hyper_complex.rs:356:5] &holder = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                            value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[tooling/fixtures/src/hyper_complex.rs:356:5] &holder = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                             try RydshiftMirror.Io.eprint(value_30)
                         }
                         _ = tmp
@@ -2449,7 +2449,7 @@ extension crate {
                 }
                 try value_41.drop()
             }
-            let value_48: (RydshiftMirror.Rc<crate.hyper_complex.User>, RydshiftMirror.Rc<crate.hyper_complex.User>) = try crate.hyper_complex.shared_users(try crate.hyper_complex.impl25.clone(u, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (379 as Swift.UInt32), column: (40 as Swift.UInt32))))
+            let value_48: (RydshiftMirror.Rc<crate.hyper_complex.User>, RydshiftMirror.Rc<crate.hyper_complex.User>) = try crate.hyper_complex.shared_users(try crate.hyper_complex.impl25.clone(u, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (379 as Swift.UInt32), column: (40 as Swift.UInt32))))
             let _rcu: RydshiftMirror.Rc<crate.hyper_complex.User> = value_48.0
             let _arcu: RydshiftMirror.Rc<crate.hyper_complex.User> = value_48.1
             var live__rcu: Swift.Bool = true
@@ -2579,7 +2579,7 @@ extension crate {
                 do {
                     var value_72: RydshiftMirror.Arguments
                     let called_closure_34: (crate.hyper_complex.User) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (u_1: crate.hyper_complex.User) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                        return try RydshiftMirror.RustString.Clone.clone(u_1.name, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (423 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                        return try RydshiftMirror.RustString.Clone.clone(u_1.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (423 as Swift.UInt32), column: (38 as Swift.UInt32)))
                     }
                     let temporary_2: RydshiftMirror.RustString = try (try (try crate.hyper_complex.first(users, crate.hyper_complex.impl41.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.hyper_complex.User>>.self)).map(called_closure_34)).unwrapOrDefault(RydshiftMirror.RustString.Default.self)
                     let args_44: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
@@ -2612,11 +2612,11 @@ extension crate {
                 do {
                     let value_80: RydshiftMirror.HashMap<Swift.UInt128, crate.hyper_complex.User, RydshiftMirror.RandomState> = users_by_id
                     let value_78 = users
-                    let value_79 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_78.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (431 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                    let value_79 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_78.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (431 as Swift.UInt32), column: (29 as Swift.UInt32)))
                     let value_83: Swift.UInt128 = value_78.elements[value_79].id
                     let value_81 = users
-                    let value_82 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_81.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (431 as Swift.UInt32), column: (42 as Swift.UInt32)))
-                    let temporary_3: Swift.Optional<crate.hyper_complex.User> = try value_80.insert(value_83, try crate.hyper_complex.impl25.clone(value_81.elements[value_82], at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (431 as Swift.UInt32), column: (46 as Swift.UInt32))))
+                    let value_82 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_81.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (431 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                    let temporary_3: Swift.Optional<crate.hyper_complex.User> = try value_80.insert(value_83, try crate.hyper_complex.impl25.clone(value_81.elements[value_82], at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (431 as Swift.UInt32), column: (46 as Swift.UInt32))))
                     _ = temporary_3
                 }
                 do {
@@ -2719,11 +2719,11 @@ extension crate {
         }
 
         public static func first<C, Witness1: crate.hyper_complex.Container, DropC: RydshiftMirror.DropGlue>(_ c: C, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1._Associated3901_Item> where Witness1.Value == C, DropC.Value == C {
-            return try Witness1.get(c, (0 as Swift.UInt), RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (418 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.get(c, (0 as Swift.UInt), RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (418 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func panic_case_unreachable_sanity() throws(RydshiftMirror.Panic) -> () {
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("internal error: entered unreachable code: matrix sum cannot be negative")), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (448 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("internal error: entered unreachable code: matrix sum cannot be negative")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (448 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public enum const_value_0: RydshiftMirror.ConstValue {
@@ -2826,7 +2826,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13740940920241552441, high: 12648103020494736640)
+                return RydshiftMirror.TypeId(low: 1574051084171339405, high: 5896717574148977674)
             }
         }
 
@@ -2886,7 +2886,7 @@ extension crate.hyper_complex.Mathy {
     }
 
     public static func add_three(_ a: T, _ b: T, _ c: T) throws(RydshiftMirror.Panic) -> T {
-        let value: T = try Self.Bound2.add(try Self.Bound2.add(Self.Bound3.copy(a), Self.Bound3.copy(b), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (59 as Swift.UInt32), column: (14 as Swift.UInt32))), Self.Bound3.copy(c), at: RydshiftMirror.Location(file: "fixtures/src/hyper_complex.rs", line: (59 as Swift.UInt32), column: (14 as Swift.UInt32)))
+        let value: T = try Self.Bound2.add(try Self.Bound2.add(Self.Bound3.copy(a), Self.Bound3.copy(b), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (59 as Swift.UInt32), column: (14 as Swift.UInt32))), Self.Bound3.copy(c), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hyper_complex.rs", line: (59 as Swift.UInt32), column: (14 as Swift.UInt32)))
         block: do {
             block_1: do {
                 let tmp: T = value
@@ -2898,7 +2898,7 @@ extension crate.hyper_complex.Mathy {
                         return try Self.Bound5.fmt(value_2, formatter)
                     }
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
-                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[fixtures/src/hyper_complex.rs:59:9] a + b + c = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[tooling/fixtures/src/hyper_complex.rs:59:9] a + b + c = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.eprint(value_1)
                 }
                 return Self.Bound3.copy(tmp)

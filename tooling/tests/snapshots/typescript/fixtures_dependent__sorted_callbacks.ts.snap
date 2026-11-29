@@ -5,15 +5,19 @@ import "./fixtures_dependent.std-locations.ts";
 import { I32, U8, U32, U64, Char, Str, Fmt, Closure, print, Island, Vec, unwinding, continued, continueUnwinding, Tuple, Range, RangeFrom, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, SortLayout, ArrayIter } from "@rydshift/mirror";
 import { byKey } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
-const panicSite0 = Location.at("fixtures/dependent/src/sorted_callbacks.rs", 15, 18);
-const panicSite1 = Location.at("fixtures/dependent/src/sorted_callbacks.rs", 42, 49);
+const panicSite0 = Location.at("tooling/fixtures/dependent/src/sorted_callbacks.rs", 15, 18);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite1 = Location.at("tooling/fixtures/dependent/src/sorted_callbacks.rs", 42, 49);
 function dropGlue0<T>(value: [T, {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]], drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value[0]);
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
@@ -27,26 +31,52 @@ function dropGlue0<T>(value: [T, {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue1<T>(value: [T, number], drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+function dropGlue1<T>(value: [T, {
+	"call"(caller0?: Location, traitCaller?: Location): number;
+}["call"]], drop0?: (value: T) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		Closure.drop(value[1]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
 	}
 }
-function dropGlue2<T>(value: [T, number][], drop0?: (value: T) => void): void {
+function dropGlue2<T>(value: [T, number], drop0?: (value: T) => void): void {
+	{
+		const dropped3 = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped3);
+		}
+	}
+}
+function dropGlue3<T>(value: [T, number][], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue1(element, drop0);
+		dropGlue2(element, drop0);
 	});
 }
-function dropGlue3(value: [number, {
+function dropGlue4(value: [number, {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]]): void {
 	Closure.drop(value[1]);
 }
-function dropGlue4(value: [number, {
+function dropGlue5(value: [number, {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]][]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue3(element);
+		dropGlue4(element);
 	});
 }
 function callbacks<T>(keys: T[] | SliceMut<T>, dictionary1: {
@@ -141,7 +171,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 	}, layout0, drop0), (value: [T, {
 		"call"(caller0?: Location, traitCaller?: Location): number;
 	}["call"]]): void => {
-		dropGlue0(value, drop0);
+		dropGlue1(value, drop0);
 	});
 	let s2!: {
 		"call"(arg0: [T, {
@@ -179,7 +209,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 								{
 									let unwound = false;
 									try {
-										s = callback(Location.std().library.fnCall, Location.std().library.fnCall);
+										s = callback(Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 										live2 = false;
 									} catch (thrown) {
 										unwound = true;
@@ -205,11 +235,11 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 							} catch (thrown2) {
 								unwound2 = true;
 								unwinding(thrown2, () => {
-									let failure!: unknown;
+									let failure2!: unknown;
 									try {
 										Closure.drop(callback);
-									} catch (error) {
-										failure = continued(failure, error);
+									} catch (error3) {
+										failure2 = continued(failure2, error3);
 									}
 									try {
 										if (live) {
@@ -217,21 +247,21 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 												drop0(key);
 											}
 										}
-									} catch (error2) {
-										failure = continued(failure, error2);
+									} catch (error4) {
+										failure2 = continued(failure2, error4);
 									}
-									if (failure !== void 0) {
-										throw continueUnwinding(failure);
+									if (failure2 !== void 0) {
+										throw continueUnwinding(failure2);
 									}
 								});
 								throw thrown2;
 							} finally {
 								if (!unwound2) {
-									let failure!: unknown;
+									let failure2!: unknown;
 									try {
 										Closure.drop(callback);
-									} catch (error) {
-										failure = continued(failure, error);
+									} catch (error3) {
+										failure2 = continued(failure2, error3);
 									}
 									try {
 										if (live) {
@@ -239,11 +269,11 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 												drop0(key);
 											}
 										}
-									} catch (error2) {
-										failure = continued(failure, error2);
+									} catch (error4) {
+										failure2 = continued(failure2, error4);
 									}
-									if (failure !== void 0) {
-										throw continueUnwinding(failure);
+									if (failure2 !== void 0) {
+										throw continueUnwinding(failure2);
 									}
 								}
 							}
@@ -253,8 +283,11 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 						unwinding(thrown3, () => {
 							{
 								if (!moved) {
-									if (drop0 !== void 0) {
-										drop0(parameter[0]);
+									{
+										const dropped2 = parameter[0];
+										if (drop0 !== void 0) {
+											drop0(dropped2);
+										}
 									}
 								}
 								if (!moved2) {
@@ -267,8 +300,11 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 						if (!unwound3) {
 							{
 								if (!moved) {
-									if (drop0 !== void 0) {
-										drop0(parameter[0]);
+									{
+										const dropped2 = parameter[0];
+										if (drop0 !== void 0) {
+											drop0(dropped2);
+										}
 									}
 								}
 								if (!moved2) {
@@ -297,7 +333,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 		}
 	}
 	const shown: [T, number][] = Iter.collectVec(Iter.map(held2, s2), (value: [T, number]): void => {
-		dropGlue1(value, drop0);
+		dropGlue2(value, drop0);
 	}, Layouts.tuple([layout0, {
 		size: 1,
 		align: 1,
@@ -329,12 +365,12 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 		} catch (thrown5) {
 			unwound5 = true;
 			unwinding(thrown5, () => {
-				dropGlue2(shown, drop0);
+				dropGlue3(shown, drop0);
 			});
 			throw thrown5;
 		} finally {
 			if (!unwound5) {
-				dropGlue2(shown, drop0);
+				dropGlue3(shown, drop0);
 			}
 		}
 	}
@@ -381,14 +417,14 @@ export function main(): undefined {
 							unwound = true;
 							unwinding(thrown, () => {
 								if (live3) {
-									dropGlue3(held);
+									dropGlue4(held);
 								}
 							});
 							throw thrown;
 						} finally {
 							if (!unwound) {
 								if (live3) {
-									dropGlue3(held);
+									dropGlue4(held);
 								}
 							}
 						}
@@ -435,7 +471,7 @@ export function main(): undefined {
 								}["call"];
 								const patternValue = parameter;
 								true && (key = patternValue[0], true) && (callback = patternValue[1], true);
-								return [key, callback(Location.std().library.fnCall, Location.std().library.fnCall)] satisfies [number, number];
+								return [key, callback(Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number, number];
 							}), void 0, {
 								size: 8,
 								align: 4,
@@ -483,7 +519,7 @@ export function main(): undefined {
 								"fig",
 								"pear",
 								"apple"
-							] satisfies string[], pointed$[crate]_1995), Str.Ord, Str.PartialOrd, {
+							] satisfies string[], pointed$[crate]_2083), Str.Ord, Str.PartialOrd, {
 								...Str.PartialEq,
 								isEq: true
 							}, Str.Clone, Str.Debug, {
@@ -556,12 +592,12 @@ export function main(): undefined {
 						} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
-								dropGlue4(sorted);
+								dropGlue5(sorted);
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
-								dropGlue4(sorted);
+								dropGlue5(sorted);
 							}
 						}
 					}
@@ -598,9 +634,9 @@ export function main(): undefined {
 		}
 	}
 }
-const pointed$[crate]_1995: {
+const pointed$[crate]_2083: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };
-Island.registerValue("[crate]:1995", pointed$[crate]_1995);
+Island.registerValue("[crate]:2083", pointed$[crate]_2083);

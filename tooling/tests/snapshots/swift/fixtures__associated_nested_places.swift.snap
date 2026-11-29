@@ -271,8 +271,8 @@ extension crate {
                         }
                     }
                     try rows.push(RydshiftMirror.Vec<P>(growth: RydshiftMirror.VecGrowth(Layout0.self)))
-                    let last: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.sub(rows.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (38 as Swift.UInt32), column: (20 as Swift.UInt32)))
-                    try RydshiftMirror.MutSlice(vector: rows).swap((0 as Swift.UInt), last, at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (39 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    let last: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.sub(rows.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (38 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                    try RydshiftMirror.MutSlice(vector: rows).swap((0 as Swift.UInt), last, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (39 as Swift.UInt32), column: (14 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_part) {
                         live_part = false
                         try DropP.drop(part)
@@ -397,7 +397,7 @@ extension crate {
                             }
                             do {
                                 let value_2 = first
-                                value_2.value._1 = try RydshiftMirror.Integer<Swift.UInt8>.add(value_2.value._1, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (62 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                value_2.value._1 = try RydshiftMirror.Integer<Swift.UInt8>.add(value_2.value._1, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (62 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             }
                             break block
                         }
@@ -416,7 +416,7 @@ extension crate {
                             let last: RydshiftMirror.MutRef<crate.associated_nested_places.Shelf<P>> = value_4!
                             do {
                                 let value_5 = last
-                                value_5.value._1 = try RydshiftMirror.Integer<Swift.UInt8>.mul(value_5.value._1, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (66 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                value_5.value._1 = try RydshiftMirror.Integer<Swift.UInt8>.mul(value_5.value._1, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (66 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             }
                             if RydshiftMirror.Live.holds(live_part) {
                                 live_part = false
@@ -474,7 +474,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                             value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("spilled into "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" rows")], args_1)
-                            try RydshiftMirror.Panics.raise(value_3, at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (75 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (75 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                     }
                     if RydshiftMirror.Live.holds(live_part) {
@@ -1089,7 +1089,7 @@ extension crate {
             public typealias Bound1 = crate.associated_nested_places.impl2<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_nested_places.Holder<V>, _ mark: Swift.UInt8) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (104 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (104 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 return (operand!, mark)
             }
 
@@ -1129,7 +1129,7 @@ extension crate {
                             }
                             let row: RydshiftMirror.Vec<(V, Swift.UInt8)> = value_6!
                             try row.push(try crate.associated_nested_places.impl3<V, Witness1, Witness2, Layout0, DropV>.part(this, (3 as Swift.UInt8)))
-                            try row.insert((0 as Swift.UInt), try crate.associated_nested_places.impl3<V, Witness1, Witness2, Layout0, DropV>.part(this, (4 as Swift.UInt8)), at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (115 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                            try row.insert((0 as Swift.UInt), try crate.associated_nested_places.impl3<V, Witness1, Witness2, Layout0, DropV>.part(this, (4 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (115 as Swift.UInt32), column: (17 as Swift.UInt32)))
                             break block
                         }
                     }
@@ -1364,7 +1364,7 @@ extension crate {
                                 }
                                 let row: RydshiftMirror.Vec<Any> = value_8!
                                 try row.push(try crate.associated_nested_places.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_nested_places._Layout2>.part(held, (10 as Swift.UInt8)))
-                                try RydshiftMirror.MutSlice(vector: row).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/associated_nested_places.rs", line: (155 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                try RydshiftMirror.MutSlice(vector: row).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_nested_places.rs", line: (155 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 break block
                             }
                         }
@@ -1670,7 +1670,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7620047608679980823, high: 17405103121168690888)
+                return RydshiftMirror.TypeId(low: 17271840778840411353, high: 14005843040237223571)
             }
         }
 

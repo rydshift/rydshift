@@ -236,7 +236,7 @@ extension crate {
             try RydshiftMirror.Sorts.sort(&sorted.elements, RydshiftMirror.Ipv4Addr.PartialOrd.self, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_61: RydshiftMirror.Arguments
-                let args_18: (Swift.Bool, RydshiftMirror.Vec<RydshiftMirror.Ipv4Addr>) = (try RydshiftMirror.Ipv4Addr.PartialOrd.lt(home, RydshiftMirror.Ipv4Addr.BROADCAST, at: RydshiftMirror.Location(file: "fixtures/src/net_addresses.rs", line: (69 as Swift.UInt32), column: (31 as Swift.UInt32))), sorted)
+                let args_18: (Swift.Bool, RydshiftMirror.Vec<RydshiftMirror.Ipv4Addr>) = (try RydshiftMirror.Ipv4Addr.PartialOrd.lt(home, RydshiftMirror.Ipv4Addr.BROADCAST, at: RydshiftMirror.Location(file: "tooling/fixtures/src/net_addresses.rs", line: (69 as Swift.UInt32), column: (31 as Swift.UInt32))), sorted)
                 let value_62: RydshiftMirror.Vec<RydshiftMirror.Ipv4Addr> = args_18.1
                 let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_30: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Vec<RydshiftMirror.Ipv4Addr>.Debug<RydshiftMirror.Ipv4Addr.Debug>.fmt(value_62, formatter_30)
@@ -561,8 +561,8 @@ extension crate {
             do {
                 var value_25: RydshiftMirror.Arguments
                 let value_26 = addresses
-                let value_27 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_26.count, at: RydshiftMirror.Location(file: "fixtures/src/net_addresses.rs", line: (163 as Swift.UInt32), column: (20 as Swift.UInt32)))
-                let args_8: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.IpAddr.PartialEqIpv4>.eq(value_26[value_27], RydshiftMirror.Ipv4Addr.new((192 as Swift.UInt8), (168 as Swift.UInt8), (0 as Swift.UInt8), (1 as Swift.UInt8)), at: RydshiftMirror.Location(file: "fixtures/src/net_addresses.rs", line: (163 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let value_27 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_26.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/net_addresses.rs", line: (163 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let args_8: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.IpAddr.PartialEqIpv4>.eq(value_26[value_27], RydshiftMirror.Ipv4Addr.new((192 as Swift.UInt8), (168 as Swift.UInt8), (0 as Swift.UInt8), (1 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/net_addresses.rs", line: (163 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_28: Swift.Bool = args_8._0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_28, formatter_12)
@@ -575,8 +575,8 @@ extension crate {
                 var value_29: RydshiftMirror.Arguments
                 let value_32: RydshiftMirror.Ipv6Addr = RydshiftMirror.Ipv6Addr.LOCALHOST
                 let value_30 = addresses
-                let value_31 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_30.count, at: RydshiftMirror.Location(file: "fixtures/src/net_addresses.rs", line: (164 as Swift.UInt32), column: (43 as Swift.UInt32)))
-                let args_10: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Ipv6Addr.PartialEqIp>.eq(value_32, value_30[value_31], at: RydshiftMirror.Location(file: "fixtures/src/net_addresses.rs", line: (164 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let value_31 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_30.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/net_addresses.rs", line: (164 as Swift.UInt32), column: (43 as Swift.UInt32)))
+                let args_10: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Ipv6Addr.PartialEqIp>.eq(value_32, value_30[value_31], at: RydshiftMirror.Location(file: "tooling/fixtures/src/net_addresses.rs", line: (164 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_33: Swift.Bool = args_10._0
                 let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_33, formatter_13)

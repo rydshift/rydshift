@@ -9,31 +9,33 @@ import { EventListener } from "./deps/rydshift-0.1.0-[crate]/web/events.ts";
 import { onMessage2 } from "./deps/rydshift-0.1.0-[crate]/web/worker.ts";
 import { impl1 } from "./deps/rydshift-0.1.0-[crate]/web/worker/sides.ts";
 import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
-const panicSite0 = Location.at("fixtures/browser/src/adapted_workers.rs", 22, 5);
-const panicSite1 = Location.at("fixtures/browser/src/adapted_workers.rs", 72, 36);
-const panicSite2 = Location.at("fixtures/browser/src/adapted_workers.rs", 72, 65);
-const panicSite3 = Location.at("fixtures/browser/src/adapted_workers.rs", 107, 18);
-const panicSite4 = Location.at("fixtures/browser/src/adapted_workers.rs", 108, 39);
-const panicSite5 = Location.at("fixtures/browser/src/adapted_workers.rs", 109, 39);
-const panicSite6 = Location.at("fixtures/browser/src/adapted_workers.rs", 110, 44);
-const panicSite7 = Location.at("fixtures/browser/src/adapted_workers.rs", 111, 43);
-const panicSite8 = Location.at("fixtures/browser/src/adapted_workers.rs", 112, 39);
-const panicSite9 = Location.at("fixtures/browser/src/adapted_workers.rs", 147, 28);
+const panicSite0 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 22, 5);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite1 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 74, 36);
+const panicSite2 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 74, 65);
+const panicSite3 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 110, 22);
+const panicSite4 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 111, 43);
+const panicSite5 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 112, 43);
+const panicSite6 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 113, 48);
+const panicSite7 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 114, 47);
+const panicSite8 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 115, 43);
+const panicSite9 = Location.at("tooling/fixtures/browser/src/adapted_workers.rs", 156, 28);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 function dropGlue0<F>(value: [LazyCell<number>, number[] | SliceMut<number>, {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 }["call"], F], drop0?: (value: F) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[3]);
+	{
+		const dropped = value[3];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function doubled(value: number): number {
 	return U32.saturatingMul(value, 2);
 }
 function even(value: number): boolean {
-	return {
-		...U32.PartialEq,
-		isEq: true
-	}.eq(U32.rem(value, 2, panicSite0), 0);
+	return U32.rem(value, 2, panicSite0) === 0;
 }
 type Adapted = [MapIter<number, number>, FilterIter<number>, TakeIter<number>];
 function nextPower(value: number): Option<number> {
@@ -51,13 +53,13 @@ export function summed(scope: WorkerScope<[MapIter<number, number>, FilterIter<n
 			let powers!: TakeIter<number>;
 			const patternValue = parameter;
 			true && (mapped = patternValue[0], true) && (filtered = patternValue[1], true) && (powers = patternValue[2], true);
-			const sum: number = Iter.fold(Iter.chain(Iter.chain(mapped, filtered), powers), 0, pointed$[crate]_308);
+			const sum: number = Iter.fold(Iter.chain(Iter.chain(mapped, filtered), powers), 0, pointed$[crate]_333);
 			Browser.postMessage(replying2, sum);
 			return;
 		}, (): Remade<{
 			"call"(arg0: [MapIter<number, number>, FilterIter<number>, TakeIter<number>], caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>] = Tuple.Clone<[WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>]>([impl1<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>] = Tuple.Clone<[WorkerScope<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>]>([impl1<[MapIter<number, number>, FilterIter<number>, TakeIter<number>], number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -185,7 +187,7 @@ export function countedSets(scope: WorkerScope<[BTreeSetDifference<number>, Chai
 		}, (): Remade<{
 			"call"(arg0: [BTreeSetDifference<number>, ChainIter<number>], caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>] = Tuple.Clone<[WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>]>([impl1<[BTreeSetDifference<number>, ChainIter<number>], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>] = Tuple.Clone<[WorkerScope<[BTreeSetDifference<number>, ChainIter<number>], number>]>([impl1<[BTreeSetDifference<number>, ChainIter<number>], number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -329,7 +331,7 @@ export function measuredTexts(scope: WorkerScope<[FlatMapIter<string, Iterable<s
 		}, (): Remade<{
 			"call"(arg0: [FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], caller0?: Location, traitCaller?: Location): undefined;
 		}["call"]> => {
-			const made: [WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>] = Tuple.Clone<[WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>]>([impl1<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>()], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			const made: [WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>] = Tuple.Clone<[WorkerScope<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>]>([impl1<[FlatMapIter<string, Iterable<string>, string>, EncodeUtf16, FlatMapIter<number, Iterable<number>, number>, PathComponents, PathAncestors, SplitPaths], number>()], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made[0]);
 		});
 	};
@@ -481,7 +483,7 @@ export function applied<F extends {
 						let unwound = false;
 						try {
 							const made: number = Option.unwrapOr(wrapped(LazyCell.force(lazy)), 0);
-							Browser.postMessage(replying2, captured(U32.saturatingAdd(made, Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Vec.len(bytes)), "usize"), 0)), panicSite9, Location.std().library.fnCall));
+							Browser.postMessage(replying2, captured(U32.saturatingAdd(made, Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(Vec.len(bytes)), "usize"), 0)), panicSite9, Location.stdAt(stdSite1)));
 							return;
 						} catch (thrown) {
 							unwound = true;
@@ -503,8 +505,11 @@ export function applied<F extends {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(parameter[3]);
+							{
+								const dropped2 = parameter[3];
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
 					});
@@ -512,8 +517,11 @@ export function applied<F extends {
 				} finally {
 					if (!unwound2) {
 						if (!moved) {
-							if (drop0 !== void 0) {
-								drop0(parameter[3]);
+							{
+								const dropped2 = parameter[3];
+								if (drop0 !== void 0) {
+									drop0(dropped2);
+								}
 							}
 						}
 					}
@@ -534,7 +542,7 @@ export function applied<F extends {
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 			}["call"], F]): void => {
 				dropGlue0(value, drop0);
-			})], [void 0], Location.std().library.closureCloneCapture).clone([replying2]);
+			})], [void 0], Location.stdAt(stdSite0)).clone([replying2]);
 			return make(made2[0]);
 		});
 	};
@@ -606,14 +614,14 @@ export function valuesThrough(scope: Host.Global): Result<undefined, Error_> {
 	const offset: number = 7;
 	const step: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = closureOf$[crate]_683(offset);
+	}["call"] = closureOf$[crate]_708(offset);
 	const try_: Result<SpawnedWorker<[LazyCell<number>, number[] | SliceMut<number>, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 	}["call"], {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]], number>, unknown> = Browser.attempt(() => {
-		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_694, () => {
-			return new Worker(new URL("./adapted_workers.worker.made694.ts", import.meta.url), { type: "module" });
+		return Browser.spawnWorker(Browser.workerEntry(pointed$[crate]_719, () => {
+			return new Worker(new URL("./adapted_workers.worker.made719.ts", import.meta.url), { type: "module" });
 		}), Island.of<[LazyCell<number>, number[] | SliceMut<number>, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 		}["call"], {
@@ -665,7 +673,7 @@ export function valuesThrough(scope: Host.Global): Result<undefined, Error_> {
 	Browser.postMessage(worker, [
 		lazy,
 		bytes,
-		pointed$[crate]_718,
+		pointed$[crate]_743,
 		step
 	] satisfies [LazyCell<number>, number[] | SliceMut<number>, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
@@ -681,29 +689,29 @@ Island.registerValue("[crate]:4", summed);
 Island.registerValue("[crate]:7", countedSets);
 Island.registerValue("[crate]:10", measuredTexts);
 Island.registerValue("[crate]:13", fortyTwo);
-const pointed$[crate]_308: {
+const pointed$[crate]_333: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number, argument1_: number): number => {
 	return U32.wrappingAdd(argument0_, argument1_);
 };
-Island.registerValue("[crate]:308", pointed$[crate]_308);
-const closureOf$[crate]_683 = (offset2: number): {
+Island.registerValue("[crate]:333", pointed$[crate]_333);
+const closureOf$[crate]_708 = (offset2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const offset3: number = offset2;
-	return Island.closureMade("[crate]:683", [offset2], (value: number): number => {
+	return Island.closureMade("[crate]:708", [offset2], (value: number): number => {
 		return U32.saturatingAdd(value, offset3);
 	});
 };
-Island.registerClosure("[crate]:683", Island.of<[number]>({
+Island.registerClosure("[crate]:708", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$[crate]_683);
-const pointed$[crate]_694: {
+}), closureOf$[crate]_708);
+const pointed$[crate]_719: {
 	"call"(arg0: WorkerScope<[LazyCell<number>, number[] | SliceMut<number>, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 	}["call"], {
@@ -726,10 +734,10 @@ const pointed$[crate]_694: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:694", pointed$[crate]_694);
-const pointed$[crate]_718: {
+Island.registerValue("[crate]:719", pointed$[crate]_719);
+const pointed$[crate]_743: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 }["call"] = (value4: number): Option<number> => {
 	return some(value4);
 };
-Island.registerValue("[crate]:718", pointed$[crate]_718);
+Island.registerValue("[crate]:743", pointed$[crate]_743);

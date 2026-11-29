@@ -1015,7 +1015,7 @@ extension crate {
                         live_value = false
                         let value_1 = operand!
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                            return try value_1.call(value, RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (202 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                            return try value_1.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (202 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                         }
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             try value_1.drop()
@@ -1320,7 +1320,7 @@ extension crate {
                             iterator = written
                         })) {
                             do throws(RydshiftMirror.Panic) {
-                                count = try RydshiftMirror.Integer<Swift.UInt>.add(count, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (250 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                count = try RydshiftMirror.Integer<Swift.UInt>.add(count, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (250 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                 do {
                                     var value: RydshiftMirror.Arguments
                                     let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(count)
@@ -1470,7 +1470,7 @@ extension crate {
                 if this._0 == (0 as Swift.UInt32) {
                     return Swift.Optional<crate.generic_drops.Noisy>.none
                 }
-                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (272 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (272 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 var value: RydshiftMirror.Str
                 if this._0 == (0 as Swift.UInt32) {
                     value = RydshiftMirror.Str("last")
@@ -1541,7 +1541,7 @@ extension crate {
                     live_left = false
                     let operand: Swift.Optional<T> = .`some`(left)
                     live_right = false
-                    let _sum: Witness1.Output = try Witness1.add(operand!, right, at: RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (289 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                    let _sum: Witness1.Output = try Witness1.add(operand!, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (289 as Swift.UInt32), column: (16 as Swift.UInt32)))
                     var live__sum: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("added\n")))
@@ -1613,7 +1613,7 @@ extension crate {
                                 let called_closure_3: (RydshiftMirror.MutRef<F>) -> () = { (written_1: RydshiftMirror.MutRef<F>) -> () in
                                     future_1 = written_1
                                 }
-                                let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.value, context, at: RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (297 as Swift.UInt32), column: (53 as Swift.UInt32)))
+                                let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.value, context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (297 as Swift.UInt32), column: (53 as Swift.UInt32)))
                                 if !value_1.isReady {
                                     break block_2
                                 }
@@ -1936,7 +1936,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("explicit Drop bound\n")))
                 if panic_first {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("explicit Drop bound panic")), at: RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (340 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("explicit Drop bound panic")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (340 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 do {
                     live_value = false
@@ -2248,7 +2248,7 @@ extension crate {
                                                                         do throws(RydshiftMirror.Panic) {
                                                                             do {
                                                                                 var value_40: RydshiftMirror.Arguments
-                                                                                let args_26: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.generic_drops.count_owners(try RydshiftMirror.Rc<crate.generic_drops.Noisy>.Clone.clone(shared, at: RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (420 as Swift.UInt32), column: (48 as Swift.UInt32))), crate.generic_drops.drop_glue_0.self))
+                                                                                let args_26: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.generic_drops.count_owners(try RydshiftMirror.Rc<crate.generic_drops.Noisy>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (420 as Swift.UInt32), column: (48 as Swift.UInt32))), crate.generic_drops.drop_glue_0.self))
                                                                                 let value_41: Swift.UInt = args_26._0
                                                                                 let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                                                                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_41, formatter_15)
@@ -2268,7 +2268,7 @@ extension crate {
                                                                                 value_42 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("owners after: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
                                                                                 try RydshiftMirror.Io.print(value_42)
                                                                             }
-                                                                            try crate.generic_drops.consume(try RydshiftMirror.Rc<crate.generic_drops.Noisy>.Clone.clone(shared, at: RydshiftMirror.Location(file: "fixtures/src/generic_drops.rs", line: (422 as Swift.UInt32), column: (13 as Swift.UInt32))), crate.generic_drops.drop_glue_2.self)
+                                                                            try crate.generic_drops.consume(try RydshiftMirror.Rc<crate.generic_drops.Noisy>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_drops.rs", line: (422 as Swift.UInt32), column: (13 as Swift.UInt32))), crate.generic_drops.drop_glue_2.self)
                                                                             do {
                                                                                 var value_44: RydshiftMirror.Arguments
                                                                                 let args_30: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(RydshiftMirror.Rc<crate.generic_drops.Noisy>.strongCount(shared))
@@ -2288,7 +2288,7 @@ extension crate {
                                                                                 let closure: (crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (argument: crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                     return try crate.generic_drops.consume(argument, crate.generic_drops.drop_glue_0.self)
                                                                                 }
-                                                                                try crate.generic_drops.apply(operand_44!, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(14629720482148429004), index: 3241 })", [crate.generic_drops.Noisy.self]), closure), crate.generic_drops.drop_glue_0.self)
+                                                                                try crate.generic_drops.apply(operand_44!, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(10590504734859861292), index: 3241 })", [crate.generic_drops.Noisy.self]), closure), crate.generic_drops.drop_glue_0.self)
                                                                             }
                                                                             do {
                                                                                 let operand_45: Swift.Optional<crate.generic_drops.Noisy> = .`some`(crate.generic_drops.Noisy(RydshiftMirror.Str("z2")))
@@ -2306,7 +2306,7 @@ extension crate {
                                                                             let closure_1: (crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (argument_3: crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                                                 return try crate.generic_drops.consume(argument_3, crate.generic_drops.drop_glue_0.self)
                                                                             }
-                                                                            let named: RydshiftMirror.FnPointer<(crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(14629720482148429004), index: 3241 })", [crate.generic_drops.Noisy.self]), closure_1)
+                                                                            let named: RydshiftMirror.FnPointer<(crate.generic_drops.Noisy) throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(10590504734859861292), index: 3241 })", [crate.generic_drops.Noisy.self]), closure_1)
                                                                             do {
                                                                                 let value_47 = named.function
                                                                                 try value_47(crate.generic_drops.Noisy(RydshiftMirror.Str("z3")))
@@ -2373,7 +2373,7 @@ extension crate {
                                                                                 let closure_3: (Swift.Int32) throws(RydshiftMirror.Panic) -> () = { (argument_8: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
                                                                                     return try crate.generic_drops.consume(argument_8, RydshiftMirror.NoGlue<Swift.Int32>.self)
                                                                                 }
-                                                                                try crate.generic_drops.apply((5 as Swift.Int32), RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(14629720482148429004), index: 3241 })", [Swift.Int32.self]), closure_3), RydshiftMirror.NoGlue<Swift.Int32>.self)
+                                                                                try crate.generic_drops.apply((5 as Swift.Int32), RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(10590504734859861292), index: 3241 })", [Swift.Int32.self]), closure_3), RydshiftMirror.NoGlue<Swift.Int32>.self)
                                                                             }
                                                                             try crate.generic_drops.make_and_drop(crate.generic_drops.NoisyMaker(RydshiftMirror.Str("made-1")), crate.generic_drops.impl6.self, RydshiftMirror.NoGlue<crate.generic_drops.NoisyMaker>.self)
                                                                             try crate.generic_drops.make_and_drop(crate.generic_drops.NumberMaker(), crate.generic_drops.impl7.self, RydshiftMirror.NoGlue<crate.generic_drops.NumberMaker>.self)
@@ -2829,7 +2829,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15024982240122660923, high: 18139148064599343500)
+                return RydshiftMirror.TypeId(low: 119223343744394918, high: 5409868452904186232)
             }
         }
 

@@ -70,9 +70,9 @@ extension crate {
             }
 
             public static func eq(_ this: crate.wrapping_saturating.Counters, _ other: crate.wrapping_saturating.Counters) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                var decided: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.eq(this.turns, other.turns, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (11 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                var decided: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.eq(this.turns, other.turns, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (11 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int8>.PartialEq>.eq(this.level, other.level, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (11 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int8>.PartialEq>.eq(this.level, other.level, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (11 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -133,14 +133,14 @@ extension crate {
         }
 
         public static func doubled<T, Witness1: RydshiftMirror.AddWitness, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Rhs == T, Witness1.Output == T, Witness2.Value == T, Witness3.Value == T {
-            return try Witness1.add(Witness2.copy(value), Witness2.copy(value), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (18 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try Witness1.add(Witness2.copy(value), Witness2.copy(value), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (18 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func negated<T, Witness1: RydshiftMirror.NegWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Output == T, DropT.Value == T {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let result: T = try Witness1.neg(value, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (22 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: T = try Witness1.neg(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (22 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     try DropT.drop(value)
@@ -192,7 +192,7 @@ extension crate {
             let small: Swift.UInt8 = (10 as Swift.UInt8)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (38 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Sub.sub(small, big, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (39 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Mul.mul(big, small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (40 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (38 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Sub.sub(small, big, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (39 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Mul.mul(big, small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (40 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_1: Swift.UInt8 = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_1, formatter)
@@ -213,7 +213,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_2: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Div.div(big, small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (42 as Swift.UInt32), column: (31 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Rem.rem(big, (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (42 as Swift.UInt32), column: (44 as Swift.UInt32))))
+                let args_2: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Div.div(big, small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (42 as Swift.UInt32), column: (31 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Rem.rem(big, (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (42 as Swift.UInt32), column: (44 as Swift.UInt32))))
                 let value_7: Swift.UInt8 = args_2.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_7, formatter_3)
@@ -229,7 +229,7 @@ extension crate {
             }
             do {
                 var value_10: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Wrapping<Swift.Int8>.Div.div((-128 as Swift.Int8), (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (43 as Swift.UInt32), column: (28 as Swift.UInt32))))
+                let args_4: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Wrapping<Swift.Int8>.Div.div((-128 as Swift.Int8), (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (43 as Swift.UInt32), column: (28 as Swift.UInt32))))
                 let value_11: Swift.Int8 = args_4._0
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int8>.Display>.fmt(value_11, formatter_5)
@@ -240,7 +240,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let args_6: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Wrapping<Swift.Int8>.Rem.rem((-128 as Swift.Int8), (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (44 as Swift.UInt32), column: (28 as Swift.UInt32))))
+                let args_6: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Wrapping<Swift.Int8>.Rem.rem((-128 as Swift.Int8), (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (44 as Swift.UInt32), column: (28 as Swift.UInt32))))
                 let value_13: Swift.Int8 = args_6._0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int8>.Display>.fmt(value_13, formatter_6)
@@ -277,7 +277,7 @@ extension crate {
             }
             do {
                 var value_22: RydshiftMirror.Arguments
-                let args_10: (Swift.UInt8, Swift.Int32) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Neg.neg(small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (52 as Swift.UInt32), column: (38 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.Int32>.Neg.neg((-2147483648 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (52 as Swift.UInt32), column: (46 as Swift.UInt32))))
+                let args_10: (Swift.UInt8, Swift.Int32) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Neg.neg(small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (52 as Swift.UInt32), column: (38 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.Int32>.Neg.neg((-2147483648 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (52 as Swift.UInt32), column: (46 as Swift.UInt32))))
                 let value_23: Swift.UInt8 = args_10.0
                 let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_23, formatter_11)
@@ -293,7 +293,7 @@ extension crate {
             }
             do {
                 var value_26: RydshiftMirror.Arguments
-                let args_12: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Shl.shl((1 as Swift.UInt8), (9 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (53 as Swift.UInt32), column: (31 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Shr.shr((128 as Swift.UInt8), (10 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (53 as Swift.UInt32), column: (52 as Swift.UInt32))))
+                let args_12: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Shl.shl((1 as Swift.UInt8), (9 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (53 as Swift.UInt32), column: (31 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Shr.shr((128 as Swift.UInt8), (10 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (53 as Swift.UInt32), column: (52 as Swift.UInt32))))
                 let value_27: Swift.UInt8 = args_12.0
                 let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_27, formatter_13)
@@ -309,7 +309,7 @@ extension crate {
             }
             do {
                 var value_30: RydshiftMirror.Arguments
-                let args_14: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (56 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (58 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args_14: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (56 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Add.add(big, small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (58 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_31: Swift.UInt8 = args_14.0
                 let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_31, formatter_15)
@@ -330,7 +330,7 @@ extension crate {
             }
             do {
                 var value_36: RydshiftMirror.Arguments
-                let args_16: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Neg.neg(small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (60 as Swift.UInt32), column: (57 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Not.not(small))
+                let args_16: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.Wrapping<Swift.UInt8>.Neg.neg(small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (60 as Swift.UInt32), column: (57 as Swift.UInt32))), try RydshiftMirror.Wrapping<Swift.UInt8>.Not.not(small))
                 let value_37: Swift.UInt8 = args_16.0
                 let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_37, formatter_18)
@@ -351,42 +351,42 @@ extension crate {
             let called_closure_21: (Swift.UInt8) -> () = { (written: Swift.UInt8) -> () in
                 counted = written
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.AddAssign.addAssign(RydshiftMirror.MutRef(get: called_closure_20, set: called_closure_21), (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (63 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.AddAssign.addAssign(RydshiftMirror.MutRef(get: called_closure_20, set: called_closure_21), (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (63 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_22: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return counted
             }
             let called_closure_23: (Swift.UInt8) -> () = { (written_1: Swift.UInt8) -> () in
                 counted = written_1
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.AddAssign.addAssign(RydshiftMirror.MutRef(get: called_closure_22, set: called_closure_23), (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (64 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.AddAssign.addAssign(RydshiftMirror.MutRef(get: called_closure_22, set: called_closure_23), (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (64 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_24: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return counted
             }
             let called_closure_25: (Swift.UInt8) -> () = { (written_2: Swift.UInt8) -> () in
                 counted = written_2
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.SubAssign.subAssign(RydshiftMirror.MutRef(get: called_closure_24, set: called_closure_25), (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (65 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.SubAssign.subAssign(RydshiftMirror.MutRef(get: called_closure_24, set: called_closure_25), (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (65 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_26: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return counted
             }
             let called_closure_27: (Swift.UInt8) -> () = { (written_3: Swift.UInt8) -> () in
                 counted = written_3
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.MulAssign.mulAssign(RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27), (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (66 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.MulAssign.mulAssign(RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27), (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (66 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_28: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return counted
             }
             let called_closure_29: (Swift.UInt8) -> () = { (written_4: Swift.UInt8) -> () in
                 counted = written_4
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.DivAssign.divAssign(RydshiftMirror.MutRef(get: called_closure_28, set: called_closure_29), (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (67 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.DivAssign.divAssign(RydshiftMirror.MutRef(get: called_closure_28, set: called_closure_29), (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (67 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_30: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return counted
             }
             let called_closure_31: (Swift.UInt8) -> () = { (written_5: Swift.UInt8) -> () in
                 counted = written_5
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.RemAssign.remAssign(RydshiftMirror.MutRef(get: called_closure_30, set: called_closure_31), (50 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (68 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.RemAssign.remAssign(RydshiftMirror.MutRef(get: called_closure_30, set: called_closure_31), (50 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (68 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_32: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return counted
             }
@@ -414,14 +414,14 @@ extension crate {
             let called_closure_39: (Swift.UInt8) -> () = { (written_9: Swift.UInt8) -> () in
                 counted = written_9
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.ShlAssign.shlAssign(RydshiftMirror.MutRef(get: called_closure_38, set: called_closure_39), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.ShlAssign.shlAssign(RydshiftMirror.MutRef(get: called_closure_38, set: called_closure_39), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_40: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return counted
             }
             let called_closure_41: (Swift.UInt8) -> () = { (written_10: Swift.UInt8) -> () in
                 counted = written_10
             }
-            try RydshiftMirror.Wrapping<Swift.UInt8>.ShrAssign.shrAssign(RydshiftMirror.MutRef(get: called_closure_40, set: called_closure_41), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (73 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.UInt8>.ShrAssign.shrAssign(RydshiftMirror.MutRef(get: called_closure_40, set: called_closure_41), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (73 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_40: RydshiftMirror.Arguments
                 let args_18: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(counted)
@@ -434,8 +434,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_40)
             }
             counted = (255 as Swift.UInt8)
-            counted = try RydshiftMirror.Integer<Swift.UInt8>.add(counted, (0 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (77 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            counted = try RydshiftMirror.Integer<Swift.UInt8>.sub(counted, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (79 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            counted = try RydshiftMirror.Integer<Swift.UInt8>.add(counted, (0 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (77 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            counted = try RydshiftMirror.Integer<Swift.UInt8>.sub(counted, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (79 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_42: RydshiftMirror.Arguments
                 let args_20: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(counted)
@@ -492,7 +492,7 @@ extension crate {
             let small: Swift.Int8 = (-100 as Swift.Int8)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.Int8, Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Add.add(big, big, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (96 as Swift.UInt32), column: (38 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Sub.sub(small, big, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (96 as Swift.UInt32), column: (49 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Mul.mul(big, small, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (96 as Swift.UInt32), column: (62 as Swift.UInt32))))
+                let args: (Swift.Int8, Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Add.add(big, big, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (96 as Swift.UInt32), column: (38 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Sub.sub(small, big, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (96 as Swift.UInt32), column: (49 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Mul.mul(big, small, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (96 as Swift.UInt32), column: (62 as Swift.UInt32))))
                 let value_1: Swift.Int8 = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int8>.Display>.fmt(value_1, formatter)
@@ -513,7 +513,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_2: (Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Div.div((-128 as Swift.Int8), (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (99 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Rem.rem(big, (7 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (100 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args_2: (Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Div.div((-128 as Swift.Int8), (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (99 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Rem.rem(big, (7 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (100 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_7: Swift.Int8 = args_2.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int8>.Display>.fmt(value_7, formatter_3)
@@ -555,7 +555,7 @@ extension crate {
             }
             do {
                 var value_18: RydshiftMirror.Arguments
-                let args_6: (Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Neg.neg(big, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (109 as Swift.UInt32), column: (35 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Neg.neg((-128 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (109 as Swift.UInt32), column: (41 as Swift.UInt32))))
+                let args_6: (Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Neg.neg(big, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (109 as Swift.UInt32), column: (35 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Neg.neg((-128 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (109 as Swift.UInt32), column: (41 as Swift.UInt32))))
                 let value_19: Swift.Int8 = args_6.0
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int8>.Display>.fmt(value_19, formatter_9)
@@ -571,7 +571,7 @@ extension crate {
             }
             do {
                 var value_22: RydshiftMirror.Arguments
-                let args_8: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.Saturating<Swift.UInt8>.Sub.sub((3 as Swift.UInt8), (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (110 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                let args_8: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.Saturating<Swift.UInt8>.Sub.sub((3 as Swift.UInt8), (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (110 as Swift.UInt32), column: (29 as Swift.UInt32))))
                 let value_23: Swift.UInt8 = args_8._0
                 let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_23, formatter_11)
@@ -582,7 +582,7 @@ extension crate {
             }
             do {
                 var value_24: RydshiftMirror.Arguments
-                let args_10: (Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Add.add(big, big, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (111 as Swift.UInt32), column: (36 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Sub.sub(small, big, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (111 as Swift.UInt32), column: (48 as Swift.UInt32))))
+                let args_10: (Swift.Int8, Swift.Int8) = (try RydshiftMirror.Saturating<Swift.Int8>.Add.add(big, big, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (111 as Swift.UInt32), column: (36 as Swift.UInt32))), try RydshiftMirror.Saturating<Swift.Int8>.Sub.sub(small, big, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (111 as Swift.UInt32), column: (48 as Swift.UInt32))))
                 let value_25: Swift.Int8 = args_10.0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int8>.Display>.fmt(value_25, formatter_12)
@@ -603,35 +603,35 @@ extension crate {
             let called_closure_15: (Swift.UInt8) -> () = { (written: Swift.UInt8) -> () in
                 level = written
             }
-            try RydshiftMirror.Saturating<Swift.UInt8>.AddAssign.addAssign(RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15), (200 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (114 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Saturating<Swift.UInt8>.AddAssign.addAssign(RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15), (200 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (114 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_16: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return level
             }
             let called_closure_17: (Swift.UInt8) -> () = { (written_1: Swift.UInt8) -> () in
                 level = written_1
             }
-            try RydshiftMirror.Saturating<Swift.UInt8>.SubAssign.subAssign(RydshiftMirror.MutRef(get: called_closure_16, set: called_closure_17), (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Saturating<Swift.UInt8>.SubAssign.subAssign(RydshiftMirror.MutRef(get: called_closure_16, set: called_closure_17), (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_18: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return level
             }
             let called_closure_19: (Swift.UInt8) -> () = { (written_2: Swift.UInt8) -> () in
                 level = written_2
             }
-            try RydshiftMirror.Saturating<Swift.UInt8>.MulAssign.mulAssign(RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19), (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Saturating<Swift.UInt8>.MulAssign.mulAssign(RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19), (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_20: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return level
             }
             let called_closure_21: (Swift.UInt8) -> () = { (written_3: Swift.UInt8) -> () in
                 level = written_3
             }
-            try RydshiftMirror.Saturating<Swift.UInt8>.DivAssign.divAssign(RydshiftMirror.MutRef(get: called_closure_20, set: called_closure_21), (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Saturating<Swift.UInt8>.DivAssign.divAssign(RydshiftMirror.MutRef(get: called_closure_20, set: called_closure_21), (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_22: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return level
             }
             let called_closure_23: (Swift.UInt8) -> () = { (written_4: Swift.UInt8) -> () in
                 level = written_4
             }
-            try RydshiftMirror.Saturating<Swift.UInt8>.RemAssign.remAssign(RydshiftMirror.MutRef(get: called_closure_22, set: called_closure_23), (40 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Saturating<Swift.UInt8>.RemAssign.remAssign(RydshiftMirror.MutRef(get: called_closure_22, set: called_closure_23), (40 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_24: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                 return level
             }
@@ -950,7 +950,7 @@ extension crate {
             }
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args_2: (Swift.Bool, Swift.Bool, RydshiftMirror.Ordering) = (try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.lt((1 as Swift.UInt8), (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (189 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int8>.PartialEq>.eq((5 as Swift.Int8), (5 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (190 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp((1 as Swift.UInt8), (0 as Swift.UInt8)))
+                let args_2: (Swift.Bool, Swift.Bool, RydshiftMirror.Ordering) = (try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.lt((1 as Swift.UInt8), (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (189 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int8>.PartialEq>.eq((5 as Swift.Int8), (5 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (190 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp((1 as Swift.UInt8), (0 as Swift.UInt8)))
                 let value_3: Swift.Bool = args_2.0
                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_3, formatter_1)
@@ -1127,7 +1127,7 @@ extension crate {
             let zero: Swift.UInt32 = (0 as Swift.UInt32)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Wrapping<Swift.UInt32>.Div.div((1 as Swift.UInt32), zero, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (231 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Wrapping<Swift.UInt32>.Div.div((1 as Swift.UInt32), zero, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (231 as Swift.UInt32), column: (30 as Swift.UInt32))))
                 let value_1: Swift.UInt32 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt32>.Display>.fmt(value_1, formatter)
@@ -1147,7 +1147,7 @@ extension crate {
             let called_closure_1: (Swift.Int64) -> () = { (written: Swift.Int64) -> () in
                 value = written
             }
-            try RydshiftMirror.Wrapping<Swift.Int64>.RemAssign.remAssign(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (0 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (236 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Wrapping<Swift.Int64>.RemAssign.remAssign(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (0 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (236 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(value)
@@ -1166,7 +1166,7 @@ extension crate {
             let zero: Swift.UInt8 = (0 as Swift.UInt8)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.Saturating<Swift.UInt8>.Div.div((1 as Swift.UInt8), zero, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (246 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.Saturating<Swift.UInt8>.Div.div((1 as Swift.UInt8), zero, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (246 as Swift.UInt32), column: (30 as Swift.UInt32))))
                 let value_1: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_1, formatter)
@@ -1182,7 +1182,7 @@ extension crate {
             let minus_one: Swift.Int8 = (-1 as Swift.Int8)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Saturating<Swift.Int8>.Rem.rem((-128 as Swift.Int8), minus_one, at: RydshiftMirror.Location(file: "fixtures/src/wrapping_saturating.rs", line: (251 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Saturating<Swift.Int8>.Rem.rem((-128 as Swift.Int8), minus_one, at: RydshiftMirror.Location(file: "tooling/fixtures/src/wrapping_saturating.rs", line: (251 as Swift.UInt32), column: (30 as Swift.UInt32))))
                 let value_1: Swift.Int8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int8>.Display>.fmt(value_1, formatter)

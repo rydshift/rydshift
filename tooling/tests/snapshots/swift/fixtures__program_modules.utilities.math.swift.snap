@@ -19,7 +19,7 @@ extension crate.program_modules.utilities {
                     live_value = false
                     let value_1 = operand!
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> U = { () throws(RydshiftMirror.Panic) -> U in
-                        return try value_1.call(value, RydshiftMirror.Location(file: "fixtures/src/program_modules.rs", line: (74 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                        return try value_1.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/program_modules.rs", line: (74 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value_1.drop()
@@ -55,7 +55,7 @@ extension crate.program_modules.utilities {
         }
 
         public static func scale(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(value, crate.program_modules.utilities.math.SCALE, at: RydshiftMirror.Location(file: "fixtures/src/program_modules.rs", line: (78 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(value, crate.program_modules.utilities.math.SCALE, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_modules.rs", line: (78 as Swift.UInt32), column: (13 as Swift.UInt32)))
         }
 
         public static func label(_ value: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.program_modules.utilities.math.detail.Label {

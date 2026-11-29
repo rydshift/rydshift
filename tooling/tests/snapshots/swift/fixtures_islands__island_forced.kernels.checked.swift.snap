@@ -7,11 +7,13 @@ import RydshiftIsland_fixtures_islands
 extension crate.island_forced.kernels {
     public enum checked {
         public static func at(_ values: Swift.ArraySlice<Swift.UInt32>, _ index: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), { () -> Swift.UInt32 in
-                return RydshiftMirror.Island.lendSlice(values, { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt32>>, length: Swift.UInt) -> Swift.UInt32 in
-                    return rydshift_lib_fixtures_islands_island_88(start, length, index)
-                })
-            })
+            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
+                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.UInt32>>, Swift.UInt) -> Swift.UInt32 = { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt32>>, length: Swift.UInt) -> Swift.UInt32 in
+                    return rydshift_lib_fixtures_islands_island_91(start, length, index)
+                }
+                return RydshiftMirror.Island.lendSlice(values, called_closure_0)
+            }
+            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
         }
     }
 }

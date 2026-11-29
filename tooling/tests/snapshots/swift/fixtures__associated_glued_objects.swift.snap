@@ -726,7 +726,7 @@ extension crate {
                 let value_1: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((0 as Swift.UInt), (3 as Swift.UInt))
                 let `self`: crate.associated_glued_objects.Row<V> = this
                 let value = { (index: Swift.UInt) throws(RydshiftMirror.Panic) -> (V, Swift.UInt) in
-                    let operand: Swift.Optional<V> = .`some`(try Witness2.clone(`self`._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_glued_objects.rs", line: (72 as Swift.UInt32), column: (36 as Swift.UInt32))))
+                    let operand: Swift.Optional<V> = .`some`(try Witness2.clone(`self`._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_glued_objects.rs", line: (72 as Swift.UInt32), column: (36 as Swift.UInt32))))
                     return (operand!, index)
                 }
                 return try value_1.map(value).dropping({ (dropped: (V, Swift.UInt)) throws(RydshiftMirror.Panic) -> () in
@@ -1091,7 +1091,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8908870698408912865, high: 2943723162559915102)
+                return RydshiftMirror.TypeId(low: 14748416951021358374, high: 8428968958811988468)
             }
         }
 
@@ -1135,7 +1135,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9266002485877751000, high: 9697528571534241556)
+                return RydshiftMirror.TypeId(low: 8315761362288091640, high: 8506166268902589892)
             }
         }
 

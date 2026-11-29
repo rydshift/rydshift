@@ -36,11 +36,13 @@ extension crate.island_structs {
             public static func fmt(_ this: crate.island_structs.shapes.Circle, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
                 let value: crate.island_structs.Point = this.centre
                 let value_1: Swift.UInt32 = this.radius
-                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Circle"), [(RydshiftMirror.Str("centre"), RydshiftMirror.DynDebug({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.island_structs.impl0.fmt(value, formatter)
-                })), (RydshiftMirror.Str("radius"), RydshiftMirror.DynDebug({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_1, formatter_1)
-                }))])
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Circle"), [(RydshiftMirror.Str("centre"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("radius"), RydshiftMirror.DynDebug(called_closure_1))])
             }
         }
 
@@ -48,9 +50,10 @@ extension crate.island_structs {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_structs.shapes.Circle._islandCodec().encode(circle, &writer)
             try RydshiftMirror.IslandCodecs.u32.encode(by, &writer)
-            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-                rydshift_lib_fixtures_islands_island_428()
-            })
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_fixtures_islands_island_449()
+            }
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
             let value: crate.island_structs.shapes.Circle = try crate.island_structs.shapes.Circle._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -59,9 +62,10 @@ extension crate.island_structs {
         public static func radius(_ circle: crate.island_structs.shapes.Circle) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_structs.shapes.Circle._islandCodec().encode(circle, &writer)
-            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, { () -> () in
-                rydshift_lib_fixtures_islands_island_429()
-            })
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_fixtures_islands_island_450()
+            }
+            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
             let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
             return value

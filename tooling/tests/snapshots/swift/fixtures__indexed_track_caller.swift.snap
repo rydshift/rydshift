@@ -11,8 +11,8 @@ extension crate {
                 var temporary: Swift.Optional<RydshiftMirror.RefMut<Swift.Int32>> = nil
                 do throws(RydshiftMirror.Panic) {
                     let value = cells
-                    let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (7 as Swift.UInt32), column: (6 as Swift.UInt32)))
-                    temporary = .`some`(try value[value_1].borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (7 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                    let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (7 as Swift.UInt32), column: (6 as Swift.UInt32)))
+                    temporary = .`some`(try value[value_1].borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (7 as Swift.UInt32), column: (15 as Swift.UInt32))))
                     let called_closure_0: () -> RydshiftMirror.RefMut<Swift.Int32> = { () -> RydshiftMirror.RefMut<Swift.Int32> in
                         return temporary!
                     }
@@ -20,7 +20,7 @@ extension crate {
                         temporary! = written
                     }
                     let value_2 = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value.place
-                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (7 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (7 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = temporary {
@@ -41,8 +41,8 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     var value_3: RydshiftMirror.Arguments
                     let value_4 = cells
-                    let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_4.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (8 as Swift.UInt32), column: (20 as Swift.UInt32)))
-                    temporary_1 = .`some`(try value_4[value_5].borrow(at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (8 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                    let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_4.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (8 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                    temporary_1 = .`some`(try value_4[value_5].borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (8 as Swift.UInt32), column: (29 as Swift.UInt32))))
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.Ref<Swift.Int32>> = RydshiftMirror.Tuple1(temporary_1!)
                     let value_6: RydshiftMirror.Ref<Swift.Int32> = args._0
                     let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -72,13 +72,13 @@ extension crate {
         public static func panic_case_indexed_borrow_mut() throws(RydshiftMirror.Panic) -> () {
             let cells: Swift.Array<RydshiftMirror.RefCell<Swift.Int32>> = [RydshiftMirror.RefCell<Swift.Int32>((1 as Swift.Int32)), RydshiftMirror.RefCell<Swift.Int32>((2 as Swift.Int32))]
             let value = cells
-            let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (13 as Swift.UInt32), column: (18 as Swift.UInt32)))
-            let _first: RydshiftMirror.RefMut<Swift.Int32> = try value[value_1].borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (13 as Swift.UInt32), column: (27 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (13 as Swift.UInt32), column: (18 as Swift.UInt32)))
+            let _first: RydshiftMirror.RefMut<Swift.Int32> = try value[value_1].borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (13 as Swift.UInt32), column: (27 as Swift.UInt32)))
             var live__first: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let value_2 = cells
-                let value_3 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (14 as Swift.UInt32), column: (19 as Swift.UInt32)))
-                let _second: RydshiftMirror.RefMut<Swift.Int32> = try value_2[value_3].borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/indexed_track_caller.rs", line: (14 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                let value_3 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (14 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                let _second: RydshiftMirror.RefMut<Swift.Int32> = try value_2[value_3].borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_track_caller.rs", line: (14 as Swift.UInt32), column: (28 as Swift.UInt32)))
                 var live__second: Swift.Bool = true
                 if RydshiftMirror.Live.holds(live__second) {
                     live__second = false

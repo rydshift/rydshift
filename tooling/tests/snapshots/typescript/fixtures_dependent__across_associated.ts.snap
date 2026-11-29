@@ -1,0 +1,106 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_dependent.std-locations.ts";
+import { U8, Str, Fmt, print, unwinding, TypeId, Discriminant, Layouts } from "@rydshift/mirror";
+import type { Arguments, Argument, TypeLambda, SortLayout, Location } from "@rydshift/mirror";
+import { measured } from "./deps/fixtures_dependency_base-0.1.0-[crate]/held.ts";
+type Tagged<V> = {
+	0: V;
+};
+export function size<V>(self: Tagged<V>, layout0: SortLayout, drop0?: (value: V) => void): number | bigint {
+	return layout0.size;
+}
+export function same<V>(self: Tagged<V>, other: string, layout0: SortLayout, drop0?: (value: V) => void): boolean {
+	return {
+		...TypeId.PartialEq,
+		isEq: true
+	}.eq(Layouts.identityOf(layout0), other);
+}
+type Local = {};
+export function hold<V>(self: Local, value: V, drop0?: (value: V) => void): Tagged<[V, number]> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return { 0: [value, 3] satisfies [V, number] } satisfies Tagged<[V, number]>;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = [measured<Local, impl1_Holding>({} satisfies Local, impl1)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number] = [hold<number>({} satisfies Local, 1)[0][1]] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function impl0<V>(layout0: SortLayout, drop0?: (value: V) => void): {
+	"size"(arg0: Tagged<V>, caller0?: Location): number | bigint;
+	"same"(arg0: Tagged<V>, arg1: string, caller0?: Location): boolean;
+} {
+	const record = {
+		size: (arg0: Tagged<V>, caller0?: Location) => {
+			return size<V>(arg0, layout0, drop0);
+		},
+		same: (arg0: Tagged<V>, arg1: string, caller0?: Location) => {
+			return same<V>(arg0, arg1, layout0, drop0);
+		}
+	};
+	return record;
+}
+export interface impl1_Holding extends TypeLambda {
+	readonly target: Tagged<[this["arguments"][0], number]>;
+}
+export const impl1 = {
+	hold: <V>(arg0: Local, arg1: V, required0: SortLayout, caller0?: Location, drop0?: (value: V) => void): Tagged<[V, number]> => {
+		return hold(arg0, arg1, drop0);
+	},
+	holding_0: <V>(required0: SortLayout) => {
+		return impl0<[V, number]>(Layouts.tabled("[identity]", [required0]));
+	}
+};

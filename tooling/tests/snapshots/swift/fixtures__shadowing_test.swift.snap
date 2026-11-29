@@ -7,14 +7,14 @@ extension crate {
     public enum shadowing_test {
         public static func basic_shadow() throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let x: Swift.Int32 = (5 as Swift.Int32)
-            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(x, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32)))
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(x_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(x, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(x_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func type_shadow() throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let x: RydshiftMirror.Str = RydshiftMirror.Str("5")
-            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.fromStr(x).unwrap(RydshiftMirror.ParseIntError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (15 as Swift.UInt32), column: (30 as Swift.UInt32)))
-            return try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.fromStr(x).unwrap(RydshiftMirror.ParseIntError.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (15 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func nested_shadow() throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -22,7 +22,7 @@ extension crate {
             var value: Swift.Int32
             value = (10 as Swift.Int32)
             let result: Swift.Int32 = value
-            return try RydshiftMirror.Integer<Swift.Int32>.add(x, result, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (24 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(x, result, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (24 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func closure_shadow() throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -32,21 +32,21 @@ extension crate {
             }
             let x_1: Swift.Int32 = (100 as Swift.Int32)
             let value = get_x
-            return try RydshiftMirror.Integer<Swift.Int32>.add(try value(), x_1, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (32 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try value(), x_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (32 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func param_shadow(_ x: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(x, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (37 as Swift.UInt32), column: (13 as Swift.UInt32)))
-            return try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (39 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(x, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (37 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (39 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func loop_shadow() throws(RydshiftMirror.Panic) -> Swift.Int32 {
             var sum: Swift.Int32 = (0 as Swift.Int32)
             block: for x: Swift.Int32 in [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)] {
-                let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(x, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (46 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(x, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (46 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 do {
                     let value = x_1
-                    sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (47 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (47 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             return sum
@@ -55,10 +55,10 @@ extension crate {
         public static func multi_shadow() throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let a: Swift.Int32 = (1 as Swift.Int32)
             let b: Swift.Int32 = (2 as Swift.Int32)
-            let a_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (56 as Swift.UInt32), column: (13 as Swift.UInt32)))
-            let b_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(a_1, b, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (57 as Swift.UInt32), column: (13 as Swift.UInt32)))
-            let a_2: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(a_1, b_1, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (58 as Swift.UInt32), column: (13 as Swift.UInt32)))
-            return try RydshiftMirror.Integer<Swift.Int32>.add(a_2, b_1, at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (59 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            let a_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (56 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            let b_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(a_1, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (57 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            let a_2: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(a_1, b_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (58 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(a_2, b_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (59 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func match_shadow(_ opt: Swift.Optional<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -70,7 +70,7 @@ extension crate {
                         break block_1
                     }
                     let x_1: Swift.Int32 = value!
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/shadowing_test.rs", line: (66 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/shadowing_test.rs", line: (66 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 }
                 block_2: do {
                     if !(value == nil) {

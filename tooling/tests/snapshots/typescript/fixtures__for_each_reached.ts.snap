@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Isize, U8, U32, Usize, IntegerCrossing, Char, RustString, Fmt, Formatter, DebugList, DebugMap, print, Vec, panicArguments, panicLiteral, unwinding, Option, Tuple, ref, deref, Never, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, LinkedList, Iter, Location, OsStr, Path } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, RandomState, Cow, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/for_each_reached.rs", 82, 5);
-const panicSite1 = Location.at("fixtures/src/for_each_reached.rs", 163, 50);
-const panicSite2 = Location.at("fixtures/src/for_each_reached.rs", 49, 5);
-const panicSite3 = Location.at("fixtures/src/for_each_reached.rs", 67, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/for_each_reached.rs", 82, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/for_each_reached.rs", 163, 50);
+const panicSite2 = Location.at("tooling/fixtures/src/for_each_reached.rs", 49, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/for_each_reached.rs", 67, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

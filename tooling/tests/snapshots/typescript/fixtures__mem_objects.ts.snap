@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Atomic, AtomicOrdering, RustString, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Result, ref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, AtomicType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/mem_objects.rs", 42, 33);
-const panicSite1 = Location.at("fixtures/src/mem_objects.rs", 42, 50);
+const panicSite0 = Location.at("tooling/fixtures/src/mem_objects.rs", 42, 33);
+const panicSite1 = Location.at("tooling/fixtures/src/mem_objects.rs", 42, 50);
 function dropGlue0(value: Rc<RustString>): void {
 	Rc.drop(value);
 }

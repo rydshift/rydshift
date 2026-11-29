@@ -5,10 +5,10 @@ import "./fixtures_islands.std-locations.ts";
 import { I32, Isize, U8, U16, U32, Bool, Char, RustString, Fmt, print, Island, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, Unit, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_options.rs", 102, 8);
-const panicSite1 = Location.at("fixtures/islands/src/island_options.rs", 174, 13);
-const panicSite2 = Location.at("fixtures/islands/src/island_options.rs", 178, 20);
-const panicSite3 = Location.at("fixtures/islands/src/island_options.rs", 182, 16);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_options.rs", 102, 8);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_options.rs", 174, 13);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_options.rs", 178, 20);
+const panicSite3 = Location.at("tooling/fixtures/islands/src/island_options.rs", 182, 16);
 function half(value: number): Option<number> {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
@@ -136,7 +136,7 @@ function doubled(text: string): Result<number, RustString> {
 		return err(try_.error);
 	}
 	const value: number = try_.value;
-	return ok(I32.Mul.mul(value, 2, panicSite0));
+	return ok(I32.mul(value, 2, panicSite0));
 }
 export function main(): undefined {
 	let v!: Arguments;

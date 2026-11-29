@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, TryReserveError, Vec, panicLiteral, Result, Unit, ref, Discriminant, HashMap, HashSet, VecDeque, BinaryHeap, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/try_reserve.rs", 20, 53);
-const panicSite1 = Location.at("fixtures/src/try_reserve.rs", 24, 56);
-const panicSite2 = Location.at("fixtures/src/try_reserve.rs", 39, 59);
-const panicSite3 = Location.at("fixtures/src/try_reserve.rs", 47, 17);
-const panicSite4 = Location.at("fixtures/src/try_reserve.rs", 53, 24);
-const panicSite5 = Location.at("fixtures/src/try_reserve.rs", 58, 57);
+const panicSite0 = Location.at("tooling/fixtures/src/try_reserve.rs", 20, 53);
+const panicSite1 = Location.at("tooling/fixtures/src/try_reserve.rs", 24, 56);
+const panicSite2 = Location.at("tooling/fixtures/src/try_reserve.rs", 39, 59);
+const panicSite3 = Location.at("tooling/fixtures/src/try_reserve.rs", 47, 17);
+const panicSite4 = Location.at("tooling/fixtures/src/try_reserve.rs", 53, 24);
+const panicSite5 = Location.at("tooling/fixtures/src/try_reserve.rs", 58, 57);
 function report(label: string, result: Result<undefined, TryReserveError>): undefined {
 	let matched: boolean = false;
 	if (!matched && true && result.ok) {

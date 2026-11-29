@@ -233,7 +233,7 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                     dropped.intoInner().drop()
                 }
-                let `guard`: RydshiftMirror.MutexGuard<Swift.Int32> = try (try this._0.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (40 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                let `guard`: RydshiftMirror.MutexGuard<Swift.Int32> = try (try this._0.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (40 as Swift.UInt32), column: (35 as Swift.UInt32)))
                 var live_guard: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -400,7 +400,7 @@ extension crate {
             public typealias Value = crate.sync_poisoning.Loud
 
             public static func fmt(_ this: crate.sync_poisoning.Loud, _ _formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("loud")), at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("loud")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -506,7 +506,7 @@ extension crate {
                 let called_closure_2: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<RydshiftMirror.Vec<Swift.Int32>>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<RydshiftMirror.Vec<Swift.Int32>>>) throws(RydshiftMirror.Panic) -> () in
                     dropped.intoInner().drop()
                 }
-                let _guard: RydshiftMirror.MutexGuard<RydshiftMirror.Vec<Swift.Int32>> = try (try values.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<RydshiftMirror.Vec<Swift.Int32>>>.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (86 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                let _guard: RydshiftMirror.MutexGuard<RydshiftMirror.Vec<Swift.Int32>> = try (try values.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<RydshiftMirror.Vec<Swift.Int32>>>.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (86 as Swift.UInt32), column: (36 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_4: RydshiftMirror.Arguments
@@ -634,7 +634,7 @@ extension crate {
                 let called_closure_11: (RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                     dropped.intoInner().drop()
                 }
-                let _writer: RydshiftMirror.RwLockWriteGuard<Swift.Int32> = try (try lock.write()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>.Debug.self, called_closure_11, at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (96 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                let _writer: RydshiftMirror.RwLockWriteGuard<Swift.Int32> = try (try lock.write()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>.Debug.self, called_closure_11, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (96 as Swift.UInt32), column: (36 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_15: RydshiftMirror.Arguments
@@ -660,7 +660,7 @@ extension crate {
                 let called_closure_14: (RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                     dropped.intoInner().drop()
                 }
-                let _reader: RydshiftMirror.RwLockReadGuard<Swift.Int32> = try (try lock.read()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>.Debug.self, called_closure_14, at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (100 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                let _reader: RydshiftMirror.RwLockReadGuard<Swift.Int32> = try (try lock.read()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>.Debug.self, called_closure_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (100 as Swift.UInt32), column: (35 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_17: RydshiftMirror.Arguments
@@ -703,9 +703,9 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                     dropped.intoInner().drop()
                 }
-                let _guard: RydshiftMirror.MutexGuard<Swift.Int32> = try (try mutex.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (109 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                let _guard: RydshiftMirror.MutexGuard<Swift.Int32> = try (try mutex.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (109 as Swift.UInt32), column: (31 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (110 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (110 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         _guard.drop()
@@ -728,7 +728,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 let _locker: crate.sync_poisoning.Locker = crate.sync_poisoning.Locker(mutex)
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try crate.sync_poisoning.Locker._drop(_locker)
@@ -752,9 +752,9 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                     dropped.intoInner().drop()
                 }
-                let _writer: RydshiftMirror.RwLockWriteGuard<Swift.Int32> = try (try lock.write()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (123 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                let _writer: RydshiftMirror.RwLockWriteGuard<Swift.Int32> = try (try lock.write()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (123 as Swift.UInt32), column: (32 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         _writer.drop()
@@ -778,9 +778,9 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                     dropped.intoInner().drop()
                 }
-                let _read: RydshiftMirror.RwLockReadGuard<Swift.Int32> = try (try lock.read()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (130 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                let _read: RydshiftMirror.RwLockReadGuard<Swift.Int32> = try (try lock.read()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (130 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "fixtures/src/sync_poisoning.rs", line: (131 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sync_poisoning.rs", line: (131 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         _read.drop()

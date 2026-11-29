@@ -99,7 +99,7 @@ extension crate {
                     }
                     let value_1 = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(other), called_closure_0)
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                        return try value_1.count(at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (45 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                        return try value_1.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (45 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     }
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value_1.drop()
@@ -165,7 +165,7 @@ extension crate {
                     let value_2 = { (first_1: Witness1.Item) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> in
                         var live_first_1: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let result: Swift.Optional<RydshiftMirror.Ordering> = try Witness2.partialCmp(`self`, first_1, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (56 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                            let result: Swift.Optional<RydshiftMirror.Ordering> = try Witness2.partialCmp(`self`, first_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (56 as Swift.UInt32), column: (39 as Swift.UInt32)))
                             if RydshiftMirror.Live.holds(live_first_1) {
                                 live_first_1 = false
                                 try DropItem1.drop(first_1)
@@ -222,7 +222,7 @@ extension crate {
                     let value = { (first: Witness1.Item) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         var live_first: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let result: Swift.Bool = try RydshiftMirror.EqPartialEq<Witness2>.eq(`self`, first, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (68 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                            let result: Swift.Bool = try RydshiftMirror.EqPartialEq<Witness2>.eq(`self`, first, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (68 as Swift.UInt32), column: (34 as Swift.UInt32)))
                             if RydshiftMirror.Live.holds(live_first) {
                                 live_first = false
                                 try DropItem1.drop(first)
@@ -265,7 +265,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own max_by_key\n")))
                     let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, B>> = .`some`(f)
-                    _ = try operand!.call(this._0, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (73 as Swift.UInt32), column: (20 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                    _ = try operand!.call(this._0, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (73 as Swift.UInt32), column: (20 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                     let result: Swift.Optional<Swift.UInt32> = Swift.Optional<Swift.UInt32>.`some`(this._0)
                     if RydshiftMirror.Live.holds(live_f) {
                         live_f = false
@@ -331,7 +331,7 @@ extension crate {
                     do {
                         var value: RydshiftMirror.Arguments
                         let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>> = .`some`(f)
-                        let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try operand!.call(this._0, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (101 as Swift.UInt32), column: (38 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut))
+                        let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try operand!.call(this._0, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (101 as Swift.UInt32), column: (38 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut))
                         let value_1: Swift.Bool = args._0
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
@@ -450,7 +450,7 @@ extension crate {
                                 let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, Witness2.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>> = .`some`(eq)
                                 let value: Swift.UInt32 = `self`
                                 live_first = false
-                                let result: Swift.Bool = try operand_1!.call(value, first, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (135 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                                let result: Swift.Bool = try operand_1!.call(value, first, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (135 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                                 if RydshiftMirror.Live.holds(live_first) {
                                     live_first = false
                                     try DropItem2.drop(first)
@@ -522,7 +522,7 @@ extension crate {
                                 let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, Witness2.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Optional<RydshiftMirror.Ordering>>> = .`some`(partial_cmp)
                                 let value: Swift.UInt32 = `self`
                                 live_first = false
-                                let result: Swift.Optional<RydshiftMirror.Ordering> = try operand_1!.call(value, first, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (147 as Swift.UInt32), column: (31 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                                let result: Swift.Optional<RydshiftMirror.Ordering> = try operand_1!.call(value, first, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (147 as Swift.UInt32), column: (31 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                                 if RydshiftMirror.Live.holds(live_first) {
                                     live_first = false
                                     try DropItem2.drop(first)
@@ -595,7 +595,7 @@ extension crate {
                                 let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, Witness2.Item, RydshiftMirror.Location, RydshiftMirror.Location, RydshiftMirror.Ordering>> = .`some`(cmp)
                                 let value_1: Swift.UInt32 = `self`
                                 live_first = false
-                                let result: RydshiftMirror.Ordering = try operand_1!.call(value_1, first, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (159 as Swift.UInt32), column: (48 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                                let result: RydshiftMirror.Ordering = try operand_1!.call(value_1, first, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (159 as Swift.UInt32), column: (48 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                                 if RydshiftMirror.Live.holds(live_first) {
                                     live_first = false
                                     try DropItem2.drop(first)
@@ -652,7 +652,7 @@ extension crate {
                     do {
                         var value: RydshiftMirror.Arguments
                         let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>> = .`some`(compare)
-                        let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try operand!.call((1 as Swift.UInt32), (2 as Swift.UInt32), RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (166 as Swift.UInt32), column: (41 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut))
+                        let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try operand!.call((1 as Swift.UInt32), (2 as Swift.UInt32), RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (166 as Swift.UInt32), column: (41 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut))
                         let value_1: Swift.Bool = args._0
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
@@ -726,7 +726,7 @@ extension crate {
             public static func map<B>(_ this: crate.iterator_bound_overrides.Mapped, _ f: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, B>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.UInt32, B> {
                 do throws(RydshiftMirror.Panic) {
                     let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, B>> = .`some`(f)
-                    _ = try operand!.call(this._0, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (185 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                    _ = try operand!.call(this._0, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (185 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                     do {
                         var value: RydshiftMirror.Arguments
                         let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
@@ -736,7 +736,7 @@ extension crate {
                         }
                         let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                         value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("own map "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                        try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (186 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (186 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -762,7 +762,7 @@ extension crate {
                     }
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("own chain "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (194 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (194 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
 
@@ -983,7 +983,7 @@ extension crate {
                 }
                 let made: B = try Witness3.fromIter(RydshiftMirror.Borrowed<crate.iterator_bound_overrides.impl4>(this).mapWhile(called_closure_3), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.Iter<Swift.UInt32>>>.self)
                 if stopped {
-                    return try RydshiftMirror.FromResidualOption<B>.fromResidual(Swift.Optional<Swift.Never>.none, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (297 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    return try RydshiftMirror.FromResidualOption<B>.fromResidual(Swift.Optional<Swift.Never>.none, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (297 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 } else {
                     return try RydshiftMirror.TryOption<B>.fromOutput(made)
                 }
@@ -1006,7 +1006,7 @@ extension crate {
                     let called_closure_1: (I) -> () = { (written_1: I) -> () in
                         items_1 = written_1
                     }
-                    provided = try Witness1.tryCollect(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.TryOption<Swift.UInt32>.self, RydshiftMirror.ResidualOption<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Vec<Swift.UInt32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_bound_overrides._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (305 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness1.tryCollect(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.TryOption<Swift.UInt32>.self, RydshiftMirror.ResidualOption<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Vec<Swift.UInt32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_bound_overrides._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (305 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     let called_closure_2: () -> I = { () -> I in
                         return items_1
@@ -1078,7 +1078,7 @@ extension crate {
                         var live_residual: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             live_residual = false
-                            let result: R = try Witness1.fromResidual(residual, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (315 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                            let result: R = try Witness1.fromResidual(residual, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (315 as Swift.UInt32), column: (18 as Swift.UInt32)))
                             if RydshiftMirror.Live.holds(live_residual) {
                                 live_residual = false
                                 try DropResidual1.drop(residual)
@@ -1109,7 +1109,7 @@ extension crate {
                     RydshiftMirror.Panics.unmatched()
                 }
                 let output: Swift.UInt32 = value_1
-                let result_1: R = try Witness1.fromOutput(try RydshiftMirror.Integer<Swift.UInt32>.mul(output, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (316 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let result_1: R = try Witness1.fromOutput(try RydshiftMirror.Integer<Swift.UInt32>.mul(output, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (316 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     try DropR.drop(value)
@@ -1336,7 +1336,7 @@ extension crate {
                 RydshiftMirror.Panics.unmatched()
             }
             let twice: Swift.UInt32 = value_2
-            return crate.iterator_bound_overrides.Outcome.Done(try RydshiftMirror.Integer<Swift.UInt32>.add(taken, twice, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (357 as Swift.UInt32), column: (19 as Swift.UInt32))))
+            return crate.iterator_bound_overrides.Outcome.Done(try RydshiftMirror.Integer<Swift.UInt32>.add(taken, twice, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (357 as Swift.UInt32), column: (19 as Swift.UInt32))))
         }
 
         public protocol Largest {
@@ -1557,7 +1557,7 @@ extension crate {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
-                let result: Swift.Optional<Swift.UInt32> = try Witness1.largest(items, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (376 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let result: Swift.Optional<Swift.UInt32> = try Witness1.largest(items, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (376 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_items) {
                     live_items = false
                     try DropL.drop(items)
@@ -1581,12 +1581,12 @@ extension crate {
                     var value: RydshiftMirror.Arguments
                     let provided: Swift.Optional<Swift.UInt32>
                     if Witness2.owns(.max) {
-                        provided = try Witness2.max(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (35 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                        provided = try Witness2.max(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (35 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (42 as Swift.UInt32)))
                     } else {
                         let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                             try DropI.drop(dropped)
                         }
-                        let value_1 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (35 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_0)
+                        let value_1 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (35 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_0)
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
                             return try value_1.max(RydshiftMirror.Integer<Swift.UInt32>.Ord.self)
                         }
@@ -1598,12 +1598,12 @@ extension crate {
                     let value_3: Swift.Optional<Swift.UInt32> = provided
                     let provided_1: Swift.Optional<Swift.UInt32>
                     if Witness2.owns(.min) {
-                        provided_1 = try Witness2.min(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (49 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (56 as Swift.UInt32)))
+                        provided_1 = try Witness2.min(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (49 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (56 as Swift.UInt32)))
                     } else {
                         let called_closure_3: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                             try DropI.drop(dropped)
                         }
-                        let value_2 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (49 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_3)
+                        let value_2 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (381 as Swift.UInt32), column: (49 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_3)
                         let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
                             return try value_2.min(RydshiftMirror.Integer<Swift.UInt32>.Ord.self)
                         }
@@ -1630,12 +1630,12 @@ extension crate {
                     var value_7: RydshiftMirror.Arguments
                     let provided_2: Swift.UInt32
                     if Witness2.owns(.sum) {
-                        provided_2 = try Witness2.sum(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (382 as Swift.UInt32), column: (24 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.UInt32>.Add>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (382 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                        provided_2 = try Witness2.sum(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (382 as Swift.UInt32), column: (24 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.UInt32>.Add>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (382 as Swift.UInt32), column: (31 as Swift.UInt32)))
                     } else {
                         let called_closure_8: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                             try DropI.drop(dropped)
                         }
-                        let value_8 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (382 as Swift.UInt32), column: (24 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_8)
+                        let value_8 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (382 as Swift.UInt32), column: (24 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_8)
                         let called_closure_9: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return try value_8.accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
                         }
@@ -1657,12 +1657,12 @@ extension crate {
                     var value_10: RydshiftMirror.Arguments
                     let provided_3: Swift.UInt32
                     if Witness2.owns(.product) {
-                        provided_3 = try Witness2.product(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (383 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.NumberProduct<RydshiftMirror.Integer<Swift.UInt32>.Mul>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (383 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                        provided_3 = try Witness2.product(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (383 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.NumberProduct<RydshiftMirror.Integer<Swift.UInt32>.Mul>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (383 as Swift.UInt32), column: (35 as Swift.UInt32)))
                     } else {
                         let called_closure_12: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                             try DropI.drop(dropped)
                         }
-                        let value_11 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (383 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_12)
+                        let value_11 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (383 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_12)
                         let called_closure_13: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return try value_11.accumulate((1 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.productMul)
                         }
@@ -1684,14 +1684,14 @@ extension crate {
                     var value_13: RydshiftMirror.Arguments
                     let provided_4: RydshiftMirror.Ordering
                     if Witness2.owns(.cmp) {
-                        let operand_21: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_4 = try Witness2.cmp(operand_21!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                        let operand_21: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_4 = try Witness2.cmp(operand_21!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (33 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.cmpBy) {
-                            let operand_19: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_19: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             provided_4 = try Witness2.cmpByCmp(operand_19!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Witness2.Item>.self, RydshiftMirror.StdLocations.current.iterators.iteratorCmpCmpBy)
                         } else {
-                            let operand_17: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_17: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (384 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_16: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
@@ -1718,14 +1718,14 @@ extension crate {
                     var value_16: RydshiftMirror.Arguments
                     let provided_5: Swift.Optional<RydshiftMirror.Ordering>
                     if Witness2.owns(.partialCmp) {
-                        let operand_27: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_5 = try Witness2.partialCmp(operand_27!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (41 as Swift.UInt32)))
+                        let operand_27: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_5 = try Witness2.partialCmp(operand_27!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (41 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.partialCmpBy) {
-                            let operand_25: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_25: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             provided_5 = try Witness2.partialCmpByPartialCmp(operand_25!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorPartialCmpPartialCmpBy)
                         } else {
-                            let operand_23: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_23: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (385 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_20: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
@@ -1752,14 +1752,14 @@ extension crate {
                     var value_19: RydshiftMirror.Arguments
                     let provided_6: Swift.Bool
                     if Witness2.owns(.eq) {
-                        let operand_33: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_6 = try Witness2.eq(operand_33!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                        let operand_33: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_6 = try Witness2.eq(operand_33!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (30 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.eqBy) {
-                            let operand_31: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_31: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             provided_6 = try Witness2.eqByEq(operand_31!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorEqEqBy)
                         } else {
-                            let operand_29: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_29: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (386 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_24: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
@@ -1786,7 +1786,7 @@ extension crate {
                     var value_22: RydshiftMirror.Arguments
                     let provided_7: Swift.Optional<Swift.UInt32>
                     if Witness2.owns(.maxByKey) {
-                        let operand_39: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (33 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        let operand_39: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (33 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_28: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_27: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return value_27
                         }
@@ -1796,10 +1796,10 @@ extension crate {
                                 return try adapted_1.call(argument_1)
                             }
                         }
-                        provided_7 = try Witness2.maxByKey(operand_39!, value_28.adapted(called_closure_29), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (40 as Swift.UInt32)))
+                        provided_7 = try Witness2.maxByKey(operand_39!, value_28.adapted(called_closure_29), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (40 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.map) {
-                            let operand_37: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (33 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_37: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (33 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_30: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_25: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 return value_25
                             }
@@ -1811,7 +1811,7 @@ extension crate {
                             }
                             try Witness2.mapKeyed(operand_37!, value_26.adapted(called_closure_31), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.NoGlue<(Swift.UInt32, Witness2.Item)>.self, RydshiftMirror.StdLocations.current.iterators.iteratorMaxByKeyMap)
                         } else {
-                            let operand_35: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (33 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_35: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (387 as Swift.UInt32), column: (33 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_32: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
@@ -1841,15 +1841,15 @@ extension crate {
                     var value_30: RydshiftMirror.Arguments
                     let provided_8: Swift.Bool
                     if Witness2.owns(.isSorted) {
-                        provided_8 = try Witness2.isSorted(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                        provided_8 = try Witness2.isSorted(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (37 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.isSortedBy) {
-                            provided_8 = try Witness2.isSortedByLe(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.StdLocations.current.iterators.iteratorIsSortedIsSortedBy)
+                            provided_8 = try Witness2.isSortedByLe(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.StdLocations.current.iterators.iteratorIsSortedIsSortedBy)
                         } else {
                             let called_closure_36: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
-                            let value_31 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_36)
+                            let value_31 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (388 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_36)
                             let called_closure_37: () throws(RydshiftMirror.Panic) -> Swift.Bool = { () throws(RydshiftMirror.Panic) -> Swift.Bool in
                                 return try value_31.isSorted(RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self)
                             }
@@ -1872,12 +1872,12 @@ extension crate {
                     var value_33: RydshiftMirror.Arguments
                     let provided_9: RydshiftMirror.Vec<Swift.UInt32>
                     if Witness2.owns(.collect) {
-                        provided_9 = try Witness2.collect(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (389 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Vec<Swift.UInt32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_bound_overrides._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (389 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                        provided_9 = try Witness2.collect(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (389 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Vec<Swift.UInt32>.FromIterator<RydshiftMirror.TableItems.Of<crate.iterator_bound_overrides._Layout0>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (389 as Swift.UInt32), column: (37 as Swift.UInt32)))
                     } else {
                         let called_closure_40: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                             try DropI.drop(dropped)
                         }
-                        provided_9 = try RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (389 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_40).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                        provided_9 = try RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (389 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_40).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                     }
                     let temporary: RydshiftMirror.Vec<Swift.UInt32> = provided_9
                     let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
@@ -1891,7 +1891,7 @@ extension crate {
                 }
                 let provided_10: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>)
                 if Witness2.owns(.partition) {
-                    let operand_52: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (390 as Swift.UInt32), column: (46 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let operand_52: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (390 as Swift.UInt32), column: (46 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_42: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_37: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         return value_37 > (1 as Swift.UInt32)
                     }
@@ -1901,9 +1901,9 @@ extension crate {
                             return try adapted_2.call(argument_2)
                         }
                     }
-                    provided_10 = try Witness2.partition(operand_52!, value_38.adapted(called_closure_43), RydshiftMirror.Vec<Swift.UInt32>.Default<RydshiftMirror.TableItems.Of<crate.iterator_bound_overrides._Layout0>>.self, RydshiftMirror.Vec<Swift.UInt32>.Extend.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (390 as Swift.UInt32), column: (53 as Swift.UInt32)))
+                    provided_10 = try Witness2.partition(operand_52!, value_38.adapted(called_closure_43), RydshiftMirror.Vec<Swift.UInt32>.Default<RydshiftMirror.TableItems.Of<crate.iterator_bound_overrides._Layout0>>.self, RydshiftMirror.Vec<Swift.UInt32>.Extend.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (390 as Swift.UInt32), column: (53 as Swift.UInt32)))
                 } else {
-                    let operand_50: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (390 as Swift.UInt32), column: (46 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let operand_50: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (390 as Swift.UInt32), column: (46 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_44: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                         try DropI.drop(dropped)
                     }
@@ -1942,7 +1942,7 @@ extension crate {
                     var temporary_1: Swift.Optional<I> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_44: RydshiftMirror.Arguments
-                        temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (394 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (394 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_49: () -> I = { () -> I in
                             return temporary_1!
                         }
@@ -1978,7 +1978,7 @@ extension crate {
                 let flowed: RydshiftMirror.RustResult<(), Swift.UInt32>
                 var temporary_2: Swift.Optional<I> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (396 as Swift.UInt32), column: (18 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (396 as Swift.UInt32), column: (18 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_54: () -> I = { () -> I in
                         return temporary_2!
                     }
@@ -2041,7 +2041,7 @@ extension crate {
                     var temporary: Swift.Optional<I> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value: RydshiftMirror.Arguments
-                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (411 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (411 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_0: () -> I = { () -> I in
                             return temporary!
                         }
@@ -2077,7 +2077,7 @@ extension crate {
                 let found: RydshiftMirror.RustResult<Swift.Optional<Swift.UInt32>, Swift.UInt32>
                 var temporary_1: Swift.Optional<I> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (413 as Swift.UInt32), column: (43 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (413 as Swift.UInt32), column: (43 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_5: () -> I = { () -> I in
                         return temporary_1!
                     }
@@ -2121,7 +2121,7 @@ extension crate {
                     var temporary_2: Swift.Optional<I> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_6: RydshiftMirror.Arguments
-                        temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (423 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (423 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_10: () -> I = { () -> I in
                             return temporary_2!
                         }
@@ -2157,7 +2157,7 @@ extension crate {
                 let reduced: RydshiftMirror.RustResult<Swift.Optional<Swift.UInt32>, Swift.UInt32>
                 var temporary_3: Swift.Optional<I> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_3 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (425 as Swift.UInt32), column: (45 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    temporary_3 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (425 as Swift.UInt32), column: (45 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_15: () -> I = { () -> I in
                         return temporary_3!
                     }
@@ -2168,7 +2168,7 @@ extension crate {
                         if right_1 == (2 as Swift.UInt32) {
                             return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.err(left_1)
                         } else {
-                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(left_1, right_1, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (429 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(left_1, right_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (429 as Swift.UInt32), column: (16 as Swift.UInt32))))
                         }
                     }
                     reduced = try RydshiftMirror.Borrowed<Witness2>(RydshiftMirror.MutRef(get: called_closure_15, set: called_closure_16), reachesOwn: true).tryReduceResult(called_closure_17)
@@ -2199,7 +2199,7 @@ extension crate {
                 }
                 let provided: RydshiftMirror.MapIter<Swift.UInt32, Swift.Optional<Swift.UInt32>>
                 if Witness2.owns(.map) {
-                    let operand_7: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (433 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let operand_7: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (433 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_20: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { (value_11: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
                         return (value_11 != (2 as Swift.UInt32)).thenSome(value_11)
                     }
@@ -2209,9 +2209,9 @@ extension crate {
                             return try adapted.call(argument)
                         }
                     }
-                    provided = try Witness2.map(operand_7!, value_12.adapted(called_closure_21), RydshiftMirror.NoGlue<Swift.Optional<Swift.UInt32>>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (433 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                    provided = try Witness2.map(operand_7!, value_12.adapted(called_closure_21), RydshiftMirror.NoGlue<Swift.Optional<Swift.UInt32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (433 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 } else {
-                    let operand_5: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (433 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let operand_5: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (433 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_22: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                         try DropI.drop(dropped)
                     }
@@ -2242,7 +2242,7 @@ extension crate {
                     }
                     let provided_1: RydshiftMirror.MapIter<Swift.UInt32, RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>>
                     if Witness2.owns(.map) {
-                        let operand_11: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (439 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        let operand_11: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (439 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_26: (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32> = { (value_18: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32> in
                             if value_18 == (2 as Swift.UInt32) {
                                 return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.err(value_18)
@@ -2256,9 +2256,9 @@ extension crate {
                                 return try adapted_1.call(argument_1)
                             }
                         }
-                        provided_1 = try Witness2.map(operand_11!, value_19.adapted(called_closure_27), RydshiftMirror.NoGlue<RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (439 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                        provided_1 = try Witness2.map(operand_11!, value_19.adapted(called_closure_27), RydshiftMirror.NoGlue<RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (439 as Swift.UInt32), column: (30 as Swift.UInt32)))
                     } else {
-                        let operand_9: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (439 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        let operand_9: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (439 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_28: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                             try DropI.drop(dropped)
                         }
@@ -2340,7 +2340,7 @@ extension crate {
                     var temporary: Swift.Optional<I> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value: RydshiftMirror.Arguments
-                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (451 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (451 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_0: () -> I = { () -> I in
                             return temporary!
                         }
@@ -2376,7 +2376,7 @@ extension crate {
                 let summed: RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>
                 var temporary_1: Swift.Optional<I> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (453 as Swift.UInt32), column: (36 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (453 as Swift.UInt32), column: (36 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_5: () -> I = { () -> I in
                         return temporary_1!
                     }
@@ -2387,7 +2387,7 @@ extension crate {
                         if value_3 == (2 as Swift.UInt32) {
                             return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.err(sum_1)
                         } else {
-                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(sum_1, value_3, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (457 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(sum_1, value_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (457 as Swift.UInt32), column: (16 as Swift.UInt32))))
                         }
                     }
                     summed = try RydshiftMirror.BorrowedBack<Witness2>(RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6), reachesOwn: true).tryRfoldResult((0 as Swift.UInt32), called_closure_7)
@@ -2419,7 +2419,7 @@ extension crate {
                 let flowed: RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>
                 var temporary_2: Swift.Optional<I> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (461 as Swift.UInt32), column: (18 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (461 as Swift.UInt32), column: (18 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_10: () -> I = { () -> I in
                         return temporary_2!
                     }
@@ -2430,7 +2430,7 @@ extension crate {
                         if value_6 == (1 as Swift.UInt32) {
                             return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.err(sum_2)
                         } else {
-                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(sum_2, value_6, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (465 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(sum_2, value_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (465 as Swift.UInt32), column: (35 as Swift.UInt32))))
                         }
                     }
                     flowed = try RydshiftMirror.BorrowedBack<Witness2>(RydshiftMirror.MutRef(get: called_closure_10, set: called_closure_11), reachesOwn: true).tryRfoldResult((0 as Swift.UInt32), called_closure_12)
@@ -2462,7 +2462,7 @@ extension crate {
                 let folded: RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>
                 var temporary_3: Swift.Optional<I> = nil
                 do throws(RydshiftMirror.Panic) {
-                    temporary_3 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (469 as Swift.UInt32), column: (18 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    temporary_3 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (469 as Swift.UInt32), column: (18 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let called_closure_15: () -> I = { () -> I in
                         return temporary_3!
                     }
@@ -2473,7 +2473,7 @@ extension crate {
                         if value_9 == (3 as Swift.UInt32) {
                             return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.err(sum_3)
                         } else {
-                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(sum_3, value_9, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (473 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                            return RydshiftMirror.RustResult<Swift.UInt32, Swift.UInt32>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(sum_3, value_9, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (473 as Swift.UInt32), column: (35 as Swift.UInt32))))
                         }
                     }
                     folded = try RydshiftMirror.BorrowedBack<Witness2>(RydshiftMirror.MutRef(get: called_closure_15, set: called_closure_16), reachesOwn: true).tryFoldResult((0 as Swift.UInt32), called_closure_17)
@@ -2572,7 +2572,7 @@ extension crate {
                     do {
                         var value: RydshiftMirror.Arguments
                         let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>> = .`some`(predicate)
-                        let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try operand!.call(this._0, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (492 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut))
+                        let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try operand!.call(this._0, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (492 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut))
                         let value_1: Swift.Bool = args._0
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
@@ -2610,7 +2610,7 @@ extension crate {
                     var temporary: Swift.Optional<I> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value: RydshiftMirror.Arguments
-                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (500 as Swift.UInt32), column: (31 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (500 as Swift.UInt32), column: (31 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_0: () -> I = { () -> I in
                             return temporary!
                         }
@@ -2647,7 +2647,7 @@ extension crate {
                         var value_2: RydshiftMirror.Arguments
                         let provided: Swift.Optional<Swift.UInt32>
                         if Witness2.owns(.rfind) {
-                            temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (501 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            temporary_2 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (501 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_4: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_4: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                 return value_4 > (1 as Swift.UInt32)
                             }
@@ -2663,9 +2663,9 @@ extension crate {
                                     return try adapted.call(argument)
                                 }
                             }
-                            provided = try Witness2.rfind(RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6), value_5.adapted(called_closure_7), RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (501 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                            provided = try Witness2.rfind(RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6), value_5.adapted(called_closure_7), RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (501 as Swift.UInt32), column: (35 as Swift.UInt32)))
                         } else {
-                            temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (501 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            temporary_1 = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (501 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_8: () -> I = { () -> I in
                                 return temporary_1!
                             }
@@ -2760,7 +2760,7 @@ extension crate {
             }
 
             public static func advanceBy(_ this: inout crate.iterator_bound_overrides.Tracked, _ n: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
-                return try Self.advanceBy(&this, n, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (520 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.advanceBy(&this, n, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (520 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func advanceBy(_ param0: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Tracked>, _ param1: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
@@ -2768,7 +2768,7 @@ extension crate {
             }
 
             public static func advanceBy(_ this: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Tracked>, _ n: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
-                return try Self.advanceBy(this, n, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (520 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.advanceBy(this, n, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (520 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func advanceBy(_ this: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Tracked>, _ n: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
@@ -2790,7 +2790,7 @@ extension crate {
             }
 
             public static func eq<I, Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.PartialEqWitness, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ this: crate.iterator_bound_overrides.Tracked, _ _other: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Swift.UInt32, Witness2.Other == Witness1.Item, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
-                return try Self.eq(this, _other, witness1, witness2, dropIntoIter1, dropItem1, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (529 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.eq(this, _other, witness1, witness2, dropIntoIter1, dropItem1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (529 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func eq<I, Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.PartialEqWitness, DropI: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ param0: crate.iterator_bound_overrides.Tracked, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Swift.UInt32, Witness2.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
@@ -2802,7 +2802,7 @@ extension crate {
             }
 
             public static func map<B>(_ this: crate.iterator_bound_overrides.Tracked, _ _f: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, B>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.UInt32, B> {
-                return try Self.map(this, _f, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (542 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.map(this, _f, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (542 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func map<B, DropB: RydshiftMirror.DropGlue>(_ param0: crate.iterator_bound_overrides.Tracked, _ param1: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, B>, _ dropB: DropB.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.UInt32, B> where DropB.Value == B {
@@ -2840,7 +2840,7 @@ extension crate {
             }
 
             public static func advanceBackBy(_ this: inout crate.iterator_bound_overrides.Tracked, _ n: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
-                return try Self.advanceBackBy(&this, n, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (557 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.advanceBackBy(&this, n, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (557 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func advanceBackBy(_ param0: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Tracked>, _ param1: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
@@ -2848,7 +2848,7 @@ extension crate {
             }
 
             public static func advanceBackBy(_ this: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Tracked>, _ n: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
-                return try Self.advanceBackBy(this, n, at: RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (557 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.advanceBackBy(this, n, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (557 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func advanceBackBy(_ this: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Tracked>, _ n: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Swift.UInt> {
@@ -2941,7 +2941,7 @@ extension crate {
                 if Witness1.owns(.ne) {
                     live_items = false
                     let operand_3: Swift.Optional<I> = .`some`(items)
-                    provided = try Witness1.ne(operand_3!, [(1 as Swift.UInt32)], RydshiftMirror.Arrays<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Arrays<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (571 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness1.ne(operand_3!, [(1 as Swift.UInt32)], RydshiftMirror.Arrays<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Arrays<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (571 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     if Witness1.owns(.eq) {
                         live_items = false
@@ -3002,7 +3002,7 @@ extension crate {
                             return try adapted_1.call(argument_1)
                         }
                     }
-                    provided = try Witness1.maxByKey(operand_2!, value_5.adapted(called_closure_1), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (575 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness1.maxByKey(operand_2!, value_5.adapted(called_closure_1), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (575 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     if Witness1.owns(.map) {
                         live_items = false
@@ -3080,7 +3080,7 @@ extension crate {
                     var temporary: Swift.Optional<I> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value: RydshiftMirror.Arguments
-                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (596 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        temporary = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (596 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                         let called_closure_0: () -> I = { () -> I in
                             return temporary!
                         }
@@ -3114,18 +3114,18 @@ extension crate {
                     var value_2: RydshiftMirror.Arguments
                     let provided: Swift.Bool
                     if Witness2.owns(.ne) {
-                        let operand_8: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided = try Witness2.ne(operand_8!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                        let operand_8: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided = try Witness2.ne(operand_8!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (30 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.eq) {
-                            let operand_6: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_6: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             provided = !(try Witness2.eq(operand_6!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorNeEq))
                         } else {
                             if Witness2.owns(.eqBy) {
-                                let operand_4: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_4: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 provided = !(try Witness2.eqByEq(operand_4!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorEqEqBy))
                             } else {
-                                let operand_2: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_2: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (597 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let called_closure_4: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                     try DropI.drop(dropped)
                                 }
@@ -3153,20 +3153,20 @@ extension crate {
                     var value_5: RydshiftMirror.Arguments
                     let provided_1: Swift.Bool
                     if Witness2.owns(.lt) {
-                        let operand_16: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_1 = try Witness2.lt(operand_16!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                        let operand_16: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_1 = try Witness2.lt(operand_16!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (16 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.partialCmp) {
-                            let operand_14: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_14: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let ordering_1 = try Witness2.partialCmp(operand_14!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorLtPartialCmp)
                             provided_1 = ordering_1 == .Less
                         } else {
                             if Witness2.owns(.partialCmpBy) {
-                                let operand_12: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_12: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let ordering = try Witness2.partialCmpByPartialCmp(operand_12!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorPartialCmpPartialCmpBy)
                                 provided_1 = ordering == .Less
                             } else {
-                                let operand_10: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_10: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (600 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let called_closure_8: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                     try DropI.drop(dropped)
                                 }
@@ -3184,20 +3184,20 @@ extension crate {
                     let value_8: Swift.Bool = provided_1
                     let provided_2: Swift.Bool
                     if Witness2.owns(.le) {
-                        let operand_24: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_2 = try Witness2.le(operand_24!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                        let operand_24: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_2 = try Witness2.le(operand_24!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (16 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.partialCmp) {
-                            let operand_22: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_22: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let ordering_3 = try Witness2.partialCmp(operand_22!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorLePartialCmp)
                             provided_2 = (ordering_3 == .Less) || (ordering_3 == .Equal)
                         } else {
                             if Witness2.owns(.partialCmpBy) {
-                                let operand_20: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_20: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let ordering_2 = try Witness2.partialCmpByPartialCmp(operand_20!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorPartialCmpPartialCmpBy)
                                 provided_2 = (ordering_2 == .Less) || (ordering_2 == .Equal)
                             } else {
-                                let operand_18: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_18: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (601 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let called_closure_11: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                     try DropI.drop(dropped)
                                 }
@@ -3215,20 +3215,20 @@ extension crate {
                     let value_10: Swift.Bool = provided_2
                     let provided_3: Swift.Bool
                     if Witness2.owns(.gt) {
-                        let operand_32: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_3 = try Witness2.gt(operand_32!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                        let operand_32: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_3 = try Witness2.gt(operand_32!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (16 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.partialCmp) {
-                            let operand_30: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_30: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let ordering_5 = try Witness2.partialCmp(operand_30!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorGtPartialCmp)
                             provided_3 = ordering_5 == .Greater
                         } else {
                             if Witness2.owns(.partialCmpBy) {
-                                let operand_28: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_28: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let ordering_4 = try Witness2.partialCmpByPartialCmp(operand_28!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorPartialCmpPartialCmpBy)
                                 provided_3 = ordering_4 == .Greater
                             } else {
-                                let operand_26: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_26: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (602 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let called_closure_14: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                     try DropI.drop(dropped)
                                 }
@@ -3246,20 +3246,20 @@ extension crate {
                     let value_12: Swift.Bool = provided_3
                     let provided_4: Swift.Bool
                     if Witness2.owns(.ge) {
-                        let operand_40: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_4 = try Witness2.ge(operand_40!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                        let operand_40: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_4 = try Witness2.ge(operand_40!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (16 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.partialCmp) {
-                            let operand_38: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_38: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let ordering_7 = try Witness2.partialCmp(operand_38!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorGePartialCmp)
                             provided_4 = (ordering_7 == .Greater) || (ordering_7 == .Equal)
                         } else {
                             if Witness2.owns(.partialCmpBy) {
-                                let operand_36: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_36: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let ordering_6 = try Witness2.partialCmpByPartialCmp(operand_36!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorPartialCmpPartialCmpBy)
                                 provided_4 = (ordering_6 == .Greater) || (ordering_6 == .Equal)
                             } else {
-                                let operand_34: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                                let operand_34: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (603 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                                 let called_closure_17: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                     try DropI.drop(dropped)
                                 }
@@ -3302,14 +3302,14 @@ extension crate {
                     var value_20: RydshiftMirror.Arguments
                     let provided_5: Swift.Optional<RydshiftMirror.Ordering>
                     if Witness2.owns(.partialCmp) {
-                        let operand_46: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_5 = try Witness2.partialCmp(operand_46!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (41 as Swift.UInt32)))
+                        let operand_46: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_5 = try Witness2.partialCmp(operand_46!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (41 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.partialCmpBy) {
-                            let operand_44: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_44: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             provided_5 = try Witness2.partialCmpByPartialCmp(operand_44!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorPartialCmpPartialCmpBy)
                         } else {
-                            let operand_42: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_42: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (605 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_24: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
@@ -3336,14 +3336,14 @@ extension crate {
                     var value_23: RydshiftMirror.Arguments
                     let provided_6: RydshiftMirror.Ordering
                     if Witness2.owns(.cmp) {
-                        let operand_52: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_6 = try Witness2.cmp(operand_52!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                        let operand_52: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_6 = try Witness2.cmp(operand_52!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (33 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.cmpBy) {
-                            let operand_50: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_50: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             provided_6 = try Witness2.cmpByCmp(operand_50!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(2 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Witness2.Item>.self, RydshiftMirror.StdLocations.current.iterators.iteratorCmpCmpBy)
                         } else {
-                            let operand_48: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_48: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (606 as Swift.UInt32), column: (26 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_28: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
@@ -3370,14 +3370,14 @@ extension crate {
                     var value_26: RydshiftMirror.Arguments
                     let provided_7: Swift.Bool
                     if Witness2.owns(.eq) {
-                        let operand_58: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
-                        provided_7 = try Witness2.eq(operand_58!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                        let operand_58: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                        provided_7 = try Witness2.eq(operand_58!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (30 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.eqBy) {
-                            let operand_56: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_56: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             provided_7 = try Witness2.eqByEq(operand_56!, RydshiftMirror.Vec<Swift.UInt32>(elements: [(3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.UInt32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.StdLocations.current.iterators.iteratorEqEqBy)
                         } else {
-                            let operand_54: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let operand_54: Swift.Optional<I> = .`some`(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (607 as Swift.UInt32), column: (23 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             let called_closure_32: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
@@ -3404,15 +3404,15 @@ extension crate {
                     var value_29: RydshiftMirror.Arguments
                     let provided_8: Swift.Bool
                     if Witness2.owns(.isSorted) {
-                        provided_8 = try Witness2.isSorted(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                        provided_8 = try Witness2.isSorted(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (37 as Swift.UInt32)))
                     } else {
                         if Witness2.owns(.isSortedBy) {
-                            provided_8 = try Witness2.isSortedByLe(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.StdLocations.current.iterators.iteratorIsSortedIsSortedBy)
+                            provided_8 = try Witness2.isSortedByLe(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.StdLocations.current.iterators.iteratorIsSortedIsSortedBy)
                         } else {
                             let called_closure_36: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                                 try DropI.drop(dropped)
                             }
-                            let value_30 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_36)
+                            let value_30 = RydshiftMirror.SteppedOwning<Witness2>(try make.call(RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (608 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), called_closure_36)
                             let called_closure_37: () throws(RydshiftMirror.Panic) -> Swift.Bool = { () throws(RydshiftMirror.Panic) -> Swift.Bool in
                                 return try value_30.isSorted(RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self)
                             }
@@ -3463,7 +3463,7 @@ extension crate {
                             return try adapted_1.call(argument_1)
                         }
                     }
-                    provided = try Witness1.maxByKey(operand_2!, value_5.adapted(called_closure_1), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/iterator_bound_overrides.rs", line: (612 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness1.maxByKey(operand_2!, value_5.adapted(called_closure_1), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_bound_overrides.rs", line: (612 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     if Witness1.owns(.map) {
                         live_items = false

@@ -44,7 +44,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.linked_lists.Loud) throws(RydshiftMirror.Panic) -> crate.linked_lists.Loud {
-                return crate.linked_lists.Loud(try RydshiftMirror.Copied<RydshiftMirror.Str>.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (9 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.linked_lists.Loud(try RydshiftMirror.Copied<RydshiftMirror.Str>.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (9 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -70,7 +70,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.linked_lists.Loud, _ other: crate.linked_lists.Loud) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (9 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (9 as Swift.UInt32), column: (24 as Swift.UInt32)))
             }
         }
 
@@ -159,7 +159,7 @@ extension crate {
                     let back: RydshiftMirror.MutRef<Swift.UInt32> = value_10!
                     do {
                         let value_11 = back
-                        value_11.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_11.value, (30 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (39 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_11.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_11.value, (30 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (39 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block_2
                 }
@@ -279,7 +279,7 @@ extension crate {
                     block_4: while let value_40: RydshiftMirror.MutRef<Swift.UInt32> = try value_39.next() {
                         do {
                             let value_41 = value_40
-                            value_41.value = try RydshiftMirror.Integer<Swift.UInt32>.mul(value_41.value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            value_41.value = try RydshiftMirror.Integer<Swift.UInt32>.mul(value_41.value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                     }
                 } catch let panic {
@@ -307,7 +307,7 @@ extension crate {
                 var value_44: RydshiftMirror.Arguments
                 let operand_1: Swift.Optional<RydshiftMirror.Iter<Swift.UInt32>> = .`some`(list.iter())
                 let called_closure_19: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_45: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(value_45, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (57 as Swift.UInt32), column: (46 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt32>.add(value_45, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (57 as Swift.UInt32), column: (46 as Swift.UInt32)))
                 }
                 let value_46 = operand_1!.map(called_closure_19)
                 let called_closure_20: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
@@ -420,7 +420,7 @@ extension crate {
                     value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                     try RydshiftMirror.Io.print(value_6)
                 }
-                let owned: RydshiftMirror.Elements<Swift.Unicode.Scalar> = (try RydshiftMirror.LinkedList<Swift.Unicode.Scalar>.Clone<RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.clone(list, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (72 as Swift.UInt32), column: (26 as Swift.UInt32)))).intoIter()
+                let owned: RydshiftMirror.Elements<Swift.Unicode.Scalar> = (try RydshiftMirror.LinkedList<Swift.Unicode.Scalar>.Clone<RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.clone(list, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (72 as Swift.UInt32), column: (26 as Swift.UInt32)))).intoIter()
                 var live_owned: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     _ = try owned.next()
@@ -440,7 +440,7 @@ extension crate {
                         value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                         try RydshiftMirror.Io.print(value_10)
                     }
-                    let changed: RydshiftMirror.LinkedList<Swift.Unicode.Scalar> = try RydshiftMirror.LinkedList<Swift.Unicode.Scalar>.Clone<RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.clone(list, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (75 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                    let changed: RydshiftMirror.LinkedList<Swift.Unicode.Scalar> = try RydshiftMirror.LinkedList<Swift.Unicode.Scalar>.Clone<RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.clone(list, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (75 as Swift.UInt32), column: (28 as Swift.UInt32)))
                     let each: RydshiftMirror.Iter<RydshiftMirror.MutRef<Swift.Unicode.Scalar>> = changed.iterMut()
                     var live_each: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -458,7 +458,7 @@ extension crate {
                         }
                         do {
                             var value_16: RydshiftMirror.Arguments
-                            let temporary: RydshiftMirror.RustString = try (try RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.Elements<Swift.Unicode.Scalar>.Clone>.clone(list.iter(), at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (79 as Swift.UInt32), column: (34 as Swift.UInt32)))).collectString()
+                            let temporary: RydshiftMirror.RustString = try (try RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.Elements<Swift.Unicode.Scalar>.Clone>.clone(list.iter(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (79 as Swift.UInt32), column: (34 as Swift.UInt32)))).collectString()
                             let args_10: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                             let value_17: RydshiftMirror.RustString = args_10._0
                             let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -515,7 +515,7 @@ extension crate {
             let second: RydshiftMirror.LinkedList<Swift.Int32> = try RydshiftMirror.LinkedList<Swift.Int32>.gathered(RydshiftMirror.Elements([(1 as Swift.Int32), (2 as Swift.Int32), (4 as Swift.Int32)], .positional))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.Bool, RydshiftMirror.Ordering, Swift.Optional<RydshiftMirror.Ordering>) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.LinkedList<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(first, second, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (87 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.LinkedList<Swift.Int32>.Ord<RydshiftMirror.Integer<Swift.Int32>.Ord>.cmp(first, second), try RydshiftMirror.LinkedList<Swift.Int32>.PartialOrd<RydshiftMirror.Integer<Swift.Int32>.PartialOrd>.partialCmp(first, second, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (89 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                let args: (Swift.Bool, RydshiftMirror.Ordering, Swift.Optional<RydshiftMirror.Ordering>) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.LinkedList<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(first, second, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (87 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.LinkedList<Swift.Int32>.Ord<RydshiftMirror.Integer<Swift.Int32>.Ord>.cmp(first, second), try RydshiftMirror.LinkedList<Swift.Int32>.PartialOrd<RydshiftMirror.Integer<Swift.Int32>.PartialOrd>.partialCmp(first, second, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (89 as Swift.UInt32), column: (15 as Swift.UInt32))))
                 let value_1: Swift.Bool = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
@@ -537,7 +537,7 @@ extension crate {
             do {
                 var value_6: RydshiftMirror.Arguments
                 let value_7: Swift.UInt64 = try crate.linked_lists.hashed(first, RydshiftMirror.LinkedList<Swift.Int32>.Hash<RydshiftMirror.Integer<Swift.Int32>.Hash>.self, RydshiftMirror.NoGlue<RydshiftMirror.LinkedList<Swift.Int32>>.self)
-                let temporary: RydshiftMirror.LinkedList<Swift.Int32> = try RydshiftMirror.LinkedList<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.clone(first, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (91 as Swift.UInt32), column: (52 as Swift.UInt32)))
+                let temporary: RydshiftMirror.LinkedList<Swift.Int32> = try RydshiftMirror.LinkedList<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.clone(first, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (91 as Swift.UInt32), column: (52 as Swift.UInt32)))
                 let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(value_7 == (try crate.linked_lists.hashed(temporary, RydshiftMirror.LinkedList<Swift.Int32>.Hash<RydshiftMirror.Integer<Swift.Int32>.Hash>.self, RydshiftMirror.NoGlue<RydshiftMirror.LinkedList<Swift.Int32>>.self)))
                 let value_8: Swift.Bool = args_2._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -556,7 +556,7 @@ extension crate {
                     _ = target.replace(with: written)
                 }
             }
-            try RydshiftMirror.LinkedList<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5), first, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (93 as Swift.UInt32), column: (12 as Swift.UInt32)))
+            try RydshiftMirror.LinkedList<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5), first, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (93 as Swift.UInt32), column: (12 as Swift.UInt32)))
             do {
                 var value_9: RydshiftMirror.Arguments
                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.LinkedList<Swift.Int32>> = RydshiftMirror.Tuple1(target)
@@ -611,7 +611,7 @@ extension crate {
                             try crate.linked_lists.Loud._drop(payload)
                         }
                     }
-                    let copy: RydshiftMirror.LinkedList<crate.linked_lists.Loud> = try RydshiftMirror.LinkedList<crate.linked_lists.Loud>.Clone<crate.linked_lists.impl0, crate.linked_lists.drop_glue_0>.clone(list, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (106 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    let copy: RydshiftMirror.LinkedList<crate.linked_lists.Loud> = try RydshiftMirror.LinkedList<crate.linked_lists.Loud>.Clone<crate.linked_lists.impl0, crate.linked_lists.drop_glue_0>.clone(list, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (106 as Swift.UInt32), column: (25 as Swift.UInt32)))
                     var live_copy: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let called_closure_1: () -> RydshiftMirror.LinkedList<crate.linked_lists.Loud> = { () -> RydshiftMirror.LinkedList<crate.linked_lists.Loud> in
@@ -622,7 +622,7 @@ extension crate {
                                 _ = copy.replace(with: written)
                             }
                         }
-                        try RydshiftMirror.LinkedList<crate.linked_lists.Loud>.Clone<crate.linked_lists.impl0, crate.linked_lists.drop_glue_0>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2), list, at: RydshiftMirror.Location(file: "fixtures/src/linked_lists.rs", line: (107 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                        try RydshiftMirror.LinkedList<crate.linked_lists.Loud>.Clone<crate.linked_lists.impl0, crate.linked_lists.drop_glue_0>.cloneFrom(RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2), list, at: RydshiftMirror.Location(file: "tooling/fixtures/src/linked_lists.rs", line: (107 as Swift.UInt32), column: (10 as Swift.UInt32)))
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("cloned\n")))
                         do {
                             live_list = false

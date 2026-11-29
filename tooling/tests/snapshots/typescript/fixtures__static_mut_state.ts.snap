@@ -5,9 +5,9 @@ import "./fixtures.std-locations.ts";
 import { I64, U32, U64, IntegerCrossing, Str, Fmt, print, Vec, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { SHARED, bump } from "./static_mut_state/other.ts";
-const panicSite0 = Location.at("fixtures/src/static_mut_state.rs", 21, 9);
-const panicSite1 = Location.at("fixtures/src/static_mut_state.rs", 34, 9);
-const panicSite2 = Location.at("fixtures/src/static_mut_state.rs", 35, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/static_mut_state.rs", 21, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/static_mut_state.rs", 34, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/static_mut_state.rs", 35, 9);
 var COUNTERCell: {
 	v: number;
 } | undefined;

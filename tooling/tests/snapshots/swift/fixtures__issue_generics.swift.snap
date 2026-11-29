@@ -77,7 +77,7 @@ extension crate {
             }
 
             public static func partialCmp(_ this: crate.issue_generics.Scalar, _ other: crate.issue_generics.Scalar) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
-                return try RydshiftMirror.Integer<Swift.Int32>.PartialOrd.partialCmp(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (5 as Swift.UInt32), column: (41 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.PartialOrd.partialCmp(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (5 as Swift.UInt32), column: (41 as Swift.UInt32)))
             }
         }
 
@@ -104,7 +104,7 @@ extension crate {
             }
 
             public static func add(_ this: crate.issue_generics.Scalar, _ other: crate.issue_generics.Scalar) throws(RydshiftMirror.Panic) -> crate.issue_generics.Scalar {
-                return crate.issue_generics.Scalar(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (12 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.issue_generics.Scalar(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (12 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -131,7 +131,7 @@ extension crate {
             }
 
             public static func mul(_ this: crate.issue_generics.Scalar, _ other: crate.issue_generics.Scalar) throws(RydshiftMirror.Panic) -> crate.issue_generics.Scalar {
-                return crate.issue_generics.Scalar(try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (20 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.issue_generics.Scalar(try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (20 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -194,7 +194,7 @@ extension crate {
             public typealias Source = crate.issue_generics.SourceA
 
             public static func from(_ source: crate.issue_generics.SourceA) throws(RydshiftMirror.Panic) -> crate.issue_generics.Destination {
-                return crate.issue_generics.Destination(try RydshiftMirror.Integer<Swift.Int32>.add(source._0, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (38 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.issue_generics.Destination(try RydshiftMirror.Integer<Swift.Int32>.add(source._0, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (38 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -204,7 +204,7 @@ extension crate {
             public typealias Source = crate.issue_generics.SourceB
 
             public static func from(_ source: crate.issue_generics.SourceB) throws(RydshiftMirror.Panic) -> crate.issue_generics.Destination {
-                return crate.issue_generics.Destination(try RydshiftMirror.Integer<Swift.Int32>.add(source._0, (20 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (44 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.issue_generics.Destination(try RydshiftMirror.Integer<Swift.Int32>.add(source._0, (20 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (44 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -216,7 +216,7 @@ extension crate {
                     live_left = false
                     let operand: Swift.Optional<T> = .`some`(left)
                     live_right = false
-                    let result: T = try Witness1.add(operand!, right, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (52 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.add(operand!, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (52 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -254,7 +254,7 @@ extension crate {
                     live_left = false
                     let operand: Swift.Optional<T> = .`some`(left)
                     live_right = false
-                    let result: T = try Witness1.mul(operand!, right, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (59 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.mul(operand!, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (59 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -289,7 +289,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    if try Witness1.gt(left, right, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (66 as Swift.UInt32), column: (8 as Swift.UInt32))) {
+                    if try Witness1.gt(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (66 as Swift.UInt32), column: (8 as Swift.UInt32))) {
                         live_left = false
                         let result: T = left
                         if RydshiftMirror.Live.holds(live_right) {
@@ -649,8 +649,8 @@ extension crate {
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("debug = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_2)
             }
-            let from_a: crate.issue_generics.Destination = try crate.issue_generics.impl11.from(crate.issue_generics.SourceA((1 as Swift.Int32)), at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (157 as Swift.UInt32), column: (42 as Swift.UInt32)))
-            let from_b: crate.issue_generics.Destination = try crate.issue_generics.impl12.from(crate.issue_generics.SourceB((2 as Swift.Int32)), at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (158 as Swift.UInt32), column: (42 as Swift.UInt32)))
+            let from_a: crate.issue_generics.Destination = try crate.issue_generics.impl11.from(crate.issue_generics.SourceA((1 as Swift.Int32)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (157 as Swift.UInt32), column: (42 as Swift.UInt32)))
+            let from_b: crate.issue_generics.Destination = try crate.issue_generics.impl12.from(crate.issue_generics.SourceB((2 as Swift.Int32)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (158 as Swift.UInt32), column: (42 as Swift.UInt32)))
             do {
                 var value_4: RydshiftMirror.Arguments
                 let args_4: (crate.issue_generics.Destination, crate.issue_generics.Destination) = (from_a, from_b)
@@ -833,7 +833,7 @@ extension crate {
             }
             let offset: Swift.Int32 = (4 as Swift.Int32)
             let closure: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_40: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(value_40, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (181 as Swift.UInt32), column: (27 as Swift.UInt32))), offset, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (181 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(value_40, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (181 as Swift.UInt32), column: (27 as Swift.UInt32))), offset, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (181 as Swift.UInt32), column: (27 as Swift.UInt32)))
             }
             do {
                 var value_41: RydshiftMirror.Arguments
@@ -892,7 +892,7 @@ extension crate {
                 value_49 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("generic impl method = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_43)
                 try RydshiftMirror.Io.print(value_49)
             }
-            let duration: RydshiftMirror.RustDuration = try RydshiftMirror.RustDuration.Add.add(RydshiftMirror.RustDuration.fromSecs((2 as Swift.UInt64)), RydshiftMirror.RustDuration.fromMillis((500 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (192 as Swift.UInt32), column: (20 as Swift.UInt32)))
+            let duration: RydshiftMirror.RustDuration = try RydshiftMirror.RustDuration.Add.add(RydshiftMirror.RustDuration.fromSecs((2 as Swift.UInt64)), RydshiftMirror.RustDuration.fromMillis((500 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (192 as Swift.UInt32), column: (20 as Swift.UInt32)))
             do {
                 var value_51: RydshiftMirror.Arguments
                 let args_44: RydshiftMirror.Tuple1<(Swift.UInt64, Swift.UInt32, Swift.UInt128)> = RydshiftMirror.Tuple1((duration.asSecs(), duration.subsecMillis(), duration.asMillis()))
@@ -925,7 +925,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12422077188841151925, high: 3520783974170376452)
+                return RydshiftMirror.TypeId(low: 8507034175181098479, high: 14519232627095002078)
             }
         }
     }
@@ -949,13 +949,13 @@ extension crate.issue_generics.Describe {
 
 extension crate.issue_generics.Calculator {
     public static func scale(_ this: crate.issue_generics.Calculator, _ factor: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-        return try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, factor, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (134 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        return try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, factor, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (134 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 
     public static func add_pair(_ this: crate.issue_generics.Calculator, _ parameter: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 {
         let left: Swift.Int32 = parameter.0
         let right: Swift.Int32 = parameter.1
-        return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, left, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (138 as Swift.UInt32), column: (9 as Swift.UInt32))), right, at: RydshiftMirror.Location(file: "fixtures/src/issue_generics.rs", line: (138 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, left, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (138 as Swift.UInt32), column: (9 as Swift.UInt32))), right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_generics.rs", line: (138 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 }
 

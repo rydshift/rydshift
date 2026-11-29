@@ -1,0 +1,41 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_dependency_base_0_1_0_[crate]
+
+extension crate {
+    public enum tracked_impl {
+        public struct Tracked {
+            public init() {
+            }
+        }
+
+        public enum impl0: fixtures_dependency_base_0_1_0_[crate].crate.UntrackedName {
+            public typealias Value = crate.tracked_impl.Tracked
+
+            public static func _shim_untracked_name(_ this: crate.tracked_impl.Tracked) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                return try Self.untracked_name(this, RydshiftMirror.Location(file: "tooling/fixtures/dependent/src/tracked_impl.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+
+            public static func untracked_name(_ this: crate.tracked_impl.Tracked, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tracked dependency impl")), at: caller)
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tracked dependency impl shims\n")))
+            return
+        }
+
+        public static func panic_case_direct() throws(RydshiftMirror.Panic) -> () {
+            _ = try crate.tracked_impl.impl0.untracked_name(crate.tracked_impl.Tracked(), RydshiftMirror.Location(file: "tooling/fixtures/dependent/src/tracked_impl.rs", line: (19 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            return
+        }
+
+        public static func panic_case_through_dependency_bound() throws(RydshiftMirror.Panic) -> () {
+            _ = try fixtures_dependency_base_0_1_0_[crate].crate.untracked_name_of(crate.tracked_impl.Tracked(), crate.tracked_impl.impl0.self, RydshiftMirror.NoGlue<crate.tracked_impl.Tracked>.self)
+            return
+        }
+    }
+}

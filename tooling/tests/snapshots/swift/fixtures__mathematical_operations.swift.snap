@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum mathematical_operations {
         public static func add(_ a: Swift.Int32, _ b: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "fixtures/src/mathematical_operations.rs", line: (2 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mathematical_operations.rs", line: (2 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func subtract(_ x: Swift.Double, _ y: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
@@ -14,7 +14,7 @@ extension crate {
         }
 
         public static func multiply(_ num1: Swift.Int32, _ num2: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(num1, num2, at: RydshiftMirror.Location(file: "fixtures/src/mathematical_operations.rs", line: (10 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(num1, num2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mathematical_operations.rs", line: (10 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func divide(_ dividend: Swift.Double, _ divisor: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
@@ -34,7 +34,7 @@ extension crate {
         }
 
         public static func is_even(_ number: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool {
-            return (try RydshiftMirror.Integer<Swift.Int32>.rem(number, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mathematical_operations.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))) == (0 as Swift.Int32)
+            return (try RydshiftMirror.Integer<Swift.Int32>.rem(number, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mathematical_operations.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))) == (0 as Swift.Int32)
         }
 
         public static func is_positive(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Bool {
@@ -104,9 +104,9 @@ extension crate {
                 if current <= end {
                     do {
                         let value = current
-                        total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value, at: RydshiftMirror.Location(file: "fixtures/src/mathematical_operations.rs", line: (86 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mathematical_operations.rs", line: (86 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
-                    current = try RydshiftMirror.Integer<Swift.Int32>.add(current, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mathematical_operations.rs", line: (87 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    current = try RydshiftMirror.Integer<Swift.Int32>.add(current, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mathematical_operations.rs", line: (87 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 } else {
                     break block
                 }
@@ -118,7 +118,7 @@ extension crate {
             if n <= (1 as Swift.UInt32) {
                 return (1 as Swift.UInt32)
             } else {
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(n, try crate.mathematical_operations.factorial(try RydshiftMirror.Integer<Swift.UInt32>.sub(n, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/mathematical_operations.rs", line: (94 as Swift.UInt32), column: (42 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "fixtures/src/mathematical_operations.rs", line: (94 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(n, try crate.mathematical_operations.factorial(try RydshiftMirror.Integer<Swift.UInt32>.sub(n, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mathematical_operations.rs", line: (94 as Swift.UInt32), column: (42 as Swift.UInt32)))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mathematical_operations.rs", line: (94 as Swift.UInt32), column: (28 as Swift.UInt32)))
             }
         }
 

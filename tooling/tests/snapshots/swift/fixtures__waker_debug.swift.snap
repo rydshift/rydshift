@@ -201,8 +201,8 @@ extension crate {
             }
             do {
                 var value_26: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.RustString = try crate.waker_debug.shown(try RydshiftMirror.Waker.Clone.clone(waker, at: RydshiftMirror.Location(file: "fixtures/src/waker_debug.rs", line: (44 as Swift.UInt32), column: (32 as Swift.UInt32))), RydshiftMirror.Waker.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Waker>.self)
-                let args_18: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(temporary, text, at: RydshiftMirror.Location(file: "fixtures/src/waker_debug.rs", line: (44 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let temporary: RydshiftMirror.RustString = try crate.waker_debug.shown(try RydshiftMirror.Waker.Clone.clone(waker, at: RydshiftMirror.Location(file: "tooling/fixtures/src/waker_debug.rs", line: (44 as Swift.UInt32), column: (32 as Swift.UInt32))), RydshiftMirror.Waker.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Waker>.self)
+                let args_18: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(temporary, text, at: RydshiftMirror.Location(file: "tooling/fixtures/src/waker_debug.rs", line: (44 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_27: Swift.Bool = args_18._0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_27, formatter_10)
@@ -237,7 +237,7 @@ extension crate {
                 value_33 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Context { waker: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" }")], args_23)
                 value_32 = try RydshiftMirror.RustString.format(value_33)
                 let temporary_2: RydshiftMirror.RustString = value_32
-                let args_24: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(value_35, temporary_2, at: RydshiftMirror.Location(file: "fixtures/src/waker_debug.rs", line: (48 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args_24: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(value_35, temporary_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/waker_debug.rs", line: (48 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_36: Swift.Bool = args_24._0
                 let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_36, formatter_13)

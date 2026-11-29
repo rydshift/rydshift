@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/discarded_values.rs", 23, 11);
-const panicSite1 = Location.at("fixtures/src/discarded_values.rs", 48, 19);
-const panicSite2 = Location.at("fixtures/src/discarded_values.rs", 49, 18);
-const panicSite3 = Location.at("fixtures/src/discarded_values.rs", 50, 19);
-const panicSite4 = Location.at("fixtures/src/discarded_values.rs", 51, 20);
-const panicSite5 = Location.at("fixtures/src/discarded_values.rs", 57, 19);
-const panicSite6 = Location.at("fixtures/src/discarded_values.rs", 57, 32);
-const panicSite7 = Location.at("fixtures/src/discarded_values.rs", 64, 45);
+const panicSite0 = Location.at("tooling/fixtures/src/discarded_values.rs", 23, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/discarded_values.rs", 48, 19);
+const panicSite2 = Location.at("tooling/fixtures/src/discarded_values.rs", 49, 18);
+const panicSite3 = Location.at("tooling/fixtures/src/discarded_values.rs", 50, 19);
+const panicSite4 = Location.at("tooling/fixtures/src/discarded_values.rs", 51, 20);
+const panicSite5 = Location.at("tooling/fixtures/src/discarded_values.rs", 57, 19);
+const panicSite6 = Location.at("tooling/fixtures/src/discarded_values.rs", 57, 32);
+const panicSite7 = Location.at("tooling/fixtures/src/discarded_values.rs", 64, 45);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

@@ -4,21 +4,21 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I64, Isize, U8, U64, Usize, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Vec, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_bank.rs", 16, 73);
-const panicSite1 = Location.at("fixtures/src/program_bank.rs", 178, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/program_bank.rs", 16, 73);
+const panicSite1 = Location.at("tooling/fixtures/src/program_bank.rs", 178, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite2 = Location.at("fixtures/src/program_bank.rs", 266, 32);
-const panicSite3 = Location.at("fixtures/src/program_bank.rs", 266, 48);
-const panicSite4 = Location.at("fixtures/src/program_bank.rs", 270, 65);
-const panicSite5 = Location.at("fixtures/src/program_bank.rs", 271, 41);
-const panicSite6 = Location.at("fixtures/src/program_bank.rs", 272, 40);
-const panicSite7 = Location.at("fixtures/src/program_bank.rs", 273, 40);
-const panicSite8 = Location.at("fixtures/src/program_bank.rs", 276, 68);
-const panicSite9 = Location.at("fixtures/src/program_bank.rs", 277, 41);
-const panicSite10 = Location.at("fixtures/src/program_bank.rs", 278, 53);
-const panicSite11 = Location.at("fixtures/src/program_bank.rs", 327, 61);
-const panicSite12 = Location.at("fixtures/src/program_bank.rs", 328, 47);
-const panicSite13 = Location.at("fixtures/src/program_bank.rs", 329, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/program_bank.rs", 266, 32);
+const panicSite3 = Location.at("tooling/fixtures/src/program_bank.rs", 266, 48);
+const panicSite4 = Location.at("tooling/fixtures/src/program_bank.rs", 270, 65);
+const panicSite5 = Location.at("tooling/fixtures/src/program_bank.rs", 271, 41);
+const panicSite6 = Location.at("tooling/fixtures/src/program_bank.rs", 272, 40);
+const panicSite7 = Location.at("tooling/fixtures/src/program_bank.rs", 273, 40);
+const panicSite8 = Location.at("tooling/fixtures/src/program_bank.rs", 276, 68);
+const panicSite9 = Location.at("tooling/fixtures/src/program_bank.rs", 277, 41);
+const panicSite10 = Location.at("tooling/fixtures/src/program_bank.rs", 278, 53);
+const panicSite11 = Location.at("tooling/fixtures/src/program_bank.rs", 327, 61);
+const panicSite12 = Location.at("tooling/fixtures/src/program_bank.rs", 328, 47);
+const panicSite13 = Location.at("tooling/fixtures/src/program_bank.rs", 329, 5);
 function dropGlue0(value: AccountRule): void {
 	Closure.drop(value.check);
 }

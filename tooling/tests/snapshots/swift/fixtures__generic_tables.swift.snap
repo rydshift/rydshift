@@ -21,10 +21,10 @@ extension crate {
                             block: for key: K in keys {
                                 do {
                                     let value_1: RydshiftMirror.HashMap<K, V, RydshiftMirror.RandomState> = map
-                                    var operand: Swift.Optional<K> = .`some`(try Witness5.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (16 as Swift.UInt32), column: (24 as Swift.UInt32))))
+                                    var operand: Swift.Optional<K> = .`some`(try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (16 as Swift.UInt32), column: (24 as Swift.UInt32))))
                                     var value_2: V
                                     do throws(RydshiftMirror.Panic) {
-                                        value_2 = try Witness9.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (16 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                                        value_2 = try Witness9.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (16 as Swift.UInt32), column: (39 as Swift.UInt32)))
                                     } catch let panic {
                                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                             if case .`some`(let dropped) = operand {
@@ -49,14 +49,14 @@ extension crate {
                                 let called_closure_3: (K) throws(RydshiftMirror.Panic) -> () = { (dropped: K) throws(RydshiftMirror.Panic) -> () in
                                     try DropK.drop(dropped)
                                 }
-                                _ = try set.insert(try Witness5.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32))), RydshiftMirror.EntryDrops<K, ()>(key: called_closure_3, value: nil))
+                                _ = try set.insert(try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32))), RydshiftMirror.EntryDrops<K, ()>(key: called_closure_3, value: nil))
                                 do {
                                     let value_3: RydshiftMirror.HashMap<(K, Swift.UInt8), Swift.Optional<V>, RydshiftMirror.RandomState> = pairs
-                                    let operand_3: Swift.Optional<K> = .`some`(try Witness5.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (18 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                                    let operand_3: Swift.Optional<K> = .`some`(try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (18 as Swift.UInt32), column: (27 as Swift.UInt32))))
                                     var operand_4: Swift.Optional<(K, Swift.UInt8)> = .`some`((operand_3!, (1 as Swift.UInt8)))
                                     var value_4: Swift.Optional<V>
                                     do throws(RydshiftMirror.Panic) {
-                                        value_4 = Swift.Optional<V>.`some`(try Witness9.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (18 as Swift.UInt32), column: (51 as Swift.UInt32))))
+                                        value_4 = Swift.Optional<V>.`some`(try Witness9.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (18 as Swift.UInt32), column: (51 as Swift.UInt32))))
                                     } catch let panic_1 {
                                         let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                             if case .`some`(let dropped_1) = operand_4 {
@@ -246,7 +246,7 @@ extension crate {
                 let called_closure_0: (K) throws(RydshiftMirror.Panic) -> Swift.UInt = { (key: K) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     do {
                         let value: RydshiftMirror.HashMap<K, (), RydshiftMirror.RandomState> = index.seen
-                        let operand: Swift.Optional<K> = .`some`(try Witness4.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (44 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                        let operand: Swift.Optional<K> = .`some`(try Witness4.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (44 as Swift.UInt32), column: (35 as Swift.UInt32))))
                         let called_closure_0: (K) throws(RydshiftMirror.Panic) -> () = { (dropped: K) throws(RydshiftMirror.Panic) -> () in
                             try DropK.drop(dropped)
                         }
@@ -925,7 +925,7 @@ extension crate.generic_tables.Tallied {
             let provided: RydshiftMirror.HashSet<Self.Bound1.Item, RydshiftMirror.RandomState>
             if Self.Bound1.owns(.collect) {
                 live_this = false
-                provided = try Self.Bound1.collect(this, RydshiftMirror.HashSet<Self.Bound1.Item, RydshiftMirror.RandomState>.FromIterator<Witness3, RydshiftMirror.EqPartialEq<Witness5>, RydshiftMirror.RandomState.Default, RydshiftMirror.RandomState.BuildHasher, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>, RydshiftMirror.TableGroup.Wide, Layout0>.self, crate.generic_tables.drop_glue_0<Self.Bound1.Item, crate.generic_tables.Tallied_Bound1Item_Glue<Self>>.self, RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (58 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                provided = try Self.Bound1.collect(this, RydshiftMirror.HashSet<Self.Bound1.Item, RydshiftMirror.RandomState>.FromIterator<Witness3, RydshiftMirror.EqPartialEq<Witness5>, RydshiftMirror.RandomState.Default, RydshiftMirror.RandomState.BuildHasher, RydshiftMirror.NoGlue<RydshiftMirror.RandomState>, RydshiftMirror.TableGroup.Wide, Layout0>.self, crate.generic_tables.drop_glue_0<Self.Bound1.Item, crate.generic_tables.Tallied_Bound1Item_Glue<Self>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (58 as Swift.UInt32), column: (14 as Swift.UInt32)))
             } else {
                 live_this = false
                 let called_closure_0: (Value) throws(RydshiftMirror.Panic) -> () = { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
@@ -984,7 +984,7 @@ extension crate.generic_tables.Tallied {
                                     }
                                     let operand_1: Swift.Optional<RydshiftMirror.HashEntry<Self.Bound1.Item, Swift.UInt>> = .`some`(try value.entry(item, RydshiftMirror.EntryDrops<Self.Bound1.Item, Swift.UInt>(key: called_closure_0, value: nil)))
                                     let value_1 = try operand_1!.orInsert((0 as Swift.UInt))
-                                    value_1.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_1.value, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (67 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    value_1.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_1.value, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (67 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             } catch let panic {
                                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -1059,7 +1059,7 @@ extension crate.generic_tables.Tallied {
             let provided: RydshiftMirror.EnumerateIter<Self.Bound1.Item>
             if Self.Bound1.owns(.enumerate) {
                 live_this = false
-                provided = try Self.Bound1.enumerate(this, RydshiftMirror.Location(file: "fixtures/src/generic_tables.rs", line: (76 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                provided = try Self.Bound1.enumerate(this, RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (76 as Swift.UInt32), column: (28 as Swift.UInt32)))
             } else {
                 live_this = false
                 let called_closure_0: (Value) throws(RydshiftMirror.Panic) -> () = { (dropped: Value) throws(RydshiftMirror.Panic) -> () in

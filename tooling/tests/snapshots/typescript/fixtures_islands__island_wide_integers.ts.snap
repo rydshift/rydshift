@@ -5,9 +5,9 @@ import "./fixtures_islands.std-locations.ts";
 import { I64, U32, U64, Bool, Fmt, print, Island, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_wide_integers.rs", 84, 9);
-const panicSite1 = Location.at("fixtures/islands/src/island_wide_integers.rs", 93, 9);
-const panicSite2 = Location.at("fixtures/islands/src/island_wide_integers.rs", 116, 9);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_wide_integers.rs", 84, 9);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_wide_integers.rs", 93, 9);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_wide_integers.rs", 116, 9);
 function bump(value: bigint): bigint {
 	return Island.i64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:495", Island.i64.lower(value)));
 }
@@ -59,7 +59,7 @@ function lowest(): bigint {
 export function main(): undefined {
 	const signed: bigint[] = [
 		-9223372036854775808n,
-		I64.Add.add(-9223372036854775808n, 1n, panicSite0),
+		I64.add(-9223372036854775808n, 1n, panicSite0),
 		-9007199254740993n,
 		-9007199254740992n,
 		-1n,

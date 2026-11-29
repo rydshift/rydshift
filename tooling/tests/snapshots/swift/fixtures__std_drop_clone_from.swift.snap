@@ -87,7 +87,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_clone_from.rs", line: (23 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_clone_from.rs", line: (23 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return
@@ -153,7 +153,7 @@ extension crate {
                             target = written
                         }
                         let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
-                        let cloned: crate.std_drop_clone_from.Holder = try crate.std_drop_clone_from.impl2.clone(source, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_clone_from.rs", line: (41 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                        let cloned: crate.std_drop_clone_from.Holder = try crate.std_drop_clone_from.impl2.clone(source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_clone_from.rs", line: (41 as Swift.UInt32), column: (12 as Swift.UInt32)))
                         let replaced: crate.std_drop_clone_from.Holder = value.value
                         value.value = cloned
                         try crate.std_drop_clone_from.Holder._drop(replaced)
@@ -214,7 +214,7 @@ extension crate {
                             target = written
                         }
                         let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
-                        let cloned: crate.std_drop_clone_from.Holder = try crate.std_drop_clone_from.impl2.clone(source, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_clone_from.rs", line: (55 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                        let cloned: crate.std_drop_clone_from.Holder = try crate.std_drop_clone_from.impl2.clone(source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_clone_from.rs", line: (55 as Swift.UInt32), column: (12 as Swift.UInt32)))
                         let replaced: crate.std_drop_clone_from.Holder = value.value
                         value.value = cloned
                         try crate.std_drop_clone_from.Holder._drop(replaced)

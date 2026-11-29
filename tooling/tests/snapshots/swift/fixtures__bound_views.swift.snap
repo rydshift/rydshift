@@ -67,7 +67,7 @@ extension crate {
             let cell: RydshiftMirror.RefCell<Swift.UInt8> = RydshiftMirror.RefCell<Swift.UInt8>((5 as Swift.UInt8))
             do {
                 var value: RydshiftMirror.Arguments
-                let temporary: RydshiftMirror.RustString = try crate.bound_views.shown(try cell.borrow(at: RydshiftMirror.Location(file: "fixtures/src/bound_views.rs", line: (33 as Swift.UInt32), column: (20 as Swift.UInt32))), RydshiftMirror.Ref<Swift.UInt8>.Deref.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.bound_views.drop_glue_0.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+                let temporary: RydshiftMirror.RustString = try crate.bound_views.shown(try cell.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/bound_views.rs", line: (33 as Swift.UInt32), column: (20 as Swift.UInt32))), RydshiftMirror.Ref<Swift.UInt8>.Deref.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, crate.bound_views.drop_glue_0.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
                 let value_1: RydshiftMirror.RustString = temporary
                 let temporary_1: RydshiftMirror.RustString = try crate.bound_views.shown(RydshiftMirror.Box<Swift.UInt8>((7 as Swift.UInt8)), RydshiftMirror.Box<Swift.UInt8>.Contents.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
                 let value_2: RydshiftMirror.RustString = temporary_1

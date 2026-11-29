@@ -4,17 +4,17 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Str, RustString, Fmt, print, unwinding, Result, RefCell, BorrowRefMut, Mutex, MutexGuard, PoisonError, ParseIntError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/giga_complex.rs", 26, 16);
-const panicSite1 = Location.at("fixtures/src/giga_complex.rs", 27, 16);
-const panicSite2 = Location.at("fixtures/src/giga_complex.rs", 109, 30);
-const panicSite3 = Location.at("fixtures/src/giga_complex.rs", 114, 30);
-const panicSite4 = Location.at("fixtures/src/giga_complex.rs", 116, 5);
-const panicSite5 = Location.at("fixtures/src/giga_complex.rs", 117, 5);
-const panicSite6 = Location.at("fixtures/src/giga_complex.rs", 137, 37);
-const panicSite7 = Location.at("fixtures/src/giga_complex.rs", 149, 38);
-const panicSite8 = Location.at("fixtures/src/giga_complex.rs", 166, 30);
-const panicSite9 = Location.at("fixtures/src/giga_complex.rs", 167, 13);
-const panicSite10 = Location.at("fixtures/src/giga_complex.rs", 177, 62);
+const panicSite0 = Location.at("tooling/fixtures/src/giga_complex.rs", 26, 16);
+const panicSite1 = Location.at("tooling/fixtures/src/giga_complex.rs", 27, 16);
+const panicSite2 = Location.at("tooling/fixtures/src/giga_complex.rs", 109, 30);
+const panicSite3 = Location.at("tooling/fixtures/src/giga_complex.rs", 114, 30);
+const panicSite4 = Location.at("tooling/fixtures/src/giga_complex.rs", 116, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/giga_complex.rs", 117, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/giga_complex.rs", 137, 37);
+const panicSite7 = Location.at("tooling/fixtures/src/giga_complex.rs", 149, 38);
+const panicSite8 = Location.at("tooling/fixtures/src/giga_complex.rs", 166, 30);
+const panicSite9 = Location.at("tooling/fixtures/src/giga_complex.rs", 167, 13);
+const panicSite10 = Location.at("tooling/fixtures/src/giga_complex.rs", 177, 62);
 function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }

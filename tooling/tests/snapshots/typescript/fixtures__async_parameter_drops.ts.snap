@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Bool, Fmt, print, panicLiteral, unwinding, continued, continueUnwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/async_parameter_drops.rs", 43, 15);
-const panicSite1 = Location.at("fixtures/src/async_parameter_drops.rs", 49, 15);
-const panicSite2 = Location.at("fixtures/src/async_parameter_drops.rs", 56, 67);
-const panicSite3 = Location.at("fixtures/src/async_parameter_drops.rs", 62, 44);
-const panicSite4 = Location.at("fixtures/src/async_parameter_drops.rs", 69, 34);
+const panicSite0 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 43, 15);
+const panicSite1 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 49, 15);
+const panicSite2 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 56, 67);
+const panicSite3 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 62, 44);
+const panicSite4 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 69, 34);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }

@@ -181,7 +181,7 @@ extension crate {
                     let value_1: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
                     do {
                         let value_2 = value_1
-                        value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     return
                 }
@@ -200,7 +200,7 @@ extension crate {
             let direct_borrow: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
             do {
                 let value = direct_borrow
-                value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value.value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (49 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value.value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (49 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_1: RydshiftMirror.Arguments
@@ -238,7 +238,7 @@ extension crate {
             let borrowed: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
             do {
                 let value_6 = borrowed
-                value_6.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (57 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_6.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (57 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_7: RydshiftMirror.Arguments
@@ -273,7 +273,7 @@ extension crate {
                     let value_10: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_9, set: called_closure_10)
                     do {
                         let value_11 = value_10
-                        value_11.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_11.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (62 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_11.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_11.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (62 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block
                 }
@@ -332,7 +332,7 @@ extension crate {
                         break block_3
                     }
                     let value_19 = value_18
-                    value_19.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_19.value, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (71 as Swift.UInt32), column: (46 as Swift.UInt32)))
+                    value_19.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_19.value, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (71 as Swift.UInt32), column: (46 as Swift.UInt32)))
                     break block_2
                 }
                 block_4: do {
@@ -347,7 +347,7 @@ extension crate {
                     }
                     let value_20: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_19, set: called_closure_20)
                     let value_21 = value_20
-                    value_21.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_21.value, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (72 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                    value_21.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_21.value, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (72 as Swift.UInt32), column: (32 as Swift.UInt32)))
                     break block_2
                 }
                 block_5: do {
@@ -415,7 +415,7 @@ extension crate {
             do {
                 let value_29 = second.value
                 let value_30 = first
-                value_30.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_30.value, value_29, at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (92 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_30.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_30.value, value_29, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (92 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 let value_31 = second
@@ -525,11 +525,11 @@ extension crate {
                     let inner: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_42, set: called_closure_43)
                     do {
                         let value_44 = outer
-                        value_44.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_44.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (109 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_44.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_44.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (109 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     do {
                         let value_45 = inner
-                        value_45.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_45.value, (20 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (110 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_45.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_45.value, (20 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (110 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block_9
                 }
@@ -578,7 +578,7 @@ extension crate.mutable_bindings.Shape {
                 let radius: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
                 let value_1 = by
                 let value_2 = radius
-                value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, value_1, at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (16 as Swift.UInt32), column: (41 as Swift.UInt32)))
+                value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (16 as Swift.UInt32), column: (41 as Swift.UInt32)))
                 return
             }
             block_2: do {
@@ -602,11 +602,11 @@ extension crate.mutable_bindings.Shape {
                 do {
                     let value_3 = by
                     let value_4 = width
-                    value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, value_3, at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (18 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, value_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (18 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 }
                 do {
                     let value_5 = height
-                    value_5.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_5.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mutable_bindings.rs", line: (19 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    value_5.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_5.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_bindings.rs", line: (19 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 }
                 return
             }

@@ -3,7 +3,8 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
 import { U8, Closure, Island, unwinding, Tuple, Discriminant, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { Ref, MessageCodec, Host, WorkerScope, SortLayout, Remade } from "@rydshift/mirror";
+import type { Ref, TypeLambda, Applied, MessageCodec, Host, WorkerScope, SortLayout, Remade } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 export function held<Message>(scope: WorkerScope<Message, number>, drop0?: (value: Message) => void): undefined {
 	return;
 }
@@ -14,25 +15,25 @@ export type Holder<Held> = {
 export function send<
 	Held,
 	Own,
-	Associated0
+	Associated0 extends TypeLambda = TypeLambda
 >(self: Holder<Held>, scope: Host.Global, dictionary1: {}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Own) => void): undefined {
 	Browser.attempt(() => {
-		return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<never, number>) => {
-			return ((Island.instanceValue("[crate]:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-				return (argument0: WorkerScope<never, number>): undefined => {
-					return held<never>(argument0);
+		return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<Applied<Associated0, [Own]>, number>) => {
+			return ((Island.instanceValue("[crate]:1028:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+				return (argument0: WorkerScope<Applied<Associated0, [Own]>, number>): undefined => {
+					return held<Applied<Associated0, [Own]>>(argument0);
 				};
 			}) as unknown) as {
-				"call"(arg0: WorkerScope<never, number>, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: WorkerScope<Applied<Associated0, [Own]>, number>, caller0?: Location, traitCaller?: Location): undefined;
 			}["call"])(scope2);
 		}, Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [[Browser.instanceKey(["[identity]", "[identity]"], []), () => {
-			return new Worker(new URL("./declared_workers.worker.made926.0.ts", import.meta.url), { type: "module" });
+			return new Worker(new URL("./declared_workers.worker.made1028.0.ts", import.meta.url), { type: "module" });
 		}]]), Island.tabledCodec("[identity]", [layout0, layout1]).wire, Island.u8);
 	});
 	return;
 }
 export function familiesThrough(scope: Host.Global): undefined {
-	send({ 0: void 0 } satisfies Holder<Boxes>, scope, impl0, {
+	send<Boxes, number, impl0_Member>({ 0: void 0 } satisfies Holder<Boxes>, scope, impl0, {
 		size: 0,
 		align: 1,
 		copy: false,
@@ -57,7 +58,7 @@ export function spawningFor<Value>(scope: Host.Global, _value: Value, layout0: S
 		try {
 			Browser.attempt(() => {
 				return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<Value, number>) => {
-					return ((Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					return ((Island.instanceValue("[crate]:1051:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0: WorkerScope<Value, number>): undefined => {
 							return held<Value>(argument0, drop0);
 						};
@@ -65,9 +66,9 @@ export function spawningFor<Value>(scope: Host.Global, _value: Value, layout0: S
 						"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 					}["call"])(scope2);
 				}, Browser.instanceKey([Layouts.identityOf(layout0)], []), [[Browser.instanceKey(["[identity]"], []), () => {
-					return new Worker(new URL("./declared_workers.worker.made949.0.ts", import.meta.url), { type: "module" });
+					return new Worker(new URL("./declared_workers.worker.made1051.0.ts", import.meta.url), { type: "module" });
 				}], [Browser.instanceKey(["[identity]"], []), () => {
-					return new Worker(new URL("./declared_workers.worker.made949.1.ts", import.meta.url), { type: "module" });
+					return new Worker(new URL("./declared_workers.worker.made1051.1.ts", import.meta.url), { type: "module" });
 				}]]), codec0.wire, Island.u8);
 			});
 			return;
@@ -107,11 +108,11 @@ export function closingOver<Captured>(scope: Host.Global, captured: Captured, di
 			}, (): Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): Captured;
 			}["call"]> => {
-				const made: [Captured] = Tuple.Clone<[Captured]>([dictionary2], [void 0], Location.std().library.closureCloneCapture).clone([captured3]);
+				const made: [Captured] = Tuple.Clone<[Captured]>([dictionary2], [void 0], Location.stdAt(stdSite0)).clone([captured3]);
 				return closureOf(made[0]);
 			});
 		};
-		return Island.closureMade("[crate]:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
+		return Island.closureMade("[crate]:1062:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
 	};
 	spawningFor<Remade<{
 		"call"(caller0?: Location, traitCaller?: Location): Captured;
@@ -148,7 +149,7 @@ export function closedThrough(scope: Host.Global): undefined {
 function offsetting(offset: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_974(offset);
+	return closureOf$[crate]_1076(offset);
 }
 export function opaqueThrough(scope: Host.Global): undefined {
 	spawningFor<{
@@ -166,10 +167,13 @@ export function opaqueThrough(scope: Host.Global): undefined {
 	}["call"]>(), void 0, void 0, void 0, void 0, void 0));
 	return;
 }
+export interface impl0_Member extends TypeLambda {
+	readonly target: this["arguments"][0];
+}
 export const impl0 = {};
 export function impl1<
 	Held,
-	Associated0
+	Associated0 extends TypeLambda = TypeLambda
 >(dictionary1: {}, layout0: SortLayout, drop0?: (value: Held) => void): {
 	"send"<Own>(arg0: Holder<Held>, arg1: Host.Global, required0: SortLayout, caller0?: Location, drop1?: (value: Own) => void): undefined;
 } {
@@ -196,13 +200,13 @@ export function impl1<
 			}, (): Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): Captured;
 			}["call"]> => {
-				const made: [Captured] = Tuple.Clone<[Captured]>([dictionary2], [void 0], Location.std().library.closureCloneCapture).clone([captured3]);
+				const made: [Captured] = Tuple.Clone<[Captured]>([dictionary2], [void 0], Location.stdAt(stdSite0)).clone([captured3]);
 				return closureOf(made[0]);
 			});
 		};
-		return Island.closureMade("[crate]:960:" + Browser.instanceKey(["[identity]"], []), [captured2], make(captured2));
+		return Island.closureMade("[crate]:1062:" + Browser.instanceKey(["[identity]"], []), [captured2], make(captured2));
 	};
-	return Island.registerClosure("[crate]:960:" + Browser.instanceKey(["[identity]"], []), Island.of<[number]>({
+	return Island.registerClosure("[crate]:1062:" + Browser.instanceKey(["[identity]"], []), Island.of<[number]>({
 		encode: (writer, value) => {
 			Island.u8.encode(writer, value[0]);
 		},
@@ -222,7 +226,7 @@ export function impl1<
 	...U8.PartialEq,
 	isEq: true
 }, U8.Ord, U8.PartialOrd, void 0));
-Island.registerMaker("[crate]:960", function<Captured>(scope: Host.Global, captured: Captured, dictionary1: {
+Island.registerMaker("[crate]:1062", function<Captured>(scope: Host.Global, captured: Captured, dictionary1: {
 	readonly clone: (value: Captured) => Captured;
 }, dictionary2: {
 	readonly clone: (value: Captured, at?: Location) => Captured;
@@ -240,26 +244,26 @@ Island.registerMaker("[crate]:960", function<Captured>(scope: Host.Global, captu
 			}, (): Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): Captured;
 			}["call"]> => {
-				const made: [Captured] = Tuple.Clone<[Captured]>([dictionary2], [void 0], Location.std().library.closureCloneCapture).clone([captured3]);
+				const made: [Captured] = Tuple.Clone<[Captured]>([dictionary2], [void 0], Location.stdAt(stdSite0)).clone([captured3]);
 				return closureOf(made[0]);
 			});
 		};
-		return Island.closureMade("[crate]:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
+		return Island.closureMade("[crate]:1062:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [captured2], make(captured2));
 	};
-	return ["[crate]:960:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:1062:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
 (function<
 	Held,
 	Own,
-	Associated0
+	Associated0 extends TypeLambda = TypeLambda
 >(self: Holder<Held>, scope: Host.Global, dictionary1: {}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Own) => void): unknown {
-	return [(Island.instanceValue("[crate]:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-		return (argument0: WorkerScope<never, number>): undefined => {
-			return held<never>(argument0);
+	return [(Island.instanceValue("[crate]:1028:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: WorkerScope<Applied<Associated0, [Own]>, number>): undefined => {
+			return held<Applied<Associated0, [Own]>>(argument0);
 		};
 	}) as unknown) as {
-		"call"(arg0: WorkerScope<never, number>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("[crate]:925:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		"call"(arg0: WorkerScope<Applied<Associated0, [Own]>, number>, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"], (Island.instanceValue("[crate]:1027:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<number, number>): undefined => {
 			return held<number>(argument0);
 		};
@@ -283,18 +287,18 @@ Island.registerMaker("[crate]:960", function<Captured>(scope: Host.Global, captu
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:38", function<
+Island.registerMaker("values:[crate]:62", function<
 	Held,
 	Own,
-	Associated0
+	Associated0 extends TypeLambda = TypeLambda
 >(self: Holder<Held>, scope: Host.Global, dictionary1: {}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Own) => void): unknown {
-	return [(Island.instanceValue("[crate]:926:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-		return (argument0: WorkerScope<never, number>): undefined => {
-			return held<never>(argument0);
+	return [(Island.instanceValue("[crate]:1028:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: WorkerScope<Applied<Associated0, [Own]>, number>): undefined => {
+			return held<Applied<Associated0, [Own]>>(argument0);
 		};
 	}) as unknown) as {
-		"call"(arg0: WorkerScope<never, number>, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"], (Island.instanceValue("[crate]:925:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		"call"(arg0: WorkerScope<Applied<Associated0, [Own]>, number>, caller0?: Location, traitCaller?: Location): undefined;
+	}["call"], (Island.instanceValue("[crate]:1027:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: WorkerScope<number, number>): undefined => {
 			return held<number>(argument0);
 		};
@@ -304,14 +308,14 @@ Island.registerMaker("values:[crate]:38", function<
 } as never);
 (function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1051:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Value, number>): undefined => {
 				return held<Value>(argument0, drop0);
 			};
 		}) as unknown) as {
 			"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("[crate]:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1049:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>): undefined => {
@@ -324,7 +328,7 @@ Island.registerMaker("values:[crate]:38", function<
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("[crate]:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1050:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): number;
 			}["call"]>, number>): undefined => {
@@ -351,14 +355,14 @@ Island.registerMaker("values:[crate]:38", function<
 }["call"]>(), void 0, void 0, void 0, void 0, void 0));
 (function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1051:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Value, number>): undefined => {
 				return held<Value>(argument0, drop0);
 			};
 		}) as unknown) as {
 			"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("[crate]:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1049:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>): undefined => {
@@ -371,7 +375,7 @@ Island.registerMaker("values:[crate]:38", function<
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("[crate]:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1050:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): number;
 			}["call"]>, number>): undefined => {
@@ -396,16 +400,16 @@ Island.registerMaker("values:[crate]:38", function<
 }, Island.codecOf(Island.functionValue<Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]>>(), void 0, void 0, void 0, void 0, void 0));
-Island.registerMaker("values:[crate]:40", function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
+Island.registerMaker("values:[crate]:64", function<Value>(scope: Host.Global, _value: Value, layout0: SortLayout, codec0: MessageCodec<Value>, drop0?: (value: Value) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1051:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Value, number>): undefined => {
 				return held<Value>(argument0, drop0);
 			};
 		}) as unknown) as {
 			"call"(arg0: WorkerScope<Value, number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("[crate]:947:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1049:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>): undefined => {
@@ -418,7 +422,7 @@ Island.registerMaker("values:[crate]:40", function<Value>(scope: Host.Global, _v
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"], number>, caller0?: Location, traitCaller?: Location): undefined;
 		}["call"],
-		(Island.instanceValue("[crate]:948:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:1050:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: WorkerScope<Remade<{
 				"call"(caller0?: Location, traitCaller?: Location): number;
 			}["call"]>, number>): undefined => {
@@ -433,19 +437,19 @@ Island.registerMaker("values:[crate]:40", function<Value>(scope: Host.Global, _v
 		}["call"]
 	];
 } as never);
-const closureOf$[crate]_974 = (offset2: number): {
+const closureOf$[crate]_1076 = (offset2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const offset3: number = offset2;
-	return Island.closureMade("[crate]:974", [offset2], (value: number): number => {
+	return Island.closureMade("[crate]:1076", [offset2], (value: number): number => {
 		return U8.saturatingAdd(value, offset3);
 	});
 };
-Island.registerClosure("[crate]:974", Island.of<[number]>({
+Island.registerClosure("[crate]:1076", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_974);
+}), closureOf$[crate]_1076);

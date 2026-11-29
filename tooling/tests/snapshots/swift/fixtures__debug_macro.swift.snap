@@ -194,7 +194,7 @@ extension crate {
 
 extension crate.debug_macro.TestStruct {
     public static func get_field_name(_ this: crate.debug_macro.TestStruct) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-        return try RydshiftMirror.RustString.Clone.clone(this.field_name, at: RydshiftMirror.Location(file: "fixtures/src/debug_macro.rs", line: (11 as Swift.UInt32), column: (25 as Swift.UInt32)))
+        return try RydshiftMirror.RustString.Clone.clone(this.field_name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/debug_macro.rs", line: (11 as Swift.UInt32), column: (25 as Swift.UInt32)))
     }
 
     public static func get_number(_ this: crate.debug_macro.TestStruct) throws(RydshiftMirror.Panic) -> Swift.Int32 {

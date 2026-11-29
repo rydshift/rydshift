@@ -62,7 +62,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                             value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_1)
-                            try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (11 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_tuple_clones.rs", line: (11 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                 }
@@ -77,7 +77,7 @@ extension crate {
                     value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                     try RydshiftMirror.Io.print(value_4)
                 }
-                return crate.closure_tuple_clones.Loud(try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, (10 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (14 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.closure_tuple_clones.Loud(try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, (10 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_tuple_clones.rs", line: (14 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -101,7 +101,7 @@ extension crate {
         }
 
         public static func total(_ values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud)) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-            return try RydshiftMirror.Integer<Swift.UInt8>.add(try RydshiftMirror.Integer<Swift.UInt8>.add(values.0._0, values.1._0, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32))), values.2._0, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt8>.add(try RydshiftMirror.Integer<Swift.UInt8>.add(values.0._0, values.1._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_tuple_clones.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32))), values.2._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_tuple_clones.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -182,7 +182,7 @@ extension crate {
                 let closure: RydshiftMirror.Owning<Swift.UInt8> = make(values)
                 var live_closure: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let copy: RydshiftMirror.Owning<Swift.UInt8> = try RydshiftMirror.OwningClone<Swift.UInt8>.clone(closure, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (31 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    let copy: RydshiftMirror.Owning<Swift.UInt8> = try RydshiftMirror.OwningClone<Swift.UInt8>.clone(closure, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_tuple_clones.rs", line: (31 as Swift.UInt32), column: (24 as Swift.UInt32)))
                     var live_copy: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -371,7 +371,7 @@ extension crate {
                 var live_closure: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     crate.closure_tuple_clones.PANIC_ON = (3 as Swift.UInt8)
-                    let _copy: RydshiftMirror.Owning<Swift.UInt8> = try RydshiftMirror.OwningClone<Swift.UInt8>.clone(closure, at: RydshiftMirror.Location(file: "fixtures/src/closure_tuple_clones.rs", line: (44 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    let _copy: RydshiftMirror.Owning<Swift.UInt8> = try RydshiftMirror.OwningClone<Swift.UInt8>.clone(closure, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_tuple_clones.rs", line: (44 as Swift.UInt32), column: (25 as Swift.UInt32)))
                     var live__copy: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         if RydshiftMirror.Live.holds(live__copy) {

@@ -6,7 +6,7 @@ import { U8, U32, Fmt, print, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { beforeMoreCode } from "./island_places/crowded.ts";
 import { inAModuleFromAMacro } from "./island_places/expanded.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_places.rs", 39, 20);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_places.rs", 39, 20);
 var WIDTHCell: {
 	v: number;
 } | undefined;
@@ -33,7 +33,7 @@ export function after(): undefined {
 	return;
 }
 export function asksForItsCaller(caller0: Location): number {
-	return U32.Add.add(Location.line(caller0), U32.cast({
+	return U32.add(Location.line(caller0), U32.cast({
 		size: 4,
 		align: 4,
 		copy: true,

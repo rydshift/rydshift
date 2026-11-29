@@ -54,7 +54,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 let value: C = container
                 live_index = false
-                let result: Witness2.Output = try Witness2.index(value, index, at: RydshiftMirror.Location(file: "fixtures/src/slice_index_bounds.rs", line: (20 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                let result: Witness2.Output = try Witness2.index(value, index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/slice_index_bounds.rs", line: (20 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_index) {
                     live_index = false
                     try DropI.drop(index)
@@ -118,7 +118,7 @@ extension crate {
                 do {
                     let value_1: RydshiftMirror.MutRef<C> = container
                     live_index = false
-                    try (try Witness2.indexMut(value_1, index, at: RydshiftMirror.Location(file: "fixtures/src/slice_index_bounds.rs", line: (30 as Swift.UInt32), column: (14 as Swift.UInt32)))).fillCloned(value, RydshiftMirror.Integer<Swift.UInt32>.Clone.self)
+                    try (try Witness2.indexMut(value_1, index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/slice_index_bounds.rs", line: (30 as Swift.UInt32), column: (14 as Swift.UInt32)))).fillCloned(value, RydshiftMirror.Integer<Swift.UInt32>.Clone.self)
                 }
                 if RydshiftMirror.Live.holds(live_index) {
                     live_index = false

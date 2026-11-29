@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, Option, Tuple, ref, RefRecord, deref, assignThrough, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/copy_shapes.rs", 19, 15);
-const panicSite1 = Location.at("fixtures/src/copy_shapes.rs", 37, 18);
-const panicSite2 = Location.at("fixtures/src/copy_shapes.rs", 37, 5);
-const panicSite3 = Location.at("fixtures/src/copy_shapes.rs", 45, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/copy_shapes.rs", 19, 15);
+const panicSite1 = Location.at("tooling/fixtures/src/copy_shapes.rs", 37, 18);
+const panicSite2 = Location.at("tooling/fixtures/src/copy_shapes.rs", 37, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/copy_shapes.rs", 45, 9);
 type Count = {
 	0: number;
 };

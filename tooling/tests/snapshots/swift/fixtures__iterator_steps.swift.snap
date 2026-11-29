@@ -288,7 +288,7 @@ extension crate {
                 do {
                     var value_20: RydshiftMirror.Arguments
                     let called_closure_18: (Swift.Int32) throws(RydshiftMirror.Panic) -> crate.iterator_steps.Key = { (value_21: Swift.Int32) throws(RydshiftMirror.Panic) -> crate.iterator_steps.Key in
-                        return crate.iterator_steps.Key(try RydshiftMirror.Integer<Swift.Int32>.rem(value_21, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_steps.rs", line: (58 as Swift.UInt32), column: (57 as Swift.UInt32))))
+                        return crate.iterator_steps.Key(try RydshiftMirror.Integer<Swift.Int32>.rem(value_21, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_steps.rs", line: (58 as Swift.UInt32), column: (57 as Swift.UInt32))))
                     }
                     let args_12: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try RydshiftMirror.Elements(left[...], .coercible).maxByKey(called_closure_18, crate.iterator_steps.impl8.self))
                     let value_22: Swift.Optional<Swift.Int32> = args_12._0
@@ -494,7 +494,7 @@ extension crate {
                                 let value_63 = operand_14!.map({ (parameter: (Swift.UInt, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                     let index: Swift.UInt = parameter.0
                                     let value_62: Swift.Int32 = parameter.1
-                                    return try RydshiftMirror.Integer<Swift.Int32>.mul(Swift.Int32(truncatingIfNeeded: index), value_62, at: RydshiftMirror.Location(file: "fixtures/src/iterator_steps.rs", line: (90 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                                    return try RydshiftMirror.Integer<Swift.Int32>.mul(Swift.Int32(truncatingIfNeeded: index), value_62, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_steps.rs", line: (90 as Swift.UInt32), column: (35 as Swift.UInt32)))
                                 })
                                 let called_closure_48: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                     return try value_63.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
@@ -514,7 +514,7 @@ extension crate {
                             do {
                                 var value_65: RydshiftMirror.Arguments
                                 let called_closure_51: (Swift.UInt64, Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.UInt64 = { (total: Swift.UInt64, value_66: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.UInt64 in
-                                    return try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.mul(total, (10 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/iterator_steps.rs", line: (93 as Swift.UInt32), column: (55 as Swift.UInt32))), value_66, at: RydshiftMirror.Location(file: "fixtures/src/iterator_steps.rs", line: (93 as Swift.UInt32), column: (55 as Swift.UInt32)))
+                                    return try RydshiftMirror.Integer<Swift.UInt64>.add(try RydshiftMirror.Integer<Swift.UInt64>.mul(total, (10 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_steps.rs", line: (93 as Swift.UInt32), column: (55 as Swift.UInt32))), value_66, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_steps.rs", line: (93 as Swift.UInt32), column: (55 as Swift.UInt32)))
                                 }
                                 let args_34: RydshiftMirror.Tuple1<Swift.UInt64> = RydshiftMirror.Tuple1(try RydshiftMirror.RustRange<Swift.UInt64>((1 as Swift.UInt64), (6 as Swift.UInt64)).fold((0 as Swift.UInt64), called_closure_51))
                                 let value_67: Swift.UInt64 = args_34._0
@@ -526,7 +526,7 @@ extension crate {
                                 try RydshiftMirror.Io.print(value_65)
                             }
                             let called_closure_53: (Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.UInt64 = { (value_68: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.UInt64 in
-                                return try RydshiftMirror.Integer<Swift.UInt64>.mul(value_68, value_68, at: RydshiftMirror.Location(file: "fixtures/src/iterator_steps.rs", line: (94 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                                return try RydshiftMirror.Integer<Swift.UInt64>.mul(value_68, value_68, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_steps.rs", line: (94 as Swift.UInt32), column: (49 as Swift.UInt32)))
                             }
                             let squares: RydshiftMirror.MapIter<Swift.UInt64, Swift.UInt64> = RydshiftMirror.RustRange<Swift.UInt64>((1 as Swift.UInt64), (100 as Swift.UInt64)).map(called_closure_53)
                             var live_squares: Swift.Bool = true

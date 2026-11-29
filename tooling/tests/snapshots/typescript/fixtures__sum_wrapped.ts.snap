@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, I64, Isize, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, RefRecord, Duration, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, SliceMut, FmtError, ArrayIter, MapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/sum_wrapped.rs", 23, 20);
-const panicSite1 = Location.at("fixtures/src/sum_wrapped.rs", 30, 20);
-const panicSite2 = Location.at("fixtures/src/sum_wrapped.rs", 37, 20);
+const panicSite0 = Location.at("tooling/fixtures/src/sum_wrapped.rs", 23, 20);
+const panicSite1 = Location.at("tooling/fixtures/src/sum_wrapped.rs", 30, 20);
+const panicSite2 = Location.at("tooling/fixtures/src/sum_wrapped.rs", 37, 20);
 function dropGlue0(value: Money): void {
 	drop(value);
 }

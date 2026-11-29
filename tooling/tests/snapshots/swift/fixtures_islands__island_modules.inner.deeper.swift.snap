@@ -2,24 +2,63 @@
 source: tooling/tests/generated.rs
 ---
 import RydshiftMirror
-import RydshiftIsland_fixtures_islands
 
 extension crate.island_modules.inner {
     public enum deeper {
         public static func width() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_219()
-            })
+            return Swift.UInt32(truncatingIfNeeded: Swift.UInt(crate.island_modules.inner.deeper._Layout0.rust.size))
         }
 
         public static func hidden() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_220()
-            })
+            return Swift.UInt32(truncatingIfNeeded: Swift.UInt(crate.island_modules.inner.deeper._Layout1.rust.align))
         }
 
         public static func shown() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Integer<Swift.UInt32>.mul(try crate.island_modules.inner.deeper.hidden(), (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/islands/src/island_modules.rs", line: (20 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(try crate.island_modules.inner.deeper.hidden(), (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_modules.rs", line: (20 as Swift.UInt32), column: (13 as Swift.UInt32)))
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (2 as Swift.Int), align: (2 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u16")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5548080034166361108, high: 2373380214358320825)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9631121814072264945, high: 8786967495329273992)
+            }
         }
     }
 }

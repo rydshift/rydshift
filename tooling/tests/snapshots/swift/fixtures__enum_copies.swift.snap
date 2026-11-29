@@ -658,7 +658,7 @@ extension crate {
                 }
             }
             let order: RydshiftMirror.Ordering = RydshiftMirror.Ordering.Less
-            if try RydshiftMirror.EqPartialEq<RydshiftMirror.Ordering.PartialEq>.eq(order, RydshiftMirror.Ordering.Greater, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (91 as Swift.UInt32), column: (8 as Swift.UInt32))) {
+            if try RydshiftMirror.EqPartialEq<RydshiftMirror.Ordering.PartialEq>.eq(order, RydshiftMirror.Ordering.Greater, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (91 as Swift.UInt32), column: (8 as Swift.UInt32))) {
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("greater\n")))
                 return
             } else {
@@ -864,7 +864,7 @@ extension crate {
                             }
                             let __self_0: Swift.Optional<crate.enum_copies.Point> = value_1.0._Holding_0
                             let __arg1_0: Swift.Optional<crate.enum_copies.Point> = value_1.1._Holding_0
-                            value = try RydshiftMirror.Referred<Swift.Optional<crate.enum_copies.Point>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Option<crate.enum_copies.Point>.PartialEq<crate.enum_copies.impl5>>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (104 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                            value = try RydshiftMirror.Referred<Swift.Optional<crate.enum_copies.Point>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Option<crate.enum_copies.Point>.PartialEq<crate.enum_copies.impl5>>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (104 as Swift.UInt32), column: (30 as Swift.UInt32)))
                             break block
                         }
                         block_2: do {
@@ -875,9 +875,9 @@ extension crate {
                             let __self_1: crate.enum_copies.Point = value_1.0._Pair_1
                             let __arg1_0_1: crate.enum_copies.Point = value_1.1._Pair_0
                             let __arg1_1: crate.enum_copies.Point = value_1.1._Pair_1
-                            var decided: Swift.Bool = try RydshiftMirror.Referred<crate.enum_copies.Point, RydshiftMirror.SharedReference>.PartialEq<crate.enum_copies.impl5>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (104 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                            var decided: Swift.Bool = try RydshiftMirror.Referred<crate.enum_copies.Point, RydshiftMirror.SharedReference>.PartialEq<crate.enum_copies.impl5>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (104 as Swift.UInt32), column: (30 as Swift.UInt32)))
                             if decided {
-                                decided = try RydshiftMirror.Referred<crate.enum_copies.Point, RydshiftMirror.SharedReference>.PartialEq<crate.enum_copies.impl5>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (104 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                                decided = try RydshiftMirror.Referred<crate.enum_copies.Point, RydshiftMirror.SharedReference>.PartialEq<crate.enum_copies.impl5>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (104 as Swift.UInt32), column: (30 as Swift.UInt32)))
                             }
                             value = decided
                             break block
@@ -898,13 +898,13 @@ extension crate {
             let called_closure_0: (T) throws(RydshiftMirror.Panic) -> T = { (copying: T) throws(RydshiftMirror.Panic) -> T in
                 return Witness1.copy(copying)
             }
-            return try (try RydshiftMirror.Slices<Swift.Optional<T>>.element(value, index, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (112 as Swift.UInt32), column: (5 as Swift.UInt32)))).map(called_closure_0)
+            return try (try RydshiftMirror.Slices<Swift.Optional<T>>.element(value, index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (112 as Swift.UInt32), column: (5 as Swift.UInt32)))).map(called_closure_0)
         }
 
         public static func indexed_copies() throws(RydshiftMirror.Panic) -> () {
             let slots: RydshiftMirror.Vec<crate.enum_copies.Slot> = RydshiftMirror.Vec<crate.enum_copies.Slot>(elements: [crate.enum_copies.Slot.Holding(Swift.Optional<crate.enum_copies.Point>.`some`(crate.enum_copies.Point(x: (1 as Swift.Int32), y: (1 as Swift.Int32)))), crate.enum_copies.Slot.Pair(crate.enum_copies.Point(x: (2 as Swift.Int32), y: (2 as Swift.Int32)), crate.enum_copies.Point(x: (3 as Swift.Int32), y: (3 as Swift.Int32))), crate.enum_copies.Slot.Empty], growth: RydshiftMirror.VecGrowth(size: (20 as Swift.Int), align: (4 as Swift.Int)))
             let value = slots
-            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (121 as Swift.UInt32), column: (26 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (121 as Swift.UInt32), column: (26 as Swift.UInt32)))
             var first: crate.enum_copies.Slot = value.elements[value_1]
             block: do {
                 block_1: do {
@@ -933,7 +933,7 @@ extension crate {
                 }
             }
             let value_4 = slots
-            let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (125 as Swift.UInt32), column: (27 as Swift.UInt32)))
+            let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (125 as Swift.UInt32), column: (27 as Swift.UInt32)))
             var second: crate.enum_copies.Slot = value_4.elements[value_5]
             block_2: do {
                 block_3: do {
@@ -975,7 +975,7 @@ extension crate {
             do {
                 var value_10: RydshiftMirror.Arguments
                 let value_11 = slots
-                let value_12 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_11.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (130 as Swift.UInt32), column: (57 as Swift.UInt32)))
+                let value_12 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_11.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (130 as Swift.UInt32), column: (57 as Swift.UInt32)))
                 let args_2: (crate.enum_copies.Slot, crate.enum_copies.Slot, crate.enum_copies.Slot) = (value_11.elements[value_12], first, second)
                 let value_13: crate.enum_copies.Slot = args_2.1
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1044,8 +1044,8 @@ extension crate {
             var grid_copy: Swift.Array<Swift.Array<Swift.Optional<Swift.Int64>>> = grid
             do {
                 let value_26: Swift.Optional<Swift.Int64> = Swift.Optional<Swift.Int64>.none
-                let value_27 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid_copy.count, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (143 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                let value_28 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid_copy[value_27].count, at: RydshiftMirror.Location(file: "fixtures/src/enum_copies.rs", line: (143 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_27 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid_copy.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (143 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_28 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid_copy[value_27].count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (143 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 grid_copy[value_27][value_28] = value_26
             }
             do {

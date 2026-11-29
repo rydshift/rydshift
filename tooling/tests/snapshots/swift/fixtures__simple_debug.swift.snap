@@ -113,6 +113,6 @@ extension crate {
 
 extension crate.simple_debug.SimpleStruct {
     public static func get_name(_ this: crate.simple_debug.SimpleStruct) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-        return try RydshiftMirror.RustString.Clone.clone(this.field_name, at: RydshiftMirror.Location(file: "fixtures/src/simple_debug.rs", line: (25 as Swift.UInt32), column: (25 as Swift.UInt32)))
+        return try RydshiftMirror.RustString.Clone.clone(this.field_name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/simple_debug.rs", line: (25 as Swift.UInt32), column: (25 as Swift.UInt32)))
     }
 }

@@ -73,7 +73,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_keyed.rs", line: (27 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_keyed.rs", line: (27 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return

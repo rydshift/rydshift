@@ -6,8 +6,8 @@ import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, For
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
-const panicSite0 = Location.at("fixtures/src/cows.rs", 100, 34);
-const panicSite1 = Location.at("fixtures/src/cows.rs", 105, 56);
+const panicSite0 = Location.at("tooling/fixtures/src/cows.rs", 100, 34);
+const panicSite1 = Location.at("tooling/fixtures/src/cows.rs", 105, 56);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

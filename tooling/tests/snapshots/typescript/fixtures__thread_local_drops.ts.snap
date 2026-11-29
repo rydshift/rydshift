@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/thread_local_drops.rs", 13, 54);
-const panicSite1 = Location.at("fixtures/src/thread_local_drops.rs", 58, 50);
-const panicSite2 = Location.at("fixtures/src/thread_local_drops.rs", 59, 53);
-const panicSite3 = Location.at("fixtures/src/thread_local_drops.rs", 79, 53);
-const panicSite4 = Location.at("fixtures/src/thread_local_drops.rs", 80, 50);
-const panicSite5 = Location.at("fixtures/src/thread_local_drops.rs", 81, 5);
-const panicSite6 = Location.at("fixtures/src/thread_local_drops.rs", 88, 9);
-const panicSite7 = Location.at("fixtures/src/thread_local_drops.rs", 96, 9);
-const panicSite8 = Location.at("fixtures/src/thread_local_drops.rs", 104, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 13, 54);
+const panicSite1 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 58, 50);
+const panicSite2 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 59, 53);
+const panicSite3 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 79, 53);
+const panicSite4 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 80, 50);
+const panicSite5 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 81, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 88, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 96, 9);
+const panicSite8 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 104, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }

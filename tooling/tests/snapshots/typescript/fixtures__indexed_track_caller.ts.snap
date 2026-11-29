@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, IntegerCrossing, Fmt, print, Vec, unwinding, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/indexed_track_caller.rs", 7, 6);
-const panicSite1 = Location.at("fixtures/src/indexed_track_caller.rs", 7, 15);
-const panicSite2 = Location.at("fixtures/src/indexed_track_caller.rs", 7, 5);
-const panicSite3 = Location.at("fixtures/src/indexed_track_caller.rs", 8, 20);
-const panicSite4 = Location.at("fixtures/src/indexed_track_caller.rs", 8, 29);
-const panicSite5 = Location.at("fixtures/src/indexed_track_caller.rs", 13, 18);
-const panicSite6 = Location.at("fixtures/src/indexed_track_caller.rs", 13, 27);
-const panicSite7 = Location.at("fixtures/src/indexed_track_caller.rs", 14, 19);
-const panicSite8 = Location.at("fixtures/src/indexed_track_caller.rs", 14, 28);
+const panicSite0 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 7, 6);
+const panicSite1 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 7, 15);
+const panicSite2 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 7, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 8, 20);
+const panicSite4 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 8, 29);
+const panicSite5 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 13, 18);
+const panicSite6 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 13, 27);
+const panicSite7 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 14, 19);
+const panicSite8 = Location.at("tooling/fixtures/src/indexed_track_caller.rs", 14, 28);
 export function main(): undefined {
 	const cells: RefCell<number>[] = [RefCell.new(1), RefCell.new(2)] satisfies RefCell<number>[];
 	let tmp!: BorrowRefMut<number> | undefined;

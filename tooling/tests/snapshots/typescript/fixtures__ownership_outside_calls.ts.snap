@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Str, Fmt, print, Vec, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, ref, deref, Never, Location, Future } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, Context, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/ownership_outside_calls.rs", 45, 5);
-const panicSite1 = Location.at("fixtures/src/ownership_outside_calls.rs", 56, 15);
-const panicSite2 = Location.at("fixtures/src/ownership_outside_calls.rs", 62, 15);
-const panicSite3 = Location.at("fixtures/src/ownership_outside_calls.rs", 64, 5);
-const panicSite4 = Location.at("fixtures/src/ownership_outside_calls.rs", 71, 25);
-const panicSite5 = Location.at("fixtures/src/ownership_outside_calls.rs", 75, 27);
+const panicSite0 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 45, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 56, 15);
+const panicSite2 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 62, 15);
+const panicSite3 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 64, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 71, 25);
+const panicSite5 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 75, 27);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

@@ -1,0 +1,125 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_islands_handle_dependency_0_1_0_[crate]
+
+extension crate {
+    public enum island_dependency_handles {
+        public static func moved(_ value: fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue) throws(RydshiftMirror.Panic) -> fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("moving value\n")))
+                live_value = false
+                let result: fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue = value
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(value)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("starting\n")))
+            var first: fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue = try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue.new(RydshiftMirror.Str("first"))
+            var live_first: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue.label(first))
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("made "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue.rename(&first, RydshiftMirror.Str("renamed"))
+                live_first = false
+                let second: fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue = try crate.island_dependency_handles.moved(first)
+                var live_second: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_2: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue.label(second))
+                        let value_3: RydshiftMirror.Str = args_2._0
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Display.fmt(value_3, formatter_1)
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                        value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("moved "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_2)
+                    }
+                    do {
+                        live_second = false
+                        let value_4: fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue = second
+                        try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(value_4)
+                    }
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("dropped moved value\n")))
+                    let last: fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue = try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue.new(RydshiftMirror.Str("last"))
+                    var live_last: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_5: RydshiftMirror.Arguments
+                            let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue.label(last))
+                            let value_6: RydshiftMirror.Str = args_4._0
+                            let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Str.Display.fmt(value_6, formatter_2)
+                            }
+                            let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                            value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("leaving "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                            try RydshiftMirror.Io.print(value_5)
+                        }
+                        if RydshiftMirror.Live.holds(live_last) {
+                            live_last = false
+                            try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(last)
+                        }
+                        if RydshiftMirror.Live.holds(live_second) {
+                            live_second = false
+                            try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(second)
+                        }
+                        if RydshiftMirror.Live.holds(live_first) {
+                            live_first = false
+                            try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(first)
+                        }
+                        return
+                    } catch let panic {
+                        let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_last) {
+                                try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(last)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_second) {
+                            try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(second)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_4)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_first) {
+                        try fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue._drop(first)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_5)
+                throw panic_2
+            }
+        }
+    }
+}

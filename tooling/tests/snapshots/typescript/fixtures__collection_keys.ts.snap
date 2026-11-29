@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RangeFrom, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/collection_keys.rs", 72, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/collection_keys.rs", 72, 9);
 type Suit = "Clubs" | "Hearts";
 export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;

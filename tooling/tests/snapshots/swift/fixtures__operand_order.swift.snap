@@ -33,7 +33,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("pair "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(left, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32))), right, at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(left, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32))), right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func lengths(_ before: Swift.UInt, _ after: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
@@ -53,11 +53,11 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("lengths "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            return try RydshiftMirror.Integer<Swift.UInt>.sub(after, before, at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt>.sub(after, before, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func bump(_ value: inout Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            value = try RydshiftMirror.Integer<Swift.Int32>.add(value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            value = try RydshiftMirror.Integer<Swift.Int32>.add(value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
             return value
         }
 
@@ -65,7 +65,7 @@ extension crate {
             var count: Swift.Int32 = (1 as Swift.Int32)
             let value_1: Swift.Int32 = count
             var value: Swift.Int32
-            count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
             value = count
             let result: Swift.Int32 = try crate.operand_order.pair(value_1, value)
             do {
@@ -135,7 +135,7 @@ extension crate {
             var step: Swift.Int32 = (3 as Swift.Int32)
             let value_19: Swift.Int32 = step
             var value_18: Swift.Int32
-            step = try RydshiftMirror.Integer<Swift.Int32>.mul(step, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (44 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            step = try RydshiftMirror.Integer<Swift.Int32>.mul(step, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (44 as Swift.UInt32), column: (13 as Swift.UInt32)))
             value_18 = step
             let reading: crate.operand_order.Reading = crate.operand_order.Reading(before: value_19, after: value_18)
             do {
@@ -156,7 +156,7 @@ extension crate {
             }
             let value_25: Swift.Int32 = step
             var value_24: Swift.Int32
-            step = try RydshiftMirror.Integer<Swift.Int32>.add(step, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (50 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            step = try RydshiftMirror.Integer<Swift.Int32>.add(step, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (50 as Swift.UInt32), column: (9 as Swift.UInt32)))
             value_24 = step
             let tuple: (Swift.Int32, Swift.Int32) = (value_25, value_24)
             do {
@@ -179,7 +179,7 @@ extension crate {
             var value_30: Swift.Int32
             step = (100 as Swift.Int32)
             value_30 = step
-            let sum: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(value_31, value_30, at: RydshiftMirror.Location(file: "fixtures/src/operand_order.rs", line: (54 as Swift.UInt32), column: (15 as Swift.UInt32)))
+            let sum: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(value_31, value_30, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operand_order.rs", line: (54 as Swift.UInt32), column: (15 as Swift.UInt32)))
             do {
                 var value_32: RydshiftMirror.Arguments
                 let args_10: (Swift.Int32, Swift.Int32) = (sum, step)

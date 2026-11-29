@@ -9,7 +9,7 @@ import { dynInto } from "./deps/rydshift-0.1.0-[crate]/web/host.ts";
 import { impl7180, impl7183, impl7184, impl7701, impl7704, impl7705, impl8164, impl8167, impl8168, impl11003, impl11412, impl11473, impl11495, impl11516 } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
 import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
 import type { NodeOrString, SyntaxError, NoModificationAllowedError, DocumentCreateElementError, ElementReplaceChildrenError, DomTokenListAddError } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
-const panicSite0 = Location.at("fixtures/browser/src/dom.rs", 13, 44);
+const panicSite0 = Location.at("tooling/fixtures/browser/src/dom.rs", 13, 44);
 export function appendItem(document: Host.Document, list: Host.Element, text: string): Result<Host.Element, Error_> {
 	const try_: Result<Host.Element, DocumentCreateElementError> = Browser.attempt(() => {
 		return document.createElement("li");

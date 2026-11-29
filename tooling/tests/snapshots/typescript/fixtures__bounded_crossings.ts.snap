@@ -4,21 +4,21 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, RustString, Fmt, Dyn, Closure, print, Island, Vec, unwinding, Tuple, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SortLayout, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/bounded_crossings.rs", 7, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 7, 13);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite1 = Location.at("fixtures/src/bounded_crossings.rs", 45, 29);
-const panicSite2 = Location.at("fixtures/src/bounded_crossings.rs", 46, 31);
+const panicSite1 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 45, 29);
+const panicSite2 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 46, 31);
 const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite3 = Location.at("fixtures/src/bounded_crossings.rs", 53, 27);
-const panicSite4 = Location.at("fixtures/src/bounded_crossings.rs", 54, 9);
-const panicSite5 = Location.at("fixtures/src/bounded_crossings.rs", 54, 19);
-const panicSite6 = Location.at("fixtures/src/bounded_crossings.rs", 54, 29);
-const panicSite7 = Location.at("fixtures/src/bounded_crossings.rs", 61, 16);
-const panicSite8 = Location.at("fixtures/src/bounded_crossings.rs", 69, 9);
-const panicSite9 = Location.at("fixtures/src/bounded_crossings.rs", 82, 9);
-const panicSite10 = Location.at("fixtures/src/bounded_crossings.rs", 88, 21);
-const panicSite11 = Location.at("fixtures/src/bounded_crossings.rs", 121, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 53, 27);
+const panicSite4 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 54, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 54, 19);
+const panicSite6 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 54, 29);
+const panicSite7 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 61, 16);
+const panicSite8 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 69, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 82, 9);
+const panicSite10 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 88, 21);
+const panicSite11 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 121, 9);
 function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = value[0];

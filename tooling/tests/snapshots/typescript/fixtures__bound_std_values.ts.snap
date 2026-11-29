@@ -4,17 +4,17 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I32, I64, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Vec, Mem, Cmp, some, unwinding, Option, Tuple, Unit, ref, RefRecord, deref, Rc, Duration, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, IterDebug, Layouts, Location, Cow, RandomState, OsStr, Path } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, Hasher, SortLayout, ArrayIter, RevIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/bound_std_values.rs", 54, 21);
+const panicSite0 = Location.at("tooling/fixtures/src/bound_std_values.rs", 54, 21);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite1 = Location.at("fixtures/src/bound_std_values.rs", 86, 5);
-const panicSite2 = Location.at("fixtures/src/bound_std_values.rs", 90, 5);
-const panicSite3 = Location.at("fixtures/src/bound_std_values.rs", 94, 5);
-const panicSite4 = Location.at("fixtures/src/bound_std_values.rs", 98, 5);
-const panicSite5 = Location.at("fixtures/src/bound_std_values.rs", 102, 5);
-const panicSite6 = Location.at("fixtures/src/bound_std_values.rs", 106, 5);
-const panicSite7 = Location.at("fixtures/src/bound_std_values.rs", 110, 5);
-const panicSite8 = Location.at("fixtures/src/bound_std_values.rs", 114, 5);
-const panicSite9 = Location.at("fixtures/src/bound_std_values.rs", 253, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/bound_std_values.rs", 86, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/bound_std_values.rs", 90, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/bound_std_values.rs", 94, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/bound_std_values.rs", 98, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/bound_std_values.rs", 102, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/bound_std_values.rs", 106, 5);
+const panicSite7 = Location.at("tooling/fixtures/src/bound_std_values.rs", 110, 5);
+const panicSite8 = Location.at("tooling/fixtures/src/bound_std_values.rs", 114, 5);
+const panicSite9 = Location.at("tooling/fixtures/src/bound_std_values.rs", 253, 11);
 function dropGlue0(value: Rc<string>): void {
 	Rc.drop(value);
 }

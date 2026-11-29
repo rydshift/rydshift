@@ -13,7 +13,7 @@ extension crate {
             let offset: Swift.UInt32 = (4 as Swift.UInt32)
             let offset_1: Swift.UInt32 = offset
             let value_1 = { (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.add(value, offset_1, at: RydshiftMirror.Location(file: "fixtures/src/builtin_copy_witnesses.rs", line: (10 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.add(value, offset_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/builtin_copy_witnesses.rs", line: (10 as Swift.UInt32), column: (33 as Swift.UInt32)))
             }
             let add: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = value_1
             let value_2: ((Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32, (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) = try crate.builtin_copy_witnesses.twice(add, RydshiftMirror.Copied<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>.self, RydshiftMirror.Copied<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>.self)
@@ -39,9 +39,9 @@ extension crate {
                 try RydshiftMirror.Io.print(value_3)
             }
             let closure: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_10: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(value_10, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/builtin_copy_witnesses.rs", line: (13 as Swift.UInt32), column: (43 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(value_10, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/builtin_copy_witnesses.rs", line: (13 as Swift.UInt32), column: (43 as Swift.UInt32)))
             }
-            let pointer: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(14629720482148429004), index: 42083 }", []), closure)
+            let pointer: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(10590504734859861292), index: 42083 }", []), closure)
             let value_11: (RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>, RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>) = try crate.builtin_copy_witnesses.twice(pointer, RydshiftMirror.Copied<RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>.self, RydshiftMirror.Copied<RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>.self)
             let third: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = value_11.0
             let fourth: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = value_11.1
@@ -68,7 +68,7 @@ extension crate {
         }
 
         public static func panic_case_never_copied() throws(RydshiftMirror.Panic) -> () {
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("never copied")), at: RydshiftMirror.Location(file: "fixtures/src/builtin_copy_witnesses.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("never copied")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/builtin_copy_witnesses.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32)))
         }
     }
 }

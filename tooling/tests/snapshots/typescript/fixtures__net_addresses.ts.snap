@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Isize, U8, U16, U32, U128, IntegerCrossing, Bool, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6, AddrParseError, Vec, Cmp, panicLiteral, Option, Result, ref, Discriminant, HashMap, HashSet, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/net_addresses.rs", 163, 20);
-const panicSite1 = Location.at("fixtures/src/net_addresses.rs", 164, 43);
+const panicSite0 = Location.at("tooling/fixtures/src/net_addresses.rs", 163, 20);
+const panicSite1 = Location.at("tooling/fixtures/src/net_addresses.rs", 164, 43);
 function v4(): undefined {
 	const home: Ipv4Addr = Ipv4Addr.new(127, 0, 0, 1);
 	let v!: Arguments;

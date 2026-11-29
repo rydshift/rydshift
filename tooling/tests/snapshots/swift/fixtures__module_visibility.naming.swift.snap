@@ -30,7 +30,7 @@ extension crate.module_visibility.naming.Counter {
     public static func tick(_ this: inout crate.module_visibility.naming.Counter) throws(RydshiftMirror.Panic) -> () {
         do {
             let value = this.step
-            this.value = try RydshiftMirror.Integer<Swift.UInt32>.add(this.value, value, at: RydshiftMirror.Location(file: "fixtures/src/module_visibility.rs", line: (54 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            this.value = try RydshiftMirror.Integer<Swift.UInt32>.add(this.value, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/module_visibility.rs", line: (54 as Swift.UInt32), column: (13 as Swift.UInt32)))
         }
         return
     }

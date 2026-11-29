@@ -99,7 +99,7 @@ extension crate {
             public typealias Bound3 = crate.copy_shapes.impl3
 
             public static func bump(_ this: crate.copy_shapes.Count) throws(RydshiftMirror.Panic) -> crate.copy_shapes.Count {
-                return crate.copy_shapes.Count(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/copy_shapes.rs", line: (19 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                return crate.copy_shapes.Count(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (19 as Swift.UInt32), column: (15 as Swift.UInt32))))
             }
         }
 
@@ -139,9 +139,9 @@ extension crate {
                     return Witness1.Bound1.copy(copying_1)
                 }
                 let value = try changed.map(called_closure_1)
-                let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_shapes.rs", line: (37 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (37 as Swift.UInt32), column: (18 as Swift.UInt32)))
                 let value_2: T = try Witness1.bump(Witness1.Bound1.copy(value[value_1]))
-                let value_3 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), changed.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_shapes.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_3 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), changed.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 changed[value_3] = value_2
             }
             let called_closure_2: (T) throws(RydshiftMirror.Panic) -> T = { (copying_2: T) throws(RydshiftMirror.Panic) -> T in
@@ -191,7 +191,7 @@ extension crate {
                     }
                     do {
                         let value_4 = count
-                        value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/copy_shapes.rs", line: (45 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (45 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block
                 }
@@ -206,11 +206,11 @@ extension crate {
         }
 
         public static func same_key<K, Witness1: crate.copy_shapes.Key, DropK: RydshiftMirror.DropGlue>(_ left: K, _ right: K, _ witness1: Witness1.Type, _ dropK: DropK.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == K, DropK.Value == K {
-            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<K, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<Witness1.Bound2>>>.eq(left, right, at: RydshiftMirror.Location(file: "fixtures/src/copy_shapes.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<K, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<Witness1.Bound2>>>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func keys_match<K, Witness1: crate.copy_shapes.Key, DropK: RydshiftMirror.DropGlue>(_ left: (K, K), _ right: (K, K), _ witness1: Witness1.Type, _ dropK: DropK.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == K, DropK.Value == K {
-            var decided: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<(K, K), RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.TuplePartialEq<RydshiftMirror.EqPartialEq<Witness1.Bound2>, RydshiftMirror.EqPartialEq<Witness1.Bound2>>>>>.eq(left, right, at: RydshiftMirror.Location(file: "fixtures/src/copy_shapes.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            var decided: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<(K, K), RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.TuplePartialEq<RydshiftMirror.EqPartialEq<Witness1.Bound2>, RydshiftMirror.EqPartialEq<Witness1.Bound2>>>>>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
             if decided {
                 decided = (try Witness1.code(left.0)) == (try Witness1.code(right.0))
             }

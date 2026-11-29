@@ -46,7 +46,7 @@ extension crate {
                 block: while let value_1: Swift.Int32 = try value.next() {
                     do {
                         let value_2 = value_1
-                        sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_2, at: RydshiftMirror.Location(file: "fixtures/src/into_iter_refs.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/into_iter_refs.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
             }
@@ -58,7 +58,7 @@ extension crate {
             block: while let value_1: RydshiftMirror.MutRef<Swift.Int32> = try value.next() {
                 do {
                     let value_2 = value_1
-                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/into_iter_refs.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/into_iter_refs.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             return

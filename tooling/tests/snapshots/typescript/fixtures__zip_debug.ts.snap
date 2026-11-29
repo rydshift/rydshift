@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, IntegerCrossing, RustString, Fmt, print, Vec, some, Option, deref, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, ArrayIter, ZipIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/zip_debug.rs", 20, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/zip_debug.rs", 20, 9);
 type Steps = {
 	next: number;
 	end: number;

@@ -67,12 +67,12 @@ extension crate {
                 try window.pushBack(value)
                 do {
                     let value_1 = value
-                    sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_1, at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 if window.len > width {
                     do {
                         let value_2 = try window.popFront().unwrapOrDefault(RydshiftMirror.Integer<Swift.Int32>.Default.self)
-                        sum = try RydshiftMirror.Integer<Swift.Int32>.sub(sum, value_2, at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (55 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        sum = try RydshiftMirror.Integer<Swift.Int32>.sub(sum, value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (55 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 }
                 if window.len == width {
@@ -131,11 +131,11 @@ extension crate {
                         let list_index_1: Swift.UInt = value_3!._0.1
                         let value_index: Swift.UInt = value_3!._0.2
                         try merged.push(value_4)
-                        let next_index: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(value_index, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (79 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                        let next_index: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(value_index, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (79 as Swift.UInt32), column: (26 as Swift.UInt32)))
                         block_6: do {
                             block_7: do {
                                 let value_5 = lists
-                                let value_6: Swift.Optional<Swift.Int32> = RydshiftMirror.Slices<Swift.Int32>.get((try RydshiftMirror.Slices<RydshiftMirror.Vec<Swift.Int32>>.element(value_5, list_index_1, at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (80 as Swift.UInt32), column: (30 as Swift.UInt32)))).elements[...], next_index)
+                                let value_6: Swift.Optional<Swift.Int32> = RydshiftMirror.Slices<Swift.Int32>.get((try RydshiftMirror.Slices<RydshiftMirror.Vec<Swift.Int32>>.element(value_5, list_index_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (80 as Swift.UInt32), column: (30 as Swift.UInt32)))).elements[...], next_index)
                                 if !(value_6 != nil) {
                                     break block_7
                                 }
@@ -158,8 +158,8 @@ extension crate {
             block: for item: (Swift.Int32, Swift.Int32) in directions {
                 let row_delta: Swift.Int32 = item.0
                 let column_delta: Swift.Int32 = item.1
-                let next_row: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(Swift.Int32(truncatingIfNeeded: row), row_delta, at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (91 as Swift.UInt32), column: (24 as Swift.UInt32)))
-                let next_column: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(Swift.Int32(truncatingIfNeeded: column), column_delta, at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (92 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                let next_row: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(Swift.Int32(truncatingIfNeeded: row), row_delta, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (91 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                let next_column: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(Swift.Int32(truncatingIfNeeded: column), column_delta, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (92 as Swift.UInt32), column: (27 as Swift.UInt32)))
                 block_1: do {
                     block_2: do {
                         if !((next_row >= (0 as Swift.Int32)) && (next_column >= (0 as Swift.Int32))) {
@@ -413,7 +413,7 @@ extension crate {
             block: for word: RydshiftMirror.Str in [RydshiftMirror.Str("pear"), RydshiftMirror.Str("apple"), RydshiftMirror.Str("pear"), RydshiftMirror.Str("plum"), RydshiftMirror.Str("apple"), RydshiftMirror.Str("pear")] {
                 let called_closure_23: (RydshiftMirror.MutRef<Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (count: RydshiftMirror.MutRef<Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
                     let value_42 = count
-                    value_42.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_42.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (180 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                    value_42.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_42.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (180 as Swift.UInt32), column: (33 as Swift.UInt32)))
                     return
                 }
                 let called_closure_24: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -444,7 +444,7 @@ extension crate {
             }
             let numbers: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(7 as Swift.Int32), (2 as Swift.Int32), (2 as Swift.Int32), (9 as Swift.Int32), (4 as Swift.Int32), (4 as Swift.Int32), (1 as Swift.Int32), (8 as Swift.Int32), (6 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             let called_closure_27: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_47: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return (try RydshiftMirror.Integer<Swift.Int32>.rem(value_47, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (194 as Swift.UInt32), column: (28 as Swift.UInt32)))) == (0 as Swift.Int32)
+                return (try RydshiftMirror.Integer<Swift.Int32>.rem(value_47, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (194 as Swift.UInt32), column: (28 as Swift.UInt32)))) == (0 as Swift.Int32)
             }
             try numbers.retain(called_closure_27)
             let called_closure_28: (Swift.Int32, Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left_1: Swift.Int32, right_1: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
@@ -468,7 +468,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_49)
             }
             let drained: RydshiftMirror.Vec<Swift.Int32> = try (try numbers.drain(RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (3 as Swift.UInt)))).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
-            let tail: RydshiftMirror.Vec<Swift.Int32> = try numbers.splitOff((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (200 as Swift.UInt32), column: (24 as Swift.UInt32)))
+            let tail: RydshiftMirror.Vec<Swift.Int32> = try numbers.splitOff((1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (200 as Swift.UInt32), column: (24 as Swift.UInt32)))
             do {
                 var value_51: RydshiftMirror.Arguments
                 let args_32: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = (drained, numbers, tail)
@@ -505,7 +505,7 @@ extension crate {
             }
             do {
                 var value_59: RydshiftMirror.Arguments
-                let temporary_11: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = try (try RydshiftMirror.Slices<Swift.Int32>.chunks(sequence.elements[...], (4 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (206 as Swift.UInt32), column: (38 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                let temporary_11: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = try (try RydshiftMirror.Slices<Swift.Int32>.chunks(sequence.elements[...], (4 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (206 as Swift.UInt32), column: (38 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_36: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>>> = RydshiftMirror.Tuple1(temporary_11)
                 let value_60: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = args_36._0
                 let called_closure_35: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_27: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -517,7 +517,7 @@ extension crate {
             }
             do {
                 var value_61: RydshiftMirror.Arguments
-                let temporary_12: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = try (try RydshiftMirror.Slices<Swift.Int32>.windows(sequence.elements[...], (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_collections.rs", line: (209 as Swift.UInt32), column: (18 as Swift.UInt32)))).take((4 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                let temporary_12: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = try (try RydshiftMirror.Slices<Swift.Int32>.windows(sequence.elements[...], (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_collections.rs", line: (209 as Swift.UInt32), column: (18 as Swift.UInt32)))).take((4 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_38: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>>> = RydshiftMirror.Tuple1(temporary_12)
                 let value_62: RydshiftMirror.Vec<Swift.ArraySlice<Swift.Int32>> = args_38._0
                 let called_closure_36: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_28: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

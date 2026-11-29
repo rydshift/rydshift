@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, RangeFrom, ref, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/reference_rebinding.rs", 14, 17);
-const panicSite1 = Location.at("fixtures/src/reference_rebinding.rs", 15, 20);
-const panicSite2 = Location.at("fixtures/src/reference_rebinding.rs", 21, 5);
-const panicSite3 = Location.at("fixtures/src/reference_rebinding.rs", 22, 25);
-const panicSite4 = Location.at("fixtures/src/reference_rebinding.rs", 32, 33);
-const panicSite5 = Location.at("fixtures/src/reference_rebinding.rs", 34, 15);
+const panicSite0 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 14, 17);
+const panicSite1 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 15, 20);
+const panicSite2 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 21, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 22, 25);
+const panicSite4 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 32, 33);
+const panicSite5 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 34, 15);
 type Node = {
 	value: number;
 };

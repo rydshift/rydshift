@@ -33,7 +33,7 @@ extension crate {
                     }
                     let value = RydshiftMirror.SteppedOwning<Witness2>(items, called_closure_0).dropping(called_closure_1)
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                        return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (17 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                        return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (17 as Swift.UInt32), column: (21 as Swift.UInt32)))
                     }
                     let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value.drop()
@@ -73,7 +73,7 @@ extension crate {
                     }
                     let value = RydshiftMirror.SteppedOwning<Witness2>(items, called_closure_0).dropping(called_closure_1)
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                        return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (23 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                        return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (23 as Swift.UInt32), column: (21 as Swift.UInt32)))
                     }
                     let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value.drop()
@@ -257,7 +257,7 @@ extension crate {
                         }
                         return result
                     } else {
-                        let result_1: Swift.Optional<T> = Swift.Optional<T>.`some`(try this._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (49 as Swift.UInt32), column: (25 as Swift.UInt32))))
+                        let result_1: Swift.Optional<T> = Swift.Optional<T>.`some`(try this._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (49 as Swift.UInt32), column: (25 as Swift.UInt32))))
                         if RydshiftMirror.Live.holds(live_this) {
                             live_this = false
                             try crate.associated_walked_bounds.Drip<T>._drop(this, DropT.self)
@@ -643,7 +643,7 @@ extension crate {
                     }
                     let value_5 = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(part), called_closure_1).dropping(called_closure_2)
                     let called_closure_3: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                        return try value_5.count(at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (96 as Swift.UInt32), column: (61 as Swift.UInt32)))
+                        return try value_5.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (96 as Swift.UInt32), column: (61 as Swift.UInt32)))
                     }
                     let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value_5.drop()
@@ -685,7 +685,7 @@ extension crate {
                     if Witness1.IntoIterBound0.owns(.skip) {
                         live_part = false
                         let operand_3: Swift.Optional<Witness1.IntoIter> = .`some`(try Witness1.intoIter(part))
-                        provided = try Witness1.IntoIterBound0.skip(operand_3!, (1 as Swift.UInt), RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (103 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                        provided = try Witness1.IntoIterBound0.skip(operand_3!, (1 as Swift.UInt), RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (103 as Swift.UInt32), column: (26 as Swift.UInt32)))
                     } else {
                         live_part = false
                         let operand_1: Swift.Optional<Witness1.IntoIter> = .`some`(try Witness1.intoIter(part))
@@ -746,15 +746,15 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     let provided: crate.associated_walked_bounds.Tally
                     if Witness1.IntoIterBound0.owns(.sum) {
-                        provided = try Witness1.IntoIterBound0.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness3.self, RydshiftMirror.NoGlue<crate.associated_walked_bounds.Tally>.self, RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (118 as Swift.UInt32), column: (54 as Swift.UInt32)))
+                        provided = try Witness1.IntoIterBound0.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness3.self, RydshiftMirror.NoGlue<crate.associated_walked_bounds.Tally>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (118 as Swift.UInt32), column: (54 as Swift.UInt32)))
                     } else {
-                        provided = try Witness3.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness1.IntoIterBound0.self)
+                        provided = try Witness3.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness1.IntoIterBound0.self)
                     }
                     let summed: crate.associated_walked_bounds.Tally = provided
                     let provided_1: crate.associated_walked_bounds.Tally
                     if Witness1.IntoIterBound0.owns(.product) {
                         live_part = false
-                        provided_1 = try Witness1.IntoIterBound0.product(try Witness1.intoIter(part), Witness4.self, RydshiftMirror.NoGlue<crate.associated_walked_bounds.Tally>.self, RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (119 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                        provided_1 = try Witness1.IntoIterBound0.product(try Witness1.intoIter(part), Witness4.self, RydshiftMirror.NoGlue<crate.associated_walked_bounds.Tally>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (119 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     } else {
                         live_part = false
                         provided_1 = try Witness4.product(try Witness1.intoIter(part), Witness1.IntoIterBound0.self)
@@ -820,7 +820,7 @@ extension crate {
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                     value = try RydshiftMirror.RustString.format(value_1)
                     let shown: RydshiftMirror.RustString = value
-                    var stepping: P = try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (134 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                    var stepping: P = try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (134 as Swift.UInt32), column: (33 as Swift.UInt32)))
                     var live_stepping: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let called_closure_1: () -> P = { () -> P in
@@ -841,9 +841,9 @@ extension crate {
                             let called_closure_5: (Witness1.Item) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1.Item) throws(RydshiftMirror.Panic) -> () in
                                 try DropItem1.drop(dropped)
                             }
-                            let value_3 = RydshiftMirror.SteppedOwning<Witness1>(try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (136 as Swift.UInt32), column: (28 as Swift.UInt32))), called_closure_4).dropping(called_closure_5)
+                            let value_3 = RydshiftMirror.SteppedOwning<Witness1>(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (136 as Swift.UInt32), column: (28 as Swift.UInt32))), called_closure_4).dropping(called_closure_5)
                             let called_closure_6: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                                return try value_3.count(at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (136 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                                return try value_3.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (136 as Swift.UInt32), column: (36 as Swift.UInt32)))
                             }
                             let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 try value_3.drop()
@@ -863,7 +863,7 @@ extension crate {
                                 }
                                 let value_6 = RydshiftMirror.SteppedOwning<Witness1>(part, called_closure_8).dropping(called_closure_9)
                                 let called_closure_10: () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> in
-                                    return try value_6.last(at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (139 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                                    return try value_6.last(at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (139 as Swift.UInt32), column: (18 as Swift.UInt32)))
                                 }
                                 let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     try value_6.drop()
@@ -1563,7 +1563,7 @@ extension crate {
             public typealias Bound1 = crate.associated_walked_bounds.impl7<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_walked_bounds.Holder<V>, _ mark: Swift.UInt8) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_walked_bounds.rs", line: (174 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_walked_bounds.rs", line: (174 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 return (operand!, mark)
             }
 
@@ -2160,7 +2160,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8107896345501741274, high: 3764448416891344346)
+                return RydshiftMirror.TypeId(low: 15411417591505876477, high: 8086417843921628293)
             }
         }
 

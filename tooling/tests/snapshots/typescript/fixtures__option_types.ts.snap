@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, some, unwrapSome, panicLiteral, Option, Tuple, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/option_types.rs", 64, 24);
+const panicSite0 = Location.at("tooling/fixtures/src/option_types.rs", 64, 24);
 export function testBasicIfLetSome(maybeNumber: Option<number>): RustString {
 	let value!: number;
 	if (true && maybeNumber !== null && (value = maybeNumber, true)) {

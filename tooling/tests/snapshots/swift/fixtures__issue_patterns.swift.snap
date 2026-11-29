@@ -287,7 +287,7 @@ extension crate {
                         let value_1: Swift.Int32 = value!
                         do {
                             let value_2 = value_1
-                            total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                         try popped.push(value_1)
                         break block_1
@@ -306,7 +306,7 @@ extension crate {
                         break block_1
                     }
                     let radius: Swift.Int32 = value._Circle_0
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.mul(radius, radius, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (34 as Swift.UInt32), column: (34 as Swift.UInt32))), (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (34 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.mul(radius, radius, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (34 as Swift.UInt32), column: (34 as Swift.UInt32))), (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (34 as Swift.UInt32), column: (34 as Swift.UInt32)))
                 }
                 block_2: do {
                     if !(value._variant == (1 as Swift.Int)) {
@@ -314,7 +314,7 @@ extension crate {
                     }
                     let width: Swift.Int32 = value._Rectangle_width
                     let height: Swift.Int32 = value._Rectangle_height
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(width, height, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (35 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(width, height, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (35 as Swift.UInt32), column: (47 as Swift.UInt32)))
                 }
                 block_3: do {
                     if !(value._variant == (2 as Swift.Int)) {
@@ -491,7 +491,7 @@ extension crate {
                 do {
                     var value_32: RydshiftMirror.Arguments
                     let called_closure_14: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (number: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return try RydshiftMirror.Integer<Swift.Int32>.mul(number, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (77 as Swift.UInt32), column: (61 as Swift.UInt32)))
+                        return try RydshiftMirror.Integer<Swift.Int32>.mul(number, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (77 as Swift.UInt32), column: (61 as Swift.UInt32)))
                     }
                     let args_20: (Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>) = (try value_31.map(called_closure_14), value_31)
                     let value_33: Swift.Optional<Swift.Int32> = args_20.1
@@ -511,7 +511,7 @@ extension crate {
                     var value_36: RydshiftMirror.Arguments
                     let called_closure_17: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> = { (number_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
                         if number_1 > (0 as Swift.Int32) {
-                            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.add(number_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (80 as Swift.UInt32), column: (58 as Swift.UInt32))))
+                            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.add(number_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (80 as Swift.UInt32), column: (58 as Swift.UInt32))))
                         } else {
                             return Swift.Optional<Swift.Int32>.none
                         }
@@ -533,7 +533,7 @@ extension crate {
                 do {
                     var value_40: RydshiftMirror.Arguments
                     let called_closure_20: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (number_2: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                        return (try RydshiftMirror.Integer<Swift.Int32>.rem(number_2, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (84 as Swift.UInt32), column: (35 as Swift.UInt32)))) == (0 as Swift.Int32)
+                        return (try RydshiftMirror.Integer<Swift.Int32>.rem(number_2, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (84 as Swift.UInt32), column: (35 as Swift.UInt32)))) == (0 as Swift.Int32)
                     }
                     let args_24: (Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>) = (try value_31.filter(called_closure_20), value_31)
                     let value_41: Swift.Optional<Swift.Int32> = args_24.1
@@ -611,7 +611,7 @@ extension crate {
                     let called_closure_31: (RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (text: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                         return try text.str.toUppercase()
                     }
-                    let temporary_3: Swift.Optional<RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (99 as Swift.UInt32), column: (19 as Swift.UInt32)))).map(called_closure_31)
+                    let temporary_3: Swift.Optional<RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (99 as Swift.UInt32), column: (19 as Swift.UInt32)))).map(called_closure_31)
                     let args_32: (Swift.Optional<RydshiftMirror.RustString>, Swift.Optional<RydshiftMirror.RustString>) = (temporary_3, value_56)
                     let value_58: Swift.Optional<RydshiftMirror.RustString> = args_32.1
                     let called_closure_32: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_26: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -634,7 +634,7 @@ extension crate {
                         }
                         return try text_1.str.stripPrefix(("r" as Swift.Unicode.Scalar)).map(called_closure_0)
                     }
-                    let temporary_4: Swift.Optional<RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (104 as Swift.UInt32), column: (18 as Swift.UInt32)))).andThen(called_closure_34)
+                    let temporary_4: Swift.Optional<RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (104 as Swift.UInt32), column: (18 as Swift.UInt32)))).andThen(called_closure_34)
                     let args_34: (Swift.Optional<RydshiftMirror.RustString>, Swift.Optional<RydshiftMirror.RustString>) = (temporary_4, value_56)
                     let value_62: Swift.Optional<RydshiftMirror.RustString> = args_34.1
                     let called_closure_35: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_28: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -654,7 +654,7 @@ extension crate {
                     let called_closure_37: (RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.Bool = { (text_2: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         return text_2.len == (4 as Swift.UInt)
                     }
-                    let temporary_5: Swift.Optional<RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (109 as Swift.UInt32), column: (19 as Swift.UInt32)))).filter(called_closure_37)
+                    let temporary_5: Swift.Optional<RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (109 as Swift.UInt32), column: (19 as Swift.UInt32)))).filter(called_closure_37)
                     let args_36: (Swift.Optional<RydshiftMirror.RustString>, Swift.Optional<RydshiftMirror.RustString>) = (temporary_5, value_56)
                     let value_66: Swift.Optional<RydshiftMirror.RustString> = args_36.1
                     let called_closure_38: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_30: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -674,7 +674,7 @@ extension crate {
                     let called_closure_40: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                         return RydshiftMirror.RustString(RydshiftMirror.Str("fallback"))
                     }
-                    let temporary_6: RydshiftMirror.RustString = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (114 as Swift.UInt32), column: (18 as Swift.UInt32)))).unwrapOrElse(called_closure_40)
+                    let temporary_6: RydshiftMirror.RustString = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (114 as Swift.UInt32), column: (18 as Swift.UInt32)))).unwrapOrElse(called_closure_40)
                     let args_38: (RydshiftMirror.RustString, Swift.Optional<RydshiftMirror.RustString>) = (temporary_6, value_56)
                     let value_70: Swift.Optional<RydshiftMirror.RustString> = args_38.1
                     let called_closure_41: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_32: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -694,7 +694,7 @@ extension crate {
                     let called_closure_43: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                         return RydshiftMirror.RustString(RydshiftMirror.Str("missing string"))
                     }
-                    let temporary_7: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (119 as Swift.UInt32), column: (19 as Swift.UInt32)))).okOrElse(called_closure_43)
+                    let temporary_7: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString> = try (try RydshiftMirror.Option<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(value_56, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (119 as Swift.UInt32), column: (19 as Swift.UInt32)))).okOrElse(called_closure_43)
                     let args_40: (RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString>, Swift.Optional<RydshiftMirror.RustString>) = (temporary_7, value_56)
                     let value_74: Swift.Optional<RydshiftMirror.RustString> = args_40.1
                     let called_closure_44: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_34: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -732,7 +732,7 @@ extension crate {
                     let called_closure_48: (RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.UInt = { (items: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.UInt in
                         return items.len
                     }
-                    let args_44: (Swift.Optional<Swift.UInt>, Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>) = (try (try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(value_81, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (126 as Swift.UInt32), column: (19 as Swift.UInt32)))).map(called_closure_48), value_81)
+                    let args_44: (Swift.Optional<Swift.UInt>, Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>) = (try (try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(value_81, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (126 as Swift.UInt32), column: (19 as Swift.UInt32)))).map(called_closure_48), value_81)
                     let value_83: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = args_44.1
                     let called_closure_49: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_38: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Debug<RydshiftMirror.Vec<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.fmt(value_83, formatter_38)
@@ -751,7 +751,7 @@ extension crate {
                     let called_closure_51: (RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> = { (items_1: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
                         return items_1.elements[...].first
                     }
-                    let args_46: (Swift.Optional<Swift.Int32>, Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>) = (try (try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(value_81, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (130 as Swift.UInt32), column: (19 as Swift.UInt32)))).andThen(called_closure_51), value_81)
+                    let args_46: (Swift.Optional<Swift.Int32>, Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>) = (try (try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(value_81, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (130 as Swift.UInt32), column: (19 as Swift.UInt32)))).andThen(called_closure_51), value_81)
                     let value_87: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = args_46.1
                     let called_closure_52: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_40: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Debug<RydshiftMirror.Vec<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>>.fmt(value_87, formatter_40)
@@ -770,7 +770,7 @@ extension crate {
                     let called_closure_54: (RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (items_2: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         return !items_2.isEmpty
                     }
-                    let temporary_8: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = try (try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(value_81, at: RydshiftMirror.Location(file: "fixtures/src/issue_patterns.rs", line: (134 as Swift.UInt32), column: (19 as Swift.UInt32)))).filter(called_closure_54)
+                    let temporary_8: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = try (try RydshiftMirror.Option<RydshiftMirror.Vec<Swift.Int32>>.Clone<RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>>.clone(value_81, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_patterns.rs", line: (134 as Swift.UInt32), column: (19 as Swift.UInt32)))).filter(called_closure_54)
                     let args_48: (Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>, Swift.Optional<RydshiftMirror.Vec<Swift.Int32>>) = (temporary_8, value_81)
                     let value_91: Swift.Optional<RydshiftMirror.Vec<Swift.Int32>> = args_48.1
                     let called_closure_55: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_42: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

@@ -4,16 +4,16 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, RustString, Fmt, Closure, print, Vec, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Formatter, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_bounds.rs", 9, 9);
-const panicSite1 = Location.at("fixtures/src/trait_bounds.rs", 16, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/trait_bounds.rs", 9, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/trait_bounds.rs", 16, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite2 = Location.at("fixtures/src/trait_bounds.rs", 20, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/trait_bounds.rs", 20, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite3 = Location.at("fixtures/src/trait_bounds.rs", 20, 14);
-const panicSite4 = Location.at("fixtures/src/trait_bounds.rs", 25, 34);
-const panicSite5 = Location.at("fixtures/src/trait_bounds.rs", 30, 13);
-const panicSite6 = Location.at("fixtures/src/trait_bounds.rs", 36, 9);
-const panicSite7 = Location.at("fixtures/src/trait_bounds.rs", 42, 13);
+const panicSite3 = Location.at("tooling/fixtures/src/trait_bounds.rs", 20, 14);
+const panicSite4 = Location.at("tooling/fixtures/src/trait_bounds.rs", 25, 34);
+const panicSite5 = Location.at("tooling/fixtures/src/trait_bounds.rs", 30, 13);
+const panicSite6 = Location.at("tooling/fixtures/src/trait_bounds.rs", 36, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/trait_bounds.rs", 42, 13);
 const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 export function addThree<
 	Self,

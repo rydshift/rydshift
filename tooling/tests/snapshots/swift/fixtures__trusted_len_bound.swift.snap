@@ -17,7 +17,7 @@ extension crate {
                 }
                 let value = RydshiftMirror.SteppedOwning<Witness1>(items, called_closure_0).dropping(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/trusted_len_bound.rs", line: (11 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/trusted_len_bound.rs", line: (11 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()

@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, IntegerCrossing, RustString, Fmt, print, Island, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, SortLayout, MapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/binder_bounds.rs", 19, 14);
-const panicSite1 = Location.at("fixtures/src/binder_bounds.rs", 19, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/binder_bounds.rs", 19, 14);
+const panicSite1 = Location.at("tooling/fixtures/src/binder_bounds.rs", 19, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite2 = Location.at("fixtures/src/binder_bounds.rs", 26, 9);
-const panicSite3 = Location.at("fixtures/src/binder_bounds.rs", 55, 17);
-const panicSite4 = Location.at("fixtures/src/binder_bounds.rs", 55, 33);
-const panicSite5 = Location.at("fixtures/src/binder_bounds.rs", 64, 27);
-const panicSite6 = Location.at("fixtures/src/binder_bounds.rs", 87, 12);
+const panicSite2 = Location.at("tooling/fixtures/src/binder_bounds.rs", 26, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/binder_bounds.rs", 55, 17);
+const panicSite4 = Location.at("tooling/fixtures/src/binder_bounds.rs", 55, 33);
+const panicSite5 = Location.at("tooling/fixtures/src/binder_bounds.rs", 64, 27);
+const panicSite6 = Location.at("tooling/fixtures/src/binder_bounds.rs", 87, 12);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -844,35 +844,6 @@ export const impl3 = {
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
 	}["call"]];
-})(void 0 as never, 3, impl0, {
-	size: 1,
-	align: 1,
-	copy: true,
-	freeze: true,
-	name: "u8",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-(function<
-	T,
-	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:30488:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
-		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
-	}["call"]];
 })(void 0 as never, 1, impl0, {
 	size: 1,
 	align: 1,
@@ -903,6 +874,35 @@ export const impl3 = {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
 	}["call"]];
 })(void 0 as never, 2, impl0, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	T,
+	Associated0 = unknown
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:30488:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 3, impl0, {
 	size: 1,
 	align: 1,
 	copy: true,

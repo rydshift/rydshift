@@ -54,7 +54,7 @@ extension crate {
             }
             let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_drops.Noisy>> = .`some`((try crate.iterator_drops.noisy(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (5 as Swift.Int32)))).intoIter(.sequential).dropping(called_closure_0))
             let called_closure_1: (crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (item: crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return (try RydshiftMirror.Integer<Swift.Int32>.rem(item._0, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_drops.rs", line: (18 as Swift.UInt32), column: (24 as Swift.UInt32)))) == (0 as Swift.Int32)
+                return (try RydshiftMirror.Integer<Swift.Int32>.rem(item._0, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_drops.rs", line: (18 as Swift.UInt32), column: (24 as Swift.UInt32)))) == (0 as Swift.Int32)
             }
             let called_closure_2: (crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_drops.Noisy._drop(dropped)
@@ -279,7 +279,7 @@ extension crate {
                                     let value_19 = operand_5!
                                     let called_closure_29: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_drops.Noisy> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_drops.Noisy> in
                                         let called_closure_0: (crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (item_5: crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                                            return try RydshiftMirror.Integer<Swift.Int32>.rem(item_5._0, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_drops.rs", line: (48 as Swift.UInt32), column: (63 as Swift.UInt32)))
+                                            return try RydshiftMirror.Integer<Swift.Int32>.rem(item_5._0, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_drops.rs", line: (48 as Swift.UInt32), column: (63 as Swift.UInt32)))
                                         }
                                         return try value_19.maxByKey(called_closure_0, RydshiftMirror.Integer<Swift.Int32>.Ord.self)
                                     }
@@ -354,7 +354,7 @@ extension crate {
                                             let called_closure_40: (crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.iterator_drops.Noisy = { (item_8: crate.iterator_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.iterator_drops.Noisy in
                                                 var live_item_8: Swift.Bool = true
                                                 do throws(RydshiftMirror.Panic) {
-                                                    let result: crate.iterator_drops.Noisy = crate.iterator_drops.Noisy(try RydshiftMirror.Integer<Swift.Int32>.add(item_8._0, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_drops.rs", line: (58 as Swift.UInt32), column: (67 as Swift.UInt32))))
+                                                    let result: crate.iterator_drops.Noisy = crate.iterator_drops.Noisy(try RydshiftMirror.Integer<Swift.Int32>.add(item_8._0, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_drops.rs", line: (58 as Swift.UInt32), column: (67 as Swift.UInt32))))
                                                     if RydshiftMirror.Live.holds(live_item_8) {
                                                         live_item_8 = false
                                                         try crate.iterator_drops.Noisy._drop(item_8)
@@ -474,7 +474,7 @@ extension crate {
                                                             var live_shared: Swift.Bool = true
                                                             do throws(RydshiftMirror.Panic) {
                                                                 let called_closure_53: (Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Rc<Swift.Int32> = { (ignored: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Rc<Swift.Int32> in
-                                                                    return try RydshiftMirror.Rc<Swift.Int32>.Clone.clone(shared, at: RydshiftMirror.Location(file: "fixtures/src/iterator_drops.rs", line: (80 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                                                                    return try RydshiftMirror.Rc<Swift.Int32>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_drops.rs", line: (80 as Swift.UInt32), column: (47 as Swift.UInt32)))
                                                                 }
                                                                 let called_closure_54: (RydshiftMirror.Rc<Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Rc<Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
                                                                     try dropped.release()

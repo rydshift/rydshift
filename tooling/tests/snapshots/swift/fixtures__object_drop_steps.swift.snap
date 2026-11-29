@@ -789,13 +789,13 @@ extension crate {
             }
             let lent: RydshiftMirror.MutRef<RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
             do {
-                let value_3 = try RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>.IndexMut.indexMut(lent, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/object_drop_steps.rs", line: (53 as Swift.UInt32), column: (11 as Swift.UInt32)))
-                value_3.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_3.value, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/object_drop_steps.rs", line: (53 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_3 = try RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>.IndexMut.indexMut(lent, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_drop_steps.rs", line: (53 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                value_3.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_3.value, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_drop_steps.rs", line: (53 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             let shared: RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8> = lent.value.upcastIndex()
             do {
                 var value_4: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(shared, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/object_drop_steps.rs", line: (55 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(shared, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_drop_steps.rs", line: (55 as Swift.UInt32), column: (27 as Swift.UInt32))))
                 let value_5: Swift.UInt8 = args._0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_5, formatter)
@@ -964,7 +964,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12769715918069117193, high: 12951542263636891599)
+                return RydshiftMirror.TypeId(low: 9728500805942487792, high: 13692669736452347604)
             }
         }
 

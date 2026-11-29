@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, Dyn, print, Vec, some, unwinding, Option, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ErasedIteratorRecord, Ref, ArrayIter, MapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/forwarded_iterator_witnesses.rs", 13, 13);
-const panicSite1 = Location.at("fixtures/src/forwarded_iterator_witnesses.rs", 22, 9);
-const panicSite2 = Location.at("fixtures/src/forwarded_iterator_witnesses.rs", 28, 14);
-const panicSite3 = Location.at("fixtures/src/forwarded_iterator_witnesses.rs", 32, 34);
-const panicSite4 = Location.at("fixtures/src/forwarded_iterator_witnesses.rs", 48, 81);
+const panicSite0 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 13, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 22, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 28, 14);
+const panicSite3 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 32, 34);
+const panicSite4 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 48, 81);
 type Countdown = {
 	0: number;
 };

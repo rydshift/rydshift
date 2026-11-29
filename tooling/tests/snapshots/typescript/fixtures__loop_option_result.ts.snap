@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, RustString, Fmt, print, some, ok, err, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/loop_option_result.rs", 17, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/loop_option_result.rs", 17, 9);
 export function main(): undefined {
 	loop: for (const item of Result.intoIter(ok(3))) {
 		const value: number = item;

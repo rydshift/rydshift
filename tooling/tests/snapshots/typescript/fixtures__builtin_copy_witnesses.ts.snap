@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Fmt, Closure, print, Island, panicArguments, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/builtin_copy_witnesses.rs", 10, 33);
-const panicSite1 = Location.at("fixtures/src/builtin_copy_witnesses.rs", 13, 43);
-const panicSite2 = Location.at("fixtures/src/builtin_copy_witnesses.rs", 24, 23);
+const panicSite0 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 10, 33);
+const panicSite1 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 13, 43);
+const panicSite2 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 24, 23);
 function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {

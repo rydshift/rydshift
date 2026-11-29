@@ -10,7 +10,7 @@ extension crate.issue_module_cycles {
         })
 
         nonisolated(unsafe) public static var DOUBLED: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-            return try RydshiftMirror.Integer<Swift.UInt32>.mul(crate.issue_module_cycles.second.OFFSET, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/issue_module_cycles.rs", line: (6 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(crate.issue_module_cycles.second.OFFSET, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_module_cycles.rs", line: (6 as Swift.UInt32), column: (30 as Swift.UInt32)))
         })
 
         public static func describe() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {

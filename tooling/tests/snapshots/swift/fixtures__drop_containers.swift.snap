@@ -288,7 +288,7 @@ extension crate {
                                                 var temporary: Swift.Optional<RydshiftMirror.Ref<crate.drop_containers.Noisy>> = nil
                                                 do throws(RydshiftMirror.Panic) {
                                                     var value_20: RydshiftMirror.Arguments
-                                                    temporary = .`some`(try cell.borrow(at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (56 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                                                    temporary = .`some`(try cell.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_containers.rs", line: (56 as Swift.UInt32), column: (30 as Swift.UInt32))))
                                                     let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary!.value._0)
                                                     let value_21: RydshiftMirror.Str = args_12._0
                                                     let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -483,7 +483,7 @@ extension crate {
                     try RydshiftMirror.Io.print(value)
                 }
                 do {
-                    let second: RydshiftMirror.Rc<crate.drop_containers.Noisy> = try RydshiftMirror.Rc<crate.drop_containers.Noisy>.Clone.clone(shared, at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (63 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                    let second: RydshiftMirror.Rc<crate.drop_containers.Noisy> = try RydshiftMirror.Rc<crate.drop_containers.Noisy>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_containers.rs", line: (63 as Swift.UInt32), column: (22 as Swift.UInt32)))
                     do throws(RydshiftMirror.Panic) {
                         do {
                             var value_2: RydshiftMirror.Arguments
@@ -666,7 +666,7 @@ extension crate {
                     var temporary_1: Swift.Optional<Swift.Optional<RydshiftMirror.Rc<crate.drop_containers.Node>>> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_1: RydshiftMirror.Arguments
-                        temporary = .`some`(try leaf.value.parent.borrow(at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (83 as Swift.UInt32), column: (44 as Swift.UInt32))))
+                        temporary = .`some`(try leaf.value.parent.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_containers.rs", line: (83 as Swift.UInt32), column: (44 as Swift.UInt32))))
                         temporary_1 = .`some`(RydshiftMirror.Weak<crate.drop_containers.Node>.upgrade(temporary!.value))
                         let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_1!.isNone)
                         let value_2: Swift.Bool = args._0
@@ -724,7 +724,7 @@ extension crate {
                 var operand_6: Swift.Optional<RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.drop_containers.Node>>> = .`some`(RydshiftMirror.RefCell<RydshiftMirror.Weak<crate.drop_containers.Node>>(RydshiftMirror.Weak<crate.drop_containers.Node>()))
                 var value_4: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>
                 do throws(RydshiftMirror.Panic) {
-                    value_4 = RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>(elements: [try RydshiftMirror.Rc<crate.drop_containers.Node>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (87 as Swift.UInt32), column: (37 as Swift.UInt32)))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
+                    value_4 = RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>(RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>(elements: [try RydshiftMirror.Rc<crate.drop_containers.Node>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_containers.rs", line: (87 as Swift.UInt32), column: (37 as Swift.UInt32)))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
                 } catch let panic_1 {
                     let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped_2) = operand_6 {
@@ -744,7 +744,7 @@ extension crate {
                             let value_5: RydshiftMirror.Weak<crate.drop_containers.Node> = RydshiftMirror.Rc<crate.drop_containers.Node>.downgrade(branch)
                             var held: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                temporary_2 = .`some`(try leaf.value.parent.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (89 as Swift.UInt32), column: (18 as Swift.UInt32))))
+                                temporary_2 = .`some`(try leaf.value.parent.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_containers.rs", line: (89 as Swift.UInt32), column: (18 as Swift.UInt32))))
                                 let called_closure_5: () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.drop_containers.Node>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.drop_containers.Node>> in
                                     return temporary_2!
                                 }
@@ -783,7 +783,7 @@ extension crate {
                         var temporary_3: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Weak<crate.drop_containers.Node>>> = nil
                         do throws(RydshiftMirror.Panic) {
                             var value_7: RydshiftMirror.Arguments
-                            temporary_3 = .`some`(try leaf.value.parent.borrow(at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (92 as Swift.UInt32), column: (21 as Swift.UInt32))))
+                            temporary_3 = .`some`(try leaf.value.parent.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_containers.rs", line: (92 as Swift.UInt32), column: (21 as Swift.UInt32))))
                             let operand_12: Swift.Optional<Swift.Optional<RydshiftMirror.Rc<crate.drop_containers.Node>>> = .`some`(RydshiftMirror.Weak<crate.drop_containers.Node>.upgrade(temporary_3!.value))
                             let called_closure_9: (RydshiftMirror.Rc<crate.drop_containers.Node>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { (parent: RydshiftMirror.Rc<crate.drop_containers.Node>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
                                 var live_parent: Swift.Bool = true
@@ -863,7 +863,7 @@ extension crate {
                         var temporary_4: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.drop_containers.Node>>>> = nil
                         do throws(RydshiftMirror.Panic) {
                             var value_17: RydshiftMirror.Arguments
-                            temporary_4 = .`some`(try branch.value.children.borrow(at: RydshiftMirror.Location(file: "fixtures/src/drop_containers.rs", line: (101 as Swift.UInt32), column: (45 as Swift.UInt32))))
+                            temporary_4 = .`some`(try branch.value.children.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_containers.rs", line: (101 as Swift.UInt32), column: (45 as Swift.UInt32))))
                             let args_6: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(temporary_4!.value.len)
                             let value_18: Swift.UInt = args_6._0
                             let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

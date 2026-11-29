@@ -9,7 +9,7 @@ extension crate {
             let below: Swift.UInt = (9007199254740990 as Swift.UInt)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.Optional<Swift.UInt>, Swift.Optional<Swift.UInt>, Swift.UInt) = (RydshiftMirror.Integer<Swift.UInt>.checkedAdd(below, (1 as Swift.UInt)), RydshiftMirror.Integer<Swift.UInt>.checkedSub(below, try RydshiftMirror.Integer<Swift.UInt>.add(below, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/usize_limits.rs", line: (10 as Swift.UInt32), column: (27 as Swift.UInt32)))), below)
+                let args: (Swift.Optional<Swift.UInt>, Swift.Optional<Swift.UInt>, Swift.UInt) = (RydshiftMirror.Integer<Swift.UInt>.checkedAdd(below, (1 as Swift.UInt)), RydshiftMirror.Integer<Swift.UInt>.checkedSub(below, try RydshiftMirror.Integer<Swift.UInt>.add(below, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/usize_limits.rs", line: (10 as Swift.UInt32), column: (27 as Swift.UInt32)))), below)
                 let value_1: Swift.UInt = args.2
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
@@ -99,7 +99,7 @@ extension crate {
                 value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_18)
             }
-            let shifted: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (52 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/usize_limits.rs", line: (22 as Swift.UInt32), column: (26 as Swift.UInt32)))
+            let shifted: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (52 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/usize_limits.rs", line: (22 as Swift.UInt32), column: (26 as Swift.UInt32)))
             do {
                 var value_20: RydshiftMirror.Arguments
                 let args_14: (Swift.UInt32, Swift.UInt) = (RydshiftMirror.Integer<Swift.UInt>.countOnes(shifted), shifted)
@@ -120,7 +120,7 @@ extension crate {
             let length: Swift.UInt = temporary.len
             do {
                 var value_24: RydshiftMirror.Arguments
-                let args_16: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt>.mul(length, try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (50 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/usize_limits.rs", line: (25 as Swift.UInt32), column: (29 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/usize_limits.rs", line: (25 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args_16: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt>.mul(length, try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (50 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/usize_limits.rs", line: (25 as Swift.UInt32), column: (29 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/usize_limits.rs", line: (25 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_25: Swift.UInt = args_16._0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_25, formatter_12)

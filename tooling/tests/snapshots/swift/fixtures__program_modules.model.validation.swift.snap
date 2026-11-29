@@ -33,7 +33,7 @@ extension crate.program_modules.model {
         }
 
         public static func normalized(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.Ord.clamp(value, try RydshiftMirror.Integer<Swift.Int32>.neg(crate.program_modules.model.validation.LIMIT, at: RydshiftMirror.Location(file: "fixtures/src/program_modules.rs", line: (46 as Swift.UInt32), column: (25 as Swift.UInt32))), crate.program_modules.model.validation.LIMIT, at: RydshiftMirror.Location(file: "fixtures/src/program_modules.rs", line: (46 as Swift.UInt32), column: (19 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.Ord.clamp(value, try RydshiftMirror.Integer<Swift.Int32>.neg(crate.program_modules.model.validation.LIMIT, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_modules.rs", line: (46 as Swift.UInt32), column: (25 as Swift.UInt32))), crate.program_modules.model.validation.LIMIT, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_modules.rs", line: (46 as Swift.UInt32), column: (19 as Swift.UInt32)))
         }
     }
 }

@@ -74,10 +74,10 @@ extension crate {
             }
 
             public static func clone(_ this: crate.copy_not_clone.Tally<T>) throws(RydshiftMirror.Panic) -> crate.copy_not_clone.Tally<T> {
-                var operand: Swift.Optional<T> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (15 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                var operand: Swift.Optional<T> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (15 as Swift.UInt32), column: (22 as Swift.UInt32))))
                 var value: Swift.Int32
                 do throws(RydshiftMirror.Panic) {
-                    value = try RydshiftMirror.Integer<Swift.Int32>.add(this._1, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (15 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                    value = try RydshiftMirror.Integer<Swift.Int32>.add(this._1, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (15 as Swift.UInt32), column: (31 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -110,7 +110,7 @@ extension crate {
             public typealias Bound3 = crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>
 
             public static func bump(_ this: crate.copy_not_clone.Tally<Swift.Int32>) throws(RydshiftMirror.Panic) -> crate.copy_not_clone.Tally<Swift.Int32> {
-                return crate.copy_not_clone.Tally<Swift.Int32>(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (23 as Swift.UInt32), column: (15 as Swift.UInt32))), this._1)
+                return crate.copy_not_clone.Tally<Swift.Int32>(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (23 as Swift.UInt32), column: (15 as Swift.UInt32))), this._1)
             }
         }
 
@@ -170,10 +170,10 @@ extension crate {
             }
 
             public static func clone(_ this: crate.copy_not_clone.Wrapper<T>) throws(RydshiftMirror.Panic) -> crate.copy_not_clone.Wrapper<T> {
-                var operand: Swift.Optional<T> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (27 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                var operand: Swift.Optional<T> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (27 as Swift.UInt32), column: (10 as Swift.UInt32))))
                 var value: Swift.Array<T>
                 do throws(RydshiftMirror.Panic) {
-                    value = try RydshiftMirror.Arrays<T>.Clone<Witness1>.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (27 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    value = try RydshiftMirror.Arrays<T>.Clone<Witness1>.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (27 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -283,7 +283,7 @@ extension crate {
         }
 
         public static func duplicate<V, Witness1: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ value: V, _ witness1: Witness1.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> V where Witness1.Value == V, DropV.Value == V {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (42 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (42 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func copied<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T, Witness2.Value == T {
@@ -291,10 +291,10 @@ extension crate {
         }
 
         public static func cloned<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T, DropT.Value == T {
-            var operand: Swift.Optional<T> = .`some`(try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (50 as Swift.UInt32), column: (12 as Swift.UInt32))))
+            var operand: Swift.Optional<T> = .`some`(try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (50 as Swift.UInt32), column: (12 as Swift.UInt32))))
             var value_1: T
             do throws(RydshiftMirror.Panic) {
-                value_1 = try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (50 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                value_1 = try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (50 as Swift.UInt32), column: (27 as Swift.UInt32)))
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped) = operand {
@@ -359,7 +359,7 @@ extension crate {
                 let value_4: T = try Witness1.bump(Witness1.Bound1.copy(crate.copy_not_clone.Holder<T>(Witness1.Bound1.copy(value_2._0), (Witness1.Bound1.copy(value_3.0), value_3.1))._0))
                 changed._0 = value_4
             }
-            changed._1.1 = try RydshiftMirror.Integer<Swift.Int32>.add(changed._1.1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/copy_not_clone.rs", line: (77 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            changed._1.1 = try RydshiftMirror.Integer<Swift.Int32>.add(changed._1.1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_not_clone.rs", line: (77 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let value_5 = holder
             let value_6 = value_5._1
             let value_9: crate.copy_not_clone.Holder<T> = crate.copy_not_clone.Holder<T>(Witness1.Bound1.copy(value_5._0), (Witness1.Bound1.copy(value_6.0), value_6.1))

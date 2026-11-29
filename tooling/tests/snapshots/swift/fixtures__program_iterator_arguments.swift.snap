@@ -44,7 +44,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_iterator_arguments.Countdown) throws(RydshiftMirror.Panic) -> crate.program_iterator_arguments.Countdown {
-                return crate.program_iterator_arguments.Countdown(left: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.left, at: RydshiftMirror.Location(file: "fixtures/src/program_iterator_arguments.rs", line: (6 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.program_iterator_arguments.Countdown(left: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.left, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_iterator_arguments.rs", line: (6 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -152,7 +152,7 @@ extension crate {
                 let provided: RydshiftMirror.Iter<Swift.UInt32>
                 if Witness1.owns(.cycle) {
                     live_iterator = false
-                    provided = try Witness1.cycle(iterator, Witness2.self, RydshiftMirror.Location(file: "fixtures/src/program_iterator_arguments.rs", line: (34 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    provided = try Witness1.cycle(iterator, Witness2.self, RydshiftMirror.Location(file: "tooling/fixtures/src/program_iterator_arguments.rs", line: (34 as Swift.UInt32), column: (14 as Swift.UInt32)))
                 } else {
                     live_iterator = false
                     let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
@@ -312,7 +312,7 @@ extension crate {
                     value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                     try RydshiftMirror.Io.print(value_15)
                 }
-                let copy: RydshiftMirror.Iter<Swift.UInt32> = try RydshiftMirror.IterClone<Swift.UInt32, RydshiftMirror.FlattenIter<crate.program_iterator_arguments.Countdown, Swift.UInt32>.Clone<RydshiftMirror.IterClone<crate.program_iterator_arguments.Countdown, RydshiftMirror.MapIter<Swift.UInt32, crate.program_iterator_arguments.Countdown>.Clone<RydshiftMirror.IterClone<Swift.UInt32, RydshiftMirror.RustRange<Swift.UInt32>.Clone>>>, RydshiftMirror.SteppedClone<Swift.UInt32, crate.program_iterator_arguments.impl0>>>.clone(partly, at: RydshiftMirror.Location(file: "fixtures/src/program_iterator_arguments.rs", line: (58 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                let copy: RydshiftMirror.Iter<Swift.UInt32> = try RydshiftMirror.IterClone<Swift.UInt32, RydshiftMirror.FlattenIter<crate.program_iterator_arguments.Countdown, Swift.UInt32>.Clone<RydshiftMirror.IterClone<crate.program_iterator_arguments.Countdown, RydshiftMirror.MapIter<Swift.UInt32, crate.program_iterator_arguments.Countdown>.Clone<RydshiftMirror.IterClone<Swift.UInt32, RydshiftMirror.RustRange<Swift.UInt32>.Clone>>>, RydshiftMirror.SteppedClone<Swift.UInt32, crate.program_iterator_arguments.impl0>>>.clone(partly, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_iterator_arguments.rs", line: (58 as Swift.UInt32), column: (23 as Swift.UInt32)))
                 var live_copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {

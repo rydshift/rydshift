@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, Bool, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Iter, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, TypeLambda, Applied, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_crate_bounds.rs", 79, 17);
-const panicSite1 = Location.at("fixtures/src/associated_crate_bounds.rs", 83, 9);
-const panicSite2 = Location.at("fixtures/src/associated_crate_bounds.rs", 91, 17);
-const panicSite3 = Location.at("fixtures/src/associated_crate_bounds.rs", 115, 33);
-const panicSite4 = Location.at("fixtures/src/associated_crate_bounds.rs", 145, 17);
-const panicSite5 = Location.at("fixtures/src/associated_crate_bounds.rs", 149, 22);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_crate_bounds.rs", 79, 17);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_crate_bounds.rs", 83, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_crate_bounds.rs", 91, 17);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_crate_bounds.rs", 115, 33);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_crate_bounds.rs", 145, 17);
+const panicSite5 = Location.at("tooling/fixtures/src/associated_crate_bounds.rs", 149, 22);
 function dropGlue0<V>(value: [V, number], drop0?: (value: V) => void): void {
 	{
 		const dropped = value[0];

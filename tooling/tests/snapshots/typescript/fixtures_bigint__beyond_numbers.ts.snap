@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures_bigint.std-locations.ts";
 import { IsizeWide, U8, U32, U64, UsizeWide, IntegerCrossing, F64, Bool, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, Discriminant, HashMap, BTreeMap, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 34, 43);
-const panicSite1 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 37, 40);
-const panicSite2 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 41, 29);
-const panicSite3 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 43, 64);
-const panicSite4 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 43, 53);
-const panicSite5 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 47, 19);
-const panicSite6 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 51, 62);
-const panicSite7 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 57, 58);
-const panicSite8 = Location.at("fixtures/bigint/src/beyond_numbers.rs", 67, 20);
+const panicSite0 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 34, 43);
+const panicSite1 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 37, 40);
+const panicSite2 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 41, 29);
+const panicSite3 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 43, 64);
+const panicSite4 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 43, 53);
+const panicSite5 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 47, 19);
+const panicSite6 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 51, 62);
+const panicSite7 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 57, 58);
+const panicSite8 = Location.at("tooling/fixtures/bigint/src/beyond_numbers.rs", 67, 20);
 export function big(): bigint {
 	return 9007199254740993n;
 }
@@ -168,10 +168,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [boolean] = [{
-		...U64.PartialEq,
-		isEq: true
-	}.eq(hashed(value), hashed(9007199254740992n))] satisfies [boolean];
+	const args15: [boolean] = [hashed(value) === hashed(9007199254740992n)] satisfies [boolean];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -385,7 +382,7 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	const ordered: BTreeMap<bigint, bigint> = Iter.collectBTreeMap(Iter.map(Range.new<bigint>(0n, 4n), (step: bigint): [bigint, bigint] => {
-		return [UsizeWide.Mul.mul(value, step, panicSite6), step] satisfies [bigint, bigint];
+		return [UsizeWide.mul(value, step, panicSite6), step] satisfies [bigint, bigint];
 	}), UsizeWide.Ord, {
 		...UsizeWide.PartialEq,
 		isEq: true
@@ -469,7 +466,7 @@ export function main(): undefined {
 	print(v16);
 	let v17!: Arguments;
 	const args33: [bigint] = [Result.mapOr(U64.tryCast(value, "usize"), 0n, (wide: bigint): bigint => {
-		return U64.Add.add(wide, 1n, panicSite7);
+		return U64.add(wide, 1n, panicSite7);
 	})] satisfies [bigint];
 	const args34: Argument[] = [Fmt.arg(args33[0], U64.Display.fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["", "\n"], args34, [{

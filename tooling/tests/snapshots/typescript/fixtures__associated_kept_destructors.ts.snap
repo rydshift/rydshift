@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Destructor, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_kept_destructors.rs", 73, 31);
-const panicSite1 = Location.at("fixtures/src/associated_kept_destructors.rs", 92, 38);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_kept_destructors.rs", 73, 31);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_kept_destructors.rs", 92, 38);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 function dropGlue1<V>(value: V[], drop0?: (value: V) => void): void {
 	Vec.dropEach(value, (element) => {

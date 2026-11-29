@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { U32, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { value } from "./index_/inner.ts";
-const panicSite0 = Location.at("fixtures/src/index.rs", 10, 26);
+const panicSite0 = Location.at("tooling/fixtures/src/index.rs", 10, 26);
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [number] = [U32.add(value(), 1, panicSite0)] satisfies [number];

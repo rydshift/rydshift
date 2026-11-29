@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, Option, Result, Tuple, ref, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/option_result_rest.rs", 19, 42);
-const panicSite1 = Location.at("fixtures/src/option_result_rest.rs", 29, 32);
-const panicSite2 = Location.at("fixtures/src/option_result_rest.rs", 30, 41);
-const panicSite3 = Location.at("fixtures/src/option_result_rest.rs", 34, 51);
-const panicSite4 = Location.at("fixtures/src/option_result_rest.rs", 37, 33);
-const panicSite5 = Location.at("fixtures/src/option_result_rest.rs", 37, 5);
-const panicSite6 = Location.at("fixtures/src/option_result_rest.rs", 57, 38);
-const panicSite7 = Location.at("fixtures/src/option_result_rest.rs", 77, 19);
-const panicSite8 = Location.at("fixtures/src/option_result_rest.rs", 82, 19);
+const panicSite0 = Location.at("tooling/fixtures/src/option_result_rest.rs", 19, 42);
+const panicSite1 = Location.at("tooling/fixtures/src/option_result_rest.rs", 29, 32);
+const panicSite2 = Location.at("tooling/fixtures/src/option_result_rest.rs", 30, 41);
+const panicSite3 = Location.at("tooling/fixtures/src/option_result_rest.rs", 34, 51);
+const panicSite4 = Location.at("tooling/fixtures/src/option_result_rest.rs", 37, 33);
+const panicSite5 = Location.at("tooling/fixtures/src/option_result_rest.rs", 37, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/option_result_rest.rs", 57, 38);
+const panicSite7 = Location.at("tooling/fixtures/src/option_result_rest.rs", 77, 19);
+const panicSite8 = Location.at("tooling/fixtures/src/option_result_rest.rs", 82, 19);
 function parse(text: string): Result<number, RustString> {
 	return Result.mapErr(I32.fromStr(text), (error: ParseIntError): RustString => {
 		let v!: RustString;

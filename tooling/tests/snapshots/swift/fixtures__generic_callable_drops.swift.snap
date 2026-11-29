@@ -111,7 +111,7 @@ extension crate {
                                 live_call = false
                                 let value_2 = call
                                 let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                                    return try value_2.call(RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (27 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                                    return try value_2.call(RydshiftMirror.Location(file: "tooling/fixtures/src/generic_callable_drops.rs", line: (27 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                                 }
                                 let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     try value_2.drop()
@@ -280,7 +280,7 @@ extension crate {
                         owned_loud_1 = false
                         let _held: crate.generic_callable_drops.Loud = loud_1
                         do throws(RydshiftMirror.Panic) {
-                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic callable panic")), at: RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (46 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic callable panic")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_callable_drops.rs", line: (46 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         } catch let panic {
                             let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 try crate.generic_callable_drops.Loud._drop(_held)
@@ -346,7 +346,7 @@ extension crate {
                 }
                 let _holder: crate.generic_callable_drops.Holder = crate.generic_callable_drops.Holder(value_2.adapted(called_closure_1))
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic holder panic")), at: RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic holder panic")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_callable_drops.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try crate.generic_callable_drops.Holder._drop(_holder)
@@ -396,7 +396,7 @@ extension crate {
                 }
                 let _holder: crate.generic_callable_drops.DroppingHolder = crate.generic_callable_drops.DroppingHolder(Swift.Optional<RydshiftMirror.Owning<()>>.`some`(RydshiftMirror.Owning(value_1, drop: called_closure_0)).map(called_closure_1))
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic destructor panic")), at: RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (60 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("generic destructor panic")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_callable_drops.rs", line: (60 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try crate.generic_callable_drops.DroppingHolder._drop(_holder)
@@ -432,7 +432,7 @@ extension crate.generic_callable_drops.Holder {
                 }
                 let value_1 = value.adapted(called_closure_0)
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                    return try value_1.call(RydshiftMirror.Location(file: "fixtures/src/generic_callable_drops.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                    return try value_1.call(RydshiftMirror.Location(file: "tooling/fixtures/src/generic_callable_drops.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                 }
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value_1.drop()

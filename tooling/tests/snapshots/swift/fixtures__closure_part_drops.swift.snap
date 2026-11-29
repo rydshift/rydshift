@@ -97,7 +97,7 @@ extension crate {
                             try value_1.drop()
                         }
                         temporary = .`some`(try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2))
-                        let result: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(temporary!._0.len, pair.second._0.len, at: RydshiftMirror.Location(file: "fixtures/src/closure_part_drops.rs", line: (28 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        let result: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(temporary!._0.len, pair.second._0.len, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_part_drops.rs", line: (28 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
                             try crate.closure_part_drops.Noisy._drop(dropped)
@@ -607,7 +607,7 @@ extension crate {
                 let value = { () throws(RydshiftMirror.Panic) -> () in
                     let first: crate.closure_part_drops.Noisy = pair_1
                     if !first._0.isEmpty {
-                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("closure panics")), at: RydshiftMirror.Location(file: "fixtures/src/closure_part_drops.rs", line: (86 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_part_drops.rs", line: (86 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     } else {
                         return
                     }

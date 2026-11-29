@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/text_utf8_conversion.rs", 37, 64);
+const panicSite0 = Location.at("tooling/fixtures/src/text_utf8_conversion.rs", 37, 64);
 function describe(bytes: number[] | SliceMut<number>): undefined {
 	let patternValue: Result<string, Utf8Error> = Str.fromUtf8Str(bytes);
 	let matched: boolean = false;

@@ -142,7 +142,7 @@ extension crate {
         }
 
         public static func identity(_ value: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-            return try RydshiftMirror.RustString.Clone.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/associated_type_defaults.rs", line: (13 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try RydshiftMirror.RustString.Clone.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_type_defaults.rs", line: (13 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

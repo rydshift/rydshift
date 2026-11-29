@@ -27,7 +27,7 @@ extension crate {
 
         public static func panic_after(_ after: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
             do {
-                let value: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.btree_order.COMPARISONS, after, at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (25 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let value: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.btree_order.COMPARISONS, after, at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (25 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 crate.btree_order.PANIC_AT = value
             }
             return
@@ -75,7 +75,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.btree_order.Key, _ other: crate.btree_order.Key) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Ordering.PartialEq>.eq(try crate.btree_order.impl5.cmp(this, other), RydshiftMirror.Ordering.Equal, at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (44 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Ordering.PartialEq>.eq(try crate.btree_order.impl5.cmp(this, other), RydshiftMirror.Ordering.Equal, at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (44 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -99,7 +99,7 @@ extension crate {
             public typealias Comparing = crate.btree_order.impl4
 
             public static func cmp(_ this: crate.btree_order.Key, _ other: crate.btree_order.Key) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering {
-                let count: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(try crate.btree_order.comparisons(), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (58 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                let count: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(try crate.btree_order.comparisons(), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (58 as Swift.UInt32), column: (21 as Swift.UInt32)))
                 try crate.btree_order.set_comparisons(count)
                 do {
                     let value_1: Swift.UInt32 = count
@@ -115,7 +115,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                             value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparison "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_1)
-                            try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (61 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (61 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                 }
@@ -207,7 +207,7 @@ extension crate {
                     live_run = false
                     let value = run
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                        return try value.call(RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (90 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                        return try value.call(RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (90 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value.drop()
@@ -248,7 +248,7 @@ extension crate {
 
         public static func scrambled(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (index: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.rem(RydshiftMirror.Integer<Swift.UInt32>.wrappingMul(index, (2654435761 as Swift.UInt32)), (1000 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (96 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.rem(RydshiftMirror.Integer<Swift.UInt32>.wrappingMul(index, (2654435761 as Swift.UInt32)), (1000 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (96 as Swift.UInt32), column: (22 as Swift.UInt32)))
             }
             return try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), count).map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
@@ -346,7 +346,7 @@ extension crate {
                                     var temporary: Swift.Optional<crate.btree_order.Key> = nil
                                     do throws(RydshiftMirror.Panic) {
                                         let value_2: RydshiftMirror.BTreeMap<crate.btree_order.Key, crate.btree_order.Value> = map
-                                        temporary = .`some`(try crate.btree_order.Key.new(try RydshiftMirror.Integer<Swift.UInt32>.mul(key, (20 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (114 as Swift.UInt32), column: (54 as Swift.UInt32))), (0 as Swift.UInt32)))
+                                        temporary = .`some`(try crate.btree_order.Key.new(try RydshiftMirror.Integer<Swift.UInt32>.mul(key, (20 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (114 as Swift.UInt32), column: (54 as Swift.UInt32))), (0 as Swift.UInt32)))
                                         let result: Swift.Bool = try value_2.containsKeyBorrowed(temporary!, RydshiftMirror.Itself<crate.btree_order.Key>.self, crate.btree_order.impl5.self)
                                         if case .`some`(let dropped) = temporary {
                                             temporary = nil
@@ -630,7 +630,7 @@ extension crate {
                 do {
                     let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         let called_closure_0: (crate.btree_order.Key, RydshiftMirror.MutRef<crate.btree_order.Value>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (key_3: crate.btree_order.Key, ignored: RydshiftMirror.MutRef<crate.btree_order.Value>) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                            return (try RydshiftMirror.Integer<Swift.UInt32>.rem(key_3.key, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (138 as Swift.UInt32), column: (29 as Swift.UInt32)))) != (0 as Swift.UInt32)
+                            return (try RydshiftMirror.Integer<Swift.UInt32>.rem(key_3.key, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (138 as Swift.UInt32), column: (29 as Swift.UInt32)))) != (0 as Swift.UInt32)
                         }
                         try map.retain(called_closure_0)
                         do {
@@ -658,7 +658,7 @@ extension crate {
                     let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         let operand_4: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.btree_order.scrambled((90 as Swift.UInt32))).intoIter(.positional))
                         let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.btree_order.Key, crate.btree_order.Value) = { (key_4: Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.btree_order.Key, crate.btree_order.Value) in
-                            let operand_5: Swift.Optional<crate.btree_order.Key> = .`some`(try crate.btree_order.Key.new(try RydshiftMirror.Integer<Swift.UInt32>.rem(key_4, (40 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (144 as Swift.UInt32), column: (34 as Swift.UInt32))), key_4))
+                            let operand_5: Swift.Optional<crate.btree_order.Key> = .`some`(try crate.btree_order.Key.new(try RydshiftMirror.Integer<Swift.UInt32>.rem(key_4, (40 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (144 as Swift.UInt32), column: (34 as Swift.UInt32))), key_4))
                             return (operand_5!, crate.btree_order.Value(key_4))
                         }
                         let called_closure_1: (crate.btree_order.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.btree_order.Key) throws(RydshiftMirror.Panic) -> () in
@@ -882,7 +882,7 @@ extension crate {
                     do throws(RydshiftMirror.Panic) {
                         let operand_22: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.btree_order.scrambled((60 as Swift.UInt32))).intoIter(.positional))
                         let called_closure_27: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.btree_order.Key = { (key_6: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.btree_order.Key in
-                            return try crate.btree_order.Key.new(try RydshiftMirror.Integer<Swift.UInt32>.add(key_6, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (181 as Swift.UInt32), column: (29 as Swift.UInt32))), key_6)
+                            return try crate.btree_order.Key.new(try RydshiftMirror.Integer<Swift.UInt32>.add(key_6, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (181 as Swift.UInt32), column: (29 as Swift.UInt32))), key_6)
                         }
                         let called_closure_28: (crate.btree_order.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.btree_order.Key) throws(RydshiftMirror.Panic) -> () in
                             try crate.btree_order.Key._drop(dropped)
@@ -1164,10 +1164,10 @@ extension crate {
                     block: for key: Swift.UInt32 in [(3 as Swift.UInt32), (900 as Swift.UInt32), (950 as Swift.UInt32), (999 as Swift.UInt32)] {
                         do {
                             let value: RydshiftMirror.BTreeMap<crate.btree_order.Key, crate.btree_order.Value> = other
-                            var operand: Swift.Optional<crate.btree_order.Key> = .`some`(try crate.btree_order.Key.new(key, try RydshiftMirror.Integer<Swift.UInt32>.add((1000 as Swift.UInt32), key, at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (218 as Swift.UInt32), column: (36 as Swift.UInt32)))))
+                            var operand: Swift.Optional<crate.btree_order.Key> = .`some`(try crate.btree_order.Key.new(key, try RydshiftMirror.Integer<Swift.UInt32>.add((1000 as Swift.UInt32), key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (218 as Swift.UInt32), column: (36 as Swift.UInt32)))))
                             var value_1: crate.btree_order.Value
                             do throws(RydshiftMirror.Panic) {
-                                value_1 = crate.btree_order.Value(try RydshiftMirror.Integer<Swift.UInt32>.add((1000 as Swift.UInt32), key, at: RydshiftMirror.Location(file: "fixtures/src/btree_order.rs", line: (218 as Swift.UInt32), column: (55 as Swift.UInt32))))
+                                value_1 = crate.btree_order.Value(try RydshiftMirror.Integer<Swift.UInt32>.add((1000 as Swift.UInt32), key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/btree_order.rs", line: (218 as Swift.UInt32), column: (55 as Swift.UInt32))))
                             } catch let panic {
                                 let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if case .`some`(let dropped) = operand {

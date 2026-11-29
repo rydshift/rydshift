@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, Str, RustString, Fmt, print, Vec, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, TypeLambda, Applied, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_default_records.rs", 21, 16);
-const panicSite1 = Location.at("fixtures/src/associated_default_records.rs", 39, 26);
-const panicSite2 = Location.at("fixtures/src/associated_default_records.rs", 45, 26);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_default_records.rs", 21, 16);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_default_records.rs", 39, 26);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_default_records.rs", 45, 26);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 export type Tagged<
 	Name,

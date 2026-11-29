@@ -18,7 +18,7 @@ extension crate {
         }
 
         public static func hashed() throws(RydshiftMirror.Panic) -> () {
-            crate.hash_growth.HASHES = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.hash_growth.HASHES, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/hash_growth.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            crate.hash_growth.HASHES = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.hash_growth.HASHES, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
             let count: Swift.UInt32 = crate.hash_growth.HASHES
             if count == crate.hash_growth.PANIC_AT {
                 do {
@@ -30,7 +30,7 @@ extension crate {
                     }
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hash "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_1)
-                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/hash_growth.rs", line: (23 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (23 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
             } else {
                 return
@@ -45,7 +45,7 @@ extension crate {
 
         public static func panic_after(_ after: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
             do {
-                let value: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.hash_growth.HASHES, after, at: RydshiftMirror.Location(file: "fixtures/src/hash_growth.rs", line: (37 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let value: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.hash_growth.HASHES, after, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (37 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 crate.hash_growth.PANIC_AT = value
             }
             return
@@ -235,7 +235,7 @@ extension crate {
                     live_run = false
                     let value = run
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                        return try value.call(RydshiftMirror.Location(file: "fixtures/src/hash_growth.rs", line: (95 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                        return try value.call(RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (95 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value.drop()
@@ -244,7 +244,7 @@ extension crate {
                 }
                 do {
                     var value_1: RydshiftMirror.Arguments
-                    let args: (Swift.UInt32, RydshiftMirror.Str) = (try RydshiftMirror.Integer<Swift.UInt32>.sub(try crate.hash_growth.hashes(), before, at: RydshiftMirror.Location(file: "fixtures/src/hash_growth.rs", line: (96 as Swift.UInt32), column: (36 as Swift.UInt32))), label)
+                    let args: (Swift.UInt32, RydshiftMirror.Str) = (try RydshiftMirror.Integer<Swift.UInt32>.sub(try crate.hash_growth.hashes(), before, at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (96 as Swift.UInt32), column: (36 as Swift.UInt32))), label)
                     let value_2: RydshiftMirror.Str = args.1
                     let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
@@ -849,7 +849,7 @@ extension crate {
                 do {
                     let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.hash_growth.Key, crate.hash_growth.Value) = { (key_10: Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.hash_growth.Key, crate.hash_growth.Value) in
-                            let operand_18: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: try RydshiftMirror.Integer<Swift.UInt32>.rem(key_10, (50 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/hash_growth.rs", line: (170 as Swift.UInt32), column: (30 as Swift.UInt32))), id: key_10))
+                            let operand_18: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: try RydshiftMirror.Integer<Swift.UInt32>.rem(key_10, (50 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (170 as Swift.UInt32), column: (30 as Swift.UInt32))), id: key_10))
                             return (operand_18!, crate.hash_growth.Value(key_10))
                         }
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in

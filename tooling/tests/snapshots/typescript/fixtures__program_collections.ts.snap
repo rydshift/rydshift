@@ -4,17 +4,17 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_collections.rs", 53, 9);
-const panicSite1 = Location.at("fixtures/src/program_collections.rs", 55, 13);
-const panicSite2 = Location.at("fixtures/src/program_collections.rs", 79, 26);
-const panicSite3 = Location.at("fixtures/src/program_collections.rs", 80, 30);
-const panicSite4 = Location.at("fixtures/src/program_collections.rs", 91, 24);
-const panicSite5 = Location.at("fixtures/src/program_collections.rs", 92, 27);
-const panicSite6 = Location.at("fixtures/src/program_collections.rs", 180, 33);
-const panicSite7 = Location.at("fixtures/src/program_collections.rs", 194, 28);
-const panicSite8 = Location.at("fixtures/src/program_collections.rs", 200, 24);
-const panicSite9 = Location.at("fixtures/src/program_collections.rs", 206, 38);
-const panicSite10 = Location.at("fixtures/src/program_collections.rs", 209, 18);
+const panicSite0 = Location.at("tooling/fixtures/src/program_collections.rs", 53, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/program_collections.rs", 55, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/program_collections.rs", 79, 26);
+const panicSite3 = Location.at("tooling/fixtures/src/program_collections.rs", 80, 30);
+const panicSite4 = Location.at("tooling/fixtures/src/program_collections.rs", 91, 24);
+const panicSite5 = Location.at("tooling/fixtures/src/program_collections.rs", 92, 27);
+const panicSite6 = Location.at("tooling/fixtures/src/program_collections.rs", 180, 33);
+const panicSite7 = Location.at("tooling/fixtures/src/program_collections.rs", 194, 28);
+const panicSite8 = Location.at("tooling/fixtures/src/program_collections.rs", 200, 24);
+const panicSite9 = Location.at("tooling/fixtures/src/program_collections.rs", 206, 38);
+const panicSite10 = Location.at("tooling/fixtures/src/program_collections.rs", 209, 18);
 type Task = {
 	name: string;
 	priority: number;

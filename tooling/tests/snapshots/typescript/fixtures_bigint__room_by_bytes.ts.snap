@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures_bigint.std-locations.ts";
 import { U8, UsizeWide, IntegerCrossing, Fmt, print, Vec, Discriminant, VecDeque, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/bigint/src/room_by_bytes.rs", 17, 18);
-const panicSite1 = Location.at("fixtures/bigint/src/room_by_bytes.rs", 21, 56);
+const panicSite0 = Location.at("tooling/fixtures/bigint/src/room_by_bytes.rs", 17, 18);
+const panicSite1 = Location.at("tooling/fixtures/bigint/src/room_by_bytes.rs", 21, 56);
 export function main(): undefined {
 	const roomy: bigint[] = Vec.withCapacity(4n, {
 		size: 8,

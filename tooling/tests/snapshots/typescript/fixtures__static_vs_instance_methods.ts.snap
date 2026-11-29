@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, ok, err, Result, Unit, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/static_vs_instance_methods.rs", 83, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/static_vs_instance_methods.rs", 83, 9);
 export type Calculator = {
 	value: number;
 	precision: number;

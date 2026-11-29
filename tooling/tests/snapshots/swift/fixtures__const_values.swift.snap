@@ -246,7 +246,7 @@ extension crate {
         }
 
         public static func clamped<ConstLIMITS: RydshiftMirror.ConstValue>(_ value: Swift.Int32, _ LIMITS: ConstLIMITS.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where ConstLIMITS.Value == crate.const_values.Limits {
-            return try RydshiftMirror.Integer<Swift.Int32>.Ord.clamp(value, ConstLIMITS.value().low, ConstLIMITS.value().high, at: RydshiftMirror.Location(file: "fixtures/src/const_values.rs", line: (26 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.Ord.clamp(value, ConstLIMITS.value().low, ConstLIMITS.value().high, at: RydshiftMirror.Location(file: "tooling/fixtures/src/const_values.rs", line: (26 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func paired<ConstPAIR: RydshiftMirror.ConstValue>(_ PAIR: ConstPAIR.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where ConstPAIR.Value == (Swift.UInt8, Swift.Bool) {
@@ -300,7 +300,7 @@ extension crate {
             public static func eq(_ this: crate.const_values.Named, _ other: crate.const_values.Named) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = this.level == other.level
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this.name, other.name, at: RydshiftMirror.Location(file: "fixtures/src/const_values.rs", line: (37 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this.name, other.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/const_values.rs", line: (37 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -336,7 +336,7 @@ extension crate {
             let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 try value.drop()
             }
-            return try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2), Swift.UInt(ConstBYTES.value().count), at: RydshiftMirror.Location(file: "fixtures/src/const_values.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2), Swift.UInt(ConstBYTES.value().count), at: RydshiftMirror.Location(file: "tooling/fixtures/src/const_values.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func pointed<ConstPOINTED: RydshiftMirror.ConstValue>(_ POINTED: ConstPOINTED.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where ConstPOINTED.Value == Swift.UInt8 {

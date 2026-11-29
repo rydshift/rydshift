@@ -5,9 +5,9 @@ import "./fixtures_islands.std-locations.ts";
 import { I64, U8, U32, IntegerCrossing, Bool, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, SliceMut, FmtError, Handle } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_handles.rs", 178, 57);
-const panicSite1 = Location.at("fixtures/islands/src/island_handles.rs", 188, 25);
-const panicSite2 = Location.at("fixtures/islands/src/island_handles.rs", 223, 31);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 178, 57);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 188, 25);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 223, 31);
 function dropGlue0(value: Cell): void {
 	Island.release(island, "rydshift:lib:fixtures_islands:drop:92", value);
 }
@@ -128,7 +128,7 @@ export function larger(left: Cell, right: Cell): Cell {
 			{
 				let unwound = false;
 				try {
-					if (Cmp.ge(I64.PartialOrd, Cell.get(left), Cell.get(right))) {
+					if (Cell.get(left) >= Cell.get(right)) {
 						live = false;
 						return left;
 					} else {
@@ -234,10 +234,7 @@ export function parse(label: string, text: string): Result<Cell, RustString> {
 	return Result.mapErr(held, s2);
 }
 export function holding(label: string, value: bigint): Option<Cell> {
-	const s: boolean = Cmp.ne({
-		...I64.PartialEq,
-		isEq: true
-	}, value, 0n);
+	const s: boolean = value !== 0n;
 	const label2: string = label;
 	return Option.boolThen(s, (): Cell => {
 		return Cell.make(label2, value);
@@ -429,7 +426,7 @@ export function main(): undefined {
 					debugHex: null
 				}]);
 				v = RustString.format(v2);
-				return Cell.make(v.text, I64.Mul.mul(index, 11n, panicSite0));
+				return Cell.make(v.text, I64.mul(index, 11n, panicSite0));
 			}), dropGlue0, {
 				size: 32,
 				align: 8,
@@ -766,7 +763,7 @@ export function main(): undefined {
 														let unwound14 = false;
 														try {
 															let v10!: Arguments;
-															const args17: [bigint] = [I64.Add.add(Cell.get(pair.left), Cell.get(pair.right), panicSite2)] satisfies [bigint];
+															const args17: [bigint] = [I64.add(Cell.get(pair.left), Cell.get(pair.right), panicSite2)] satisfies [bigint];
 															const args18: Argument[] = [Fmt.arg(args17[0], I64.Display.fmt)] satisfies Argument[];
 															v10 = Fmt.compose(["pair holds ", "\n"], args18, [{
 																arg: 0,

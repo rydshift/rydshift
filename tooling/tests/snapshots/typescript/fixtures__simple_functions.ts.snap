@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, F64, Bool, Str, RustString, Fmt, print, Vec, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/simple_functions.rs", 2, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/simple_functions.rs", 2, 5);
 export function addTwoNumbers(firstNumber: number, secondNumber: number): number {
 	return I32.add(firstNumber, secondNumber, panicSite0);
 }

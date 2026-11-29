@@ -41,7 +41,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.range_values.Span) throws(RydshiftMirror.Panic) -> crate.range_values.Span {
-                return crate.range_values.Span(range: try RydshiftMirror.RustRange<Swift.UInt>.Clone.clone(this.range, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.range_values.Span(range: try RydshiftMirror.RustRange<Swift.UInt>.Clone.clone(this.range, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -55,7 +55,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.range_values.Span, _ other: crate.range_values.Span) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.RustRange<Swift.UInt>.PartialEq>.eq(this.range, other.range, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (4 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.RustRange<Swift.UInt>.PartialEq>.eq(this.range, other.range, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (4 as Swift.UInt32), column: (24 as Swift.UInt32)))
             }
         }
 
@@ -216,7 +216,7 @@ extension crate {
             let span: RydshiftMirror.RustRange<Swift.Int32> = RydshiftMirror.RustRange<Swift.Int32>((3 as Swift.Int32), (9 as Swift.Int32))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.Int32, Swift.Int32, Swift.Int32) = (span.start, span.end, try RydshiftMirror.Integer<Swift.Int32>.sub(span.end, span.start, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args: (Swift.Int32, Swift.Int32, Swift.Int32) = (span.start, span.end, try RydshiftMirror.Integer<Swift.Int32>.sub(span.end, span.start, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_1: Swift.Int32 = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_1, formatter)
@@ -236,12 +236,12 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             let cursor: RydshiftMirror.RustRange<Swift.Int32> = RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (4 as Swift.Int32))
-            cursor.start = try RydshiftMirror.Integer<Swift.Int32>.add(cursor.start, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            cursor.start = try RydshiftMirror.Integer<Swift.Int32>.add(cursor.start, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))
             cursor.end = (3 as Swift.Int32)
             do {
                 var value_6: RydshiftMirror.Arguments
                 let value_7: RydshiftMirror.RustRange<Swift.Int32> = cursor
-                let temporary: RydshiftMirror.Vec<Swift.Int32> = try (try RydshiftMirror.RustRange<Swift.Int32>.Clone.clone(cursor, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (35 as Swift.UInt32), column: (16 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let temporary: RydshiftMirror.Vec<Swift.Int32> = try (try RydshiftMirror.RustRange<Swift.Int32>.Clone.clone(cursor, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (35 as Swift.UInt32), column: (16 as Swift.UInt32)))).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_2: (RydshiftMirror.RustRange<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = (value_7, temporary)
                 let value_8: RydshiftMirror.RustRange<Swift.Int32> = args_2.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -261,7 +261,7 @@ extension crate {
             do {
                 var value_11: RydshiftMirror.Arguments
                 let value_12: Swift.Int32 = from.start
-                let temporary_1: RydshiftMirror.Vec<Swift.Int32> = try (try RydshiftMirror.RustRangeFrom<Swift.Int32>.Clone.clone(from, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (43 as Swift.UInt32), column: (14 as Swift.UInt32)))).take((2 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let temporary_1: RydshiftMirror.Vec<Swift.Int32> = try (try RydshiftMirror.RustRangeFrom<Swift.Int32>.Clone.clone(from, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (43 as Swift.UInt32), column: (14 as Swift.UInt32)))).take((2 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_4: (Swift.Int32, RydshiftMirror.Vec<Swift.Int32>) = (value_12, temporary_1)
                 let value_13: Swift.Int32 = args_4.0
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -445,7 +445,7 @@ extension crate {
 
         public static func records() throws(RydshiftMirror.Panic) -> () {
             let original: RydshiftMirror.RustRange<Swift.Int32> = RydshiftMirror.RustRange<Swift.Int32>((2 as Swift.Int32), (5 as Swift.Int32))
-            let clone: RydshiftMirror.RustRange<Swift.Int32> = try RydshiftMirror.RustRange<Swift.Int32>.Clone.clone(original, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (84 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            let clone: RydshiftMirror.RustRange<Swift.Int32> = try RydshiftMirror.RustRange<Swift.Int32>.Clone.clone(original, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (84 as Swift.UInt32), column: (30 as Swift.UInt32)))
             clone.start = (3 as Swift.Int32)
             do {
                 var value: RydshiftMirror.Arguments
@@ -467,7 +467,7 @@ extension crate {
             let equal_right: RydshiftMirror.RustRange<Swift.Int32> = RydshiftMirror.RustRange<Swift.Int32>((1 as Swift.Int32), (3 as Swift.Int32))
             do {
                 var value_4: RydshiftMirror.Arguments
-                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.RustRange<Swift.Int32>.PartialEq>.eq(equal_left, equal_right, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (89 as Swift.UInt32), column: (28 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.RustRangeInclusive<Swift.Int32>.PartialEq>.eq(RydshiftMirror.RustRangeInclusive<Swift.Int32>((1 as Swift.Int32), (3 as Swift.Int32)), RydshiftMirror.RustRangeInclusive<Swift.Int32>((1 as Swift.Int32), (4 as Swift.Int32)), at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (89 as Swift.UInt32), column: (55 as Swift.UInt32))))
+                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.RustRange<Swift.Int32>.PartialEq>.eq(equal_left, equal_right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (89 as Swift.UInt32), column: (28 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.RustRangeInclusive<Swift.Int32>.PartialEq>.eq(RydshiftMirror.RustRangeInclusive<Swift.Int32>((1 as Swift.Int32), (3 as Swift.Int32)), RydshiftMirror.RustRangeInclusive<Swift.Int32>((1 as Swift.Int32), (4 as Swift.Int32)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (89 as Swift.UInt32), column: (55 as Swift.UInt32))))
                 let value_5: Swift.Bool = args_2.0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_5, formatter_2)
@@ -501,7 +501,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_8)
             }
             let value_12: crate.range_values.Span = crate.range_values.Span(range: RydshiftMirror.RustRange<Swift.UInt>((4 as Swift.UInt), (9 as Swift.UInt)))
-            let copy: crate.range_values.Span = try crate.range_values.impl1.clone(value_12, at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (97 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            let copy: crate.range_values.Span = try crate.range_values.impl1.clone(value_12, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (97 as Swift.UInt32), column: (22 as Swift.UInt32)))
             do {
                 var value_13: RydshiftMirror.Arguments
                 let args_6: (crate.range_values.Span, Swift.Bool, crate.range_values.Span) = (value_12, try crate.range_values.impl3.eq(value_12, copy), try crate.range_values.impl6.`default`())
@@ -737,7 +737,7 @@ extension crate {
         }
 
         public static func panic_case_range_from_overflow() throws(RydshiftMirror.Panic) -> () {
-            let range: RydshiftMirror.RustRangeFrom<Swift.UInt8> = RydshiftMirror.RustRangeFrom<Swift.UInt8>(try RydshiftMirror.Integer<Swift.UInt8>.sub((255 as Swift.UInt8), (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/range_values.rs", line: (173 as Swift.UInt32), column: (21 as Swift.UInt32))), RydshiftMirror.OverflowChecks.checked)
+            let range: RydshiftMirror.RustRangeFrom<Swift.UInt8> = RydshiftMirror.RustRangeFrom<Swift.UInt8>(try RydshiftMirror.Integer<Swift.UInt8>.sub((255 as Swift.UInt8), (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_values.rs", line: (173 as Swift.UInt32), column: (21 as Swift.UInt32))), RydshiftMirror.OverflowChecks.checked)
             _ = try range.next()
             _ = try range.next()
             return

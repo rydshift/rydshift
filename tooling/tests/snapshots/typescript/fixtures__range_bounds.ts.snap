@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, BTreeMap, BTreeSet, VecDeque, RangeToInclusive, Iter, Location, Bound } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, RangeBoundsRecord } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/range_bounds.rs", 68, 27);
-const panicSite1 = Location.at("fixtures/src/range_bounds.rs", 85, 31);
-const panicSite2 = Location.at("fixtures/src/range_bounds.rs", 113, 30);
-const panicSite3 = Location.at("fixtures/src/range_bounds.rs", 116, 17);
-const panicSite4 = Location.at("fixtures/src/range_bounds.rs", 154, 22);
-const panicSite5 = Location.at("fixtures/src/range_bounds.rs", 158, 22);
+const panicSite0 = Location.at("tooling/fixtures/src/range_bounds.rs", 68, 27);
+const panicSite1 = Location.at("tooling/fixtures/src/range_bounds.rs", 85, 31);
+const panicSite2 = Location.at("tooling/fixtures/src/range_bounds.rs", 113, 30);
+const panicSite3 = Location.at("tooling/fixtures/src/range_bounds.rs", 116, 17);
+const panicSite4 = Location.at("tooling/fixtures/src/range_bounds.rs", 154, 22);
+const panicSite5 = Location.at("tooling/fixtures/src/range_bounds.rs", 158, 22);
 function described(bound: Bound<number>): RustString {
 	let matched: boolean = false;
 	let value!: number;

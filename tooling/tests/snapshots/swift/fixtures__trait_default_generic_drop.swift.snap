@@ -208,7 +208,7 @@ extension crate.trait_default_generic_drop.Run {
         do throws(RydshiftMirror.Panic) {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("run\n")))
             if panic_first {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("default panics")), at: RydshiftMirror.Location(file: "fixtures/src/trait_default_generic_drop.rs", line: (16 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("default panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_default_generic_drop.rs", line: (16 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             do {
                 live_item = false

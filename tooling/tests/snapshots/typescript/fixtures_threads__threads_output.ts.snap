@@ -5,13 +5,13 @@ import "./fixtures_threads.std-locations.ts";
 import { Fmt, print, Island } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
 export function lines(count: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_threads:island:61", Island.u32.lower(count));
+	Island.call(island, "rydshift:lib:fixtures_threads:island:70", Island.u32.lower(count));
 }
 export function finishAndStart(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_threads:island:62");
+	Island.call(island, "rydshift:lib:fixtures_threads:island:71");
 }
 export function warn(code: number): undefined {
-	Island.call(island, "rydshift:lib:fixtures_threads:island:63", Island.u32.lower(code));
+	Island.call(island, "rydshift:lib:fixtures_threads:island:72", Island.u32.lower(code));
 }
 export function main(): undefined {
 	lines(3);

@@ -125,7 +125,7 @@ extension crate {
                         value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" ["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("] "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                         try RydshiftMirror.Io.print(value_20)
                     }
-                    let copy: RydshiftMirror.CharEscapeDebug = try RydshiftMirror.CharEscapeDebug.Clone.clone(escaped, at: RydshiftMirror.Location(file: "fixtures/src/escape_display.rs", line: (18 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    let copy: RydshiftMirror.CharEscapeDebug = try RydshiftMirror.CharEscapeDebug.Clone.clone(escaped, at: RydshiftMirror.Location(file: "tooling/fixtures/src/escape_display.rs", line: (18 as Swift.UInt32), column: (24 as Swift.UInt32)))
                     var live_copy: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -186,7 +186,7 @@ extension crate {
                                 value_36 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("["), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("] "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
                                 try RydshiftMirror.Io.print(value_36)
                             }
-                            let rest: RydshiftMirror.StrEscapeDebug = try RydshiftMirror.StrEscapeDebug.Clone.clone(text, at: RydshiftMirror.Location(file: "fixtures/src/escape_display.rs", line: (26 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                            let rest: RydshiftMirror.StrEscapeDebug = try RydshiftMirror.StrEscapeDebug.Clone.clone(text, at: RydshiftMirror.Location(file: "tooling/fixtures/src/escape_display.rs", line: (26 as Swift.UInt32), column: (21 as Swift.UInt32)))
                             var live_rest: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 do {

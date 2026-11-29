@@ -4,17 +4,17 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Isize, U8, U32, U64, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Never, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { ErrorVtable, Arguments, Argument, Ref, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_inventory.rs", 147, 13);
-const panicSite1 = Location.at("fixtures/src/program_inventory.rs", 148, 34);
-const panicSite2 = Location.at("fixtures/src/program_inventory.rs", 149, 13);
-const panicSite3 = Location.at("fixtures/src/program_inventory.rs", 150, 13);
-const panicSite4 = Location.at("fixtures/src/program_inventory.rs", 167, 9);
-const panicSite5 = Location.at("fixtures/src/program_inventory.rs", 169, 31);
-const panicSite6 = Location.at("fixtures/src/program_inventory.rs", 211, 26);
-const panicSite7 = Location.at("fixtures/src/program_inventory.rs", 211, 39);
-const panicSite8 = Location.at("fixtures/src/program_inventory.rs", 295, 44);
-const panicSite9 = Location.at("fixtures/src/program_inventory.rs", 296, 48);
-const panicSite10 = Location.at("fixtures/src/program_inventory.rs", 297, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/program_inventory.rs", 147, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/program_inventory.rs", 148, 34);
+const panicSite2 = Location.at("tooling/fixtures/src/program_inventory.rs", 149, 13);
+const panicSite3 = Location.at("tooling/fixtures/src/program_inventory.rs", 150, 13);
+const panicSite4 = Location.at("tooling/fixtures/src/program_inventory.rs", 167, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/program_inventory.rs", 169, 31);
+const panicSite6 = Location.at("tooling/fixtures/src/program_inventory.rs", 211, 26);
+const panicSite7 = Location.at("tooling/fixtures/src/program_inventory.rs", 211, 39);
+const panicSite8 = Location.at("tooling/fixtures/src/program_inventory.rs", 295, 44);
+const panicSite9 = Location.at("tooling/fixtures/src/program_inventory.rs", 296, 48);
+const panicSite10 = Location.at("tooling/fixtures/src/program_inventory.rs", 297, 5);
 function dropGlue0(value: Result<bigint, Dyn<ErrorVtable>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);

@@ -72,7 +72,7 @@ extension crate {
             public static func eq(_ this: crate.non_zero.Ticket, _ other: crate.non_zero.Ticket) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = this.seat == other.seat
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.eq(this.id, other.id, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (12 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.eq(this.id, other.id, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (12 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -166,7 +166,7 @@ extension crate {
         }
 
         public static func cloned<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (27 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (27 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func converted_by<T, Witness1: RydshiftMirror.FromWitness, Witness2: RydshiftMirror.DisplayWitness, DropT: RydshiftMirror.DropGlue>(_ value: Swift.UInt8, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == T, Witness1.Source == Swift.UInt8, Witness2.Value == T, DropT.Value == T {
@@ -174,7 +174,7 @@ extension crate {
             var temporary: Swift.Optional<T> = nil
             do throws(RydshiftMirror.Panic) {
                 var value_2: RydshiftMirror.Arguments
-                temporary = .`some`(try Witness1.from(value, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (31 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                temporary = .`some`(try Witness1.from(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (31 as Swift.UInt32), column: (19 as Swift.UInt32))))
                 let args: RydshiftMirror.Tuple1<T> = RydshiftMirror.Tuple1(temporary!)
                 let value_3: T = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -204,7 +204,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let result: Swift.UInt32 = try Witness1.into(value, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (35 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let result: Swift.UInt32 = try Witness1.into(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (35 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     try DropT.drop(value)
@@ -226,7 +226,7 @@ extension crate {
             var temporary: Swift.Optional<RydshiftMirror.RustResult<T, Witness1.Error>> = nil
             do throws(RydshiftMirror.Panic) {
                 var value_2: RydshiftMirror.Arguments
-                temporary = .`some`(try Witness1.tryFrom(value, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (43 as Swift.UInt32), column: (21 as Swift.UInt32))))
+                temporary = .`some`(try Witness1.tryFrom(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (43 as Swift.UInt32), column: (21 as Swift.UInt32))))
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<T, Witness1.Error>> = RydshiftMirror.Tuple1(temporary!)
                 let value_3: RydshiftMirror.RustResult<T, Witness1.Error> = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -267,7 +267,7 @@ extension crate {
             var temporary: Swift.Optional<RydshiftMirror.RustResult<T, Witness1.Error>> = nil
             do throws(RydshiftMirror.Panic) {
                 var value_2: RydshiftMirror.Arguments
-                temporary = .`some`(try Witness1.tryFrom(value, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (51 as Swift.UInt32), column: (21 as Swift.UInt32))))
+                temporary = .`some`(try Witness1.tryFrom(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (51 as Swift.UInt32), column: (21 as Swift.UInt32))))
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<T, Witness1.Error>> = RydshiftMirror.Tuple1(temporary!)
                 let value_3: RydshiftMirror.RustResult<T, Witness1.Error> = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -362,7 +362,7 @@ extension crate {
             } else {
                 nonZero_2 = value_7
             }
-            let five: Swift.UInt8 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (66 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            let five: Swift.UInt8 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (66 as Swift.UInt32), column: (35 as Swift.UInt32)))
             let back: Swift.UInt8 = five
             do {
                 var value_8: RydshiftMirror.Arguments
@@ -510,7 +510,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (84 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (84 as Swift.UInt32), column: (35 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(five)
@@ -539,7 +539,7 @@ extension crate {
             } else {
                 nonZero_1 = value_7
             }
-            let big: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (86 as Swift.UInt32), column: (36 as Swift.UInt32)))
+            let big: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (86 as Swift.UInt32), column: (36 as Swift.UInt32)))
             do {
                 var value_8: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(big)
@@ -583,7 +583,7 @@ extension crate {
             } else {
                 nonZero_2 = value_20
             }
-            let negative: Swift.Int32 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (88 as Swift.UInt32), column: (42 as Swift.UInt32)))
+            let negative: Swift.Int32 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (88 as Swift.UInt32), column: (42 as Swift.UInt32)))
             do {
                 var value_21: RydshiftMirror.Arguments
                 let args_4: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(negative)
@@ -612,7 +612,7 @@ extension crate {
             } else {
                 nonZero_3 = value_27
             }
-            let wide: Swift.UInt64 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (90 as Swift.UInt32), column: (39 as Swift.UInt32)))
+            let wide: Swift.UInt64 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (90 as Swift.UInt32), column: (39 as Swift.UInt32)))
             do {
                 var value_28: RydshiftMirror.Arguments
                 let args_6: RydshiftMirror.Tuple1<Swift.UInt64> = RydshiftMirror.Tuple1(wide)
@@ -664,7 +664,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (96 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (96 as Swift.UInt32), column: (35 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: (Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>) = (RydshiftMirror.Integer<Swift.UInt8>.checkedAdd(five, (250 as Swift.UInt8)), RydshiftMirror.Integer<Swift.UInt8>.checkedAdd(five, (251 as Swift.UInt8)))
@@ -704,7 +704,7 @@ extension crate {
             } else {
                 nonZero_1 = value_9
             }
-            let fifty_one: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (99 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            let fifty_one: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (99 as Swift.UInt32), column: (41 as Swift.UInt32)))
             let value_10: Swift.UInt8 = (52 as Swift.UInt8)
             let nonZero_2: Swift.Optional<Swift.UInt8>
             if value_10 == 0 {
@@ -712,7 +712,7 @@ extension crate {
             } else {
                 nonZero_2 = value_10
             }
-            let fifty_two: Swift.UInt8 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (100 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            let fifty_two: Swift.UInt8 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (100 as Swift.UInt32), column: (41 as Swift.UInt32)))
             do {
                 var value_11: RydshiftMirror.Arguments
                 let args_4: (Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>, Swift.UInt8, Swift.UInt8) = (RydshiftMirror.Integer<Swift.UInt8>.checkedMul(five, fifty_one), RydshiftMirror.Integer<Swift.UInt8>.checkedMul(five, fifty_two), RydshiftMirror.Integer<Swift.UInt8>.saturatingMul(five, fifty_one), RydshiftMirror.Integer<Swift.UInt8>.saturatingMul(five, fifty_two))
@@ -748,7 +748,7 @@ extension crate {
                 } else {
                     nonZero_3 = value_20
                 }
-                let value_22: Swift.Optional<Swift.UInt8> = RydshiftMirror.Integer<Swift.UInt8>.checkedPow(try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (110 as Swift.UInt32), column: (29 as Swift.UInt32))), (2 as Swift.UInt32))
+                let value_22: Swift.Optional<Swift.UInt8> = RydshiftMirror.Integer<Swift.UInt8>.checkedPow(try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (110 as Swift.UInt32), column: (29 as Swift.UInt32))), (2 as Swift.UInt32))
                 let value_21: Swift.UInt8 = (16 as Swift.UInt8)
                 let nonZero_4: Swift.Optional<Swift.UInt8>
                 if value_21 == 0 {
@@ -756,7 +756,7 @@ extension crate {
                 } else {
                     nonZero_4 = value_21
                 }
-                let value_24: Swift.Optional<Swift.UInt8> = RydshiftMirror.Integer<Swift.UInt8>.checkedPow(try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (111 as Swift.UInt32), column: (29 as Swift.UInt32))), (2 as Swift.UInt32))
+                let value_24: Swift.Optional<Swift.UInt8> = RydshiftMirror.Integer<Swift.UInt8>.checkedPow(try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (111 as Swift.UInt32), column: (29 as Swift.UInt32))), (2 as Swift.UInt32))
                 let value_23: Swift.UInt8 = (7 as Swift.UInt8)
                 let nonZero_5: Swift.Optional<Swift.UInt8>
                 if value_23 == 0 {
@@ -764,7 +764,7 @@ extension crate {
                 } else {
                     nonZero_5 = value_23
                 }
-                let value_26: Swift.UInt8 = RydshiftMirror.Integer<Swift.UInt8>.saturatingPow(try nonZero_5.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (112 as Swift.UInt32), column: (28 as Swift.UInt32))), (3 as Swift.UInt32))
+                let value_26: Swift.UInt8 = RydshiftMirror.Integer<Swift.UInt8>.saturatingPow(try nonZero_5.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (112 as Swift.UInt32), column: (28 as Swift.UInt32))), (3 as Swift.UInt32))
                 let value_25: Swift.UInt16 = (2 as Swift.UInt16)
                 let nonZero_6: Swift.Optional<Swift.UInt16>
                 if value_25 == 0 {
@@ -772,7 +772,7 @@ extension crate {
                 } else {
                     nonZero_6 = value_25
                 }
-                let args_6: (Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>, Swift.UInt8, Swift.UInt16) = (value_22, value_24, value_26, RydshiftMirror.Integer<Swift.UInt16>.saturatingPow(try nonZero_6.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (113 as Swift.UInt32), column: (29 as Swift.UInt32))), (4 as Swift.UInt32)))
+                let args_6: (Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>, Swift.UInt8, Swift.UInt16) = (value_22, value_24, value_26, RydshiftMirror.Integer<Swift.UInt16>.saturatingPow(try nonZero_6.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (113 as Swift.UInt32), column: (29 as Swift.UInt32))), (4 as Swift.UInt32)))
                 let value_27: Swift.Optional<Swift.UInt8> = args_6.0
                 let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_27, formatter_8)
@@ -803,7 +803,7 @@ extension crate {
             } else {
                 nonZero_7 = value_34
             }
-            let eight: Swift.UInt32 = try nonZero_7.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (115 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            let eight: Swift.UInt32 = try nonZero_7.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (115 as Swift.UInt32), column: (37 as Swift.UInt32)))
             do {
                 var value_35: RydshiftMirror.Arguments
                 let value_37: Swift.UInt32 = RydshiftMirror.Integer<Swift.UInt8>.leadingZeros(five)
@@ -817,7 +817,7 @@ extension crate {
                 } else {
                     nonZero_8 = value_36
                 }
-                let args_8: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.Bool, Swift.Bool) = (value_37, value_38, value_39, value_40, RydshiftMirror.Integer<Swift.UInt32>.isPowerOfTwo(try nonZero_8.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (122 as Swift.UInt32), column: (29 as Swift.UInt32)))))
+                let args_8: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.Bool, Swift.Bool) = (value_37, value_38, value_39, value_40, RydshiftMirror.Integer<Swift.UInt32>.isPowerOfTwo(try nonZero_8.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (122 as Swift.UInt32), column: (29 as Swift.UInt32)))))
                 let value_41: Swift.UInt32 = args_8.0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_41, formatter_12)
@@ -856,7 +856,7 @@ extension crate {
                 } else {
                     nonZero_9 = value_51
                 }
-                let args_10: (Swift.UInt32, Swift.UInt32) = (value_52, RydshiftMirror.Integer<Swift.UInt16>.countOnes(try nonZero_9.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (127 as Swift.UInt32), column: (32 as Swift.UInt32)))))
+                let args_10: (Swift.UInt32, Swift.UInt32) = (value_52, RydshiftMirror.Integer<Swift.UInt16>.countOnes(try nonZero_9.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (127 as Swift.UInt32), column: (32 as Swift.UInt32)))))
                 let value_53: Swift.UInt32 = args_10.0
                 let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt32>.Display>.fmt(value_53, formatter_17)
@@ -877,7 +877,7 @@ extension crate {
             } else {
                 nonZero_10 = value_56
             }
-            let thousand: Swift.UInt32 = try nonZero_10.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (129 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            let thousand: Swift.UInt32 = try nonZero_10.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (129 as Swift.UInt32), column: (43 as Swift.UInt32)))
             do {
                 var value_57: RydshiftMirror.Arguments
                 let value_59: Swift.UInt32 = RydshiftMirror.Integer<Swift.UInt32>.nonZeroIlog2(thousand)
@@ -889,7 +889,7 @@ extension crate {
                 } else {
                     nonZero_11 = value_58
                 }
-                let value_62: Swift.UInt32 = RydshiftMirror.Integer<Swift.UInt32>.isqrt(try nonZero_11.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (134 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                let value_62: Swift.UInt32 = RydshiftMirror.Integer<Swift.UInt32>.isqrt(try nonZero_11.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (134 as Swift.UInt32), column: (30 as Swift.UInt32))))
                 let value_63: Swift.Optional<Swift.UInt8> = RydshiftMirror.Integer<Swift.UInt8>.checkedNextPowerOfTwo(five)
                 let value_61: Swift.UInt8 = (200 as Swift.UInt8)
                 let nonZero_12: Swift.Optional<Swift.UInt8>
@@ -898,7 +898,7 @@ extension crate {
                 } else {
                     nonZero_12 = value_61
                 }
-                let args_12: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>) = (value_59, value_60, value_62, value_63, RydshiftMirror.Integer<Swift.UInt8>.checkedNextPowerOfTwo(try nonZero_12.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (136 as Swift.UInt32), column: (30 as Swift.UInt32)))))
+                let args_12: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>) = (value_59, value_60, value_62, value_63, RydshiftMirror.Integer<Swift.UInt8>.checkedNextPowerOfTwo(try nonZero_12.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (136 as Swift.UInt32), column: (30 as Swift.UInt32)))))
                 let value_64: Swift.UInt32 = args_12.0
                 let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_64, formatter_19)
@@ -934,7 +934,7 @@ extension crate {
             } else {
                 nonZero_13 = value_73
             }
-            let negative: Swift.Int32 = try nonZero_13.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (138 as Swift.UInt32), column: (42 as Swift.UInt32)))
+            let negative: Swift.Int32 = try nonZero_13.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (138 as Swift.UInt32), column: (42 as Swift.UInt32)))
             let value_74: Swift.Int8 = (-128 as Swift.Int8)
             let nonZero_14: Swift.Optional<Swift.Int8>
             if value_74 == 0 {
@@ -942,7 +942,7 @@ extension crate {
             } else {
                 nonZero_14 = value_74
             }
-            let lowest: Swift.Int8 = try nonZero_14.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (139 as Swift.UInt32), column: (40 as Swift.UInt32)))
+            let lowest: Swift.Int8 = try nonZero_14.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (139 as Swift.UInt32), column: (40 as Swift.UInt32)))
             do {
                 var value_75: RydshiftMirror.Arguments
                 let args_14: (Swift.UInt32, Swift.UInt32, Swift.Bool, Swift.Bool, Swift.UInt32) = (RydshiftMirror.Integer<Swift.Int32>.leadingZeros(negative), RydshiftMirror.Integer<Swift.Int32>.trailingZeros(negative), RydshiftMirror.Integer<Swift.Int32>.isNegative(negative), RydshiftMirror.Integer<Swift.Int32>.isPositive(negative), RydshiftMirror.Integer<Swift.Int32>.unsignedAbs(negative))
@@ -1047,7 +1047,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (167 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (167 as Swift.UInt32), column: (35 as Swift.UInt32)))
             let value_1: Swift.UInt8 = (255 as Swift.UInt8)
             let nonZero_1: Swift.Optional<Swift.UInt8>
             if value_1 == 0 {
@@ -1055,11 +1055,11 @@ extension crate {
             } else {
                 nonZero_1 = value_1
             }
-            let big: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (168 as Swift.UInt32), column: (36 as Swift.UInt32)))
+            let big: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (168 as Swift.UInt32), column: (36 as Swift.UInt32)))
             let again: Swift.UInt8 = try crate.non_zero.cloned(five, RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args: (Swift.Bool, Swift.Bool, Swift.Bool, Swift.Bool, RydshiftMirror.Ordering, Swift.Optional<RydshiftMirror.Ordering>) = (try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.lt(five, big, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (172 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.eq(five, again, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (173 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.ne(five, big), try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.ge(big, five, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (175 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(five, big), try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.partialCmp(big, five, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (177 as Swift.UInt32), column: (13 as Swift.UInt32))))
+                let args: (Swift.Bool, Swift.Bool, Swift.Bool, Swift.Bool, RydshiftMirror.Ordering, Swift.Optional<RydshiftMirror.Ordering>) = (try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.lt(five, big, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (172 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.eq(five, again, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (173 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.ne(five, big), try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.ge(big, five, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (175 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(five, big), try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.partialCmp(big, five, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (177 as Swift.UInt32), column: (13 as Swift.UInt32))))
                 let value_3: Swift.Bool = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_3, formatter)
@@ -1104,7 +1104,7 @@ extension crate {
                 } else {
                     nonZero_2 = value_15
                 }
-                let value_17: Swift.UInt8 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (184 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                let value_17: Swift.UInt8 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (184 as Swift.UInt32), column: (14 as Swift.UInt32)))
                 let value_18: Swift.UInt8 = five
                 let value_16: Swift.UInt8 = (7 as Swift.UInt8)
                 let nonZero_3: Swift.Optional<Swift.UInt8>
@@ -1113,7 +1113,7 @@ extension crate {
                 } else {
                     nonZero_3 = value_16
                 }
-                let args_2: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (value_19, value_20, try RydshiftMirror.Integer<Swift.UInt8>.Ord.clamp(value_17, value_18, try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (185 as Swift.UInt32), column: (45 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (185 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                let args_2: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (value_19, value_20, try RydshiftMirror.Integer<Swift.UInt8>.Ord.clamp(value_17, value_18, try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (185 as Swift.UInt32), column: (45 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (185 as Swift.UInt32), column: (14 as Swift.UInt32))))
                 let value_21: Swift.UInt8 = args_2.0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt8>.Display>.fmt(value_21, formatter_6)
@@ -1141,7 +1141,7 @@ extension crate {
                 } else {
                     nonZero_4 = value_27
                 }
-                return try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (189 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                return try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (189 as Swift.UInt32), column: (42 as Swift.UInt32)))
             }
             let values: RydshiftMirror.Vec<Swift.UInt32> = try operand!.map(called_closure_9).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&values.elements, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: true, freeze: true))
@@ -1186,7 +1186,7 @@ extension crate {
             } else {
                 nonZero_5 = value_36
             }
-            let value_38: crate.non_zero.Ticket = crate.non_zero.Ticket(id: try nonZero_5.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (201 as Swift.UInt32), column: (34 as Swift.UInt32))), seat: (4 as Swift.UInt8))
+            let value_38: crate.non_zero.Ticket = crate.non_zero.Ticket(id: try nonZero_5.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (201 as Swift.UInt32), column: (34 as Swift.UInt32))), seat: (4 as Swift.UInt8))
             let value_37: Swift.UInt32 = (3 as Swift.UInt32)
             let nonZero_6: Swift.Optional<Swift.UInt32>
             if value_37 == 0 {
@@ -1194,7 +1194,7 @@ extension crate {
             } else {
                 nonZero_6 = value_37
             }
-            let value_40: crate.non_zero.Ticket = crate.non_zero.Ticket(id: try nonZero_6.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (205 as Swift.UInt32), column: (33 as Swift.UInt32))), seat: (9 as Swift.UInt8))
+            let value_40: crate.non_zero.Ticket = crate.non_zero.Ticket(id: try nonZero_6.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (205 as Swift.UInt32), column: (33 as Swift.UInt32))), seat: (9 as Swift.UInt8))
             let value_39: Swift.UInt32 = (12 as Swift.UInt32)
             let nonZero_7: Swift.Optional<Swift.UInt32>
             if value_39 == 0 {
@@ -1202,7 +1202,7 @@ extension crate {
             } else {
                 nonZero_7 = value_39
             }
-            let tickets: RydshiftMirror.Vec<crate.non_zero.Ticket> = RydshiftMirror.Vec<crate.non_zero.Ticket>(elements: [value_38, value_40, crate.non_zero.Ticket(id: try nonZero_7.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (209 as Swift.UInt32), column: (34 as Swift.UInt32))), seat: (1 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
+            let tickets: RydshiftMirror.Vec<crate.non_zero.Ticket> = RydshiftMirror.Vec<crate.non_zero.Ticket>(elements: [value_38, value_40, crate.non_zero.Ticket(id: try nonZero_7.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (209 as Swift.UInt32), column: (34 as Swift.UInt32))), seat: (1 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&tickets.elements, crate.non_zero.impl7.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_42: RydshiftMirror.Arguments
@@ -1216,17 +1216,17 @@ extension crate {
                 try RydshiftMirror.Io.print(value_42)
             }
             let value_44 = tickets
-            let value_45 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_44.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (215 as Swift.UInt32), column: (32 as Swift.UInt32)))
+            let value_45 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_44.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (215 as Swift.UInt32), column: (32 as Swift.UInt32)))
             let first: crate.non_zero.Ticket = try crate.non_zero.cloned(value_44.elements[value_45], crate.non_zero.impl2.self, RydshiftMirror.NoGlue<crate.non_zero.Ticket>.self)
             do {
                 var value_46: RydshiftMirror.Arguments
                 let value_49: crate.non_zero.Ticket = first
                 let value_47 = tickets
-                let value_48 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_47.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (216 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                let value_48 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_47.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (216 as Swift.UInt32), column: (39 as Swift.UInt32)))
                 let value_53: Swift.Bool = try crate.non_zero.impl5.eq(value_49, value_47.elements[value_48])
                 let value_52: crate.non_zero.Ticket = first
                 let value_50 = tickets
-                let value_51 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_50.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (216 as Swift.UInt32), column: (60 as Swift.UInt32)))
+                let value_51 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_50.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (216 as Swift.UInt32), column: (60 as Swift.UInt32)))
                 let args_10: (Swift.Bool, Swift.Bool) = (value_53, try crate.non_zero.impl5.eq(value_52, value_50.elements[value_51]))
                 let value_54: Swift.Bool = args_10.0
                 let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1250,7 +1250,7 @@ extension crate {
                 } else {
                     nonZero_8 = value_57
                 }
-                try value_58.push(crate.non_zero.Ticket(id: try nonZero_8.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (218 as Swift.UInt32), column: (30 as Swift.UInt32))), seat: (0 as Swift.UInt8)))
+                try value_58.push(crate.non_zero.Ticket(id: try nonZero_8.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (218 as Swift.UInt32), column: (30 as Swift.UInt32))), seat: (0 as Swift.UInt8)))
             }
             do {
                 var value_59: RydshiftMirror.Arguments
@@ -1274,7 +1274,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (225 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            let five: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (225 as Swift.UInt32), column: (35 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1((try crate.non_zero.hashed(five, RydshiftMirror.Integer<Swift.UInt8>.Hash.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)) == (try crate.non_zero.hashed((5 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Hash.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)))
@@ -1297,7 +1297,7 @@ extension crate {
                     } else {
                         nonZero_1 = value_4
                     }
-                    _ = try value_5.insert(try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (229 as Swift.UInt32), column: (41 as Swift.UInt32))))
+                    _ = try value_5.insert(try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (229 as Swift.UInt32), column: (41 as Swift.UInt32))))
                 }
             }
             let operand: Swift.Optional<RydshiftMirror.Iter<Swift.UInt16>> = .`some`(seen.iter())
@@ -1317,7 +1317,7 @@ extension crate {
                 } else {
                     nonZero_2 = value_8
                 }
-                let value_13: Swift.Bool = try value_9.containsBorrowed(try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (236 as Swift.UInt32), column: (40 as Swift.UInt32))), RydshiftMirror.Itself<Swift.UInt16>.self, RydshiftMirror.Integer<Swift.UInt16>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self)
+                let value_13: Swift.Bool = try value_9.containsBorrowed(try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (236 as Swift.UInt32), column: (40 as Swift.UInt32))), RydshiftMirror.Itself<Swift.UInt16>.self, RydshiftMirror.Integer<Swift.UInt16>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self)
                 let value_12: RydshiftMirror.HashSet<Swift.UInt16, RydshiftMirror.RandomState> = seen
                 let value_11: Swift.UInt16 = (4 as Swift.UInt16)
                 let nonZero_3: Swift.Optional<Swift.UInt16>
@@ -1326,7 +1326,7 @@ extension crate {
                 } else {
                     nonZero_3 = value_11
                 }
-                let args_2: (Swift.UInt, Swift.Bool, Swift.Bool, RydshiftMirror.Vec<Swift.UInt16>) = (value_10, value_13, try value_12.containsBorrowed(try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (237 as Swift.UInt32), column: (40 as Swift.UInt32))), RydshiftMirror.Itself<Swift.UInt16>.self, RydshiftMirror.Integer<Swift.UInt16>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self), listed)
+                let args_2: (Swift.UInt, Swift.Bool, Swift.Bool, RydshiftMirror.Vec<Swift.UInt16>) = (value_10, value_13, try value_12.containsBorrowed(try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (237 as Swift.UInt32), column: (40 as Swift.UInt32))), RydshiftMirror.Itself<Swift.UInt16>.self, RydshiftMirror.Integer<Swift.UInt16>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self), listed)
                 let value_14: Swift.UInt = args_2.0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_14, formatter_1)
@@ -1412,7 +1412,7 @@ extension crate {
                 } else {
                     nonZero_2 = value_13
                 }
-                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.Option<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(value_14, nonZero_2, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (249 as Swift.UInt32), column: (23 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Option<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(maybe, none, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (249 as Swift.UInt32), column: (49 as Swift.UInt32))))
+                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.Option<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(value_14, nonZero_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (249 as Swift.UInt32), column: (23 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Option<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(maybe, none, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (249 as Swift.UInt32), column: (49 as Swift.UInt32))))
                 let value_15: Swift.Bool = args_2.0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_15, formatter_4)
@@ -1449,7 +1449,7 @@ extension crate {
             }
             let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt8>> = .`some`(RydshiftMirror.Elements([(0 as Swift.UInt8), (1 as Swift.UInt8), (2 as Swift.UInt8)], .positional))
             let called_closure_9: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> = { (value_22: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
-                let value_23: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.mul(value_22, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (255 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                let value_23: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.mul(value_22, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (255 as Swift.UInt32), column: (35 as Swift.UInt32)))
                 let nonZero_3: Swift.Optional<Swift.UInt8>
                 if value_23 == 0 {
                     nonZero_3 = nil
@@ -1564,7 +1564,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let negative: Swift.Int32 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (286 as Swift.UInt32), column: (42 as Swift.UInt32)))
+            let negative: Swift.Int32 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (286 as Swift.UInt32), column: (42 as Swift.UInt32)))
             let value_1: Swift.Int8 = (7 as Swift.Int8)
             let nonZero_1: Swift.Optional<Swift.Int8>
             if value_1 == 0 {
@@ -1572,7 +1572,7 @@ extension crate {
             } else {
                 nonZero_1 = value_1
             }
-            let positive: Swift.Int8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (287 as Swift.UInt32), column: (39 as Swift.UInt32)))
+            let positive: Swift.Int8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (287 as Swift.UInt32), column: (39 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let value_4: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.abs(negative)
@@ -1584,7 +1584,7 @@ extension crate {
                 } else {
                     nonZero_2 = value_3
                 }
-                let args: (Swift.Int32, Swift.Int8, Swift.Int64, Swift.Int16) = (value_4, value_5, try RydshiftMirror.Integer<Swift.Int64>.abs(try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (292 as Swift.UInt32), column: (30 as Swift.UInt32)))), try RydshiftMirror.Integer<Swift.Int16>.abs((32767 as Swift.Int16)))
+                let args: (Swift.Int32, Swift.Int8, Swift.Int64, Swift.Int16) = (value_4, value_5, try RydshiftMirror.Integer<Swift.Int64>.abs(try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (292 as Swift.UInt32), column: (30 as Swift.UInt32)))), try RydshiftMirror.Integer<Swift.Int16>.abs((32767 as Swift.Int16)))
                 let value_6: Swift.Int32 = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.Int32>.Display>.fmt(value_6, formatter)
@@ -1661,7 +1661,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let three: Swift.UInt32 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (305 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            let three: Swift.UInt32 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (305 as Swift.UInt32), column: (37 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32) = ((10 as Swift.UInt32) / three, (10 as Swift.UInt32) % three, (4294967295 as Swift.UInt32) / three, (2 as Swift.UInt32) % three)
@@ -1698,7 +1698,7 @@ extension crate {
                 } else {
                     nonZero_1 = value_9
                 }
-                let value_11: Swift.UInt8 = value_10 / (try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (314 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                let value_11: Swift.UInt8 = value_10 / (try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (314 as Swift.UInt32), column: (33 as Swift.UInt32))))
                 total = value_11
             }
             do {
@@ -1721,7 +1721,7 @@ extension crate {
                 } else {
                     nonZero_2 = value_14
                 }
-                let value_16: Swift.UInt8 = value_15 % (try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (316 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                let value_16: Swift.UInt8 = value_15 % (try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (316 as Swift.UInt32), column: (33 as Swift.UInt32))))
                 total = value_16
             }
             do {
@@ -1744,7 +1744,7 @@ extension crate {
             } else {
                 nonZero_3 = value_19
             }
-            let two: Swift.UInt16 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (320 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            let two: Swift.UInt16 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (320 as Swift.UInt32), column: (35 as Swift.UInt32)))
             do {
                 var value_20: RydshiftMirror.Arguments
                 let value_22: Swift.UInt64 = RydshiftMirror.Integer<Swift.UInt64>.nonZeroDivCeil(one, max)
@@ -1756,7 +1756,7 @@ extension crate {
                 } else {
                     nonZero_4 = value_21
                 }
-                let value_25: Swift.UInt16 = RydshiftMirror.Integer<Swift.UInt16>.nonZeroDivCeil(try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (325 as Swift.UInt32), column: (29 as Swift.UInt32))), two)
+                let value_25: Swift.UInt16 = RydshiftMirror.Integer<Swift.UInt16>.nonZeroDivCeil(try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (325 as Swift.UInt32), column: (29 as Swift.UInt32))), two)
                 let value_24: Swift.UInt16 = (8 as Swift.UInt16)
                 let nonZero_5: Swift.Optional<Swift.UInt16>
                 if value_24 == 0 {
@@ -1764,7 +1764,7 @@ extension crate {
                 } else {
                     nonZero_5 = value_24
                 }
-                let args_6: (Swift.UInt64, Swift.UInt64, Swift.UInt16, Swift.UInt16) = (value_22, value_23, value_25, RydshiftMirror.Integer<Swift.UInt16>.nonZeroDivCeil(try nonZero_5.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (326 as Swift.UInt32), column: (29 as Swift.UInt32))), two))
+                let args_6: (Swift.UInt64, Swift.UInt64, Swift.UInt16, Swift.UInt16) = (value_22, value_23, value_25, RydshiftMirror.Integer<Swift.UInt16>.nonZeroDivCeil(try nonZero_5.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (326 as Swift.UInt32), column: (29 as Swift.UInt32))), two))
                 let value_26: Swift.UInt64 = args_6.0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt64>.Display>.fmt(value_26, formatter_6)
@@ -1798,7 +1798,7 @@ extension crate {
                 } else {
                     nonZero_6 = value_34
                 }
-                let value_37: Swift.UInt64 = RydshiftMirror.Integer<Swift.UInt64>.nonZeroMidpoint(value_35, try nonZero_6.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (330 as Swift.UInt32), column: (38 as Swift.UInt32))))
+                let value_37: Swift.UInt64 = RydshiftMirror.Integer<Swift.UInt64>.nonZeroMidpoint(value_35, try nonZero_6.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (330 as Swift.UInt32), column: (38 as Swift.UInt32))))
                 let value_38: Swift.UInt64 = RydshiftMirror.Integer<Swift.UInt64>.nonZeroMidpoint(max, max)
                 let value_39: Swift.UInt64 = RydshiftMirror.Integer<Swift.UInt64>.nonZeroMidpoint(max, one)
                 let value_36: Swift.UInt8 = (254 as Swift.UInt8)
@@ -1808,7 +1808,7 @@ extension crate {
                 } else {
                     nonZero_7 = value_36
                 }
-                let value_43: Swift.UInt8 = RydshiftMirror.Integer<Swift.UInt8>.nonZeroMidpoint(try nonZero_7.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (333 as Swift.UInt32), column: (30 as Swift.UInt32))), (255 as Swift.UInt8))
+                let value_43: Swift.UInt8 = RydshiftMirror.Integer<Swift.UInt8>.nonZeroMidpoint(try nonZero_7.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (333 as Swift.UInt32), column: (30 as Swift.UInt32))), (255 as Swift.UInt8))
                 let value_40: Swift.UInt = (9 as Swift.UInt)
                 let nonZero_8: Swift.Optional<Swift.UInt>
                 if value_40 == 0 {
@@ -1816,7 +1816,7 @@ extension crate {
                 } else {
                     nonZero_8 = value_40
                 }
-                let value_42: Swift.UInt = try nonZero_8.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (335 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                let value_42: Swift.UInt = try nonZero_8.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (335 as Swift.UInt32), column: (14 as Swift.UInt32)))
                 let value_41: Swift.UInt = (4 as Swift.UInt)
                 let nonZero_9: Swift.Optional<Swift.UInt>
                 if value_41 == 0 {
@@ -1824,7 +1824,7 @@ extension crate {
                 } else {
                     nonZero_9 = value_41
                 }
-                let args_8: (Swift.UInt64, Swift.UInt64, Swift.UInt64, Swift.UInt8, Swift.UInt) = (value_37, value_38, value_39, value_43, RydshiftMirror.Integer<Swift.UInt>.nonZeroDivCeil(value_42, try nonZero_9.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (336 as Swift.UInt32), column: (39 as Swift.UInt32)))))
+                let args_8: (Swift.UInt64, Swift.UInt64, Swift.UInt64, Swift.UInt8, Swift.UInt) = (value_37, value_38, value_39, value_43, RydshiftMirror.Integer<Swift.UInt>.nonZeroDivCeil(value_42, try nonZero_9.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (336 as Swift.UInt32), column: (39 as Swift.UInt32)))))
                 let value_44: Swift.UInt64 = args_8.0
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt64>.Display>.fmt(value_44, formatter_10)
@@ -1864,7 +1864,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let four: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (341 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            let four: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (341 as Swift.UInt32), column: (35 as Swift.UInt32)))
             let value_1: Swift.UInt8 = (1 as Swift.UInt8)
             let nonZero_1: Swift.Optional<Swift.UInt8>
             if value_1 == 0 {
@@ -1872,7 +1872,7 @@ extension crate {
             } else {
                 nonZero_1 = value_1
             }
-            let one: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (342 as Swift.UInt32), column: (34 as Swift.UInt32)))
+            let one: Swift.UInt8 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (342 as Swift.UInt32), column: (34 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (four | one, four | (2 as Swift.UInt8), (8 as Swift.UInt8) | four)
@@ -1901,7 +1901,7 @@ extension crate {
             } else {
                 nonZero_2 = value_8
             }
-            var flags: Swift.UInt32 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (344 as Swift.UInt32), column: (42 as Swift.UInt32)))
+            var flags: Swift.UInt32 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (344 as Swift.UInt32), column: (42 as Swift.UInt32)))
             do {
                 let value_9: Swift.UInt32 = (1 as Swift.UInt32)
                 let nonZero_3: Swift.Optional<Swift.UInt32>
@@ -1910,7 +1910,7 @@ extension crate {
                 } else {
                     nonZero_3 = value_9
                 }
-                let value_10 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (345 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                let value_10 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (345 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 flags = flags | value_10
             }
             flags = flags | (6 as Swift.UInt32)
@@ -1923,7 +1923,7 @@ extension crate {
                 } else {
                     nonZero_4 = value_12
                 }
-                let args_2: (Swift.Int8, Swift.UInt32) = ((try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (347 as Swift.UInt32), column: (52 as Swift.UInt32)))) | (1 as Swift.Int8), flags)
+                let args_2: (Swift.Int8, Swift.UInt32) = ((try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (347 as Swift.UInt32), column: (52 as Swift.UInt32)))) | (1 as Swift.Int8), flags)
                 let value_13: Swift.UInt32 = args_2.1
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Integer<Swift.UInt32>.Display>.fmt(value_13, formatter_3)
@@ -1948,7 +1948,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let small: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (351 as Swift.UInt32), column: (38 as Swift.UInt32)))
+            let small: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (351 as Swift.UInt32), column: (38 as Swift.UInt32)))
             let wide: Swift.UInt32 = Swift.UInt32(small)
             let signed: Swift.Int16 = Swift.Int16(small)
             do {
@@ -1979,7 +1979,7 @@ extension crate {
             } else {
                 nonZero_1 = value_7
             }
-            let big: Swift.UInt16 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (355 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            let big: Swift.UInt16 = try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (355 as Swift.UInt32), column: (37 as Swift.UInt32)))
             let value_8: Swift.UInt16 = (255 as Swift.UInt16)
             let nonZero_2: Swift.Optional<Swift.UInt16>
             if value_8 == 0 {
@@ -1987,7 +1987,7 @@ extension crate {
             } else {
                 nonZero_2 = value_8
             }
-            let fits: Swift.UInt16 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (356 as Swift.UInt32), column: (38 as Swift.UInt32)))
+            let fits: Swift.UInt16 = try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (356 as Swift.UInt32), column: (38 as Swift.UInt32)))
             do {
                 var value_9: RydshiftMirror.Arguments
                 let args_2: (RydshiftMirror.RustResult<Swift.UInt8, RydshiftMirror.TryFromIntError>, RydshiftMirror.RustResult<Swift.UInt8, RydshiftMirror.TryFromIntError>) = (RydshiftMirror.Integer<Swift.UInt8>.tryFrom(big), RydshiftMirror.Integer<Swift.UInt8>.tryFrom(fits))
@@ -2011,7 +2011,7 @@ extension crate {
             } else {
                 nonZero_3 = value_13
             }
-            let negative: Swift.Int32 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (362 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            let negative: Swift.Int32 = try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (362 as Swift.UInt32), column: (41 as Swift.UInt32)))
             let unsigned: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.TryFromIntError> = RydshiftMirror.Integer<Swift.UInt32>.tryFrom(negative)
             do {
                 var value_14: RydshiftMirror.Arguments
@@ -2022,7 +2022,7 @@ extension crate {
                 } else {
                     nonZero_4 = value_15
                 }
-                let args_4: (RydshiftMirror.RustResult<Swift.Int8, RydshiftMirror.TryFromIntError>, RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.TryFromIntError>) = (RydshiftMirror.Integer<Swift.Int8>.tryFrom(try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (366 as Swift.UInt32), column: (56 as Swift.UInt32)))), unsigned)
+                let args_4: (RydshiftMirror.RustResult<Swift.Int8, RydshiftMirror.TryFromIntError>, RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.TryFromIntError>) = (RydshiftMirror.Integer<Swift.Int8>.tryFrom(try nonZero_4.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (366 as Swift.UInt32), column: (56 as Swift.UInt32)))), unsigned)
                 let value_16: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.TryFromIntError> = args_4.1
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.TryFromIntError>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.TryFromIntError.Debug>.fmt(value_16, formatter_5)
@@ -2177,7 +2177,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let small: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (403 as Swift.UInt32), column: (38 as Swift.UInt32)))
+            let small: Swift.UInt8 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (403 as Swift.UInt32), column: (38 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let temporary: RydshiftMirror.RustString = try crate.non_zero.converted_by(small, RydshiftMirror.Reflexive<Swift.UInt8>.self, RydshiftMirror.Integer<Swift.UInt8>.Display.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
@@ -2213,7 +2213,7 @@ extension crate {
                 } else {
                     nonZero_1 = value_10
                 }
-                let args_2: (Swift.UInt32, Swift.UInt32) = (try crate.non_zero.into_wide(try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (412 as Swift.UInt32), column: (44 as Swift.UInt32))), RydshiftMirror.IntoByFrom<RydshiftMirror.Reflexive<Swift.UInt32>>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self), try crate.non_zero.into_wide((9 as Swift.UInt32), RydshiftMirror.IntoByFrom<RydshiftMirror.Reflexive<Swift.UInt32>>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
+                let args_2: (Swift.UInt32, Swift.UInt32) = (try crate.non_zero.into_wide(try nonZero_1.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (412 as Swift.UInt32), column: (44 as Swift.UInt32))), RydshiftMirror.IntoByFrom<RydshiftMirror.Reflexive<Swift.UInt32>>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self), try crate.non_zero.into_wide((9 as Swift.UInt32), RydshiftMirror.IntoByFrom<RydshiftMirror.Reflexive<Swift.UInt32>>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
                 let value_11: Swift.UInt32 = args_2.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_11, formatter_3)
@@ -2262,7 +2262,7 @@ extension crate {
                 } else {
                     nonZero_2 = value_23
                 }
-                let temporary_6: RydshiftMirror.RustString = try crate.non_zero.narrowed_by(try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (423 as Swift.UInt32), column: (54 as Swift.UInt32))), RydshiftMirror.IntegerTryFrom<Swift.UInt32, Swift.UInt8>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, RydshiftMirror.TryFromIntError.Debug.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+                let temporary_6: RydshiftMirror.RustString = try crate.non_zero.narrowed_by(try nonZero_2.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (423 as Swift.UInt32), column: (54 as Swift.UInt32))), RydshiftMirror.IntegerTryFrom<Swift.UInt32, Swift.UInt8>.self, RydshiftMirror.Integer<Swift.UInt8>.Debug.self, RydshiftMirror.TryFromIntError.Debug.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
                 let value_25: RydshiftMirror.RustString = temporary_6
                 let value_24: Swift.UInt32 = (65535 as Swift.UInt32)
                 let nonZero_3: Swift.Optional<Swift.UInt32>
@@ -2271,7 +2271,7 @@ extension crate {
                 } else {
                     nonZero_3 = value_24
                 }
-                let temporary_7: RydshiftMirror.RustString = try crate.non_zero.narrowed_by(try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (424 as Swift.UInt32), column: (58 as Swift.UInt32))), RydshiftMirror.IntegerTryFrom<Swift.UInt32, Swift.UInt16>.self, RydshiftMirror.Integer<Swift.UInt16>.Debug.self, RydshiftMirror.TryFromIntError.Debug.self, RydshiftMirror.NoGlue<Swift.UInt16>.self)
+                let temporary_7: RydshiftMirror.RustString = try crate.non_zero.narrowed_by(try nonZero_3.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (424 as Swift.UInt32), column: (58 as Swift.UInt32))), RydshiftMirror.IntegerTryFrom<Swift.UInt32, Swift.UInt16>.self, RydshiftMirror.Integer<Swift.UInt16>.Debug.self, RydshiftMirror.TryFromIntError.Debug.self, RydshiftMirror.NoGlue<Swift.UInt16>.self)
                 let args_6: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_25, temporary_7)
                 let value_26: RydshiftMirror.RustString = args_6.0
                 let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -2335,7 +2335,7 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let made: Swift.UInt32 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (451 as Swift.UInt32), column: (36 as Swift.UInt32)))
+            let made: Swift.UInt32 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (451 as Swift.UInt32), column: (36 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(made)
@@ -2383,7 +2383,7 @@ extension crate {
         }
 
         public static func panic_case_parse_zero() throws(RydshiftMirror.Panic) -> () {
-            let parsed: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.nonZeroFromStr(RydshiftMirror.Str("0")).unwrap(RydshiftMirror.ParseIntError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (466 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            let parsed: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.nonZeroFromStr(RydshiftMirror.Str("0")).unwrap(RydshiftMirror.ParseIntError.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (466 as Swift.UInt32), column: (43 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(parsed)
@@ -2406,8 +2406,8 @@ extension crate {
             } else {
                 nonZero = value
             }
-            let wide: Swift.UInt16 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (471 as Swift.UInt32), column: (38 as Swift.UInt32)))
-            let narrow: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.tryFrom(wide).unwrap(RydshiftMirror.TryFromIntError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/non_zero.rs", line: (472 as Swift.UInt32), column: (48 as Swift.UInt32)))
+            let wide: Swift.UInt16 = try nonZero.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (471 as Swift.UInt32), column: (38 as Swift.UInt32)))
+            let narrow: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.tryFrom(wide).unwrap(RydshiftMirror.TryFromIntError.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero.rs", line: (472 as Swift.UInt32), column: (48 as Swift.UInt32)))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(narrow)

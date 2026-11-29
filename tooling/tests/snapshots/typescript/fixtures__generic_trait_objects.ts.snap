@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, U64, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Tuple, deref, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/generic_trait_objects.rs", 58, 27);
-const panicSite1 = Location.at("fixtures/src/generic_trait_objects.rs", 71, 5);
-const panicSite2 = Location.at("fixtures/src/generic_trait_objects.rs", 93, 35);
+const panicSite0 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 58, 27);
+const panicSite1 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 71, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 93, 35);
 function dropGlue0(value: Dyn<{
 	"convert"(arg0: unknown): RustString;
 	"name"(arg0: unknown): RustString;

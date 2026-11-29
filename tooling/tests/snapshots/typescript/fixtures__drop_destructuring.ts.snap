@@ -4,22 +4,22 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, unwinding, continued as mirrorContinued, continueUnwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/drop_destructuring.rs", 22, 30);
-const panicSite1 = Location.at("fixtures/src/drop_destructuring.rs", 23, 16);
-const panicSite2 = Location.at("fixtures/src/drop_destructuring.rs", 23, 34);
-const panicSite3 = Location.at("fixtures/src/drop_destructuring.rs", 24, 16);
-const panicSite4 = Location.at("fixtures/src/drop_destructuring.rs", 24, 34);
-const panicSite5 = Location.at("fixtures/src/drop_destructuring.rs", 32, 18);
-const panicSite6 = Location.at("fixtures/src/drop_destructuring.rs", 32, 9);
-const panicSite7 = Location.at("fixtures/src/drop_destructuring.rs", 79, 5);
-const panicSite8 = Location.at("fixtures/src/drop_destructuring.rs", 97, 9);
-const panicSite9 = Location.at("fixtures/src/drop_destructuring.rs", 151, 9);
-const panicSite10 = Location.at("fixtures/src/drop_destructuring.rs", 158, 33);
-const panicSite11 = Location.at("fixtures/src/drop_destructuring.rs", 170, 14);
-const panicSite12 = Location.at("fixtures/src/drop_destructuring.rs", 170, 5);
-const panicSite13 = Location.at("fixtures/src/drop_destructuring.rs", 257, 57);
-const panicSite14 = Location.at("fixtures/src/drop_destructuring.rs", 257, 38);
-const panicSite15 = Location.at("fixtures/src/drop_destructuring.rs", 257, 29);
+const panicSite0 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 22, 30);
+const panicSite1 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 23, 16);
+const panicSite2 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 23, 34);
+const panicSite3 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 24, 16);
+const panicSite4 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 24, 34);
+const panicSite5 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 32, 18);
+const panicSite6 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 32, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 79, 5);
+const panicSite8 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 97, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 151, 9);
+const panicSite10 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 158, 33);
+const panicSite11 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 170, 14);
+const panicSite12 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 170, 5);
+const panicSite13 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 257, 57);
+const panicSite14 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 257, 38);
+const panicSite15 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 257, 29);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

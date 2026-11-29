@@ -62,7 +62,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_fallbacks.rs", line: (28 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (28 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return
@@ -2781,7 +2781,7 @@ extension crate {
             let value_2 = operand_1!
             let value_3 = { (ignored: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("map_or closure panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_fallbacks.rs", line: (243 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("map_or closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (243 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 } catch let panic_1 {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try crate.std_drop_fallbacks.Noisy._drop(ignored)
@@ -2950,7 +2950,7 @@ extension crate {
                 var owned_held_1: Swift.Bool = true
                 let value = { (ignored: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     _ = held_1
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("filter predicate panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_fallbacks.rs", line: (268 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("filter predicate panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (268 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 let value_1 = operand!
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -3334,7 +3334,7 @@ extension crate {
                 let value = { (ignored: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                     do throws(RydshiftMirror.Panic) {
                         _ = held_1
-                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("unwrap_or_else closure panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_fallbacks.rs", line: (307 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("unwrap_or_else closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (307 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     } catch let panic {
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             try crate.std_drop_fallbacks.Noisy._drop(ignored)
@@ -3443,7 +3443,7 @@ extension crate {
                     let value_1 = { (ignored: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                         do throws(RydshiftMirror.Panic) {
                             _ = other_1
-                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("map_or_else map panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_fallbacks.rs", line: (321 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("map_or_else map panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (321 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         } catch let panic_1 {
                             let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 try crate.std_drop_fallbacks.Noisy._drop(ignored)
@@ -3549,7 +3549,7 @@ extension crate {
                 var owned_held_1: Swift.Bool = true
                 let value = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                     _ = held_1
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("then_with panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_fallbacks.rs", line: (330 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("then_with panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (330 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_held_1) {

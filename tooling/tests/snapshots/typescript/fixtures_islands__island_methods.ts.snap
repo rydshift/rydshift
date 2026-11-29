@@ -269,7 +269,7 @@ export function sides(): number {
 	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:187"));
 }
 export function area2(self: Circle): number {
-	return F64.Mul.mul(F64.Mul.mul(self.radius, self.radius), 3);
+	return self.radius * self.radius * 3;
 }
 export function name2(self: Circle): RustString {
 	const call = Island.begin();
@@ -590,6 +590,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = {
 		data: { 0: 2 } satisfies Square,
 		layout: {
@@ -622,6 +623,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[] = [s, {
 		data: { radius: 1 } satisfies Circle,
 		layout: {
@@ -652,6 +654,7 @@ export function main(): undefined {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>[];
 	loop: for (const item of shapes.slice()) {
 		const shape: Dyn<{
@@ -669,6 +672,7 @@ export function main(): undefined {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = item;
 		let v11!: Arguments;
 		const dyn: Dyn<{
@@ -686,6 +690,7 @@ export function main(): undefined {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(shape);
 		const s2: RustString = dyn.vtable.name(dyn.data);
 		const dyn2: Dyn<{
@@ -703,6 +708,7 @@ export function main(): undefined {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(shape);
 		const args21: [RustString, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [RustString, number];
 		const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt), Fmt.arg(args21[1], F64.Display.fmt)] satisfies Argument[];

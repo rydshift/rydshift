@@ -59,7 +59,7 @@ extension crate {
                 var bus: crate.closure_captures.Bus = crate.closure_captures.Bus(listeners: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.Int32, ()>>(growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))))
                 var live_bus: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let listener_total: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = try RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>.Clone.clone(total, at: RydshiftMirror.Location(file: "fixtures/src/closure_captures.rs", line: (31 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                    let listener_total: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = try RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>>.Clone.clone(total, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_captures.rs", line: (31 as Swift.UInt32), column: (26 as Swift.UInt32)))
                     var live_listener_total: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -68,7 +68,7 @@ extension crate {
                                 let listener_total_1: RydshiftMirror.Rc<RydshiftMirror.Cell<Swift.Int32>> = taken
                                 var owned_listener_total_1: Swift.Bool = true
                                 let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> () = { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> () in
-                                    listener_total_1.value.set(try RydshiftMirror.Integer<Swift.Int32>.add(listener_total_1.value.get(), value, at: RydshiftMirror.Location(file: "fixtures/src/closure_captures.rs", line: (32 as Swift.UInt32), column: (51 as Swift.UInt32))))
+                                    listener_total_1.value.set(try RydshiftMirror.Integer<Swift.Int32>.add(listener_total_1.value.get(), value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_captures.rs", line: (32 as Swift.UInt32), column: (51 as Swift.UInt32))))
                                     return
                                 }
                                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -549,7 +549,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8196620681710718487, high: 4797468329227283502)
+                return RydshiftMirror.TypeId(low: 14497133967643597415, high: 13192887868205449705)
             }
         }
 
@@ -571,7 +571,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17283265676043471002, high: 9012786309830931933)
+                return RydshiftMirror.TypeId(low: 9131647260828003760, high: 1719184240749918199)
             }
         }
     }

@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, I64, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, ref, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, ParseIntError, TryFromIntError, CharTryFromError, Discriminant, BinaryHeap, PeekMut, Reverse, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_values_rest.rs", 24, 5);
-const panicSite1 = Location.at("fixtures/src/std_values_rest.rs", 30, 5);
-const panicSite2 = Location.at("fixtures/src/std_values_rest.rs", 83, 9);
-const panicSite3 = Location.at("fixtures/src/std_values_rest.rs", 94, 34);
-const panicSite4 = Location.at("fixtures/src/std_values_rest.rs", 98, 34);
-const panicSite5 = Location.at("fixtures/src/std_values_rest.rs", 144, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/std_values_rest.rs", 24, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/std_values_rest.rs", 30, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/std_values_rest.rs", 83, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/std_values_rest.rs", 94, 34);
+const panicSite4 = Location.at("tooling/fixtures/src/std_values_rest.rs", 98, 34);
+const panicSite5 = Location.at("tooling/fixtures/src/std_values_rest.rs", 144, 13);
 function dropGlue0(value: Option<BorrowRef<RustString>>): void {
 	if (value !== null) {
 		BorrowRef.drop(value);

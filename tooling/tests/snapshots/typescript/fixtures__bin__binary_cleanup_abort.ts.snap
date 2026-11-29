@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./binary_cleanup_abort.std-locations.ts";
 import { U32, Fmt, print, Process, panicArguments, unwinding, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 10, 13);
-const panicSite1 = Location.at("fixtures/src/bin/binary_cleanup_abort.rs", 19, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/bin/binary_cleanup_abort.rs", 10, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/bin/binary_cleanup_abort.rs", 19, 5);
 function dropGlue0(value: Bomb): void {
 	drop(value);
 }

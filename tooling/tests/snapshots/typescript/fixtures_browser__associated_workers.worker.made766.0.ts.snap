@@ -1,0 +1,12 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Island, Browser } from "@rydshift/mirror";
+import type { WorkerScope } from "@rydshift/mirror";
+import { run as run2 } from "./associated_workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker((argument0: WorkerScope<string, number>): undefined => {
+	return run2<string>(argument0);
+}, Island.string, Island.u8);

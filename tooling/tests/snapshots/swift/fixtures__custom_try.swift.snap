@@ -187,7 +187,7 @@ extension crate {
                 }
                 RydshiftMirror.Panics.unmatched()
             }
-            return try crate.custom_try.impl0<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.fromOutput(try RydshiftMirror.Integer<Swift.Int32>.add(value_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/custom_try.rs", line: (34 as Swift.UInt32), column: (26 as Swift.UInt32))))
+            return try crate.custom_try.impl0<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.fromOutput(try RydshiftMirror.Integer<Swift.Int32>.add(value_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/custom_try.rs", line: (34 as Swift.UInt32), column: (26 as Swift.UInt32))))
         }
 
         public static func show(_ value: crate.custom_try.Outcome<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
@@ -239,7 +239,7 @@ extension crate {
                 return .err(value_1.errValue)
             }
             let inner: Swift.UInt8 = value_1.okValue
-            return RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>.ok(try RydshiftMirror.Integer<Swift.UInt8>.add(inner, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/custom_try.rs", line: (46 as Swift.UInt32), column: (27 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>.ok(try RydshiftMirror.Integer<Swift.UInt8>.add(inner, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/custom_try.rs", line: (46 as Swift.UInt32), column: (27 as Swift.UInt32))))
         }
 
         public static func show_flow(_ value: RydshiftMirror.RustResult<Swift.UInt8, Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {

@@ -121,7 +121,7 @@ extension crate {
             }
             do {
                 var value_30: RydshiftMirror.Arguments
-                let args_12: (Swift.Int32, Swift.Int32, Swift.Int32) = (try RydshiftMirror.Integer<Swift.Int32>.wrappingDiv(a, b, at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (31 as Swift.UInt32), column: (11 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.wrappingRem(a, b, at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (32 as Swift.UInt32), column: (11 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.wrappingNeg((-2147483648 as Swift.Int32)))
+                let args_12: (Swift.Int32, Swift.Int32, Swift.Int32) = (try RydshiftMirror.Integer<Swift.Int32>.wrappingDiv(a, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (31 as Swift.UInt32), column: (11 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.wrappingRem(a, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (32 as Swift.UInt32), column: (11 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.wrappingNeg((-2147483648 as Swift.Int32)))
                 let value_31: Swift.Int32 = args_12.0
                 let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_31, formatter_15)
@@ -163,7 +163,7 @@ extension crate {
             }
             do {
                 var value_42: RydshiftMirror.Arguments
-                let args_16: (Swift.Int32, Swift.Int32, Swift.Int32) = (try RydshiftMirror.Integer<Swift.Int32>.saturatingDiv((-2147483648 as Swift.Int32), (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (43 as Swift.UInt32), column: (18 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.saturatingNeg(a), RydshiftMirror.Integer<Swift.Int32>.saturatingPow((3 as Swift.Int32), (40 as Swift.UInt32)))
+                let args_16: (Swift.Int32, Swift.Int32, Swift.Int32) = (try RydshiftMirror.Integer<Swift.Int32>.saturatingDiv((-2147483648 as Swift.Int32), (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (43 as Swift.UInt32), column: (18 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.saturatingNeg(a), RydshiftMirror.Integer<Swift.Int32>.saturatingPow((3 as Swift.Int32), (40 as Swift.UInt32)))
                 let value_43: Swift.Int32 = args_16.0
                 let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_43, formatter_21)
@@ -184,7 +184,7 @@ extension crate {
             }
             do {
                 var value_48: RydshiftMirror.Arguments
-                let args_18: ((Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool)) = (try RydshiftMirror.Integer<Swift.Int32>.overflowingDiv((-2147483648 as Swift.Int32), (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (49 as Swift.UInt32), column: (18 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.overflowingRem(a, b, at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (50 as Swift.UInt32), column: (11 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.overflowingNeg(a))
+                let args_18: ((Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool)) = (try RydshiftMirror.Integer<Swift.Int32>.overflowingDiv((-2147483648 as Swift.Int32), (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (49 as Swift.UInt32), column: (18 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.overflowingRem(a, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (50 as Swift.UInt32), column: (11 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.overflowingNeg(a))
                 let value_49: (Swift.Int32, Swift.Bool) = args_18.0
                 let called_closure_24: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_24: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.Boolean.Debug>.fmt(value_49, formatter_24)
@@ -300,7 +300,7 @@ extension crate {
             }
             do {
                 var value_82: RydshiftMirror.Arguments
-                let args_28: (Swift.UInt32, Swift.Optional<Swift.Int32>, Swift.UInt32, Swift.UInt32, Swift.UInt32) = (RydshiftMirror.Integer<Swift.UInt32>.isqrt((50 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int32>.checkedIsqrt((50 as Swift.Int32)), try RydshiftMirror.Integer<Swift.UInt32>.ilog((100 as Swift.UInt32), (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (79 as Swift.UInt32), column: (16 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.ilog2((100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (80 as Swift.UInt32), column: (16 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.ilog10((100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_numerics.rs", line: (81 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                let args_28: (Swift.UInt32, Swift.Optional<Swift.Int32>, Swift.UInt32, Swift.UInt32, Swift.UInt32) = (RydshiftMirror.Integer<Swift.UInt32>.isqrt((50 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int32>.checkedIsqrt((50 as Swift.Int32)), try RydshiftMirror.Integer<Swift.UInt32>.ilog((100 as Swift.UInt32), (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (79 as Swift.UInt32), column: (16 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.ilog2((100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (80 as Swift.UInt32), column: (16 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.ilog10((100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_numerics.rs", line: (81 as Swift.UInt32), column: (16 as Swift.UInt32))))
                 let value_83: Swift.UInt32 = args_28.0
                 let called_closure_41: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_41: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_83, formatter_41)

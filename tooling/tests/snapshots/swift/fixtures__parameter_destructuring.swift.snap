@@ -150,13 +150,13 @@ extension crate {
         public static func test_tuple_params(_ parameter: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let x: Swift.Int32 = parameter.0
             let y: Swift.Int32 = parameter.1
-            return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (29 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (29 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_struct_params(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let x: Swift.Int32 = parameter.x
             let y: Swift.Int32 = parameter.y
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(x, y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_mixed_params(_ name: RydshiftMirror.RustString, _ parameter: crate.parameter_destructuring.Point, _ age: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -195,7 +195,7 @@ extension crate {
             let b: Swift.Int32 = parameter.0.1
             let c: Swift.Int32 = parameter.1.0
             let d: Swift.Int32 = parameter.1.1
-            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32))), c, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32))), d, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(a, b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32))), c, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32))), d, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_nested_struct_params(_ parameter: crate.parameter_destructuring.Rectangle) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -203,13 +203,13 @@ extension crate {
             let y1: Swift.Int32 = parameter.top_left.y
             let x2: Swift.Int32 = parameter.bottom_right.x
             let y2: Swift.Int32 = parameter.bottom_right.y
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.sub(x2, x1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.sub(y2, y1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (17 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.sub(x2, x1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.sub(y2, y1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (17 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (54 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_struct_renamed_params(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let width: Swift.Int32 = parameter.x
             let height: Swift.Int32 = parameter.y
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(width, height, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (64 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(width, height, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (64 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_tuple_struct_params(_ color: crate.parameter_destructuring.Color) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -222,7 +222,7 @@ extension crate {
                     let r: Swift.UInt8 = value._Rgb_0
                     let g: Swift.UInt8 = value._Rgb_1
                     let b: Swift.UInt8 = value._Rgb_2
-                    return try RydshiftMirror.Integer<Swift.UInt8>.div(try RydshiftMirror.Integer<Swift.UInt8>.add(try RydshiftMirror.Integer<Swift.UInt8>.add(r, g, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (33 as Swift.UInt32))), b, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (32 as Swift.UInt32))), (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt8>.div(try RydshiftMirror.Integer<Swift.UInt8>.add(try RydshiftMirror.Integer<Swift.UInt8>.add(r, g, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (33 as Swift.UInt32))), b, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (32 as Swift.UInt32))), (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (70 as Swift.UInt32), column: (32 as Swift.UInt32)))
                 }
                 block_2: do {
                     return (0 as Swift.UInt8)
@@ -315,7 +315,7 @@ extension crate {
             let b: Swift.Int32 = parameter.1
             let c: Swift.Int32 = parameter_1.0
             let d: Swift.Int32 = parameter_1.1
-            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(a, c, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.mul(b, d, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (13 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(a, c, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.mul(b, d, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (13 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (87 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_multiple_struct_params(_ parameter: crate.parameter_destructuring.Point, _ parameter_1: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Double {
@@ -323,21 +323,21 @@ extension crate {
             let y1: Swift.Int32 = parameter.y
             let x2: Swift.Int32 = parameter_1.x
             let y2: Swift.Int32 = parameter_1.y
-            let dx: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.sub(x2, x1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (95 as Swift.UInt32), column: (14 as Swift.UInt32))))
-            let dy: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.sub(y2, y1, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (96 as Swift.UInt32), column: (14 as Swift.UInt32))))
+            let dx: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.sub(x2, x1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (95 as Swift.UInt32), column: (14 as Swift.UInt32))))
+            let dy: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.sub(y2, y1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (96 as Swift.UInt32), column: (14 as Swift.UInt32))))
             return RydshiftMirror.Floating<Swift.Double>.sqrt((dx * dx) + (dy * dy))
         }
 
         public static func test_partial_destructuring(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let x: Swift.Int32 = parameter.x
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(x, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (102 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(x, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (102 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_array_destructuring(_ parameter: Swift.Array<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let first: Swift.Int32 = parameter[(0 as Swift.Int)]
             let second: Swift.Int32 = parameter[(1 as Swift.Int)]
             let third: Swift.Int32 = parameter[(2 as Swift.Int)]
-            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(first, second, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (107 as Swift.UInt32), column: (5 as Swift.UInt32))), third, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (107 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(first, second, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (107 as Swift.UInt32), column: (5 as Swift.UInt32))), third, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (107 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_slice_pattern_destructuring(_ slice: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -349,7 +349,7 @@ extension crate {
                     }
                     let first: Swift.Int32 = value[value.startIndex + (0 as Swift.Int)]
                     let rest: Swift.ArraySlice<Swift.Int32> = RydshiftMirror.Slices<Swift.Int32>.rest(value, (1 as Swift.Int), (0 as Swift.Int))
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(first, Swift.Int32(truncatingIfNeeded: Swift.UInt(rest.count)), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (113 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(first, Swift.Int32(truncatingIfNeeded: Swift.UInt(rest.count)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (113 as Swift.UInt32), column: (31 as Swift.UInt32)))
                 }
                 block_2: do {
                     return (0 as Swift.Int32)
@@ -360,13 +360,13 @@ extension crate {
         public static func test_reference_destructuring(_ parameter: crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let x: Swift.Int32 = parameter.x
             let y: Swift.Int32 = parameter.y
-            return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_mut_reference_destructuring(_ point: inout crate.parameter_destructuring.Point) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            point.x = try RydshiftMirror.Integer<Swift.Int32>.add(point.x, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            point.y = try RydshiftMirror.Integer<Swift.Int32>.add(point.y, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            return try RydshiftMirror.Integer<Swift.Int32>.add(point.x, point.y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            point.x = try RydshiftMirror.Integer<Swift.Int32>.add(point.x, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            point.y = try RydshiftMirror.Integer<Swift.Int32>.add(point.y, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(point.x, point.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func test_option_destructuring(_ option: Swift.Optional<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -377,7 +377,7 @@ extension crate {
                         break block_1
                     }
                     let value_1: Swift.Int32 = value!
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (133 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (133 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 block_2: do {
                     if !(value == nil) {
@@ -551,7 +551,7 @@ extension crate {
             let value = operand!.map({ (parameter: (Swift.Int32, Swift.Int32)) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 let x: Swift.Int32 = parameter.0
                 let y: Swift.Int32 = parameter.1
-                return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (181 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (181 as Swift.UInt32), column: (37 as Swift.UInt32)))
             })
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 return try value.accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd)
@@ -590,7 +590,7 @@ extension crate {
         public static func test_where_clause_destructuring<T, Witness1: RydshiftMirror.FromWitness, DropT: RydshiftMirror.DropGlue>(_ parameter: crate.parameter_destructuring.Point, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Source == Swift.Int32, DropT.Value == T {
             let x: Swift.Int32 = parameter.x
             let y: Swift.Int32 = parameter.y
-            return try Witness1.from(try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (194 as Swift.UInt32), column: (13 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/parameter_destructuring.rs", line: (194 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try Witness1.from(try RydshiftMirror.Integer<Swift.Int32>.add(x, y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (194 as Swift.UInt32), column: (13 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/parameter_destructuring.rs", line: (194 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

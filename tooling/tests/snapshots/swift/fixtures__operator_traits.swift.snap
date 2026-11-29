@@ -97,7 +97,7 @@ extension crate {
             }
 
             public static func add(_ this: crate.operator_traits.Vector, _ other: crate.operator_traits.Vector) throws(RydshiftMirror.Panic) -> crate.operator_traits.Vector {
-                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.add(this.x, other.x, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (16 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.add(this.y, other.y, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (17 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.add(this.x, other.x, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (16 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.add(this.y, other.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (17 as Swift.UInt32), column: (16 as Swift.UInt32))))
             }
         }
 
@@ -124,7 +124,7 @@ extension crate {
             }
 
             public static func sub(_ this: crate.operator_traits.Vector, _ other: crate.operator_traits.Vector) throws(RydshiftMirror.Panic) -> crate.operator_traits.Vector {
-                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.sub(this.x, other.x, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (26 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.sub(this.y, other.y, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (27 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.sub(this.x, other.x, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (26 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.sub(this.y, other.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (27 as Swift.UInt32), column: (16 as Swift.UInt32))))
             }
         }
 
@@ -151,7 +151,7 @@ extension crate {
             }
 
             public static func mul(_ this: crate.operator_traits.Vector, _ scale: Swift.Int32) throws(RydshiftMirror.Panic) -> crate.operator_traits.Vector {
-                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.mul(this.x, scale, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (36 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.mul(this.y, scale, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (37 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.mul(this.x, scale, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (36 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.mul(this.y, scale, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (37 as Swift.UInt32), column: (16 as Swift.UInt32))))
             }
         }
 
@@ -178,7 +178,7 @@ extension crate {
             }
 
             public static func div(_ this: crate.operator_traits.Vector, _ scale: Swift.Int32) throws(RydshiftMirror.Panic) -> crate.operator_traits.Vector {
-                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.div(this.x, scale, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (46 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.div(this.y, scale, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (47 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.div(this.x, scale, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (46 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.div(this.y, scale, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (47 as Swift.UInt32), column: (16 as Swift.UInt32))))
             }
         }
 
@@ -205,7 +205,7 @@ extension crate {
             }
 
             public static func rem(_ this: crate.operator_traits.Vector, _ modulus: Swift.Int32) throws(RydshiftMirror.Panic) -> crate.operator_traits.Vector {
-                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.rem(this.x, modulus, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (56 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.rem(this.y, modulus, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (57 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.rem(this.x, modulus, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (56 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.rem(this.y, modulus, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (57 as Swift.UInt32), column: (16 as Swift.UInt32))))
             }
         }
 
@@ -230,7 +230,7 @@ extension crate {
             }
 
             public static func neg(_ this: crate.operator_traits.Vector) throws(RydshiftMirror.Panic) -> crate.operator_traits.Vector {
-                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.neg(this.x, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (66 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.neg(this.y, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (67 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                return crate.operator_traits.Vector(x: try RydshiftMirror.Integer<Swift.Int32>.neg(this.x, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (66 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.neg(this.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (67 as Swift.UInt32), column: (16 as Swift.UInt32))))
             }
         }
 
@@ -262,11 +262,11 @@ extension crate {
             public static func subAssign(_ this: inout crate.operator_traits.Vector, _ other: crate.operator_traits.Vector) throws(RydshiftMirror.Panic) -> () {
                 do {
                     let value = other.x
-                    this.x = try RydshiftMirror.Integer<Swift.Int32>.sub(this.x, value, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (74 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.x = try RydshiftMirror.Integer<Swift.Int32>.sub(this.x, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (74 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 do {
                     let value_1 = other.y
-                    this.y = try RydshiftMirror.Integer<Swift.Int32>.sub(this.y, value_1, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (75 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.y = try RydshiftMirror.Integer<Swift.Int32>.sub(this.y, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (75 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return
             }
@@ -300,11 +300,11 @@ extension crate {
             public static func mulAssign(_ this: inout crate.operator_traits.Vector, _ scale: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
                 do {
                     let value = scale
-                    this.x = try RydshiftMirror.Integer<Swift.Int32>.mul(this.x, value, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (81 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.x = try RydshiftMirror.Integer<Swift.Int32>.mul(this.x, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (81 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 do {
                     let value_1 = scale
-                    this.y = try RydshiftMirror.Integer<Swift.Int32>.mul(this.y, value_1, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (82 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.y = try RydshiftMirror.Integer<Swift.Int32>.mul(this.y, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (82 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return
             }
@@ -338,11 +338,11 @@ extension crate {
             public static func divAssign(_ this: inout crate.operator_traits.Vector, _ scale: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
                 do {
                     let value = scale
-                    this.x = try RydshiftMirror.Integer<Swift.Int32>.div(this.x, value, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (88 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.x = try RydshiftMirror.Integer<Swift.Int32>.div(this.x, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (88 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 do {
                     let value_1 = scale
-                    this.y = try RydshiftMirror.Integer<Swift.Int32>.div(this.y, value_1, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (89 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    this.y = try RydshiftMirror.Integer<Swift.Int32>.div(this.y, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (89 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return
             }
@@ -515,7 +515,7 @@ extension crate {
             }
 
             public static func shl(_ this: crate.operator_traits.Flags, _ amount: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.operator_traits.Flags {
-                return crate.operator_traits.Flags(try RydshiftMirror.Integer<Swift.UInt8>.shl(this._0, amount, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (127 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                return crate.operator_traits.Flags(try RydshiftMirror.Integer<Swift.UInt8>.shl(this._0, amount, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (127 as Swift.UInt32), column: (15 as Swift.UInt32))))
             }
         }
 
@@ -542,7 +542,7 @@ extension crate {
             }
 
             public static func shr(_ this: crate.operator_traits.Flags, _ amount: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.operator_traits.Flags {
-                return crate.operator_traits.Flags(try RydshiftMirror.Integer<Swift.UInt8>.shr(this._0, amount, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (134 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                return crate.operator_traits.Flags(try RydshiftMirror.Integer<Swift.UInt8>.shr(this._0, amount, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (134 as Swift.UInt32), column: (15 as Swift.UInt32))))
             }
         }
 
@@ -580,7 +580,7 @@ extension crate {
                     live_left = false
                     let operand: Swift.Optional<T> = .`some`(left)
                     live_right = false
-                    let result: T = try Witness1.sub(operand!, right, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (145 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.sub(operand!, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (145 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -611,7 +611,7 @@ extension crate {
         }
 
         public static func quotient<T, Witness1: RydshiftMirror.DivWitness, Witness2: RydshiftMirror.RemWitness, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness>(_ left: T, _ right: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T, Witness1.Rhs == T, Witness1.Output == T, Witness2.Value == T, Witness2.Rhs == T, Witness2.Output == T, Witness3.Value == T, Witness4.Value == T {
-            return (try Witness1.div(Witness3.copy(left), Witness3.copy(right), at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (149 as Swift.UInt32), column: (6 as Swift.UInt32))), try Witness2.rem(Witness3.copy(left), Witness3.copy(right), at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (149 as Swift.UInt32), column: (20 as Swift.UInt32))))
+            return (try Witness1.div(Witness3.copy(left), Witness3.copy(right), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (149 as Swift.UInt32), column: (6 as Swift.UInt32))), try Witness2.rem(Witness3.copy(left), Witness3.copy(right), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (149 as Swift.UInt32), column: (20 as Swift.UInt32))))
         }
 
         public static func masked<T, Witness1: RydshiftMirror.BitAndWitness, Witness2: RydshiftMirror.BitOrWitness, Witness3: RydshiftMirror.BitXorWitness, Witness4: RydshiftMirror.CopyWitness, Witness5: RydshiftMirror.CloneWitness>(_ left: T, _ right: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> (T, T, T) where Witness1.Value == T, Witness1.Rhs == T, Witness1.Output == T, Witness2.Value == T, Witness2.Rhs == T, Witness2.Output == T, Witness3.Value == T, Witness3.Rhs == T, Witness3.Output == T, Witness4.Value == T, Witness5.Value == T {
@@ -619,7 +619,7 @@ extension crate {
         }
 
         public static func shifted<T, Witness1: RydshiftMirror.ShlWitness, Witness2: RydshiftMirror.ShrWitness, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T, Witness1.Rhs == Swift.UInt32, Witness1.Output == T, Witness2.Value == T, Witness2.Rhs == Swift.UInt32, Witness2.Output == T, Witness3.Value == T, Witness4.Value == T {
-            return (try Witness1.shl(Witness3.copy(value), (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (160 as Swift.UInt32), column: (6 as Swift.UInt32))), try Witness2.shr(Witness3.copy(value), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (160 as Swift.UInt32), column: (18 as Swift.UInt32))))
+            return (try Witness1.shl(Witness3.copy(value), (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (160 as Swift.UInt32), column: (6 as Swift.UInt32))), try Witness2.shr(Witness3.copy(value), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (160 as Swift.UInt32), column: (18 as Swift.UInt32))))
         }
 
         public static func inverted<T, Witness1: RydshiftMirror.NotWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Output == T, DropT.Value == T {
@@ -647,7 +647,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let result: T = try Witness1.neg(value, at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (168 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: T = try Witness1.neg(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (168 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     try DropT.drop(value)
@@ -672,21 +672,21 @@ extension crate {
             let called_closure_1: (T) -> () = { (written: T) -> () in
                 total = written
             }
-            try Witness1.addAssign(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), Witness4.copy(step), at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (173 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try Witness1.addAssign(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), Witness4.copy(step), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (173 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_2: () -> T = { () -> T in
                 return total
             }
             let called_closure_3: (T) -> () = { (written_1: T) -> () in
                 total = written_1
             }
-            try Witness3.mulAssign(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), Witness4.copy(step), at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (174 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try Witness3.mulAssign(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), Witness4.copy(step), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (174 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_4: () -> T = { () -> T in
                 return total
             }
             let called_closure_5: (T) -> () = { (written_2: T) -> () in
                 total = written_2
             }
-            try Witness2.subAssign(RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5), Witness4.copy(start), at: RydshiftMirror.Location(file: "fixtures/src/operator_traits.rs", line: (175 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try Witness2.subAssign(RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5), Witness4.copy(start), at: RydshiftMirror.Location(file: "tooling/fixtures/src/operator_traits.rs", line: (175 as Swift.UInt32), column: (5 as Swift.UInt32)))
             return Witness4.copy(total)
         }
 

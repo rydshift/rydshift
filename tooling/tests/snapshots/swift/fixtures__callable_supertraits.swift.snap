@@ -604,21 +604,21 @@ extension crate {
 
         public static func applied(_ function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, _ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-            return try operand!.call(value, RydshiftMirror.Location(file: "fixtures/src/callable_supertraits.rs", line: (36 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+            return try operand!.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/callable_supertraits.rs", line: (36 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
         }
 
         public static func counted(_ function: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function.value)
-            let value: Swift.UInt8 = try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/callable_supertraits.rs", line: (40 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+            let value: Swift.UInt8 = try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/callable_supertraits.rs", line: (40 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
             let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function.value)
-            return try RydshiftMirror.Integer<Swift.UInt8>.add(value, try operand_1!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/callable_supertraits.rs", line: (40 as Swift.UInt32), column: (19 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut), at: RydshiftMirror.Location(file: "fixtures/src/callable_supertraits.rs", line: (40 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt8>.add(value, try operand_1!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/callable_supertraits.rs", line: (40 as Swift.UInt32), column: (19 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut), at: RydshiftMirror.Location(file: "tooling/fixtures/src/callable_supertraits.rs", line: (40 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let offset: Swift.UInt8 = (3 as Swift.UInt8)
             let offset_1: Swift.UInt8 = offset
             let value_1 = { (value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                return try RydshiftMirror.Integer<Swift.UInt8>.add(value, offset_1, at: RydshiftMirror.Location(file: "fixtures/src/callable_supertraits.rs", line: (45 as Swift.UInt32), column: (41 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt8>.add(value, offset_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/callable_supertraits.rs", line: (45 as Swift.UInt32), column: (41 as Swift.UInt32)))
             }
             let value_2: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = value_1
             let value_3 = { () throws(RydshiftMirror.Panic) -> () in
@@ -670,7 +670,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_13)
             }
             let called_closure_4: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (value_15: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                return try RydshiftMirror.Integer<Swift.UInt8>.mul(value_15, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/callable_supertraits.rs", line: (49 as Swift.UInt32), column: (51 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt8>.mul(value_15, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/callable_supertraits.rs", line: (49 as Swift.UInt32), column: (51 as Swift.UInt32)))
             }
             let value_16: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(called_closure_4, drop: nil)
             let value_17 = { () throws(RydshiftMirror.Panic) -> () in
@@ -748,7 +748,7 @@ extension crate {
                     var adding: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (value_34: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         do {
                             let value_35 = value_34
-                            total = try RydshiftMirror.Integer<Swift.UInt8>.add(total, value_35, at: RydshiftMirror.Location(file: "fixtures/src/callable_supertraits.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            total = try RydshiftMirror.Integer<Swift.UInt8>.add(total, value_35, at: RydshiftMirror.Location(file: "tooling/fixtures/src/callable_supertraits.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                         return total
                     }
@@ -1001,7 +1001,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11317910675269595730, high: 4743183439246894440)
+                return RydshiftMirror.TypeId(low: 7310922917880744088, high: 5366657932472423043)
             }
         }
 
@@ -1023,7 +1023,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13289608621884372766, high: 8264559925537253639)
+                return RydshiftMirror.TypeId(low: 8279734054947897219, high: 4407981204666036907)
             }
         }
 
@@ -1045,7 +1045,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8795715858265937508, high: 4867381370938662585)
+                return RydshiftMirror.TypeId(low: 1297705407942648945, high: 11283517203738685837)
             }
         }
 
@@ -1067,7 +1067,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4500947899420074686, high: 16836996036884846107)
+                return RydshiftMirror.TypeId(low: 14801401118940074245, high: 5949825231187254694)
             }
         }
 
@@ -1089,7 +1089,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17201235374463703686, high: 17367874205517237645)
+                return RydshiftMirror.TypeId(low: 16055860344356596011, high: 8041575708407933173)
             }
         }
 
@@ -1111,7 +1111,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12287059038847909902, high: 9459276515357840000)
+                return RydshiftMirror.TypeId(low: 9354593798812755562, high: 6961819266901517729)
             }
         }
     }

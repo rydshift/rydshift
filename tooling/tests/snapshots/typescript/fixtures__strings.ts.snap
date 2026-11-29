@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, Option, Result, Tuple, Range, ref, RefRecord, ParseIntError, Ordering, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/strings.rs", 5, 25);
-const panicSite1 = Location.at("fixtures/src/strings.rs", 18, 49);
-const panicSite2 = Location.at("fixtures/src/strings.rs", 28, 44);
-const panicSite3 = Location.at("fixtures/src/strings.rs", 66, 45);
-const panicSite4 = Location.at("fixtures/src/strings.rs", 70, 9);
-const panicSite5 = Location.at("fixtures/src/strings.rs", 80, 9);
-const panicSite6 = Location.at("fixtures/src/strings.rs", 125, 35);
+const panicSite0 = Location.at("tooling/fixtures/src/strings.rs", 5, 25);
+const panicSite1 = Location.at("tooling/fixtures/src/strings.rs", 18, 49);
+const panicSite2 = Location.at("tooling/fixtures/src/strings.rs", 28, 44);
+const panicSite3 = Location.at("tooling/fixtures/src/strings.rs", 66, 45);
+const panicSite4 = Location.at("tooling/fixtures/src/strings.rs", 70, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/strings.rs", 80, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/strings.rs", 125, 35);
 export function panicCaseSliceCharBoundary(): undefined {
 	const text: string = "é";
 	let v!: Arguments;

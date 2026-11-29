@@ -29,7 +29,7 @@ extension crate {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                let result: Swift.UInt8 = try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let result: Swift.UInt8 = try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -50,7 +50,7 @@ extension crate {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                let result: Swift.UInt8 = try operand!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                let result: Swift.UInt8 = try operand!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -74,7 +74,7 @@ extension crate {
                 let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
                 let value = operand!
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                    return try value.call((3 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (23 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                    return try value.call((3 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (23 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()
@@ -234,7 +234,7 @@ extension crate {
             public typealias Value = crate.track_caller_values.Counter
 
             public static func _shim_tally(_ this: crate.track_caller_values.Counter, _ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-                return try Self.tally(this, value, RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (45 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.tally(this, value, RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (45 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func tally(_ this: crate.track_caller_values.Counter, _ value: Swift.UInt8, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -263,7 +263,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 let operand: Swift.Optional<RydshiftMirror.Owning<crate.track_caller_values.Counter, Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
                 let value: crate.track_caller_values.Counter = crate.track_caller_values.Counter()
-                let result: Swift.UInt8 = try operand!.call(value, (9 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (52 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let result: Swift.UInt8 = try operand!.call(value, (9 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (52 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -296,7 +296,7 @@ extension crate {
             var live_holder: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(holder.held)
-                let result: Swift.UInt8 = try operand!.call((14 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (60 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let result: Swift.UInt8 = try operand!.call((14 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (60 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_holder) {
                     live_holder = false
                     try crate.track_caller_values.Holder<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>._drop(holder, RydshiftMirror.OwningGlue<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self)
@@ -318,7 +318,7 @@ extension crate {
                 return try crate.track_caller_values.tracked(argument, caller)
             }
             _ = assigned_closure_0
-            _ = try crate.track_caller_values.tracked((0 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (65 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            _ = try crate.track_caller_values.tracked((0 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (65 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_1: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_1: Swift.UInt8, call_site_1: RydshiftMirror.Location, caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                 return try crate.track_caller_values.tracked(argument_1, caller)
             }
@@ -410,20 +410,20 @@ extension crate {
                     do {
                         let temporary: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.track_caller_values.answered()
                         let value_5 = temporary
-                        _ = try value_5((8 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (79 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        _ = try value_5((8 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (79 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     do {
                         let temporary_1: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.track_caller_values.returned(true)
                         let value_6 = temporary_1
-                        _ = try value_6((10 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (80 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                        _ = try value_6((10 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (80 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                     }
                     do {
                         let temporary_2: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.track_caller_values.returned(false)
                         let value_7 = temporary_2
-                        _ = try value_7((11 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (81 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                        _ = try value_7((11 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (81 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                     }
                     let closure: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_14: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return try crate.track_caller_values.tracked(argument_14, RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (9 as Swift.UInt32), column: (1 as Swift.UInt32)))
+                        return try crate.track_caller_values.tracked(argument_14, RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (9 as Swift.UInt32), column: (1 as Swift.UInt32)))
                     }
                     let pointer: RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.Memory.address(of: crate.track_caller_values.AddressedFunction0(function: closure)), closure)
                     do {
@@ -438,7 +438,7 @@ extension crate {
                         return try crate.track_caller_values.impl0.tally(argument_17, argument_18, caller)
                     }
                     _ = assigned_closure_19
-                    _ = try crate.track_caller_values.impl0.tally(crate.track_caller_values.Counter(), (13 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/track_caller_values.rs", line: (86 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    _ = try crate.track_caller_values.impl0.tally(crate.track_caller_values.Counter(), (13 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/track_caller_values.rs", line: (86 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     let called_closure_20: (crate.track_caller_values.Counter, Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_19: crate.track_caller_values.Counter, argument_20: Swift.UInt8, call_site_12: RydshiftMirror.Location, caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         return try crate.track_caller_values.impl0.tally(argument_19, argument_20, caller)
                     }

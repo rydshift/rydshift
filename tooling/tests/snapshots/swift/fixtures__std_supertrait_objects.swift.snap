@@ -1168,7 +1168,7 @@ extension crate {
         }
 
         public static func same<T, Witness1: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ other: Swift.UInt8, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == T, Witness1.Other == Swift.UInt8, DropT.Value == T {
-            return try Witness1.eq(value, other, at: RydshiftMirror.Location(file: "fixtures/src/std_supertrait_objects.rs", line: (95 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try Witness1.eq(value, other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_supertrait_objects.rs", line: (95 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public protocol Labeled {
@@ -1412,7 +1412,7 @@ extension crate {
             let matched: any crate.std_supertrait_objects.Object_Matched = (crate.std_supertrait_objects.Dyn_Matched.Lent<crate.std_supertrait_objects.impl6>(value, crate.std_supertrait_objects._Layout3.rust, value_1) as any crate.std_supertrait_objects.Object_Matched)
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args: (Swift.Bool, Swift.Bool, Swift.UInt8) = (try RydshiftMirror.ViewedPartialEq<crate.std_supertrait_objects.Dyn_Matched.View_Matched_Bound1, RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq>.eq(matched, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/std_supertrait_objects.rs", line: (114 as Swift.UInt32), column: (26 as Swift.UInt32))), try RydshiftMirror.ViewedPartialEq<crate.std_supertrait_objects.Dyn_Matched.View_Matched_Bound1, RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq>.ne(matched, (5 as Swift.UInt8)), try matched.Matched_base())
+                let args: (Swift.Bool, Swift.Bool, Swift.UInt8) = (try RydshiftMirror.ViewedPartialEq<crate.std_supertrait_objects.Dyn_Matched.View_Matched_Bound1, RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq>.eq(matched, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_supertrait_objects.rs", line: (114 as Swift.UInt32), column: (26 as Swift.UInt32))), try RydshiftMirror.ViewedPartialEq<crate.std_supertrait_objects.Dyn_Matched.View_Matched_Bound1, RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq>.ne(matched, (5 as Swift.UInt8)), try matched.Matched_base())
                 let value_3: Swift.Bool = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_3, formatter)
@@ -1450,7 +1450,7 @@ extension crate {
             let equal: RydshiftMirror.DynPartialEq<Swift.UInt8> = matched.Matched_viewedBound1()
             do {
                 var value_12: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq.eq(equal, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/std_supertrait_objects.rs", line: (117 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq.eq(equal, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_supertrait_objects.rs", line: (117 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_13: Swift.Bool = args_4._0
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_13, formatter_5)
@@ -1983,7 +1983,7 @@ extension crate {
         public static func bumped<T, Witness1: RydshiftMirror.BorrowMutWitness, Witness2: RydshiftMirror.BorrowWitness, DropT: RydshiftMirror.DropGlue>(_ value: RydshiftMirror.MutRef<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where Witness1.Value == T, Witness1.Lent == RydshiftMirror.MutRef<Swift.UInt8>, Witness1.Bound0.Borrowed == Swift.UInt8, Witness1.Bound0 == Witness2, Witness2.Value == T, Witness2.Borrowed == Swift.UInt8, DropT.Value == T {
             do {
                 let value_1 = try Witness1.borrowMut(value)
-                value_1.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_1.value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/std_supertrait_objects.rs", line: (151 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_1.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_1.value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_supertrait_objects.rs", line: (151 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             return try Witness2.borrow(value.value)
         }
@@ -2098,7 +2098,7 @@ extension crate {
             let slot: RydshiftMirror.MutRef<any crate.std_supertrait_objects.Object_Slot> = RydshiftMirror.MutRef(get: called_closure_11, set: called_closure_12)
             do {
                 let value_22 = try RydshiftMirror.ViewedBorrowMut<crate.std_supertrait_objects.Dyn_Slot.View_Slot_Bound1, RydshiftMirror.DynBorrowMut<Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>.BorrowMut>.borrowMut(slot)
-                value_22.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_22.value, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/std_supertrait_objects.rs", line: (172 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_22.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_22.value, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_supertrait_objects.rs", line: (172 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_23: RydshiftMirror.Arguments
@@ -2445,7 +2445,7 @@ extension crate {
             let handle_mut: RydshiftMirror.MutRef<any crate.std_supertrait_objects.Object_HandleMut<Swift.UInt16>> = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
             do {
                 let value_9 = try RydshiftMirror.ViewedDerefMut<crate.std_supertrait_objects.Dyn_HandleMut.View_HandleMut_Bound1<Swift.UInt16>, RydshiftMirror.DynDerefMut<Swift.UInt16, RydshiftMirror.MutRef<Swift.UInt16>>.DerefMut>.derefMut(handle_mut)
-                value_9.value = try RydshiftMirror.Integer<Swift.UInt16>.add(value_9.value, (5 as Swift.UInt16), at: RydshiftMirror.Location(file: "fixtures/src/std_supertrait_objects.rs", line: (197 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_9.value = try RydshiftMirror.Integer<Swift.UInt16>.add(value_9.value, (5 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_supertrait_objects.rs", line: (197 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_10: RydshiftMirror.Arguments
@@ -3920,7 +3920,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4059708168091564342, high: 6921591319106994380)
+                return RydshiftMirror.TypeId(low: 1659680800793536371, high: 7012021672676694313)
             }
         }
 

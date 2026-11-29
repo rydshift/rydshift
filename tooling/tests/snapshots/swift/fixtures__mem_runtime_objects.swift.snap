@@ -455,11 +455,11 @@ extension crate {
                         }
                         do {
                             let value_4 = left_peak.place()
-                            value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mem_runtime_objects.rs", line: (104 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_runtime_objects.rs", line: (104 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                         do {
                             let value_5 = right_peak.place()
-                            value_5.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_5.value, (20 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/mem_runtime_objects.rs", line: (105 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            value_5.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_5.value, (20 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_runtime_objects.rs", line: (105 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                     } catch let panic {
                         let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -545,7 +545,7 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let args: (RydshiftMirror.Poll<Swift.Int32>, RydshiftMirror.Poll<Swift.Int32>) = (try previous.poll(first_context, at: RydshiftMirror.Location(file: "fixtures/src/mem_runtime_objects.rs", line: (118 as Swift.UInt32), column: (33 as Swift.UInt32))), try current.poll(second_context, at: RydshiftMirror.Location(file: "fixtures/src/mem_runtime_objects.rs", line: (119 as Swift.UInt32), column: (32 as Swift.UInt32))))
+                let args: (RydshiftMirror.Poll<Swift.Int32>, RydshiftMirror.Poll<Swift.Int32>) = (try previous.poll(first_context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_runtime_objects.rs", line: (118 as Swift.UInt32), column: (33 as Swift.UInt32))), try current.poll(second_context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_runtime_objects.rs", line: (119 as Swift.UInt32), column: (32 as Swift.UInt32))))
                 let value_5: RydshiftMirror.Poll<Swift.Int32> = args.0
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Poll<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_5, formatter)

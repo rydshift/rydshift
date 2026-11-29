@@ -4,23 +4,23 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, Option, RangeInclusive, Range, RangeFrom, ref, Discriminant, VecDeque, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/slice_ranges.rs", 25, 36);
-const panicSite1 = Location.at("fixtures/src/slice_ranges.rs", 26, 29);
-const panicSite2 = Location.at("fixtures/src/slice_ranges.rs", 34, 36);
-const panicSite3 = Location.at("fixtures/src/slice_ranges.rs", 34, 53);
-const panicSite4 = Location.at("fixtures/src/slice_ranges.rs", 36, 32);
-const panicSite5 = Location.at("fixtures/src/slice_ranges.rs", 41, 22);
-const panicSite6 = Location.at("fixtures/src/slice_ranges.rs", 45, 22);
-const panicSite7 = Location.at("fixtures/src/slice_ranges.rs", 49, 22);
-const panicSite8 = Location.at("fixtures/src/slice_ranges.rs", 53, 22);
-const panicSite9 = Location.at("fixtures/src/slice_ranges.rs", 57, 22);
-const panicSite10 = Location.at("fixtures/src/slice_ranges.rs", 61, 22);
-const panicSite11 = Location.at("fixtures/src/slice_ranges.rs", 65, 22);
-const panicSite12 = Location.at("fixtures/src/slice_ranges.rs", 85, 19);
-const panicSite13 = Location.at("fixtures/src/slice_ranges.rs", 89, 19);
-const panicSite14 = Location.at("fixtures/src/slice_ranges.rs", 93, 31);
-const panicSite15 = Location.at("fixtures/src/slice_ranges.rs", 97, 31);
-const panicSite16 = Location.at("fixtures/src/slice_ranges.rs", 101, 32);
+const panicSite0 = Location.at("tooling/fixtures/src/slice_ranges.rs", 25, 36);
+const panicSite1 = Location.at("tooling/fixtures/src/slice_ranges.rs", 26, 29);
+const panicSite2 = Location.at("tooling/fixtures/src/slice_ranges.rs", 34, 36);
+const panicSite3 = Location.at("tooling/fixtures/src/slice_ranges.rs", 34, 53);
+const panicSite4 = Location.at("tooling/fixtures/src/slice_ranges.rs", 36, 32);
+const panicSite5 = Location.at("tooling/fixtures/src/slice_ranges.rs", 41, 22);
+const panicSite6 = Location.at("tooling/fixtures/src/slice_ranges.rs", 45, 22);
+const panicSite7 = Location.at("tooling/fixtures/src/slice_ranges.rs", 49, 22);
+const panicSite8 = Location.at("tooling/fixtures/src/slice_ranges.rs", 53, 22);
+const panicSite9 = Location.at("tooling/fixtures/src/slice_ranges.rs", 57, 22);
+const panicSite10 = Location.at("tooling/fixtures/src/slice_ranges.rs", 61, 22);
+const panicSite11 = Location.at("tooling/fixtures/src/slice_ranges.rs", 65, 22);
+const panicSite12 = Location.at("tooling/fixtures/src/slice_ranges.rs", 85, 19);
+const panicSite13 = Location.at("tooling/fixtures/src/slice_ranges.rs", 89, 19);
+const panicSite14 = Location.at("tooling/fixtures/src/slice_ranges.rs", 93, 31);
+const panicSite15 = Location.at("tooling/fixtures/src/slice_ranges.rs", 97, 31);
+const panicSite16 = Location.at("tooling/fixtures/src/slice_ranges.rs", 101, 32);
 function values(): number[] {
 	return Vec.made([
 		1,

@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, Isize, U8, U16, U32, U64, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, deref, Ordering, RangeFull, Discriminant, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/hashers.rs", 73, 44);
+const panicSite0 = Location.at("tooling/fixtures/src/hashers.rs", 73, 44);
 type Recorder = {
 	0: RustString[];
 };

@@ -71,7 +71,7 @@ extension crate {
                 var operand: Swift.Optional<RydshiftMirror.Vec<P>> = .`some`(try this._0.clone(Witness1.self, called_closure_0))
                 var value: Swift.UInt8
                 do throws(RydshiftMirror.Panic) {
-                    value = try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/associated_mutated_places.rs", line: (10 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    value = try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_mutated_places.rs", line: (10 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -273,7 +273,7 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("plain refills "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" from "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                try Witness2.cloneFrom(target, source, at: RydshiftMirror.Location(file: "fixtures/src/associated_mutated_places.rs", line: (29 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                try Witness2.cloneFrom(target, source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_mutated_places.rs", line: (29 as Swift.UInt32), column: (16 as Swift.UInt32)))
                 return
             }
 
@@ -811,7 +811,7 @@ extension crate {
             public typealias Bound1 = crate.associated_mutated_places.impl4<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_mutated_places.Holder<V>) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_mutated_places.rs", line: (66 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_mutated_places.rs", line: (66 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 return (operand!, this._1)
             }
 
@@ -833,7 +833,7 @@ extension crate {
                     let operand_1: Swift.Optional<V> = .`some`(try Witness3.`default`())
                     try value.push((operand_1!, bag.value._1))
                 }
-                try RydshiftMirror.MutSlice(vector: bag.value._0).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/associated_mutated_places.rs", line: (72 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                try RydshiftMirror.MutSlice(vector: bag.value._0).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_mutated_places.rs", line: (72 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 do {
                     let value_1: Swift.UInt8 = RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd(bag.value._1, (1 as Swift.UInt8))
                     let value_2 = bag
@@ -849,7 +849,7 @@ extension crate {
                         }
                         let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
                         value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("filled "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" parts")], args_1)
-                        try RydshiftMirror.Panics.raise(value_3, at: RydshiftMirror.Location(file: "fixtures/src/associated_mutated_places.rs", line: (74 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_mutated_places.rs", line: (74 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
                 return
@@ -1528,7 +1528,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4104787087564741918, high: 2653919171646449549)
+                return RydshiftMirror.TypeId(low: 11251868005258004762, high: 4861712712316610413)
             }
         }
 

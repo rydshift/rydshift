@@ -91,7 +91,7 @@ extension crate {
             let called_closure_8: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (argument0: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int64 in
                 return Swift.Int64(argument0)
             }
-            let value_17 = RydshiftMirror.RustRangeInclusive<Swift.Int32>(try RydshiftMirror.Integer<Swift.Int32>.sub((2147483647 as Swift.Int32), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/inclusive_ranges.rs", line: (13 as Swift.UInt32), column: (22 as Swift.UInt32))), (2147483647 as Swift.Int32)).map(called_closure_8)
+            let value_17 = RydshiftMirror.RustRangeInclusive<Swift.Int32>(try RydshiftMirror.Integer<Swift.Int32>.sub((2147483647 as Swift.Int32), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/inclusive_ranges.rs", line: (13 as Swift.UInt32), column: (22 as Swift.UInt32))), (2147483647 as Swift.Int32)).map(called_closure_8)
             let called_closure_9: () throws(RydshiftMirror.Panic) -> Swift.Int64 = { () throws(RydshiftMirror.Panic) -> Swift.Int64 in
                 return try value_17.accumulate((0 as Swift.Int64), RydshiftMirror.Integer<Swift.Int64>.sumAdd)
             }
@@ -144,7 +144,7 @@ extension crate {
             }
             do {
                 var value_30: RydshiftMirror.Arguments
-                let temporary_1: RydshiftMirror.Vec<Swift.UInt64> = try RydshiftMirror.RustRangeInclusive<Swift.UInt64>(try RydshiftMirror.Integer<Swift.UInt64>.sub((18446744073709551615 as Swift.UInt64), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/inclusive_ranges.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32))), (18446744073709551615 as Swift.UInt64)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt64> = try RydshiftMirror.RustRangeInclusive<Swift.UInt64>(try RydshiftMirror.Integer<Swift.UInt64>.sub((18446744073709551615 as Swift.UInt64), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/inclusive_ranges.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32))), (18446744073709551615 as Swift.UInt64)).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                 let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt64>> = RydshiftMirror.Tuple1(temporary_1)
                 let value_31: RydshiftMirror.Vec<Swift.UInt64> = args_16._0
                 let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

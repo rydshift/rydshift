@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/option_reference_patterns.rs", 6, 9);
-const panicSite1 = Location.at("fixtures/src/option_reference_patterns.rs", 7, 9);
-const panicSite2 = Location.at("fixtures/src/option_reference_patterns.rs", 13, 32);
-const panicSite3 = Location.at("fixtures/src/option_reference_patterns.rs", 25, 9);
-const panicSite4 = Location.at("fixtures/src/option_reference_patterns.rs", 26, 9);
-const panicSite5 = Location.at("fixtures/src/option_reference_patterns.rs", 33, 9);
-const panicSite6 = Location.at("fixtures/src/option_reference_patterns.rs", 34, 9);
-const panicSite7 = Location.at("fixtures/src/option_reference_patterns.rs", 43, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 6, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 7, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 13, 32);
+const panicSite3 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 25, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 26, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 33, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 34, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 43, 13);
 function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): undefined {
 	let left!: Ref<number>;
 	let right!: Ref<number>;

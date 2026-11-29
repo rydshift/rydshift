@@ -28,7 +28,7 @@ extension crate {
 
             public static func borrow(_ this: crate.to_owned_associated_bound.Owned) throws(RydshiftMirror.Panic) -> crate.to_owned_associated_bound.Borrowed {
                 if this._0._0 == (0 as Swift.UInt8) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("borrow failed")), at: RydshiftMirror.Location(file: "fixtures/src/to_owned_associated_bound.rs", line: (13 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("borrow failed")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/to_owned_associated_bound.rs", line: (13 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return this._0
             }
@@ -48,7 +48,7 @@ extension crate {
             }
 
             public static func toOwned(_ this: crate.to_owned_associated_bound.Borrowed) throws(RydshiftMirror.Panic) -> crate.to_owned_associated_bound.Owned {
-                return crate.to_owned_associated_bound.Owned(crate.to_owned_associated_bound.Borrowed(try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/to_owned_associated_bound.rs", line: (23 as Swift.UInt32), column: (24 as Swift.UInt32)))))
+                return crate.to_owned_associated_bound.Owned(crate.to_owned_associated_bound.Borrowed(try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/to_owned_associated_bound.rs", line: (23 as Swift.UInt32), column: (24 as Swift.UInt32)))))
             }
         }
 

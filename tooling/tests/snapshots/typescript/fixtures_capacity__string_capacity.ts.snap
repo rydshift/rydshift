@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures_capacity.std-locations.ts";
 import { I8, I32, I128, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, Result, Range, ref, FromUtf8Error, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/capacity/src/string_capacity.rs", 109, 10);
-const panicSite1 = Location.at("fixtures/capacity/src/string_capacity.rs", 111, 24);
-const panicSite2 = Location.at("fixtures/capacity/src/string_capacity.rs", 113, 32);
-const panicSite3 = Location.at("fixtures/capacity/src/string_capacity.rs", 170, 14);
-const panicSite4 = Location.at("fixtures/capacity/src/string_capacity.rs", 172, 14);
-const panicSite5 = Location.at("fixtures/capacity/src/string_capacity.rs", 184, 41);
+const panicSite0 = Location.at("tooling/fixtures/capacity/src/string_capacity.rs", 109, 10);
+const panicSite1 = Location.at("tooling/fixtures/capacity/src/string_capacity.rs", 111, 24);
+const panicSite2 = Location.at("tooling/fixtures/capacity/src/string_capacity.rs", 113, 32);
+const panicSite3 = Location.at("tooling/fixtures/capacity/src/string_capacity.rs", 170, 14);
+const panicSite4 = Location.at("tooling/fixtures/capacity/src/string_capacity.rs", 172, 14);
+const panicSite5 = Location.at("tooling/fixtures/capacity/src/string_capacity.rs", 184, 41);
 function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: Formatter): unknown;
 }, drop0?: (value: T) => void): number | bigint {

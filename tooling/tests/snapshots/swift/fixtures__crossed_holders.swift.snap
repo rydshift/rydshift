@@ -41,7 +41,7 @@ extension crate {
             let base_1: Swift.Int32 = base
             let by_1: Swift.Int32 = by
             let value = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(base_1, by_1, at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (22 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(base_1, by_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (22 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             return value
         }
@@ -79,7 +79,7 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     var live_function: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (31 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (31 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                         if RydshiftMirror.Live.holds(live_function) {
                             live_function = false
                             try function.drop()
@@ -126,7 +126,7 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     var live_function: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let result: Swift.UInt8 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (35 as Swift.UInt32), column: (43 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        let result: Swift.UInt8 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (35 as Swift.UInt32), column: (43 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                         if RydshiftMirror.Live.holds(live_function) {
                             live_function = false
                             try function.drop()
@@ -170,7 +170,7 @@ extension crate {
                     let value_1: Swift.UInt = left
                     let value_2: Swift.UInt = gathered.capacity
                     let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (44 as Swift.UInt32), column: (40 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        return try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (44 as Swift.UInt32), column: (40 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     let value = RydshiftMirror.Elements(gathered.elements[...], .coercible).map(called_closure_0)
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -219,7 +219,7 @@ extension crate {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>(nil)
-                let operand: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = .`some`(try Witness2.clone(function, at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (49 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                let operand: Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = .`some`(try Witness2.clone(function, at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (49 as Swift.UInt32), column: (19 as Swift.UInt32))))
                 live_function = false
                 let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
@@ -250,7 +250,7 @@ extension crate {
             let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 var live_function: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (57 as Swift.UInt32), column: (44 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                    let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (57 as Swift.UInt32), column: (44 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     if RydshiftMirror.Live.holds(live_function) {
                         live_function = false
                         try function.drop()
@@ -273,7 +273,7 @@ extension crate {
             var live_functions: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (61 as Swift.UInt32), column: (56 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                    return try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (61 as Swift.UInt32), column: (56 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 }
                 let peeked: Swift.Int32 = try (try functions.peek()).mapOr((0 as Swift.Int32), called_closure_0)
                 let value_1: Swift.Int32 = peeked
@@ -304,7 +304,7 @@ extension crate {
 
         public static func peek_lent(_ functions: RydshiftMirror.Peekable<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (66 as Swift.UInt32), column: (43 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                return try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (66 as Swift.UInt32), column: (43 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
             }
             return try (try functions.peek()).mapOr((0 as Swift.Int32), called_closure_0)
         }
@@ -338,7 +338,7 @@ extension crate {
                             let called_closure_3: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                 var live_function: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
-                                    let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (79 as Swift.UInt32), column: (25 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                                    let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (79 as Swift.UInt32), column: (25 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                                     if RydshiftMirror.Live.holds(live_function) {
                                         live_function = false
                                         try function.drop()
@@ -424,7 +424,7 @@ extension crate {
                         holds_part = false
                         var live_function: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let result: (Swift.UInt, Swift.Int32) = (index, try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (85 as Swift.UInt32), column: (42 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                            let result: (Swift.UInt, Swift.Int32) = (index, try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (85 as Swift.UInt32), column: (42 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                             if RydshiftMirror.Live.holds(live_function) {
                                 live_function = false
                                 try function.drop()
@@ -487,7 +487,7 @@ extension crate {
                         holds_part = false
                         var live_function: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (90 as Swift.UInt32), column: (35 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), added, at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (90 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                            let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (90 as Swift.UInt32), column: (35 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), added, at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (90 as Swift.UInt32), column: (35 as Swift.UInt32)))
                             if RydshiftMirror.Live.holds(live_function) {
                                 live_function = false
                                 try function.drop()
@@ -572,7 +572,7 @@ extension crate {
                 let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     var live_function: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (98 as Swift.UInt32), column: (25 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (98 as Swift.UInt32), column: (25 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                         if RydshiftMirror.Live.holds(live_function) {
                             live_function = false
                             try function.drop()
@@ -627,7 +627,7 @@ extension crate {
                         let called_closure_2: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                             var live_function: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (109 as Swift.UInt32), column: (25 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                                let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (109 as Swift.UInt32), column: (25 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                                 if RydshiftMirror.Live.holds(live_function) {
                                     live_function = false
                                     try function.drop()
@@ -1405,7 +1405,7 @@ extension crate {
                                     let operand_19: Swift.Optional<RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>> = .`some`(try value_71())
                                     let called_closure_58: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function_2: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                         let value_72 = function_2
-                                        return try RydshiftMirror.Integer<Swift.Int32>.mul(try value_72(), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (153 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                                        return try RydshiftMirror.Integer<Swift.Int32>.mul(try value_72(), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (153 as Swift.UInt32), column: (49 as Swift.UInt32)))
                                     }
                                     let called_closure_59: (@escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_32: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
                                         let value_73 = RydshiftMirror.Owning(crossing_32, drop: nil)
@@ -1715,7 +1715,7 @@ extension crate {
                         var live_function: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             holds_part = false
-                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (172 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (172 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                             if RydshiftMirror.Live.holds(live_function) {
                                 live_function = false
                                 try function.drop()
@@ -1779,7 +1779,7 @@ extension crate {
                         break block_1
                     }
                     let function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value._Run_0
-                    return try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (179 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                    return try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (179 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 }
                 block_2: do {
                     if !(value._variant == (1 as Swift.Int)) {
@@ -1898,7 +1898,7 @@ extension crate {
                         }
                         return try crate.crossed_holders.apply(crossed_3)
                     }
-                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(value_3, try operand_2!.mapOr((-1 as Swift.Int32), called_closure_4), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (193 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(value_3, try operand_2!.mapOr((-1 as Swift.Int32), called_closure_4), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (193 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_maybe) {
                         live_maybe = false
                         if case .`some`(let payload) = maybe {
@@ -1998,7 +1998,7 @@ extension crate {
                 var value_10: RydshiftMirror.Arguments
                 let base_2: Swift.Int32 = base
                 let value_11 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(base_2, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (203 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(base_2, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (203 as Swift.UInt32), column: (48 as Swift.UInt32)))
                 }
                 let crossing_2: crate.crossed_holders.Op<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crate.crossed_holders.Op<() throws(RydshiftMirror.Panic) -> Swift.Int32>.Run(value_11)
                 let crossed_5: crate.crossed_holders.Op<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
@@ -2105,7 +2105,7 @@ extension crate {
             }
             let base_3: Swift.Int32 = base
             let value_21 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(base_3, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (207 as Swift.UInt32), column: (41 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(base_3, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (207 as Swift.UInt32), column: (41 as Swift.UInt32)))
             }
             let crossing_6: crate.crossed_holders.Op<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crate.crossed_holders.Op<() throws(RydshiftMirror.Panic) -> Swift.Int32>.Run(value_21)
             let crossed_14: crate.crossed_holders.Op<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
@@ -2247,7 +2247,7 @@ extension crate {
                             return try adapted.call(caller, trait_caller)
                         }
                     }
-                    let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try value_1.adapted(called_closure_0).call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (224 as Swift.UInt32), column: (32 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try value_1.adapted(called_closure_0).call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (224 as Swift.UInt32), column: (32 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let value_2: Swift.Int32 = args._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_2, formatter)
@@ -2269,7 +2269,7 @@ extension crate {
                         return try adapted.call(caller, trait_caller)
                     }
                 }
-                let result: Swift.Int32 = try value.adapted(called_closure_0).call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (229 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let result: Swift.Int32 = try value.adapted(called_closure_0).call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (229 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_guard) {
                     live_guard = false
                     try crate.crossed_holders.Guarded._drop(`guard`)
@@ -2297,7 +2297,7 @@ extension crate {
                             return try adapted.call(caller, trait_caller)
                         }
                     }
-                    let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try value_1.adapted(called_closure_0).call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (233 as Swift.UInt32), column: (27 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try value_1.adapted(called_closure_0).call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (233 as Swift.UInt32), column: (27 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let value_2: Swift.Int32 = args._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_2, formatter)
@@ -2331,7 +2331,7 @@ extension crate {
                     return try adapted.call(caller, trait_caller)
                 }
             }
-            return try value.adapted(called_closure_0).call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (238 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+            return try value.adapted(called_closure_0).call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (238 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
         }
 
         public struct Labeled<F, T> {
@@ -2400,7 +2400,7 @@ extension crate {
         public static func labeled<T, Witness3: RydshiftMirror.DisplayWitness, DropT: RydshiftMirror.DropGlue>(_ held: crate.crossed_holders.Labeled<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, T>, _ witness3: Witness3.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness3.Value == T, DropT.Value == T {
             var live_held: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let result: Swift.Int32 = try held.function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (253 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let result: Swift.Int32 = try held.function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (253 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_held) {
                     live_held = false
                     try crate.crossed_holders.Labeled<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, T>._drop(held, RydshiftMirror.OwningGlue<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self, DropT.self)
@@ -2422,7 +2422,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value: RydshiftMirror.Arguments
-                    let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try held.function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (257 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try held.function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (257 as Swift.UInt32), column: (28 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     let value_1: Swift.Int32 = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_1, formatter)
@@ -2474,7 +2474,7 @@ extension crate {
             }
             let base_2: Swift.Int32 = base
             let value_4 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(base_2, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (270 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(base_2, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (270 as Swift.UInt32), column: (27 as Swift.UInt32)))
             }
             let value_5 = RydshiftMirror.Owning(value_4, drop: nil)
             let called_closure_2: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_1: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -2505,7 +2505,7 @@ extension crate {
                     var value_9: RydshiftMirror.Arguments
                     let base_3: Swift.Int32 = base
                     let value_10 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return try RydshiftMirror.Integer<Swift.Int32>.add(base_3, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (277 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                        return try RydshiftMirror.Integer<Swift.Int32>.add(base_3, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (277 as Swift.UInt32), column: (31 as Swift.UInt32)))
                     }
                     let called_closure_4: (RydshiftMirror.MutRef<crate.crossed_holders.Labeled<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Str>>) throws(RydshiftMirror.Panic) -> () = { (place: RydshiftMirror.MutRef<crate.crossed_holders.Labeled<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Str>>) throws(RydshiftMirror.Panic) -> () in
                         try crate.crossed_holders.impl2<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Str, RydshiftMirror.Str.Display>.drop(&place.value, RydshiftMirror.NoGlue<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self)
@@ -2553,7 +2553,7 @@ extension crate {
                 }
                 let base_4: Swift.Int32 = base
                 let value_15 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(base_4, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (282 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(base_4, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (282 as Swift.UInt32), column: (27 as Swift.UInt32)))
                 }
                 let called_closure_7: (RydshiftMirror.MutRef<crate.crossed_holders.Labeled<() throws(RydshiftMirror.Panic) -> Swift.Int32, Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (place: RydshiftMirror.MutRef<crate.crossed_holders.Labeled<() throws(RydshiftMirror.Panic) -> Swift.Int32, Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                     try crate.crossed_holders.impl2<() throws(RydshiftMirror.Panic) -> Swift.Int32, Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Display>.drop(&place.value, RydshiftMirror.NoGlue<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
@@ -2683,7 +2683,7 @@ extension crate {
                         var live_function: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             holds_part = false
-                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (292 as Swift.UInt32), column: (41 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (292 as Swift.UInt32), column: (41 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                             if RydshiftMirror.Live.holds(live_function) {
                                 live_function = false
                                 try function.drop()
@@ -2754,7 +2754,7 @@ extension crate {
                         var live_function: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             holds_part = false
-                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (299 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (299 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                             if RydshiftMirror.Live.holds(live_function) {
                                 live_function = false
                                 try function.drop()
@@ -2824,7 +2824,7 @@ extension crate {
                         var live_function: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             holds_part = false
-                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (306 as Swift.UInt32), column: (38 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                            let result: Swift.Int32 = try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (306 as Swift.UInt32), column: (38 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                             if RydshiftMirror.Live.holds(live_function) {
                                 live_function = false
                                 try function.drop()
@@ -2861,7 +2861,7 @@ extension crate {
                         var live_function_1: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             holds_part = false
-                            let result_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.neg(try function_1.call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (307 as Swift.UInt32), column: (39 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), at: RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (307 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                            let result_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.neg(try function_1.call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (307 as Swift.UInt32), column: (39 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), at: RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (307 as Swift.UInt32), column: (38 as Swift.UInt32)))
                             if RydshiftMirror.Live.holds(live_function_1) {
                                 live_function_1 = false
                                 try function_1.drop()
@@ -2933,7 +2933,7 @@ extension crate {
         }
 
         public static func forced(_ cell: RydshiftMirror.LazyCell<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try (try cell.force()).call(RydshiftMirror.Location(file: "fixtures/src/crossed_holders.rs", line: (313 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+            return try (try cell.force()).call(RydshiftMirror.Location(file: "tooling/fixtures/src/crossed_holders.rs", line: (313 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
         }
 
         public static func standard() throws(RydshiftMirror.Panic) -> () {
@@ -3149,7 +3149,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6776923045804773816, high: 5060094432828793769)
+                return RydshiftMirror.TypeId(low: 8723844689799551851, high: 9820211399455186805)
             }
         }
     }

@@ -4,16 +4,16 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U64, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, some, Option, Tuple, Range, RefRecord, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, Peekable, RepeatNIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/iterator_consumers_rest.rs", 17, 44);
-const panicSite1 = Location.at("fixtures/src/iterator_consumers_rest.rs", 21, 53);
-const panicSite2 = Location.at("fixtures/src/iterator_consumers_rest.rs", 36, 52);
-const panicSite3 = Location.at("fixtures/src/iterator_consumers_rest.rs", 40, 42);
-const panicSite4 = Location.at("fixtures/src/iterator_consumers_rest.rs", 43, 35);
-const panicSite5 = Location.at("fixtures/src/iterator_consumers_rest.rs", 43, 52);
-const panicSite6 = Location.at("fixtures/src/iterator_consumers_rest.rs", 47, 23);
-const panicSite7 = Location.at("fixtures/src/iterator_consumers_rest.rs", 49, 51);
-const panicSite8 = Location.at("fixtures/src/iterator_consumers_rest.rs", 58, 77);
-const panicSite9 = Location.at("fixtures/src/iterator_consumers_rest.rs", 63, 31);
+const panicSite0 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 17, 44);
+const panicSite1 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 21, 53);
+const panicSite2 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 36, 52);
+const panicSite3 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 40, 42);
+const panicSite4 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 43, 35);
+const panicSite5 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 43, 52);
+const panicSite6 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 47, 23);
+const panicSite7 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 49, 51);
+const panicSite8 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 58, 77);
+const panicSite9 = Location.at("tooling/fixtures/src/iterator_consumers_rest.rs", 63, 31);
 function extremes<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {

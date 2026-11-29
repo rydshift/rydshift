@@ -287,7 +287,7 @@ extension crate {
                             }
                             let value_2 = RydshiftMirror.SteppedOwning<Witness2>(range_1, called_closure_6).dropping(called_closure_7)
                             let called_closure_8: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                                return try value_2.count(at: RydshiftMirror.Location(file: "fixtures/src/bounded_range_loops.rs", line: (37 as Swift.UInt32), column: (45 as Swift.UInt32)))
+                                return try value_2.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_range_loops.rs", line: (37 as Swift.UInt32), column: (45 as Swift.UInt32)))
                             }
                             let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 try value_2.drop()
@@ -400,7 +400,7 @@ extension crate {
                 if Witness2.owns(.take) {
                     live_range = false
                     let operand_1: Swift.Optional<RydshiftMirror.ValueRangeFrom<T>> = .`some`(range)
-                    provided = try Witness2.take(operand_1!, (3 as Swift.UInt), RydshiftMirror.Location(file: "fixtures/src/bounded_range_loops.rs", line: (44 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness2.take(operand_1!, (3 as Swift.UInt), RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_range_loops.rs", line: (44 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     live_range = false
                     let operand: Swift.Optional<RydshiftMirror.ValueRangeFrom<T>> = .`some`(range)
@@ -500,7 +500,7 @@ extension crate {
 
         public static func moved<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ range: inout RydshiftMirror.ValueRange<T>, _ start: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, DropT.Value == T {
             do {
-                let value: T = try Witness1.clone(start, at: RydshiftMirror.Location(file: "fixtures/src/bounded_range_loops.rs", line: (57 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                let value: T = try Witness1.clone(start, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_range_loops.rs", line: (57 as Swift.UInt32), column: (25 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
                     try DropT.drop(range.start)
                 } catch let panic {
@@ -687,7 +687,7 @@ extension crate {
             let last: RydshiftMirror.RustRangeInclusive<Swift.UInt8> = RydshiftMirror.RustRangeInclusive<Swift.UInt8>(valued: try crate.bounded_range_loops.advanced(RydshiftMirror.RustRangeInclusive<Swift.UInt8>((255 as Swift.UInt8), (255 as Swift.UInt8)).valued(), RydshiftMirror.IteratingValue<RydshiftMirror.ValueRangeInclusive<Swift.UInt8>.Steps>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self))
             do {
                 var value_20: RydshiftMirror.Arguments
-                let args_20: (Swift.Bool, Swift.Optional<Swift.UInt8>, RydshiftMirror.RustRangeInclusive<Swift.UInt8>) = (last.isEmpty, try (try RydshiftMirror.RustRangeInclusive<Swift.UInt8>.Clone.clone(last, at: RydshiftMirror.Location(file: "fixtures/src/bounded_range_loops.rs", line: (76 as Swift.UInt32), column: (56 as Swift.UInt32)))).next(), last)
+                let args_20: (Swift.Bool, Swift.Optional<Swift.UInt8>, RydshiftMirror.RustRangeInclusive<Swift.UInt8>) = (last.isEmpty, try (try RydshiftMirror.RustRangeInclusive<Swift.UInt8>.Clone.clone(last, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_range_loops.rs", line: (76 as Swift.UInt32), column: (56 as Swift.UInt32)))).next(), last)
                 let value_21: RydshiftMirror.RustRangeInclusive<Swift.UInt8> = args_20.2
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustRangeInclusive<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_21, formatter_10)

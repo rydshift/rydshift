@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Fmt, print, Vec, unwinding, Discriminant, HashMap, HashSet, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/set_operators.rs", 8, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/set_operators.rs", 8, 5);
 function added<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: Location) => T;
 } & {

@@ -7,10 +7,10 @@ import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift
 import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded } from "./shapes/scaling.ts";
 import type { Level } from "./elsewhere.ts";
-const panicSite0 = Location.at("fixtures/src/issue_cross_module_impl.rs", 66, 29);
-const panicSite1 = Location.at("fixtures/src/issue_cross_module_impl.rs", 39, 25);
-const panicSite2 = Location.at("fixtures/src/issue_cross_module_impl.rs", 39, 17);
-const panicSite3 = Location.at("fixtures/src/issue_cross_module_impl.rs", 43, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_cross_module_impl.rs", 66, 29);
+const panicSite1 = Location.at("tooling/fixtures/src/issue_cross_module_impl.rs", 39, 25);
+const panicSite2 = Location.at("tooling/fixtures/src/issue_cross_module_impl.rs", 39, 17);
+const panicSite3 = Location.at("tooling/fixtures/src/issue_cross_module_impl.rs", 43, 17);
 export type Meter = {
 	reading: bigint;
 	calls: number;

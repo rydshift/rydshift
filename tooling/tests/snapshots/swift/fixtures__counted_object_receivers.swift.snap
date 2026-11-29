@@ -183,7 +183,7 @@ extension crate {
             public typealias Value = crate.counted_object_receivers.Square
 
             public static func area(_ this: crate.counted_object_receivers.Square) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this.side, this.side, at: RydshiftMirror.Location(file: "fixtures/src/counted_object_receivers.rs", line: (25 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this.side, this.side, at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_object_receivers.rs", line: (25 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func consume(_ this: RydshiftMirror.Rc<crate.counted_object_receivers.Square>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
@@ -269,7 +269,7 @@ extension crate {
             var live_shape: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_shape = false
-                let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(try Witness1.consume(shape), (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/counted_object_receivers.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(try Witness1.consume(shape), (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_object_receivers.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_shape) {
                     live_shape = false
                     let called_closure_0: (T) throws(RydshiftMirror.Panic) -> () = { (dropped: T) throws(RydshiftMirror.Panic) -> () in
@@ -302,7 +302,7 @@ extension crate {
             let shape: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = RydshiftMirror.Rc<crate.counted_object_receivers.Square>(crate.counted_object_receivers.Square(side: (3 as Swift.UInt32))).unsized(called_closure_0)
             var live_shape: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let other: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = try RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape>.Clone.clone(shape, at: RydshiftMirror.Location(file: "fixtures/src/counted_object_receivers.rs", line: (42 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                let other: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = try RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape>.Clone.clone(shape, at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_object_receivers.rs", line: (42 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 var live_other: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -503,7 +503,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9515705801459197840, high: 7569637703660201701)
+                return RydshiftMirror.TypeId(low: 1527060805859651589, high: 14490724539160526099)
             }
         }
     }

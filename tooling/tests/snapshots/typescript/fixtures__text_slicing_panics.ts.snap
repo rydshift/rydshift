@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Bool, Str, Fmt, print, Option, Range, RangeFrom, RangeTo, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/text_slicing_panics.rs", 5, 31);
-const panicSite1 = Location.at("fixtures/src/text_slicing_panics.rs", 5, 44);
-const panicSite2 = Location.at("fixtures/src/text_slicing_panics.rs", 5, 57);
-const panicSite3 = Location.at("fixtures/src/text_slicing_panics.rs", 12, 48);
-const panicSite4 = Location.at("fixtures/src/text_slicing_panics.rs", 13, 25);
-const panicSite5 = Location.at("fixtures/src/text_slicing_panics.rs", 18, 15);
-const panicSite6 = Location.at("fixtures/src/text_slicing_panics.rs", 19, 25);
-const panicSite7 = Location.at("fixtures/src/text_slicing_panics.rs", 24, 25);
-const panicSite8 = Location.at("fixtures/src/text_slicing_panics.rs", 25, 25);
+const panicSite0 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 5, 31);
+const panicSite1 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 5, 44);
+const panicSite2 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 5, 57);
+const panicSite3 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 12, 48);
+const panicSite4 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 13, 25);
+const panicSite5 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 18, 15);
+const panicSite6 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 19, 25);
+const panicSite7 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 24, 25);
+const panicSite8 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 25, 25);
 export function main(): undefined {
 	const text: string = "héllo";
 	let v!: Arguments;

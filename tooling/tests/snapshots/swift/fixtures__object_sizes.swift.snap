@@ -168,7 +168,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value_2: RydshiftMirror.Arguments
-                    let args: ((Swift.UInt, Swift.UInt), Swift.Bool) = (try crate.object_sizes.measured(compared.value, crate.object_sizes._Layout6.self, crate.object_sizes.drop_glue_2.self), try RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq.eq(compared.value, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/object_sizes.rs", line: (50 as Swift.UInt32), column: (47 as Swift.UInt32))))
+                    let args: ((Swift.UInt, Swift.UInt), Swift.Bool) = (try crate.object_sizes.measured(compared.value, crate.object_sizes._Layout6.self, crate.object_sizes.drop_glue_2.self), try RydshiftMirror.DynPartialEq<Swift.UInt8>.PartialEq.eq(compared.value, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_sizes.rs", line: (50 as Swift.UInt32), column: (47 as Swift.UInt32))))
                     let value_3: (Swift.UInt, Swift.UInt) = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_3, formatter)
@@ -230,7 +230,7 @@ extension crate {
                 let indexed: RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8> = RydshiftMirror.DynIndex(value_18, Swift.Array<Swift.UInt8>.IndexPosition.self, value_19, crate.object_sizes._Layout11.rust)
                 do {
                     var value_20: RydshiftMirror.Arguments
-                    let args_6: ((Swift.UInt, Swift.UInt), Swift.UInt8) = (try crate.object_sizes.measured(indexed, crate.object_sizes._Layout12.self, crate.object_sizes.drop_glue_5.self), try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(indexed, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/object_sizes.rs", line: (56 as Swift.UInt32), column: (51 as Swift.UInt32))))
+                    let args_6: ((Swift.UInt, Swift.UInt), Swift.UInt8) = (try crate.object_sizes.measured(indexed, crate.object_sizes._Layout12.self, crate.object_sizes.drop_glue_5.self), try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(indexed, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_sizes.rs", line: (56 as Swift.UInt32), column: (51 as Swift.UInt32))))
                     let value_21: (Swift.UInt, Swift.UInt) = args_6.0
                     let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_21, formatter_6)
@@ -463,7 +463,7 @@ extension crate {
                         let called_closure_15: (RydshiftMirror.DynAssign<Swift.UInt8>) -> () = { (_: RydshiftMirror.DynAssign<Swift.UInt8>) -> () in
                         }
                         let added: RydshiftMirror.MutRef<RydshiftMirror.DynAssign<Swift.UInt8>> = RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15)
-                        try RydshiftMirror.DynAssign<Swift.UInt8>.AddAssign.addAssign(added, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/object_sizes.rs", line: (81 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        try RydshiftMirror.DynAssign<Swift.UInt8>.AddAssign.addAssign(added, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_sizes.rs", line: (81 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         do {
                             var value_21: RydshiftMirror.Arguments
                             let args_6: RydshiftMirror.Tuple1<(Swift.UInt, Swift.UInt)> = RydshiftMirror.Tuple1(try crate.object_sizes.measured(added.value, crate.object_sizes._Layout22.self, crate.object_sizes.drop_glue_11.self))
@@ -674,7 +674,7 @@ extension crate {
                         }
                         let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         }
-                        try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.object_sizes.Failure, crate.object_sizes.type_identity_1>.typeId(), place: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), called_closure_2, crate.object_sizes._Layout18.rust), at: RydshiftMirror.Location(file: "fixtures/src/object_sizes.rs", line: (109 as Swift.UInt32), column: (46 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.panicAny(RydshiftMirror.DynAny(RydshiftMirror.Identified<crate.object_sizes.Failure, crate.object_sizes.type_identity_1>.typeId(), place: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), called_closure_2, crate.object_sizes._Layout18.rust), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_sizes.rs", line: (109 as Swift.UInt32), column: (46 as Swift.UInt32)))
                     }
                     let caught: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Panics.catchUnwind(called_closure_15)
                     var holds_part: Swift.Bool = true
@@ -710,14 +710,14 @@ extension crate {
                             }
                             try RydshiftMirror.Panics.setHook(RydshiftMirror.Owning(called_closure_18, drop: nil))
                             let called_closure_19: () throws(RydshiftMirror.Panic) -> Swift.Never = { () throws(RydshiftMirror.Panic) -> Swift.Never in
-                                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("plain")), at: RydshiftMirror.Location(file: "fixtures/src/object_sizes.rs", line: (115 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("plain")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_sizes.rs", line: (115 as Swift.UInt32), column: (47 as Swift.UInt32)))
                             }
                             let literal: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Panics.catchUnwind(called_closure_19)
                             var holds_part_1: Swift.Bool = true
                             var live_literal: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let called_closure_20: () throws(RydshiftMirror.Panic) -> Swift.Never = { () throws(RydshiftMirror.Panic) -> Swift.Never in
-                                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("formatted 3")), at: RydshiftMirror.Location(file: "fixtures/src/object_sizes.rs", line: (116 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("formatted 3")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_sizes.rs", line: (116 as Swift.UInt32), column: (49 as Swift.UInt32)))
                                 }
                                 let formatted: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Panics.catchUnwind(called_closure_20)
                                 var holds_part_2: Swift.Bool = true
@@ -910,7 +910,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var value: RydshiftMirror.Box<RydshiftMirror.DynError>
                 live_error = false
-                value = try Witness1.into(error, at: RydshiftMirror.Location(file: "fixtures/src/object_sizes.rs", line: (134 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                value = try Witness1.into(error, at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_sizes.rs", line: (134 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let result: RydshiftMirror.Box<RydshiftMirror.DynError> = value
                 if RydshiftMirror.Live.holds(live_error) {
                     live_error = false
@@ -1314,7 +1314,7 @@ extension crate {
 
         public enum type_identity_1: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9368587546497883333, high: 16219094569709241095)
+                return RydshiftMirror.TypeId(low: 8164856728191875275, high: 6108174053708790965)
             }
         }
 
@@ -1732,7 +1732,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9368587546497883333, high: 16219094569709241095)
+                return RydshiftMirror.TypeId(low: 8164856728191875275, high: 6108174053708790965)
             }
         }
 

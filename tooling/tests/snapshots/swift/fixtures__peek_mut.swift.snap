@@ -132,7 +132,7 @@ extension crate {
                             }
                             let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
                             value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparing "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
-                            try RydshiftMirror.Panics.raise(value_6, at: RydshiftMirror.Location(file: "fixtures/src/peek_mut.rs", line: (47 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/peek_mut.rs", line: (47 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                 }
@@ -181,7 +181,7 @@ extension crate {
                                     var live_item: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
                                         let called_closure_3: (crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.Bool = { (greatest: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                                            return try crate.peek_mut.impl4.gt(greatest, item, at: RydshiftMirror.Location(file: "fixtures/src/peek_mut.rs", line: (69 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                                            return try crate.peek_mut.impl4.gt(greatest, item, at: RydshiftMirror.Location(file: "tooling/fixtures/src/peek_mut.rs", line: (69 as Swift.UInt32), column: (47 as Swift.UInt32)))
                                         }
                                         if try heap.peek().isSomeAnd(called_closure_3) {
                                             block_1: do {

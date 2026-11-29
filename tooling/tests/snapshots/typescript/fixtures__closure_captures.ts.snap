@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout, Remade } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite0 = Location.at("fixtures/src/closure_captures.rs", 32, 51);
+const panicSite0 = Location.at("tooling/fixtures/src/closure_captures.rs", 32, 51);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 function dropGlue0(value: Rc<Cell<number>>): void {

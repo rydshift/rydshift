@@ -4,21 +4,21 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/collections.rs", 45, 10);
-const panicSite1 = Location.at("fixtures/src/collections.rs", 57, 23);
-const panicSite2 = Location.at("fixtures/src/collections.rs", 67, 20);
-const panicSite3 = Location.at("fixtures/src/collections.rs", 73, 12);
-const panicSite4 = Location.at("fixtures/src/collections.rs", 74, 12);
-const panicSite5 = Location.at("fixtures/src/collections.rs", 86, 9);
-const panicSite6 = Location.at("fixtures/src/collections.rs", 90, 29);
-const panicSite7 = Location.at("fixtures/src/collections.rs", 98, 5);
-const panicSite8 = Location.at("fixtures/src/collections.rs", 123, 23);
-const panicSite9 = Location.at("fixtures/src/collections.rs", 142, 41);
-const panicSite10 = Location.at("fixtures/src/collections.rs", 143, 40);
-const panicSite11 = Location.at("fixtures/src/collections.rs", 159, 38);
+const panicSite0 = Location.at("tooling/fixtures/src/collections.rs", 45, 10);
+const panicSite1 = Location.at("tooling/fixtures/src/collections.rs", 57, 23);
+const panicSite2 = Location.at("tooling/fixtures/src/collections.rs", 67, 20);
+const panicSite3 = Location.at("tooling/fixtures/src/collections.rs", 73, 12);
+const panicSite4 = Location.at("tooling/fixtures/src/collections.rs", 74, 12);
+const panicSite5 = Location.at("tooling/fixtures/src/collections.rs", 86, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/collections.rs", 90, 29);
+const panicSite7 = Location.at("tooling/fixtures/src/collections.rs", 98, 5);
+const panicSite8 = Location.at("tooling/fixtures/src/collections.rs", 123, 23);
+const panicSite9 = Location.at("tooling/fixtures/src/collections.rs", 142, 41);
+const panicSite10 = Location.at("tooling/fixtures/src/collections.rs", 143, 40);
+const panicSite11 = Location.at("tooling/fixtures/src/collections.rs", 159, 38);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite12 = Location.at("fixtures/src/collections.rs", 181, 50);
-const panicSite13 = Location.at("fixtures/src/collections.rs", 183, 18);
+const panicSite12 = Location.at("tooling/fixtures/src/collections.rs", 181, 50);
+const panicSite13 = Location.at("tooling/fixtures/src/collections.rs", 183, 18);
 function dropGlue0(value: Dropped): void {
 	drop(value);
 }

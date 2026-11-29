@@ -49,7 +49,7 @@ extension crate {
             }
 
             public static func partialCmp(_ this: crate.dyn_operators.Score, _ other: crate.dyn_operators.Score) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
-                return try RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.partialCmp(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (9 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.partialCmp(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (9 as Swift.UInt32), column: (28 as Swift.UInt32)))
             }
         }
 
@@ -77,7 +77,7 @@ extension crate {
             }
 
             public static func partialCmp(_ this: crate.dyn_operators.Score, _ other: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
-                return try RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.partialCmp(this._0, other, at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (20 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.partialCmp(this._0, other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (20 as Swift.UInt32), column: (16 as Swift.UInt32)))
             }
         }
 
@@ -108,8 +108,8 @@ extension crate {
 
             public static func addAssign(_ this: inout crate.dyn_operators.Score, _ other: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
                 do {
-                    let value = try RydshiftMirror.Integer<Swift.UInt32>.mul(other, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (26 as Swift.UInt32), column: (19 as Swift.UInt32)))
-                    this._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, value, at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let value = try RydshiftMirror.Integer<Swift.UInt32>.mul(other, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (26 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                    this._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return
             }
@@ -197,7 +197,7 @@ extension crate {
         public static func compared(_ equal: RydshiftMirror.DynPartialEq<Swift.UInt32>, _ ordered: RydshiftMirror.DynPartialOrd<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.Bool, Swift.Bool, Swift.Bool) = (try RydshiftMirror.DynPartialEq<Swift.UInt32>.PartialEq.eq(equal, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (66 as Swift.UInt32), column: (32 as Swift.UInt32))), try RydshiftMirror.DynPartialEq<Swift.UInt32>.PartialEq.ne(equal, (3 as Swift.UInt32)), try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.lt(ordered, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (66 as Swift.UInt32), column: (62 as Swift.UInt32))))
+                let args: (Swift.Bool, Swift.Bool, Swift.Bool) = (try RydshiftMirror.DynPartialEq<Swift.UInt32>.PartialEq.eq(equal, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (66 as Swift.UInt32), column: (32 as Swift.UInt32))), try RydshiftMirror.DynPartialEq<Swift.UInt32>.PartialEq.ne(equal, (3 as Swift.UInt32)), try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.lt(ordered, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (66 as Swift.UInt32), column: (62 as Swift.UInt32))))
                 let value_1: Swift.Bool = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
@@ -218,7 +218,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_2: (Swift.Optional<RydshiftMirror.Ordering>, Swift.Bool, Swift.Bool) = (try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.partialCmp(ordered, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (69 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.ge(ordered, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (70 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.gt(ordered, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (71 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let args_2: (Swift.Optional<RydshiftMirror.Ordering>, Swift.Bool, Swift.Bool) = (try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.partialCmp(ordered, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (69 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.ge(ordered, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (70 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.DynPartialOrd<Swift.UInt32>.PartialOrd.gt(ordered, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (71 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 let value_7: Swift.Optional<RydshiftMirror.Ordering> = args_2.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<RydshiftMirror.Ordering>.Debug<RydshiftMirror.Ordering.Debug>.fmt(value_7, formatter_3)
@@ -297,7 +297,7 @@ extension crate {
             let changed: RydshiftMirror.MutRef<RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(values, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (82 as Swift.UInt32), column: (29 as Swift.UInt32))), try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(values, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (82 as Swift.UInt32), column: (40 as Swift.UInt32))))
+                let args: (Swift.UInt8, Swift.UInt8) = (try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(values, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (82 as Swift.UInt32), column: (29 as Swift.UInt32))), try RydshiftMirror.DynIndex<Swift.UInt, Swift.UInt8>.Index.index(values, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (82 as Swift.UInt32), column: (40 as Swift.UInt32))))
                 let value_1: Swift.UInt8 = args.0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
@@ -312,12 +312,12 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             do {
-                let value_4 = try RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>.IndexMut.indexMut(changed, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (83 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                let value_4 = try RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>.IndexMut.indexMut(changed, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (83 as Swift.UInt32), column: (12 as Swift.UInt32)))
                 value_4.value = (99 as Swift.UInt8)
             }
             do {
                 var value_5: RydshiftMirror.Arguments
-                let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>.Index.index(changed.value, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (84 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.DynIndexMut<Swift.UInt, Swift.UInt8, RydshiftMirror.MutRef<Swift.UInt8>>.Index.index(changed.value, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (84 as Swift.UInt32), column: (27 as Swift.UInt32))))
                 let value_6: Swift.UInt8 = args_2._0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_6, formatter_2)
@@ -352,8 +352,8 @@ extension crate {
                 product_held = written_1
             }
             let product: RydshiftMirror.MutRef<RydshiftMirror.DynAssign<Swift.Int64>> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
-            try RydshiftMirror.DynAssign<Swift.UInt32>.AddAssign.addAssign(sum, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (88 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            try RydshiftMirror.DynAssign<Swift.Int64>.MulAssign.mulAssign(product, (3 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (89 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.DynAssign<Swift.UInt32>.AddAssign.addAssign(sum, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (88 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.DynAssign<Swift.Int64>.MulAssign.mulAssign(product, (3 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (89 as Swift.UInt32), column: (5 as Swift.UInt32)))
             return
         }
 
@@ -387,7 +387,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value_12: RydshiftMirror.Arguments
-                    let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.DynPartialEq<Swift.UInt32>.PartialEq.eq(boxed.value, (7 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/dyn_operators.rs", line: (97 as Swift.UInt32), column: (26 as Swift.UInt32))))
+                    let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.DynPartialEq<Swift.UInt32>.PartialEq.eq(boxed.value, (7 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/dyn_operators.rs", line: (97 as Swift.UInt32), column: (26 as Swift.UInt32))))
                     let value_13: Swift.Bool = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Boolean.Display.fmt(value_13, formatter)
@@ -668,7 +668,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3084037074754126266, high: 15135602422415260692)
+                return RydshiftMirror.TypeId(low: 6511247952282508614, high: 16145238756005028442)
             }
         }
 
@@ -712,7 +712,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16199815326104724455, high: 17582086462732508123)
+                return RydshiftMirror.TypeId(low: 1237528746689586435, high: 18333373396645533800)
             }
         }
 
@@ -756,7 +756,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16619028193139954452, high: 16495653283600926484)
+                return RydshiftMirror.TypeId(low: 6244149051566794466, high: 3459325084989177218)
             }
         }
 

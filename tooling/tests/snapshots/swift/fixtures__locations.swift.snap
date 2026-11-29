@@ -11,18 +11,18 @@ extension crate {
 
         public static func panic_case_tab_and_wide_before_panic() throws(RydshiftMirror.Panic) -> () {
             _ = RydshiftMirror.Str("\u{754c}")
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tab and wide character")), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tab and wide character")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func panic_case_inside_macro() throws(RydshiftMirror.Panic) -> () {
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic from macro")), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (21 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic from macro")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (21 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func panic_case_method_call_spread_over_lines() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return value > (5 as Swift.UInt8)
             }
-            _ = try (try RydshiftMirror.Elements([(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)][...], .coercible).copied().find(called_closure_0)).expect(RydshiftMirror.Str("method call spread over lines"), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (29 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            _ = try (try RydshiftMirror.Elements([(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8)][...], .coercible).copied().find(called_closure_0)).expect(RydshiftMirror.Str("method call spread over lines"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (29 as Swift.UInt32), column: (10 as Swift.UInt32)))
             return
         }
 
@@ -30,7 +30,7 @@ extension crate {
             var value: Swift.UInt8 = (255 as Swift.UInt8)
             do {
                 let value_1 = try crate.locations.one()
-                value = try RydshiftMirror.Integer<Swift.UInt8>.add(value, value_1, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value = try RydshiftMirror.Integer<Swift.UInt8>.add(value, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_2: RydshiftMirror.Arguments
@@ -51,7 +51,7 @@ extension crate {
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1 = values
-                let value_2 = try RydshiftMirror.Bounds.checked(Swift.UInt(try crate.locations.one()), value_1.count, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (40 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let value_2 = try RydshiftMirror.Bounds.checked(Swift.UInt(try crate.locations.one()), value_1.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (40 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_1[value_2])
                 let value_3: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -65,12 +65,12 @@ extension crate {
         }
 
         public static func panic_case_unwrap_none() throws(RydshiftMirror.Panic) -> () {
-            _ = try Swift.Optional<Swift.UInt8>.none.unwrap(at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (48 as Swift.UInt32), column: (29 as Swift.UInt32)))
+            _ = try Swift.Optional<Swift.UInt8>.none.unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (48 as Swift.UInt32), column: (29 as Swift.UInt32)))
             return
         }
 
         public static func panic_case_expect_none() throws(RydshiftMirror.Panic) -> () {
-            _ = try Swift.Optional<Swift.UInt8>.none.expect(RydshiftMirror.Str("expected a value"), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (56 as Swift.UInt32), column: (29 as Swift.UInt32)))
+            _ = try Swift.Optional<Swift.UInt8>.none.expect(RydshiftMirror.Str("expected a value"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (56 as Swift.UInt32), column: (29 as Swift.UInt32)))
             return
         }
 
@@ -106,15 +106,15 @@ extension crate {
         }
 
         public static func panic_case_nested_track_caller() throws(RydshiftMirror.Panic) -> () {
-            try crate.locations.tracked_middle(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try crate.locations.tracked_middle(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
             return
         }
 
         public static func panic_case_track_caller_function_pointer() throws(RydshiftMirror.Panic) -> () {
             let closure: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                return try crate.locations.tracked_leaf(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (60 as Swift.UInt32), column: (1 as Swift.UInt32)))
+                return try crate.locations.tracked_leaf(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (60 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
-            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(14629720482148429004), index: 5583 })", []), closure)
+            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(10590504734859861292), index: 5583 })", []), closure)
             do {
                 let value = called.function
                 try value()
@@ -127,7 +127,7 @@ extension crate {
                 return try crate.locations.tracked_leaf(caller)
             }
             _ = assigned_closure_0
-            try crate.locations.tracked_leaf(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (82 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try crate.locations.tracked_leaf(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (82 as Swift.UInt32), column: (5 as Swift.UInt32)))
             return
         }
 
@@ -252,13 +252,13 @@ extension crate {
                 return try crate.locations.impl0.tracked_value(argument, caller)
             }
             _ = assigned_closure_0
-            try crate.locations.impl0.tracked_value(crate.locations.TrackedValue(), RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (101 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try crate.locations.impl0.tracked_value(crate.locations.TrackedValue(), RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (101 as Swift.UInt32), column: (5 as Swift.UInt32)))
             return
         }
 
         public static func tracked_with_closure(_ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
             let closure: () throws(RydshiftMirror.Panic) -> Swift.Never = { () throws(RydshiftMirror.Panic) -> Swift.Never in
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("closure in tracked function")), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (106 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("closure in tracked function")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (106 as Swift.UInt32), column: (22 as Swift.UInt32)))
             }
             do {
                 let value = closure
@@ -267,7 +267,7 @@ extension crate {
         }
 
         public static func panic_case_closure_inside_track_caller() throws(RydshiftMirror.Panic) -> () {
-            try crate.locations.tracked_with_closure(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (111 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try crate.locations.tracked_with_closure(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (111 as Swift.UInt32), column: (5 as Swift.UInt32)))
             return
         }
 
@@ -277,7 +277,7 @@ extension crate {
             }
             do {
                 let value = tracked
-                try value(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                try value(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
             }
         }
 
@@ -286,12 +286,12 @@ extension crate {
         }
 
         public static func panic_case_track_caller_async_function() throws(RydshiftMirror.Panic) -> () {
-            let future: RydshiftMirror.Box<RydshiftMirror.Future<()>> = RydshiftMirror.Box<RydshiftMirror.Future<()>>(try crate.locations.tracked_async(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (130 as Swift.UInt32), column: (31 as Swift.UInt32))))
+            let future: RydshiftMirror.Box<RydshiftMirror.Future<()>> = RydshiftMirror.Box<RydshiftMirror.Future<()>>(try crate.locations.tracked_async(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (130 as Swift.UInt32), column: (31 as Swift.UInt32))))
             let waker: RydshiftMirror.Waker = RydshiftMirror.Waker.noop
             let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: waker)
-            let value: RydshiftMirror.Poll<()> = try future.value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (133 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            let value: RydshiftMirror.Poll<()> = try future.value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (133 as Swift.UInt32), column: (43 as Swift.UInt32)))
             if !value.isReady {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tracked async function was pending")), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (134 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("tracked async function was pending")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (134 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
             return
         }
@@ -340,21 +340,21 @@ extension crate {
         public static func panic_case_track_caller_async_awaited() throws(RydshiftMirror.Panic) -> () {
             let future: RydshiftMirror.Box<RydshiftMirror.Future<()>> = RydshiftMirror.Box<RydshiftMirror.Future<()>>(try crate.locations.awaits_tracked())
             let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)
-            _ = try future.value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (171 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            _ = try future.value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (171 as Swift.UInt32), column: (35 as Swift.UInt32)))
             return
         }
 
         public static func panic_case_track_caller_async_through_pin() throws(RydshiftMirror.Panic) -> () {
-            let future: RydshiftMirror.Box<RydshiftMirror.Future<()>> = RydshiftMirror.Box<RydshiftMirror.Future<()>>(try crate.locations.tracked_async(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (175 as Swift.UInt32), column: (31 as Swift.UInt32))))
+            let future: RydshiftMirror.Box<RydshiftMirror.Future<()>> = RydshiftMirror.Box<RydshiftMirror.Future<()>>(try crate.locations.tracked_async(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (175 as Swift.UInt32), column: (31 as Swift.UInt32))))
             let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)
             _ = try future.value.poll(context, at: RydshiftMirror.StdLocations.current.library.futurePinPoll)
             return
         }
 
         public static func panic_case_track_caller_async_resumed() throws(RydshiftMirror.Panic) -> () {
-            let future: RydshiftMirror.Box<RydshiftMirror.Future<()>> = RydshiftMirror.Box<RydshiftMirror.Future<()>>(try crate.locations.tracked_after_suspending(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (185 as Swift.UInt32), column: (31 as Swift.UInt32))))
+            let future: RydshiftMirror.Box<RydshiftMirror.Future<()>> = RydshiftMirror.Box<RydshiftMirror.Future<()>>(try crate.locations.tracked_after_suspending(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (185 as Swift.UInt32), column: (31 as Swift.UInt32))))
             let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)
-            let first: RydshiftMirror.Poll<()> = try future.value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (187 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            let first: RydshiftMirror.Poll<()> = try future.value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (187 as Swift.UInt32), column: (33 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(first.isPending)
@@ -366,7 +366,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first poll pending: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            _ = try future.value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (189 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            _ = try future.value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (189 as Swift.UInt32), column: (35 as Swift.UInt32)))
             return
         }
 
@@ -491,7 +491,7 @@ extension crate {
             public typealias Value = crate.locations.TrackedImpl
 
             public static func _shim_call(_ this: crate.locations.TrackedImpl) throws(RydshiftMirror.Panic) -> () {
-                return try Self.call(this, RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (200 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.call(this, RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (200 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func call(_ this: crate.locations.TrackedImpl, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
@@ -500,12 +500,12 @@ extension crate {
         }
 
         public static func call_tracked_impl_through_witness<T, Witness1: crate.locations.TrackedImplMethod, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, DropT.Value == T {
-            try Witness1.call(value, RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (206 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            try Witness1.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (206 as Swift.UInt32), column: (11 as Swift.UInt32)))
             return
         }
 
         public static func panic_case_track_caller_impl_direct() throws(RydshiftMirror.Panic) -> () {
-            try crate.locations.impl2.call(crate.locations.TrackedImpl(), RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (210 as Swift.UInt32), column: (17 as Swift.UInt32)))
+            try crate.locations.impl2.call(crate.locations.TrackedImpl(), RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (210 as Swift.UInt32), column: (17 as Swift.UInt32)))
             return
         }
 
@@ -532,7 +532,7 @@ extension crate {
             public typealias Value = crate.locations.TrackedStd
 
             public static func _shim_clone(_ this: crate.locations.TrackedStd) throws(RydshiftMirror.Panic) -> crate.locations.TrackedStd {
-                return try Self.clone(this, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (226 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.clone(this, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (226 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func clone(_ this: crate.locations.TrackedStd, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.locations.TrackedStd {
@@ -546,7 +546,7 @@ extension crate {
             public typealias Other = crate.locations.TrackedStd
 
             public static func eq(_ this: crate.locations.TrackedStd, _ _other: crate.locations.TrackedStd) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try Self.eq(this, _other, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (233 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.eq(this, _other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (233 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func eq(_ this: crate.locations.TrackedStd, _ _other: crate.locations.TrackedStd, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
@@ -560,7 +560,7 @@ extension crate {
             public typealias Other = crate.locations.TrackedStd
 
             public static func partialCmp(_ this: crate.locations.TrackedStd, _ _other: crate.locations.TrackedStd) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
-                return try Self.partialCmp(this, _other, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (240 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.partialCmp(this, _other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (240 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func partialCmp(_ this: crate.locations.TrackedStd, _ _other: crate.locations.TrackedStd, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
@@ -569,15 +569,15 @@ extension crate {
         }
 
         public static func clone_through_bound<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (246 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (246 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func equal_through_bound<T, Witness1: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ left: T, _ right: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == T, Witness1.Other == T, DropT.Value == T {
-            return try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialEq<Witness1>.eq(left, right, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (250 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialEq<Witness1>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (250 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func panic_case_track_caller_std_impl_direct() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.locations.impl3.clone(crate.locations.TrackedStd(), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (254 as Swift.UInt32), column: (29 as Swift.UInt32)))
+            _ = try crate.locations.impl3.clone(crate.locations.TrackedStd(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (254 as Swift.UInt32), column: (29 as Swift.UInt32)))
             return
         }
 
@@ -592,7 +592,7 @@ extension crate {
         }
 
         public static func less_through_bound<T, Witness1: RydshiftMirror.PartialOrdWitness, Witness2: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ left: T, _ right: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == T, Witness1.Other == T, Witness2.Value == T, Witness2.Other == T, DropT.Value == T {
-            return try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness1>.lt(left, right, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (266 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialOrd<Witness1>.lt(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (266 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func panic_case_track_caller_std_ne() throws(RydshiftMirror.Panic) -> () {
@@ -616,7 +616,7 @@ extension crate {
             public typealias Source = Swift.UInt8
 
             public static func from(_ _value: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.locations.TrackedFrom {
-                return try Self.from(_value, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (285 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.from(_value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (285 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func from(_ _value: Swift.UInt8, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.locations.TrackedFrom {
@@ -625,11 +625,11 @@ extension crate {
         }
 
         public static func from_through_bound<T, Witness1: RydshiftMirror.FromWitness, DropT: RydshiftMirror.DropGlue>(_ value: Swift.UInt8, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Source == Swift.UInt8, DropT.Value == T {
-            return try Witness1.from(value, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (291 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try Witness1.from(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (291 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func panic_case_track_caller_untracked_std_requirement_direct() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.locations.impl6.from((1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (295 as Swift.UInt32), column: (17 as Swift.UInt32)))
+            _ = try crate.locations.impl6.from((1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (295 as Swift.UInt32), column: (17 as Swift.UInt32)))
             return
         }
 
@@ -650,7 +650,7 @@ extension crate {
                 }
                 let value = RydshiftMirror.SteppedOwning<Witness1>(items, called_closure_0).dropping(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (303 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (303 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()
@@ -684,7 +684,7 @@ extension crate {
                 }
                 let value = RydshiftMirror.SteppedOwning<Witness1>(items, called_closure_0).dropping(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Witness1.Item> in
-                    return try value.last(at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (307 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    return try value.last(at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (307 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()
@@ -840,7 +840,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let caller: RydshiftMirror.Location = RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (366 as Swift.UInt32), column: (18 as Swift.UInt32))
+            let caller: RydshiftMirror.Location = RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (366 as Swift.UInt32), column: (18 as Swift.UInt32))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (RydshiftMirror.Str, Swift.UInt32, Swift.UInt32) = (caller.file(), caller.line(), caller.column())
@@ -905,7 +905,7 @@ extension crate {
                 }
                 try RydshiftMirror.Panics.setHook(RydshiftMirror.Owning(called_closure_0, drop: nil))
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Never = { () throws(RydshiftMirror.Panic) -> Swift.Never in
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("caught by the fixture")), at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (382 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("caught by the fixture")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (382 as Swift.UInt32), column: (47 as Swift.UInt32)))
                 }
                 let _caught: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Panics.catchUnwind(called_closure_1)
                 var live__caught: Swift.Bool = true
@@ -991,7 +991,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2416993072347874408, high: 15554872254592003265)
+                return RydshiftMirror.TypeId(low: 16977626945509262929, high: 10888811360335482434)
             }
         }
 
@@ -1253,7 +1253,7 @@ extension crate {
             }
 
             private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
-                self.__awaitee = try crate.locations.tracked_async(RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (161 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                self.__awaitee = try crate.locations.tracked_async(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (161 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 return try again()
             }
 
@@ -1268,7 +1268,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value: Swift.Optional<RydshiftMirror.Poll<()>> = nil
-                    value = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/locations.rs", line: (161 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                    value = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (161 as Swift.UInt32), column: (21 as Swift.UInt32)))
                     let value_1: RydshiftMirror.Poll<()> = value!
                     block_1: do {
                         block_2: do {

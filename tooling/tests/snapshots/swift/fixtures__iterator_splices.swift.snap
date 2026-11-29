@@ -46,8 +46,8 @@ extension crate {
                 if this.left == (0 as Swift.Int32) {
                     return Swift.Optional<Swift.Int32>.none
                 }
-                this.left = try RydshiftMirror.Integer<Swift.Int32>.sub(this.left, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_splices.rs", line: (18 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.mul(this.left, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_splices.rs", line: (19 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                this.left = try RydshiftMirror.Integer<Swift.Int32>.sub(this.left, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_splices.rs", line: (18 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.mul(this.left, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_splices.rs", line: (19 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
 
             public static func sizeHint(_ this: crate.iterator_splices.Counted) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.Optional<Swift.UInt>) {
@@ -457,7 +457,7 @@ extension crate {
                 let value_2: RydshiftMirror.Vec<Swift.Int32> = values
                 let value_3: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (3 as Swift.UInt))
                 let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_splices.rs", line: (95 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_splices.rs", line: (95 as Swift.UInt32), column: (26 as Swift.UInt32)))
                 }
                 let operand: Swift.Optional<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>> = .`some`(RydshiftMirror.Elements(source.elements[...], .coercible).map(called_closure_0))
                 let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -513,7 +513,7 @@ extension crate {
                 var made: Swift.Int32 = (10 as Swift.Int32)
                 do {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_splices.Loud> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_splices.Loud> in
-                        made = try RydshiftMirror.Integer<Swift.Int32>.add(made, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_splices.rs", line: (118 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        made = try RydshiftMirror.Integer<Swift.Int32>.add(made, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_splices.rs", line: (118 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         if !(made < (13 as Swift.Int32)) {
                             do {
                                 var value_1: RydshiftMirror.Arguments
@@ -524,7 +524,7 @@ extension crate {
                                 }
                                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("replacement "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "fixtures/src/iterator_splices.rs", line: (119 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_splices.rs", line: (119 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             }
                         }
                         return Swift.Optional<crate.iterator_splices.Loud>.`some`(crate.iterator_splices.Loud(made))

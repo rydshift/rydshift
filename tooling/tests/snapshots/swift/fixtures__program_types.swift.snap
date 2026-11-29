@@ -133,7 +133,7 @@ extension crate {
             }
 
             public static func add(_ this: crate.program_types.Meters, _ other: crate.program_types.Meters) throws(RydshiftMirror.Panic) -> crate.program_types.Meters {
-                return crate.program_types.Meters(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (23 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.program_types.Meters(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (23 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -160,7 +160,7 @@ extension crate {
             }
 
             public static func mul(_ this: crate.program_types.Meters, _ factor: Swift.Int32) throws(RydshiftMirror.Panic) -> crate.program_types.Meters {
-                return crate.program_types.Meters(try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, factor, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (31 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                return crate.program_types.Meters(try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, factor, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (31 as Swift.UInt32), column: (14 as Swift.UInt32))))
             }
         }
 
@@ -309,7 +309,7 @@ extension crate {
             public static func eq(_ this: crate.program_types.Config, _ other: crate.program_types.Config) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = (this.port == other.port) && (this.retries == other.retries)
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.host, other.host, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (111 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.host, other.host, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (111 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -681,7 +681,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_types.UserKey) throws(RydshiftMirror.Panic) -> crate.program_types.UserKey {
-                return crate.program_types.UserKey(tenant: try RydshiftMirror.RustString.Clone.clone(this.tenant, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (164 as Swift.UInt32), column: (17 as Swift.UInt32))), id: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.id, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (164 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.program_types.UserKey(tenant: try RydshiftMirror.RustString.Clone.clone(this.tenant, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (164 as Swift.UInt32), column: (17 as Swift.UInt32))), id: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.id, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (164 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -697,7 +697,7 @@ extension crate {
             public static func eq(_ this: crate.program_types.UserKey, _ other: crate.program_types.UserKey) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = this.id == other.id
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.tenant, other.tenant, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (164 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.tenant, other.tenant, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (164 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -763,7 +763,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_types.Settings) throws(RydshiftMirror.Panic) -> crate.program_types.Settings {
-                return crate.program_types.Settings(theme: try RydshiftMirror.RustString.Clone.clone(this.theme, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (17 as Swift.UInt32))), page_size: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.page_size, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (17 as Swift.UInt32))), alerts: try RydshiftMirror.Copied<Swift.Bool>.clone(this.alerts, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.program_types.Settings(theme: try RydshiftMirror.RustString.Clone.clone(this.theme, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (17 as Swift.UInt32))), page_size: try RydshiftMirror.Integer<Swift.UInt>.Clone.clone(this.page_size, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (17 as Swift.UInt32))), alerts: try RydshiftMirror.Copied<Swift.Bool>.clone(this.alerts, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -779,7 +779,7 @@ extension crate {
             public static func eq(_ this: crate.program_types.Settings, _ other: crate.program_types.Settings) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = this.alerts == other.alerts
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.theme, other.theme, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.theme, other.theme, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (170 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided && (this.page_size == other.page_size)
             }
@@ -884,7 +884,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_types.Label) throws(RydshiftMirror.Panic) -> crate.program_types.Label {
-                return crate.program_types.Label(try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (193 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.program_types.Label(try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (193 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -1068,7 +1068,7 @@ extension crate {
 
             public static func collect_values(_ values: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
                 let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (220 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (220 as Swift.UInt32), column: (35 as Swift.UInt32)))
                 }
                 return try RydshiftMirror.Elements(values, .coercible).map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             }
@@ -1319,11 +1319,11 @@ extension crate {
             }
             let key: crate.program_types.UserKey = crate.program_types.UserKey(tenant: RydshiftMirror.RustString(RydshiftMirror.Str("acme")), id: (7 as Swift.UInt32))
             let users: RydshiftMirror.HashMap<crate.program_types.UserKey, RydshiftMirror.Str, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<crate.program_types.UserKey, RydshiftMirror.Str, RydshiftMirror.RandomState>.new(crate.program_types.impl50.self, RydshiftMirror.EqPartialEq<crate.program_types.impl48>.self, (48 as Swift.Int), RydshiftMirror.TableGroup.wide)
-            _ = try users.insert(try crate.program_types.impl46.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (301 as Swift.UInt32), column: (22 as Swift.UInt32))), RydshiftMirror.Str("Ada"))
+            _ = try users.insert(try crate.program_types.impl46.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (301 as Swift.UInt32), column: (22 as Swift.UInt32))), RydshiftMirror.Str("Ada"))
             let called_closure_12: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                 return try RydshiftMirror.RandomState.Default.`default`()
             }
-            let keys: RydshiftMirror.HashSet<crate.program_types.UserKey, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.program_types.UserKey, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([try crate.program_types.impl46.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (303 as Swift.UInt32), column: (13 as Swift.UInt32))), crate.program_types.UserKey(tenant: RydshiftMirror.RustString(RydshiftMirror.Str("acme")), id: (8 as Swift.UInt32))], .sequential), called_closure_12, crate.program_types.impl50.self, RydshiftMirror.EqPartialEq<crate.program_types.impl48>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            let keys: RydshiftMirror.HashSet<crate.program_types.UserKey, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.program_types.UserKey, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([try crate.program_types.impl46.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (303 as Swift.UInt32), column: (13 as Swift.UInt32))), crate.program_types.UserKey(tenant: RydshiftMirror.RustString(RydshiftMirror.Str("acme")), id: (8 as Swift.UInt32))], .sequential), called_closure_12, crate.program_types.impl50.self, RydshiftMirror.EqPartialEq<crate.program_types.impl48>.self, RydshiftMirror.RandomState.BuildHasher.self, (32 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 var value_24: RydshiftMirror.Arguments
                 let args_16: (Swift.Optional<RydshiftMirror.Str>, Swift.Bool, Swift.UInt) = (try users.getBorrowed(key, RydshiftMirror.Itself<crate.program_types.UserKey>.self, crate.program_types.impl50.self, RydshiftMirror.EqPartialEq<crate.program_types.impl48>.self, RydshiftMirror.RandomState.BuildHasher.self), try keys.containsBorrowed(key, RydshiftMirror.Itself<crate.program_types.UserKey>.self, crate.program_types.impl50.self, RydshiftMirror.EqPartialEq<crate.program_types.impl48>.self, RydshiftMirror.RandomState.BuildHasher.self), keys.len)
@@ -1365,7 +1365,7 @@ extension crate {
             copied.x = (9 as Swift.Int32)
             do {
                 var value_33: RydshiftMirror.Arguments
-                let args_20: (crate.program_types.Point, crate.program_types.Point, Swift.Int32) = (point, copied, try RydshiftMirror.Integer<Swift.Int32>.add(point.y, copied.y, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (324 as Swift.UInt32), column: (55 as Swift.UInt32))))
+                let args_20: (crate.program_types.Point, crate.program_types.Point, Swift.Int32) = (point, copied, try RydshiftMirror.Integer<Swift.Int32>.add(point.y, copied.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (324 as Swift.UInt32), column: (55 as Swift.UInt32))))
                 let value_34: crate.program_types.Point = args_20.0
                 let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.program_types.impl57.fmt(value_34, formatter_16)
@@ -1385,7 +1385,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_33)
             }
             let label: crate.program_types.Label = crate.program_types.Label(RydshiftMirror.RustString(RydshiftMirror.Str("first")))
-            let cloned: crate.program_types.Label = try crate.program_types.impl62.clone(label, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (326 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            let cloned: crate.program_types.Label = try crate.program_types.impl62.clone(label, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (326 as Swift.UInt32), column: (28 as Swift.UInt32)))
             try cloned._0.pushStr(RydshiftMirror.Str(" copy"))
             do {
                 var value_39: RydshiftMirror.Arguments
@@ -1449,7 +1449,7 @@ extension crate {
         }
 
         public static func panic_case_invalid_builder() throws(RydshiftMirror.Panic) -> () {
-            let config: crate.program_types.Config = try (try crate.program_types.ConfigBuilder.build(try crate.program_types.ConfigBuilder.host(try crate.program_types.impl24.`default`(), RydshiftMirror.Str("localhost")))).expect(RydshiftMirror.Str("valid configuration"), RydshiftMirror.Str.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/program_types.rs", line: (346 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            let config: crate.program_types.Config = try (try crate.program_types.ConfigBuilder.build(try crate.program_types.ConfigBuilder.host(try crate.program_types.impl24.`default`(), RydshiftMirror.Str("localhost")))).expect(RydshiftMirror.Str("valid configuration"), RydshiftMirror.Str.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_types.rs", line: (346 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<crate.program_types.Config> = RydshiftMirror.Tuple1(config)

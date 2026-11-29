@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum std_runtime_traits {
         public static func cloned<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/std_runtime_traits.rs", line: (8 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_runtime_traits.rs", line: (8 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func copied<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness2.Value == T {
@@ -64,7 +64,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             try crate.std_runtime_traits.show_arguments(RydshiftMirror.Arguments(text: RydshiftMirror.Str("fixed")))
             try crate.std_runtime_traits.show_arguments(RydshiftMirror.Arguments(text: RydshiftMirror.Str("value 7")))
-            try crate.std_runtime_traits.show_location(RydshiftMirror.Location(file: "fixtures/src/std_runtime_traits.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try crate.std_runtime_traits.show_location(RydshiftMirror.Location(file: "tooling/fixtures/src/std_runtime_traits.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let waker: RydshiftMirror.Waker = try crate.std_runtime_traits.cloned(RydshiftMirror.Waker.noop, RydshiftMirror.Waker.Clone.self, RydshiftMirror.NoGlue<RydshiftMirror.Waker>.self)
             waker.wake()
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("waker cloned\n")))

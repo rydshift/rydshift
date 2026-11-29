@@ -10,6 +10,7 @@ import { dynInto } from "./deps/rydshift-0.1.0-[crate]/web/host.ts";
 import { impl7063, impl7066, impl7067, impl7311, impl7313, impl10151, impl10154, impl10155, impl10623, impl10626, impl10627, from65, impl11398 } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
 import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
 import type { CustomEventInit, AddEventListenerOptions, InvalidStateError } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function dropGlue0(value: Rc<Cell<[number, number]>>): void {
 	Rc.drop(value);
 }
@@ -41,7 +42,7 @@ export function track(element: Host.Element, last: Rc<Cell<[number, number]>>): 
 				}), (): Remade<{
 					"call"(arg0: Host.Event, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Rc<Cell<[number, number]>>] = Tuple.Clone<[Rc<Cell<[number, number]>>]>([Rc.Clone<Cell<[number, number]>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([last2]);
+					const made: [Rc<Cell<[number, number]>>] = Tuple.Clone<[Rc<Cell<[number, number]>>]>([Rc.Clone<Cell<[number, number]>>()], [dropGlue0], Location.stdAt(stdSite0)).clone([last2]);
 					return make(made[0]);
 				});
 			};

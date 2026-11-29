@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Char, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_open_projections.rs", 39, 34);
-const panicSite1 = Location.at("fixtures/src/associated_open_projections.rs", 39, 60);
-const panicSite2 = Location.at("fixtures/src/associated_open_projections.rs", 70, 22);
-const panicSite3 = Location.at("fixtures/src/associated_open_projections.rs", 80, 29);
-const panicSite4 = Location.at("fixtures/src/associated_open_projections.rs", 80, 49);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_open_projections.rs", 39, 34);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_open_projections.rs", 39, 60);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_open_projections.rs", 70, 22);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_open_projections.rs", 80, 29);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_open_projections.rs", 80, 49);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 function dropGlue0<V>(value: [V, number], drop0?: (value: V) => void): void {
 	{

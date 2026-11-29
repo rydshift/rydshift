@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, unwinding, Option, Tuple, deref, Discriminant, HashMap, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RandomState, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/closure_containers.rs", 17, 41);
+const panicSite0 = Location.at("tooling/fixtures/src/closure_containers.rs", 17, 41);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("fixtures/src/closure_containers.rs", 23, 5);
-const panicSite2 = Location.at("fixtures/src/closure_containers.rs", 27, 39);
-const panicSite3 = Location.at("fixtures/src/closure_containers.rs", 31, 41);
+const panicSite1 = Location.at("tooling/fixtures/src/closure_containers.rs", 23, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/closure_containers.rs", 27, 39);
+const panicSite3 = Location.at("tooling/fixtures/src/closure_containers.rs", 31, 41);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite4 = Location.at("fixtures/src/closure_containers.rs", 41, 28);
-const panicSite5 = Location.at("fixtures/src/closure_containers.rs", 50, 13);
+const panicSite4 = Location.at("tooling/fixtures/src/closure_containers.rs", 41, 28);
+const panicSite5 = Location.at("tooling/fixtures/src/closure_containers.rs", 50, 13);
 function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

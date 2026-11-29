@@ -259,7 +259,7 @@ extension crate {
                         }
                         let __self_0: Swift.Int64 = value._Deposit_cents
                         let __self_1: RydshiftMirror.RustString = value._Deposit_note
-                        return crate.program_bank.Transaction.Deposit(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), note: try RydshiftMirror.RustString.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_bank.Transaction.Deposit(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), note: try RydshiftMirror.RustString.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
@@ -267,7 +267,7 @@ extension crate {
                         }
                         let __self_0_1: Swift.Int64 = value._Withdrawal_cents
                         let __self_1_1: RydshiftMirror.RustString = value._Withdrawal_note
-                        return crate.program_bank.Transaction.Withdrawal(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), note: try RydshiftMirror.RustString.Clone.clone(__self_1_1, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_bank.Transaction.Withdrawal(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), note: try RydshiftMirror.RustString.Clone.clone(__self_1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -275,7 +275,7 @@ extension crate {
                         }
                         let __self_0_2: Swift.Int64 = value._Interest_cents
                         let __self_1_2: Swift.Double = value._Interest_rate
-                        return crate.program_bank.Transaction.Interest(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), rate: try RydshiftMirror.Floating<Swift.Double>.Clone.clone(__self_1_2, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_bank.Transaction.Interest(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), rate: try RydshiftMirror.Floating<Swift.Double>.Clone.clone(__self_1_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_4: do {
                         if !(value._variant == (3 as Swift.Int)) {
@@ -283,7 +283,7 @@ extension crate {
                         }
                         let __self_0_3: Swift.Int64 = value._Fee_cents
                         let __self_1_3: RydshiftMirror.RustString = value._Fee_reason
-                        return crate.program_bank.Transaction.Fee(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_3, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), reason: try RydshiftMirror.RustString.Clone.clone(__self_1_3, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_bank.Transaction.Fee(cents: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))), reason: try RydshiftMirror.RustString.Clone.clone(__self_1_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     RydshiftMirror.Panics.unmatched()
                 }
@@ -435,7 +435,7 @@ extension crate {
                             break block_1
                         }
                         let __self_0: Swift.Int64 = value._InvalidAmount_0
-                        return crate.program_bank.BankError.InvalidAmount(try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (29 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_bank.BankError.InvalidAmount(try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (29 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
@@ -443,7 +443,7 @@ extension crate {
                         }
                         let __self_0_1: Swift.Int64 = value._InsufficientFunds_available
                         let __self_1: Swift.Int64 = value._InsufficientFunds_requested
-                        return crate.program_bank.BankError.InsufficientFunds(available: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (29 as Swift.UInt32), column: (17 as Swift.UInt32))), requested: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (29 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_bank.BankError.InsufficientFunds(available: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (29 as Swift.UInt32), column: (17 as Swift.UInt32))), requested: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (29 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -1040,7 +1040,7 @@ extension crate {
             let absolute: Swift.UInt64 = RydshiftMirror.Integer<Swift.Int64>.unsignedAbs(cents)
             var value_2: RydshiftMirror.RustString
             var value_3: RydshiftMirror.Arguments
-            let args: (Swift.UInt64, Swift.UInt64, RydshiftMirror.Str) = (try RydshiftMirror.Integer<Swift.UInt64>.div(absolute, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (266 as Swift.UInt32), column: (32 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.rem(absolute, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (266 as Swift.UInt32), column: (48 as Swift.UInt32))), sign)
+            let args: (Swift.UInt64, Swift.UInt64, RydshiftMirror.Str) = (try RydshiftMirror.Integer<Swift.UInt64>.div(absolute, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (266 as Swift.UInt32), column: (32 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.rem(absolute, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (266 as Swift.UInt32), column: (48 as Swift.UInt32))), sign)
             let value_4: RydshiftMirror.Str = args.2
             let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Str.Display.fmt(value_4, formatter)
@@ -1062,16 +1062,16 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            var checking: crate.program_bank.CheckingAccount = try (try crate.program_bank.CheckingAccount.new(RydshiftMirror.Str("Avery"), (25000 as Swift.Int64), (1 as Swift.UInt))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (270 as Swift.UInt32), column: (65 as Swift.UInt32)))
+            var checking: crate.program_bank.CheckingAccount = try (try crate.program_bank.CheckingAccount.new(RydshiftMirror.Str("Avery"), (25000 as Swift.Int64), (1 as Swift.UInt))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (270 as Swift.UInt32), column: (65 as Swift.UInt32)))
             let called_closure_0: () -> crate.program_bank.CheckingAccount = { () -> crate.program_bank.CheckingAccount in
                 return checking
             }
             let called_closure_1: (crate.program_bank.CheckingAccount) -> () = { (written: crate.program_bank.CheckingAccount) -> () in
                 checking = written
             }
-            try (try crate.program_bank.impl14.deposit(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (2500 as Swift.Int64), RydshiftMirror.Str("paycheck"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (271 as Swift.UInt32), column: (41 as Swift.UInt32)))
-            try (try crate.program_bank.CheckingAccount.purchase(&checking, (3499 as Swift.Int64), RydshiftMirror.Str("grocer"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (272 as Swift.UInt32), column: (40 as Swift.UInt32)))
-            try (try crate.program_bank.CheckingAccount.purchase(&checking, (850 as Swift.Int64), RydshiftMirror.Str("bookshop"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (273 as Swift.UInt32), column: (40 as Swift.UInt32)))
+            try (try crate.program_bank.impl14.deposit(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (2500 as Swift.Int64), RydshiftMirror.Str("paycheck"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (271 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            try (try crate.program_bank.CheckingAccount.purchase(&checking, (3499 as Swift.Int64), RydshiftMirror.Str("grocer"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (272 as Swift.UInt32), column: (40 as Swift.UInt32)))
+            try (try crate.program_bank.CheckingAccount.purchase(&checking, (850 as Swift.Int64), RydshiftMirror.Str("bookshop"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (273 as Swift.UInt32), column: (40 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<(), crate.program_bank.BankError>> = RydshiftMirror.Tuple1(try crate.program_bank.CheckingAccount.purchase(&checking, (99999 as Swift.Int64), RydshiftMirror.Str("spaceship")))
@@ -1083,15 +1083,15 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("declined "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            var savings: crate.program_bank.SavingsAccount = try (try crate.program_bank.SavingsAccount.new(RydshiftMirror.Str("Blair"), (100000 as Swift.Int64), (0.048 as Swift.Double))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (276 as Swift.UInt32), column: (68 as Swift.UInt32)))
+            var savings: crate.program_bank.SavingsAccount = try (try crate.program_bank.SavingsAccount.new(RydshiftMirror.Str("Blair"), (100000 as Swift.Int64), (0.048 as Swift.Double))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (276 as Swift.UInt32), column: (68 as Swift.UInt32)))
             let called_closure_3: () -> crate.program_bank.SavingsAccount = { () -> crate.program_bank.SavingsAccount in
                 return savings
             }
             let called_closure_4: (crate.program_bank.SavingsAccount) -> () = { (written_1: crate.program_bank.SavingsAccount) -> () in
                 savings = written_1
             }
-            try (try crate.program_bank.impl17.deposit(RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4), (10000 as Swift.Int64), RydshiftMirror.Str("transfer"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (277 as Swift.UInt32), column: (41 as Swift.UInt32)))
-            let interest: Swift.Int64 = try (try crate.program_bank.SavingsAccount.apply_monthly_interest(&savings)).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (278 as Swift.UInt32), column: (53 as Swift.UInt32)))
+            try (try crate.program_bank.impl17.deposit(RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4), (10000 as Swift.Int64), RydshiftMirror.Str("transfer"))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (277 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            let interest: Swift.Int64 = try (try crate.program_bank.SavingsAccount.apply_monthly_interest(&savings)).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (278 as Swift.UInt32), column: (53 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let temporary: RydshiftMirror.RustString = try crate.program_bank.money(interest)
@@ -1293,14 +1293,14 @@ extension crate {
         }
 
         public static func panic_case_overdraw() throws(RydshiftMirror.Panic) -> () {
-            var account: crate.program_bank.CheckingAccount = try (try crate.program_bank.CheckingAccount.new(RydshiftMirror.Str("Casey"), (500 as Swift.Int64), (2 as Swift.UInt))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (327 as Swift.UInt32), column: (61 as Swift.UInt32)))
+            var account: crate.program_bank.CheckingAccount = try (try crate.program_bank.CheckingAccount.new(RydshiftMirror.Str("Casey"), (500 as Swift.Int64), (2 as Swift.UInt))).unwrap(crate.program_bank.impl3.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (327 as Swift.UInt32), column: (61 as Swift.UInt32)))
             let called_closure_0: () -> crate.program_bank.CheckingAccount = { () -> crate.program_bank.CheckingAccount in
                 return account
             }
             let called_closure_1: (crate.program_bank.CheckingAccount) -> () = { (written: crate.program_bank.CheckingAccount) -> () in
                 account = written
             }
-            let error: crate.program_bank.BankError = try (try crate.program_bank.impl14.withdraw(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (700 as Swift.Int64), RydshiftMirror.Str("rent"))).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (328 as Swift.UInt32), column: (47 as Swift.UInt32)))
+            let error: crate.program_bank.BankError = try (try crate.program_bank.impl14.withdraw(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), (700 as Swift.Int64), RydshiftMirror.Str("rent"))).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (328 as Swift.UInt32), column: (47 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<crate.program_bank.BankError> = RydshiftMirror.Tuple1(error)
@@ -1310,7 +1310,7 @@ extension crate {
                 }
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (329 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (329 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
         }
 
@@ -1332,7 +1332,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7414645681661603804, high: 12003413177680087076)
+                return RydshiftMirror.TypeId(low: 10036823994175616197, high: 11685500339108701489)
             }
         }
 
@@ -1354,7 +1354,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6784884498168485615, high: 13122077553608775171)
+                return RydshiftMirror.TypeId(low: 11934166256424736490, high: 13186409627592923211)
             }
         }
     }
@@ -1386,7 +1386,7 @@ extension crate.program_bank.Transaction {
                     }
                     return value._Fee_cents
                 }()
-                return try RydshiftMirror.Integer<Swift.Int64>.neg(cents_1, at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (16 as Swift.UInt32), column: (73 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int64>.neg(cents_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (16 as Swift.UInt32), column: (73 as Swift.UInt32)))
             }
             RydshiftMirror.Panics.unmatched()
         }
@@ -1591,7 +1591,7 @@ extension crate.program_bank.CheckingAccount {
         }
         do {
             let value_1 = this
-            value_1.value.withdrawals = try RydshiftMirror.Integer<Swift.UInt>.add(value_1.value.withdrawals, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_bank.rs", line: (178 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            value_1.value.withdrawals = try RydshiftMirror.Integer<Swift.UInt>.add(value_1.value.withdrawals, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_bank.rs", line: (178 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         if this.value.withdrawals > this.value.free_withdrawals {
             do {

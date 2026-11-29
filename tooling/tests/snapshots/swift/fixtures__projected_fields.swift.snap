@@ -58,10 +58,10 @@ extension crate {
             }
 
             public static func clone(_ this: crate.projected_fields.Interleave<I, J, _Projected0, _Projected1>) throws(RydshiftMirror.Panic) -> crate.projected_fields.Interleave<I, J, _Projected0, _Projected1> {
-                var operand: Swift.Optional<RydshiftMirror.FuseIter<_Projected0>> = .`some`(try RydshiftMirror.FuseIter<_Projected0>.Clone<RydshiftMirror.SteppedClone<_Projected0, Witness2>>.clone(this.left, at: RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (11 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                var operand: Swift.Optional<RydshiftMirror.FuseIter<_Projected0>> = .`some`(try RydshiftMirror.FuseIter<_Projected0>.Clone<RydshiftMirror.SteppedClone<_Projected0, Witness2>>.clone(this.left, at: RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (11 as Swift.UInt32), column: (10 as Swift.UInt32))))
                 var value: RydshiftMirror.FuseIter<_Projected1>
                 do throws(RydshiftMirror.Panic) {
-                    value = try RydshiftMirror.FuseIter<_Projected1>.Clone<RydshiftMirror.SteppedClone<_Projected1, Witness3>>.clone(this.right, at: RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (11 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    value = try RydshiftMirror.FuseIter<_Projected1>.Clone<RydshiftMirror.SteppedClone<_Projected1, Witness3>>.clone(this.right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (11 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -75,7 +75,7 @@ extension crate {
                 var operand_1: Swift.Optional<RydshiftMirror.FuseIter<_Projected1>> = .`some`(value)
                 var value_1: Swift.Bool
                 do throws(RydshiftMirror.Panic) {
-                    value_1 = try RydshiftMirror.Copied<Swift.Bool>.clone(this.left_next, at: RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (11 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    value_1 = try RydshiftMirror.Copied<Swift.Bool>.clone(this.left_next, at: RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (11 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } catch let panic_1 {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         do throws(RydshiftMirror.Panic) {
@@ -113,7 +113,7 @@ extension crate {
                     let provided: RydshiftMirror.FuseIter<Witness2.Item>
                     if Witness2.IntoIterBound0.owns(.fuse) {
                         live_left = false
-                        provided = try Witness2.IntoIterBound0.fuse(try Witness2.intoIter(left), RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (23 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                        provided = try Witness2.IntoIterBound0.fuse(try Witness2.intoIter(left), RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (23 as Swift.UInt32), column: (32 as Swift.UInt32)))
                     } else {
                         live_left = false
                         let called_closure_0: (Witness2.IntoIter) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness2.IntoIter) throws(RydshiftMirror.Panic) -> () in
@@ -133,7 +133,7 @@ extension crate {
                         let provided_1: RydshiftMirror.FuseIter<Witness2.Item>
                         if Witness3.IntoIterBound0.owns(.fuse) {
                             live_right = false
-                            provided_1 = try Witness3.IntoIterBound0.fuse(try Witness3.intoIter(right), RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (24 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                            provided_1 = try Witness3.IntoIterBound0.fuse(try Witness3.intoIter(right), RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (24 as Swift.UInt32), column: (34 as Swift.UInt32)))
                         } else {
                             live_right = false
                             let called_closure_3: (Witness3.IntoIter) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness3.IntoIter) throws(RydshiftMirror.Panic) -> () in
@@ -392,7 +392,7 @@ extension crate {
                 var live_item: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
-                        let value_2: Swift.Optional<Witness1.Item> = Swift.Optional<Witness1.Item>.`some`(try Witness2.clone(item, at: RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (81 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                        let value_2: Swift.Optional<Witness1.Item> = Swift.Optional<Witness1.Item>.`some`(try Witness2.clone(item, at: RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (81 as Swift.UInt32), column: (31 as Swift.UInt32))))
                         let value_3 = this
                         do throws(RydshiftMirror.Panic) {
                             if case .`some`(let payload) = value_3.value.last {
@@ -406,7 +406,7 @@ extension crate {
                     }
                     do {
                         let value_4 = this
-                        value_4.value.taken = try RydshiftMirror.Integer<Swift.UInt>.add(value_4.value.taken, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (82 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_4.value.taken = try RydshiftMirror.Integer<Swift.UInt>.add(value_4.value.taken, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (82 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     live_item = false
                     let result: Swift.Optional<Witness1.Item> = Swift.Optional<Witness1.Item>.`some`(item)
@@ -857,7 +857,7 @@ extension crate {
             let woven: crate.projected_fields.Interleave<RydshiftMirror.Elements<Swift.Int32>, RydshiftMirror.Elements<Swift.Int32>, Swift.Int32, Swift.Int32> = try crate.projected_fields.interleave(RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (3 as Swift.Int32), (5 as Swift.Int32), (7 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>(elements: [(2 as Swift.Int32), (4 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>.IntoIteratorCopy.self, RydshiftMirror.Vec<Swift.Int32>.IntoIteratorCopy.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.Int32>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.Int32>.IntoIteratorCopy>.self, RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Swift.Int32>.IntoIteratorCopy>.self)
             var live_woven: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let copy: crate.projected_fields.Interleave<RydshiftMirror.Elements<Swift.Int32>, RydshiftMirror.Elements<Swift.Int32>, Swift.Int32, Swift.Int32> = try crate.projected_fields.impl0<RydshiftMirror.Elements<Swift.Int32>, RydshiftMirror.Elements<Swift.Int32>, RydshiftMirror.Elements<Swift.Int32>.VecCloneEach<RydshiftMirror.Integer<Swift.Int32>.Clone>, RydshiftMirror.Elements<Swift.Int32>.VecCloneEach<RydshiftMirror.Integer<Swift.Int32>.Clone>, crate.projected_fields.drop_glue_0, crate.projected_fields.drop_glue_0, Swift.Int32, Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>, RydshiftMirror.NoGlue<Swift.Int32>>.clone(woven, at: RydshiftMirror.Location(file: "fixtures/src/projected_fields.rs", line: (150 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                let copy: crate.projected_fields.Interleave<RydshiftMirror.Elements<Swift.Int32>, RydshiftMirror.Elements<Swift.Int32>, Swift.Int32, Swift.Int32> = try crate.projected_fields.impl0<RydshiftMirror.Elements<Swift.Int32>, RydshiftMirror.Elements<Swift.Int32>, RydshiftMirror.Elements<Swift.Int32>.VecCloneEach<RydshiftMirror.Integer<Swift.Int32>.Clone>, RydshiftMirror.Elements<Swift.Int32>.VecCloneEach<RydshiftMirror.Integer<Swift.Int32>.Clone>, crate.projected_fields.drop_glue_0, crate.projected_fields.drop_glue_0, Swift.Int32, Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>, RydshiftMirror.NoGlue<Swift.Int32>>.clone(woven, at: RydshiftMirror.Location(file: "tooling/fixtures/src/projected_fields.rs", line: (150 as Swift.UInt32), column: (22 as Swift.UInt32)))
                 var live_copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {

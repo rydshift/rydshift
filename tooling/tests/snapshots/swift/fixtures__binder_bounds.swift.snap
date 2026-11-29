@@ -194,7 +194,7 @@ extension crate {
                     var operand: Swift.Optional<RydshiftMirror.Owning<Witness3._Associated1041_Output, RydshiftMirror.Location, RydshiftMirror.Location, R>> = .`some`(f)
                     var value_1: Witness3._Associated1041_Output
                     do throws(RydshiftMirror.Panic) {
-                        temporary = .`some`(try Witness3.shape(value, RydshiftMirror.Location(file: "fixtures/src/binder_bounds.rs", line: (19 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                        temporary = .`some`(try Witness3.shape(value, RydshiftMirror.Location(file: "tooling/fixtures/src/binder_bounds.rs", line: (19 as Swift.UInt32), column: (14 as Swift.UInt32))))
                         value_1 = temporary!
                     } catch let panic {
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -223,7 +223,7 @@ extension crate {
                     }
                     let value_2 = operand!
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> R = { () throws(RydshiftMirror.Panic) -> R in
-                        return try value_2.call(value_1, RydshiftMirror.Location(file: "fixtures/src/binder_bounds.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                        return try value_2.call(value_1, RydshiftMirror.Location(file: "tooling/fixtures/src/binder_bounds.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                     }
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value_2.drop()
@@ -278,7 +278,7 @@ extension crate {
             }
 
             public static func shape(_ this: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt16 {
-                return try RydshiftMirror.Integer<Swift.UInt16>.mul(Swift.UInt16(this), (2 as Swift.UInt16), at: RydshiftMirror.Location(file: "fixtures/src/binder_bounds.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt16>.mul(Swift.UInt16(this), (2 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/binder_bounds.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func described(_ this: Swift.UInt8, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -401,10 +401,10 @@ extension crate {
             }
 
             public static func shape(_ this: (First, Second)) throws(RydshiftMirror.Panic) -> (Witness2._Associated1041_Output, Witness3._Associated1041_Output) {
-                var operand: Swift.Optional<Witness2._Associated1041_Output> = .`some`(try Witness2.shape(this.0, RydshiftMirror.Location(file: "fixtures/src/binder_bounds.rs", line: (55 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                var operand: Swift.Optional<Witness2._Associated1041_Output> = .`some`(try Witness2.shape(this.0, RydshiftMirror.Location(file: "tooling/fixtures/src/binder_bounds.rs", line: (55 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 var value: Witness3._Associated1041_Output
                 do throws(RydshiftMirror.Panic) {
-                    value = try Witness3.shape(this.1, RydshiftMirror.Location(file: "fixtures/src/binder_bounds.rs", line: (55 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                    value = try Witness3.shape(this.1, RydshiftMirror.Location(file: "tooling/fixtures/src/binder_bounds.rs", line: (55 as Swift.UInt32), column: (33 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -453,7 +453,7 @@ extension crate {
             var temporary: Swift.Optional<Witness1._Associated1041_Output> = nil
             do throws(RydshiftMirror.Panic) {
                 var value_2: RydshiftMirror.Arguments
-                temporary = .`some`(try Witness1.shape(value, RydshiftMirror.Location(file: "fixtures/src/binder_bounds.rs", line: (64 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                temporary = .`some`(try Witness1.shape(value, RydshiftMirror.Location(file: "tooling/fixtures/src/binder_bounds.rs", line: (64 as Swift.UInt32), column: (27 as Swift.UInt32))))
                 let args: RydshiftMirror.Tuple1<Witness1._Associated1041_Output> = RydshiftMirror.Tuple1(temporary!)
                 let value_3: Witness1._Associated1041_Output = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -664,7 +664,7 @@ extension crate {
         public static func first<S, Witness1: crate.binder_bounds.Source, DropS: RydshiftMirror.DropGlue>(_ source: S, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> where Witness1.Value == S, DropS.Value == S {
             var temporary: Swift.Optional<Witness1._Associated1059_Bytes> = nil
             do throws(RydshiftMirror.Panic) {
-                temporary = .`some`(try Witness1.bytes(source, RydshiftMirror.Location(file: "fixtures/src/binder_bounds.rs", line: (87 as Swift.UInt32), column: (12 as Swift.UInt32))))
+                temporary = .`some`(try Witness1.bytes(source, RydshiftMirror.Location(file: "tooling/fixtures/src/binder_bounds.rs", line: (87 as Swift.UInt32), column: (12 as Swift.UInt32))))
                 let called_closure_0: () -> Witness1._Associated1059_Bytes = { () -> Witness1._Associated1059_Bytes in
                     return temporary!
                 }

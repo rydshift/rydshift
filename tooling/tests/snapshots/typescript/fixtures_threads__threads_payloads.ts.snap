@@ -2,18 +2,18 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_threads.std-locations.ts";
-import { U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Unwind, Location } from "@rydshift/mirror";
+import { U8, U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Never, Discriminant, Unwind, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
-const panicSite0 = Location.at("fixtures/threads/src/threads_payloads.rs", 44, 50);
-const panicSite1 = Location.at("fixtures/threads/src/threads_payloads.rs", 55, 51);
-const panicSite2 = Location.at("fixtures/threads/src/threads_payloads.rs", 55, 81);
-const panicSite3 = Location.at("fixtures/threads/src/threads_payloads.rs", 72, 51);
-const panicSite4 = Location.at("fixtures/threads/src/threads_payloads.rs", 72, 81);
-const panicSite5 = Location.at("fixtures/threads/src/threads_payloads.rs", 91, 53);
-const panicSite6 = Location.at("fixtures/threads/src/threads_payloads.rs", 91, 83);
-const panicSite7 = Location.at("fixtures/threads/src/threads_payloads.rs", 95, 6);
-const panicSite8 = Location.at("fixtures/threads/src/threads_payloads.rs", 163, 5);
+const panicSite0 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 44, 50);
+const panicSite1 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 55, 51);
+const panicSite2 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 55, 81);
+const panicSite3 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 72, 51);
+const panicSite4 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 72, 81);
+const panicSite5 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 91, 53);
+const panicSite6 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 91, 83);
+const panicSite7 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 95, 6);
+const panicSite8 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 163, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -26,6 +26,7 @@ function dropGlue1(value: Result<number, Dyn<{
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
@@ -62,14 +63,83 @@ export function droppedPayload(): boolean {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind((): number => {
 		return Unwind.panicAny({ 0: 1 } satisfies Noisy, "[identity]", {
 			literal: "[identity]",
-			formatted: "[identity]"
-		}, panicSite0, dropGlue0);
+			formatted: "[identity]",
+			literalLayout: {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			formattedLayout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}
+		}, panicSite0, {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures_threads::threads_payloads::Noisy",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, dropGlue0);
 	}, {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	});
 	let live = true;
 	{
@@ -108,14 +178,83 @@ export function downcastPayload(): number {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
 		return Unwind.panicAny({ 0: 2 } satisfies Noisy, "[identity]", {
 			literal: "[identity]",
-			formatted: "[identity]"
-		}, panicSite1, dropGlue0);
+			formatted: "[identity]",
+			literalLayout: {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			formattedLayout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}
+		}, panicSite1, {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures_threads::threads_payloads::Noisy",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, dropGlue0);
 	}, {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	}), U32.Debug, panicSite2);
 	let live = true;
 	{
@@ -132,6 +271,7 @@ export function downcastPayload(): number {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = payload;
 			const identity = "[identity]";
 			let patternValue: Result<Noisy, Dyn<{
@@ -143,6 +283,7 @@ export function downcastPayload(): number {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>> = Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
 			let matched: boolean = false;
 			let noisy!: Noisy;
@@ -189,6 +330,7 @@ export function downcastPayload(): number {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			if (!matched && true && !patternValue.ok && (other = patternValue.error, true)) {
 				{
@@ -205,6 +347,7 @@ export function downcastPayload(): number {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = other;
 						const identity2 = "[identity]";
 						const args3: [boolean] = [Dyn.holds<string>(object_2.data, object_2.vtable, identity2)] satisfies [boolean];
@@ -268,14 +411,83 @@ export function failedDowncast(): boolean {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
 		return Unwind.panicAny({ 0: 3 } satisfies Noisy, "[identity]", {
 			literal: "[identity]",
-			formatted: "[identity]"
-		}, panicSite3, dropGlue0);
+			formatted: "[identity]",
+			literalLayout: {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			formattedLayout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}
+		}, panicSite3, {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			name: "fixtures_threads::threads_payloads::Noisy",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, dropGlue0);
 	}, {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	}), U32.Debug, panicSite4);
 	let live = true;
 	{
@@ -291,6 +503,7 @@ export function failedDowncast(): boolean {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = payload;
 			const identity = "[identity]";
 			let patternValue: Result<string, Dyn<{
@@ -302,6 +515,7 @@ export function failedDowncast(): boolean {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>> = Dyn.holds<string>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
 			let matched: boolean = false;
 			let text!: string;
@@ -333,6 +547,7 @@ export function failedDowncast(): boolean {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}>;
 			let live2 = false;
 			if (!matched && true && !patternValue.ok && (payload2 = patternValue.error, live2 = true, true)) {
@@ -349,6 +564,7 @@ export function failedDowncast(): boolean {
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
 						}> = payload2;
 						const identity2 = "[identity]";
 						const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null, (noisy: Noisy): number => {
@@ -418,6 +634,7 @@ export function resumed(): Option<number> {
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
 		const first: Dyn<{
 			readonly typeId: string;
@@ -428,14 +645,83 @@ export function resumed(): Option<number> {
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
 		}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
 			return Unwind.panicAny({ 0: 4 } satisfies Noisy, "[identity]", {
 				literal: "[identity]",
-				formatted: "[identity]"
-			}, panicSite5, dropGlue0);
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
+			}, panicSite5, {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				name: "fixtures_threads::threads_payloads::Noisy",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, dropGlue0);
 		}, {
 			literal: "[identity]",
-			formatted: "[identity]"
+			formatted: "[identity]",
+			literalLayout: {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			formattedLayout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}
 		}), U32.Debug, panicSite6);
 		let live = true;
 		{
@@ -445,7 +731,37 @@ export function resumed(): Option<number> {
 				live = false;
 				return Unwind.resumeUnwind(first, {
 					literal: "[identity]",
-					formatted: "[identity]"
+					formatted: "[identity]",
+					literalLayout: {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					},
+					formattedLayout: {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						name: "alloc::string::String",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}
 				});
 			} catch (thrown) {
 				unwound = true;
@@ -465,7 +781,37 @@ export function resumed(): Option<number> {
 		}
 	}, {
 		literal: "[identity]",
-		formatted: "[identity]"
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
 	}), U32.Debug, panicSite7);
 	let live2 = true;
 	{
@@ -480,6 +826,7 @@ export function resumed(): Option<number> {
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
 			}> = second;
 			const identity = "[identity]";
 			const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
@@ -508,10 +855,10 @@ export function resumed(): Option<number> {
 	}
 }
 export function joinedPayload(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:84"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:93"));
 }
 export function unjoinedPayloads(): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:85"));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:94"));
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -610,6 +957,45 @@ export function panicCaseUncaught(): undefined {
 	print(Fmt.compose(["panicking with noisy 8\n"], [], []));
 	Unwind.panicAny({ 0: 8 } satisfies Noisy, "[identity]", {
 		literal: "[identity]",
-		formatted: "[identity]"
-	}, panicSite8, dropGlue0);
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	}, panicSite8, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		name: "fixtures_threads::threads_payloads::Noisy",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
+	return Never.unreachable();
 }

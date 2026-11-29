@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, print, unwinding, Option, Tuple, Range, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trusted_len_bound.rs", 11, 11);
+const panicSite0 = Location.at("tooling/fixtures/src/trusted_len_bound.rs", 11, 11);
 function counted<
 	Items,
 	Associated0 = unknown

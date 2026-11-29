@@ -4,17 +4,17 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Closure, print, Island, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, Entry, Hasher, HashDrain, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/hash_growth.rs", 20, 9);
-const panicSite1 = Location.at("fixtures/src/hash_growth.rs", 23, 13);
-const panicSite2 = Location.at("fixtures/src/hash_growth.rs", 37, 20);
-const panicSite3 = Location.at("fixtures/src/hash_growth.rs", 95, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/hash_growth.rs", 20, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/hash_growth.rs", 23, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/hash_growth.rs", 37, 20);
+const panicSite3 = Location.at("tooling/fixtures/src/hash_growth.rs", 95, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite4 = Location.at("fixtures/src/hash_growth.rs", 96, 36);
+const panicSite4 = Location.at("tooling/fixtures/src/hash_growth.rs", 96, 36);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite5 = Location.at("fixtures/src/hash_growth.rs", 121, 14);
-const panicSite6 = Location.at("fixtures/src/hash_growth.rs", 170, 30);
-const panicSite7 = Location.at("fixtures/src/hash_growth.rs", 194, 32);
-const panicSite8 = Location.at("fixtures/src/hash_growth.rs", 195, 39);
+const panicSite5 = Location.at("tooling/fixtures/src/hash_growth.rs", 121, 14);
+const panicSite6 = Location.at("tooling/fixtures/src/hash_growth.rs", 170, 30);
+const panicSite7 = Location.at("tooling/fixtures/src/hash_growth.rs", 194, 32);
+const panicSite8 = Location.at("tooling/fixtures/src/hash_growth.rs", 195, 39);
 function dropGlue0(value: Key): void {
 	drop(value);
 }

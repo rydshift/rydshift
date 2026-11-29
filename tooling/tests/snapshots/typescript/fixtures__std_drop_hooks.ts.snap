@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Str, Fmt, Closure, print, LocalKey, Island, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Unwind, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, PanicHookInfo } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_drop_hooks.rs", 44, 14);
-const panicSite1 = Location.at("fixtures/src/std_drop_hooks.rs", 52, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/std_drop_hooks.rs", 44, 14);
+const panicSite1 = Location.at("tooling/fixtures/src/std_drop_hooks.rs", 52, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }

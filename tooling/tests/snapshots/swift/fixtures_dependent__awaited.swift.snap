@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import RydshiftMirror
-import fixtures_dependency_base_0_1_0
+import fixtures_dependency_base_0_1_0_[crate]
 
 extension crate {
     public enum awaited {
@@ -65,7 +65,7 @@ extension crate {
             private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 self.value = nil
                 self.value_1 = nil
-                self.__awaitee = try fixtures_dependency_base_0_1_0.crate.doubled((21 as Swift.UInt32))
+                self.__awaitee = try fixtures_dependency_base_0_1_0_[crate].crate.doubled((21 as Swift.UInt32))
                 return try again()
             }
 
@@ -80,9 +80,10 @@ extension crate {
             private func after_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(self.value_1!!)
                 let value_5: Swift.UInt32 = args._0
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_5, formatter)
-                })]
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 self.value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("doubled "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(self.value!!)
                 return RydshiftMirror.StepEnd<()>.fell
@@ -91,7 +92,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_2: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_2 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/dependent/src/awaited.rs", line: (6 as Swift.UInt32), column: (40 as Swift.UInt32)))
+                    value_2 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/dependent/src/awaited.rs", line: (6 as Swift.UInt32), column: (40 as Swift.UInt32)))
                     let value_3: RydshiftMirror.Poll<Swift.UInt32> = value_2!
                     block_1: do {
                         block_2: do {

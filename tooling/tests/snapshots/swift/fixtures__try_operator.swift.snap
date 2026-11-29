@@ -95,7 +95,7 @@ extension crate {
             if !value.isOk {
                 return .err(value.errValue)
             }
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(value.okValue, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (20 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(value.okValue, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (20 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public static func parse_in_let(_ source: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError> {
@@ -104,7 +104,7 @@ extension crate {
                 return .err(value.errValue)
             }
             let value_1: Swift.Int32 = value.okValue
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (25 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (25 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public struct Number {
@@ -158,7 +158,7 @@ extension crate {
                     return .err(value_1.errValue)
                 }
             }
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.Str>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (51 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.Str>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (51 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public static func option_half(_ value: Swift.Optional<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
@@ -166,7 +166,7 @@ extension crate {
             if value_1 == nil {
                 return nil
             }
-            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.div(value_1!, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (55 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.div(value_1!, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (55 as Swift.UInt32), column: (10 as Swift.UInt32))))
         }
 
         public static func option_loop(_ values: Swift.ArraySlice<Swift.Optional<Swift.Int32>>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
@@ -178,7 +178,7 @@ extension crate {
                         return nil
                     }
                     let value_2 = value_1!
-                    total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (61 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (61 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             return Swift.Optional<Swift.Int32>.`some`(total)
@@ -193,7 +193,7 @@ extension crate {
                         return .err(value_1.errValue)
                     }
                     let value_2 = value_1.okValue
-                    total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(total)
@@ -275,7 +275,7 @@ extension crate {
                 return .err(value_7.errValue)
             }
             let second: Swift.Int32 = value_7.okValue
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(first, second, at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (101 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(first, second, at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (101 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public static func nested_expression(_ source: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError> {
@@ -285,8 +285,8 @@ extension crate {
                 return .err(value_1.errValue)
             }
             let parsed: Swift.Int32 = value_1.okValue
-            value = try RydshiftMirror.Integer<Swift.Int32>.add(parsed, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (107 as Swift.UInt32), column: (9 as Swift.UInt32)))
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul((3 as Swift.Int32), value, at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (105 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            value = try RydshiftMirror.Integer<Swift.Int32>.add(parsed, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (107 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.ParseIntError>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul((3 as Swift.Int32), value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (105 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -601,6 +601,6 @@ extension crate {
 
 extension crate.try_operator.Number {
     public static func doubled(_ this: crate.try_operator.Number) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-        return try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/try_operator.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        return try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_operator.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 }

@@ -4,21 +4,21 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, unwinding, Tuple, deref, Discriminant, HashMap, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, SliceMut, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/object_placed_shelves.rs", 33, 9);
-const panicSite1 = Location.at("fixtures/src/object_placed_shelves.rs", 39, 39);
+const panicSite0 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 33, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 39, 39);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite2 = Location.at("fixtures/src/object_placed_shelves.rs", 37, 9);
-const panicSite3 = Location.at("fixtures/src/object_placed_shelves.rs", 71, 13);
-const panicSite4 = Location.at("fixtures/src/object_placed_shelves.rs", 79, 13);
-const panicSite5 = Location.at("fixtures/src/object_placed_shelves.rs", 90, 25);
-const panicSite6 = Location.at("fixtures/src/object_placed_shelves.rs", 121, 61);
-const panicSite7 = Location.at("fixtures/src/object_placed_shelves.rs", 134, 47);
-const panicSite8 = Location.at("fixtures/src/object_placed_shelves.rs", 156, 9);
-const panicSite9 = Location.at("fixtures/src/object_placed_shelves.rs", 164, 21);
-const panicSite10 = Location.at("fixtures/src/object_placed_shelves.rs", 166, 13);
-const panicSite11 = Location.at("fixtures/src/object_placed_shelves.rs", 180, 31);
-const panicSite12 = Location.at("fixtures/src/object_placed_shelves.rs", 197, 13);
-const panicSite13 = Location.at("fixtures/src/object_placed_shelves.rs", 240, 21);
+const panicSite2 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 37, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 71, 13);
+const panicSite4 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 79, 13);
+const panicSite5 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 90, 25);
+const panicSite6 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 121, 61);
+const panicSite7 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 134, 47);
+const panicSite8 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 156, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 164, 21);
+const panicSite10 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 166, 13);
+const panicSite11 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 180, 31);
+const panicSite12 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 197, 13);
+const panicSite13 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 240, 21);
 function dropGlue1<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

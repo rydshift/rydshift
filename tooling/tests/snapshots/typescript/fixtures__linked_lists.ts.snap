@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, unwinding, Option, Tuple, RefRecord, Ordering, Discriminant, LinkedList, Iter, IterDebug, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/linked_lists.rs", 39, 9);
-const panicSite1 = Location.at("fixtures/src/linked_lists.rs", 54, 9);
-const panicSite2 = Location.at("fixtures/src/linked_lists.rs", 57, 46);
+const panicSite0 = Location.at("tooling/fixtures/src/linked_lists.rs", 39, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/linked_lists.rs", 54, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/linked_lists.rs", 57, 46);
 function dropGlue1(value: Loud): void {
 	drop(value);
 }

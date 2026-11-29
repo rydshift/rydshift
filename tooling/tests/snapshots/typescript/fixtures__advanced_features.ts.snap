@@ -5,9 +5,9 @@ import "./fixtures.std-locations.ts";
 import { I32, I64, U8, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
 import { add, multiply, isEven } from "./advanced_features/math_utils.ts";
-const panicSite0 = Location.at("fixtures/src/advanced_features.rs", 29, 5);
-const panicSite1 = Location.at("fixtures/src/advanced_features.rs", 304, 35);
-const panicSite2 = Location.at("fixtures/src/advanced_features.rs", 313, 38);
+const panicSite0 = Location.at("tooling/fixtures/src/advanced_features.rs", 29, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/advanced_features.rs", 304, 35);
+const panicSite2 = Location.at("tooling/fixtures/src/advanced_features.rs", 313, 38);
 export function testBigintLiterals(): bigint {
 	const bigI64: bigint = 9007199254740993n;
 	const bigU64: bigint = 18446744073709551615n;

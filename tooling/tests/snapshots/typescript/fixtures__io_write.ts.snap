@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Bool, Fmt, print, Io, Result, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/io_write.rs", 17, 34);
-const panicSite1 = Location.at("fixtures/src/io_write.rs", 19, 31);
-const panicSite2 = Location.at("fixtures/src/io_write.rs", 22, 43);
-const panicSite3 = Location.at("fixtures/src/io_write.rs", 23, 31);
-const panicSite4 = Location.at("fixtures/src/io_write.rs", 26, 42);
-const panicSite5 = Location.at("fixtures/src/io_write.rs", 27, 50);
+const panicSite0 = Location.at("tooling/fixtures/src/io_write.rs", 17, 34);
+const panicSite1 = Location.at("tooling/fixtures/src/io_write.rs", 19, 31);
+const panicSite2 = Location.at("tooling/fixtures/src/io_write.rs", 22, 43);
+const panicSite3 = Location.at("tooling/fixtures/src/io_write.rs", 23, 31);
+const panicSite4 = Location.at("tooling/fixtures/src/io_write.rs", 26, 42);
+const panicSite5 = Location.at("tooling/fixtures/src/io_write.rs", 27, 50);
 function report(out: Ref<undefined>, value: number): boolean {
 	const s: Ref<undefined> = out;
 	let v!: Arguments;

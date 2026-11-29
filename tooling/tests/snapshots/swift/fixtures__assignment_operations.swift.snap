@@ -13,21 +13,21 @@ extension crate {
             var remaining_lives: Swift.Int32 = (3 as Swift.Int32)
             do {
                 let value = increment_amount
-                total_score = try RydshiftMirror.Integer<Swift.Int32>.add(total_score, value, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                total_score = try RydshiftMirror.Integer<Swift.Int32>.add(total_score, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
-            bonus_points = try RydshiftMirror.Integer<Swift.Int32>.sub(bonus_points, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            counter_value_1 = try RydshiftMirror.Integer<Swift.Int32>.mul(counter_value_1, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            remaining_lives = try RydshiftMirror.Integer<Swift.Int32>.div(remaining_lives, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (18 as Swift.UInt32), column: (5 as Swift.UInt32)))
-            total_score = try RydshiftMirror.Integer<Swift.Int32>.rem(total_score, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            bonus_points = try RydshiftMirror.Integer<Swift.Int32>.sub(bonus_points, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            counter_value_1 = try RydshiftMirror.Integer<Swift.Int32>.mul(counter_value_1, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            remaining_lives = try RydshiftMirror.Integer<Swift.Int32>.div(remaining_lives, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (18 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            total_score = try RydshiftMirror.Integer<Swift.Int32>.rem(total_score, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
-                let value_1 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(bonus_points, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (20 as Swift.UInt32))), increment_amount, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (20 as Swift.UInt32)))
-                total_score = try RydshiftMirror.Integer<Swift.Int32>.add(total_score, value_1, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(bonus_points, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (20 as Swift.UInt32))), increment_amount, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                total_score = try RydshiftMirror.Integer<Swift.Int32>.add(total_score, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (22 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 let value_2 = Swift.Double(counter_value_1) / (10.0 as Swift.Double)
                 _multiplier_rate = _multiplier_rate * value_2
             }
-            _ = try RydshiftMirror.Integer<Swift.Int32>.sub(bonus_points, try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.add(remaining_lives, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (40 as Swift.UInt32))), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (40 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            _ = try RydshiftMirror.Integer<Swift.Int32>.sub(bonus_points, try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.add(remaining_lives, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (40 as Swift.UInt32))), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (40 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (24 as Swift.UInt32), column: (25 as Swift.UInt32)))
             return total_score
         }
 
@@ -89,7 +89,7 @@ extension crate {
             let int_to_float: Swift.Double = Swift.Double(integer_value)
             let float_to_int: Swift.Int32 = RydshiftMirror.Floating<Swift.Double>.saturated(float_value, Swift.Int32.self)
             let calculation_result: Swift.Double = (int_to_float + float_value) * (2.0 as Swift.Double)
-            let mixed_calculation: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.add(integer_value, float_to_int, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (165 as Swift.UInt32), column: (30 as Swift.UInt32)))) / (3.0 as Swift.Double)
+            let mixed_calculation: Swift.Double = Swift.Double(try RydshiftMirror.Integer<Swift.Int32>.add(integer_value, float_to_int, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (165 as Swift.UInt32), column: (30 as Swift.UInt32)))) / (3.0 as Swift.Double)
             let percentage_value: Swift.Double = (mixed_calculation / calculation_result) * (100.0 as Swift.Double)
             var value: RydshiftMirror.RustString
             var value_1: RydshiftMirror.Arguments
@@ -275,7 +275,7 @@ extension crate.assignment_operations.CalculationState {
     }
 
     public static func perform_calculation(_ this: inout crate.assignment_operations.CalculationState, _ input_value: Swift.Double, _ operation_type: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Double {
-        this.operation_count = try RydshiftMirror.Integer<Swift.Int32>.add(this.operation_count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (66 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        this.operation_count = try RydshiftMirror.Integer<Swift.Int32>.add(this.operation_count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (66 as Swift.UInt32), column: (9 as Swift.UInt32)))
         let previous_value: Swift.Double = this.current_value
         do {
             let value: Swift.Int32 = operation_type
@@ -377,7 +377,7 @@ extension crate.assignment_operations.CalculationState {
                     let value_1: Swift.Double = item.1
                     if i < weight_factors.len {
                         let value_2 = weight_factors
-                        let value_3 = try RydshiftMirror.Bounds.checked(i, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/assignment_operations.rs", line: (118 as Swift.UInt32), column: (44 as Swift.UInt32)))
+                        let value_3 = try RydshiftMirror.Bounds.checked(i, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_operations.rs", line: (118 as Swift.UInt32), column: (44 as Swift.UInt32)))
                         let weight: Swift.Double = value_2.elements[value_3]
                         do {
                             let value_4 = value_1 * weight

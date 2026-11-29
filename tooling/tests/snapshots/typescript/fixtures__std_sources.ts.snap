@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, some, ok, err, Option, Result, Unit, ref, RefRecord, deref, RefCell, Discriminant, HashMap, BTreeMap, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, TryFromCharError, Formatter, FmtError, RandomState, Peekable, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_sources.rs", 31, 5);
-const panicSite1 = Location.at("fixtures/src/std_sources.rs", 42, 9);
-const panicSite2 = Location.at("fixtures/src/std_sources.rs", 43, 31);
-const panicSite3 = Location.at("fixtures/src/std_sources.rs", 110, 5);
-const panicSite4 = Location.at("fixtures/src/std_sources.rs", 111, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/std_sources.rs", 31, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/std_sources.rs", 42, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/std_sources.rs", 43, 31);
+const panicSite3 = Location.at("tooling/fixtures/src/std_sources.rs", 110, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/std_sources.rs", 111, 5);
 type Label = {
 	0: RustString;
 };

@@ -103,7 +103,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_sequences.rs", line: (37 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_sequences.rs", line: (37 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return
@@ -121,7 +121,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.std_drop_sequences.Noisy, _ other: crate.std_drop_sequences.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this.name, other.name, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_sequences.rs", line: (44 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this.name, other.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_sequences.rs", line: (44 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -1911,8 +1911,8 @@ extension crate {
         public static func panic_case_result_collect_iterator_panics() throws(RydshiftMirror.Panic) -> () {
             let operand: Swift.Optional<RydshiftMirror.Elements<RydshiftMirror.Str>> = .`some`(RydshiftMirror.Elements([RydshiftMirror.Str("gathered before"), RydshiftMirror.Str("panicking item")], .positional))
             let called_closure_0: (RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.std_drop_sequences.Noisy, crate.std_drop_sequences.Noisy> = { (name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.std_drop_sequences.Noisy, crate.std_drop_sequences.Noisy> in
-                if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(name, RydshiftMirror.Str("panicking item"), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_sequences.rs", line: (255 as Swift.UInt32), column: (20 as Swift.UInt32))) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the iterator panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_sequences.rs", line: (256 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(name, RydshiftMirror.Str("panicking item"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_sequences.rs", line: (255 as Swift.UInt32), column: (20 as Swift.UInt32))) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the iterator panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_sequences.rs", line: (256 as Swift.UInt32), column: (21 as Swift.UInt32)))
                 }
                 return RydshiftMirror.RustResult<crate.std_drop_sequences.Noisy, crate.std_drop_sequences.Noisy>.ok(try crate.std_drop_sequences.Noisy.quiet(name))
             }
@@ -1988,7 +1988,7 @@ extension crate {
             }
             let value = RydshiftMirror.Iter<crate.std_drop_sequences.Noisy>.`repeat`(try crate.std_drop_sequences.Noisy.quiet(RydshiftMirror.Str("repeated forever")), crate.std_drop_sequences.impl2.self).dropping(called_closure_0).dropping(called_closure_1)
             let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_drop_sequences.Noisy> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.std_drop_sequences.Noisy> in
-                return try value.last(at: RydshiftMirror.Location(file: "fixtures/src/std_drop_sequences.rs", line: (264 as Swift.UInt32), column: (69 as Swift.UInt32)))
+                return try value.last(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_sequences.rs", line: (264 as Swift.UInt32), column: (69 as Swift.UInt32)))
             }
             let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 try value.drop()

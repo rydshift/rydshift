@@ -4,16 +4,16 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, Usize, IntegerCrossing, Char, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Range, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, TypeLambda, Applied, FmtError, SortLayout, ArrayIter, RevIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_iterated_bounds.rs", 112, 20);
-const panicSite1 = Location.at("fixtures/src/associated_iterated_bounds.rs", 140, 21);
-const panicSite2 = Location.at("fixtures/src/associated_iterated_bounds.rs", 202, 31);
-const panicSite3 = Location.at("fixtures/src/associated_iterated_bounds.rs", 203, 53);
-const panicSite4 = Location.at("fixtures/src/associated_iterated_bounds.rs", 204, 48);
-const panicSite5 = Location.at("fixtures/src/associated_iterated_bounds.rs", 205, 51);
-const panicSite6 = Location.at("fixtures/src/associated_iterated_bounds.rs", 208, 28);
-const panicSite7 = Location.at("fixtures/src/associated_iterated_bounds.rs", 215, 61);
-const panicSite8 = Location.at("fixtures/src/associated_iterated_bounds.rs", 222, 62);
-const panicSite9 = Location.at("fixtures/src/associated_iterated_bounds.rs", 223, 64);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 112, 20);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 140, 21);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 202, 31);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 203, 53);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 204, 48);
+const panicSite5 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 205, 51);
+const panicSite6 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 208, 28);
+const panicSite7 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 215, 61);
+const panicSite8 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 222, 62);
+const panicSite9 = Location.at("tooling/fixtures/src/associated_iterated_bounds.rs", 223, 64);
 function dropGlue1<V>(value: V[], drop0?: (value: V) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

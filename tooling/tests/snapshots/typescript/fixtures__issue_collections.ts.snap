@@ -4,16 +4,16 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, Rc, Ordering, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/issue_collections.rs", 16, 31);
-const panicSite1 = Location.at("fixtures/src/issue_collections.rs", 23, 35);
-const panicSite2 = Location.at("fixtures/src/issue_collections.rs", 26, 26);
-const panicSite3 = Location.at("fixtures/src/issue_collections.rs", 31, 36);
-const panicSite4 = Location.at("fixtures/src/issue_collections.rs", 35, 51);
-const panicSite5 = Location.at("fixtures/src/issue_collections.rs", 46, 49);
-const panicSite6 = Location.at("fixtures/src/issue_collections.rs", 59, 39);
-const panicSite7 = Location.at("fixtures/src/issue_collections.rs", 60, 38);
-const panicSite8 = Location.at("fixtures/src/issue_collections.rs", 68, 40);
-const panicSite9 = Location.at("fixtures/src/issue_collections.rs", 81, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_collections.rs", 16, 31);
+const panicSite1 = Location.at("tooling/fixtures/src/issue_collections.rs", 23, 35);
+const panicSite2 = Location.at("tooling/fixtures/src/issue_collections.rs", 26, 26);
+const panicSite3 = Location.at("tooling/fixtures/src/issue_collections.rs", 31, 36);
+const panicSite4 = Location.at("tooling/fixtures/src/issue_collections.rs", 35, 51);
+const panicSite5 = Location.at("tooling/fixtures/src/issue_collections.rs", 46, 49);
+const panicSite6 = Location.at("tooling/fixtures/src/issue_collections.rs", 59, 39);
+const panicSite7 = Location.at("tooling/fixtures/src/issue_collections.rs", 60, 38);
+const panicSite8 = Location.at("tooling/fixtures/src/issue_collections.rs", 68, 40);
+const panicSite9 = Location.at("tooling/fixtures/src/issue_collections.rs", 81, 5);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 function dropGlue0(value: Rc<Greeter>): void {
 	Rc.drop(value);

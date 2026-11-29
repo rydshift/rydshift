@@ -1,0 +1,427 @@
+---
+source: tooling/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum threads_closure_cleanup {
+        public struct Capture {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.threads_closure_cleanup.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.threads_closure_cleanup.Capture
+
+            public static func drop(_ this: inout crate.threads_closure_cleanup.Capture) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop closure "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let ready: RydshiftMirror.Condvar = RydshiftMirror.Condvar()
+            let slot: RydshiftMirror.Mutex<Swift.UInt8> = RydshiftMirror.Mutex<Swift.UInt8>((3 as Swift.UInt8))
+            let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () in
+                dropped.intoInner().drop()
+            }
+            let held: RydshiftMirror.MutexGuard<Swift.UInt8> = try (try slot.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (17 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            var live_held: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let capture: crate.threads_closure_cleanup.Capture = crate.threads_closure_cleanup.Capture(RydshiftMirror.Str("wait_while"))
+                var live_capture: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: RydshiftMirror.Condvar = ready
+                    live_held = false
+                    let operand_1: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held)
+                    live_capture = false
+                    let capture_1: crate.threads_closure_cleanup.Capture = capture
+                    var owned_capture_1: Swift.Bool = true
+                    let value_1 = { (_held: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        _ = capture_1
+                        return false
+                    }
+                    let value_2 = operand_1!
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.threads_closure_cleanup.Capture._drop(capture_1)
+                        }
+                    }
+                    let value_3 = RydshiftMirror.Owning(value_1, drop: called_closure_1)
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>> in
+                        let called_closure_0: (RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (argument: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            return try value_3.call(argument)
+                        }
+                        return try value.waitWhile(value_2, called_closure_0)
+                    }
+                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value_3.drop()
+                    }
+                    let called_closure_4: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () in
+                        dropped.intoInner().drop()
+                    }
+                    let held_1: RydshiftMirror.MutexGuard<Swift.UInt8> = try (try RydshiftMirror.Panics.withCleanup(called_closure_2, called_closure_3)).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>.Debug.self, called_closure_4, at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (24 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    var live_held_1: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_4: RydshiftMirror.Arguments
+                            let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(held_1.value)
+                            let value_5: Swift.UInt8 = args._0
+                            let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_5, formatter)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                            value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("waited "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_4)
+                        }
+                        do {
+                            live_held_1 = false
+                            let value_6: RydshiftMirror.MutexGuard<Swift.UInt8> = held_1
+                            value_6.drop()
+                        }
+                        let called_closure_6: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () in
+                            dropped.intoInner().drop()
+                        }
+                        let held_2: RydshiftMirror.MutexGuard<Swift.UInt8> = try (try slot.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>.Debug.self, called_closure_6, at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (28 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                        var live_held_2: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            let capture_2: crate.threads_closure_cleanup.Capture = crate.threads_closure_cleanup.Capture(RydshiftMirror.Str("wait_timeout_while"))
+                            var live_capture_2: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                let value_7: RydshiftMirror.Condvar = ready
+                                live_held_2 = false
+                                let operand_5: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held_2)
+                                let value_8: RydshiftMirror.RustDuration = RydshiftMirror.RustDuration.ZERO
+                                live_capture_2 = false
+                                let capture_3: crate.threads_closure_cleanup.Capture = capture_2
+                                var owned_capture_3: Swift.Bool = true
+                                let value_9 = { (_held_1: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                    _ = capture_3
+                                    return false
+                                }
+                                let value_10 = operand_5!
+                                let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(owned_capture_3) {
+                                        owned_capture_3 = false
+                                        try crate.threads_closure_cleanup.Capture._drop(capture_3)
+                                    }
+                                }
+                                let value_11 = RydshiftMirror.Owning(value_9, drop: called_closure_7)
+                                let called_closure_8: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult), RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult), RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>> in
+                                    let called_closure_0: (RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (argument_1: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                        return try value_11.call(argument_1)
+                                    }
+                                    return try value_7.waitTimeoutWhile(value_10, value_8, called_closure_0)
+                                }
+                                let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    try value_11.drop()
+                                }
+                                let called_closure_10: (RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>) throws(RydshiftMirror.Panic) -> () in
+                                    dropped.intoInner().0.drop()
+                                }
+                                let value_12: (RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult) = try (try RydshiftMirror.Panics.withCleanup(called_closure_8, called_closure_9)).unwrap(RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (35 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                                let _held_2: RydshiftMirror.MutexGuard<Swift.UInt8> = value_12.0
+                                let result: RydshiftMirror.WaitTimeoutResult = value_12.1
+                                var live__held_2: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    do {
+                                        var value_13: RydshiftMirror.Arguments
+                                        let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(result.timedOut())
+                                        let value_14: Swift.Bool = args_2._0
+                                        let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Boolean.Display.fmt(value_14, formatter_1)
+                                        }
+                                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_11)]
+                                        value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("timed out "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                                        try RydshiftMirror.Io.print(value_13)
+                                    }
+                                    if RydshiftMirror.Live.holds(live__held_2) {
+                                        live__held_2 = false
+                                        _held_2.drop()
+                                    }
+                                    if RydshiftMirror.Live.holds(live_capture_2) {
+                                        live_capture_2 = false
+                                        try crate.threads_closure_cleanup.Capture._drop(capture_2)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_held_2) {
+                                        live_held_2 = false
+                                        held_2.drop()
+                                    }
+                                    if RydshiftMirror.Live.holds(live_held_1) {
+                                        live_held_1 = false
+                                        held_1.drop()
+                                    }
+                                    if RydshiftMirror.Live.holds(live_capture) {
+                                        live_capture = false
+                                        try crate.threads_closure_cleanup.Capture._drop(capture)
+                                    }
+                                    if RydshiftMirror.Live.holds(live_held) {
+                                        live_held = false
+                                        held.drop()
+                                    }
+                                    return
+                                } catch let panic {
+                                    let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live__held_2) {
+                                            _held_2.drop()
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic, called_closure_12)
+                                    throw panic
+                                }
+                            } catch let panic_1 {
+                                let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_capture_2) {
+                                        try crate.threads_closure_cleanup.Capture._drop(capture_2)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_13)
+                                throw panic_1
+                            }
+                        } catch let panic_2 {
+                            let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_held_2) {
+                                    held_2.drop()
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_14)
+                            throw panic_2
+                        }
+                    } catch let panic_3 {
+                        let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_held_1) {
+                                held_1.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_15)
+                        throw panic_3
+                    }
+                } catch let panic_4 {
+                    let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_capture) {
+                            try crate.threads_closure_cleanup.Capture._drop(capture)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_16)
+                    throw panic_4
+                }
+            } catch let panic_5 {
+                let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_held) {
+                        held.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_5, called_closure_17)
+                throw panic_5
+            }
+        }
+
+        public static func panic_case_condvar_wait_while_drops_closure() throws(RydshiftMirror.Panic) -> () {
+            let ready: RydshiftMirror.Condvar = RydshiftMirror.Condvar()
+            let slot: RydshiftMirror.Mutex<Swift.UInt8> = RydshiftMirror.Mutex<Swift.UInt8>((0 as Swift.UInt8))
+            let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () in
+                dropped.intoInner().drop()
+            }
+            let held: RydshiftMirror.MutexGuard<Swift.UInt8> = try (try slot.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (42 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            var live_held: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let capture: crate.threads_closure_cleanup.Capture = crate.threads_closure_cleanup.Capture(RydshiftMirror.Str("wait_while panic"))
+                var live_capture: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: RydshiftMirror.Condvar = ready
+                    live_held = false
+                    let operand_1: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held)
+                    live_capture = false
+                    let capture_1: crate.threads_closure_cleanup.Capture = capture
+                    var owned_capture_1: Swift.Bool = true
+                    let value_1 = { (_held: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        _ = capture_1
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("wait_while closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (46 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                    let value_2 = operand_1!
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.threads_closure_cleanup.Capture._drop(capture_1)
+                        }
+                    }
+                    let value_3 = RydshiftMirror.Owning(value_1, drop: called_closure_1)
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>> in
+                        let called_closure_0: (RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (argument: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            return try value_3.call(argument)
+                        }
+                        return try value.waitWhile(value_2, called_closure_0)
+                    }
+                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value_3.drop()
+                    }
+                    let _held_1: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>> = try RydshiftMirror.Panics.withCleanup(called_closure_2, called_closure_3)
+                    var live__held_1: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        if RydshiftMirror.Live.holds(live__held_1) {
+                            live__held_1 = false
+                            if case .ok(let payload) = _held_1 {
+                                payload.drop()
+                            }
+                            if case .err(let payload) = _held_1 {
+                                payload.intoInner().drop()
+                            }
+                        }
+                        if RydshiftMirror.Live.holds(live_capture) {
+                            live_capture = false
+                            try crate.threads_closure_cleanup.Capture._drop(capture)
+                        }
+                        if RydshiftMirror.Live.holds(live_held) {
+                            live_held = false
+                            held.drop()
+                        }
+                        return
+                    } catch let panic {
+                        let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live__held_1) {
+                                if case .ok(let payload) = _held_1 {
+                                    payload.drop()
+                                }
+                                if case .err(let payload) = _held_1 {
+                                    payload.intoInner().drop()
+                                }
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_capture) {
+                            try crate.threads_closure_cleanup.Capture._drop(capture)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_held) {
+                        held.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_6)
+                throw panic_2
+            }
+        }
+
+        public static func panic_case_condvar_wait_timeout_while_drops_closure() throws(RydshiftMirror.Panic) -> () {
+            let ready: RydshiftMirror.Condvar = RydshiftMirror.Condvar()
+            let slot: RydshiftMirror.Mutex<Swift.UInt8> = RydshiftMirror.Mutex<Swift.UInt8>((0 as Swift.UInt8))
+            let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>) throws(RydshiftMirror.Panic) -> () in
+                dropped.intoInner().drop()
+            }
+            let held: RydshiftMirror.MutexGuard<Swift.UInt8> = try (try slot.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (53 as Swift.UInt32), column: (28 as Swift.UInt32)))
+            var live_held: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let capture: crate.threads_closure_cleanup.Capture = crate.threads_closure_cleanup.Capture(RydshiftMirror.Str("wait_timeout_while panic"))
+                var live_capture: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value: RydshiftMirror.Condvar = ready
+                    live_held = false
+                    let operand_1: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held)
+                    let value_1: RydshiftMirror.RustDuration = RydshiftMirror.RustDuration.ZERO
+                    live_capture = false
+                    let capture_1: crate.threads_closure_cleanup.Capture = capture
+                    var owned_capture_1: Swift.Bool = true
+                    let value_2 = { (_held: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        _ = capture_1
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("wait_timeout_while closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                    let value_3 = operand_1!
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_capture_1) {
+                            owned_capture_1 = false
+                            try crate.threads_closure_cleanup.Capture._drop(capture_1)
+                        }
+                    }
+                    let value_4 = RydshiftMirror.Owning(value_2, drop: called_closure_1)
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult), RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult), RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>> in
+                        let called_closure_0: (RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (argument: RydshiftMirror.MutRef<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            return try value_4.call(argument)
+                        }
+                        return try value.waitTimeoutWhile(value_3, value_1, called_closure_0)
+                    }
+                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value_4.drop()
+                    }
+                    let _held_1: RydshiftMirror.RustResult<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult), RydshiftMirror.PoisonError<(RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.WaitTimeoutResult)>> = try RydshiftMirror.Panics.withCleanup(called_closure_2, called_closure_3)
+                    var live__held_1: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        if RydshiftMirror.Live.holds(live__held_1) {
+                            live__held_1 = false
+                            if case .ok(let payload) = _held_1 {
+                                payload.0.drop()
+                            }
+                            if case .err(let payload) = _held_1 {
+                                payload.intoInner().0.drop()
+                            }
+                        }
+                        if RydshiftMirror.Live.holds(live_capture) {
+                            live_capture = false
+                            try crate.threads_closure_cleanup.Capture._drop(capture)
+                        }
+                        if RydshiftMirror.Live.holds(live_held) {
+                            live_held = false
+                            held.drop()
+                        }
+                        return
+                    } catch let panic {
+                        let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live__held_1) {
+                                if case .ok(let payload) = _held_1 {
+                                    payload.0.drop()
+                                }
+                                if case .err(let payload) = _held_1 {
+                                    payload.intoInner().0.drop()
+                                }
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_capture) {
+                            try crate.threads_closure_cleanup.Capture._drop(capture)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_held) {
+                        held.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_6)
+                throw panic_2
+            }
+        }
+    }
+}

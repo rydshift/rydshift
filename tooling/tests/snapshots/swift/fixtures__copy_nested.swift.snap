@@ -89,7 +89,7 @@ extension crate {
             public typealias Bound3 = crate.copy_nested.impl3
 
             public static func bump(_ this: crate.copy_nested.Count) throws(RydshiftMirror.Panic) -> crate.copy_nested.Count {
-                return crate.copy_nested.Count(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (15 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                return crate.copy_nested.Count(try RydshiftMirror.Integer<Swift.Int32>.add(this._0, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (15 as Swift.UInt32), column: (15 as Swift.UInt32))))
             }
         }
 
@@ -166,7 +166,7 @@ extension crate {
                 var operand: Swift.Optional<(T, Swift.Int32)> = .`some`((cloned, cloned_1))
                 var value_1: Swift.Array<T>
                 do throws(RydshiftMirror.Panic) {
-                    value_1 = try RydshiftMirror.Arrays<T>.Clone<Witness1>.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (19 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    value_1 = try RydshiftMirror.Arrays<T>.Clone<Witness1>.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (19 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } catch let panic_1 {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -356,10 +356,10 @@ extension crate {
                         }
                         let __self_0: T = value._Held_0
                         let __self_1: Swift.Array<T> = value._Held_1
-                        var operand: Swift.Optional<T> = .`some`(try Witness1.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (22 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                        var operand: Swift.Optional<T> = .`some`(try Witness1.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (22 as Swift.UInt32), column: (10 as Swift.UInt32))))
                         var value_1: Swift.Array<T>
                         do throws(RydshiftMirror.Panic) {
-                            value_1 = try RydshiftMirror.Arrays<T>.Clone<Witness1>.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (22 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                            value_1 = try RydshiftMirror.Arrays<T>.Clone<Witness1>.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (22 as Swift.UInt32), column: (10 as Swift.UInt32)))
                         } catch let panic {
                             let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if case .`some`(let dropped) = operand {
@@ -486,9 +486,9 @@ extension crate {
                     return Witness1.Bound1.copy(copying_3)
                 }
                 let value_8 = try crate.copy_nested.Wrapper<T>((Witness1.Bound1.copy(value_7.0), value_7.1), try value_6._1.map(called_closure_2))._1.map(called_closure_3)
-                let value_9 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_8.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (32 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let value_9 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_8.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (32 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 let value_10: T = try Witness1.bump(Witness1.Bound1.copy(value_8[value_9]))
-                let value_11 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), changed._1.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (32 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_11 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), changed._1.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (32 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 changed._1[value_11] = value_10
             }
             let value_12 = wrapper
@@ -564,10 +564,10 @@ extension crate {
                                 return Witness1.Bound1.copy(copying_1)
                             }
                             let value_5 = try rest.value.map(called_closure_7)
-                            let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (42 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                            let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (42 as Swift.UInt32), column: (23 as Swift.UInt32)))
                             let value_7: T = try Witness1.bump(Witness1.Bound1.copy(value_5[value_6]))
                             let value_8 = rest
-                            let value_9 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_8.value.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (42 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            let value_9 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_8.value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (42 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             value_8.value[value_9] = value_7
                         }
                         break block
@@ -639,15 +639,15 @@ extension crate {
                     return try copying_2.map(called_closure_0)
                 }
                 let value = try changed.map(called_closure_1)
-                let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (21 as Swift.UInt32)))
                 let called_closure_2: (T) throws(RydshiftMirror.Panic) -> T = { (copying_4: T) throws(RydshiftMirror.Panic) -> T in
                     return Witness1.Bound1.copy(copying_4)
                 }
                 let value_2 = try value[value_1].map(called_closure_2)
-                let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (21 as Swift.UInt32)))
                 let value_4: T = try Witness1.bump(Witness1.Bound1.copy(value_2[value_3]))
-                let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), changed.count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), changed[value_5].count, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), changed.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), changed[value_5].count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 changed[value_5][value_6] = value_4
             }
             let called_closure_3: (Swift.Array<T>) throws(RydshiftMirror.Panic) -> Swift.Array<T> = { (copying_5: Swift.Array<T>) throws(RydshiftMirror.Panic) -> Swift.Array<T> in
@@ -733,7 +733,7 @@ extension crate {
         }
 
         public static func duplicate<V, Witness1: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ value: V, _ witness1: Witness1.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> V where Witness1.Value == V, DropV.Value == V {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/copy_nested.rs", line: (65 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (65 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func cloned_pair<T, Witness1: crate.copy_nested.Cell>(_ pair: (T, T), _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> ((T, T), (T, T)) where Witness1.Value == T {

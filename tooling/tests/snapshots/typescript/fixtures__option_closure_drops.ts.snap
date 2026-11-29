@@ -4,19 +4,19 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/option_closure_drops.rs", 41, 5);
-const panicSite1 = Location.at("fixtures/src/option_closure_drops.rs", 52, 34);
-const panicSite2 = Location.at("fixtures/src/option_closure_drops.rs", 57, 33);
-const panicSite3 = Location.at("fixtures/src/option_closure_drops.rs", 82, 16);
-const panicSite4 = Location.at("fixtures/src/option_closure_drops.rs", 87, 17);
-const panicSite5 = Location.at("fixtures/src/option_closure_drops.rs", 94, 40);
-const panicSite6 = Location.at("fixtures/src/option_closure_drops.rs", 129, 26);
-const panicSite7 = Location.at("fixtures/src/option_closure_drops.rs", 138, 26);
-const panicSite8 = Location.at("fixtures/src/option_closure_drops.rs", 151, 32);
-const panicSite9 = Location.at("fixtures/src/option_closure_drops.rs", 156, 35);
-const panicSite10 = Location.at("fixtures/src/option_closure_drops.rs", 161, 39);
-const panicSite11 = Location.at("fixtures/src/option_closure_drops.rs", 193, 13);
-const panicSite12 = Location.at("fixtures/src/option_closure_drops.rs", 206, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 41, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 52, 34);
+const panicSite2 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 57, 33);
+const panicSite3 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 82, 16);
+const panicSite4 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 87, 17);
+const panicSite5 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 94, 40);
+const panicSite6 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 129, 26);
+const panicSite7 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 138, 26);
+const panicSite8 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 151, 32);
+const panicSite9 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 156, 35);
+const panicSite10 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 161, 39);
+const panicSite11 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 193, 13);
+const panicSite12 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 206, 17);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

@@ -5,14 +5,14 @@ import "./fixtures_strings.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 measureInUtf16();
-const panicSite0 = Location.at("fixtures/strings/src/ascii_offsets.rs", 12, 32);
-const panicSite1 = Location.at("fixtures/strings/src/ascii_offsets.rs", 20, 11);
-const panicSite2 = Location.at("fixtures/strings/src/ascii_offsets.rs", 21, 11);
-const panicSite3 = Location.at("fixtures/strings/src/ascii_offsets.rs", 22, 34);
-const panicSite4 = Location.at("fixtures/strings/src/ascii_offsets.rs", 23, 11);
-const panicSite5 = Location.at("fixtures/strings/src/ascii_offsets.rs", 24, 33);
-const panicSite6 = Location.at("fixtures/strings/src/ascii_offsets.rs", 25, 50);
-const panicSite7 = Location.at("fixtures/strings/src/ascii_offsets.rs", 35, 25);
+const panicSite0 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 12, 32);
+const panicSite1 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 20, 11);
+const panicSite2 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 21, 11);
+const panicSite3 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 22, 34);
+const panicSite4 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 23, 11);
+const panicSite5 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 24, 33);
+const panicSite6 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 25, 50);
+const panicSite7 = Location.at("tooling/fixtures/strings/src/ascii_offsets.rs", 35, 25);
 export function main(): undefined {
 	const text: string = "the quick brown fox";
 	let v!: Arguments;
@@ -300,7 +300,7 @@ export function main(): undefined {
 		return IntegerCrossing.narrowHybrid(crossed8);
 	}), panicSite5);
 	string_5.v = stringMutation2[0];
-	const drained: string = Iter.collectString(stringMutation2[1]);
+	const drained: string = Iter.collectStringChars(stringMutation2[1]);
 	let v8!: Arguments;
 	const string_6: Ref<string> = ref(() => {
 		return owned;

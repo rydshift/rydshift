@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, Option, Result, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/console_test.rs", 23, 28);
-const panicSite1 = Location.at("fixtures/src/console_test.rs", 24, 28);
+const panicSite0 = Location.at("tooling/fixtures/src/console_test.rs", 23, 28);
+const panicSite1 = Location.at("tooling/fixtures/src/console_test.rs", 24, 28);
 export function testBasicPrintln(): undefined {
 	print(Fmt.compose(["\n"], [], []));
 	print(Fmt.compose(["Hello, world!\n"], [], []));

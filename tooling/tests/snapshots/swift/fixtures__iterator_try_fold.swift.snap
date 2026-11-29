@@ -44,7 +44,7 @@ extension crate {
                     return Swift.Optional<Swift.UInt32>.none
                 }
                 let value_2: Swift.UInt32 = this._0
-                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_try_fold.rs", line: (15 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_try_fold.rs", line: (15 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return Swift.Optional<Swift.UInt32>.`some`(value_2)
             }
 
@@ -286,7 +286,7 @@ extension crate {
             do {
                 var value: RydshiftMirror.Arguments
                 let called_closure_0: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (total: Swift.UInt32, value_1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(total, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_try_fold.rs", line: (95 as Swift.UInt32), column: (60 as Swift.UInt32))), value_1, at: RydshiftMirror.Location(file: "fixtures/src/iterator_try_fold.rs", line: (95 as Swift.UInt32), column: (60 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(total, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_try_fold.rs", line: (95 as Swift.UInt32), column: (60 as Swift.UInt32))), value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_try_fold.rs", line: (95 as Swift.UInt32), column: (60 as Swift.UInt32)))
                 }
                 let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.iterator_try_fold.impl2.rfold(crate.iterator_try_fold.Ends(front: (0 as Swift.UInt32), back: (4 as Swift.UInt32)), (0 as Swift.UInt32), RydshiftMirror.Owning(called_closure_0, drop: nil)))
                 let value_2: Swift.UInt32 = args._0
@@ -348,7 +348,7 @@ extension crate {
                     let called_closure_0: (RydshiftMirror.RustString, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (text: RydshiftMirror.RustString, value_12: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                         let value_13: RydshiftMirror.RustString = text
                         let temporary_1: RydshiftMirror.RustString = try RydshiftMirror.RustString.displayed(value_12, RydshiftMirror.Integer<Swift.UInt32>.Display.self)
-                        return try RydshiftMirror.RustString.Add.add(value_13, temporary_1.str, at: RydshiftMirror.Location(file: "fixtures/src/iterator_try_fold.rs", line: (108 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                        return try RydshiftMirror.RustString.Add.add(value_13, temporary_1.str, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_try_fold.rs", line: (108 as Swift.UInt32), column: (48 as Swift.UInt32)))
                     }
                     return try value_14.fold(value_11, called_closure_0)
                 }

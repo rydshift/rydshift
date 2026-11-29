@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, ref, RefRecord, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/text_boundaries.rs", 11, 22);
-const panicSite1 = Location.at("fixtures/src/text_boundaries.rs", 51, 53);
-const panicSite2 = Location.at("fixtures/src/text_boundaries.rs", 54, 11);
-const panicSite3 = Location.at("fixtures/src/text_boundaries.rs", 55, 11);
-const panicSite4 = Location.at("fixtures/src/text_boundaries.rs", 57, 11);
-const panicSite5 = Location.at("fixtures/src/text_boundaries.rs", 58, 38);
-const panicSite6 = Location.at("fixtures/src/text_boundaries.rs", 91, 15);
-const panicSite7 = Location.at("fixtures/src/text_boundaries.rs", 92, 25);
+const panicSite0 = Location.at("tooling/fixtures/src/text_boundaries.rs", 11, 22);
+const panicSite1 = Location.at("tooling/fixtures/src/text_boundaries.rs", 51, 53);
+const panicSite2 = Location.at("tooling/fixtures/src/text_boundaries.rs", 54, 11);
+const panicSite3 = Location.at("tooling/fixtures/src/text_boundaries.rs", 55, 11);
+const panicSite4 = Location.at("tooling/fixtures/src/text_boundaries.rs", 57, 11);
+const panicSite5 = Location.at("tooling/fixtures/src/text_boundaries.rs", 58, 38);
+const panicSite6 = Location.at("tooling/fixtures/src/text_boundaries.rs", 91, 15);
+const panicSite7 = Location.at("tooling/fixtures/src/text_boundaries.rs", 92, 25);
 export function main(): undefined {
 	const text: RustString = RustString.from("aé🦀ź");
 	let v!: Arguments;

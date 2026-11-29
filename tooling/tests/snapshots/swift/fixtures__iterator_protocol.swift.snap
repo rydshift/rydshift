@@ -32,7 +32,7 @@ extension crate {
                 if this.from == (0 as Swift.UInt32) {
                     return Swift.Optional<Swift.UInt32>.none
                 } else {
-                    this.from = try RydshiftMirror.Integer<Swift.UInt32>.sub(this.from, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_protocol.rs", line: (15 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    this.from = try RydshiftMirror.Integer<Swift.UInt32>.sub(this.from, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_protocol.rs", line: (15 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     return Swift.Optional<Swift.UInt32>.`some`(this.from)
                 }
             }
@@ -97,7 +97,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_6)
             }
             let called_closure_5: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_8: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(value_8, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_protocol.rs", line: (33 as Swift.UInt32), column: (63 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(value_8, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_protocol.rs", line: (33 as Swift.UInt32), column: (63 as Swift.UInt32)))
             }
             let doubled: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Stepped<crate.iterator_protocol.impl0>(crate.iterator_protocol.Countdown(from: (4 as Swift.UInt32))).map(called_closure_5).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {

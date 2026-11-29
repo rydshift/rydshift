@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/clone_panics.rs", 32, 13);
-const panicSite1 = Location.at("fixtures/src/clone_panics.rs", 54, 11);
+const panicSite0 = Location.at("tooling/fixtures/src/clone_panics.rs", 32, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/clone_panics.rs", 54, 11);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite2 = Location.at("fixtures/src/clone_panics.rs", 60, 11);
-const panicSite3 = Location.at("fixtures/src/clone_panics.rs", 64, 10);
-const panicSite4 = Location.at("fixtures/src/clone_panics.rs", 99, 11);
-const panicSite5 = Location.at("fixtures/src/clone_panics.rs", 122, 69);
+const panicSite2 = Location.at("tooling/fixtures/src/clone_panics.rs", 60, 11);
+const panicSite3 = Location.at("tooling/fixtures/src/clone_panics.rs", 64, 10);
+const panicSite4 = Location.at("tooling/fixtures/src/clone_panics.rs", 99, 11);
+const panicSite5 = Location.at("tooling/fixtures/src/clone_panics.rs", 122, 69);
 function dropGlue0(value: Fragile): void {
 	drop(value);
 }

@@ -7,7 +7,7 @@ extension crate {
     public enum issue_control_flow {
         public static func first_even(_ values: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             block: for value: Swift.Int32 in values {
-                if (try RydshiftMirror.Integer<Swift.Int32>.rem(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (3 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (0 as Swift.Int32) {
+                if (try RydshiftMirror.Integer<Swift.Int32>.rem(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (3 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (0 as Swift.Int32) {
                     return value
                 }
             }
@@ -18,8 +18,8 @@ extension crate {
             var value: Swift.Int32 = (0 as Swift.Int32)
             block: while true {
                 if value < limit {
-                    value = try RydshiftMirror.Integer<Swift.Int32>.add(value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                    if (try RydshiftMirror.Integer<Swift.Int32>.mul(value, value, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (14 as Swift.UInt32), column: (12 as Swift.UInt32)))) > (20 as Swift.Int32) {
+                    value = try RydshiftMirror.Integer<Swift.Int32>.add(value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    if (try RydshiftMirror.Integer<Swift.Int32>.mul(value, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (14 as Swift.UInt32), column: (12 as Swift.UInt32)))) > (20 as Swift.Int32) {
                         return value
                     }
                 } else {
@@ -33,9 +33,9 @@ extension crate {
             var current: Swift.Int32 = (0 as Swift.Int32)
             block: while true {
                 if current == value {
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(current, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (25 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(current, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (25 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 }
-                current = try RydshiftMirror.Integer<Swift.Int32>.add(current, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                current = try RydshiftMirror.Integer<Swift.Int32>.add(current, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -64,8 +64,8 @@ extension crate {
             var current: Swift.Int32 = (0 as Swift.Int32)
             var value: Swift.Int32
             block: while true {
-                current = try RydshiftMirror.Integer<Swift.Int32>.add(current, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (49 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                if (try RydshiftMirror.Integer<Swift.Int32>.rem(current, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (50 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (0 as Swift.Int32) {
+                current = try RydshiftMirror.Integer<Swift.Int32>.add(current, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (49 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                if (try RydshiftMirror.Integer<Swift.Int32>.rem(current, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (50 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (0 as Swift.Int32) {
                     continue block
                 }
                 if current > (6 as Swift.Int32) {
@@ -83,14 +83,14 @@ extension crate {
             var odd_count: Swift.Int32 = (0 as Swift.Int32)
             block: while true {
                 if index < (100 as Swift.Int32) {
-                    index = try RydshiftMirror.Integer<Swift.Int32>.add(index, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    index = try RydshiftMirror.Integer<Swift.Int32>.add(index, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if index > limit {
                         break block
                     }
-                    if (try RydshiftMirror.Integer<Swift.Int32>.rem(index, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (69 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (0 as Swift.Int32) {
+                    if (try RydshiftMirror.Integer<Swift.Int32>.rem(index, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (69 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (0 as Swift.Int32) {
                         continue block
                     }
-                    odd_count = try RydshiftMirror.Integer<Swift.Int32>.add(odd_count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (72 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    odd_count = try RydshiftMirror.Integer<Swift.Int32>.add(odd_count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (72 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 } else {
                     break block
                 }
@@ -101,9 +101,9 @@ extension crate {
         public static func loop_value() throws(RydshiftMirror.Panic) -> Swift.Int32 {
             var index: Swift.Int32 = (0 as Swift.Int32)
             block: while true {
-                index = try RydshiftMirror.Integer<Swift.Int32>.add(index, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (80 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                index = try RydshiftMirror.Integer<Swift.Int32>.add(index, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (80 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 if index == (5 as Swift.Int32) {
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(index, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (82 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(index, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (82 as Swift.UInt32), column: (19 as Swift.UInt32)))
                 }
             }
         }
@@ -121,7 +121,7 @@ extension crate {
                     var next_1: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value_2, value_3)
                     block_1: while let column: Swift.Int32 = next_1 {
                         next_1 = RydshiftMirror.Integer<Swift.Int32>.rangeNext(column, value_3)
-                        if (try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(row, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (91 as Swift.UInt32), column: (16 as Swift.UInt32))), column, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (91 as Swift.UInt32), column: (16 as Swift.UInt32)))) == stop {
+                        if (try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(row, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (91 as Swift.UInt32), column: (16 as Swift.UInt32))), column, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (91 as Swift.UInt32), column: (16 as Swift.UInt32)))) == stop {
                             break block
                         }
                         try seen.push((row, column))
@@ -139,16 +139,16 @@ extension crate {
                     var column: Swift.Int32 = (0 as Swift.Int32)
                     block_1: while true {
                         if column < (4 as Swift.Int32) {
-                            if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (106 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
+                            if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (106 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
                                 break block
                             }
                             try seen.push((row, column))
-                            column = try RydshiftMirror.Integer<Swift.Int32>.add(column, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (110 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            column = try RydshiftMirror.Integer<Swift.Int32>.add(column, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (110 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         } else {
                             break block_1
                         }
                     }
-                    row = try RydshiftMirror.Integer<Swift.Int32>.add(row, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (112 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    row = try RydshiftMirror.Integer<Swift.Int32>.add(row, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (112 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 } else {
                     break block
                 }
@@ -162,16 +162,16 @@ extension crate {
             block: while true {
                 var column: Swift.Int32 = (0 as Swift.Int32)
                 block_1: while true {
-                    if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (123 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
+                    if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (123 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
                         break block
                     }
                     try seen.push((row, column))
-                    column = try RydshiftMirror.Integer<Swift.Int32>.add(column, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (127 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    column = try RydshiftMirror.Integer<Swift.Int32>.add(column, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (127 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     if column == (3 as Swift.Int32) {
                         break block_1
                     }
                 }
-                row = try RydshiftMirror.Integer<Swift.Int32>.add(row, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (132 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                row = try RydshiftMirror.Integer<Swift.Int32>.add(row, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (132 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
             return seen
         }
@@ -201,14 +201,14 @@ extension crate {
 
         public static func block_expression(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             var value_1: Swift.Int32
-            let doubled: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (152 as Swift.UInt32), column: (23 as Swift.UInt32)))
+            let doubled: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (152 as Swift.UInt32), column: (23 as Swift.UInt32)))
             if doubled > (5 as Swift.Int32) {
-                value_1 = try RydshiftMirror.Integer<Swift.Int32>.add(doubled, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (154 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                value_1 = try RydshiftMirror.Integer<Swift.Int32>.add(doubled, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (154 as Swift.UInt32), column: (13 as Swift.UInt32)))
             } else {
-                value_1 = try RydshiftMirror.Integer<Swift.Int32>.sub(doubled, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (156 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                value_1 = try RydshiftMirror.Integer<Swift.Int32>.sub(doubled, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (156 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             let computed: Swift.Int32 = value_1
-            return try RydshiftMirror.Integer<Swift.Int32>.add(computed, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (159 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(computed, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (159 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func option_let(_ left: Swift.Optional<Swift.Int32>, _ right: Swift.Optional<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
@@ -222,7 +222,7 @@ extension crate {
                 return nil
             }
             let right_1: Swift.Int32 = value_1!
-            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.add(left_1, right_1, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (165 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.add(left_1, right_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (165 as Swift.UInt32), column: (10 as Swift.UInt32))))
         }
 
         public static func option_nested(_ value: Swift.Optional<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
@@ -230,7 +230,7 @@ extension crate {
             if value_1 == nil {
                 return nil
             }
-            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.add(value_1!, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (169 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            return Swift.Optional<Swift.Int32>.`some`(try RydshiftMirror.Integer<Swift.Int32>.add(value_1!, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (169 as Swift.UInt32), column: (10 as Swift.UInt32))))
         }
 
         public static func option_method(_ value: Swift.Optional<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt> {
@@ -265,7 +265,7 @@ extension crate {
                 return .err(value.errValue)
             }
             let value_1: Swift.Int32 = value.okValue
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (187 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.mul(value_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (187 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public static func result_nested(_ source: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> {
@@ -273,7 +273,7 @@ extension crate {
             if !value.isOk {
                 return .err(value.errValue)
             }
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(value.okValue, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (191 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(value.okValue, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (191 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public static func result_method(_ source: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.RustString> {
@@ -311,7 +311,7 @@ extension crate {
                 return .err(value_1.errValue)
             }
             let right_1: Swift.Int32 = value_1.okValue
-            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(left_1, right_1, at: RydshiftMirror.Location(file: "fixtures/src/issue_control_flow.rs", line: (206 as Swift.UInt32), column: (8 as Swift.UInt32))))
+            return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.Int32>.add(left_1, right_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_control_flow.rs", line: (206 as Swift.UInt32), column: (8 as Swift.UInt32))))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

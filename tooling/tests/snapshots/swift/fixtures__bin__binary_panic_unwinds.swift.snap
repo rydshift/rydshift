@@ -50,7 +50,7 @@ public enum crate {
                     }
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("bad value "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "fixtures/src/bin/binary_panic_unwinds.rs", line: (12 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bin/binary_panic_unwinds.rs", line: (12 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             let result: Swift.Int32 = value

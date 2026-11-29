@@ -32,7 +32,7 @@ extension crate {
                 if this._0 == (0 as Swift.UInt32) {
                     return Swift.Optional<Swift.UInt32>.none
                 }
-                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/loop_sources.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_sources.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return Swift.Optional<Swift.UInt32>.`some`(this._0)
             }
         }
@@ -122,13 +122,13 @@ extension crate {
             let called_closure_1: (Swift.Array<Swift.Int32>) -> () = { (written: Swift.Array<Swift.Int32>) -> () in
                 values = written
             }
-            let value = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/loop_sources.rs", line: (37 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            let value = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_sources.rs", line: (37 as Swift.UInt32), column: (41 as Swift.UInt32)))
             do {
                 let value_1 = RydshiftMirror.Elements(value.places(), .coercible)
                 block: while let value_2: RydshiftMirror.MutRef<Swift.Int32> = try value_1.next() {
                     do {
                         let value_3 = value_2
-                        value_3.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_3.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/loop_sources.rs", line: (39 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_3.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_3.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_sources.rs", line: (39 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
             }
@@ -160,7 +160,7 @@ extension crate {
             let boxed_slice_1: RydshiftMirror.Box<Swift.ArraySlice<Swift.Int32>> = boxed_slice
             let value_9 = try RydshiftMirror.Box<Swift.ArraySlice<Swift.Int32>>.AsMutSlice<Swift.Int32>.asMut(RydshiftMirror.MutRef.of(boxed_slice_1))
             do {
-                let value_10 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_9.count, at: RydshiftMirror.Location(file: "fixtures/src/loop_sources.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_10 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_9.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_sources.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 value_9[value_10] = (40 as Swift.Int32)
             }
             block_2: for value_11: Swift.Int32 in boxed_slice_1.value {
@@ -178,7 +178,7 @@ extension crate {
             }
             let operand: Swift.Optional<RydshiftMirror.Elements<Swift.Int32>> = .`some`(RydshiftMirror.Elements([(6 as Swift.Int32), (7 as Swift.Int32)], .positional))
             let called_closure_5: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_14: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(value_14, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/loop_sources.rs", line: (52 as Swift.UInt32), column: (88 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(value_14, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_sources.rs", line: (52 as Swift.UInt32), column: (88 as Swift.UInt32)))
             }
             let boxed: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.Int32>> = RydshiftMirror.Box<RydshiftMirror.Iter<Swift.Int32>>(RydshiftMirror.Box<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>>(operand!.map(called_closure_5)).value)
             var live_boxed: Swift.Bool = true

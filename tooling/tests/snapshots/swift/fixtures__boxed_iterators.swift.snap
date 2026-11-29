@@ -43,7 +43,7 @@ extension crate {
                 if this._0 == (0 as Swift.UInt32) {
                     return Swift.Optional<Swift.UInt32>.none
                 }
-                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/boxed_iterators.rs", line: (15 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/boxed_iterators.rs", line: (15 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return Swift.Optional<Swift.UInt32>.`some`(this._0)
             }
 
@@ -152,7 +152,7 @@ extension crate {
                 if this._0 == (0 as Swift.UInt32) {
                     return Swift.Optional<Swift.UInt32>.none
                 }
-                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/boxed_iterators.rs", line: (45 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                this._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(this._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/boxed_iterators.rs", line: (45 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return Swift.Optional<Swift.UInt32>.`some`((0 as Swift.UInt32))
             }
         }
@@ -226,7 +226,7 @@ extension crate {
             let called_closure_8: (crate.boxed_iterators.Countdown) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.boxed_iterators.Countdown) throws(RydshiftMirror.Panic) -> () in
             }
             let called_closure_9: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (sum: Swift.UInt32, value_8: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.add(sum, value_8, at: RydshiftMirror.Location(file: "fixtures/src/boxed_iterators.rs", line: (68 as Swift.UInt32), column: (44 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.add(sum, value_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/boxed_iterators.rs", line: (68 as Swift.UInt32), column: (44 as Swift.UInt32)))
             }
             let total: Swift.UInt32 = try RydshiftMirror.Boxed(RydshiftMirror.SteppedBack<crate.boxed_iterators.impl1>(boxed.value, called_closure_8)).fold((0 as Swift.UInt32), called_closure_9)
             do {

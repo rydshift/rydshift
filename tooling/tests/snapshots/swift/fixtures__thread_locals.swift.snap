@@ -80,7 +80,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_6)
             }
             let called_closure_4: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_8: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(value_8, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (34 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(value_8, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (34 as Swift.UInt32), column: (28 as Swift.UInt32)))
             }
             try crate.thread_locals.COUNTER.update(called_closure_4)
             do {
@@ -117,7 +117,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_13)
             }
             let called_closure_8: (RydshiftMirror.Cell<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (counter: RydshiftMirror.Cell<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.add(counter.get(), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (39 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.add(counter.get(), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (39 as Swift.UInt32), column: (36 as Swift.UInt32)))
             }
             let tried: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.AccessError> = try crate.thread_locals.COUNTER.tryWith(called_closure_8)
             do {
@@ -132,8 +132,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_15)
             }
             let called_closure_10: (RydshiftMirror.Cell<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (counter_1: RydshiftMirror.Cell<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                counter_1.set(try RydshiftMirror.Integer<Swift.UInt32>.add(counter_1.get(), (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (42 as Swift.UInt32), column: (21 as Swift.UInt32))))
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(counter_1.get(), (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (43 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                counter_1.set(try RydshiftMirror.Integer<Swift.UInt32>.add(counter_1.get(), (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (42 as Swift.UInt32), column: (21 as Swift.UInt32))))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(counter_1.get(), (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (43 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
             let doubled: Swift.UInt32 = try crate.thread_locals.COUNTER.with(called_closure_10)
             do {
@@ -163,8 +163,8 @@ extension crate {
                 let value_22: RydshiftMirror.LocalKey<RydshiftMirror.Cell<Swift.UInt32>> = crate.thread_locals.DEPTH
                 let counter_3: RydshiftMirror.Cell<Swift.UInt32> = counter_2
                 let value_21 = { (depth: RydshiftMirror.Cell<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                    depth.set(try RydshiftMirror.Integer<Swift.UInt32>.add(depth.get(), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (53 as Swift.UInt32), column: (23 as Swift.UInt32))))
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(counter_3.get(), depth.get(), at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (54 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    depth.set(try RydshiftMirror.Integer<Swift.UInt32>.add(depth.get(), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (53 as Swift.UInt32), column: (23 as Swift.UInt32))))
+                    return try RydshiftMirror.Integer<Swift.UInt32>.add(counter_3.get(), depth.get(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (54 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return try value_22.with(value_21)
             }
@@ -209,7 +209,7 @@ extension crate {
                 let called_closure_19: (RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> Swift.UInt = { (names_2: RydshiftMirror.RefCell<RydshiftMirror.Vec<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     var temporary: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.UInt32>>> = nil
                     do throws(RydshiftMirror.Panic) {
-                        temporary = .`some`(try names_2.borrow(at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (63 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                        temporary = .`some`(try names_2.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (63 as Swift.UInt32), column: (34 as Swift.UInt32))))
                         let result: Swift.UInt = temporary!.value.len
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
@@ -278,7 +278,7 @@ extension crate {
             try crate.thread_locals.NAMES.withBorrow(called_closure_23)
             let called_closure_24: (RydshiftMirror.MutRef<Swift.UInt64>) throws(RydshiftMirror.Panic) -> () = { (total: RydshiftMirror.MutRef<Swift.UInt64>) throws(RydshiftMirror.Panic) -> () in
                 let value_37 = total
-                value_37.value = try RydshiftMirror.Integer<Swift.UInt64>.add(value_37.value, (5 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/thread_locals.rs", line: (70 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                value_37.value = try RydshiftMirror.Integer<Swift.UInt64>.add(value_37.value, (5 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/thread_locals.rs", line: (70 as Swift.UInt32), column: (35 as Swift.UInt32)))
                 return
             }
             try crate.thread_locals.TOTAL.withBorrowMut(called_closure_24)

@@ -5,9 +5,9 @@ import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ErasedIteratorRecord, Ref, ArrayIter } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite0 = Location.at("fixtures/src/object_drop_steps.rs", 53, 11);
-const panicSite1 = Location.at("fixtures/src/object_drop_steps.rs", 53, 5);
-const panicSite2 = Location.at("fixtures/src/object_drop_steps.rs", 55, 27);
+const panicSite0 = Location.at("tooling/fixtures/src/object_drop_steps.rs", 53, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/object_drop_steps.rs", 53, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/object_drop_steps.rs", 55, 27);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

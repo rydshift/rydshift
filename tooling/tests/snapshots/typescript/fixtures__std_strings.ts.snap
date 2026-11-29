@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Island, Cmp, Option, Range, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Iter, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_strings.rs", 3, 10);
-const panicSite1 = Location.at("fixtures/src/std_strings.rs", 5, 44);
-const panicSite2 = Location.at("fixtures/src/std_strings.rs", 8, 21);
-const panicSite3 = Location.at("fixtures/src/std_strings.rs", 11, 34);
+const panicSite0 = Location.at("tooling/fixtures/src/std_strings.rs", 3, 10);
+const panicSite1 = Location.at("tooling/fixtures/src/std_strings.rs", 5, 44);
+const panicSite2 = Location.at("tooling/fixtures/src/std_strings.rs", 8, 21);
+const panicSite3 = Location.at("tooling/fixtures/src/std_strings.rs", 11, 34);
 export function main(): undefined {
 	let text: RustString = RustString.from("héllo wörld");
 	const string_: Ref<RustString> = ref(() => {

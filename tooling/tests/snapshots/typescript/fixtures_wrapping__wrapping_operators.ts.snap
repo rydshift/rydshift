@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures_wrapping.std-locations.ts";
 import { I8, I16, I32, I64, I128, U8, U16, U64, U128, Usize, Fmt, print, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 4, 5);
-const panicSite1 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 8, 5);
-const panicSite2 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 12, 5);
-const panicSite3 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 16, 5);
-const panicSite4 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 42, 20);
-const panicSite5 = Location.at("fixtures/wrapping/src/wrapping_operators.rs", 46, 20);
+const panicSite0 = Location.at("tooling/fixtures/wrapping/src/wrapping_operators.rs", 4, 5);
+const panicSite1 = Location.at("tooling/fixtures/wrapping/src/wrapping_operators.rs", 8, 5);
+const panicSite2 = Location.at("tooling/fixtures/wrapping/src/wrapping_operators.rs", 12, 5);
+const panicSite3 = Location.at("tooling/fixtures/wrapping/src/wrapping_operators.rs", 16, 5);
+const panicSite4 = Location.at("tooling/fixtures/wrapping/src/wrapping_operators.rs", 42, 20);
+const panicSite5 = Location.at("tooling/fixtures/wrapping/src/wrapping_operators.rs", 46, 20);
 function add<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: Location) => T;
 } & {

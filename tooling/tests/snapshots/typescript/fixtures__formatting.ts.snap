@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, F64, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, Never, FmtError, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/formatting.rs", 28, 5);
-const panicSite1 = Location.at("fixtures/src/formatting.rs", 59, 34);
-const panicSite2 = Location.at("fixtures/src/formatting.rs", 60, 38);
-const panicSite3 = Location.at("fixtures/src/formatting.rs", 62, 39);
-const panicSite4 = Location.at("fixtures/src/formatting.rs", 84, 64);
+const panicSite0 = Location.at("tooling/fixtures/src/formatting.rs", 28, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/formatting.rs", 59, 34);
+const panicSite2 = Location.at("tooling/fixtures/src/formatting.rs", 60, 38);
+const panicSite3 = Location.at("tooling/fixtures/src/formatting.rs", 62, 39);
+const panicSite4 = Location.at("tooling/fixtures/src/formatting.rs", 84, 64);
 export type Person = {
 	name: RustString;
 	age: number;

@@ -4,16 +4,16 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I32, U8, U16, U128, Str, RustString, Fmt, Formatter, print, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, ParseIntError, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/try_operator.rs", 20, 8);
-const panicSite1 = Location.at("fixtures/src/try_operator.rs", 25, 8);
-const panicSite2 = Location.at("fixtures/src/try_operator.rs", 33, 9);
-const panicSite3 = Location.at("fixtures/src/try_operator.rs", 51, 8);
-const panicSite4 = Location.at("fixtures/src/try_operator.rs", 55, 10);
-const panicSite5 = Location.at("fixtures/src/try_operator.rs", 61, 9);
-const panicSite6 = Location.at("fixtures/src/try_operator.rs", 69, 9);
-const panicSite7 = Location.at("fixtures/src/try_operator.rs", 101, 8);
-const panicSite8 = Location.at("fixtures/src/try_operator.rs", 107, 9);
-const panicSite9 = Location.at("fixtures/src/try_operator.rs", 105, 8);
+const panicSite0 = Location.at("tooling/fixtures/src/try_operator.rs", 20, 8);
+const panicSite1 = Location.at("tooling/fixtures/src/try_operator.rs", 25, 8);
+const panicSite2 = Location.at("tooling/fixtures/src/try_operator.rs", 33, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/try_operator.rs", 51, 8);
+const panicSite4 = Location.at("tooling/fixtures/src/try_operator.rs", 55, 10);
+const panicSite5 = Location.at("tooling/fixtures/src/try_operator.rs", 61, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/try_operator.rs", 69, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/try_operator.rs", 101, 8);
+const panicSite8 = Location.at("tooling/fixtures/src/try_operator.rs", 107, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/try_operator.rs", 105, 8);
 export type MyError = "Parse" | "Negative";
 export function fmt(self: MyError, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;

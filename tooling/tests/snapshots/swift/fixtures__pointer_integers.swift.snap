@@ -25,7 +25,7 @@ extension crate {
 
         public static func indexed(_ values: Swift.ArraySlice<Swift.UInt8>, _ index: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             let value = values
-            return try RydshiftMirror.Slices<Swift.UInt8>.element(value, index, at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (15 as Swift.UInt32), column: (6 as Swift.UInt32)))
+            return try RydshiftMirror.Slices<Swift.UInt8>.element(value, index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (15 as Swift.UInt32), column: (6 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -63,10 +63,10 @@ extension crate {
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_4)
             }
-            let safe: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (53 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (23 as Swift.UInt32), column: (16 as Swift.UInt32)))
+            let safe: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (53 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (23 as Swift.UInt32), column: (16 as Swift.UInt32)))
             do {
                 var value_8: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt>.add(safe, (17 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (24 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args_4: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt>.add(safe, (17 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (24 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_9: Swift.UInt = args_4._0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_9, formatter_4)
@@ -156,8 +156,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_20)
             }
             do {
-                let value_24 = try RydshiftMirror.Integer<Swift.UInt>.sub(safe, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (40 as Swift.UInt32), column: (18 as Swift.UInt32)))
-                let value_25 = try RydshiftMirror.Integer<Swift.UInt>.add(safe, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (40 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                let value_24 = try RydshiftMirror.Integer<Swift.UInt>.sub(safe, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (40 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                let value_25 = try RydshiftMirror.Integer<Swift.UInt>.add(safe, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (40 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 var next: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value_24, value_25)
                 block_7: while let value_26: Swift.UInt = next {
                     next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(value_26, value_25)
@@ -176,7 +176,7 @@ extension crate {
             }
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
             let text_1: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("exact"))
-            try text_1.truncate(try RydshiftMirror.Integer<Swift.UInt>.add(safe, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (45 as Swift.UInt32), column: (19 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (45 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            try text_1.truncate(try RydshiftMirror.Integer<Swift.UInt>.add(safe, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (45 as Swift.UInt32), column: (19 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (45 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 var value_29: RydshiftMirror.Arguments
                 let args_14: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(text_1)
@@ -188,7 +188,7 @@ extension crate {
                 value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                 try RydshiftMirror.Io.print(value_29)
             }
-            let atomic: RydshiftMirror.RustAtomic<Swift.UInt> = RydshiftMirror.RustAtomic<Swift.UInt>(try RydshiftMirror.Integer<Swift.UInt>.add(safe, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (47 as Swift.UInt32), column: (35 as Swift.UInt32))))
+            let atomic: RydshiftMirror.RustAtomic<Swift.UInt> = RydshiftMirror.RustAtomic<Swift.UInt>(try RydshiftMirror.Integer<Swift.UInt>.add(safe, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (47 as Swift.UInt32), column: (35 as Swift.UInt32))))
             do {
                 var value_31: RydshiftMirror.Arguments
                 let args_16: (Swift.UInt, Swift.UInt) = (atomic.fetchAdd((2 as Swift.UInt), RydshiftMirror.AtomicOrdering.Relaxed), try atomic.load(RydshiftMirror.AtomicOrdering.Relaxed))
@@ -211,7 +211,7 @@ extension crate {
         public static func panic_case_index_past_number() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.pointer_integers.indexed([(7 as Swift.UInt8)][...], try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (53 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (56 as Swift.UInt32), column: (34 as Swift.UInt32))), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/pointer_integers.rs", line: (56 as Swift.UInt32), column: (34 as Swift.UInt32)))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.pointer_integers.indexed([(7 as Swift.UInt8)][...], try RydshiftMirror.Integer<Swift.UInt>.add(try RydshiftMirror.Integer<Swift.UInt>.shl((1 as Swift.UInt), (53 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (56 as Swift.UInt32), column: (34 as Swift.UInt32))), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pointer_integers.rs", line: (56 as Swift.UInt32), column: (34 as Swift.UInt32)))))
                 let value_1: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)

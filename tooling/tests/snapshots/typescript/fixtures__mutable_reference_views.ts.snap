@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/mutable_reference_views.rs", 10, 5);
-const panicSite1 = Location.at("fixtures/src/mutable_reference_views.rs", 15, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/mutable_reference_views.rs", 10, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/mutable_reference_views.rs", 15, 5);
 export function main(): undefined {
 	let values: number[] = Vec.made([
 		1,

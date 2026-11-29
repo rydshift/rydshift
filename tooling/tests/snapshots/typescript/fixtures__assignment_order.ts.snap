@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Cell, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/assignment_order.rs", 7, 13);
-const panicSite1 = Location.at("fixtures/src/assignment_order.rs", 15, 5);
-const panicSite2 = Location.at("fixtures/src/assignment_order.rs", 17, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/assignment_order.rs", 7, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/assignment_order.rs", 15, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/assignment_order.rs", 17, 5);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite3 = Location.at("fixtures/src/assignment_order.rs", 20, 9);
-const panicSite4 = Location.at("fixtures/src/assignment_order.rs", 20, 31);
+const panicSite3 = Location.at("tooling/fixtures/src/assignment_order.rs", 20, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/assignment_order.rs", 20, 31);
 function step(log: Cell<number>, name: string, value: number | bigint): number | bigint {
 	Cell.set(log, U32.add(U32.mul(Cell.get(log), 10, panicSite0), U32.cast(value, "usize"), panicSite0));
 	let v!: Arguments;

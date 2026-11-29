@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_edition2021.std-locations.ts";
-import { Usize, IntegerCrossing, Str, Fmt, print, Cmp, some, panicLiteral, unwinding, Option } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, Fmt, print, some, panicLiteral, unwinding, Option } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -172,7 +172,7 @@ export function main(): undefined {
 			const t2: Noisy = make("scrutinee");
 			tmp2 = t2;
 			let patternValue: Option<number | bigint> = Option.filter(some(Noisy.len(t2)), (length2: number | bigint): boolean => {
-				return Cmp.gt(Usize.PartialOrd, length2, 100);
+				return length2 > 100;
 			});
 			if (true && patternValue !== null && (length = patternValue, true)) {
 				let v5!: Arguments;

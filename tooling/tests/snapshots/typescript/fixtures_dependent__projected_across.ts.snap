@@ -3,14 +3,17 @@ source: tooling/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { U8, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts } from "@rydshift/mirror";
-import type { Arguments, Argument, SortLayout, ArrayIter, TextIter } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout, ArrayIter, TextIter, Location } from "@rydshift/mirror";
 import { Peeking, impl2, next } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 function dropGlue1<
 	I,
 	Associated0
 >(value: [Associated0, boolean], drop0?: (value: Associated0) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue0<
@@ -26,8 +29,11 @@ function dropGlue4<
 	Associated0
 >(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		if (drop0 !== void 0) {
-			drop0(unwrapSome(value) as Associated0);
+		{
+			const dropped3 = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped3);
+			}
 		}
 	}
 }
@@ -45,8 +51,11 @@ function dropGlue2<
 >(value: Peeking<I, Associated0>, drop0?: (value: I) => void, drop1?: (value: Associated0) => void): void {
 	let failure!: unknown;
 	try {
-		if (drop0 !== void 0) {
-			drop0(value.inner);
+		{
+			const dropped2 = value.inner;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
 		}
 	} catch (error) {
 		failure = continued(failure, error);
@@ -62,26 +71,26 @@ function dropGlue2<
 }
 function withMore<
 	I,
-	Associated0
+	Associated0 = unknown
 >(items: I, dictionary1: {
-	readonly next: (iterator: I) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I) => number | bigint) | undefined;
-	readonly last?: ((iterator: I) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown): boolean;
-	"all"?(iterator: I, value: unknown): boolean;
-	"find"?(iterator: I, value: unknown): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown): Option<Associated0>;
-	"position"?(iterator: I, value: unknown): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown): undefined;
-	"reduce"?(iterator: I, value: unknown): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void): [Associated0, boolean][] {
@@ -301,7 +310,7 @@ export function main(): undefined {
 		}
 	});
 	const args5: [string[]] = [Iter.collectVec(Iter.fromRecordHybrid(peeking, { next: (iterator: Peeking<ArrayIter<string>, string>) => {
-		return record.next(iterator);
+		return Iter.own(record.next)(iterator);
 	} }), void 0, {
 		size: 24,
 		align: 8,

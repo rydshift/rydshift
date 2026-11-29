@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, F64, Str, RustString, Fmt, print, Vec, some, ok, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/comprehensive_snake_case.rs", 47, 13);
-const panicSite1 = Location.at("fixtures/src/comprehensive_snake_case.rs", 100, 82);
+const panicSite0 = Location.at("tooling/fixtures/src/comprehensive_snake_case.rs", 47, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/comprehensive_snake_case.rs", 100, 82);
 export function calculateTotalPrice(basePrice: number, taxRate: number): number {
 	return basePrice + basePrice * taxRate;
 }

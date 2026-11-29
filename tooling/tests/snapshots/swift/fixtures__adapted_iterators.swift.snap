@@ -32,7 +32,7 @@ extension crate {
                 if this._0 == (0 as Swift.UInt8) {
                     return Swift.Optional<Swift.UInt8>.none
                 } else {
-                    this._0 = try RydshiftMirror.Integer<Swift.UInt8>.sub(this._0, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/adapted_iterators.rs", line: (22 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    this._0 = try RydshiftMirror.Integer<Swift.UInt8>.sub(this._0, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/adapted_iterators.rs", line: (22 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     return Swift.Optional<Swift.UInt8>.`some`(this._0)
                 }
             }
@@ -53,7 +53,7 @@ extension crate {
 
             public static func nextBack(_ this: inout crate.adapted_iterators.Countdown) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> {
                 let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                    return try RydshiftMirror.Integer<Swift.UInt8>.add(value, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/adapted_iterators.rs", line: (34 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt8>.add(value, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/adapted_iterators.rs", line: (34 as Swift.UInt32), column: (33 as Swift.UInt32)))
                 }
                 return try (try crate.adapted_iterators.impl0.next(&this)).map(called_closure_0)
             }
@@ -119,7 +119,7 @@ extension crate {
         }
 
         public static func polled<F, Witness1: RydshiftMirror.FutureWitness, DropF: RydshiftMirror.DropGlue, DropOutput1: RydshiftMirror.DropGlue>(_ future: RydshiftMirror.MutRef<F>, _ witness1: Witness1.Type, _ dropF: DropF.Type, _ dropOutput1: DropOutput1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Poll<Witness1.Output> where Witness1.Value == F, DropF.Value == F, DropOutput1.Value == Witness1.Output {
-            return try Witness1.pollInPlace(&future.value, RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop), at: RydshiftMirror.Location(file: "fixtures/src/adapted_iterators.rs", line: (49 as Swift.UInt32), column: (12 as Swift.UInt32)))
+            return try Witness1.pollInPlace(&future.value, RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop), at: RydshiftMirror.Location(file: "tooling/fixtures/src/adapted_iterators.rs", line: (49 as Swift.UInt32), column: (12 as Swift.UInt32)))
         }
 
         public static func boxed(_ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<RydshiftMirror.Future<Swift.UInt8>> {
@@ -376,9 +376,9 @@ extension crate {
                     do {
                         var value_48: RydshiftMirror.Arguments
                         let value_49 = bounds
-                        let value_51: Swift.ArraySlice<Swift.UInt8> = try RydshiftMirror.Slices<Swift.UInt8>.bounded(values_1.elements[...], value_49.0, value_49.1, at: RydshiftMirror.Location(file: "fixtures/src/adapted_iterators.rs", line: (132 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                        let value_51: Swift.ArraySlice<Swift.UInt8> = try RydshiftMirror.Slices<Swift.UInt8>.bounded(values_1.elements[...], value_49.0, value_49.1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/adapted_iterators.rs", line: (132 as Swift.UInt32), column: (16 as Swift.UInt32)))
                         let value_50 = text_bounds
-                        let value_53: RydshiftMirror.Str = try RydshiftMirror.Str("hello").bounded(value_50.0, value_50.1, at: RydshiftMirror.Location(file: "fixtures/src/adapted_iterators.rs", line: (133 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                        let value_53: RydshiftMirror.Str = try RydshiftMirror.Str("hello").bounded(value_50.0, value_50.1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/adapted_iterators.rs", line: (133 as Swift.UInt32), column: (17 as Swift.UInt32)))
                         let value_52 = bounds
                         let args_10: (Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Str, Swift.Optional<Swift.ArraySlice<Swift.UInt8>>) = (value_51, value_53, RydshiftMirror.Slices<Swift.UInt8>.getBounded(values_1.elements[...], value_52.0, value_52.1))
                         let value_54: Swift.ArraySlice<Swift.UInt8> = args_10.0
@@ -533,7 +533,7 @@ extension crate {
 
             private func resume_0() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.UInt8> {
                 _ = try self.resumed!.polled()
-                return RydshiftMirror.StepEnd<Swift.UInt8>.ready(try RydshiftMirror.Integer<Swift.UInt8>.add(self.value_2!, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/adapted_iterators.rs", line: (53 as Swift.UInt32), column: (27 as Swift.UInt32))))
+                return RydshiftMirror.StepEnd<Swift.UInt8>.ready(try RydshiftMirror.Integer<Swift.UInt8>.add(self.value_2!, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/adapted_iterators.rs", line: (53 as Swift.UInt32), column: (27 as Swift.UInt32))))
             }
 
             private func drop_owned() throws(RydshiftMirror.Panic) -> () {

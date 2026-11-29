@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, panicLiteral, Option, Result, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/issue_patterns.rs", 26, 9);
-const panicSite1 = Location.at("fixtures/src/issue_patterns.rs", 34, 34);
-const panicSite2 = Location.at("fixtures/src/issue_patterns.rs", 35, 47);
-const panicSite3 = Location.at("fixtures/src/issue_patterns.rs", 77, 61);
-const panicSite4 = Location.at("fixtures/src/issue_patterns.rs", 80, 58);
-const panicSite5 = Location.at("fixtures/src/issue_patterns.rs", 84, 35);
-const panicSite6 = Location.at("fixtures/src/issue_patterns.rs", 88, 19);
-const panicSite7 = Location.at("fixtures/src/issue_patterns.rs", 115, 18);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_patterns.rs", 26, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/issue_patterns.rs", 34, 34);
+const panicSite2 = Location.at("tooling/fixtures/src/issue_patterns.rs", 35, 47);
+const panicSite3 = Location.at("tooling/fixtures/src/issue_patterns.rs", 77, 61);
+const panicSite4 = Location.at("tooling/fixtures/src/issue_patterns.rs", 80, 58);
+const panicSite5 = Location.at("tooling/fixtures/src/issue_patterns.rs", 84, 35);
+const panicSite6 = Location.at("tooling/fixtures/src/issue_patterns.rs", 88, 19);
+const panicSite7 = Location.at("tooling/fixtures/src/issue_patterns.rs", 115, 18);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 type Shape = {
 	readonly tag: "Circle";

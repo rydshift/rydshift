@@ -4,19 +4,19 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, Mem, some, unwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/function_pointer_containers.rs", 7, 5);
-const panicSite1 = Location.at("fixtures/src/function_pointer_containers.rs", 11, 5);
-const panicSite2 = Location.at("fixtures/src/function_pointer_containers.rs", 15, 5);
-const panicSite3 = Location.at("fixtures/src/function_pointer_containers.rs", 27, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 7, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 11, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 15, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 27, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite4 = Location.at("fixtures/src/function_pointer_containers.rs", 44, 13);
-const panicSite5 = Location.at("fixtures/src/function_pointer_containers.rs", 44, 24);
-const panicSite6 = Location.at("fixtures/src/function_pointer_containers.rs", 45, 13);
-const panicSite7 = Location.at("fixtures/src/function_pointer_containers.rs", 45, 24);
-const panicSite8 = Location.at("fixtures/src/function_pointer_containers.rs", 46, 34);
-const panicSite9 = Location.at("fixtures/src/function_pointer_containers.rs", 46, 43);
-const panicSite10 = Location.at("fixtures/src/function_pointer_containers.rs", 47, 13);
-const panicSite11 = Location.at("fixtures/src/function_pointer_containers.rs", 51, 55);
+const panicSite4 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 44, 13);
+const panicSite5 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 44, 24);
+const panicSite6 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 45, 13);
+const panicSite7 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 45, 24);
+const panicSite8 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 46, 34);
+const panicSite9 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 46, 43);
+const panicSite10 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 47, 13);
+const panicSite11 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 51, 55);
 function doubled(value: number): number {
 	return I32.mul(value, 2, panicSite0);
 }

@@ -152,7 +152,7 @@ extension crate {
             let points: RydshiftMirror.Vec<crate.generic_copy.Point> = try crate.generic_copy.fill(crate.generic_copy.Point(x: (0 as Swift.Int32), y: (0 as Swift.Int32)), (3 as Swift.UInt), crate.generic_copy.impl3.self, crate.generic_copy.impl2.self, RydshiftMirror.TableItems.Of<crate.generic_copy._Layout0>.self)
             do {
                 let value_5 = points
-                let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/generic_copy.rs", line: (49 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_copy.rs", line: (49 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_2: () -> crate.generic_copy.Point = { () -> crate.generic_copy.Point in
                     return value_5.elements[value_6]
                 }
@@ -340,7 +340,7 @@ extension crate {
             var first: Swift.Array<crate.generic_copy.Point> = value_37.0
             let second: Swift.Array<crate.generic_copy.Point> = value_37.1
             do {
-                let value_38 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), first.count, at: RydshiftMirror.Location(file: "fixtures/src/generic_copy.rs", line: (84 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_38 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), first.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_copy.rs", line: (84 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 first[value_38].x = (50 as Swift.Int32)
             }
             do {
@@ -542,7 +542,7 @@ extension crate {
                             }
                             let __self_0: crate.generic_copy.Point = value_1.0._Dot_0
                             let __arg1_0: crate.generic_copy.Point = value_1.1._Dot_0
-                            value = try RydshiftMirror.Referred<crate.generic_copy.Point, RydshiftMirror.SharedReference>.PartialEq<crate.generic_copy.impl5>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "fixtures/src/generic_copy.rs", line: (88 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                            value = try RydshiftMirror.Referred<crate.generic_copy.Point, RydshiftMirror.SharedReference>.PartialEq<crate.generic_copy.impl5>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_copy.rs", line: (88 as Swift.UInt32), column: (30 as Swift.UInt32)))
                             break block
                         }
                         block_2: do {
@@ -553,9 +553,9 @@ extension crate {
                             let __self_1: crate.generic_copy.Point = value_1.0._Segment_to
                             let __arg1_0_1: crate.generic_copy.Point = value_1.1._Segment_from
                             let __arg1_1: crate.generic_copy.Point = value_1.1._Segment_to
-                            var decided: Swift.Bool = try RydshiftMirror.Referred<crate.generic_copy.Point, RydshiftMirror.SharedReference>.PartialEq<crate.generic_copy.impl5>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/generic_copy.rs", line: (88 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                            var decided: Swift.Bool = try RydshiftMirror.Referred<crate.generic_copy.Point, RydshiftMirror.SharedReference>.PartialEq<crate.generic_copy.impl5>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_copy.rs", line: (88 as Swift.UInt32), column: (30 as Swift.UInt32)))
                             if decided {
-                                decided = try RydshiftMirror.Referred<crate.generic_copy.Point, RydshiftMirror.SharedReference>.PartialEq<crate.generic_copy.impl5>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "fixtures/src/generic_copy.rs", line: (88 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                                decided = try RydshiftMirror.Referred<crate.generic_copy.Point, RydshiftMirror.SharedReference>.PartialEq<crate.generic_copy.impl5>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_copy.rs", line: (88 as Swift.UInt32), column: (30 as Swift.UInt32)))
                             }
                             value = decided
                             break block
@@ -603,7 +603,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13801203887697671820, high: 17922271904031645303)
+                return RydshiftMirror.TypeId(low: 12466246263458103784, high: 1189322244409748082)
             }
         }
     }

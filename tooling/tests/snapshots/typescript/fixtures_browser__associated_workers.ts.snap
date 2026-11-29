@@ -1,0 +1,320 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_browser.std-locations.ts";
+import { U8, U16, Str, Island, Vec, ok, err, Discriminant, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { DynBound, Result, TypeLambda, Applied, MessageCodec, Host, SpawnedWorker, WorkerScope, SortLayout } from "@rydshift/mirror";
+import { impl0 as impl0_2 } from "./deps/rydshift-0.1.0-[crate]/web.ts";
+import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
+const panicSite0 = Location.at("tooling/fixtures/browser/src/associated_workers.rs", 53, 14);
+const panicSite1 = Location.at("tooling/fixtures/browser/src/associated_workers.rs", 53, 34);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+const panicSite2 = Location.at("tooling/fixtures/browser/src/associated_workers.rs", 54, 14);
+const panicSite3 = Location.at("tooling/fixtures/browser/src/associated_workers.rs", 54, 36);
+export function run<Message>(scope: WorkerScope<Message, number>, drop0?: (value: Message) => void): undefined {
+	return;
+}
+export type Starter<Message> = {
+	0: undefined;
+};
+export function start<Message>(self: Starter<Message>, scope: Host.Global, layout0: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Message) => void): Result<undefined, Error_> {
+	const try_: Result<SpawnedWorker<Message, number>, unknown> = Browser.attempt(() => {
+		return Browser.spawnWorker(Browser.chosenWorkerEntry((scope2: WorkerScope<Message, number>) => {
+			return ((Island.instanceValue("[crate]:766:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+				return (argument0: WorkerScope<Message, number>): undefined => {
+					return run<Message>(argument0, drop0);
+				};
+			}) as unknown) as {
+				"call"(arg0: WorkerScope<Message, number>, caller0?: Location, traitCaller?: Location): undefined;
+			}["call"])(scope2);
+		}, Browser.instanceKey([Layouts.identityOf(layout0)], []), [[Browser.instanceKey(["[identity]"], []), () => {
+			return new Worker(new URL("./associated_workers.worker.made766.0.ts", import.meta.url), { type: "module" });
+		}], [Browser.instanceKey(["[identity]"], []), () => {
+			return new Worker(new URL("./associated_workers.worker.made766.1.ts", import.meta.url), { type: "module" });
+		}]]), codec0.wire, Island.u8);
+	});
+	if (!try_.ok) {
+		return err(impl0_2.from(try_.error));
+	}
+	try_.value;
+	return ok(void 0);
+}
+export type Starters = {};
+export function starter<Message>(self: Starters, drop0?: (value: Message) => void): Starter<Message> {
+	return { 0: void 0 } satisfies Starter<Message>;
+}
+function started<
+	Starts,
+	Associated0 extends TypeLambda = TypeLambda
+>(starting: Starts, scope: Host.Global, dictionary1: {
+	"starter"<Message>(arg0: Starts, required0: SortLayout, caller0?: Location, drop1?: (value: Message) => void): Applied<Associated0, [Message]>;
+	readonly start_0: <Message>(required0: SortLayout, requiredCodec0: MessageCodec<Message>) => DynBound<Applied<Associated0, [Message]>, {
+		"start"(arg0: Applied<Associated0, [Message]>, arg1: Host.Global, caller0?: Location): Result<undefined, Error_>;
+	}, {
+		"start"(arg0: Applied<Associated0, [Message]>, arg1: Host.Global, caller0?: Location): Result<undefined, Error_>;
+	}>;
+}, drop0?: (value: Starts) => void): Result<undefined, Error_> {
+	const try_: Result<undefined, Error_> = dictionary1.start_0({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, Island.codecOf(Island.string, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, Str.Ord, Str.PartialOrd, void 0)).start(dictionary1.starter(starting, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, panicSite0), scope, panicSite1);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	return dictionary1.start_0({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u16>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, Island.codecOf(Island.ownedVec(Island.u16), Vec.Hash(U16.Hash), {
+		...Vec.PartialEq({
+			...U16.PartialEq,
+			isEq: true
+		}, Location.stdAt(stdSite0)),
+		isEq: true
+	}, Vec.Ord(U16.Ord), Vec.PartialOrd(U16.PartialOrd), void 0)).start(dictionary1.starter(starting, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::vec::Vec<u16>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, panicSite2), scope, panicSite3);
+}
+export type Same = {};
+export type Shaping<Shape> = {
+	0: undefined;
+};
+export function starter2<
+	Shape,
+	Message,
+	Associated0 extends TypeLambda = TypeLambda
+>(self: Shaping<Shape>, dictionary1: {}, drop0?: (value: Shape) => void, drop1?: (value: Message) => void): Starter<Applied<Associated0, [Message]>> {
+	return { 0: void 0 } satisfies Starter<Applied<Associated0, [Message]>>;
+}
+export function startEach(scope: Host.Global): Result<undefined, Error_> {
+	const try_: Result<undefined, Error_> = started<Starters, impl1_Start>({} satisfies Starters, scope, impl1);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	try_.value;
+	return started<Shaping<Same>, impl3_Start<Same, never>>({ 0: void 0 } satisfies Shaping<Same>, scope, impl3(impl2, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		name: "fixtures_browser::associated_workers::Same",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+}
+export function impl0<Message>(layout0: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Message) => void): {
+	"start"(arg0: Starter<Message>, arg1: Host.Global, caller0?: Location): Result<undefined, Error_>;
+} {
+	const record = { start: (arg0: Starter<Message>, arg1: Host.Global, caller0?: Location) => {
+		return start<Message>(arg0, arg1, layout0, codec0, drop0);
+	} };
+	return record;
+}
+export interface impl1_Start extends TypeLambda {
+	readonly target: Starter<this["arguments"][0]>;
+}
+export const impl1 = {
+	starter: <Message>(arg0: Starters, required0: SortLayout, caller0?: Location, drop0?: (value: Message) => void): Starter<Message> => {
+		return starter(arg0, drop0);
+	},
+	start_0: <Message>(required0: SortLayout, requiredCodec0: MessageCodec<Message>) => {
+		return impl0<Message>(required0, Island.codecOf(requiredCodec0.wire, requiredCodec0.hash, requiredCodec0.eq, requiredCodec0.ord, requiredCodec0.partialOrd, requiredCodec0.build));
+	}
+};
+export interface impl2_Out extends TypeLambda {
+	readonly target: this["arguments"][0];
+}
+export const impl2 = {};
+export interface impl3_Start<
+	Shape,
+	Associated0 extends TypeLambda = TypeLambda
+> extends TypeLambda {
+	readonly target: Starter<Applied<Associated0, [this["arguments"][0]]>>;
+}
+export function impl3<
+	Shape,
+	Associated0 extends TypeLambda = TypeLambda
+>(dictionary1: {}, layout0: SortLayout, drop0?: (value: Shape) => void): {
+	"starter"<
+		Message,
+		Associated1 extends TypeLambda = TypeLambda
+	>(arg0: Shaping<Shape>, required0: SortLayout, caller0?: Location, drop1?: (value: Message) => void): Starter<Applied<Associated0, [Message]>>;
+	readonly start_0: <Message>(required0: SortLayout, requiredCodec0: MessageCodec<Message>) => DynBound<Starter<Applied<Associated0, [Message]>>, {
+		"start"<Associated1 extends TypeLambda = TypeLambda>(arg0: Starter<Applied<Associated0, [Message]>>, arg1: Host.Global, caller0?: Location): Result<undefined, Error_>;
+	}, {
+		"start"<Associated1 extends TypeLambda = TypeLambda>(arg0: Starter<Applied<Associated0, [Message]>>, arg1: Host.Global, caller0?: Location): Result<undefined, Error_>;
+	}>;
+} {
+	const record2 = {
+		starter: <Message>(arg0: Shaping<Shape>, required0: SortLayout, caller0?: Location, drop1?: (value: Message) => void): Starter<Applied<Associated0, [Message]>> => {
+			return starter2(arg0, dictionary1, drop0, drop1);
+		},
+		start_0: <Message>(required0: SortLayout, requiredCodec0: MessageCodec<Message>) => {
+			return impl0<Applied<Associated0, [Message]>>(Layouts.tabled("[identity]", [layout0, required0]), Island.codecOf(Island.tabledCodec("[identity]", [layout0, required0]).wire, Island.tabledCodec("[identity]", [layout0, required0]).hash, Island.tabledCodec("[identity]", [layout0, required0]).eq, Island.tabledCodec("[identity]", [layout0, required0]).ord, Island.tabledCodec("[identity]", [layout0, required0]).partialOrd, Island.tabledCodec("[identity]", [layout0, required0]).build));
+		}
+	};
+	return record2;
+}
+(function<Message>(self: Starter<Message>, scope: Host.Global, layout0: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Message) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:766:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<Message, number>): undefined => {
+				return run<Message>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<Message, number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"],
+		(Island.instanceValue("[crate]:764:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<string, number>): undefined => {
+				return run<string>(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<string, number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"],
+		(Island.instanceValue("[crate]:765:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<number[], number>): undefined => {
+				return run<number[]>(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<number[], number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]
+	];
+})(void 0 as never, void 0 as never, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, Island.codecOf(Island.string, Str.Hash, {
+	...Str.PartialEq,
+	isEq: true
+}, Str.Ord, Str.PartialOrd, void 0));
+(function<Message>(self: Starter<Message>, scope: Host.Global, layout0: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Message) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:766:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<Message, number>): undefined => {
+				return run<Message>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<Message, number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"],
+		(Island.instanceValue("[crate]:764:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<string, number>): undefined => {
+				return run<string>(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<string, number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"],
+		(Island.instanceValue("[crate]:765:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<number[], number>): undefined => {
+				return run<number[]>(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<number[], number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]
+	];
+})(void 0 as never, void 0 as never, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	name: "alloc::vec::Vec<u16>",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, Island.codecOf(Island.ownedVec(Island.u16), Vec.Hash(U16.Hash), {
+	...Vec.PartialEq({
+		...U16.PartialEq,
+		isEq: true
+	}, Location.stdAt(stdSite0)),
+	isEq: true
+}, Vec.Ord(U16.Ord), Vec.PartialOrd(U16.PartialOrd), void 0));
+Island.registerMaker("values:[crate]:21", function<Message>(self: Starter<Message>, scope: Host.Global, layout0: SortLayout, codec0: MessageCodec<Message>, drop0?: (value: Message) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:766:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<Message, number>): undefined => {
+				return run<Message>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<Message, number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"],
+		(Island.instanceValue("[crate]:764:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<string, number>): undefined => {
+				return run<string>(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<string, number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"],
+		(Island.instanceValue("[crate]:765:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: WorkerScope<number[], number>): undefined => {
+				return run<number[]>(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: WorkerScope<number[], number>, caller0?: Location, traitCaller?: Location): undefined;
+		}["call"]
+	];
+} as never);

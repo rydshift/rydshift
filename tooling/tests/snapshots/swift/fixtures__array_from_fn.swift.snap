@@ -39,14 +39,14 @@ extension crate {
 
         public static func doubled<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt> where ConstN.Value == Swift.UInt {
             let called_closure_0: (Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt = { (index: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt in
-                return try RydshiftMirror.Integer<Swift.UInt>.mul(index, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/array_from_fn.rs", line: (16 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt>.mul(index, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/array_from_fn.rs", line: (16 as Swift.UInt32), column: (33 as Swift.UInt32)))
             }
             return try RydshiftMirror.Arrays<Swift.UInt>.fromFn(ConstN.value(), called_closure_0)
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: (Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt = { (index: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt in
-                return try RydshiftMirror.Integer<Swift.UInt>.mul(index, index, at: RydshiftMirror.Location(file: "fixtures/src/array_from_fn.rs", line: (20 as Swift.UInt32), column: (59 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt>.mul(index, index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/array_from_fn.rs", line: (20 as Swift.UInt32), column: (59 as Swift.UInt32)))
             }
             let squares: Swift.Array<Swift.UInt> = try RydshiftMirror.Arrays<Swift.UInt>.fromFn((5 as Swift.UInt), called_closure_0)
             do {
@@ -62,7 +62,7 @@ extension crate {
             }
             var calls: Swift.Int32 = (0 as Swift.Int32)
             let called_closure_2: (Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (index_1: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/array_from_fn.rs", line: (24 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/array_from_fn.rs", line: (24 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 var value_2: RydshiftMirror.RustString
                 var value_3: RydshiftMirror.Arguments
                 let args_2: (Swift.UInt, Swift.Int32) = (index_1, calls)
@@ -214,7 +214,7 @@ extension crate {
         public static func panic_case_drops_what_was_made() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: (Swift.UInt) throws(RydshiftMirror.Panic) -> crate.array_from_fn.Loud = { (index: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.array_from_fn.Loud in
                 if index == (2 as Swift.UInt) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the third")), at: RydshiftMirror.Location(file: "fixtures/src/array_from_fn.rs", line: (41 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the third")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/array_from_fn.rs", line: (41 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return crate.array_from_fn.Loud(index)
             }

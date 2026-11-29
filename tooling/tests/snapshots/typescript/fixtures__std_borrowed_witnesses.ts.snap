@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U64, Usize, IntegerCrossing, Bool, AtomicOrdering, Char, Str, RustString, Fmt, print, Vec, some, unwinding, Option, Tuple, RangeFrom, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, PeekMut, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, AtomicOrderingType, SortLayout, ArrayIter, UncountedIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 25, 24);
-const panicSite1 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 29, 24);
-const panicSite2 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 42, 11);
-const panicSite3 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 56, 42);
-const panicSite4 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 118, 5);
-const panicSite5 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 123, 34);
-const panicSite6 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 124, 38);
-const panicSite7 = Location.at("fixtures/src/std_borrowed_witnesses.rs", 139, 46);
+const panicSite0 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 25, 24);
+const panicSite1 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 29, 24);
+const panicSite2 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 42, 11);
+const panicSite3 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 56, 42);
+const panicSite4 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 118, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 123, 34);
+const panicSite6 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 124, 38);
+const panicSite7 = Location.at("tooling/fixtures/src/std_borrowed_witnesses.rs", 139, 46);
 function dropGlue0<
 	I,
 	Associated0

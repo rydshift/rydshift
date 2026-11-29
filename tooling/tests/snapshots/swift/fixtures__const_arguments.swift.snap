@@ -43,7 +43,7 @@ extension crate {
         }
 
         public static func forwarded<ConstN: RydshiftMirror.ConstValue>(_ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt16 where ConstN.Value == Swift.UInt8 {
-            return try RydshiftMirror.Integer<Swift.UInt16>.add(Swift.UInt16(try crate.const_arguments.byte(ConstN.self)), (1 as Swift.UInt16), at: RydshiftMirror.Location(file: "fixtures/src/const_arguments.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt16>.add(Swift.UInt16(try crate.const_arguments.byte(ConstN.self)), (1 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/const_arguments.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func assumed<ConstASSUMPTIONS: RydshiftMirror.ConstValue>(_ ASSUMPTIONS: ConstASSUMPTIONS.Type) throws(RydshiftMirror.Panic) -> (Swift.Bool, Swift.Bool, Swift.Bool, Swift.Bool) where ConstASSUMPTIONS.Value == (Swift.Bool, Swift.Bool, Swift.Bool, Swift.Bool) {
@@ -306,6 +306,6 @@ extension crate {
 
 extension crate.const_arguments.Scaled {
     public static func apply<ConstFACTOR: RydshiftMirror.ConstValue>(_ this: crate.const_arguments.Scaled, _ value: Swift.Int32, _ FACTOR: ConstFACTOR.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where ConstFACTOR.Value == Swift.Int8 {
-        return try RydshiftMirror.Integer<Swift.Int32>.mul(value, Swift.Int32(ConstFACTOR.value()), at: RydshiftMirror.Location(file: "fixtures/src/const_arguments.rs", line: (10 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        return try RydshiftMirror.Integer<Swift.Int32>.mul(value, Swift.Int32(ConstFACTOR.value()), at: RydshiftMirror.Location(file: "tooling/fixtures/src/const_arguments.rs", line: (10 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 }

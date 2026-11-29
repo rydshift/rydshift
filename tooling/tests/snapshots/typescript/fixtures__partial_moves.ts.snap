@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Bool, Str, Fmt, print, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Never, Location } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/partial_moves.rs", 165, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/partial_moves.rs", 165, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

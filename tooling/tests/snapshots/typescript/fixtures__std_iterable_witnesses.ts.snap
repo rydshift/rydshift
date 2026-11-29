@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, U64, Usize, IntegerCrossing, Str, Fmt, print, Vec, some, ok, unwinding, Option, Result, ref, deref, Duration, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, FmtError, RandomState, SortLayout, ArrayIter, RevIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_iterable_witnesses.rs", 22, 24);
-const panicSite1 = Location.at("fixtures/src/std_iterable_witnesses.rs", 35, 12);
+const panicSite0 = Location.at("tooling/fixtures/src/std_iterable_witnesses.rs", 22, 24);
+const panicSite1 = Location.at("tooling/fixtures/src/std_iterable_witnesses.rs", 35, 12);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

@@ -48,7 +48,7 @@ extension crate.issue_cross_module_impl {
             }
 
             public static func clone(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.shapes.Meter {
-                return crate.issue_cross_module_impl.shapes.Meter(reading: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(this.reading, at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (5 as Swift.UInt32), column: (21 as Swift.UInt32))), calls: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.calls, at: RydshiftMirror.Location(file: "fixtures/src/issue_cross_module_impl.rs", line: (5 as Swift.UInt32), column: (21 as Swift.UInt32))))
+                return crate.issue_cross_module_impl.shapes.Meter(reading: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(this.reading, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_cross_module_impl.rs", line: (5 as Swift.UInt32), column: (21 as Swift.UInt32))), calls: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.calls, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_cross_module_impl.rs", line: (5 as Swift.UInt32), column: (21 as Swift.UInt32))))
             }
         }
     }

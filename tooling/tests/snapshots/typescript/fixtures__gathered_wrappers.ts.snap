@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, Option, Unit, Range, Rc, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/gathered_wrappers.rs", 21, 56);
+const panicSite0 = Location.at("tooling/fixtures/src/gathered_wrappers.rs", 21, 56);
 function dropGlue0<A>(value: A[], drop0?: (value: A) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

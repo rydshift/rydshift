@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Str, Fmt, print, unwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/async_captures.rs", 17, 53);
+const panicSite0 = Location.at("tooling/fixtures/src/async_captures.rs", 17, 53);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

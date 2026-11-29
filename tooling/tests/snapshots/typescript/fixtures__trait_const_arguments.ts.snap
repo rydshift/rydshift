@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, U32, Usize, IntegerCrossing, RustString, Fmt, Closure, print, Vec, unwinding, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Formatter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_const_arguments.rs", 68, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/trait_const_arguments.rs", 68, 9);
 export function width<
 	Self,
 	Associated0 = unknown

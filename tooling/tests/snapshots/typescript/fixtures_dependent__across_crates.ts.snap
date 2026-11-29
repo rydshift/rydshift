@@ -10,8 +10,11 @@ import { impl0 as impl0_2, describe as describe2, describeAll, loudPair, baseGre
 import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 import type { Named } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
 function dropGlue0<T>(value: [T, string], drop0?: (value: T) => void): void {
-	if (drop0 !== void 0) {
-		drop0(value[0]);
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
 	}
 }
 function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
@@ -34,10 +37,7 @@ export function fmt(self: Shown, f: Formatter): Result<undefined, FmtError> {
 	return Fmt.debugTupleFieldsFinish(f, "Shown", [self[0]], [U8.Debug]);
 }
 export function eq(self: Shown, other: Shown): boolean {
-	return {
-		...U8.PartialEq,
-		isEq: true
-	}.eq(self[0], other[0]);
+	return self[0] === other[0];
 }
 export function assertFieldsAreEq(self: Shown): undefined {
 	return;

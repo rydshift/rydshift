@@ -4,19 +4,19 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Bool, Str, Fmt, print, some, panicLiteral, unwinding, Range, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/async_steps.rs", 43, 5);
-const panicSite1 = Location.at("fixtures/src/async_steps.rs", 54, 35);
-const panicSite2 = Location.at("fixtures/src/async_steps.rs", 55, 9);
-const panicSite3 = Location.at("fixtures/src/async_steps.rs", 63, 19);
-const panicSite4 = Location.at("fixtures/src/async_steps.rs", 74, 39);
-const panicSite5 = Location.at("fixtures/src/async_steps.rs", 80, 34);
-const panicSite6 = Location.at("fixtures/src/async_steps.rs", 81, 36);
-const panicSite7 = Location.at("fixtures/src/async_steps.rs", 81, 57);
-const panicSite8 = Location.at("fixtures/src/async_steps.rs", 82, 48);
-const panicSite9 = Location.at("fixtures/src/async_steps.rs", 82, 69);
-const panicSite10 = Location.at("fixtures/src/async_steps.rs", 84, 50);
-const panicSite11 = Location.at("fixtures/src/async_steps.rs", 86, 51);
-const panicSite12 = Location.at("fixtures/src/async_steps.rs", 89, 34);
+const panicSite0 = Location.at("tooling/fixtures/src/async_steps.rs", 43, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/async_steps.rs", 54, 35);
+const panicSite2 = Location.at("tooling/fixtures/src/async_steps.rs", 55, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/async_steps.rs", 63, 19);
+const panicSite4 = Location.at("tooling/fixtures/src/async_steps.rs", 74, 39);
+const panicSite5 = Location.at("tooling/fixtures/src/async_steps.rs", 80, 34);
+const panicSite6 = Location.at("tooling/fixtures/src/async_steps.rs", 81, 36);
+const panicSite7 = Location.at("tooling/fixtures/src/async_steps.rs", 81, 57);
+const panicSite8 = Location.at("tooling/fixtures/src/async_steps.rs", 82, 48);
+const panicSite9 = Location.at("tooling/fixtures/src/async_steps.rs", 82, 69);
+const panicSite10 = Location.at("tooling/fixtures/src/async_steps.rs", 84, 50);
+const panicSite11 = Location.at("tooling/fixtures/src/async_steps.rs", 86, 51);
+const panicSite12 = Location.at("tooling/fixtures/src/async_steps.rs", 89, 34);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

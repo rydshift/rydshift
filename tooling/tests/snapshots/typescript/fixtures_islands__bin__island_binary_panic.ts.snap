@@ -2,9 +2,9 @@
 source: tooling/tests/generated.rs
 ---
 import "./island_binary_panic.std-locations.ts";
-import { U8, U32, Fmt, print, Process, Cmp, panicArguments, unwinding, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Fmt, print, Process, panicArguments, unwinding, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/islands/src/bin/island_binary_panic.rs", 15, 5);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/bin/island_binary_panic.rs", 15, 5);
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
@@ -23,7 +23,7 @@ function checked(value: number): number {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).size;
-	if (!Cmp.lt(U32.PartialOrd, value, 10)) {
+	if (!(value < 10)) {
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];

@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Result, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/result_types.rs", 81, 22);
-const panicSite1 = Location.at("fixtures/src/result_types.rs", 157, 8);
+const panicSite0 = Location.at("tooling/fixtures/src/result_types.rs", 81, 22);
+const panicSite1 = Location.at("tooling/fixtures/src/result_types.rs", 157, 8);
 export function testBasicIfLetOk(result: Result<number, RustString>): RustString {
 	let value!: number;
 	if (true && result.ok && (value = result.value, true)) {

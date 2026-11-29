@@ -9,7 +9,7 @@ extension crate {
             let base_1: Swift.Int32 = base
             let by_1: Swift.Int32 = by
             let value = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(base_1, by_1, at: RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(base_1, by_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             return value
         }
@@ -255,12 +255,12 @@ extension crate {
             public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
             public static func show<Witness2: RydshiftMirror.CloneWitness>(_ this: crate.bounded_crossings.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness2.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> {
-                let cloned: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (45 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                let cloned: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (45 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 var live_cloned: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.RustString
                     var value_1: RydshiftMirror.Arguments
-                    let args: (Swift.Int32, Swift.Int32) = (try cloned.call(RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (46 as Swift.UInt32), column: (31 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), this._1)
+                    let args: (Swift.Int32, Swift.Int32) = (try cloned.call(RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (46 as Swift.UInt32), column: (31 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), this._1)
                     let value_2: Swift.Int32 = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_2, formatter)
@@ -293,10 +293,10 @@ extension crate {
             public static func paired<Witness2: RydshiftMirror.CloneWitness>(_ this: crate.bounded_crossings.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ other: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness2.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> {
                 var live_other: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let again: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = try Witness2.clone(other, at: RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (53 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                    let again: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = try Witness2.clone(other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (53 as Swift.UInt32), column: (27 as Swift.UInt32)))
                     var live_again: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(try other.call(RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), try again.call(RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (19 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), at: RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32))), try this._0.call(RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (29 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), at: RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(try other.call(RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), try again.call(RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (19 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32))), try this._0.call(RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (29 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (54 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         if RydshiftMirror.Live.holds(live_again) {
                             live_again = false
                             try again.drop()
@@ -327,14 +327,14 @@ extension crate {
             }
 
             public static func cloned<Witness2: RydshiftMirror.CloneWitness>(_ this: crate.bounded_crossings.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> where Witness2.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> {
-                return try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (61 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                return try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (61 as Swift.UInt32), column: (16 as Swift.UInt32)))
             }
 
             public static func copied<Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness>(_ this: crate.bounded_crossings.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ witness2: Witness2.Type, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness2.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness3.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> {
                 let copy: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = Witness2.copy(this._0)
                 var live_copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(try Witness2.copy(copy).call(RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.mul(try Witness2.copy(copy).call(RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_copy) {
                         live_copy = false
                         try copy.drop()
@@ -381,7 +381,7 @@ extension crate {
                         }
                     }
                     temporary_1 = .`some`(value_5.adapted(called_closure_1))
-                    let args: (RydshiftMirror.RustString, Swift.Int32, Swift.Int32, Swift.Int32) = (value_4, value_6, try temporary_1!.call(RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (82 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), try crate.bounded_crossings.Dyn_Shown.Witness<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.label(object))
+                    let args: (RydshiftMirror.RustString, Swift.Int32, Swift.Int32, Swift.Int32) = (value_4, value_6, try temporary_1!.call(RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (82 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), try crate.bounded_crossings.Dyn_Shown.Witness<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.label(object))
                     let value_7: RydshiftMirror.RustString = args.0
                     let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.RustString.Display.fmt(value_7, formatter)
@@ -448,7 +448,7 @@ extension crate {
                         }
                     }
                     temporary = .`some`(value.adapted(called_closure_0))
-                    let result: (RydshiftMirror.RustString, Swift.Int32) = (value_1, try temporary!.call(RydshiftMirror.Location(file: "fixtures/src/bounded_crossings.rs", line: (88 as Swift.UInt32), column: (21 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    let result: (RydshiftMirror.RustString, Swift.Int32) = (value_1, try temporary!.call(RydshiftMirror.Location(file: "tooling/fixtures/src/bounded_crossings.rs", line: (88 as Swift.UInt32), column: (21 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                     if case .`some`(let dropped) = temporary {
                         temporary = nil
                         try dropped.drop()
@@ -673,7 +673,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_12)
             }
             let called_closure_14: () throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.bounded_crossings.seven
-            let pointer: crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>> = crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(14629720482148429004), index: 1155 }", []), called_closure_14), (6 as Swift.Int32))
+            let pointer: crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>> = crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 1155 }", []), called_closure_14), (6 as Swift.Int32))
             do {
                 var value_17: RydshiftMirror.Arguments
                 let value_18: crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>> = pointer
@@ -692,7 +692,7 @@ extension crate {
                 let field_8: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_22
                 let field_9: Swift.Int32 = crossing_4._1
                 let called_closure_16: () throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.bounded_crossings.nine
-                let value_23 = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(14629720482148429004), index: 1156 }", []), called_closure_16)
+                let value_23 = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 1156 }", []), called_closure_16)
                 let value_24 = RydshiftMirror.Owning(value_23.function, drop: nil)
                 let called_closure_17: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_5: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return { (caller_5: RydshiftMirror.Location, trait_caller_5: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -735,7 +735,7 @@ extension crate {
                 let field_10: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_32
                 let field_11: Swift.Int32 = crossing_5._1
                 let called_closure_22: () throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.bounded_crossings.nine
-                let value_33 = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(14629720482148429004), index: 1156 }", []), called_closure_22)
+                let value_33 = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 1156 }", []), called_closure_22)
                 let value_34 = RydshiftMirror.Owning(value_33.function, drop: nil)
                 let called_closure_23: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_7: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return { (caller_7: RydshiftMirror.Location, trait_caller_7: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -763,7 +763,7 @@ extension crate {
             do {
                 var value_37: RydshiftMirror.Arguments
                 let called_closure_27: () throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.bounded_crossings.nine
-                let value_38: RydshiftMirror.Box<crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>> = RydshiftMirror.Box<crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>>(crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(14629720482148429004), index: 1156 }", []), called_closure_27), (8 as Swift.Int32)))
+                let value_38: RydshiftMirror.Box<crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>> = RydshiftMirror.Box<crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>>(crate.bounded_crossings.Holder<RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32>>(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 1156 }", []), called_closure_27), (8 as Swift.Int32)))
                 let value_39 = { () throws(RydshiftMirror.Panic) -> () in
                 }
                 let called_closure_28: () -> crate.bounded_crossings.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { () -> crate.bounded_crossings.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
@@ -855,7 +855,7 @@ extension crate {
                     try RydshiftMirror.Io.print(value_46)
                 }
                 let called_closure_39: () throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.bounded_crossings.seven
-                let value_57 = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(14629720482148429004), index: 1155 }", []), called_closure_39)
+                let value_57 = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 1155 }", []), called_closure_39)
                 let value_58 = RydshiftMirror.Owning(value_57.function, drop: nil)
                 let called_closure_40: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_11: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return { (caller_11: RydshiftMirror.Location, trait_caller_11: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -1070,7 +1070,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13722350632217862170, high: 11283188494626873366)
+                return RydshiftMirror.TypeId(low: 14673691297619513224, high: 11393216471520669969)
             }
         }
 
@@ -1092,7 +1092,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4691881171869543754, high: 794457254947357283)
+                return RydshiftMirror.TypeId(low: 10812275433951534246, high: 317788635870095496)
             }
         }
 
@@ -1114,7 +1114,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2100130758102110862, high: 2466521299857439715)
+                return RydshiftMirror.TypeId(low: 1331212935294598213, high: 7490722678284428677)
             }
         }
 
@@ -1158,7 +1158,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7106552365435731415, high: 17556246051421270025)
+                return RydshiftMirror.TypeId(low: 13211054888695477516, high: 10197262033026708855)
             }
         }
 
@@ -1180,7 +1180,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4660508968031543083, high: 4592479295163461317)
+                return RydshiftMirror.TypeId(low: 14651610432768332608, high: 18386397723386185492)
             }
         }
 

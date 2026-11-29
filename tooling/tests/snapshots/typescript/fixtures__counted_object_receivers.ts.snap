@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, RustString, Fmt, Dyn, print, unwinding, deref, Rc, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, RcValue } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/counted_object_receivers.rs", 25, 9);
-const panicSite1 = Location.at("fixtures/src/counted_object_receivers.rs", 37, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/counted_object_receivers.rs", 25, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/counted_object_receivers.rs", 37, 5);
 function dropGlue1(value: Square): void {
 	drop(value);
 }

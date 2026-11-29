@@ -249,12 +249,12 @@ export const impl3 = { spoken: (arg0: Held2) => {
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
 	}["call"]];
-})(void 0 as never, impl0_2, {
+})(void 0 as never, impl1, {
 	size: 1,
 	align: 1,
-	copy: false,
+	copy: true,
 	freeze: true,
-	name: "fixtures::impl_names::First",
+	name: "u8",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
@@ -268,12 +268,12 @@ export const impl3 = { spoken: (arg0: Held2) => {
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
 	}["call"]];
-})(void 0 as never, impl1, {
+})(void 0 as never, impl0_2, {
 	size: 1,
 	align: 1,
-	copy: true,
+	copy: false,
 	freeze: true,
-	name: "u8",
+	name: "fixtures::impl_names::First",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });

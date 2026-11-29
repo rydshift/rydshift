@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Tuple, Range, deref, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, ArrayIter, MapIter, ChainIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/into_iterator_values.rs", 63, 18);
-const panicSite1 = Location.at("fixtures/src/into_iterator_values.rs", 63, 9);
-const panicSite2 = Location.at("fixtures/src/into_iterator_values.rs", 69, 36);
-const panicSite3 = Location.at("fixtures/src/into_iterator_values.rs", 69, 24);
-const panicSite4 = Location.at("fixtures/src/into_iterator_values.rs", 171, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/into_iterator_values.rs", 63, 18);
+const panicSite1 = Location.at("tooling/fixtures/src/into_iterator_values.rs", 63, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/into_iterator_values.rs", 69, 36);
+const panicSite3 = Location.at("tooling/fixtures/src/into_iterator_values.rs", 69, 24);
+const panicSite4 = Location.at("tooling/fixtures/src/into_iterator_values.rs", 171, 9);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

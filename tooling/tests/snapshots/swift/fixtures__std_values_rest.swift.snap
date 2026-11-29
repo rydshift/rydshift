@@ -24,7 +24,7 @@ extension crate {
         }
 
         public static func doubled(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Integer<Swift.UInt32>.mul(value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_values_rest.rs", line: (24 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_values_rest.rs", line: (24 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func reversed() throws(RydshiftMirror.Panic) -> () {
@@ -40,7 +40,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            ranked._0 = try RydshiftMirror.Integer<Swift.UInt8>.add(ranked._0, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/std_values_rest.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            ranked._0 = try RydshiftMirror.Integer<Swift.UInt8>.add(ranked._0, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_values_rest.rs", line: (30 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args_2: (Swift.UInt8, RydshiftMirror.Reverse<Swift.UInt8>) = (ranked._0, ranked)
@@ -295,7 +295,7 @@ extension crate {
                     let number: RydshiftMirror.MutRef<Swift.UInt8> = value_14!
                     do {
                         let value_15 = number
-                        value_15.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_15.value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/std_values_rest.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_15.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_15.value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_values_rest.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     break block
                 }
@@ -340,7 +340,7 @@ extension crate {
                 }
                 let cell: RydshiftMirror.RefCell<RydshiftMirror.RustString> = RydshiftMirror.RefCell<RydshiftMirror.RustString>(RydshiftMirror.RustString(RydshiftMirror.Str("cell")))
                 do {
-                    let borrowed: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.RustString>> = Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.RustString>>.`some`(try cell.borrow(at: RydshiftMirror.Location(file: "fixtures/src/std_values_rest.rs", line: (94 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                    let borrowed: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.RustString>> = Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.RustString>>.`some`(try cell.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_values_rest.rs", line: (94 as Swift.UInt32), column: (34 as Swift.UInt32))))
                     do throws(RydshiftMirror.Panic) {
                         do {
                             var value_2: RydshiftMirror.Arguments
@@ -373,7 +373,7 @@ extension crate {
                     }
                 }
                 do {
-                    let borrowed_1: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.RustString>> = Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.RustString>>.`some`(try cell.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/std_values_rest.rs", line: (98 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                    let borrowed_1: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.RustString>> = Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.RustString>>.`some`(try cell.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_values_rest.rs", line: (98 as Swift.UInt32), column: (34 as Swift.UInt32))))
                     do throws(RydshiftMirror.Panic) {
                         do {
                             var value_4: RydshiftMirror.Arguments
@@ -697,7 +697,7 @@ extension crate {
             }
             var taken: Swift.Int32 = (0 as Swift.Int32)
             let called_closure_19: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { (value_18: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
-                taken = try RydshiftMirror.Integer<Swift.Int32>.add(taken, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/std_values_rest.rs", line: (144 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                taken = try RydshiftMirror.Integer<Swift.Int32>.add(taken, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_values_rest.rs", line: (144 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 return (value_18 != (3 as Swift.UInt32)).thenSome(value_18)
             }
             let value_19 = RydshiftMirror.RustRange<Swift.UInt32>((1 as Swift.UInt32), (10 as Swift.UInt32)).map(called_closure_19)

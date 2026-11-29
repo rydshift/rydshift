@@ -49,11 +49,11 @@ extension crate {
                         var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_1, value_2)
                         block_1: while let index: Swift.UInt32 = next {
                             next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(index, value_2)
-                            let _b: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((10 as Swift.UInt32), index, at: RydshiftMirror.Location(file: "fixtures/src/drop_labelled_blocks.rs", line: (15 as Swift.UInt32), column: (28 as Swift.UInt32))))
+                            let _b: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((10 as Swift.UInt32), index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (15 as Swift.UInt32), column: (28 as Swift.UInt32))))
                             var live__b: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 if index == (1 as Swift.UInt32) {
-                                    value = try RydshiftMirror.Integer<Swift.UInt32>.mul(index, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/drop_labelled_blocks.rs", line: (17 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                                    value = try RydshiftMirror.Integer<Swift.UInt32>.mul(index, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (17 as Swift.UInt32), column: (30 as Swift.UInt32)))
                                     if RydshiftMirror.Live.holds(live__b) {
                                         live__b = false
                                         try crate.drop_labelled_blocks.Noisy._drop(_b)
@@ -108,16 +108,16 @@ extension crate {
             }
             var count: Swift.UInt32 = (0 as Swift.UInt32)
             block_2: while true {
-                let _d: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((20 as Swift.UInt32), count, at: RydshiftMirror.Location(file: "fixtures/src/drop_labelled_blocks.rs", line: (26 as Swift.UInt32), column: (24 as Swift.UInt32))))
+                let _d: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((20 as Swift.UInt32), count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (26 as Swift.UInt32), column: (24 as Swift.UInt32))))
                 var live__d: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    count = try RydshiftMirror.Integer<Swift.UInt32>.add(count, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/drop_labelled_blocks.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    count = try RydshiftMirror.Integer<Swift.UInt32>.add(count, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     block_3: while true {
                         if count < (5 as Swift.UInt32) {
-                            let _e: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((30 as Swift.UInt32), count, at: RydshiftMirror.Location(file: "fixtures/src/drop_labelled_blocks.rs", line: (29 as Swift.UInt32), column: (28 as Swift.UInt32))))
+                            let _e: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((30 as Swift.UInt32), count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (29 as Swift.UInt32), column: (28 as Swift.UInt32))))
                             var live__e: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                count = try RydshiftMirror.Integer<Swift.UInt32>.add(count, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/drop_labelled_blocks.rs", line: (30 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                count = try RydshiftMirror.Integer<Swift.UInt32>.add(count, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (30 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 if count == (3 as Swift.UInt32) {
                                     if RydshiftMirror.Live.holds(live__e) {
                                         live__e = false

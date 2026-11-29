@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Bool, Str, Fmt, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, RefRecord, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/discarded_parts.rs", 32, 13);
-const panicSite1 = Location.at("fixtures/src/discarded_parts.rs", 74, 35);
-const panicSite2 = Location.at("fixtures/src/discarded_parts.rs", 75, 40);
-const panicSite3 = Location.at("fixtures/src/discarded_parts.rs", 76, 35);
+const panicSite0 = Location.at("tooling/fixtures/src/discarded_parts.rs", 32, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/discarded_parts.rs", 74, 35);
+const panicSite2 = Location.at("tooling/fixtures/src/discarded_parts.rs", 75, 40);
+const panicSite3 = Location.at("tooling/fixtures/src/discarded_parts.rs", 76, 35);
 function dropGlue0(value: MaybePanics): void {
 	drop_2(value);
 }

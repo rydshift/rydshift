@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Io, Vec, Cmp, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { IoError, Arguments, Argument, Ref, SliceMut, HasherRecord, WriteRecord, IoWriteRecord, IoReadRecord, BufReadRecord, SeekRecord, Cursor, SeekFrom, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_supertrait_objects.rs", 95, 5);
-const panicSite1 = Location.at("fixtures/src/std_supertrait_objects.rs", 151, 5);
-const panicSite2 = Location.at("fixtures/src/std_supertrait_objects.rs", 172, 5);
-const panicSite3 = Location.at("fixtures/src/std_supertrait_objects.rs", 197, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/std_supertrait_objects.rs", 95, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/std_supertrait_objects.rs", 151, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/std_supertrait_objects.rs", 172, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/std_supertrait_objects.rs", 197, 5);
 function dropGlue0(value: [unknown]): void {
 	Dyn.drop(value[0]);
 }

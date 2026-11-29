@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { RustString, Fmt, print, unwinding, RefRecord, deref, Location, Waker } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_runtime_traits.rs", 8, 11);
-const panicSite1 = Location.at("fixtures/src/std_runtime_traits.rs", 34, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/std_runtime_traits.rs", 8, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/std_runtime_traits.rs", 34, 5);
 function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: Location) => T;
 } & {

@@ -4,20 +4,20 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, Closure, print, Island, panicArguments, panicLiteral, unwinding, Option, Result, fieldRef, deref, Discriminant, AssertUnwindSafe, Unwind, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/unwind_safety.rs", 34, 9);
-const panicSite1 = Location.at("fixtures/src/unwind_safety.rs", 39, 9);
-const panicSite2 = Location.at("fixtures/src/unwind_safety.rs", 68, 40);
-const panicSite3 = Location.at("fixtures/src/unwind_safety.rs", 80, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/unwind_safety.rs", 34, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/unwind_safety.rs", 39, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/unwind_safety.rs", 68, 40);
+const panicSite3 = Location.at("tooling/fixtures/src/unwind_safety.rs", 80, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite4 = Location.at("fixtures/src/unwind_safety.rs", 88, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/unwind_safety.rs", 88, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite5 = Location.at("fixtures/src/unwind_safety.rs", 92, 5);
-const panicSite6 = Location.at("fixtures/src/unwind_safety.rs", 96, 48);
-const panicSite7 = Location.at("fixtures/src/unwind_safety.rs", 99, 56);
-const panicSite8 = Location.at("fixtures/src/unwind_safety.rs", 116, 5);
-const panicSite9 = Location.at("fixtures/src/unwind_safety.rs", 120, 5);
-const panicSite10 = Location.at("fixtures/src/unwind_safety.rs", 128, 54);
-const panicSite11 = Location.at("fixtures/src/unwind_safety.rs", 157, 13);
+const panicSite5 = Location.at("tooling/fixtures/src/unwind_safety.rs", 92, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/unwind_safety.rs", 96, 48);
+const panicSite7 = Location.at("tooling/fixtures/src/unwind_safety.rs", 99, 56);
+const panicSite8 = Location.at("tooling/fixtures/src/unwind_safety.rs", 116, 5);
+const panicSite9 = Location.at("tooling/fixtures/src/unwind_safety.rs", 120, 5);
+const panicSite10 = Location.at("tooling/fixtures/src/unwind_safety.rs", 128, 54);
+const panicSite11 = Location.at("tooling/fixtures/src/unwind_safety.rs", 157, 13);
 function dropGlue0(value: Result<number, Dyn<{
 	readonly typeId: string;
 } & {

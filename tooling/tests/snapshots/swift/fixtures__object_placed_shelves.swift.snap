@@ -202,7 +202,7 @@ extension crate {
                     }
                     do {
                         let value_1 = this
-                        value_1.value.added = try RydshiftMirror.Integer<Swift.UInt32>.add(value_1.value.added, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_1.value.added = try RydshiftMirror.Integer<Swift.UInt32>.add(value_1.value.added, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     if RydshiftMirror.Live.holds(live_function) {
                         live_function = false
@@ -223,7 +223,7 @@ extension crate {
             public static func total(_ this: crate.object_placed_shelves.Counter<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>, _ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                    return Swift.UInt32(try operand!.call(value, RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (39 as Swift.UInt32), column: (39 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    return Swift.UInt32(try operand!.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (39 as Swift.UInt32), column: (39 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                 }
                 let value_1 = RydshiftMirror.Elements(this.functions.elements[...], .coercible).map(called_closure_0)
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
@@ -232,7 +232,7 @@ extension crate {
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value_1.drop()
                 }
-                return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2), this.added, at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (37 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2), this.added, at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (37 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -514,7 +514,7 @@ extension crate {
                                 do {
                                     let value_2 = this._0
                                     let value_3 = first
-                                    value_3.value.label = try RydshiftMirror.Integer<Swift.UInt8>.add(value_3.value.label, value_2, at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (71 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    value_3.value.label = try RydshiftMirror.Integer<Swift.UInt8>.add(value_3.value.label, value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (71 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                                 break block
                             }
@@ -534,7 +534,7 @@ extension crate {
                                 }
                                 do {
                                     let value_6 = last
-                                    value_6.value.label = try RydshiftMirror.Integer<Swift.UInt8>.add(value_6.value.label, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (79 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    value_6.value.label = try RydshiftMirror.Integer<Swift.UInt8>.add(value_6.value.label, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (79 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                                 if RydshiftMirror.Live.holds(live_more) {
                                     live_more = false
@@ -622,7 +622,7 @@ extension crate {
                                 let last: RydshiftMirror.HashMap<Swift.UInt8, RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, RydshiftMirror.RandomState> = value_3!
                                 do {
                                     let value_4: RydshiftMirror.HashMap<Swift.UInt8, RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, RydshiftMirror.RandomState> = last
-                                    let value_5: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (90 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                                    let value_5: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (90 as Swift.UInt32), column: (25 as Swift.UInt32)))
                                     live_more = false
                                     let called_closure_2: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> () in
                                         try dropped.drop()
@@ -833,7 +833,7 @@ extension crate {
             let called_closure_0: (crate.object_placed_shelves.Shelf<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> (Swift.UInt8, RydshiftMirror.Vec<Swift.UInt8>) = { (shelf: crate.object_placed_shelves.Shelf<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> (Swift.UInt8, RydshiftMirror.Vec<Swift.UInt8>) in
                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                    return try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (121 as Swift.UInt32), column: (61 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                    return try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (121 as Swift.UInt32), column: (61 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 }
                 let applied: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Elements(shelf.items.elements[...], .coercible).map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 return (shelf.label, applied)
@@ -848,7 +848,7 @@ extension crate {
                     let function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = parameter.1
                     let value: Swift.UInt8 = key
                     let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                    return (value, try operand!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (134 as Swift.UInt32), column: (47 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
+                    return (value, try operand!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (134 as Swift.UInt32), column: (47 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall))
                 }).collectVec(RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (1 as Swift.Int)))
                 try RydshiftMirror.Sorts.sortUnstable(&pairs.elements, RydshiftMirror.TuplePartialOrd<RydshiftMirror.Integer<Swift.UInt8>.PartialOrd, RydshiftMirror.Integer<Swift.UInt8>.PartialOrd>.self, RydshiftMirror.SortLayout(size: (2 as Swift.Int), copy: true, freeze: true))
                 return pairs
@@ -1035,7 +1035,7 @@ extension crate {
                                 }
                                 do {
                                     let value_15 = first
-                                    value_15.value.label = try RydshiftMirror.Integer<Swift.UInt8>.add(value_15.value.label, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (156 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                    value_15.value.label = try RydshiftMirror.Integer<Swift.UInt8>.add(value_15.value.label, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (156 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                 }
                                 break block
                             }
@@ -1126,12 +1126,12 @@ extension crate {
                             do {
                                 let value_1: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = first.value.items
                                 live_function = false
-                                try value_1.insert((0 as Swift.UInt), function, at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (164 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                                try value_1.insert((0 as Swift.UInt), function, at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (164 as Swift.UInt32), column: (21 as Swift.UInt32)))
                             }
                             break block
                         }
                     }
-                    try shelves.insert((0 as Swift.UInt), crate.object_placed_shelves.Shelf<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>(label: (50 as Swift.UInt8), items: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>(growth: RydshiftMirror.VecGrowth(Layout0.self))), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (166 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try shelves.insert((0 as Swift.UInt), crate.object_placed_shelves.Shelf<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>(label: (50 as Swift.UInt8), items: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>(growth: RydshiftMirror.VecGrowth(Layout0.self))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (166 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     block_2: do {
                         block_3: do {
                             let value_2: Swift.Optional<RydshiftMirror.MutRef<crate.object_placed_shelves.Shelf<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>> = RydshiftMirror.MutSlice(vector: shelves).firstMut()
@@ -1191,7 +1191,7 @@ extension crate {
                     let value = RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: charts).shared, .coercible)
                     block: while let chart: RydshiftMirror.HashMap<Swift.UInt8, RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, RydshiftMirror.RandomState> = try value.next() {
                         let called_closure_0: (Swift.UInt8, RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (key: Swift.UInt8, ignored: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(key, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (180 as Swift.UInt32), column: (31 as Swift.UInt32)))) == (1 as Swift.UInt8)
+                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(key, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (180 as Swift.UInt32), column: (31 as Swift.UInt32)))) == (1 as Swift.UInt8)
                         }
                         let called_closure_1: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
@@ -1283,7 +1283,7 @@ extension crate {
                         }
                         try value_4.push(RydshiftMirror.Box((try crate.object_placed_shelves.counter(value_3.adapted(called_closure_3), Layout0.self)).value))
                     }
-                    try RydshiftMirror.MutSlice(vector: tallies).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (197 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.MutSlice(vector: tallies).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (197 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_more) {
                         live_more = false
                         try more.drop()
@@ -1968,7 +1968,7 @@ extension crate {
                             }
                             let first: RydshiftMirror.MutRef<crate.object_placed_shelves.Shelf<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>> = value_55!
                             try first.value.items.push(try crate.object_placed_shelves.step((32 as Swift.UInt8)))
-                            try RydshiftMirror.MutSlice(vector: first.value.items).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/object_placed_shelves.rs", line: (240 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                            try RydshiftMirror.MutSlice(vector: first.value.items).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_shelves.rs", line: (240 as Swift.UInt32), column: (21 as Swift.UInt32)))
                             break block_6
                         }
                     }
@@ -2264,7 +2264,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14539946163263867942, high: 1799149360046059649)
+                return RydshiftMirror.TypeId(low: 2615714352363017746, high: 10799213579272152843)
             }
         }
 
@@ -2286,7 +2286,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4712697841905886412, high: 8994618785505544569)
+                return RydshiftMirror.TypeId(low: 5563500244778225182, high: 10587647177378656038)
             }
         }
 

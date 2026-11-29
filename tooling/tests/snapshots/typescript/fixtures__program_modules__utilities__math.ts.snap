@@ -5,9 +5,9 @@ import "../../fixtures.std-locations.ts";
 import { I32, Str, RustString, Fmt, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import type { Label } from "./math/detail.ts";
-const panicSite0 = Location.at("fixtures/src/program_modules.rs", 74, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/program_modules.rs", 74, 13);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite1 = Location.at("fixtures/src/program_modules.rs", 78, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/program_modules.rs", 78, 13);
 var SCALECell: {
 	v: number;
 } | undefined;

@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Bool, Str, RustString, Fmt, print, some, Option, Tuple, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Location, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/borrowed_collection_keys.rs", 27, 9);
-const panicSite1 = Location.at("fixtures/src/borrowed_collection_keys.rs", 44, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/borrowed_collection_keys.rs", 27, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/borrowed_collection_keys.rs", 44, 9);
 type Key = {
 	0: RustString;
 };

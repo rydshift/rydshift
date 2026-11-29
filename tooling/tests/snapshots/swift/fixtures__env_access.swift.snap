@@ -61,7 +61,7 @@ extension crate {
             let operand: Swift.Optional<RydshiftMirror.EnvVars> = .`some`(RydshiftMirror.Env.vars())
             let ours: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)> = try operand!.filter({ (parameter: (RydshiftMirror.RustString, RydshiftMirror.RustString)) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let key: RydshiftMirror.RustString = parameter.0
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEqStr>>>.eq(key, crate.env_access.KEY, at: RydshiftMirror.Location(file: "fixtures/src/env_access.rs", line: (28 as Swift.UInt32), column: (69 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEqStr>>>.eq(key, crate.env_access.KEY, at: RydshiftMirror.Location(file: "tooling/fixtures/src/env_access.rs", line: (28 as Swift.UInt32), column: (69 as Swift.UInt32)))
             }).collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_10: RydshiftMirror.Arguments
@@ -77,7 +77,7 @@ extension crate {
             let operand_1: Swift.Optional<RydshiftMirror.EnvVarsOs> = .`some`(RydshiftMirror.Env.varsOs())
             let ours_os: RydshiftMirror.Vec<(RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)> = try operand_1!.filter({ (parameter_1: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let key_1: RydshiftMirror.Vec<Swift.UInt8> = parameter_1.0
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.OsStrs.PartialEq<RydshiftMirror.BytesSide, RydshiftMirror.StrSide>>.eq(key_1, crate.env_access.KEY, at: RydshiftMirror.Location(file: "fixtures/src/env_access.rs", line: (30 as Swift.UInt32), column: (79 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.OsStrs.PartialEq<RydshiftMirror.BytesSide, RydshiftMirror.StrSide>>.eq(key_1, crate.env_access.KEY, at: RydshiftMirror.Location(file: "tooling/fixtures/src/env_access.rs", line: (30 as Swift.UInt32), column: (79 as Swift.UInt32)))
             }).collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_12: RydshiftMirror.Arguments
@@ -191,7 +191,7 @@ extension crate {
                     }
                     do {
                         var value_14: RydshiftMirror.Arguments
-                        let temporary: RydshiftMirror.VarError = RydshiftMirror.VarError.NotUnicode(try RydshiftMirror.OsStrs.Clone.clone(text, at: RydshiftMirror.Location(file: "fixtures/src/env_access.rs", line: (54 as Swift.UInt32), column: (50 as Swift.UInt32))))
+                        let temporary: RydshiftMirror.VarError = RydshiftMirror.VarError.NotUnicode(try RydshiftMirror.OsStrs.Clone.clone(text, at: RydshiftMirror.Location(file: "tooling/fixtures/src/env_access.rs", line: (54 as Swift.UInt32), column: (50 as Swift.UInt32))))
                         let args_8: RydshiftMirror.Tuple1<RydshiftMirror.VarError> = RydshiftMirror.Tuple1(temporary)
                         let value_15: RydshiftMirror.VarError = args_8._0
                         let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

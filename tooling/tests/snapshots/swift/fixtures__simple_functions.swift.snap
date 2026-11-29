@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum simple_functions {
         public static func add_two_numbers(_ first_number: Swift.Int32, _ second_number: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.add(first_number, second_number, at: RydshiftMirror.Location(file: "fixtures/src/simple_functions.rs", line: (2 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(first_number, second_number, at: RydshiftMirror.Location(file: "tooling/fixtures/src/simple_functions.rs", line: (2 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func calculate_discount_price(_ original_price: Swift.Double, _ discount_rate: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {

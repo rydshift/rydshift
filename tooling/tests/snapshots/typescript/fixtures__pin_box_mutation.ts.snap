@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Fmt, print, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/pin_box_mutation.rs", 7, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/pin_box_mutation.rs", 7, 5);
 export function main(): undefined {
 	let boxed: number = 4;
 	const place: Ref<number> = ref(() => {

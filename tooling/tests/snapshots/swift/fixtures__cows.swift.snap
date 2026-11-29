@@ -32,7 +32,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.cows.Point) throws(RydshiftMirror.Panic) -> crate.cows.Point {
-                return crate.cows.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.x, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (8 as Swift.UInt32), column: (10 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.y, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (8 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                return crate.cows.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.x, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (8 as Swift.UInt32), column: (10 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (8 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
@@ -96,7 +96,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.cows.Label, _ other: crate.cows.Label) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (15 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (15 as Swift.UInt32), column: (17 as Swift.UInt32)))
             }
         }
 
@@ -159,7 +159,7 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("own "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                return crate.cows.OwnedLabel(crate.cows.Label(try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (26 as Swift.UInt32), column: (33 as Swift.UInt32)))))
+                return crate.cows.OwnedLabel(crate.cows.Label(try RydshiftMirror.RustString.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (26 as Swift.UInt32), column: (33 as Swift.UInt32)))))
             }
         }
 
@@ -241,7 +241,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.cows.Loud, _ other: crate.cows.Loud) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (44 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (44 as Swift.UInt32), column: (17 as Swift.UInt32)))
             }
         }
 
@@ -479,7 +479,7 @@ extension crate {
             let owned: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Owned(RydshiftMirror.Vec<RydshiftMirror.RustString>(elements: [RydshiftMirror.RustString(RydshiftMirror.Str("c"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.UInt, Swift.UInt) = (try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(borrowed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (91 as Swift.UInt32), column: (38 as Swift.UInt32)))), try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(owned, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (91 as Swift.UInt32), column: (60 as Swift.UInt32)))))
+                let args: (Swift.UInt, Swift.UInt) = (try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(borrowed, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (91 as Swift.UInt32), column: (38 as Swift.UInt32)))), try crate.cows.names(try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(owned, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (91 as Swift.UInt32), column: (60 as Swift.UInt32)))))
                 let value_1: Swift.UInt = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
@@ -512,10 +512,10 @@ extension crate {
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_4)
             }
-            let same: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Owned(try RydshiftMirror.Vec<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(listed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (93 as Swift.UInt32), column: (53 as Swift.UInt32))))
+            let same: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Owned(try RydshiftMirror.Vec<RydshiftMirror.RustString>.Clone<RydshiftMirror.RustString.Clone>.clone(listed, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (93 as Swift.UInt32), column: (53 as Swift.UInt32))))
             do {
                 var value_9: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Slices<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>>.eq(borrowed, same, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (94 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Slices<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>, RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>>.eq(borrowed, same, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (94 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_10: Swift.Bool = args_4._0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_10, formatter_4)
@@ -524,7 +524,7 @@ extension crate {
                 value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_9)
             }
-            var changed: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(borrowed, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (95 as Swift.UInt32), column: (32 as Swift.UInt32)))
+            var changed: RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>>.Clone<RydshiftMirror.OwnedSlice<RydshiftMirror.RustString, RydshiftMirror.RustString.Clone, RydshiftMirror.TableItems.Of<crate.cows._Layout0>>>.clone(borrowed, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (95 as Swift.UInt32), column: (32 as Swift.UInt32)))
             let called_closure_5: () -> RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> = { () -> RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.RustString>, RydshiftMirror.Vec<RydshiftMirror.RustString>> in
                 return changed
             }
@@ -557,7 +557,7 @@ extension crate {
             let cow: RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point> = RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point>.Borrowed(point)
             do {
                 var value_17: RydshiftMirror.Arguments
-                let args_8: (Swift.Int32, RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point>) = (try RydshiftMirror.Integer<Swift.Int32>.add((try cow.deref(RydshiftMirror.OwnedClone<crate.cows.impl0>.self)).x, (try cow.deref(RydshiftMirror.OwnedClone<crate.cows.impl0>.self)).y, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (100 as Swift.UInt32), column: (34 as Swift.UInt32))), cow)
+                let args_8: (Swift.Int32, RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point>) = (try RydshiftMirror.Integer<Swift.Int32>.add((try cow.deref(RydshiftMirror.OwnedClone<crate.cows.impl0>.self)).x, (try cow.deref(RydshiftMirror.OwnedClone<crate.cows.impl0>.self)).y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (100 as Swift.UInt32), column: (34 as Swift.UInt32))), cow)
                 let value_18: RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point> = args_8.1
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point>.Display<crate.cows.impl12, RydshiftMirror.OwnedClone<crate.cows.impl0>, crate.cows.impl12>.fmt(value_18, formatter_8)
@@ -576,7 +576,7 @@ extension crate {
                 value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_17)
             }
-            var moved: RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point> = try RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point>.Clone<RydshiftMirror.OwnedClone<crate.cows.impl0>>.clone(cow, at: RydshiftMirror.Location(file: "fixtures/src/cows.rs", line: (101 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            var moved: RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point> = try RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point>.Clone<RydshiftMirror.OwnedClone<crate.cows.impl0>>.clone(cow, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cows.rs", line: (101 as Swift.UInt32), column: (25 as Swift.UInt32)))
             do {
                 let called_closure_13: () -> RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point> = { () -> RydshiftMirror.Cow<crate.cows.Point, crate.cows.Point> in
                     return moved
@@ -978,7 +978,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11222938743190355599, high: 8032412049187311579)
+                return RydshiftMirror.TypeId(low: 12527529776349890329, high: 5629928874420036749)
             }
         }
     }

@@ -358,10 +358,10 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("plain twice "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                var operand: Swift.Optional<P> = .`some`(try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (54 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                var operand: Swift.Optional<P> = .`some`(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (54 as Swift.UInt32), column: (15 as Swift.UInt32))))
                 var value_2: P
                 do throws(RydshiftMirror.Panic) {
-                    value_2 = try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (54 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                    value_2 = try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (54 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -410,7 +410,7 @@ extension crate {
                 var live_part: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let operand: Swift.Optional<P> = .`some`(Witness3.copy(part))
-                    let result: P = try Witness2.add(operand!, Witness3.copy(part), at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (68 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let result: P = try Witness2.add(operand!, Witness3.copy(part), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (68 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_part) {
                         live_part = false
                         try DropP.drop(part)
@@ -490,10 +490,10 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("fancy"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" twice "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                var operand: Swift.Optional<P> = .`some`(try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (91 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                var operand: Swift.Optional<P> = .`some`(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (91 as Swift.UInt32), column: (15 as Swift.UInt32))))
                 var value_4: P
                 do throws(RydshiftMirror.Panic) {
-                    value_4 = try Witness2.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (91 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                    value_4 = try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (91 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -548,8 +548,8 @@ extension crate {
                 var live_part: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let operand: Swift.Optional<P> = .`some`(Witness3.copy(part))
-                    let operand_2: Swift.Optional<P> = .`some`(try Witness2.add(operand!, Witness3.copy(part), at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (105 as Swift.UInt32), column: (9 as Swift.UInt32))))
-                    let result: P = try Witness2.add(operand_2!, Witness3.copy(part), at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (105 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let operand_2: Swift.Optional<P> = .`some`(try Witness2.add(operand!, Witness3.copy(part), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (105 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                    let result: P = try Witness2.add(operand_2!, Witness3.copy(part), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (105 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_part) {
                         live_part = false
                         try DropP.drop(part)
@@ -1035,7 +1035,7 @@ extension crate {
             public typealias Bound1 = crate.associated_bounded_objects.impl3<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_bounded_objects.Frame<V>) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_bounded_objects.rs", line: (143 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_bounded_objects.rs", line: (143 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 return (operand!, this._1)
             }
 
@@ -1864,7 +1864,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13676547015881924133, high: 12781907928893486198)
+                return RydshiftMirror.TypeId(low: 6282808323309711994, high: 9236655059696606845)
             }
         }
 
@@ -1908,7 +1908,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15759039795731442038, high: 14505110593052176788)
+                return RydshiftMirror.TypeId(low: 14714196633766103857, high: 10886498122449310223)
             }
         }
 

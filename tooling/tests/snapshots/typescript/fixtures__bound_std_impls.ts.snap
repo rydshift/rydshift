@@ -4,20 +4,20 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Atomic, Char, Str, RustString, Fmt, print, Io, Ipv4Addr, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, assignThrough, assignInPlace, Cell, Ordering, RangeFull, FmtError, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Dyn, ErrorVtable, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, IoReadRecord, BufReadRecord, RandomState, Peekable, AtomicType, ArrayIter, UncountedIter, TextIter, MapIter, StepByIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/bound_std_impls.rs", 15, 5);
-const panicSite1 = Location.at("fixtures/src/bound_std_impls.rs", 19, 21);
-const panicSite2 = Location.at("fixtures/src/bound_std_impls.rs", 23, 5);
-const panicSite3 = Location.at("fixtures/src/bound_std_impls.rs", 47, 9);
-const panicSite4 = Location.at("fixtures/src/bound_std_impls.rs", 53, 5);
-const panicSite5 = Location.at("fixtures/src/bound_std_impls.rs", 62, 5);
-const panicSite6 = Location.at("fixtures/src/bound_std_impls.rs", 115, 29);
-const panicSite7 = Location.at("fixtures/src/bound_std_impls.rs", 123, 11);
-const panicSite8 = Location.at("fixtures/src/bound_std_impls.rs", 132, 35);
-const panicSite9 = Location.at("fixtures/src/bound_std_impls.rs", 138, 11);
-const panicSite10 = Location.at("fixtures/src/bound_std_impls.rs", 142, 11);
-const panicSite11 = Location.at("fixtures/src/bound_std_impls.rs", 159, 42);
-const panicSite12 = Location.at("fixtures/src/bound_std_impls.rs", 163, 11);
-const panicSite13 = Location.at("fixtures/src/bound_std_impls.rs", 167, 30);
+const panicSite0 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 15, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 19, 21);
+const panicSite2 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 23, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 47, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 53, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 62, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 115, 29);
+const panicSite7 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 123, 11);
+const panicSite8 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 132, 35);
+const panicSite9 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 138, 11);
+const panicSite10 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 142, 11);
+const panicSite11 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 159, 42);
+const panicSite12 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 163, 11);
+const panicSite13 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 167, 30);
 function converted<T>(dictionary1: {
 	readonly from: (value: boolean, at?: Location) => T;
 }, dictionary2: {

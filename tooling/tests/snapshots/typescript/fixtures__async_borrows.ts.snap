@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, panicArguments, panicLiteral, unwinding, RangeInclusive, ref, RefRecord, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/async_borrows.rs", 45, 53);
-const panicSite1 = Location.at("fixtures/src/async_borrows.rs", 55, 5);
-const panicSite2 = Location.at("fixtures/src/async_borrows.rs", 63, 5);
-const panicSite3 = Location.at("fixtures/src/async_borrows.rs", 83, 5);
-const panicSite4 = Location.at("fixtures/src/async_borrows.rs", 92, 9);
-const panicSite5 = Location.at("fixtures/src/async_borrows.rs", 105, 5);
-const panicSite6 = Location.at("fixtures/src/async_borrows.rs", 116, 5);
-const panicSite7 = Location.at("fixtures/src/async_borrows.rs", 118, 5);
-const panicSite8 = Location.at("fixtures/src/async_borrows.rs", 132, 25);
+const panicSite0 = Location.at("tooling/fixtures/src/async_borrows.rs", 45, 53);
+const panicSite1 = Location.at("tooling/fixtures/src/async_borrows.rs", 55, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/async_borrows.rs", 63, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/async_borrows.rs", 83, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/async_borrows.rs", 92, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/async_borrows.rs", 105, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/async_borrows.rs", 116, 5);
+const panicSite7 = Location.at("tooling/fixtures/src/async_borrows.rs", 118, 5);
+const panicSite8 = Location.at("tooling/fixtures/src/async_borrows.rs", 132, 25);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

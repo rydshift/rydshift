@@ -8,7 +8,7 @@ extension crate {
         public static func store_in_slice(_ values: inout RydshiftMirror.MutSlice<Swift.Int32>, _ index: Swift.UInt, _ value: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
             do {
                 let value_1: Swift.Int32 = value
-                let value_2 = try RydshiftMirror.Bounds.checked(index, values.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (4 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_2 = try RydshiftMirror.Bounds.checked(index, values.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (4 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 values[value_2] = value_1
             }
             return
@@ -18,7 +18,7 @@ extension crate {
             let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = values
-                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (9 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (9 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
                     return value.elements[value_1]
                 }
@@ -30,7 +30,7 @@ extension crate {
             }
             do {
                 let value_3 = values
-                let value_4 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_3.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (10 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_4 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_3.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (10 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_2: () -> Swift.Int32 = { () -> Swift.Int32 in
                     return value_3.elements[value_4]
                 }
@@ -42,7 +42,7 @@ extension crate {
             }
             do {
                 let value_6 = values
-                let value_7 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_6.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (11 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_7 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_6.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (11 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_4: () -> Swift.Int32 = { () -> Swift.Int32 in
                     return value_6.elements[value_7]
                 }
@@ -50,7 +50,7 @@ extension crate {
                     value_6.elements[value_7] = written_2
                 }
                 let value_8 = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
-                value_8.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_8.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_9: RydshiftMirror.Arguments
@@ -71,12 +71,12 @@ extension crate {
             let value_13: Swift.Int32 = (0 as Swift.Int32)
             var fixed: Swift.Array<Swift.Int32> = Swift.Array<Swift.Int32>(repeating: value_13, count: (4 as Swift.Int))
             do {
-                let value_14 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), fixed.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_14 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), fixed.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 fixed[value_14] = (7 as Swift.Int32)
             }
             do {
-                let value_15 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), fixed.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                fixed[value_15] = try RydshiftMirror.Integer<Swift.Int32>.sub(fixed[value_15], (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_15 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), fixed.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                fixed[value_15] = try RydshiftMirror.Integer<Swift.Int32>.sub(fixed[value_15], (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_16: RydshiftMirror.Arguments
@@ -96,7 +96,7 @@ extension crate {
                 let called_closure_10: (Swift.Array<Swift.Int32>) -> () = { (written_3: Swift.Array<Swift.Int32>) -> () in
                     fixed = written_3
                 }
-                var `inout` = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_9, set: called_closure_10)).range((1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (19 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                var `inout` = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_9, set: called_closure_10)).range((1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (19 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 try crate.indexed_assignment.store_in_slice(&`inout`, (1 as Swift.UInt), (9 as Swift.Int32))
             }
             do {
@@ -122,9 +122,9 @@ extension crate {
             let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>>.fromElem(try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt8>.Clone<RydshiftMirror.Integer<Swift.UInt8>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value_22 = grid
-                let value_23 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_22.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (24 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_23 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_22.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (24 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 let value_24 = value_22.elements[value_23]
-                let value_25 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_24.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                let value_25 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_24.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (24 as Swift.UInt32), column: (23 as Swift.UInt32)))
                 let called_closure_13: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                     return value_24.elements[value_25]
                 }
@@ -136,9 +136,9 @@ extension crate {
             }
             do {
                 let value_27 = grid
-                let value_28 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_27.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (25 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_28 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_27.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (25 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 let value_29 = value_27.elements[value_28]
-                let value_30 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_29.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (25 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                let value_30 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_29.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (25 as Swift.UInt32), column: (23 as Swift.UInt32)))
                 let called_closure_15: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                     return value_29.elements[value_30]
                 }
@@ -146,7 +146,7 @@ extension crate {
                     value_29.elements[value_30] = written_5
                 }
                 let value_31 = RydshiftMirror.MutRef(get: called_closure_15, set: called_closure_16)
-                value_31.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_31.value, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_31.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_31.value, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (25 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_32: RydshiftMirror.Arguments
@@ -163,12 +163,12 @@ extension crate {
             do {
                 let value_34: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("cy"))
                 let value_35 = names
-                let value_36 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_35.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (29 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                let value_36 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_35.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (29 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 _ = value_35.elements[value_36].replace(with: value_34)
             }
             do {
                 let value_37 = names
-                let value_38 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_37.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (30 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                let value_38 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_37.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (30 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 try value_37.elements[value_38].push(("e" as Swift.Unicode.Scalar))
             }
             do {
@@ -189,7 +189,7 @@ extension crate {
             let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = values
-                let value_1 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (36 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (36 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
                     return value.elements[value_1]
                 }
@@ -217,7 +217,7 @@ extension crate {
             let values: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value = values
-                let value_1 = try RydshiftMirror.Bounds.checked((7 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (42 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((7 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (42 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
                     return value.elements[value_1]
                 }
@@ -225,7 +225,7 @@ extension crate {
                     value.elements[value_1] = written
                 }
                 let value_2 = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
-                value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (4 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (42 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (4 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (42 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_3: RydshiftMirror.Arguments
@@ -245,7 +245,7 @@ extension crate {
             let value: Swift.Int32 = (0 as Swift.Int32)
             var fixed: Swift.Array<Swift.Int32> = Swift.Array<Swift.Int32>(repeating: value, count: (4 as Swift.Int))
             do {
-                let value_1 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), fixed.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((4 as Swift.UInt), fixed.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 fixed[value_1] = (1 as Swift.Int32)
             }
             do {
@@ -272,7 +272,7 @@ extension crate {
                 let called_closure_1: (Swift.Array<Swift.Int32>) -> () = { (written: Swift.Array<Swift.Int32>) -> () in
                     fixed = written
                 }
-                var `inout` = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).range((1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (54 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                var `inout` = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).range((1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (54 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 try crate.indexed_assignment.store_in_slice(&`inout`, (2 as Swift.UInt), (9 as Swift.Int32))
             }
             do {
@@ -293,9 +293,9 @@ extension crate {
             let grid: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>>.fromElem(try RydshiftMirror.Vec<Swift.UInt8>.fromElem((0 as Swift.UInt8), (2 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), (2 as Swift.UInt), RydshiftMirror.Vec<Swift.UInt8>.Clone<RydshiftMirror.Integer<Swift.UInt8>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value = grid
-                let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (60 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (60 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 let value_2 = value.elements[value_1]
-                let value_3 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (60 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                let value_3 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (60 as Swift.UInt32), column: (23 as Swift.UInt32)))
                 let called_closure_0: () -> Swift.UInt8 = { () -> Swift.UInt8 in
                     return value_2.elements[value_3]
                 }
@@ -324,7 +324,7 @@ extension crate {
             do {
                 let value: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("first"))
                 let value_1 = values
-                let value_2 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_1.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/indexed_assignment.rs", line: (66 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_2 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/indexed_assignment.rs", line: (66 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 _ = value_1.elements[value_2].replace(with: value)
             }
             do {

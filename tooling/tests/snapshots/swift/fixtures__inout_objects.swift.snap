@@ -156,7 +156,7 @@ extension crate {
                             break block_2
                         }
                         let __self_0: Swift.Int32 = value._Line_0
-                        return crate.inout_objects.Shape.Line(try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (9 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.inout_objects.Shape.Line(try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (9 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -164,7 +164,7 @@ extension crate {
                         }
                         let __self_0_1: Swift.UInt8 = value._Rectangle_width
                         let __self_1: Swift.UInt8 = value._Rectangle_height
-                        return crate.inout_objects.Shape.Rectangle(width: try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (9 as Swift.UInt32), column: (17 as Swift.UInt32))), height: try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (9 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.inout_objects.Shape.Rectangle(width: try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (9 as Swift.UInt32), column: (17 as Swift.UInt32))), height: try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (9 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     RydshiftMirror.Panics.unmatched()
                 }
@@ -653,7 +653,7 @@ extension crate {
                 do {
                     let value = by
                     let value_1 = this
-                    value_1.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(value_1.value._0, value, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value_1.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(value_1.value._0, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return
             }
@@ -693,7 +693,7 @@ extension crate {
             block: while let value_1: RydshiftMirror.MutRef<Swift.Int32> = try value.next() {
                 do {
                     let value_2 = value_1
-                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_2.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (92 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_2.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (92 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             return
@@ -789,7 +789,7 @@ extension crate {
             let point: crate.inout_objects.Point = crate.inout_objects.Point(x: (1 as Swift.Int32), y: (2 as Swift.Int32))
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_6: (Swift.Int32, crate.inout_objects.Shown, crate.inout_objects.Point, RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.Int32>) = (try RydshiftMirror.Integer<Swift.Int32>.add(point.x, point.y, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (129 as Swift.UInt32), column: (9 as Swift.UInt32))), crate.inout_objects.Shown((4 as Swift.UInt8)), point, text, values)
+                let args_6: (Swift.Int32, crate.inout_objects.Shown, crate.inout_objects.Point, RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.Int32>) = (try RydshiftMirror.Integer<Swift.Int32>.add(point.x, point.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (129 as Swift.UInt32), column: (9 as Swift.UInt32))), crate.inout_objects.Shown((4 as Swift.UInt8)), point, text, values)
                 let value_7: crate.inout_objects.Point = args_6.2
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.inout_objects.impl9.fmt(value_7, formatter_3)
@@ -841,11 +841,11 @@ extension crate {
                 let value_26: RydshiftMirror.RustString = temporary
                 let value_27: crate.inout_objects.Shape = try crate.inout_objects.impl8.`default`()
                 let value_21 = shapes
-                let value_22 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_21.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (146 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                let value_22 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_21.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (146 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 let value_25: crate.inout_objects.Shape = value_21.elements[value_22]
                 let value_23 = shapes
-                let value_24 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_23.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (146 as Swift.UInt32), column: (27 as Swift.UInt32)))
-                let args_10: (RydshiftMirror.RustString, crate.inout_objects.Shape, Swift.Bool) = (value_26, value_27, try crate.inout_objects.impl6.lt(value_25, value_23.elements[value_24], at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (146 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let value_24 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_23.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (146 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                let args_10: (RydshiftMirror.RustString, crate.inout_objects.Shape, Swift.Bool) = (value_26, value_27, try crate.inout_objects.impl6.lt(value_25, value_23.elements[value_24], at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (146 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_28: RydshiftMirror.RustString = args_10.0
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_28, formatter_10)
@@ -979,7 +979,7 @@ extension crate {
                         let value_54: Swift.UInt32 = try crate.inout_objects.impl13.total(tally)
                         let value_55: Swift.UInt32 = try boxed.value.Counter_total()
                         let value_52 = counters
-                        let value_53 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_52.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/inout_objects.rs", line: (174 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                        let value_53 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_52.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/inout_objects.rs", line: (174 as Swift.UInt32), column: (17 as Swift.UInt32)))
                         let args_18: (Swift.UInt32, Swift.UInt32, Swift.UInt32) = (value_54, value_55, try value_52.elements[value_53].value.Counter_total())
                         let value_56: Swift.UInt32 = args_18.0
                         let called_closure_27: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1074,7 +1074,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 816005085506796649, high: 7084271496905123421)
+                return RydshiftMirror.TypeId(low: 14883980136923665868, high: 8367075355654705127)
             }
         }
     }

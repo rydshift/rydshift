@@ -112,7 +112,7 @@ extension crate {
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Loyalty Points: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_4)
             }
-            var connection: crate.comprehensive_snake_case.DatabaseConnection = try (try crate.comprehensive_snake_case.DatabaseConnection.establish_connection(RydshiftMirror.RustString(RydshiftMirror.Str("database://local")))).unwrap(RydshiftMirror.RustString.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/comprehensive_snake_case.rs", line: (100 as Swift.UInt32), column: (82 as Swift.UInt32)))
+            var connection: crate.comprehensive_snake_case.DatabaseConnection = try (try crate.comprehensive_snake_case.DatabaseConnection.establish_connection(RydshiftMirror.RustString(RydshiftMirror.Str("database://local")))).unwrap(RydshiftMirror.RustString.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/comprehensive_snake_case.rs", line: (100 as Swift.UInt32), column: (82 as Swift.UInt32)))
             do {
                 var value_6: RydshiftMirror.Arguments
                 let args_6: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(connection.max_pool_size)
@@ -210,7 +210,7 @@ extension crate.comprehensive_snake_case.UserProfile {
     public static func calculate_loyalty_points(_ this: crate.comprehensive_snake_case.UserProfile, _ purchase_amount: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
         let base_points: Swift.UInt32 = RydshiftMirror.Floating<Swift.Double>.saturated(purchase_amount / (10.0 as Swift.Double), Swift.UInt32.self)
         if this.is_active {
-            return try RydshiftMirror.Integer<Swift.UInt32>.mul(base_points, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/comprehensive_snake_case.rs", line: (47 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(base_points, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/comprehensive_snake_case.rs", line: (47 as Swift.UInt32), column: (13 as Swift.UInt32)))
         } else {
             return base_points
         }

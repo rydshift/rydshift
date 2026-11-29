@@ -17,7 +17,7 @@ extension crate {
             public typealias Value = crate.std_forwarded_locations.Tracked
 
             public static func _shim_clone(_ this: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked {
-                return try Self.clone(this, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.clone(this, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (11 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func clone(_ this: crate.std_forwarded_locations.Tracked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked {
@@ -47,7 +47,7 @@ extension crate {
             public typealias Other = crate.std_forwarded_locations.Tracked
 
             public static func eq(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try Self.eq(this, other, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.eq(this, other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func eq(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
@@ -77,7 +77,7 @@ extension crate {
             public typealias Other = crate.std_forwarded_locations.Tracked
 
             public static func partialCmp(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
-                return try Self.partialCmp(this, other, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (33 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.partialCmp(this, other, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (33 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func partialCmp(_ this: crate.std_forwarded_locations.Tracked, _ other: crate.std_forwarded_locations.Tracked, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
@@ -120,7 +120,7 @@ extension crate {
             public typealias Value = crate.std_forwarded_locations.Values
 
             public static func _shim_clone(_ this: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Values {
-                return try Self.clone(this, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (49 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.clone(this, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (49 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func clone(_ this: crate.std_forwarded_locations.Values, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Values {
@@ -175,17 +175,17 @@ extension crate {
 
         public static func wrapper_sites() throws(RydshiftMirror.Panic) -> () {
             let temporary: RydshiftMirror.Box<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Box<crate.std_forwarded_locations.Tracked>(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("box")))
-            _ = try RydshiftMirror.Box<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>.clone(temporary, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (70 as Swift.UInt32), column: (43 as Swift.UInt32)))
-            _ = try RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.PartialOrd<crate.std_forwarded_locations.impl3, crate.std_forwarded_locations.impl3>.partialCmp(RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result ok"))), RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result ok"))), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (72 as Swift.UInt32), column: (62 as Swift.UInt32)))
-            _ = try RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.PartialOrd<crate.std_forwarded_locations.impl3, crate.std_forwarded_locations.impl3>.partialCmp(RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.err(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result err"))), RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.err(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result err"))), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (74 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            _ = try RydshiftMirror.Box<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>.clone(temporary, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (70 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            _ = try RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.PartialOrd<crate.std_forwarded_locations.impl3, crate.std_forwarded_locations.impl3>.partialCmp(RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result ok"))), RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result ok"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (72 as Swift.UInt32), column: (62 as Swift.UInt32)))
+            _ = try RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.PartialOrd<crate.std_forwarded_locations.impl3, crate.std_forwarded_locations.impl3>.partialCmp(RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.err(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result err"))), RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.err(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result err"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (74 as Swift.UInt32), column: (10 as Swift.UInt32)))
             let temporary_1: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("vec clone"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
-            _ = try RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>.clone(temporary_1, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (75 as Swift.UInt32), column: (46 as Swift.UInt32)))
+            _ = try RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>.clone(temporary_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (75 as Swift.UInt32), column: (46 as Swift.UInt32)))
             let boxed_slice: RydshiftMirror.Box<Swift.ArraySlice<crate.std_forwarded_locations.Tracked>> = RydshiftMirror.Box<Swift.ArraySlice<crate.std_forwarded_locations.Tracked>>(RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("slice clone"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).elements[...])
-            _ = try RydshiftMirror.Box<Swift.ArraySlice<crate.std_forwarded_locations.Tracked>>.SliceClone<crate.std_forwarded_locations.impl0>.clone(boxed_slice, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (77 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            _ = try RydshiftMirror.Box<Swift.ArraySlice<crate.std_forwarded_locations.Tracked>>.SliceClone<crate.std_forwarded_locations.impl0>.clone(boxed_slice, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (77 as Swift.UInt32), column: (30 as Swift.UInt32)))
             let temporary_2: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("slice eq"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             let value: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = temporary_2
             let temporary_3: RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("slice eq"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
-            _ = try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>.PartialEq<RydshiftMirror.EqPartialEq<crate.std_forwarded_locations.impl1>>>.eq(value, temporary_3, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (78 as Swift.UInt32), column: (18 as Swift.UInt32)))
+            _ = try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>.PartialEq<RydshiftMirror.EqPartialEq<crate.std_forwarded_locations.impl1>>>.eq(value, temporary_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (78 as Swift.UInt32), column: (18 as Swift.UInt32)))
             let set: RydshiftMirror.BTreeSet<crate.std_forwarded_locations.Tracked> = RydshiftMirror.BTreeSet<crate.std_forwarded_locations.Tracked>.new(crate.std_forwarded_locations.impl4.self)
             let query: crate.std_forwarded_locations.Tracked = crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("btree set"))
             let called_closure_0: (crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked = { (ignored: crate.std_forwarded_locations.Tracked) throws(RydshiftMirror.Panic) -> crate.std_forwarded_locations.Tracked in
@@ -200,7 +200,7 @@ extension crate {
             var temporary: Swift.Optional<RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>> = nil
             do throws(RydshiftMirror.Panic) {
                 temporary = .`some`(RydshiftMirror.Vec<crate.std_forwarded_locations.Tracked>(elements: [crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("vec into iter"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential))
-                _vector = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.VecCloneEach<crate.std_forwarded_locations.impl0>.clone(temporary!, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (85 as Swift.UInt32), column: (62 as Swift.UInt32)))
+                _vector = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.VecCloneEach<crate.std_forwarded_locations.impl0>.clone(temporary!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (85 as Swift.UInt32), column: (62 as Swift.UInt32)))
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped) = temporary {
@@ -221,7 +221,7 @@ extension crate {
                 var temporary_1: Swift.Optional<RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>> = nil
                 do throws(RydshiftMirror.Panic) {
                     temporary_1 = .`some`(RydshiftMirror.Elements([crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("array into iter"))], .sequential))
-                    _array = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.ArrayCloneEach<crate.std_forwarded_locations.impl0>.clone(temporary_1!, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (86 as Swift.UInt32), column: (59 as Swift.UInt32)))
+                    _array = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.ArrayCloneEach<crate.std_forwarded_locations.impl0>.clone(temporary_1!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (86 as Swift.UInt32), column: (59 as Swift.UInt32)))
                 } catch let panic_1 {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped_1) = temporary_1 {
@@ -238,10 +238,10 @@ extension crate {
                         temporary_1 = nil
                         try dropped_1.drop()
                     }
-                    let _option: RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.OptionCloneEach<crate.std_forwarded_locations.impl0>.clone(RydshiftMirror.Elements(optional: Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("option into iter")))), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (87 as Swift.UInt32), column: (65 as Swift.UInt32)))
+                    let _option: RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.OptionCloneEach<crate.std_forwarded_locations.impl0>.clone(RydshiftMirror.Elements(optional: Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("option into iter")))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (87 as Swift.UInt32), column: (65 as Swift.UInt32)))
                     var live__option: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let _result: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.OptionCloneEach<crate.std_forwarded_locations.impl0>>.clone(RydshiftMirror.Elements(optional: RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, ()>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result into iter"))).ok()), at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (90 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                        let _result: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.Elements<crate.std_forwarded_locations.Tracked>.OptionCloneEach<crate.std_forwarded_locations.impl0>>.clone(RydshiftMirror.Elements(optional: RydshiftMirror.RustResult<crate.std_forwarded_locations.Tracked, ()>.ok(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("result into iter"))).ok()), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (90 as Swift.UInt32), column: (10 as Swift.UInt32)))
                         var live__result: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             if RydshiftMirror.Live.holds(live__result) {
@@ -324,7 +324,7 @@ extension crate {
             let mapped: RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_2, called_closure_0).map(value)
             var live_mapped: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let _mapped: RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = try RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(mapped, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (101 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                let _mapped: RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = try RydshiftMirror.MapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(mapped, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (101 as Swift.UInt32), column: (26 as Swift.UInt32)))
                 var live__mapped: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let value_4: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
@@ -351,7 +351,7 @@ extension crate {
                     let filtered: RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_4, called_closure_1).filter(value_3)
                     var live_filtered: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let _filtered: RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(filtered, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (109 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                        let _filtered: RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.FilterIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(filtered, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (109 as Swift.UInt32), column: (30 as Swift.UInt32)))
                         var live__filtered: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             let value_7: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
@@ -378,7 +378,7 @@ extension crate {
                             let filtered_map: RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_7, called_closure_2).filterMap(value_5)
                             var live_filtered_map: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                let _filtered_map: RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = try RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(filtered_map, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (117 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                                let _filtered_map: RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = try RydshiftMirror.FilterMapIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(filtered_map, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (117 as Swift.UInt32), column: (38 as Swift.UInt32)))
                                 var live__filtered_map: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
                                     let value_9: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
@@ -405,7 +405,7 @@ extension crate {
                                     let taken_4: RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_9, called_closure_3).takeWhile(value_8)
                                     var live_taken_4: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
-                                        let _taken: RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(taken_4, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (125 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                        let _taken: RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.TakeWhileIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(taken_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (125 as Swift.UInt32), column: (24 as Swift.UInt32)))
                                         var live__taken: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
                                             let value_11: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
@@ -432,7 +432,7 @@ extension crate {
                                             let skipped: RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_11, called_closure_4).skipWhile(value_10)
                                             var live_skipped: Swift.Bool = true
                                             do throws(RydshiftMirror.Panic) {
-                                                let _skipped: RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(skipped, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (133 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                                let _skipped: RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.SkipWhileIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(skipped, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (133 as Swift.UInt32), column: (28 as Swift.UInt32)))
                                                 var live__skipped: Swift.Bool = true
                                                 do throws(RydshiftMirror.Panic) {
                                                     let value_14: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
@@ -459,7 +459,7 @@ extension crate {
                                                     let mapped_while: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_14, called_closure_5).mapWhile(value_12)
                                                     var live_mapped_while: Swift.Bool = true
                                                     do throws(RydshiftMirror.Panic) {
-                                                        let _mapped_while: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.MapWhileIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>>.clone(mapped_while, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (141 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                                                        let _mapped_while: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.MapWhileIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>>.clone(mapped_while, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (141 as Swift.UInt32), column: (38 as Swift.UInt32)))
                                                         var live__mapped_while: Swift.Bool = true
                                                         do throws(RydshiftMirror.Panic) {
                                                             let value_17: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
@@ -487,7 +487,7 @@ extension crate {
                                                             let scanned: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_17, called_closure_6).scan(value_18, value_15)
                                                             var live_scanned: Swift.Bool = true
                                                             do throws(RydshiftMirror.Panic) {
-                                                                let _scanned: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.ScanIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>, crate.std_forwarded_locations.impl0>>.clone(scanned, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (149 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                                                let _scanned: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.ScanIter<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>, crate.std_forwarded_locations.impl0>>.clone(scanned, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (149 as Swift.UInt32), column: (28 as Swift.UInt32)))
                                                                 var live__scanned: Swift.Bool = true
                                                                 do throws(RydshiftMirror.Panic) {
                                                                     let value_20: crate.std_forwarded_locations.Values = crate.std_forwarded_locations.Values()
@@ -514,7 +514,7 @@ extension crate {
                                                                     let inspected: RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.SteppedBack<crate.std_forwarded_locations.impl7>(value_20, called_closure_7).inspect(value_19)
                                                                     var live_inspected: Swift.Bool = true
                                                                     do throws(RydshiftMirror.Panic) {
-                                                                        let _inspected: RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(inspected, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (156 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                                                                        let _inspected: RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.InspectIter<crate.std_forwarded_locations.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.impl5>>.clone(inspected, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (156 as Swift.UInt32), column: (32 as Swift.UInt32)))
                                                                         var live__inspected: Swift.Bool = true
                                                                         do throws(RydshiftMirror.Panic) {
                                                                             let value_22: Swift.Optional<crate.std_forwarded_locations.Tracked> = Swift.Optional<crate.std_forwarded_locations.Tracked>.`some`(crate.std_forwarded_locations.Tracked(RydshiftMirror.Str("successors value")))
@@ -539,7 +539,7 @@ extension crate {
                                                                             let successors: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Successors<crate.std_forwarded_locations.Tracked>(value_22, value_21)
                                                                             var live_successors: Swift.Bool = true
                                                                             do throws(RydshiftMirror.Panic) {
-                                                                                let _successors: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.Successors<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>>.clone(successors, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (164 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                                                                                let _successors: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.Successors<crate.std_forwarded_locations.Tracked>.Clone<crate.std_forwarded_locations.impl0>>.clone(successors, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (164 as Swift.UInt32), column: (34 as Swift.UInt32)))
                                                                                 var live__successors: Swift.Bool = true
                                                                                 do throws(RydshiftMirror.Panic) {
                                                                                     var value_23: RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>>
@@ -563,7 +563,7 @@ extension crate {
                                                                                     let from_fn: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.FromFn<crate.std_forwarded_locations.Tracked>(value_23)
                                                                                     var live_from_fn: Swift.Bool = true
                                                                                     do throws(RydshiftMirror.Panic) {
-                                                                                        let _from_fn: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.FromFn<crate.std_forwarded_locations.Tracked>.Clone>.clone(from_fn, at: RydshiftMirror.Location(file: "fixtures/src/std_forwarded_locations.rs", line: (172 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                                                                        let _from_fn: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = try RydshiftMirror.IterClone<crate.std_forwarded_locations.Tracked, RydshiftMirror.FromFn<crate.std_forwarded_locations.Tracked>.Clone>.clone(from_fn, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_forwarded_locations.rs", line: (172 as Swift.UInt32), column: (28 as Swift.UInt32)))
                                                                                         var live__from_fn: Swift.Bool = true
                                                                                         do throws(RydshiftMirror.Panic) {
                                                                                             if RydshiftMirror.Live.holds(live__from_fn) {

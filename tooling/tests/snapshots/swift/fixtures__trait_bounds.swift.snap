@@ -134,7 +134,7 @@ extension crate {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let operand: Swift.Optional<RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = .`some`(function)
-                let result: Swift.Int32 = try operand!.call(value, RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let result: Swift.Int32 = try operand!.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -154,7 +154,7 @@ extension crate {
         public static func twice(_ next: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             var live_next: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try next.call(RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut), try next.call(RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (20 as Swift.UInt32), column: (14 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(try next.call(RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut), try next.call(RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (20 as Swift.UInt32), column: (14 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_next) {
                     live_next = false
                     try next.drop()
@@ -186,7 +186,7 @@ extension crate {
             do {
                 var value_2: RydshiftMirror.Arguments
                 let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_3: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value_3, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (25 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value_3, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (25 as Swift.UInt32), column: (34 as Swift.UInt32)))
                 }
                 let value_4 = RydshiftMirror.Owning(called_closure_1, drop: nil)
                 let called_closure_2: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -207,7 +207,7 @@ extension crate {
             do {
                 var value_6: RydshiftMirror.Arguments
                 let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (30 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (30 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     return count
                 }
                 let value_7 = RydshiftMirror.Owning(called_closure_4, drop: nil)
@@ -232,14 +232,14 @@ extension crate {
                     let number: RydshiftMirror.MutRef<Swift.Int32> = value_9.place(index)
                     do {
                         let value_10 = number
-                        value_10.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_10.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (36 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_10.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_10.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (36 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
             }
             do {
                 var value_11: RydshiftMirror.Arguments
                 let value_12: RydshiftMirror.Vec<Swift.Int32> = numbers
-                let temporary: RydshiftMirror.RustString = try RydshiftMirror.RustString.Add.add(RydshiftMirror.RustString(RydshiftMirror.Str("a")), RydshiftMirror.Str("b"), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (38 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                let temporary: RydshiftMirror.RustString = try RydshiftMirror.RustString.Add.add(RydshiftMirror.RustString(RydshiftMirror.Str("a")), RydshiftMirror.Str("b"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (38 as Swift.UInt32), column: (34 as Swift.UInt32)))
                 let args_6: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.RustString) = (value_12, temporary)
                 let value_13: RydshiftMirror.Vec<Swift.Int32> = args_6.0
                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -259,7 +259,7 @@ extension crate {
             func make(_ taken: Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32> {
                 var total_1: Swift.Int32 = taken
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    total_1 = try RydshiftMirror.Integer<Swift.Int32>.add(total_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (42 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    total_1 = try RydshiftMirror.Integer<Swift.Int32>.add(total_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (42 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     return total_1
                 }
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.Int32> in
@@ -304,6 +304,6 @@ extension crate.trait_bounds.Mathy {
     }
 
     public static func add_three(_ a: T, _ b: T, _ c: T) throws(RydshiftMirror.Panic) -> T {
-        return try Self.Bound2.add(try Self.Bound2.add(Self.Bound3.copy(a), Self.Bound3.copy(b), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (9 as Swift.UInt32), column: (9 as Swift.UInt32))), Self.Bound3.copy(c), at: RydshiftMirror.Location(file: "fixtures/src/trait_bounds.rs", line: (9 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        return try Self.Bound2.add(try Self.Bound2.add(Self.Bound3.copy(a), Self.Bound3.copy(b), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (9 as Swift.UInt32), column: (9 as Swift.UInt32))), Self.Bound3.copy(c), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (9 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 }

@@ -73,11 +73,11 @@ extension crate {
             }
             try crate.try_reserve.report(RydshiftMirror.Str("vec exact"), values.tryReserveExact((2 as Swift.UInt)))
             try crate.try_reserve.report(RydshiftMirror.Str("vec huge"), values.tryReserve((18446744073709551615 as Swift.UInt)))
-            try crate.try_reserve.report(RydshiftMirror.Str("vec overflow bytes"), values.tryReserve(try RydshiftMirror.Integer<Swift.UInt>.div((18446744073709551615 as Swift.UInt), (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (20 as Swift.UInt32), column: (53 as Swift.UInt32)))))
+            try crate.try_reserve.report(RydshiftMirror.Str("vec overflow bytes"), values.tryReserve(try RydshiftMirror.Integer<Swift.UInt>.div((18446744073709551615 as Swift.UInt), (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (20 as Swift.UInt32), column: (53 as Swift.UInt32)))))
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("ab"))
             try crate.try_reserve.report(RydshiftMirror.Str("string"), text.tryReserve((5 as Swift.UInt)))
             try crate.try_reserve.report(RydshiftMirror.Str("string huge"), text.tryReserve((18446744073709551615 as Swift.UInt)))
-            try crate.try_reserve.report(RydshiftMirror.Str("string exact huge"), text.tryReserveExact(try RydshiftMirror.Integer<Swift.UInt>.sub((18446744073709551615 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (24 as Swift.UInt32), column: (56 as Swift.UInt32)))))
+            try crate.try_reserve.report(RydshiftMirror.Str("string exact huge"), text.tryReserveExact(try RydshiftMirror.Integer<Swift.UInt>.sub((18446744073709551615 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (24 as Swift.UInt32), column: (56 as Swift.UInt32)))))
             let deque: RydshiftMirror.VecDeque<Swift.UInt8> = RydshiftMirror.VecDeque<Swift.UInt8>(growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             try crate.try_reserve.report(RydshiftMirror.Str("deque"), deque.tryReserve((4 as Swift.UInt)))
             try crate.try_reserve.report(RydshiftMirror.Str("deque huge"), deque.tryReserve((18446744073709551615 as Swift.UInt)))
@@ -93,11 +93,11 @@ extension crate {
             let zero_1: RydshiftMirror.Vec<()> = zero
             try crate.try_reserve.report(RydshiftMirror.Str("zst"), zero_1.tryReserve((18446744073709551615 as Swift.UInt)))
             let temporary: RydshiftMirror.Vec<Swift.UInt64> = RydshiftMirror.Vec<Swift.UInt64>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
-            let error: RydshiftMirror.TryReserveError = try temporary.tryReserve((18446744073709551615 as Swift.UInt)).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (39 as Swift.UInt32), column: (59 as Swift.UInt32)))
-            let cloned: RydshiftMirror.TryReserveError = try RydshiftMirror.TryReserveError.Clone.clone(error, at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (40 as Swift.UInt32), column: (24 as Swift.UInt32)))
+            let error: RydshiftMirror.TryReserveError = try temporary.tryReserve((18446744073709551615 as Swift.UInt)).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (39 as Swift.UInt32), column: (59 as Swift.UInt32)))
+            let cloned: RydshiftMirror.TryReserveError = try RydshiftMirror.TryReserveError.Clone.clone(error, at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (40 as Swift.UInt32), column: (24 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.TryReserveError.PartialEq>.eq(error, cloned, at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (41 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.TryReserveError.PartialEq>.eq(error, cloned, at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (41 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_3: Swift.Bool = args_2._0
                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_3, formatter_1)
@@ -111,18 +111,18 @@ extension crate {
 
         public static func panic_case_map_reserve_overflow() throws(RydshiftMirror.Panic) -> () {
             let map: RydshiftMirror.HashMap<Swift.UInt64, Swift.UInt64, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt64, Swift.UInt64, RydshiftMirror.RandomState>.new(RydshiftMirror.Integer<Swift.UInt64>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq>.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide)
-            try map.reserve(try RydshiftMirror.Integer<Swift.UInt>.div((18446744073709551615 as Swift.UInt), (4 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (47 as Swift.UInt32), column: (17 as Swift.UInt32))))
+            try map.reserve(try RydshiftMirror.Integer<Swift.UInt>.div((18446744073709551615 as Swift.UInt), (4 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (47 as Swift.UInt32), column: (17 as Swift.UInt32))))
             return
         }
 
         public static func panic_case_string_reserve_overflow() throws(RydshiftMirror.Panic) -> () {
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString()
-            try text.reserveExact(try RydshiftMirror.Integer<Swift.UInt>.sub((18446744073709551615 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (53 as Swift.UInt32), column: (24 as Swift.UInt32))))
+            try text.reserveExact(try RydshiftMirror.Integer<Swift.UInt>.sub((18446744073709551615 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (53 as Swift.UInt32), column: (24 as Swift.UInt32))))
             return
         }
 
         public static func panic_case_map_with_capacity_overflow() throws(RydshiftMirror.Panic) -> () {
-            let map: RydshiftMirror.HashMap<Swift.UInt64, Swift.UInt64, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt64, Swift.UInt64, RydshiftMirror.RandomState>.withCapacity(try RydshiftMirror.Integer<Swift.UInt>.div((18446744073709551615 as Swift.UInt), (9 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/try_reserve.rs", line: (58 as Swift.UInt32), column: (57 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt64>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq>.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide)
+            let map: RydshiftMirror.HashMap<Swift.UInt64, Swift.UInt64, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt64, Swift.UInt64, RydshiftMirror.RandomState>.withCapacity(try RydshiftMirror.Integer<Swift.UInt>.div((18446744073709551615 as Swift.UInt), (9 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/try_reserve.rs", line: (58 as Swift.UInt32), column: (57 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt64>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq>.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(map.capacity)

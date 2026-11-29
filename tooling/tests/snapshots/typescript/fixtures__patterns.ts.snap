@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/patterns.rs", 43, 34);
-const panicSite1 = Location.at("fixtures/src/patterns.rs", 44, 47);
-const panicSite2 = Location.at("fixtures/src/patterns.rs", 59, 27);
-const panicSite3 = Location.at("fixtures/src/patterns.rs", 76, 44);
-const panicSite4 = Location.at("fixtures/src/patterns.rs", 107, 19);
-const panicSite5 = Location.at("fixtures/src/patterns.rs", 114, 50);
-const panicSite6 = Location.at("fixtures/src/patterns.rs", 116, 52);
-const panicSite7 = Location.at("fixtures/src/patterns.rs", 143, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/patterns.rs", 43, 34);
+const panicSite1 = Location.at("tooling/fixtures/src/patterns.rs", 44, 47);
+const panicSite2 = Location.at("tooling/fixtures/src/patterns.rs", 59, 27);
+const panicSite3 = Location.at("tooling/fixtures/src/patterns.rs", 76, 44);
+const panicSite4 = Location.at("tooling/fixtures/src/patterns.rs", 107, 19);
+const panicSite5 = Location.at("tooling/fixtures/src/patterns.rs", 114, 50);
+const panicSite6 = Location.at("tooling/fixtures/src/patterns.rs", 116, 52);
+const panicSite7 = Location.at("tooling/fixtures/src/patterns.rs", 143, 5);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 var SPECIALCell: {
 	v: number;

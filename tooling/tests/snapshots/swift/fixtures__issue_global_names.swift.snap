@@ -14,7 +14,7 @@ extension crate {
         }
 
         public static func console(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Integer<Swift.UInt32>.add(value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/issue_global_names.rs", line: (8 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.add(value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_global_names.rs", line: (8 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func require(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.UInt {
@@ -25,10 +25,10 @@ extension crate {
             let eval: Swift.UInt32 = (2 as Swift.UInt32)
             let arguments: Swift.UInt32 = (3 as Swift.UInt32)
             let undefined: Swift.UInt32 = (5 as Swift.UInt32)
-            let window: crate.issue_global_names.Generator = crate.issue_global_names.Generator(value: try RydshiftMirror.Integer<Swift.UInt32>.add(eval, arguments, at: RydshiftMirror.Location(file: "fixtures/src/issue_global_names.rs", line: (20 as Swift.UInt32), column: (16 as Swift.UInt32))))
+            let window: crate.issue_global_names.Generator = crate.issue_global_names.Generator(value: try RydshiftMirror.Integer<Swift.UInt32>.add(eval, arguments, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_global_names.rs", line: (20 as Swift.UInt32), column: (16 as Swift.UInt32))))
             let process: Swift.UInt32 = try crate.issue_global_names.console(undefined)
             let module: Swift.UInt = try crate.issue_global_names.require(RydshiftMirror.Str("module"))
-            let exports: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.mul(window.value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/issue_global_names.rs", line: (24 as Swift.UInt32), column: (19 as Swift.UInt32)))
+            let exports: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.mul(window.value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_global_names.rs", line: (24 as Swift.UInt32), column: (19 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt, Swift.UInt32) = (window.value, eval, arguments, undefined, process, module, exports)

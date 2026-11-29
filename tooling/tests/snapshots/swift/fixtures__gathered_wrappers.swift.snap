@@ -48,7 +48,7 @@ extension crate {
                     let cow: RydshiftMirror.Cow<RydshiftMirror.Str, RydshiftMirror.RustString> = RydshiftMirror.Cow<RydshiftMirror.Str, RydshiftMirror.RustString>.Owned(try RydshiftMirror.Elements([("c" as Swift.Unicode.Scalar), ("d" as Swift.Unicode.Scalar)], .positional).collectString())
                     let cow_strs: RydshiftMirror.Cow<RydshiftMirror.Str, RydshiftMirror.RustString> = RydshiftMirror.Cow<RydshiftMirror.Str, RydshiftMirror.RustString>.Owned(try RydshiftMirror.Elements([RydshiftMirror.Str("e"), RydshiftMirror.Str("f")], .positional).collectString())
                     let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                        return (try RydshiftMirror.Integer<Swift.UInt8>.rem(value, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/gathered_wrappers.rs", line: (21 as Swift.UInt32), column: (56 as Swift.UInt32)))) == (1 as Swift.UInt8)
+                        return (try RydshiftMirror.Integer<Swift.UInt8>.rem(value, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/gathered_wrappers.rs", line: (21 as Swift.UInt32), column: (56 as Swift.UInt32)))) == (1 as Swift.UInt8)
                     }
                     let cow_slice: RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Cow<Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>>.Owned(try RydshiftMirror.RustRange<Swift.UInt8>((5 as Swift.UInt8), (9 as Swift.UInt8)).filter(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
                     do {

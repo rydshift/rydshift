@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, some, ok, err, panicLiteral, Result, Unit, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/user_management.rs", 245, 6);
+const panicSite0 = Location.at("tooling/fixtures/src/user_management.rs", 245, 6);
 export type UserAccount = {
 	userId: number;
 	userName: RustString;

@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/peek_mut.rs", 47, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/peek_mut.rs", 47, 13);
 function dropGlue0(value: Ranked): void {
 	drop(value);
 }

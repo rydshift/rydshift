@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Char, RustString, Fmt, Dyn, print, Io, Vec, Cmp, unwinding, Option, Result, Tuple, Range, ref, deref, Ordering, Discriminant, Iter, Location, Hasher, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
 import type { Arguments, Argument, ErasedIteratorRecord, Ref, OrderingType, IoReadRecord, BufReadRecord, Cursor, BuildHasher, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_object_reaches.rs", 25, 6);
-const panicSite1 = Location.at("fixtures/src/std_object_reaches.rs", 25, 28);
-const panicSite2 = Location.at("fixtures/src/std_object_reaches.rs", 25, 49);
+const panicSite0 = Location.at("tooling/fixtures/src/std_object_reaches.rs", 25, 6);
+const panicSite1 = Location.at("tooling/fixtures/src/std_object_reaches.rs", 25, 28);
+const panicSite2 = Location.at("tooling/fixtures/src/std_object_reaches.rs", 25, 49);
 export function rank(self: number): number {
 	return self;
 }

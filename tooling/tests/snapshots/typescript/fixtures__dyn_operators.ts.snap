@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, unwinding, Option, ref, deref as mirrorDeref, Ordering, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/dyn_operators.rs", 26, 19);
-const panicSite1 = Location.at("fixtures/src/dyn_operators.rs", 26, 9);
-const panicSite2 = Location.at("fixtures/src/dyn_operators.rs", 82, 29);
-const panicSite3 = Location.at("fixtures/src/dyn_operators.rs", 82, 40);
-const panicSite4 = Location.at("fixtures/src/dyn_operators.rs", 83, 12);
-const panicSite5 = Location.at("fixtures/src/dyn_operators.rs", 84, 27);
-const panicSite6 = Location.at("fixtures/src/dyn_operators.rs", 53, 5);
-const panicSite7 = Location.at("fixtures/src/dyn_operators.rs", 59, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/dyn_operators.rs", 26, 19);
+const panicSite1 = Location.at("tooling/fixtures/src/dyn_operators.rs", 26, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/dyn_operators.rs", 82, 29);
+const panicSite3 = Location.at("tooling/fixtures/src/dyn_operators.rs", 82, 40);
+const panicSite4 = Location.at("tooling/fixtures/src/dyn_operators.rs", 83, 12);
+const panicSite5 = Location.at("tooling/fixtures/src/dyn_operators.rs", 84, 27);
+const panicSite6 = Location.at("tooling/fixtures/src/dyn_operators.rs", 53, 5);
+const panicSite7 = Location.at("tooling/fixtures/src/dyn_operators.rs", 59, 5);
 type Score = {
 	0: number;
 };

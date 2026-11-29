@@ -66,7 +66,7 @@ extension crate {
             var operand: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy(start))
             var value: crate.drop_destructuring.Noisy
             do throws(RydshiftMirror.Panic) {
-                value = crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (22 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                value = crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (22 as Swift.UInt32), column: (30 as Swift.UInt32))))
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped) = operand {
@@ -80,10 +80,10 @@ extension crate {
             var operand_2: Swift.Optional<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = .`some`((operand!, value))
             var value_2: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)
             do throws(RydshiftMirror.Panic) {
-                var operand_3: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (23 as Swift.UInt32), column: (16 as Swift.UInt32)))))
+                var operand_3: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (23 as Swift.UInt32), column: (16 as Swift.UInt32)))))
                 var value_1: crate.drop_destructuring.Noisy
                 do throws(RydshiftMirror.Panic) {
-                    value_1 = crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (23 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                    value_1 = crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (23 as Swift.UInt32), column: (34 as Swift.UInt32))))
                 } catch let panic_1 {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         do throws(RydshiftMirror.Panic) {
@@ -150,10 +150,10 @@ extension crate {
             var operand_5: Swift.Optional<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = .`some`(value_2)
             var value_4: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)
             do throws(RydshiftMirror.Panic) {
-                var operand_6: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (24 as Swift.UInt32), column: (16 as Swift.UInt32)))))
+                var operand_6: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (4 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (24 as Swift.UInt32), column: (16 as Swift.UInt32)))))
                 var value_3: crate.drop_destructuring.Noisy
                 do throws(RydshiftMirror.Panic) {
-                    value_3 = crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (24 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                    value_3 = crate.drop_destructuring.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(start, (5 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (24 as Swift.UInt32), column: (34 as Swift.UInt32))))
                 } catch let panic_3 {
                     let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         do throws(RydshiftMirror.Panic) {
@@ -344,8 +344,8 @@ extension crate {
                                         try RydshiftMirror.Io.print(value_1)
                                     }
                                     do {
-                                        let value_5 = try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, right._0, at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (32 as Swift.UInt32), column: (18 as Swift.UInt32)))
-                                        total = try RydshiftMirror.Integer<Swift.UInt8>.add(total, value_5, at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (32 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                        let value_5 = try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, right._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (32 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                                        total = try RydshiftMirror.Integer<Swift.UInt8>.add(total, value_5, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (32 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                     }
                                 } catch let panic {
                                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -1242,7 +1242,7 @@ extension crate {
                 var live_left: Swift.Bool = true
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, right._0, at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (79 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, right._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (79 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try crate.drop_destructuring.Noisy._drop(right)
@@ -2369,7 +2369,7 @@ extension crate {
                                     }
                                     do {
                                         let value_6 = above
-                                        total = try RydshiftMirror.Integer<Swift.UInt8>.add(total, value_6, at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (151 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                        total = try RydshiftMirror.Integer<Swift.UInt8>.add(total, value_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (151 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                     }
                                 } catch let panic {
                                     let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -2519,7 +2519,7 @@ extension crate {
                             holds_part = false
                             var live_left: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                let value_1 = (try crate.drop_destructuring.pairs(try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (158 as Swift.UInt32), column: (33 as Swift.UInt32))))).intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                                let value_1 = (try crate.drop_destructuring.pairs(try RydshiftMirror.Integer<Swift.UInt8>.add(left._0, (100 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (158 as Swift.UInt32), column: (33 as Swift.UInt32))))).intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                                     do throws(RydshiftMirror.Panic) {
                                         try crate.drop_destructuring.Noisy._drop(dropped.0)
                                     } catch let dropping {
@@ -2776,8 +2776,8 @@ extension crate {
                     let values: Swift.Array<Swift.UInt8> = [(1 as Swift.UInt8), (2 as Swift.UInt8)]
                     let value_2: Swift.UInt8 = left._0
                     let value = values
-                    let value_1 = try RydshiftMirror.Bounds.checked(index, value.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (170 as Swift.UInt32), column: (14 as Swift.UInt32)))
-                    let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(value_2, value[value_1], at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (170 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let value_1 = try RydshiftMirror.Bounds.checked(index, value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (170 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(value_2, value[value_1], at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (170 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_left) {
                         live_left = false
                         try crate.drop_destructuring.Noisy._drop(left)
@@ -3337,8 +3337,8 @@ extension crate {
                                 var value_2: RydshiftMirror.Arguments
                                 let value_5: Swift.UInt8 = left._0
                                 let value_3 = values
-                                let value_4 = try RydshiftMirror.Bounds.checked(Swift.UInt(try RydshiftMirror.Integer<Swift.UInt8>.sub(left._0, (90 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (257 as Swift.UInt32), column: (57 as Swift.UInt32)))), value_3.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (257 as Swift.UInt32), column: (38 as Swift.UInt32)))
-                                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt8>.add(value_5, value_3[value_4], at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (257 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                                let value_4 = try RydshiftMirror.Bounds.checked(Swift.UInt(try RydshiftMirror.Integer<Swift.UInt8>.sub(left._0, (90 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (257 as Swift.UInt32), column: (57 as Swift.UInt32)))), value_3.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (257 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt8>.add(value_5, value_3[value_4], at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (257 as Swift.UInt32), column: (29 as Swift.UInt32))))
                                 let value_6: Swift.UInt8 = args._0
                                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_6, formatter)
@@ -3431,7 +3431,7 @@ extension crate.drop_destructuring.Tally {
                         value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("method "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                         try RydshiftMirror.Io.print(value)
                     }
-                    let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, left._0, at: RydshiftMirror.Location(file: "fixtures/src/drop_destructuring.rs", line: (97 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(this._0, left._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_destructuring.rs", line: (97 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_last) {
                         live_last = false
                         try crate.drop_destructuring.Noisy._drop(last)

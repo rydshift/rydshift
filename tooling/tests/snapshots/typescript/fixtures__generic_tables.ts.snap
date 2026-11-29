@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, U64, Usize, IntegerCrossing, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Unit, Range, Discriminant, HashMap, HashSet, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, Hasher, SortLayout, ArrayIter, MapIter, EnumerateIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/generic_tables.rs", 16, 24);
-const panicSite1 = Location.at("fixtures/src/generic_tables.rs", 16, 39);
-const panicSite2 = Location.at("fixtures/src/generic_tables.rs", 17, 24);
-const panicSite3 = Location.at("fixtures/src/generic_tables.rs", 18, 27);
-const panicSite4 = Location.at("fixtures/src/generic_tables.rs", 18, 51);
-const panicSite5 = Location.at("fixtures/src/generic_tables.rs", 44, 35);
-const panicSite6 = Location.at("fixtures/src/generic_tables.rs", 58, 14);
-const panicSite7 = Location.at("fixtures/src/generic_tables.rs", 67, 13);
-const panicSite8 = Location.at("fixtures/src/generic_tables.rs", 76, 28);
+const panicSite0 = Location.at("tooling/fixtures/src/generic_tables.rs", 16, 24);
+const panicSite1 = Location.at("tooling/fixtures/src/generic_tables.rs", 16, 39);
+const panicSite2 = Location.at("tooling/fixtures/src/generic_tables.rs", 17, 24);
+const panicSite3 = Location.at("tooling/fixtures/src/generic_tables.rs", 18, 27);
+const panicSite4 = Location.at("tooling/fixtures/src/generic_tables.rs", 18, 51);
+const panicSite5 = Location.at("tooling/fixtures/src/generic_tables.rs", 44, 35);
+const panicSite6 = Location.at("tooling/fixtures/src/generic_tables.rs", 58, 14);
+const panicSite7 = Location.at("tooling/fixtures/src/generic_tables.rs", 67, 13);
+const panicSite8 = Location.at("tooling/fixtures/src/generic_tables.rs", 76, 28);
 const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 function dropGlue0<V>(value: Option<V>, drop0?: (value: V) => void): void {

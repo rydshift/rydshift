@@ -4,21 +4,21 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Fmt, Closure, print, Vec, Cmp, Option, Result, Tuple, RefRecord, Discriminant, RangeTo, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/slice_runs.rs", 7, 29);
-const panicSite1 = Location.at("fixtures/src/slice_runs.rs", 8, 29);
-const panicSite2 = Location.at("fixtures/src/slice_runs.rs", 9, 29);
-const panicSite3 = Location.at("fixtures/src/slice_runs.rs", 10, 27);
-const panicSite4 = Location.at("fixtures/src/slice_runs.rs", 14, 26);
-const panicSite5 = Location.at("fixtures/src/slice_runs.rs", 18, 26);
-const panicSite6 = Location.at("fixtures/src/slice_runs.rs", 19, 9);
-const panicSite7 = Location.at("fixtures/src/slice_runs.rs", 35, 37);
-const panicSite8 = Location.at("fixtures/src/slice_runs.rs", 40, 40);
-const panicSite9 = Location.at("fixtures/src/slice_runs.rs", 44, 43);
-const panicSite10 = Location.at("fixtures/src/slice_runs.rs", 49, 13);
-const panicSite11 = Location.at("fixtures/src/slice_runs.rs", 75, 44);
-const panicSite12 = Location.at("fixtures/src/slice_runs.rs", 99, 15);
-const panicSite13 = Location.at("fixtures/src/slice_runs.rs", 114, 20);
-const panicSite14 = Location.at("fixtures/src/slice_runs.rs", 120, 20);
+const panicSite0 = Location.at("tooling/fixtures/src/slice_runs.rs", 7, 29);
+const panicSite1 = Location.at("tooling/fixtures/src/slice_runs.rs", 8, 29);
+const panicSite2 = Location.at("tooling/fixtures/src/slice_runs.rs", 9, 29);
+const panicSite3 = Location.at("tooling/fixtures/src/slice_runs.rs", 10, 27);
+const panicSite4 = Location.at("tooling/fixtures/src/slice_runs.rs", 14, 26);
+const panicSite5 = Location.at("tooling/fixtures/src/slice_runs.rs", 18, 26);
+const panicSite6 = Location.at("tooling/fixtures/src/slice_runs.rs", 19, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/slice_runs.rs", 35, 37);
+const panicSite8 = Location.at("tooling/fixtures/src/slice_runs.rs", 40, 40);
+const panicSite9 = Location.at("tooling/fixtures/src/slice_runs.rs", 44, 43);
+const panicSite10 = Location.at("tooling/fixtures/src/slice_runs.rs", 49, 13);
+const panicSite11 = Location.at("tooling/fixtures/src/slice_runs.rs", 75, 44);
+const panicSite12 = Location.at("tooling/fixtures/src/slice_runs.rs", 99, 15);
+const panicSite13 = Location.at("tooling/fixtures/src/slice_runs.rs", 114, 20);
+const panicSite14 = Location.at("tooling/fixtures/src/slice_runs.rs", 120, 20);
 function chunked(): undefined {
 	const values: number[] = [
 		1,

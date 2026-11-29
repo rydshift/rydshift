@@ -150,7 +150,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.composed_layouts.Wide) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Wide {
-                return crate.composed_layouts.Wide(try RydshiftMirror.Integer<Swift.UInt64>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (31 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Arrays<Swift.UInt64>.Clone<RydshiftMirror.Integer<Swift.UInt64>.Clone>.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (31 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.composed_layouts.Wide(try RydshiftMirror.Integer<Swift.UInt64>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (31 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Arrays<Swift.UInt64>.Clone<RydshiftMirror.Integer<Swift.UInt64>.Clone>.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (31 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -166,7 +166,7 @@ extension crate {
             public static func eq(_ this: crate.composed_layouts.Wide, _ other: crate.composed_layouts.Wide) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = this._0 == other._0
                 if decided {
-                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Arrays<Swift.UInt64>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq>>>.eq(this._1, other._1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (31 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Arrays<Swift.UInt64>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt64>.PartialEq>>>.eq(this._1, other._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (31 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -255,7 +255,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.composed_layouts.Counted) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Counted {
-                return crate.composed_layouts.Counted(try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (48 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Cell<Swift.UInt32>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (48 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.composed_layouts.Counted(try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (48 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Cell<Swift.UInt32>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (48 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -371,7 +371,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.composed_layouts.Tagged<T>) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Tagged<T> {
-                return crate.composed_layouts.Tagged<T>(tag: try RydshiftMirror.Copied<Swift.Bool>.clone(this.tag, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (17 as Swift.UInt32))), value: try Witness1.clone(this.value, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.composed_layouts.Tagged<T>(tag: try RydshiftMirror.Copied<Swift.Bool>.clone(this.tag, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (17 as Swift.UInt32))), value: try Witness1.clone(this.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -387,7 +387,7 @@ extension crate {
             public static func eq(_ this: crate.composed_layouts.Tagged<T>, _ other: crate.composed_layouts.Tagged<T>) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = this.tag == other.tag
                 if decided {
-                    decided = try Witness1.eq(this.value, other.value, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try Witness1.eq(this.value, other.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -403,13 +403,13 @@ extension crate {
             }
 
             public static func partialCmp(_ this: crate.composed_layouts.Tagged<T>, _ other: crate.composed_layouts.Tagged<T>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
-                let value: Swift.Optional<RydshiftMirror.Ordering> = try RydshiftMirror.Boolean.PartialOrd.partialCmp(this.tag, other.tag, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                let value: Swift.Optional<RydshiftMirror.Ordering> = try RydshiftMirror.Boolean.PartialOrd.partialCmp(this.tag, other.tag, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (39 as Swift.UInt32)))
                 block: do {
                     block_1: do {
                         if !((value != nil) && (value! == RydshiftMirror.Ordering.Equal)) {
                             break block_1
                         }
-                        return try Witness1.partialCmp(this.value, other.value, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                        return try Witness1.partialCmp(this.value, other.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (74 as Swift.UInt32), column: (39 as Swift.UInt32)))
                     }
                     block_2: do {
                         let cmp: Swift.Optional<RydshiftMirror.Ordering> = value
@@ -592,7 +592,7 @@ extension crate {
                             break block_1
                         }
                         let __self_0: L = value._Left_0
-                        return crate.composed_layouts.Either<L, R>.Left(try Witness2.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.composed_layouts.Either<L, R>.Left(try Witness2.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
@@ -600,10 +600,10 @@ extension crate {
                         }
                         let __self_0_1: R = value._Right_0
                         let __self_1: Swift.UInt8 = value._Right_1
-                        var operand_1: Swift.Optional<R> = .`some`(try Witness3.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        var operand_1: Swift.Optional<R> = .`some`(try Witness3.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32))))
                         var value_1: Swift.UInt8
                         do throws(RydshiftMirror.Panic) {
-                            value_1 = try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                            value_1 = try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32)))
                         } catch let panic {
                             let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if case .`some`(let dropped) = operand_1 {
@@ -642,7 +642,7 @@ extension crate {
                             }
                             let __self_0: L = value_1.0._Left_0
                             let __arg1_0: L = value_1.1._Left_0
-                            value = try RydshiftMirror.Referred<L, RydshiftMirror.SharedReference>.PartialEq<Witness2>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.Referred<L, RydshiftMirror.SharedReference>.PartialEq<Witness2>.eq(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_2: do {
@@ -655,7 +655,7 @@ extension crate {
                             let __arg1_1: Swift.UInt8 = value_1.1._Right_1
                             var decided: Swift.Bool = __self_1 == __arg1_1
                             if decided {
-                                decided = try RydshiftMirror.Referred<R, RydshiftMirror.SharedReference>.PartialEq<Witness3>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                decided = try RydshiftMirror.Referred<R, RydshiftMirror.SharedReference>.PartialEq<Witness3>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             }
                             value = decided
                             break block
@@ -688,7 +688,7 @@ extension crate {
                         }
                         let __self_0: L = value.0._Left_0
                         let __arg1_0: L = value.1._Left_0
-                        return try Witness2.partialCmp(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                        return try Witness2.partialCmp(__self_0, __arg1_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
                     }
                     block_2: do {
                         if !((value.0._variant == (1 as Swift.Int)) && (value.1._variant == (1 as Swift.Int))) {
@@ -698,13 +698,13 @@ extension crate {
                         let __self_1: Swift.UInt8 = value.0._Right_1
                         let __arg1_0_1: R = value.1._Right_0
                         let __arg1_1: Swift.UInt8 = value.1._Right_1
-                        let value_1: Swift.Optional<RydshiftMirror.Ordering> = try Witness4.partialCmp(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                        let value_1: Swift.Optional<RydshiftMirror.Ordering> = try Witness4.partialCmp(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
                         block_3: do {
                             block_4: do {
                                 if !((value_1 != nil) && (value_1! == RydshiftMirror.Ordering.Equal)) {
                                     break block_4
                                 }
-                                return try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.partialCmp(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                                return try RydshiftMirror.Integer<Swift.UInt8>.PartialOrd.partialCmp(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
                             }
                             block_5: do {
                                 let cmp: Swift.Optional<RydshiftMirror.Ordering> = value_1
@@ -713,7 +713,7 @@ extension crate {
                         }
                     }
                     block_6: do {
-                        return try RydshiftMirror.Integer<Swift.Int>.PartialOrd.partialCmp(this._discriminant, other._discriminant, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                        return try RydshiftMirror.Integer<Swift.Int>.PartialOrd.partialCmp(this._discriminant, other._discriminant, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (81 as Swift.UInt32), column: (39 as Swift.UInt32)))
                     }
                 }
             }
@@ -823,10 +823,10 @@ extension crate {
                 }, crate.composed_layouts._Composed0<Layout0, Layout1>.layout)
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("\n")))
                 let called_closure_2: (K) throws(RydshiftMirror.Panic) -> Swift.Array<K> = { (key: K) throws(RydshiftMirror.Panic) -> Swift.Array<K> in
-                    var operand_2: Swift.Optional<K> = .`some`(try Witness5.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (103 as Swift.UInt32), column: (62 as Swift.UInt32))))
+                    var operand_2: Swift.Optional<K> = .`some`(try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (103 as Swift.UInt32), column: (62 as Swift.UInt32))))
                     var value: K
                     do throws(RydshiftMirror.Panic) {
-                        value = try Witness5.clone(key, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (103 as Swift.UInt32), column: (75 as Swift.UInt32)))
+                        value = try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (103 as Swift.UInt32), column: (75 as Swift.UInt32)))
                     } catch let panic {
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if case .`some`(let dropped) = operand_2 {
@@ -859,10 +859,10 @@ extension crate {
                     let options: RydshiftMirror.Vec<Swift.Optional<crate.composed_layouts.Tagged<K>>> = try operand_4!.map({ (parameter: (Swift.UInt, K)) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.composed_layouts.Tagged<K>> in
                         let index: Swift.UInt = parameter.0
                         let key_1: K = parameter.1
-                        let value_2: Swift.Bool = (try RydshiftMirror.Integer<Swift.UInt>.rem(index, (4 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (110 as Swift.UInt32), column: (14 as Swift.UInt32)))) != (0 as Swift.UInt)
+                        let value_2: Swift.Bool = (try RydshiftMirror.Integer<Swift.UInt>.rem(index, (4 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (110 as Swift.UInt32), column: (14 as Swift.UInt32)))) != (0 as Swift.UInt)
                         let key_2: K = key_1
                         let value_1 = { () throws(RydshiftMirror.Panic) -> crate.composed_layouts.Tagged<K> in
-                            return crate.composed_layouts.Tagged<K>(tag: (try RydshiftMirror.Integer<Swift.UInt>.rem(index, (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (111 as Swift.UInt32), column: (22 as Swift.UInt32)))) == (0 as Swift.UInt), value: try Witness5.clone(key_2, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (112 as Swift.UInt32), column: (28 as Swift.UInt32))))
+                            return crate.composed_layouts.Tagged<K>(tag: (try RydshiftMirror.Integer<Swift.UInt>.rem(index, (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (111 as Swift.UInt32), column: (22 as Swift.UInt32)))) == (0 as Swift.UInt), value: try Witness5.clone(key_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (112 as Swift.UInt32), column: (28 as Swift.UInt32))))
                         }
                         return try value_2.then(value_1)
                     }).dropping(called_closure_4).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.composed_layouts._Composed2<crate.composed_layouts._Layout0, Layout0>>.self))
@@ -878,10 +878,10 @@ extension crate {
                             let index_1: Swift.UInt = parameter_1.0
                             let key_3: K = parameter_1.1.0
                             let value_3: V = parameter_1.1.1
-                            if (try RydshiftMirror.Integer<Swift.UInt>.rem(index_1, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (123 as Swift.UInt32), column: (16 as Swift.UInt32)))) == (0 as Swift.UInt) {
-                                return crate.composed_layouts.Either<K, V>.Left(try Witness5.clone(key_3, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (124 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                            if (try RydshiftMirror.Integer<Swift.UInt>.rem(index_1, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (123 as Swift.UInt32), column: (16 as Swift.UInt32)))) == (0 as Swift.UInt) {
+                                return crate.composed_layouts.Either<K, V>.Left(try Witness5.clone(key_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (124 as Swift.UInt32), column: (34 as Swift.UInt32))))
                             } else {
-                                let operand_9: Swift.Optional<V> = .`some`(try Witness10.clone(value_3, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (126 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                                let operand_9: Swift.Optional<V> = .`some`(try Witness10.clone(value_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (126 as Swift.UInt32), column: (37 as Swift.UInt32))))
                                 return crate.composed_layouts.Either<K, V>.Right(operand_9!, (3 as Swift.UInt8))
                             }
                         }).dropping(called_closure_5).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.composed_layouts._Composed3<Layout0, Layout1, crate.composed_layouts._Layout1>>.self))
@@ -893,11 +893,11 @@ extension crate {
                             let nested: RydshiftMirror.Vec<((K, Swift.UInt8), Swift.Optional<V>)> = try operand_10!.map({ (parameter_2: (K, V)) throws(RydshiftMirror.Panic) -> ((K, Swift.UInt8), Swift.Optional<V>) in
                                 let key_4: K = parameter_2.0
                                 let value_4: V = parameter_2.1
-                                let operand_11: Swift.Optional<K> = .`some`(try Witness5.clone(key_4, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (135 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                                let operand_11: Swift.Optional<K> = .`some`(try Witness5.clone(key_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (135 as Swift.UInt32), column: (35 as Swift.UInt32))))
                                 var operand_12: Swift.Optional<(K, Swift.UInt8)> = .`some`((operand_11!, (1 as Swift.UInt8)))
                                 var value_5: Swift.Optional<V>
                                 do throws(RydshiftMirror.Panic) {
-                                    value_5 = Swift.Optional<V>.`some`(try Witness10.clone(value_4, at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (135 as Swift.UInt32), column: (59 as Swift.UInt32))))
+                                    value_5 = Swift.Optional<V>.`some`(try Witness10.clone(value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (135 as Swift.UInt32), column: (59 as Swift.UInt32))))
                                 } catch let panic_1 {
                                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                         if case .`some`(let dropped_1) = operand_12 {
@@ -1254,7 +1254,7 @@ extension crate {
         }
 
         public static func arranged<A, U, Witness2: crate.composed_layouts.Arrange, Witness3: RydshiftMirror.OrdWitness, Witness4: RydshiftMirror.PartialOrdWitness, Witness5: RydshiftMirror.PartialEqWitness, Witness6: RydshiftMirror.CopyWitness, Witness7: RydshiftMirror.CloneWitness, Witness8: RydshiftMirror.DebugWitness, DropA: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ arranging: RydshiftMirror.MutRef<A>, _ extra: Swift.ArraySlice<U>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ witness8: Witness8.Type, _ layout0: Layout0.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> () where Witness2.Value == A, Witness3.Value == U, Witness4.Value == U, Witness4.Other == U, Witness5.Value == U, Witness5.Other == U, Witness6.Value == U, Witness7.Value == U, Witness8.Value == U, DropA.Value == A {
-            try Witness2.arrange_with(arranging, extra, Witness3.self, Witness4.self, RydshiftMirror.EqPartialEq<Witness5>.self, Witness6.self, Witness7.self, Witness8.self, Layout0.self, RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (158 as Swift.UInt32), column: (15 as Swift.UInt32)))
+            try Witness2.arrange_with(arranging, extra, Witness3.self, Witness4.self, RydshiftMirror.EqPartialEq<Witness5>.self, Witness6.self, Witness7.self, Witness8.self, Layout0.self, RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (158 as Swift.UInt32), column: (15 as Swift.UInt32)))
             return
         }
 
@@ -1616,7 +1616,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             let called_closure_3: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (value_2: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
-                return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_2, (9 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (208 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_2, (9 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (208 as Swift.UInt32), column: (37 as Swift.UInt32))))
             }
             let value_3 = RydshiftMirror.Owning(called_closure_3, drop: nil)
             let called_closure_4: (RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (adapted: RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
@@ -1626,7 +1626,7 @@ extension crate {
             }
             let small: RydshiftMirror.Vec<crate.composed_layouts.Logged> = try crate.composed_layouts.keys(value_3.adapted(called_closure_4), RydshiftMirror.TableItems.Of<crate.composed_layouts._Layout4>.self, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>.self)
             let called_closure_5: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Wide = { (value_4: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Wide in
-                let value_6: Swift.UInt64 = Swift.UInt64(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_4, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (209 as Swift.UInt32), column: (44 as Swift.UInt32))))
+                let value_6: Swift.UInt64 = Swift.UInt64(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_4, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (209 as Swift.UInt32), column: (44 as Swift.UInt32))))
                 let value_5: Swift.UInt64 = Swift.UInt64(value_4)
                 return crate.composed_layouts.Wide(value_6, Swift.Array<Swift.UInt64>(repeating: value_5, count: (6 as Swift.Int)))
             }
@@ -1638,7 +1638,7 @@ extension crate {
             }
             let wide: RydshiftMirror.Vec<crate.composed_layouts.Wide> = try crate.composed_layouts.keys(value_7.adapted(called_closure_6), RydshiftMirror.TableItems.Of<crate.composed_layouts._Layout5>.self, RydshiftMirror.NoGlue<crate.composed_layouts.Wide>.self)
             let called_closure_7: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Counted = { (value_8: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Counted in
-                return crate.composed_layouts.Counted(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_8, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (210 as Swift.UInt32), column: (40 as Swift.UInt32))), RydshiftMirror.Cell<Swift.UInt32>((0 as Swift.UInt32)))
+                return crate.composed_layouts.Counted(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_8, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (210 as Swift.UInt32), column: (40 as Swift.UInt32))), RydshiftMirror.Cell<Swift.UInt32>((0 as Swift.UInt32)))
             }
             let value_9 = RydshiftMirror.Owning(called_closure_7, drop: nil)
             let called_closure_8: (RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Counted>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Counted = { (adapted_2: RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Counted>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Counted in
@@ -1652,7 +1652,7 @@ extension crate {
             try crate.composed_layouts.built(wide.elements[...], counted.elements[...], crate.composed_layouts.impl15.self, crate.composed_layouts.impl14.self, RydshiftMirror.EqPartialEq<crate.composed_layouts.impl12>.self, crate.composed_layouts.impl10.self, crate.composed_layouts.impl9.self, crate.composed_layouts.impl21.self, crate.composed_layouts.impl20.self, RydshiftMirror.EqPartialEq<crate.composed_layouts.impl18>.self, crate.composed_layouts.impl17.self, crate.composed_layouts.impl16.self, crate.composed_layouts._Layout5.self, crate.composed_layouts._Layout6.self, RydshiftMirror.NoGlue<crate.composed_layouts.Wide>.self, RydshiftMirror.NoGlue<crate.composed_layouts.Counted>.self)
             try crate.composed_layouts.built(counted.elements[...], small.elements[...], crate.composed_layouts.impl21.self, crate.composed_layouts.impl20.self, RydshiftMirror.EqPartialEq<crate.composed_layouts.impl18>.self, crate.composed_layouts.impl17.self, crate.composed_layouts.impl16.self, crate.composed_layouts.impl8.self, crate.composed_layouts.impl7.self, RydshiftMirror.EqPartialEq<crate.composed_layouts.impl5>.self, crate.composed_layouts.impl2.self, crate.composed_layouts.impl0.self, crate.composed_layouts._Layout6.self, crate.composed_layouts._Layout4.self, RydshiftMirror.NoGlue<crate.composed_layouts.Counted>.self, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>.self)
             let called_closure_9: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (value_10: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
-                return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_10, (7 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (215 as Swift.UInt32), column: (55 as Swift.UInt32))))
+                return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_10, (7 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (215 as Swift.UInt32), column: (55 as Swift.UInt32))))
             }
             let value_11 = RydshiftMirror.Owning(called_closure_9, drop: nil)
             let called_closure_10: (RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (adapted_3: RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
@@ -1664,7 +1664,7 @@ extension crate {
             do {
                 let value_14: RydshiftMirror.Vec<crate.composed_layouts.Logged> = values
                 let called_closure_11: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt16 = { (value_12: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt16 in
-                    return RydshiftMirror.Integer<Swift.UInt16>.of((try RydshiftMirror.Integer<Swift.UInt32>.rem(value_12, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (216 as Swift.UInt32), column: (49 as Swift.UInt32)))) == (0 as Swift.UInt32))
+                    return RydshiftMirror.Integer<Swift.UInt16>.of((try RydshiftMirror.Integer<Swift.UInt32>.rem(value_12, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (216 as Swift.UInt32), column: (49 as Swift.UInt32)))) == (0 as Swift.UInt32))
                 }
                 let value_13 = RydshiftMirror.Owning(called_closure_11, drop: nil)
                 let called_closure_12: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt16>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt16 = { (adapted_4: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt16>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt16 in
@@ -1678,7 +1678,7 @@ extension crate {
             do {
                 let value_17: RydshiftMirror.Vec<crate.composed_layouts.Logged> = values
                 let called_closure_13: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (value_15: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
-                    return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_15, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (217 as Swift.UInt32), column: (48 as Swift.UInt32))))
+                    return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_15, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (217 as Swift.UInt32), column: (48 as Swift.UInt32))))
                 }
                 let value_16 = RydshiftMirror.Owning(called_closure_13, drop: nil)
                 let called_closure_14: (RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (adapted_5: RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
@@ -1700,7 +1700,7 @@ extension crate {
             }
             do {
                 var value_18: RydshiftMirror.Arguments
-                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(try crate.composed_layouts.named(values, crate.composed_layouts.impl37<crate.composed_layouts.Logged, crate.composed_layouts._Layout4, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.composed_layouts.Logged>>.self), RydshiftMirror.Identified<(crate.composed_layouts.Logged, Swift.UInt8), crate.composed_layouts.type_identity_0>.typeId(), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (220 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(try crate.composed_layouts.named(values, crate.composed_layouts.impl37<crate.composed_layouts.Logged, crate.composed_layouts._Layout4, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.composed_layouts.Logged>>.self), RydshiftMirror.Identified<(crate.composed_layouts.Logged, Swift.UInt16), crate.composed_layouts.type_identity_1>.typeId(), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (221 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(try crate.composed_layouts.named(values, crate.composed_layouts.impl37<crate.composed_layouts.Logged, crate.composed_layouts._Layout4, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.composed_layouts.Logged>>.self), RydshiftMirror.Identified<(crate.composed_layouts.Logged, Swift.UInt8), crate.composed_layouts.type_identity_0>.typeId(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (220 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.TypeId.PartialEq>.eq(try crate.composed_layouts.named(values, crate.composed_layouts.impl37<crate.composed_layouts.Logged, crate.composed_layouts._Layout4, RydshiftMirror.NoGlue<crate.composed_layouts.Logged>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.composed_layouts.Logged>>.self), RydshiftMirror.Identified<(crate.composed_layouts.Logged, Swift.UInt16), crate.composed_layouts.type_identity_1>.typeId(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (221 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_19: Swift.Bool = args_2.0
                 let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_19, formatter_1)
@@ -1727,7 +1727,7 @@ extension crate {
             do {
                 let value_25: RydshiftMirror.Vec<Swift.UInt64> = numbers
                 let called_closure_22: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> = { (value_23: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> in
-                    return [try RydshiftMirror.Integer<Swift.UInt32>.rem(value_23, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (224 as Swift.UInt32), column: (43 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.rem(value_23, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (224 as Swift.UInt32), column: (54 as Swift.UInt32)))]
+                    return [try RydshiftMirror.Integer<Swift.UInt32>.rem(value_23, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (224 as Swift.UInt32), column: (43 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.rem(value_23, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (224 as Swift.UInt32), column: (54 as Swift.UInt32)))]
                 }
                 let value_24 = RydshiftMirror.Owning(called_closure_22, drop: nil)
                 let called_closure_23: (RydshiftMirror.Owning<Swift.UInt32, Swift.Array<Swift.UInt32>>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> = { (adapted_7: RydshiftMirror.Owning<Swift.UInt32, Swift.Array<Swift.UInt32>>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> in
@@ -1750,7 +1750,7 @@ extension crate {
             do {
                 var value_26: RydshiftMirror.Arguments
                 let called_closure_27: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (value_27: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
-                    return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_27, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (227 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                    return crate.composed_layouts.Logged(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_27, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (227 as Swift.UInt32), column: (29 as Swift.UInt32))))
                 }
                 let value_28 = RydshiftMirror.Owning(called_closure_27, drop: nil)
                 let called_closure_28: (RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged = { (adapted_8: RydshiftMirror.Owning<Swift.UInt32, crate.composed_layouts.Logged>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Logged in
@@ -1771,7 +1771,7 @@ extension crate {
             do {
                 var value_30: RydshiftMirror.Arguments
                 let called_closure_30: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Wide = { (value_31: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.composed_layouts.Wide in
-                    let value_33: Swift.UInt64 = Swift.UInt64(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_31, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (233 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                    let value_33: Swift.UInt64 = Swift.UInt64(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_31, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (233 as Swift.UInt32), column: (37 as Swift.UInt32))))
                     let value_32: Swift.UInt64 = (0 as Swift.UInt64)
                     return crate.composed_layouts.Wide(value_33, Swift.Array<Swift.UInt64>(repeating: value_32, count: (6 as Swift.Int)))
                 }
@@ -1839,13 +1839,13 @@ extension crate {
 
         public enum type_identity_0: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8959821580153815602, high: 5069247967704422539)
+                return RydshiftMirror.TypeId(low: 10639448285507650650, high: 17946735873877244314)
             }
         }
 
         public enum type_identity_1: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 10869717308421998896, high: 18332493331023893100)
+                return RydshiftMirror.TypeId(low: 9194266426483534874, high: 514684010961769153)
             }
         }
 
@@ -1955,7 +1955,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15976135002764796958, high: 4498380079657183827)
+                return RydshiftMirror.TypeId(low: 15406665443615759626, high: 6353607239058937492)
             }
         }
 
@@ -1977,7 +1977,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8806384612621214428, high: 6165403384562655837)
+                return RydshiftMirror.TypeId(low: 791616721074940376, high: 17317170667812415651)
             }
         }
 
@@ -1999,7 +1999,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6359354848097422557, high: 7116662106875880601)
+                return RydshiftMirror.TypeId(low: 5821578480352902174, high: 10166641288274815162)
             }
         }
 
@@ -2254,7 +2254,7 @@ extension crate.composed_layouts.Ranked {
             let provided: RydshiftMirror.Vec<Self.Bound1.Item>
             if Self.Bound1.owns(.collect) {
                 live_this = false
-                provided = try Self.Bound1.collect(this, RydshiftMirror.Vec<Self.Bound1.Item>.FromIterator<RydshiftMirror.TableItems.Of<Layout0>>.self, crate.composed_layouts.drop_glue_0<Self.Bound1.Item, crate.composed_layouts.Ranked_Bound1Item_Glue<Self>>.self, RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (182 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                provided = try Self.Bound1.collect(this, RydshiftMirror.Vec<Self.Bound1.Item>.FromIterator<RydshiftMirror.TableItems.Of<Layout0>>.self, crate.composed_layouts.drop_glue_0<Self.Bound1.Item, crate.composed_layouts.Ranked_Bound1Item_Glue<Self>>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (182 as Swift.UInt32), column: (47 as Swift.UInt32)))
             } else {
                 live_this = false
                 let called_closure_0: (Value) throws(RydshiftMirror.Panic) -> () = { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
@@ -2313,7 +2313,7 @@ extension crate.composed_layouts.Ranked {
             let provided: RydshiftMirror.EnumerateIter<Self.Bound1.Item>
             if Self.Bound1.owns(.enumerate) {
                 live_this = false
-                provided = try Self.Bound1.enumerate(this, RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (192 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                provided = try Self.Bound1.enumerate(this, RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (192 as Swift.UInt32), column: (14 as Swift.UInt32)))
             } else {
                 live_this = false
                 let called_closure_0: (Value) throws(RydshiftMirror.Panic) -> () = { (dropped: Value) throws(RydshiftMirror.Panic) -> () in
@@ -2336,7 +2336,7 @@ extension crate.composed_layouts.Ranked {
                     holds_part = false
                     var live_item: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let value: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.rem(index, (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/composed_layouts.rs", line: (193 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                        let value: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.rem(index, (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/composed_layouts.rs", line: (193 as Swift.UInt32), column: (35 as Swift.UInt32)))
                         live_item = false
                         let result: (Swift.UInt, Self.Bound1.Item) = (value, item)
                         if RydshiftMirror.Live.holds(live_item) {

@@ -43,7 +43,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let result: T = try Witness1.from(value, at: RydshiftMirror.Location(file: "fixtures/src/held_conversions.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: T = try Witness1.from(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_conversions.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     try DropT.drop(value)
@@ -101,7 +101,7 @@ extension crate {
                         do throws(RydshiftMirror.Panic) {
                             var value_6: RydshiftMirror.Arguments
                             let value_7: Swift.Int32 = cell.get()
-                            temporary = .`some`(try refcell.borrow(at: RydshiftMirror.Location(file: "fixtures/src/held_conversions.rs", line: (36 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                            temporary = .`some`(try refcell.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_conversions.rs", line: (36 as Swift.UInt32), column: (17 as Swift.UInt32))))
                             let value_8: RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>> = temporary!
                             let operand: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>>> = .`some`(try lock.lock())
                             let called_closure_3: (RydshiftMirror.MutexGuard<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (`guard`: RydshiftMirror.MutexGuard<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in

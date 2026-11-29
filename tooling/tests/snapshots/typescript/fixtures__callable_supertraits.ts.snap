@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Str, RustString, Fmt, Dyn, Closure, print, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/callable_supertraits.rs", 36, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/callable_supertraits.rs", 36, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("fixtures/src/callable_supertraits.rs", 40, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/callable_supertraits.rs", 40, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite2 = Location.at("fixtures/src/callable_supertraits.rs", 40, 19);
-const panicSite3 = Location.at("fixtures/src/callable_supertraits.rs", 45, 41);
-const panicSite4 = Location.at("fixtures/src/callable_supertraits.rs", 49, 51);
-const panicSite5 = Location.at("fixtures/src/callable_supertraits.rs", 57, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/callable_supertraits.rs", 40, 19);
+const panicSite3 = Location.at("tooling/fixtures/src/callable_supertraits.rs", 45, 41);
+const panicSite4 = Location.at("tooling/fixtures/src/callable_supertraits.rs", 49, 51);
+const panicSite5 = Location.at("tooling/fixtures/src/callable_supertraits.rs", 57, 9);
 const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const stdSite3 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 export function name<Self extends {

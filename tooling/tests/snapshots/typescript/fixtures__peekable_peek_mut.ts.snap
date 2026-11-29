@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, RustString, Fmt, print, Vec, panicArguments, Option, RefRecord, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Peekable, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/peekable_peek_mut.rs", 24, 9);
-const panicSite1 = Location.at("fixtures/src/peekable_peek_mut.rs", 16, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/peekable_peek_mut.rs", 24, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/peekable_peek_mut.rs", 16, 5);
 export type Tracked = {};
 export function next(self: Tracked, caller0: Location): Option<number> {
 	let v!: Arguments;

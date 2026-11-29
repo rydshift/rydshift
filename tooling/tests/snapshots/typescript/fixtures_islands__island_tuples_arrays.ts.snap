@@ -5,10 +5,10 @@ import "./fixtures_islands.std-locations.ts";
 import { I16, I64, I128, U8, U16, U32, U128, Bool, Char, RustString, Fmt, print, Island, Vec, Tuple, Unit, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 115, 47);
-const panicSite1 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 120, 63);
-const panicSite2 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 123, 57);
-const panicSite3 = Location.at("fixtures/islands/src/island_tuples_arrays.rs", 123, 56);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_tuples_arrays.rs", 115, 47);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_tuples_arrays.rs", 120, 63);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_tuples_arrays.rs", 123, 57);
+const panicSite3 = Location.at("tooling/fixtures/islands/src/island_tuples_arrays.rs", 123, 56);
 function swapped(pair: [number, RustString]): [RustString, number] {
 	const call = Island.begin();
 	Island.of<[number, RustString]>({

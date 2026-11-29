@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_browser.std-locations.ts";
-import { F64, Str, Fmt, ok, err, Browser } from "@rydshift/mirror";
+import { Str, Fmt, ok, err, Browser } from "@rydshift/mirror";
 import type { Option, Result, Host } from "@rydshift/mirror";
 import { impl0 } from "./deps/rydshift-0.1.0-[crate]/web.ts";
 import { from150, impl11398 } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
@@ -58,8 +58,8 @@ export function scaled(context: Host.CanvasRenderingContext2D, source: Host.HTML
 		sh: size,
 		dx: size,
 		dy: size,
-		dw: F64.Mul.mul(size, 2),
-		dh: F64.Mul.mul(size, 2)
+		dw: size * 2,
+		dh: size * 2
 	} satisfies CanvasRenderingContext2DDrawImageArguments;
 	const try_: Result<undefined, InvalidStateError> = Browser.attempt(() => {
 		return operand.drawImage(Browser.mapped(operand2.image, (union) => {

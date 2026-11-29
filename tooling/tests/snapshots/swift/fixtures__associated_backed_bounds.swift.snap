@@ -97,7 +97,7 @@ extension crate {
                 if this.value._0.isEmpty {
                     return Swift.Optional<T>.none
                 } else {
-                    return Swift.Optional<T>.`some`(try this.value._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/associated_backed_bounds.rs", line: (22 as Swift.UInt32), column: (25 as Swift.UInt32))))
+                    return Swift.Optional<T>.`some`(try this.value._0.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_backed_bounds.rs", line: (22 as Swift.UInt32), column: (25 as Swift.UInt32))))
                 }
             }
 
@@ -371,7 +371,7 @@ extension crate {
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                     value = try RydshiftMirror.RustString.format(value_1)
                     let shown: RydshiftMirror.RustString = value
-                    var stepping: P = try Witness4.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_backed_bounds.rs", line: (72 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                    var stepping: P = try Witness4.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_backed_bounds.rs", line: (72 as Swift.UInt32), column: (33 as Swift.UInt32)))
                     var live_stepping: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let called_closure_1: () -> P = { () -> P in
@@ -398,7 +398,7 @@ extension crate {
                                 let provided: RydshiftMirror.RevIter<T>
                                 if Witness3.owns(.rev) {
                                     live_part = false
-                                    provided = try Witness3.rev(part, Witness2.self, Witness3.self, RydshiftMirror.Location(file: "fixtures/src/associated_backed_bounds.rs", line: (75 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                                    provided = try Witness3.rev(part, Witness2.self, Witness3.self, RydshiftMirror.Location(file: "tooling/fixtures/src/associated_backed_bounds.rs", line: (75 as Swift.UInt32), column: (37 as Swift.UInt32)))
                                 } else {
                                     live_part = false
                                     let called_closure_6: (P) throws(RydshiftMirror.Panic) -> () = { (dropped: P) throws(RydshiftMirror.Panic) -> () in
@@ -569,7 +569,7 @@ extension crate {
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                     value = try RydshiftMirror.RustString.format(value_1)
                     let shown: RydshiftMirror.RustString = value
-                    var stepping: P = try Witness4.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_backed_bounds.rs", line: (87 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                    var stepping: P = try Witness4.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_backed_bounds.rs", line: (87 as Swift.UInt32), column: (33 as Swift.UInt32)))
                     var live_stepping: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let first: Swift.Bool
@@ -1106,7 +1106,7 @@ extension crate {
             public typealias Bound1 = crate.associated_backed_bounds.impl6<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_backed_bounds.Holder<V>, _ mark: Swift.UInt8) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_backed_bounds.rs", line: (122 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_backed_bounds.rs", line: (122 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 return (operand!, mark)
             }
 
@@ -1522,7 +1522,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8146415905861764538, high: 4232493049001687006)
+                return RydshiftMirror.TypeId(low: 6212204056863233530, high: 12544086691023757337)
             }
         }
 

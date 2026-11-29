@@ -17,7 +17,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let result: T = try Witness1.neg(value, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (13 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: T = try Witness1.neg(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (13 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     try DropT.drop(value)
@@ -35,7 +35,7 @@ extension crate {
         }
 
         public static func negated_through<T, Witness1: RydshiftMirror.NegWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Output == T, DropT.Value == T {
-            return try Witness1.neg(value, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try Witness1.neg(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func ored<T, U, O, Witness3: RydshiftMirror.BitOrWitness, Witness4: RydshiftMirror.DisplayWitness, DropT: RydshiftMirror.DropGlue, DropU: RydshiftMirror.DropGlue, DropO: RydshiftMirror.DropGlue>(_ lhs: T, _ rhs: U, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type, _ dropU: DropU.Type, _ dropO: DropO.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == T, Witness3.Rhs == U, Witness3.Output == O, Witness4.Value == O, DropT.Value == T, DropU.Value == U, DropO.Value == O {
@@ -231,7 +231,7 @@ extension crate {
             }
             var values: Swift.Array<Swift.UInt32> = [value_1, value_3, nonZero_1.unwrapOr(one)]
             do {
-                let value_4 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((1 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_4 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((1 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 let value_5: Swift.UInt32 = (8 as Swift.UInt32)
                 let nonZero_2: Swift.Optional<Swift.UInt32>
                 if value_5 == 0 {
@@ -243,7 +243,7 @@ extension crate {
                 values[value_4] = values[value_4] | value_6
             }
             do {
-                let value_7 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((2 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (56 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_7 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((2 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (56 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 let value_8 = try crate.non_zero_operators.operand((1 as Swift.UInt32), RydshiftMirror.NoGlue<Swift.UInt32>.self)
                 values[value_7] = values[value_7] | value_8
             }
@@ -292,7 +292,7 @@ extension crate {
             let divisor: Swift.UInt64 = nonZero_3.unwrapOr((1 as Swift.UInt64))
             do {
                 let value_16 = counts
-                let value_17 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((0 as Swift.UInt)), value_16.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (63 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_17 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((0 as Swift.UInt)), value_16.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (63 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_4: () -> Swift.UInt64 = { () -> Swift.UInt64 in
                     return value_16.elements[value_17]
                 }
@@ -305,7 +305,7 @@ extension crate {
             }
             do {
                 let value_20 = counts
-                let value_21 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((1 as Swift.UInt)), value_20.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (64 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_21 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((1 as Swift.UInt)), value_20.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (64 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 let called_closure_6: () -> Swift.UInt64 = { () -> Swift.UInt64 in
                     return value_20.elements[value_21]
                 }
@@ -339,8 +339,8 @@ extension crate {
             }
             let by: Swift.UInt8 = nonZero_4.unwrapOr((1 as Swift.UInt8))
             do {
-                let value_29 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((1 as Swift.UInt)), grid.count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (68 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                let value_30 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((0 as Swift.UInt)), grid[value_29].count, at: RydshiftMirror.Location(file: "fixtures/src/non_zero_operators.rs", line: (68 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_29 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((1 as Swift.UInt)), grid.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (68 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_30 = try RydshiftMirror.Bounds.checked(try crate.non_zero_operators.position((0 as Swift.UInt)), grid[value_29].count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/non_zero_operators.rs", line: (68 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 let value_31: Swift.UInt8 = grid[value_29][value_30] / (try crate.non_zero_operators.operand(by, RydshiftMirror.NoGlue<Swift.UInt8>.self))
                 grid[value_29][value_30] = value_31
             }

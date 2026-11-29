@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I16, I32, I128, U8, U16, U64, Bool, Char, Str, Fmt, print, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/const_arguments.rs", 10, 9);
-const panicSite1 = Location.at("fixtures/src/const_arguments.rs", 43, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/const_arguments.rs", 10, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/const_arguments.rs", 43, 5);
 type Scaled = {};
 const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
 	return I32.mul(value, I32.cast(FACTOR, "i8"), panicSite0);

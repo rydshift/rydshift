@@ -1,0 +1,26 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { U8, Island, Discriminant, Browser } from "@rydshift/mirror";
+import type { WorkerScope } from "@rydshift/mirror";
+import { runSending as runSending2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker((argument0: WorkerScope<string, number>): undefined => {
+	return runSending2<string>(argument0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}, Island.string, Island.u8);

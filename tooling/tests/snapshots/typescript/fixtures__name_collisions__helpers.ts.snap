@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { I32, Location } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/name_collisions.rs", 10, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/name_collisions.rs", 10, 9);
 export function helper(): number {
 	return 7;
 }

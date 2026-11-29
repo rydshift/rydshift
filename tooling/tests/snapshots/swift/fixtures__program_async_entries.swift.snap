@@ -63,7 +63,7 @@ extension crate {
                         this_1 = written
                     }
                     let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
-                    value.value.polls = try RydshiftMirror.Integer<Swift.UInt8>.add(value.value.polls, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/program_async_entries.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value.value.polls = try RydshiftMirror.Integer<Swift.UInt8>.add(value.value.polls, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 if this_1.value.remaining == (0 as Swift.UInt8) {
                     return RydshiftMirror.Poll<Swift.UInt8>.ready(this_1.value.polls)
@@ -76,7 +76,7 @@ extension crate {
                             this_1 = written_1
                         }
                         let value_1 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value
-                        value_1.value.remaining = try RydshiftMirror.Integer<Swift.UInt8>.sub(value_1.value.remaining, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/program_async_entries.rs", line: (31 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        value_1.value.remaining = try RydshiftMirror.Integer<Swift.UInt8>.sub(value_1.value.remaining, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (31 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     context.waker.wake()
                     return RydshiftMirror.Poll<Swift.UInt8>.pending
@@ -213,7 +213,7 @@ extension crate {
                     value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("doubled after "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" polls, holding "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value_7!)
                 }
-                let result_1: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.mul(self.value_2!, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/program_async_entries.rs", line: (49 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result_1: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.mul(self.value_2!, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (49 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(self.live_held!.value) {
                     self.live_held!.value = false
                     try crate.program_async_entries.Noisy._drop(self.held!.value)
@@ -895,7 +895,7 @@ extension crate {
             private func iteration_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_7: Swift.Optional<RydshiftMirror.Poll<Swift.UInt8>> = nil
-                    value_7 = try self.__awaitee_1!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/program_async_entries.rs", line: (57 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                    value_7 = try self.__awaitee_1!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (57 as Swift.UInt32), column: (29 as Swift.UInt32)))
                     let value_8: RydshiftMirror.Poll<Swift.UInt8> = value_7!
                     block_5: do {
                         block_6: do {
@@ -1035,7 +1035,7 @@ extension crate {
             private func iteration_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_19: Swift.Optional<RydshiftMirror.Poll<Swift.UInt>> = nil
-                    value_19 = try self.__awaitee_3!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/program_async_entries.rs", line: (64 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                    value_19 = try self.__awaitee_3!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (64 as Swift.UInt32), column: (32 as Swift.UInt32)))
                     let value_20: RydshiftMirror.Poll<Swift.UInt> = value_19!
                     block_14: do {
                         block_15: do {
@@ -1215,7 +1215,7 @@ extension crate {
                         }
                         let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                         value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("polled "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" times")], args_1)
-                        try RydshiftMirror.Panics.raise(value_4!, at: RydshiftMirror.Location(file: "fixtures/src/program_async_entries.rs", line: (73 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_4!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (73 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     }
                 }
                 if RydshiftMirror.Live.holds(self.live__held!.value) {

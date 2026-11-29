@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures_wrapping.std-locations.ts";
 import { I32, I64, U8, U32, Bool, Fmt, print, Island, Vec, Option, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 17, 29);
-const panicSite1 = Location.at("fixtures/wrapping/src/wrapping_std_methods.rs", 18, 29);
+const panicSite0 = Location.at("tooling/fixtures/wrapping/src/wrapping_std_methods.rs", 17, 29);
+const panicSite1 = Location.at("tooling/fixtures/wrapping/src/wrapping_std_methods.rs", 18, 29);
 function values(): number[] {
 	return Vec.made([
 		2147483647,

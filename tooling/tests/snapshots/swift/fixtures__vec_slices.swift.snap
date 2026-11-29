@@ -48,7 +48,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.vec_slices.Point) throws(RydshiftMirror.Panic) -> crate.vec_slices.Point {
-                return crate.vec_slices.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.x, at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.y, at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.vec_slices.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.x, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -175,7 +175,7 @@ extension crate {
                 block: while let point: RydshiftMirror.MutRef<crate.vec_slices.Point> = try value.next() {
                     do {
                         let value_1 = point
-                        value_1.value.x = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.x, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (30 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_1.value.x = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.x, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (30 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
             }
@@ -193,7 +193,7 @@ extension crate {
             let called_closure_1: (RydshiftMirror.MutRef<crate.vec_slices.Point>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (point_1: RydshiftMirror.MutRef<crate.vec_slices.Point>) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 do {
                     let value_4 = point_1
-                    value_4.value.y = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value.y, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value_4.value.y = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value.y, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return point_1.value.y != (5 as Swift.Int32)
             }
@@ -302,7 +302,7 @@ extension crate {
                 value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                 try RydshiftMirror.Io.print(value_20)
             }
-            try RydshiftMirror.MutSlice(vector: points).cloneFromSliceCloned([crate.vec_slices.Point(x: (1 as Swift.Int32), y: (1 as Swift.Int32)), crate.vec_slices.Point(x: (2 as Swift.Int32), y: (2 as Swift.Int32)), crate.vec_slices.Point(x: (3 as Swift.Int32), y: (3 as Swift.Int32))][...], crate.vec_slices.impl1.self, at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (55 as Swift.UInt32), column: (12 as Swift.UInt32)))
+            try RydshiftMirror.MutSlice(vector: points).cloneFromSliceCloned([crate.vec_slices.Point(x: (1 as Swift.Int32), y: (1 as Swift.Int32)), crate.vec_slices.Point(x: (2 as Swift.Int32), y: (2 as Swift.Int32)), crate.vec_slices.Point(x: (3 as Swift.Int32), y: (3 as Swift.Int32))][...], crate.vec_slices.impl1.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (55 as Swift.UInt32), column: (12 as Swift.UInt32)))
             block_3: do {
                 block_4: do {
                     let value_22: Swift.Optional<RydshiftMirror.MutSlice<crate.vec_slices.Point>> = RydshiftMirror.MutSlice(vector: points).getFrom((1 as Swift.UInt))
@@ -312,7 +312,7 @@ extension crate {
                     let middle: RydshiftMirror.MutSlice<crate.vec_slices.Point> = value_22!
                     do {
                         let value_23 = middle
-                        let value_24 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_23.count, at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (61 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        let value_24 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_23.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (61 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         value_23[value_24].x = (20 as Swift.Int32)
                     }
                     break block_3
@@ -335,12 +335,12 @@ extension crate {
                 block_5: while let number: RydshiftMirror.MutRef<Swift.Int32> = try value_27.next() {
                     do {
                         let value_28 = number
-                        value_28.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_28.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (67 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_28.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_28.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (67 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
             }
             let called_closure_12: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (number_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.neg(number_1, at: RydshiftMirror.Location(file: "fixtures/src/vec_slices.rs", line: (69 as Swift.UInt32), column: (43 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.neg(number_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/vec_slices.rs", line: (69 as Swift.UInt32), column: (43 as Swift.UInt32)))
             }
             try RydshiftMirror.Sorts.sortUnstableByKey(&numbers.elements, called_closure_12, RydshiftMirror.Integer<Swift.Int32>.PartialOrd.self, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: true, freeze: true))
             do {

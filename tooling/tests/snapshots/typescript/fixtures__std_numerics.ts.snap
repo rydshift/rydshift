@@ -4,14 +4,14 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Island, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_numerics.rs", 31, 11);
-const panicSite1 = Location.at("fixtures/src/std_numerics.rs", 32, 11);
-const panicSite2 = Location.at("fixtures/src/std_numerics.rs", 43, 18);
-const panicSite3 = Location.at("fixtures/src/std_numerics.rs", 49, 18);
-const panicSite4 = Location.at("fixtures/src/std_numerics.rs", 50, 11);
-const panicSite5 = Location.at("fixtures/src/std_numerics.rs", 79, 16);
-const panicSite6 = Location.at("fixtures/src/std_numerics.rs", 80, 16);
-const panicSite7 = Location.at("fixtures/src/std_numerics.rs", 81, 16);
+const panicSite0 = Location.at("tooling/fixtures/src/std_numerics.rs", 31, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/std_numerics.rs", 32, 11);
+const panicSite2 = Location.at("tooling/fixtures/src/std_numerics.rs", 43, 18);
+const panicSite3 = Location.at("tooling/fixtures/src/std_numerics.rs", 49, 18);
+const panicSite4 = Location.at("tooling/fixtures/src/std_numerics.rs", 50, 11);
+const panicSite5 = Location.at("tooling/fixtures/src/std_numerics.rs", 79, 16);
+const panicSite6 = Location.at("tooling/fixtures/src/std_numerics.rs", 80, 16);
+const panicSite7 = Location.at("tooling/fixtures/src/std_numerics.rs", 81, 16);
 export function main(): undefined {
 	const a: number = -17;
 	const b: number = 5;

@@ -81,12 +81,12 @@ extension crate {
 
         public static func boom() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom\n")))
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "fixtures/src/drop_operands.rs", line: (31 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_operands.rs", line: (31 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func failing() throws(RydshiftMirror.Panic) -> crate.drop_operands.Noisy {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("failing\n")))
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no value")), at: RydshiftMirror.Location(file: "fixtures/src/drop_operands.rs", line: (36 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no value")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_operands.rs", line: (36 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func count(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
@@ -1346,7 +1346,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_3: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_3 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/drop_operands.rs", line: (102 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                    value_3 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_operands.rs", line: (102 as Swift.UInt32), column: (18 as Swift.UInt32)))
                     let value_4: RydshiftMirror.Poll<Swift.UInt32> = value_3!
                     block_1: do {
                         block_2: do {
@@ -1588,7 +1588,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_8: Swift.Optional<RydshiftMirror.Poll<()>> = nil
-                    value_8 = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/drop_operands.rs", line: (136 as Swift.UInt32), column: (23 as Swift.UInt32)))
+                    value_8 = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_operands.rs", line: (136 as Swift.UInt32), column: (23 as Swift.UInt32)))
                     let value_9: RydshiftMirror.Poll<()> = value_8!
                     block_1: do {
                         block_2: do {

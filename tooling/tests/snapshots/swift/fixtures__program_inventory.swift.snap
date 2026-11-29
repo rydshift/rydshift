@@ -62,7 +62,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_inventory.Product) throws(RydshiftMirror.Panic) -> crate.program_inventory.Product {
-                return crate.program_inventory.Product(sku: try RydshiftMirror.RustString.Clone.clone(this.sku, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))), name: try RydshiftMirror.RustString.Clone.clone(this.name, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))), price_cents: try RydshiftMirror.Integer<Swift.UInt64>.Clone.clone(this.price_cents, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))), quantity: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.quantity, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.program_inventory.Product(sku: try RydshiftMirror.RustString.Clone.clone(this.sku, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))), name: try RydshiftMirror.RustString.Clone.clone(this.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))), price_cents: try RydshiftMirror.Integer<Swift.UInt64>.Clone.clone(this.price_cents, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))), quantity: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.quantity, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (6 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -109,7 +109,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_inventory.OrderLine) throws(RydshiftMirror.Panic) -> crate.program_inventory.OrderLine {
-                return crate.program_inventory.OrderLine(sku: try RydshiftMirror.RustString.Clone.clone(this.sku, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (14 as Swift.UInt32), column: (17 as Swift.UInt32))), quantity: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.quantity, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (14 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.program_inventory.OrderLine(sku: try RydshiftMirror.RustString.Clone.clone(this.sku, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (14 as Swift.UInt32), column: (17 as Swift.UInt32))), quantity: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.quantity, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (14 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -377,14 +377,14 @@ extension crate {
                             break block_1
                         }
                         let __self_0: RydshiftMirror.RustString = value._DuplicateSku_0
-                        return crate.program_inventory.InventoryError.DuplicateSku(try RydshiftMirror.RustString.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_inventory.InventoryError.DuplicateSku(try RydshiftMirror.RustString.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
                             break block_2
                         }
                         let __self_0_1: RydshiftMirror.RustString = value._UnknownSku_0
-                        return crate.program_inventory.InventoryError.UnknownSku(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_inventory.InventoryError.UnknownSku(try RydshiftMirror.RustString.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -393,7 +393,7 @@ extension crate {
                         let __self_0_2: RydshiftMirror.RustString = value._InsufficientStock_sku
                         let __self_1: Swift.UInt32 = value._InsufficientStock_requested
                         let __self_2: Swift.UInt32 = value._InsufficientStock_available
-                        return crate.program_inventory.InventoryError.InsufficientStock(sku: try RydshiftMirror.RustString.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))), requested: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))), available: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(__self_2, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_inventory.InventoryError.InsufficientStock(sku: try RydshiftMirror.RustString.Clone.clone(__self_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))), requested: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))), available: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(__self_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (34 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_4: do {
                         if !(value._variant == (3 as Swift.Int)) {
@@ -813,7 +813,7 @@ extension crate {
         public static func dollars(_ cents: Swift.UInt64) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
             var value: RydshiftMirror.RustString
             var value_1: RydshiftMirror.Arguments
-            let args: (Swift.UInt64, Swift.UInt64) = (try RydshiftMirror.Integer<Swift.UInt64>.div(cents, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (211 as Swift.UInt32), column: (26 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.rem(cents, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (211 as Swift.UInt32), column: (39 as Swift.UInt32))))
+            let args: (Swift.UInt64, Swift.UInt64) = (try RydshiftMirror.Integer<Swift.UInt64>.div(cents, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (211 as Swift.UInt32), column: (26 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.rem(cents, (100 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (211 as Swift.UInt32), column: (39 as Swift.UInt32))))
             let value_2: Swift.UInt64 = args.0
             let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_2, formatter)
@@ -1145,8 +1145,8 @@ extension crate {
         public static func panic_case_duplicate_sku() throws(RydshiftMirror.Panic) -> () {
             var inventory: crate.program_inventory.Inventory = try crate.program_inventory.Inventory.new()
             let product: crate.program_inventory.Product = crate.program_inventory.Product(sku: RydshiftMirror.RustString(RydshiftMirror.Str("ONE")), name: RydshiftMirror.RustString(RydshiftMirror.Str("First")), price_cents: (100 as Swift.UInt64), quantity: (1 as Swift.UInt32))
-            try (try crate.program_inventory.Inventory.add_product(&inventory, try crate.program_inventory.impl1.clone(product, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (295 as Swift.UInt32), column: (35 as Swift.UInt32))))).unwrap(crate.program_inventory.impl6.self, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (295 as Swift.UInt32), column: (44 as Swift.UInt32)))
-            let error: crate.program_inventory.InventoryError = try (try crate.program_inventory.Inventory.add_product(&inventory, product)).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (296 as Swift.UInt32), column: (48 as Swift.UInt32)))
+            try (try crate.program_inventory.Inventory.add_product(&inventory, try crate.program_inventory.impl1.clone(product, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (295 as Swift.UInt32), column: (35 as Swift.UInt32))))).unwrap(crate.program_inventory.impl6.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (295 as Swift.UInt32), column: (44 as Swift.UInt32)))
+            let error: crate.program_inventory.InventoryError = try (try crate.program_inventory.Inventory.add_product(&inventory, product)).unwrapErr(RydshiftMirror.Unit.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (296 as Swift.UInt32), column: (48 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<crate.program_inventory.InventoryError> = RydshiftMirror.Tuple1(error)
@@ -1156,7 +1156,7 @@ extension crate {
                 }
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (297 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (297 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
         }
 
@@ -1178,7 +1178,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11756414993537830933, high: 3493862912606977547)
+                return RydshiftMirror.TypeId(low: 1321495459852079549, high: 7663398476410387468)
             }
         }
 
@@ -1200,7 +1200,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16516724954545778196, high: 5268819834369878828)
+                return RydshiftMirror.TypeId(low: 17208132969464436338, high: 17248181550498194915)
             }
         }
 
@@ -1249,7 +1249,7 @@ extension crate.program_inventory.Inventory {
             return RydshiftMirror.RustResult<(), crate.program_inventory.InventoryError>.err(crate.program_inventory.InventoryError.DuplicateSku(product.sku))
         }
         do {
-            let temporary: Swift.Optional<crate.program_inventory.Product> = try this.value.products.insert(try RydshiftMirror.RustString.Clone.clone(product.sku, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (118 as Swift.UInt32), column: (42 as Swift.UInt32))), product)
+            let temporary: Swift.Optional<crate.program_inventory.Product> = try this.value.products.insert(try RydshiftMirror.RustString.Clone.clone(product.sku, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (118 as Swift.UInt32), column: (42 as Swift.UInt32))), product)
             _ = temporary
         }
         return RydshiftMirror.RustResult<(), crate.program_inventory.InventoryError>.ok(())
@@ -1263,7 +1263,7 @@ extension crate.program_inventory.Inventory {
             let value_1: Swift.Optional<crate.program_inventory.Product> = try this.value.products.getBorrowed(line.sku, RydshiftMirror.Itself<RydshiftMirror.RustString>.self, RydshiftMirror.RustString.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self)
             let line_1: crate.program_inventory.OrderLine = line
             let value = { () throws(RydshiftMirror.Panic) -> crate.program_inventory.InventoryError in
-                return crate.program_inventory.InventoryError.UnknownSku(try RydshiftMirror.RustString.Clone.clone(line_1.sku, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (130 as Swift.UInt32), column: (68 as Swift.UInt32))))
+                return crate.program_inventory.InventoryError.UnknownSku(try RydshiftMirror.RustString.Clone.clone(line_1.sku, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (130 as Swift.UInt32), column: (68 as Swift.UInt32))))
             }
             let value_2: RydshiftMirror.RustResult<crate.program_inventory.Product, crate.program_inventory.InventoryError> = try value_1.okOrElse(value)
             if !value_2.isOk {
@@ -1271,7 +1271,7 @@ extension crate.program_inventory.Inventory {
             }
             let product: crate.program_inventory.Product = value_2.okValue
             if product.quantity < line.quantity {
-                return RydshiftMirror.RustResult<crate.program_inventory.Receipt, crate.program_inventory.InventoryError>.err(crate.program_inventory.InventoryError.InsufficientStock(sku: try RydshiftMirror.RustString.Clone.clone(line.sku, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (133 as Swift.UInt32), column: (35 as Swift.UInt32))), requested: line.quantity, available: product.quantity))
+                return RydshiftMirror.RustResult<crate.program_inventory.Receipt, crate.program_inventory.InventoryError>.err(crate.program_inventory.InventoryError.InsufficientStock(sku: try RydshiftMirror.RustString.Clone.clone(line.sku, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (133 as Swift.UInt32), column: (35 as Swift.UInt32))), requested: line.quantity, available: product.quantity))
             }
         }
         let receipt_lines: RydshiftMirror.Vec<crate.program_inventory.ReceiptLine> = RydshiftMirror.Vec<crate.program_inventory.ReceiptLine>(growth: RydshiftMirror.VecGrowth(size: (40 as Swift.Int), align: (8 as Swift.Int)))
@@ -1280,7 +1280,7 @@ extension crate.program_inventory.Inventory {
             let value_4: Swift.Optional<RydshiftMirror.MutRef<crate.program_inventory.Product>> = try this.value.products.getMutBorrowed(line_2.sku, RydshiftMirror.Itself<RydshiftMirror.RustString>.self, RydshiftMirror.RustString.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self)
             let line_3: RydshiftMirror.RustString = line_2.sku
             let value_3 = { () throws(RydshiftMirror.Panic) -> crate.program_inventory.InventoryError in
-                return crate.program_inventory.InventoryError.UnknownSku(try RydshiftMirror.RustString.Clone.clone(line_3, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (146 as Swift.UInt32), column: (68 as Swift.UInt32))))
+                return crate.program_inventory.InventoryError.UnknownSku(try RydshiftMirror.RustString.Clone.clone(line_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (146 as Swift.UInt32), column: (68 as Swift.UInt32))))
             }
             let value_5: RydshiftMirror.RustResult<RydshiftMirror.MutRef<crate.program_inventory.Product>, crate.program_inventory.InventoryError> = try value_4.okOrElse(value_3)
             if !value_5.isOk {
@@ -1290,19 +1290,19 @@ extension crate.program_inventory.Inventory {
             do {
                 let value_6 = line_2.quantity
                 let value_7 = product_1
-                value_7.value.quantity = try RydshiftMirror.Integer<Swift.UInt32>.sub(value_7.value.quantity, value_6, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (147 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                value_7.value.quantity = try RydshiftMirror.Integer<Swift.UInt32>.sub(value_7.value.quantity, value_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (147 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
-            let subtotal_cents: Swift.UInt64 = try RydshiftMirror.Integer<Swift.UInt64>.mul(product_1.value.price_cents, Swift.UInt64(line_2.quantity), at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (148 as Swift.UInt32), column: (34 as Swift.UInt32)))
+            let subtotal_cents: Swift.UInt64 = try RydshiftMirror.Integer<Swift.UInt64>.mul(product_1.value.price_cents, Swift.UInt64(line_2.quantity), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (148 as Swift.UInt32), column: (34 as Swift.UInt32)))
             do {
                 let value_8 = subtotal_cents
-                total_cents = try RydshiftMirror.Integer<Swift.UInt64>.add(total_cents, value_8, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (149 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                total_cents = try RydshiftMirror.Integer<Swift.UInt64>.add(total_cents, value_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (149 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             do {
                 let value_9 = line_2.quantity
                 let value_10 = try (try this.value.units_sold.entry(line_2.sku)).orDefault(RydshiftMirror.Integer<Swift.UInt32>.Default.self)
-                value_10.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_10.value, value_9, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (150 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                value_10.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_10.value, value_9, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (150 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
-            try receipt_lines.push(crate.program_inventory.ReceiptLine(name: try RydshiftMirror.RustString.Clone.clone(product_1.value.name, at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (152 as Swift.UInt32), column: (36 as Swift.UInt32))), quantity: line_2.quantity, subtotal_cents: subtotal_cents))
+            try receipt_lines.push(crate.program_inventory.ReceiptLine(name: try RydshiftMirror.RustString.Clone.clone(product_1.value.name, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (152 as Swift.UInt32), column: (36 as Swift.UInt32))), quantity: line_2.quantity, subtotal_cents: subtotal_cents))
         }
         let called_closure_0: (crate.program_inventory.ReceiptLine, crate.program_inventory.ReceiptLine) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left: crate.program_inventory.ReceiptLine, right: crate.program_inventory.ReceiptLine) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
             let value_12: RydshiftMirror.Ordering = try RydshiftMirror.RustString.Ord.cmp(left.name, right.name)
@@ -1317,10 +1317,10 @@ extension crate.program_inventory.Inventory {
         let receipt: crate.program_inventory.Receipt = crate.program_inventory.Receipt(number: this.value.next_order, lines: receipt_lines, total_cents: total_cents)
         do {
             let value_13 = this
-            value_13.value.next_order = try RydshiftMirror.Integer<Swift.UInt32>.add(value_13.value.next_order, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (167 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            value_13.value.next_order = try RydshiftMirror.Integer<Swift.UInt32>.add(value_13.value.next_order, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (167 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         try this.value.orders.push(receipt)
-        return RydshiftMirror.RustResult<crate.program_inventory.Receipt, crate.program_inventory.InventoryError>.ok(try this.value.orders.elements[...].last.expect(RydshiftMirror.Str("the receipt was just appended"), at: RydshiftMirror.Location(file: "fixtures/src/program_inventory.rs", line: (169 as Swift.UInt32), column: (31 as Swift.UInt32))))
+        return RydshiftMirror.RustResult<crate.program_inventory.Receipt, crate.program_inventory.InventoryError>.ok(try this.value.orders.elements[...].last.expect(RydshiftMirror.Str("the receipt was just appended"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_inventory.rs", line: (169 as Swift.UInt32), column: (31 as Swift.UInt32))))
     }
 
     public static func restock_report(_ this: crate.program_inventory.Inventory) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.program_inventory.Product> {

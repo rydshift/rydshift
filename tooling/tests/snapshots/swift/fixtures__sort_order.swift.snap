@@ -275,14 +275,14 @@ extension crate {
 
         public static func scrambled(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (index: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try RydshiftMirror.Integer<Swift.UInt32>.rem(RydshiftMirror.Integer<Swift.UInt32>.wrappingMul(index, (2654435761 as Swift.UInt32)), (97 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (73 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.rem(RydshiftMirror.Integer<Swift.UInt32>.wrappingMul(index, (2654435761 as Swift.UInt32)), (97 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (73 as Swift.UInt32), column: (22 as Swift.UInt32)))
             }
             return try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), count).map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func pairs() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.UInt32, Swift.Unicode.Scalar)> {
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.Unicode.Scalar) = { (index: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.Unicode.Scalar) in
-                return (try RydshiftMirror.Integer<Swift.UInt32>.rem(index, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32))), Swift.Unicode.Scalar(try RydshiftMirror.Integer<Swift.UInt8>.add((97 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.tryFrom(try RydshiftMirror.Integer<Swift.UInt32>.rem(index, (26 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (82 as Swift.UInt32), column: (48 as Swift.UInt32)))).unwrapOr((0 as Swift.UInt8)), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (82 as Swift.UInt32), column: (28 as Swift.UInt32)))))
+                return (try RydshiftMirror.Integer<Swift.UInt32>.rem(index, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (81 as Swift.UInt32), column: (17 as Swift.UInt32))), Swift.Unicode.Scalar(try RydshiftMirror.Integer<Swift.UInt8>.add((97 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.tryFrom(try RydshiftMirror.Integer<Swift.UInt32>.rem(index, (26 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (82 as Swift.UInt32), column: (48 as Swift.UInt32)))).unwrapOr((0 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (82 as Swift.UInt32), column: (28 as Swift.UInt32)))))
             }
             return try RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (40 as Swift.UInt32)).map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
         }
@@ -370,13 +370,13 @@ extension crate {
             var calls: Swift.Int32 = (0 as Swift.Int32)
             let counted: RydshiftMirror.Vec<Swift.UInt32> = try crate.sort_order.scrambled((300 as Swift.UInt32))
             let called_closure_7: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left_1: Swift.UInt32, right_1: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (110 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (110 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return try RydshiftMirror.Integer<Swift.UInt32>.Ord.cmp(left_1, right_1)
             }
             try RydshiftMirror.Sorts.sortBy(&counted.elements, called_closure_7, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_10: RydshiftMirror.Arguments
-                let args_10: (Swift.ArraySlice<Swift.UInt32>, Swift.Int32) = (try RydshiftMirror.Slices<Swift.UInt32>.to(counted.elements[...], (10 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (113 as Swift.UInt32), column: (58 as Swift.UInt32))), calls)
+                let args_10: (Swift.ArraySlice<Swift.UInt32>, Swift.Int32) = (try RydshiftMirror.Slices<Swift.UInt32>.to(counted.elements[...], (10 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (113 as Swift.UInt32), column: (58 as Swift.UInt32))), calls)
                 let value_11: Swift.Int32 = args_10.1
                 let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_11, formatter_5)
@@ -393,13 +393,13 @@ extension crate {
             calls = (0 as Swift.Int32)
             let counted_1: RydshiftMirror.Vec<Swift.UInt32> = try crate.sort_order.scrambled((300 as Swift.UInt32))
             let called_closure_10: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left_2: Swift.UInt32, right_2: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (117 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (117 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return try RydshiftMirror.Integer<Swift.UInt32>.Ord.cmp(left_2, right_2)
             }
             try RydshiftMirror.Sorts.sortUnstableBy(&counted_1.elements, called_closure_10, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: true, freeze: true))
             do {
                 var value_14: RydshiftMirror.Arguments
-                let args_12: (Swift.ArraySlice<Swift.UInt32>, Swift.Int32) = (try RydshiftMirror.Slices<Swift.UInt32>.to(counted_1.elements[...], (10 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (120 as Swift.UInt32), column: (60 as Swift.UInt32))), calls)
+                let args_12: (Swift.ArraySlice<Swift.UInt32>, Swift.Int32) = (try RydshiftMirror.Slices<Swift.UInt32>.to(counted_1.elements[...], (10 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (120 as Swift.UInt32), column: (60 as Swift.UInt32))), calls)
                 let value_15: Swift.Int32 = args_12.1
                 let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_15, formatter_7)
@@ -421,12 +421,12 @@ extension crate {
             let wide: RydshiftMirror.Vec<Swift.Array<Swift.UInt64>> = try operand_2!.map(called_closure_13).collectVec(RydshiftMirror.VecGrowth(size: (104 as Swift.Int), align: (8 as Swift.Int)))
             calls = (0 as Swift.Int32)
             let called_closure_14: (Swift.Array<Swift.UInt64>, Swift.Array<Swift.UInt64>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left_3: Swift.Array<Swift.UInt64>, right_3: Swift.Array<Swift.UInt64>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (127 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (127 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 let value_20 = left_3
-                let value_21 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_20.count, at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (128 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_21 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_20.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (128 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 let value_24: Swift.UInt64 = value_20[value_21]
                 let value_22 = right_3
-                let value_23 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_22.count, at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (128 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                let value_23 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_22.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (128 as Swift.UInt32), column: (22 as Swift.UInt32)))
                 return try RydshiftMirror.Integer<Swift.UInt64>.Ord.cmp(value_24, value_22[value_23])
             }
             try RydshiftMirror.Sorts.sortUnstableBy(&wide.elements, called_closure_14, RydshiftMirror.SortLayout(size: (104 as Swift.Int), copy: true, freeze: true))
@@ -447,14 +447,14 @@ extension crate {
             }
             calls = (0 as Swift.Int32)
             let called_closure_16: (RydshiftMirror.Cell<Swift.UInt32>, RydshiftMirror.Cell<Swift.UInt32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left_4: RydshiftMirror.Cell<Swift.UInt32>, right_4: RydshiftMirror.Cell<Swift.UInt32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (138 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (138 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return try RydshiftMirror.Integer<Swift.UInt32>.Ord.cmp(left_4.get(), right_4.get())
             }
             try RydshiftMirror.Sorts.sortBy(&cells.elements, called_closure_16, RydshiftMirror.SortLayout(size: (4 as Swift.Int), copy: false, freeze: false))
             do {
                 var value_28: RydshiftMirror.Arguments
                 let value_29 = cells
-                let value_30 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_29.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (141 as Swift.UInt32), column: (58 as Swift.UInt32)))
+                let value_30 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_29.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (141 as Swift.UInt32), column: (58 as Swift.UInt32)))
                 let args_16: (Swift.UInt32, Swift.Int32) = (value_29.elements[value_30].get(), calls)
                 let value_31: Swift.Int32 = args_16.1
                 let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -560,7 +560,7 @@ extension crate {
             }
             do {
                 var value_52: RydshiftMirror.Arguments
-                let args_26: RydshiftMirror.Tuple1<Swift.ArraySlice<(Swift.UInt32, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(try RydshiftMirror.Slices<(Swift.UInt32, Swift.Unicode.Scalar)>.range(selected_1.elements[...], (18 as Swift.UInt), (23 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (162 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                let args_26: RydshiftMirror.Tuple1<Swift.ArraySlice<(Swift.UInt32, Swift.Unicode.Scalar)>> = RydshiftMirror.Tuple1(try RydshiftMirror.Slices<(Swift.UInt32, Swift.Unicode.Scalar)>.range(selected_1.elements[...], (18 as Swift.UInt), (23 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (162 as Swift.UInt32), column: (31 as Swift.UInt32))))
                 let value_53: Swift.ArraySlice<(Swift.UInt32, Swift.Unicode.Scalar)> = args_26._0
                 let called_closure_29: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Slices<(Swift.UInt32, Swift.Unicode.Scalar)>.Debug<RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.Char.Debug>>.fmt(value_53, formatter_18)
@@ -695,7 +695,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var calls: Swift.Int32 = (0 as Swift.Int32)
                 let called_closure_2: (crate.sort_order.Noisy, crate.sort_order.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left: crate.sort_order.Noisy, right: crate.sort_order.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                    calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (190 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (190 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if calls == (70 as Swift.Int32) {
                         do {
                             var value: RydshiftMirror.Arguments
@@ -706,7 +706,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparison "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (192 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (192 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                     return try RydshiftMirror.Integer<Swift.UInt32>.Ord.cmp(left._0, right._0)
@@ -747,7 +747,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var calls: Swift.Int32 = (0 as Swift.Int32)
                 let called_closure_2: (crate.sort_order.Noisy, crate.sort_order.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left: crate.sort_order.Noisy, right: crate.sort_order.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                    calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (202 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    calls = try RydshiftMirror.Integer<Swift.Int32>.add(calls, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (202 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if calls == (90 as Swift.Int32) {
                         do {
                             var value: RydshiftMirror.Arguments
@@ -758,7 +758,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparison "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (204 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (204 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                     return try RydshiftMirror.Integer<Swift.UInt32>.Ord.cmp(left._0, right._0)
@@ -831,7 +831,7 @@ extension crate {
             let values: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(4 as Swift.UInt32), (2 as Swift.UInt32), (9 as Swift.UInt32), (1 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.sort_order.Key = { (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.sort_order.Key in
                 if value == (9 as Swift.UInt32) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no key for 9")), at: RydshiftMirror.Location(file: "fixtures/src/sort_order.rs", line: (235 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no key for 9")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sort_order.rs", line: (235 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return crate.sort_order.Key(value)
             }

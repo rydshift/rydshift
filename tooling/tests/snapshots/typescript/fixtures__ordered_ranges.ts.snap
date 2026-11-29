@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Discriminant, BTreeMap, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/ordered_ranges.rs", 31, 55);
-const panicSite1 = Location.at("fixtures/src/ordered_ranges.rs", 44, 52);
+const panicSite0 = Location.at("tooling/fixtures/src/ordered_ranges.rs", 31, 55);
+const panicSite1 = Location.at("tooling/fixtures/src/ordered_ranges.rs", 44, 52);
 function charRanges(): undefined {
 	const letters: RustString = RustString.collectChars(RangeInclusive.chars("a", "e"));
 	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {

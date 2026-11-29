@@ -5,12 +5,12 @@ import "./fixtures_islands.std-locations.ts";
 import { I64, U8, U32, U64, IntegerCrossing, F32, F64, Char, RustString, Fmt, print, Island, Vec, unwinding, Range, Discriminant, RangeTo, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("fixtures/islands/src/island_slices.rs", 109, 49);
-const panicSite1 = Location.at("fixtures/islands/src/island_slices.rs", 117, 65);
-const panicSite2 = Location.at("fixtures/islands/src/island_slices.rs", 129, 23);
-const panicSite3 = Location.at("fixtures/islands/src/island_slices.rs", 132, 22);
-const panicSite4 = Location.at("fixtures/islands/src/island_slices.rs", 140, 35);
-const panicSite5 = Location.at("fixtures/islands/src/island_slices.rs", 147, 35);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 109, 49);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 117, 65);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 129, 23);
+const panicSite3 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 132, 22);
+const panicSite4 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 140, 35);
+const panicSite5 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 147, 35);
 function dropGlue0(value: Holder): void {
 	drop(value);
 }

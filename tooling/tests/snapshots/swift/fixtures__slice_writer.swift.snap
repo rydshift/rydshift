@@ -167,7 +167,7 @@ extension crate {
                     try RydshiftMirror.Io.print(value_16)
                 }
                 let vector: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Vec<Swift.UInt8>.fromElem((7 as Swift.UInt8), (3 as Swift.UInt), RydshiftMirror.Integer<Swift.UInt8>.Clone.self, RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
-                var window: RydshiftMirror.MutSlice<Swift.UInt8> = try RydshiftMirror.MutSlice(vector: vector).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_writer.rs", line: (26 as Swift.UInt32), column: (44 as Swift.UInt32)))
+                var window: RydshiftMirror.MutSlice<Swift.UInt8> = try RydshiftMirror.MutSlice(vector: vector).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/slice_writer.rs", line: (26 as Swift.UInt32), column: (44 as Swift.UInt32)))
                 do {
                     var value_22: RydshiftMirror.Arguments
                     let called_closure_22: () -> RydshiftMirror.MutSlice<Swift.UInt8> = { () -> RydshiftMirror.MutSlice<Swift.UInt8> in

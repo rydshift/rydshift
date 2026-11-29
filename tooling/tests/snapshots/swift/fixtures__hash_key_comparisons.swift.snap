@@ -101,7 +101,7 @@ extension crate {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("entry\n")))
             do {
                 let value_6 = try (try map.entry(try crate.hash_key_comparisons.key(RydshiftMirror.Str("entered")))).orInsert((0 as Swift.Int32))
-                value_6.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/hash_key_comparisons.rs", line: (41 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value_6.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_key_comparisons.rs", line: (41 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("remove\n")))
             do {

@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U64, Atomic, AtomicOrdering, Str, RustString, Fmt, print, Vec, some, unwinding, continued, continueUnwinding, Option, Result, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, Location, Poll } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, AtomicType } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/held_conversions.rs", 20, 5);
-const panicSite1 = Location.at("fixtures/src/held_conversions.rs", 36, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/held_conversions.rs", 20, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/held_conversions.rs", 36, 17);
 function dropGlue1(value: PoisonError<MutexGuard<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }

@@ -206,7 +206,7 @@ extension crate {
                         do throws(RydshiftMirror.Panic) {
                             var value_1: RydshiftMirror.RustString
                             var value_2: RydshiftMirror.Arguments
-                            let args: (Swift.Int32, _Projected0) = (try function.call(RydshiftMirror.Location(file: "fixtures/src/associated_held_projections.rs", line: (33 as Swift.UInt32), column: (48 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), `self`)
+                            let args: (Swift.Int32, _Projected0) = (try function.call(RydshiftMirror.Location(file: "tooling/fixtures/src/associated_held_projections.rs", line: (33 as Swift.UInt32), column: (48 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), `self`)
                             let value_3: Swift.Int32 = args.0
                             let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter)
@@ -262,7 +262,7 @@ extension crate {
             let base_1: Swift.Int32 = base
             let by_1: Swift.Int32 = by
             let value = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try RydshiftMirror.Integer<Swift.Int32>.add(base_1, by_1, at: RydshiftMirror.Location(file: "fixtures/src/associated_held_projections.rs", line: (38 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.add(base_1, by_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_held_projections.rs", line: (38 as Swift.UInt32), column: (13 as Swift.UInt32)))
             }
             return value
         }

@@ -41,24 +41,24 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_graph.Graph) throws(RydshiftMirror.Panic) -> crate.program_graph.Graph {
-                return crate.program_graph.Graph(adjacency: try RydshiftMirror.Vec<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>>.Clone<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>.Clone<RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt64>.Clone>>>.clone(this.adjacency, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.program_graph.Graph(adjacency: try RydshiftMirror.Vec<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>>.Clone<RydshiftMirror.Vec<(Swift.UInt, Swift.UInt64)>.Clone<RydshiftMirror.TupleClone<RydshiftMirror.Integer<Swift.UInt>.Clone, RydshiftMirror.Integer<Swift.UInt64>.Clone>>>.clone(this.adjacency, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (4 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
         public static func visit(_ graph: crate.program_graph.Graph, _ node: Swift.UInt, _ visited: inout RydshiftMirror.MutSlice<Swift.Bool>, _ order: RydshiftMirror.Vec<Swift.UInt>) throws(RydshiftMirror.Panic) -> () {
             do {
                 let value = visited.shared
-                if try RydshiftMirror.Slices<Swift.Bool>.element(value, node, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (49 as Swift.UInt32), column: (16 as Swift.UInt32))) {
+                if try RydshiftMirror.Slices<Swift.Bool>.element(value, node, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (49 as Swift.UInt32), column: (16 as Swift.UInt32))) {
                     return
                 }
             }
             do {
-                let value_1 = try RydshiftMirror.Bounds.checked(node, visited.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (52 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked(node, visited.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (52 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 visited[value_1] = true
             }
             try order.push(node)
             let value_2 = graph.adjacency
-            let value_3 = try RydshiftMirror.Bounds.checked(node, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (54 as Swift.UInt32), column: (51 as Swift.UInt32)))
+            let value_3 = try RydshiftMirror.Bounds.checked(node, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (54 as Swift.UInt32), column: (51 as Swift.UInt32)))
             block: for item: (Swift.UInt, Swift.UInt64) in value_2.elements[value_3].elements {
                 let neighbor: Swift.UInt = item.0
                 do {
@@ -121,7 +121,7 @@ extension crate {
                 if try crate.program_graph.UnionFind.union(&sets, left_1, right_1) {
                     do {
                         let value = weight_1
-                        total = try RydshiftMirror.Integer<Swift.UInt64>.add(total, value, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (173 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        total = try RydshiftMirror.Integer<Swift.UInt64>.add(total, value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (173 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     try chosen.push((left_1, right_1, weight_1))
                 }
@@ -288,7 +288,7 @@ extension crate.program_graph.Graph {
             let weight: Swift.UInt64 = item.2
             do {
                 let value = adjacency
-                let value_1 = try RydshiftMirror.Bounds.checked(from, value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (13 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked(from, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (13 as Swift.UInt32), column: (22 as Swift.UInt32)))
                 try value.elements[value_1].push((to, weight))
             }
         }
@@ -320,7 +320,7 @@ extension crate.program_graph.Graph {
         let order: RydshiftMirror.Vec<Swift.UInt> = RydshiftMirror.Vec<Swift.UInt>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
         do {
             let value = visited
-            let value_1 = try RydshiftMirror.Bounds.checked(start, value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (34 as Swift.UInt32), column: (16 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked(start, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (34 as Swift.UInt32), column: (16 as Swift.UInt32)))
             let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
                 return value.elements[value_1]
             }
@@ -340,15 +340,15 @@ extension crate.program_graph.Graph {
                     let node: Swift.UInt = value_3!
                     try order.push(node)
                     let value_4 = this.adjacency
-                    let value_5 = try RydshiftMirror.Bounds.checked(node, value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (37 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                    let value_5 = try RydshiftMirror.Bounds.checked(node, value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (37 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     block_3: for item: (Swift.UInt, Swift.UInt64) in value_4.elements[value_5].elements {
                         let neighbor: Swift.UInt = item.0
                         let value_6 = visited
-                        let value_7 = try RydshiftMirror.Bounds.checked(neighbor, value_6.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (38 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                        let value_7 = try RydshiftMirror.Bounds.checked(neighbor, value_6.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (38 as Swift.UInt32), column: (28 as Swift.UInt32)))
                         if !value_6.elements[value_7] {
                             do {
                                 let value_8 = visited
-                                let value_9 = try RydshiftMirror.Bounds.checked(neighbor, value_8.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (39 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                let value_9 = try RydshiftMirror.Bounds.checked(neighbor, value_8.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (39 as Swift.UInt32), column: (28 as Swift.UInt32)))
                                 let called_closure_2: () -> Swift.Bool = { () -> Swift.Bool in
                                     return value_8.elements[value_9]
                                 }
@@ -386,7 +386,7 @@ extension crate.program_graph.Graph {
                 let neighbor: Swift.UInt = item.0
                 do {
                     let value = incoming
-                    let value_1 = try RydshiftMirror.Bounds.checked(neighbor, value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (69 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    let value_1 = try RydshiftMirror.Bounds.checked(neighbor, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (69 as Swift.UInt32), column: (25 as Swift.UInt32)))
                     let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
                         return value.elements[value_1]
                     }
@@ -394,7 +394,7 @@ extension crate.program_graph.Graph {
                         value.elements[value_1] = written
                     }
                     let value_2 = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
-                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (69 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (69 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 }
             }
         }
@@ -429,12 +429,12 @@ extension crate.program_graph.Graph {
                     let node_1: Swift.UInt = value_4!._0
                     try order.push(node_1)
                     let value_5 = this.adjacency
-                    let value_6 = try RydshiftMirror.Bounds.checked(node_1, value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (81 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                    let value_6 = try RydshiftMirror.Bounds.checked(node_1, value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (81 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     block_6: for item_2: (Swift.UInt, Swift.UInt64) in value_5.elements[value_6].elements {
                         let neighbor_1: Swift.UInt = item_2.0
                         do {
                             let value_7 = incoming
-                            let value_8 = try RydshiftMirror.Bounds.checked(neighbor_1, value_7.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (82 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                            let value_8 = try RydshiftMirror.Bounds.checked(neighbor_1, value_7.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (82 as Swift.UInt32), column: (25 as Swift.UInt32)))
                             let called_closure_3: () -> Swift.Int32 = { () -> Swift.Int32 in
                                 return value_7.elements[value_8]
                             }
@@ -442,10 +442,10 @@ extension crate.program_graph.Graph {
                                 value_7.elements[value_8] = written_1
                             }
                             let value_9 = RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4)
-                            value_9.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_9.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (82 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                            value_9.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_9.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (82 as Swift.UInt32), column: (17 as Swift.UInt32)))
                         }
                         let value_10 = incoming
-                        let value_11 = try RydshiftMirror.Bounds.checked(neighbor_1, value_10.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (83 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                        let value_11 = try RydshiftMirror.Bounds.checked(neighbor_1, value_10.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (83 as Swift.UInt32), column: (28 as Swift.UInt32)))
                         if value_10.elements[value_11] == (0 as Swift.Int32) {
                             try ready.push(RydshiftMirror.Reverse<Swift.UInt>(neighbor_1))
                         }
@@ -464,7 +464,7 @@ extension crate.program_graph.Graph {
         do {
             let value: Swift.Optional<Swift.UInt64> = Swift.Optional<Swift.UInt64>.`some`((0 as Swift.UInt64))
             let value_1 = distances
-            let value_2 = try RydshiftMirror.Bounds.checked(start, value_1.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (94 as Swift.UInt32), column: (18 as Swift.UInt32)))
+            let value_2 = try RydshiftMirror.Bounds.checked(start, value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (94 as Swift.UInt32), column: (18 as Swift.UInt32)))
             let called_closure_0: () -> Swift.Optional<Swift.UInt64> = { () -> Swift.Optional<Swift.UInt64> in
                 return value_1.elements[value_2]
             }
@@ -486,7 +486,7 @@ extension crate.program_graph.Graph {
                     let node: Swift.UInt = value_4!._0.1
                     do {
                         let value_5 = distances
-                        let value_6 = try RydshiftMirror.Bounds.checked(node, value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (97 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                        let value_6 = try RydshiftMirror.Bounds.checked(node, value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (97 as Swift.UInt32), column: (25 as Swift.UInt32)))
                         let called_closure_2: (Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool = { (known: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return distance > known
                         }
@@ -495,13 +495,13 @@ extension crate.program_graph.Graph {
                         }
                     }
                     let value_7 = this.adjacency
-                    let value_8 = try RydshiftMirror.Bounds.checked(node, value_7.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (100 as Swift.UInt32), column: (55 as Swift.UInt32)))
+                    let value_8 = try RydshiftMirror.Bounds.checked(node, value_7.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (100 as Swift.UInt32), column: (55 as Swift.UInt32)))
                     block_3: for item: (Swift.UInt, Swift.UInt64) in value_7.elements[value_8].elements {
                         let neighbor: Swift.UInt = item.0
                         let weight: Swift.UInt64 = item.1
-                        let candidate: Swift.UInt64 = try RydshiftMirror.Integer<Swift.UInt64>.add(distance, weight, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (101 as Swift.UInt32), column: (33 as Swift.UInt32)))
+                        let candidate: Swift.UInt64 = try RydshiftMirror.Integer<Swift.UInt64>.add(distance, weight, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (101 as Swift.UInt32), column: (33 as Swift.UInt32)))
                         let value_9 = distances
-                        let value_10 = try RydshiftMirror.Bounds.checked(neighbor, value_9.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (102 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                        let value_10 = try RydshiftMirror.Bounds.checked(neighbor, value_9.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (102 as Swift.UInt32), column: (29 as Swift.UInt32)))
                         let called_closure_3: (Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool = { (known_1: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return candidate < known_1
                         }
@@ -509,7 +509,7 @@ extension crate.program_graph.Graph {
                             do {
                                 let value_11: Swift.Optional<Swift.UInt64> = Swift.Optional<Swift.UInt64>.`some`(candidate)
                                 let value_12 = distances
-                                let value_13 = try RydshiftMirror.Bounds.checked(neighbor, value_12.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (103 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                                let value_13 = try RydshiftMirror.Bounds.checked(neighbor, value_12.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (103 as Swift.UInt32), column: (30 as Swift.UInt32)))
                                 let called_closure_4: () -> Swift.Optional<Swift.UInt64> = { () -> Swift.Optional<Swift.UInt64> in
                                     return value_12.elements[value_13]
                                 }
@@ -550,15 +550,15 @@ extension crate.program_graph.UnionFind {
         let this: RydshiftMirror.MutRef<crate.program_graph.UnionFind> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
         do {
             let value = this.value.parent
-            let value_1 = try RydshiftMirror.Bounds.checked(node, value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (129 as Swift.UInt32), column: (23 as Swift.UInt32)))
+            let value_1 = try RydshiftMirror.Bounds.checked(node, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (129 as Swift.UInt32), column: (23 as Swift.UInt32)))
             if value.elements[value_1] != node {
                 do {
                     let value_2 = this.value.parent
-                    let value_3 = try RydshiftMirror.Bounds.checked(node, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (130 as Swift.UInt32), column: (54 as Swift.UInt32)))
+                    let value_3 = try RydshiftMirror.Bounds.checked(node, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (130 as Swift.UInt32), column: (54 as Swift.UInt32)))
                     let value_4 = this
                     let value_5: Swift.UInt = try crate.program_graph.UnionFind.find(&value_4.value, value_2.elements[value_3])
                     let value_6 = this.value.parent
-                    let value_7 = try RydshiftMirror.Bounds.checked(node, value_6.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (130 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    let value_7 = try RydshiftMirror.Bounds.checked(node, value_6.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (130 as Swift.UInt32), column: (24 as Swift.UInt32)))
                     let called_closure_2: () -> Swift.UInt = { () -> Swift.UInt in
                         return value_6.elements[value_7]
                     }
@@ -571,7 +571,7 @@ extension crate.program_graph.UnionFind {
             }
         }
         let value_9 = this.value.parent
-        let value_10 = try RydshiftMirror.Bounds.checked(node, value_9.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (132 as Swift.UInt32), column: (20 as Swift.UInt32)))
+        let value_10 = try RydshiftMirror.Bounds.checked(node, value_9.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (132 as Swift.UInt32), column: (20 as Swift.UInt32)))
         return value_9.elements[value_10]
     }
 
@@ -596,10 +596,10 @@ extension crate.program_graph.UnionFind {
         }
         do {
             let value_2 = this.value.size
-            let value_3 = try RydshiftMirror.Bounds.checked(left_root, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (141 as Swift.UInt32), column: (21 as Swift.UInt32)))
+            let value_3 = try RydshiftMirror.Bounds.checked(left_root, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (141 as Swift.UInt32), column: (21 as Swift.UInt32)))
             let value_6: Swift.UInt = value_2.elements[value_3]
             let value_4 = this.value.size
-            let value_5 = try RydshiftMirror.Bounds.checked(right_root, value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (141 as Swift.UInt32), column: (44 as Swift.UInt32)))
+            let value_5 = try RydshiftMirror.Bounds.checked(right_root, value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (141 as Swift.UInt32), column: (44 as Swift.UInt32)))
             if value_6 < value_4.elements[value_5] {
                 do {
                     let called_closure_2: () -> Swift.UInt = { () -> Swift.UInt in
@@ -623,7 +623,7 @@ extension crate.program_graph.UnionFind {
         do {
             let value_9: Swift.UInt = left_root
             let value_10 = this.value.parent
-            let value_11 = try RydshiftMirror.Bounds.checked(right_root, value_10.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (144 as Swift.UInt32), column: (20 as Swift.UInt32)))
+            let value_11 = try RydshiftMirror.Bounds.checked(right_root, value_10.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (144 as Swift.UInt32), column: (20 as Swift.UInt32)))
             let called_closure_6: () -> Swift.UInt = { () -> Swift.UInt in
                 return value_10.elements[value_11]
             }
@@ -635,10 +635,10 @@ extension crate.program_graph.UnionFind {
         }
         do {
             let value_13 = this.value.size
-            let value_14 = try RydshiftMirror.Bounds.checked(right_root, value_13.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (42 as Swift.UInt32)))
+            let value_14 = try RydshiftMirror.Bounds.checked(right_root, value_13.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (42 as Swift.UInt32)))
             let value_15 = value_13.elements[value_14]
             let value_16 = this.value.size
-            let value_17 = try RydshiftMirror.Bounds.checked(left_root, value_16.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (18 as Swift.UInt32)))
+            let value_17 = try RydshiftMirror.Bounds.checked(left_root, value_16.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (18 as Swift.UInt32)))
             let called_closure_8: () -> Swift.UInt = { () -> Swift.UInt in
                 return value_16.elements[value_17]
             }
@@ -646,11 +646,11 @@ extension crate.program_graph.UnionFind {
                 value_16.elements[value_17] = written_4
             }
             let value_18 = RydshiftMirror.MutRef(get: called_closure_8, set: called_closure_9)
-            value_18.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_18.value, value_15, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            value_18.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_18.value, value_15, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         do {
             let value_19 = this
-            value_19.value.components = try RydshiftMirror.Integer<Swift.UInt>.sub(value_19.value.components, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (146 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            value_19.value.components = try RydshiftMirror.Integer<Swift.UInt>.sub(value_19.value.components, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (146 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         return true
     }
@@ -666,7 +666,7 @@ extension crate.program_graph.UnionFind {
                 let root: Swift.UInt = try crate.program_graph.UnionFind.find(&this, node)
                 do {
                     let value_2 = groups
-                    let value_3 = try RydshiftMirror.Bounds.checked(root, value_2.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (154 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                    let value_3 = try RydshiftMirror.Bounds.checked(root, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (154 as Swift.UInt32), column: (19 as Swift.UInt32)))
                     try value_2.elements[value_3].push(node)
                 }
             }
@@ -677,7 +677,7 @@ extension crate.program_graph.UnionFind {
         try groups.retain(called_closure_0)
         let called_closure_1: (RydshiftMirror.Vec<Swift.UInt>) throws(RydshiftMirror.Panic) -> Swift.UInt = { (group_1: RydshiftMirror.Vec<Swift.UInt>) throws(RydshiftMirror.Panic) -> Swift.UInt in
             let value_4 = group_1
-            let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/program_graph.rs", line: (157 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (157 as Swift.UInt32), column: (41 as Swift.UInt32)))
             return value_4.elements[value_5]
         }
         try RydshiftMirror.Sorts.sortByKey(&groups.elements, called_closure_1, RydshiftMirror.Integer<Swift.UInt>.PartialOrd.self, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: false, freeze: true))

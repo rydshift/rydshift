@@ -9,7 +9,7 @@ extension crate {
             var live_source: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_source = false
-                let result: T = try Witness2.from(source, at: RydshiftMirror.Location(file: "fixtures/src/bound_conversions.rs", line: (14 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: T = try Witness2.from(source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bound_conversions.rs", line: (14 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_source) {
                     live_source = false
                     try DropS.drop(source)
@@ -30,7 +30,7 @@ extension crate {
             var live_source: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_source = false
-                let result: T = try Witness2.into(source, at: RydshiftMirror.Location(file: "fixtures/src/bound_conversions.rs", line: (18 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                let result: T = try Witness2.into(source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bound_conversions.rs", line: (18 as Swift.UInt32), column: (12 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_source) {
                     live_source = false
                     try DropS.drop(source)
@@ -51,7 +51,7 @@ extension crate {
             var live_source: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_source = false
-                let result: RydshiftMirror.RustResult<T, Witness2.Error> = try Witness2.tryFrom(source, at: RydshiftMirror.Location(file: "fixtures/src/bound_conversions.rs", line: (22 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: RydshiftMirror.RustResult<T, Witness2.Error> = try Witness2.tryFrom(source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bound_conversions.rs", line: (22 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_source) {
                     live_source = false
                     try DropS.drop(source)
@@ -74,7 +74,7 @@ extension crate {
                 let provided: RydshiftMirror.Vec<T>
                 if Witness6.IntoIterBound0.owns(.collect) {
                     live_values = false
-                    provided = try Witness6.IntoIterBound0.collect(try Witness6.intoIter(values), RydshiftMirror.Vec<T>.FromIterator<RydshiftMirror.TableItems.Of<Layout0>>.self, crate.bound_conversions.drop_glue_0<T, DropT>.self, RydshiftMirror.Location(file: "fixtures/src/bound_conversions.rs", line: (26 as Swift.UInt32), column: (47 as Swift.UInt32)))
+                    provided = try Witness6.IntoIterBound0.collect(try Witness6.intoIter(values), RydshiftMirror.Vec<T>.FromIterator<RydshiftMirror.TableItems.Of<Layout0>>.self, crate.bound_conversions.drop_glue_0<T, DropT>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/bound_conversions.rs", line: (26 as Swift.UInt32), column: (47 as Swift.UInt32)))
                 } else {
                     live_values = false
                     let called_closure_0: (Witness6.IntoIter) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness6.IntoIter) throws(RydshiftMirror.Panic) -> () in
@@ -359,7 +359,7 @@ extension crate {
                                         let value_58: RydshiftMirror.MutRef<Swift.UInt8> = value_57!
                                         do {
                                             let value_59 = value_58
-                                            value_59.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_59.value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/bound_conversions.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                                            value_59.value = try RydshiftMirror.Integer<Swift.UInt8>.add(value_59.value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/bound_conversions.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))
                                         }
                                         break block_6
                                     }
@@ -369,7 +369,7 @@ extension crate {
                                     do throws(RydshiftMirror.Panic) {
                                         var value_60: RydshiftMirror.Arguments
                                         let value_61: Swift.UInt8 = cell.get()
-                                        temporary_4 = .`some`(try refcell.borrow(at: RydshiftMirror.Location(file: "fixtures/src/bound_conversions.rs", line: (88 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                                        temporary_4 = .`some`(try refcell.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/bound_conversions.rs", line: (88 as Swift.UInt32), column: (17 as Swift.UInt32))))
                                         let value_63: RydshiftMirror.Ref<Swift.UInt8> = temporary_4!
                                         let operand: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.UInt8>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.UInt8>>>> = .`some`(try mutex.lock())
                                         let called_closure_26: (RydshiftMirror.MutexGuard<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (value_62: RydshiftMirror.MutexGuard<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in

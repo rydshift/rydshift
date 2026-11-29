@@ -29,11 +29,11 @@ extension crate {
                     let right: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
                     do {
                         let value_1 = left
-                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (6 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (6 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     do {
                         let value_2 = right
-                        value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (8 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (7 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (8 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (7 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     return
                 }
@@ -50,7 +50,7 @@ extension crate {
                     }
                     let left: Swift.Int32 = value!.0
                     let right: Swift.Int32 = value!.1
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(left, right, at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (13 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (13 as Swift.UInt32), column: (32 as Swift.UInt32)))
                 }
                 block_2: do {
                     if !(value == nil) {
@@ -91,11 +91,11 @@ extension crate {
                         }
                         do {
                             let value_1 = remaining
-                            value_1.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (25 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            value_1.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (25 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                         do {
                             let value_2 = weight.value
-                            total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                         break block_1
                     }
@@ -139,11 +139,11 @@ extension crate {
                     let right: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
                     do {
                         let value_1 = left
-                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     do {
                         let value_2 = right
-                        value_2.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_2.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_2.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_2.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     return true
                 }
@@ -178,7 +178,7 @@ extension crate {
                     let inner: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
                     do {
                         let value_1 = inner
-                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/option_reference_patterns.rs", line: (43 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_reference_patterns.rs", line: (43 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     return RydshiftMirror.Str("inner")
                 }

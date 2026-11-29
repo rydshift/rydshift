@@ -21,7 +21,7 @@ extension crate {
                             return try adapted.call(argument)
                         }
                     }
-                    provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "fixtures/src/fused_iterator_bound.rs", line: (9 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/fused_iterator_bound.rs", line: (9 as Swift.UInt32), column: (14 as Swift.UInt32)))
                 } else {
                     live_iterator = false
                     let operand: Swift.Optional<I> = .`some`(iterator)

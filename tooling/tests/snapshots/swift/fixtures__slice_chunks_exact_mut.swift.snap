@@ -13,7 +13,7 @@ extension crate {
             let called_closure_1: (Swift.Array<Swift.UInt8>) -> () = { (written: Swift.Array<Swift.UInt8>) -> () in
                 values = written
             }
-            let chunks: RydshiftMirror.Iter<RydshiftMirror.MutSlice<Swift.UInt8>> = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).chunksExactMut((3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_chunks_exact_mut.rs", line: (9 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            let chunks: RydshiftMirror.Iter<RydshiftMirror.MutSlice<Swift.UInt8>> = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).chunksExactMut((3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/slice_chunks_exact_mut.rs", line: (9 as Swift.UInt32), column: (25 as Swift.UInt32)))
             var live_chunks: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -89,7 +89,7 @@ extension crate {
             let called_closure_1: (Swift.Array<Swift.UInt8>) -> () = { (written: Swift.Array<Swift.UInt8>) -> () in
                 values = written
             }
-            _ = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).chunksExactMut((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/slice_chunks_exact_mut.rs", line: (24 as Swift.UInt32), column: (20 as Swift.UInt32)))
+            _ = try RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)).chunksExactMut((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/slice_chunks_exact_mut.rs", line: (24 as Swift.UInt32), column: (20 as Swift.UInt32)))
             return
         }
     }

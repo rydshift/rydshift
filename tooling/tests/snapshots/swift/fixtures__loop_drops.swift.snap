@@ -39,7 +39,7 @@ extension crate {
 
         public static func noisy(_ base: Swift.UInt32, _ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.loop_drops.Noisy> {
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.loop_drops.Noisy = { (offset: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.loop_drops.Noisy in
-                return crate.loop_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(base, offset, at: RydshiftMirror.Location(file: "fixtures/src/loop_drops.rs", line: (13 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                return crate.loop_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(base, offset, at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_drops.rs", line: (13 as Swift.UInt32), column: (35 as Swift.UInt32))))
             }
             let called_closure_1: (crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.loop_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.loop_drops.Noisy._drop(dropped)
@@ -158,7 +158,7 @@ extension crate {
                             block: while let value_1: crate.loop_drops.Noisy = try value.next() {
                                 var live_value_1: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
-                                    if (try RydshiftMirror.Integer<Swift.UInt32>.rem(value_1._0, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/loop_drops.rs", line: (29 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (1 as Swift.UInt32) {
+                                    if (try RydshiftMirror.Integer<Swift.UInt32>.rem(value_1._0, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_drops.rs", line: (29 as Swift.UInt32), column: (12 as Swift.UInt32)))) == (1 as Swift.UInt32) {
                                         do {
                                             let value_2: RydshiftMirror.Vec<crate.loop_drops.Noisy> = kept
                                             live_value_1 = false
@@ -656,7 +656,7 @@ extension crate {
                                 }
                                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("stopped at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/loop_drops.rs", line: (88 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/loop_drops.rs", line: (88 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             }
                         }
                         do {

@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, IntegerCrossing, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/issue_enum_references.rs", 90, 15);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_enum_references.rs", 90, 15);
 type Direction = "North" | "East" | "South" | "West";
 export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
 	const s: Formatter = f;

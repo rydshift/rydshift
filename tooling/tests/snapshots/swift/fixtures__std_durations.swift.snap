@@ -11,7 +11,7 @@ extension crate {
             let tiny: RydshiftMirror.RustDuration = RydshiftMirror.RustDuration.fromNanos((1 as Swift.UInt64))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (11 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.RustDuration.Sub.sub(second, half, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (12 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.RustDuration.Add.add(second, tiny, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (11 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.RustDuration.Sub.sub(second, half, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (12 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.RustDuration.Add.add(second, tiny, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (13 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_1: RydshiftMirror.RustDuration = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustDuration.Debug.fmt(value_1, formatter)
@@ -32,7 +32,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_2: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Mul.mul(half, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (17 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.RustDuration.Div.div(second, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (18 as Swift.UInt32), column: (9 as Swift.UInt32))), RydshiftMirror.RustDuration.fromMicros((1500 as Swift.UInt64)))
+                let args_2: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Mul.mul(half, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (17 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.RustDuration.Div.div(second, (4 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (18 as Swift.UInt32), column: (9 as Swift.UInt32))), RydshiftMirror.RustDuration.fromMicros((1500 as Swift.UInt64)))
                 let value_7: RydshiftMirror.RustDuration = args_2.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustDuration.Debug.fmt(value_7, formatter_3)
@@ -85,7 +85,7 @@ extension crate {
             }
             do {
                 var value_20: RydshiftMirror.Arguments
-                let args_8: (Swift.Double, Swift.UInt128, Swift.UInt128, Swift.UInt128) = ((try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))).asSecsF64(), half.asMillis(), half.asMicros(), tiny.asNanos())
+                let args_8: (Swift.Double, Swift.UInt128, Swift.UInt128, Swift.UInt128) = ((try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))).asSecsF64(), half.asMillis(), half.asMicros(), tiny.asNanos())
                 let value_21: Swift.Double = args_8.0
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_21, formatter_10)
@@ -111,7 +111,7 @@ extension crate {
             }
             do {
                 var value_28: RydshiftMirror.Arguments
-                let args_10: (Swift.UInt64, Swift.UInt32) = ((try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (40 as Swift.UInt32), column: (9 as Swift.UInt32)))).asSecs(), (try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (41 as Swift.UInt32), column: (9 as Swift.UInt32)))).subsecMillis())
+                let args_10: (Swift.UInt64, Swift.UInt32) = ((try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (40 as Swift.UInt32), column: (9 as Swift.UInt32)))).asSecs(), (try RydshiftMirror.RustDuration.Add.add(second, half, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (41 as Swift.UInt32), column: (9 as Swift.UInt32)))).subsecMillis())
                 let value_29: Swift.UInt64 = args_10.0
                 let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_29, formatter_14)
@@ -148,7 +148,7 @@ extension crate {
             }
             do {
                 var value_38: RydshiftMirror.Arguments
-                let args_14: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Add.add(half, tiny, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (51 as Swift.UInt32), column: (9 as Swift.UInt32))), RydshiftMirror.RustDuration.fromNanos((1234567 as Swift.UInt64)), half)
+                let args_14: (RydshiftMirror.RustDuration, RydshiftMirror.RustDuration, RydshiftMirror.RustDuration) = (try RydshiftMirror.RustDuration.Add.add(half, tiny, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (51 as Swift.UInt32), column: (9 as Swift.UInt32))), RydshiftMirror.RustDuration.fromNanos((1234567 as Swift.UInt64)), half)
                 let value_39: RydshiftMirror.RustDuration = args_14.0
                 let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustDuration.Debug.fmt(value_39, formatter_19)
@@ -169,7 +169,7 @@ extension crate {
             }
             do {
                 var value_44: RydshiftMirror.Arguments
-                let args_16: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.RustDuration.PartialOrd.gt(second, half, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.RustDuration.PartialEq>.eq(RydshiftMirror.RustDuration.fromMillis((1000 as Swift.UInt64)), second, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (58 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args_16: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.RustDuration.PartialOrd.gt(second, half, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.RustDuration.PartialEq>.eq(RydshiftMirror.RustDuration.fromMillis((1000 as Swift.UInt64)), second, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (58 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_45: Swift.Bool = args_16.0
                 let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_45, formatter_22)
@@ -185,7 +185,7 @@ extension crate {
             }
             var total: RydshiftMirror.RustDuration = RydshiftMirror.RustDuration.ZERO
             block: for step: RydshiftMirror.RustDuration in [half, half, tiny] {
-                total = try RydshiftMirror.RustDuration.Add.add(total, step, at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (62 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                total = try RydshiftMirror.RustDuration.Add.add(total, step, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (62 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
             do {
                 var value_48: RydshiftMirror.Arguments
@@ -207,7 +207,7 @@ extension crate {
         }
 
         public static func panic_case_subtraction_overflow() throws(RydshiftMirror.Panic) -> () {
-            _ = try RydshiftMirror.RustDuration.Sub.sub(RydshiftMirror.RustDuration.fromMillis((1 as Swift.UInt64)), RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/std_durations.rs", line: (68 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            _ = try RydshiftMirror.RustDuration.Sub.sub(RydshiftMirror.RustDuration.fromMillis((1 as Swift.UInt64)), RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_durations.rs", line: (68 as Swift.UInt32), column: (13 as Swift.UInt32)))
             return
         }
     }

@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, SliceMut, Peekable, ArrayIter, UncountedIter, TextIter, FromFnIter, RepeatIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, CycleIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/size_hints.rs", 24, 54);
-const panicSite1 = Location.at("fixtures/src/size_hints.rs", 28, 29);
-const panicSite2 = Location.at("fixtures/src/size_hints.rs", 29, 28);
-const panicSite3 = Location.at("fixtures/src/size_hints.rs", 30, 47);
-const panicSite4 = Location.at("fixtures/src/size_hints.rs", 30, 34);
-const panicSite5 = Location.at("fixtures/src/size_hints.rs", 52, 26);
-const panicSite6 = Location.at("fixtures/src/size_hints.rs", 77, 44);
-const panicSite7 = Location.at("fixtures/src/size_hints.rs", 86, 43);
-const panicSite8 = Location.at("fixtures/src/size_hints.rs", 89, 43);
+const panicSite0 = Location.at("tooling/fixtures/src/size_hints.rs", 24, 54);
+const panicSite1 = Location.at("tooling/fixtures/src/size_hints.rs", 28, 29);
+const panicSite2 = Location.at("tooling/fixtures/src/size_hints.rs", 29, 28);
+const panicSite3 = Location.at("tooling/fixtures/src/size_hints.rs", 30, 47);
+const panicSite4 = Location.at("tooling/fixtures/src/size_hints.rs", 30, 34);
+const panicSite5 = Location.at("tooling/fixtures/src/size_hints.rs", 52, 26);
+const panicSite6 = Location.at("tooling/fixtures/src/size_hints.rs", 77, 44);
+const panicSite7 = Location.at("tooling/fixtures/src/size_hints.rs", 86, 43);
+const panicSite8 = Location.at("tooling/fixtures/src/size_hints.rs", 89, 43);
 function show<
 	I,
 	Associated0 = unknown

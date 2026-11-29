@@ -101,7 +101,7 @@ extension crate {
             }
 
             public static func tag(_ this: crate.associated_default_bounds.Tagged<Name, Count>) throws(RydshiftMirror.Panic) -> Name {
-                return try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_default_bounds.rs", line: (22 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                return try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_default_bounds.rs", line: (22 as Swift.UInt32), column: (16 as Swift.UInt32)))
             }
         }
 
@@ -116,7 +116,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let tagged: crate.associated_default_bounds.Tagged<RydshiftMirror.RustString, Swift.UInt8> = crate.associated_default_bounds.Tagged<RydshiftMirror.RustString, Swift.UInt8>(RydshiftMirror.RustString(RydshiftMirror.Str("name")), (4 as Swift.UInt8))
             let pair: (RydshiftMirror.RustString, Swift.Unicode.Scalar) = try crate.associated_default_bounds.pair_of(tagged, ("x" as Swift.Unicode.Scalar))
-            let copy: (RydshiftMirror.RustString, Swift.Unicode.Scalar) = try RydshiftMirror.TupleClone<RydshiftMirror.RustString.Clone, RydshiftMirror.Copied<Swift.Unicode.Scalar>>.clone(pair, at: RydshiftMirror.Location(file: "fixtures/src/associated_default_bounds.rs", line: (40 as Swift.UInt32), column: (21 as Swift.UInt32)))
+            let copy: (RydshiftMirror.RustString, Swift.Unicode.Scalar) = try RydshiftMirror.TupleClone<RydshiftMirror.RustString.Clone, RydshiftMirror.Copied<Swift.Unicode.Scalar>>.clone(pair, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_default_bounds.rs", line: (40 as Swift.UInt32), column: (21 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (Swift.UInt8, Swift.UInt, (RydshiftMirror.RustString, Swift.Unicode.Scalar), (RydshiftMirror.RustString, Swift.Unicode.Scalar)) = (tagged._1, try crate.associated_default_bounds.pair_size(crate.associated_default_bounds.impl0<Swift.UInt16, Swift.UInt8, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.NoGlue<Swift.UInt8>>.self, RydshiftMirror.Integer<Swift.UInt16>.Clone.self, RydshiftMirror.Integer<Swift.UInt16>.Debug.self, crate.associated_default_bounds._Layout0.self, RydshiftMirror.NoGlue<crate.associated_default_bounds.Tagged<Swift.UInt16, Swift.UInt8>>.self, RydshiftMirror.NoGlue<Swift.UInt16>.self), pair, copy)

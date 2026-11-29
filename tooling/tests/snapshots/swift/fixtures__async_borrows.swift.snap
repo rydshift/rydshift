@@ -115,7 +115,7 @@ extension crate {
                                 let called_closure_3: (RydshiftMirror.MutRef<F>) -> () = { (written_1: RydshiftMirror.MutRef<F>) -> () in
                                     future_1 = written_1
                                 }
-                                let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.value, context, at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (45 as Swift.UInt32), column: (53 as Swift.UInt32)))
+                                let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.value, context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (45 as Swift.UInt32), column: (53 as Swift.UInt32)))
                                 if !value_1.isReady {
                                     break block_2
                                 }
@@ -211,7 +211,7 @@ extension crate {
                 let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)
                 do {
                     var value: RydshiftMirror.Arguments
-                    let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1((try future.value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (132 as Swift.UInt32), column: (25 as Swift.UInt32)))).isPending)
+                    let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1((try future.value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (132 as Swift.UInt32), column: (25 as Swift.UInt32)))).isPending)
                     let value_1: Swift.Bool = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
@@ -312,7 +312,7 @@ extension crate {
             private func after() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     let value_4 = self.borrowed!
-                    value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (4 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_4.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value, (4 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 do {
                     var value_5: Swift.Optional<RydshiftMirror.Arguments> = nil
@@ -497,7 +497,7 @@ extension crate {
             private func after() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     let value_3 = self.borrowed!
-                    value_3.value = try RydshiftMirror.Integer<Swift.UInt32>.mul(value_3.value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (63 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_3.value = try RydshiftMirror.Integer<Swift.UInt32>.mul(value_3.value, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (63 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 do {
                     var value_4: Swift.Optional<RydshiftMirror.Arguments> = nil
@@ -883,7 +883,7 @@ extension crate {
             private func after() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     let value_4 = self.held!.value
-                    value_4.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_4.value, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (83 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_4.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_4.value, (6 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (83 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 do {
                     var value_5: Swift.Optional<RydshiftMirror.Arguments> = nil
@@ -1136,7 +1136,7 @@ extension crate {
                 do {
                     let value_4 = self.amount!
                     let value_5 = self.borrowed!
-                    value_5.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_5.value, value_4, at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (92 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value_5.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_5.value, value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (92 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 do {
                     var value_6: Swift.Optional<RydshiftMirror.Arguments> = nil
@@ -1433,7 +1433,7 @@ extension crate {
             private func after_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     let value_8 = self.borrowed!
-                    value_8.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (105 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_8.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (105 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 do {
                     var value_9: Swift.Optional<RydshiftMirror.Arguments> = nil
@@ -1726,7 +1726,7 @@ extension crate {
             private func after_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     let value_8 = self.borrowed!
-                    value_8.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    value_8.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_8.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 do {
                     var value_9: Swift.Optional<RydshiftMirror.Arguments> = nil
@@ -1744,7 +1744,7 @@ extension crate {
                     value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("panicking "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                     try RydshiftMirror.Io.print(value_9!)
                 }
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic with async borrow")), at: RydshiftMirror.Location(file: "fixtures/src/async_borrows.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic with async borrow")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 return RydshiftMirror.StepEnd<()>.fell
             }
 

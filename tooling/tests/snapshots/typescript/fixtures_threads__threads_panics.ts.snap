@@ -8,7 +8,7 @@ import { island } from "./fixtures_threads.island.ts";
 export function joinedMessage(code: number): string {
 	const call = Island.begin();
 	Island.u32.encode(call, code);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:67", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:76", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -16,7 +16,7 @@ export function joinedMessage(code: number): string {
 export function poisoned(value: number): [boolean, number] {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:68", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:77", call);
 	const value2 = Island.of<[boolean, number]>({
 		encode: (writer, value3) => {
 			Island.bool.encode(writer, value3[0]);
@@ -30,10 +30,10 @@ export function poisoned(value: number): [boolean, number] {
 	return value2;
 }
 export function scopePanics(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:69"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:78"));
 }
 export function unwrapped(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:70"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:79"));
 }
 export function main(): undefined {
 	let v!: Arguments;

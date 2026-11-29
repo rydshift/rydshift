@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Usize, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/array_from_fn.rs", 16, 33);
-const panicSite1 = Location.at("fixtures/src/array_from_fn.rs", 20, 59);
-const panicSite2 = Location.at("fixtures/src/array_from_fn.rs", 24, 9);
-const panicSite3 = Location.at("fixtures/src/array_from_fn.rs", 41, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/array_from_fn.rs", 16, 33);
+const panicSite1 = Location.at("tooling/fixtures/src/array_from_fn.rs", 20, 59);
+const panicSite2 = Location.at("tooling/fixtures/src/array_from_fn.rs", 24, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/array_from_fn.rs", 41, 13);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

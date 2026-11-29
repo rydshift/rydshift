@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, print, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_default_generic_drop.rs", 16, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/trait_default_generic_drop.rs", 16, 13);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

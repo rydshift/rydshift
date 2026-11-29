@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Bool, RustString, Fmt, print, Process, ok, err, panicArguments, unwinding, Never, ExitCode, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/terminations.rs", 41, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/terminations.rs", 41, 5);
 type Outcome = {
 	failed: boolean;
 };

@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, FmtError, CycleIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/cycle_repeats.rs", 35, 10);
+const panicSite0 = Location.at("tooling/fixtures/src/cycle_repeats.rs", 35, 10);
 type Player = {
 	name: RustString;
 };

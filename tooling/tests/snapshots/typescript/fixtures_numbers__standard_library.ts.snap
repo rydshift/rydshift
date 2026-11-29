@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures_numbers.std-locations.ts";
 import { I64, I64Number, I128Number, U8, U32, U64, U64Number, U128Number, IntegerCrossing, F64, Str, Fmt, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Duration, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, RandomState } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/numbers/src/standard_library.rs", 9, 44);
+const panicSite0 = Location.at("tooling/fixtures/numbers/src/standard_library.rs", 9, 44);
 function total<T>(values: T[] | SliceMut<T>, start: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: Location) => T;
 } & {

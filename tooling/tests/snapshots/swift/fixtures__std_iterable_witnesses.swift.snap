@@ -105,7 +105,7 @@ extension crate {
                 }
                 let value = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(try Witness1.intoIter(values), called_closure_0).dropping(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/std_iterable_witnesses.rs", line: (22 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_iterable_witnesses.rs", line: (22 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()
@@ -217,7 +217,7 @@ extension crate {
                 let provided: RydshiftMirror.RevIter<Witness2.Item>
                 if Witness2.owns(.rev) {
                     live_values = false
-                    provided = try Witness2.rev(values, Witness1.self, Witness2.self, RydshiftMirror.Location(file: "fixtures/src/std_iterable_witnesses.rs", line: (35 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                    provided = try Witness2.rev(values, Witness1.self, Witness2.self, RydshiftMirror.Location(file: "tooling/fixtures/src/std_iterable_witnesses.rs", line: (35 as Swift.UInt32), column: (12 as Swift.UInt32)))
                 } else {
                     live_values = false
                     let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
@@ -685,7 +685,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3792259188083846375, high: 1446424652722543098)
+                return RydshiftMirror.TypeId(low: 1970539176973803772, high: 1513017991243123240)
             }
         }
 

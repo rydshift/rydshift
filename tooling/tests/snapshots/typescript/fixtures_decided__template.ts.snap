@@ -2,11 +2,11 @@
 source: tooling/tests/generated.rs
 ---
 import "./fixtures_decided.std-locations.ts";
-import { I8, I32, U32, U64, IntegerCrossing, F32, F64, Str, Fmt, Formatter, format, print, panicArguments, Result, ref, Cell, Location } from "@rydshift/mirror";
+import { I8, I32, U32, U64, IntegerCrossing, F32, F64, Str, Fmt, Formatter, format, print, panicArguments, Result, ref, Cell, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/decided/src/template.rs", 31, 20);
-const panicSite1 = Location.at("fixtures/decided/src/template.rs", 62, 5);
-const panicSite2 = Location.at("fixtures/decided/src/template.rs", 70, 5);
+const panicSite0 = Location.at("tooling/fixtures/decided/src/template.rs", 31, 20);
+const panicSite1 = Location.at("tooling/fixtures/decided/src/template.rs", 62, 5);
+const panicSite2 = Location.at("tooling/fixtures/decided/src/template.rs", 70, 5);
 type Point = {
 	x: number;
 	y: number;
@@ -30,7 +30,7 @@ type Counted = {
 	1: string;
 };
 export function fmt3(self: Counted, f: Formatter): Result<undefined, FmtError> {
-	Cell.set(self[0], U32.Add.add(Cell.get(self[0]), 1, panicSite0));
+	Cell.set(self[0], U32.add(Cell.get(self[0]), 1, panicSite0));
 	const s: Formatter = f;
 	let v!: Arguments;
 	const args: [string, number] = [self[1], Cell.get(self[0])] satisfies [string, number];
@@ -74,7 +74,7 @@ export function main(): undefined {
 	const name: string = "Ada";
 	const count: bigint = 18446744073709551615n;
 	const small: number = -128;
-	const ratio: number = F64.Add.add(.1, .2);
+	const ratio: number = .1 + .2;
 	const tiny: number = 1.0000000116860974e-7;
 	const point: Point = {
 		x: -3,
@@ -282,6 +282,7 @@ export function panicCaseMessage(): undefined {
 	} satisfies Point, limit] satisfies [Point, number];
 	v = Fmt.text(`the limit ${args[1]} is ${Fmt.shown(args[0], impl1.fmt)} short`);
 	panicArguments(v, panicSite2);
+	return Never.unreachable();
 }
 export const impl0 = { fmt: (arg0: DebugPoint, arg1: Formatter) => {
 	return fmt(arg0, arg1);

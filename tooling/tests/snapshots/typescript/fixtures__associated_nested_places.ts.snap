@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, panicArguments, panicLiteral, unwinding, Result, Tuple, RefRecord, deref, Discriminant, AssertUnwindSafe, Unwind, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynBound, Option, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_nested_places.rs", 38, 20);
-const panicSite1 = Location.at("fixtures/src/associated_nested_places.rs", 39, 14);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 38, 20);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 39, 14);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite2 = Location.at("fixtures/src/associated_nested_places.rs", 62, 13);
-const panicSite3 = Location.at("fixtures/src/associated_nested_places.rs", 66, 13);
-const panicSite4 = Location.at("fixtures/src/associated_nested_places.rs", 75, 9);
-const panicSite5 = Location.at("fixtures/src/associated_nested_places.rs", 104, 17);
-const panicSite6 = Location.at("fixtures/src/associated_nested_places.rs", 115, 17);
-const panicSite7 = Location.at("fixtures/src/associated_nested_places.rs", 155, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 62, 13);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 66, 13);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 75, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 104, 17);
+const panicSite6 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 115, 17);
+const panicSite7 = Location.at("tooling/fixtures/src/associated_nested_places.rs", 155, 13);
 function dropGlue0<P>(value: P[], drop0?: (value: P) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

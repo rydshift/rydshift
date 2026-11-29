@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Tuple, Range, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, ErasedIteratorRecord, Ref, ArrayIter, FilterIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_objects.rs", 13, 13);
-const panicSite1 = Location.at("fixtures/src/std_objects.rs", 14, 13);
-const panicSite2 = Location.at("fixtures/src/std_objects.rs", 30, 13);
-const panicSite3 = Location.at("fixtures/src/std_objects.rs", 31, 13);
-const panicSite4 = Location.at("fixtures/src/std_objects.rs", 39, 13);
-const panicSite5 = Location.at("fixtures/src/std_objects.rs", 104, 40);
-const panicSite6 = Location.at("fixtures/src/std_objects.rs", 163, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/std_objects.rs", 13, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/std_objects.rs", 14, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/std_objects.rs", 30, 13);
+const panicSite3 = Location.at("tooling/fixtures/src/std_objects.rs", 31, 13);
+const panicSite4 = Location.at("tooling/fixtures/src/std_objects.rs", 39, 13);
+const panicSite5 = Location.at("tooling/fixtures/src/std_objects.rs", 104, 40);
+const panicSite6 = Location.at("tooling/fixtures/src/std_objects.rs", 163, 9);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Char, RustString, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SortLayout, TakeIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/bounded_range_loops.rs", 37, 45);
-const panicSite1 = Location.at("fixtures/src/bounded_range_loops.rs", 44, 11);
-const panicSite2 = Location.at("fixtures/src/bounded_range_loops.rs", 57, 25);
+const panicSite0 = Location.at("tooling/fixtures/src/bounded_range_loops.rs", 37, 45);
+const panicSite1 = Location.at("tooling/fixtures/src/bounded_range_loops.rs", 44, 11);
+const panicSite2 = Location.at("tooling/fixtures/src/bounded_range_loops.rs", 57, 25);
 function dropGlue0<T>(value: Range<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {

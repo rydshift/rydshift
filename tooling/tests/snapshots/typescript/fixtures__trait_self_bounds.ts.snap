@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Str, RustString, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_self_bounds.rs", 33, 9);
-const panicSite1 = Location.at("fixtures/src/trait_self_bounds.rs", 43, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/trait_self_bounds.rs", 33, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/trait_self_bounds.rs", 43, 9);
 export function compare<
 	Self,
 	Other

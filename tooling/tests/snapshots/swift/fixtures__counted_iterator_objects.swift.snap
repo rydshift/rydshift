@@ -43,9 +43,9 @@ extension crate {
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                     do {
                         let value = this
-                        value.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(value.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (13 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        value.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.sub(value.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (13 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(this.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (14 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt32>.add(this.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (14 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return try (this.value._0 > (0 as Swift.UInt32)).then(called_closure_2)
             }
@@ -58,7 +58,7 @@ extension crate {
             let range: RydshiftMirror.Rc<RydshiftMirror.Iter<Swift.UInt32>> = RydshiftMirror.Rc<RydshiftMirror.RustRange<Swift.UInt32>>(RydshiftMirror.RustRange<Swift.UInt32>((0 as Swift.UInt32), (3 as Swift.UInt32))).unsized(called_closure_0)
             var live_range: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let range_copy: RydshiftMirror.Rc<RydshiftMirror.Iter<Swift.UInt32>> = try RydshiftMirror.Rc<RydshiftMirror.Iter<Swift.UInt32>>.Clone.clone(range, at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (21 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                let range_copy: RydshiftMirror.Rc<RydshiftMirror.Iter<Swift.UInt32>> = try RydshiftMirror.Rc<RydshiftMirror.Iter<Swift.UInt32>>.Clone.clone(range, at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (21 as Swift.UInt32), column: (22 as Swift.UInt32)))
                 var live_range_copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -122,7 +122,7 @@ extension crate {
                                 }
                                 return cell.value.unsized(called_closure_0)
                             }
-                            let cell_1: RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Iter<Swift.UInt32>>> = (try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.counted_iterator_objects.Countdown>>.Clone.clone(concrete, at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (30 as Swift.UInt32), column: (64 as Swift.UInt32)))).unsized(called_closure_7)
+                            let cell_1: RydshiftMirror.Rc<RydshiftMirror.RefCell<RydshiftMirror.Iter<Swift.UInt32>>> = (try RydshiftMirror.Rc<RydshiftMirror.RefCell<crate.counted_iterator_objects.Countdown>>.Clone.clone(concrete, at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (30 as Swift.UInt32), column: (64 as Swift.UInt32)))).unsized(called_closure_7)
                             var live_cell_1: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 do {
@@ -140,7 +140,7 @@ extension crate {
                                     var temporary: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>>> = nil
                                     do throws(RydshiftMirror.Panic) {
                                         var value_11: RydshiftMirror.Arguments
-                                        temporary = .`some`(try cell_1.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (32 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                                        temporary = .`some`(try cell_1.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (32 as Swift.UInt32), column: (37 as Swift.UInt32))))
                                         let called_closure_9: () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> in
                                             return temporary!
                                         }
@@ -174,7 +174,7 @@ extension crate {
                                     var temporary_1: Swift.Optional<RydshiftMirror.RefMut<crate.counted_iterator_objects.Countdown>> = nil
                                     do throws(RydshiftMirror.Panic) {
                                         var value_13: RydshiftMirror.Arguments
-                                        temporary_1 = .`some`(try concrete.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (33 as Swift.UInt32), column: (45 as Swift.UInt32))))
+                                        temporary_1 = .`some`(try concrete.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (33 as Swift.UInt32), column: (45 as Swift.UInt32))))
                                         let called_closure_13: () -> RydshiftMirror.RefMut<crate.counted_iterator_objects.Countdown> = { () -> RydshiftMirror.RefMut<crate.counted_iterator_objects.Countdown> in
                                             return temporary_1!
                                         }
@@ -216,7 +216,7 @@ extension crate {
                                         var temporary_2: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>>> = nil
                                         do throws(RydshiftMirror.Panic) {
                                             var value_16: RydshiftMirror.Arguments
-                                            temporary_2 = .`some`(try boxed.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (37 as Swift.UInt32), column: (39 as Swift.UInt32))))
+                                            temporary_2 = .`some`(try boxed.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (37 as Swift.UInt32), column: (39 as Swift.UInt32))))
                                             let called_closure_18: () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> in
                                                 return temporary_2!
                                             }
@@ -250,7 +250,7 @@ extension crate {
                                         var temporary_3: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>>> = nil
                                         do throws(RydshiftMirror.Panic) {
                                             var value_18: RydshiftMirror.Arguments
-                                            temporary_3 = .`some`(try boxed.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (38 as Swift.UInt32), column: (39 as Swift.UInt32))))
+                                            temporary_3 = .`some`(try boxed.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (38 as Swift.UInt32), column: (39 as Swift.UInt32))))
                                             let called_closure_22: () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> in
                                                 return temporary_3!
                                             }
@@ -290,7 +290,7 @@ extension crate {
                                             var temporary_4: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>>> = nil
                                             do throws(RydshiftMirror.Panic) {
                                                 var value_20: RydshiftMirror.Arguments
-                                                temporary_4 = .`some`(try ended.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (41 as Swift.UInt32), column: (39 as Swift.UInt32))))
+                                                temporary_4 = .`some`(try ended.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (41 as Swift.UInt32), column: (39 as Swift.UInt32))))
                                                 let called_closure_27: () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> in
                                                     return temporary_4!
                                                 }
@@ -324,7 +324,7 @@ extension crate {
                                             var temporary_5: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>>> = nil
                                             do throws(RydshiftMirror.Panic) {
                                                 var value_22: RydshiftMirror.Arguments
-                                                temporary_5 = .`some`(try ended.value.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (42 as Swift.UInt32), column: (40 as Swift.UInt32))))
+                                                temporary_5 = .`some`(try ended.value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (42 as Swift.UInt32), column: (40 as Swift.UInt32))))
                                                 let called_closure_31: () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Iter<Swift.UInt32>> in
                                                     return temporary_5!
                                                 }
@@ -364,7 +364,7 @@ extension crate {
                                                 var temporary_6: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Iter<Swift.UInt32>>> = nil
                                                 do throws(RydshiftMirror.Panic) {
                                                     var value_24: RydshiftMirror.Arguments
-                                                    temporary_6 = .`some`(try exact.value.borrow(at: RydshiftMirror.Location(file: "fixtures/src/counted_iterator_objects.rs", line: (45 as Swift.UInt32), column: (36 as Swift.UInt32))))
+                                                    temporary_6 = .`some`(try exact.value.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_iterator_objects.rs", line: (45 as Swift.UInt32), column: (36 as Swift.UInt32))))
                                                     let args_20: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try temporary_6!.value.len())
                                                     let value_25: Swift.UInt = args_20._0
                                                     let called_closure_36: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

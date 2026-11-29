@@ -90,7 +90,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (32 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (32 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return
@@ -333,7 +333,7 @@ extension crate {
                     let called_closure_8: (crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.discarded_parts.Noisy._drop(dropped)
                     }
-                    temporary_4 = .`some`(try (try crate.discarded_parts.ok(RydshiftMirror.Str("e"))).unwrap(crate.discarded_parts.impl0.self, called_closure_8, at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (74 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    temporary_4 = .`some`(try (try crate.discarded_parts.ok(RydshiftMirror.Str("e"))).unwrap(crate.discarded_parts.impl0.self, called_closure_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (74 as Swift.UInt32), column: (35 as Swift.UInt32))))
                     let args_8: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_4!._0)
                     let value_13: RydshiftMirror.Str = args_8._0
                     let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -364,7 +364,7 @@ extension crate {
                     let called_closure_11: (crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.discarded_parts.Noisy._drop(dropped)
                     }
-                    temporary_5 = .`some`(try (try crate.discarded_parts.err(RydshiftMirror.Str("f"))).unwrapErr(crate.discarded_parts.impl0.self, called_closure_11, at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (75 as Swift.UInt32), column: (40 as Swift.UInt32))))
+                    temporary_5 = .`some`(try (try crate.discarded_parts.err(RydshiftMirror.Str("f"))).unwrapErr(crate.discarded_parts.impl0.self, called_closure_11, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (75 as Swift.UInt32), column: (40 as Swift.UInt32))))
                     let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_5!._0)
                     let value_15: RydshiftMirror.Str = args_10._0
                     let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -396,7 +396,7 @@ extension crate {
                     let called_closure_14: (crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.discarded_parts.Noisy._drop(dropped)
                     }
-                    temporary_6 = .`some`(try operand_6!.expect(RydshiftMirror.Str("is ok"), crate.discarded_parts.impl0.self, called_closure_14, at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (76 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    temporary_6 = .`some`(try operand_6!.expect(RydshiftMirror.Str("is ok"), crate.discarded_parts.impl0.self, called_closure_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (76 as Swift.UInt32), column: (35 as Swift.UInt32))))
                     let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_6!._0)
                     let value_17: RydshiftMirror.Str = args_12._0
                     let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -832,7 +832,7 @@ extension crate {
                         let operand_27: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.`some`(RydshiftMirror.Str("q")))
                         let value_61 = operand_27!
                         let value_62 = { (inner_1: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(inner_1._0, RydshiftMirror.Str("q"), at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (105 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(inner_1._0, RydshiftMirror.Str("q"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (105 as Swift.UInt32), column: (34 as Swift.UInt32)))
                         }
                         let given_1: Swift.Optional<crate.discarded_parts.Noisy>
                         do throws(RydshiftMirror.Panic) {
@@ -886,7 +886,7 @@ extension crate {
                         let operand_28: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.`some`(RydshiftMirror.Str("r")))
                         let value_65 = operand_28!
                         let value_66 = { (inner_2: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(inner_2._0, RydshiftMirror.Str("x"), at: RydshiftMirror.Location(file: "fixtures/src/discarded_parts.rs", line: (109 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(inner_2._0, RydshiftMirror.Str("x"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (109 as Swift.UInt32), column: (34 as Swift.UInt32)))
                         }
                         let given_2: Swift.Optional<crate.discarded_parts.Noisy>
                         do throws(RydshiftMirror.Panic) {

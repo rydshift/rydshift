@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Str, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, Mem, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, asRef, Discriminant, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/mem_runtime_objects.rs", 104, 9);
-const panicSite1 = Location.at("fixtures/src/mem_runtime_objects.rs", 105, 9);
-const panicSite2 = Location.at("fixtures/src/mem_runtime_objects.rs", 118, 33);
-const panicSite3 = Location.at("fixtures/src/mem_runtime_objects.rs", 119, 32);
+const panicSite0 = Location.at("tooling/fixtures/src/mem_runtime_objects.rs", 104, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/mem_runtime_objects.rs", 105, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/mem_runtime_objects.rs", 118, 33);
+const panicSite3 = Location.at("tooling/fixtures/src/mem_runtime_objects.rs", 119, 32);
 function dropGlue0(value: Option<PeekMut<number>>): void {
 	if (value !== null) {
 		PeekMut.drop(value);

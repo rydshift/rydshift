@@ -212,7 +212,7 @@ extension crate {
             let value = operand!
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> in
                 let called_closure_0: (crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.closure_panic_drops.Key = { (noisy: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.closure_panic_drops.Key in
-                    return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy._0, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (70 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                    return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy._0, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (70 as Swift.UInt32), column: (33 as Swift.UInt32))))
                 }
                 let called_closure_1: (crate.closure_panic_drops.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.closure_panic_drops.Key) throws(RydshiftMirror.Panic) -> () in
                     try crate.closure_panic_drops.Key._drop(dropped)
@@ -253,7 +253,7 @@ extension crate {
                 let value_4 = operand_1!
                 let called_closure_6: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.closure_panic_drops.Noisy> in
                     let called_closure_0: (crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.closure_panic_drops.Key = { (noisy_2: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.closure_panic_drops.Key in
-                        return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy_2._0, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (75 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                        return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy_2._0, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (75 as Swift.UInt32), column: (33 as Swift.UInt32))))
                     }
                     let called_closure_1: (crate.closure_panic_drops.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.closure_panic_drops.Key) throws(RydshiftMirror.Panic) -> () in
                         try crate.closure_panic_drops.Key._drop(dropped)
@@ -291,7 +291,7 @@ extension crate {
                     var live_values: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let called_closure_10: (RydshiftMirror.MutRef<crate.closure_panic_drops.Noisy>) throws(RydshiftMirror.Panic) -> crate.closure_panic_drops.Key = { (noisy_4: RydshiftMirror.MutRef<crate.closure_panic_drops.Noisy>) throws(RydshiftMirror.Panic) -> crate.closure_panic_drops.Key in
-                            return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.div(noisy_4.value._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (79 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                            return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.div(noisy_4.value._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (79 as Swift.UInt32), column: (37 as Swift.UInt32))))
                         }
                         let called_closure_11: (crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.closure_panic_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.closure_panic_drops.Noisy._drop(dropped)
@@ -516,10 +516,10 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (113 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (113 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
-                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (115 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
+                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (115 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
                         }
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_capture_1) {
@@ -612,10 +612,10 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (126 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (126 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
-                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy.value._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (128 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
+                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy.value._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (128 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
                         }
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_capture_1) {
@@ -717,7 +717,7 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
                                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("compared "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (139 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (139 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
                             return later.value._0 == earlier.value._0
@@ -813,10 +813,10 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("keyed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (152 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (152 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
-                            return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.div(noisy.value._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (154 as Swift.UInt32), column: (13 as Swift.UInt32))))
+                            return crate.closure_panic_drops.Key(try RydshiftMirror.Integer<Swift.UInt8>.div(noisy.value._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (154 as Swift.UInt32), column: (13 as Swift.UInt32))))
                         }
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_capture_1) {
@@ -909,7 +909,7 @@ extension crate {
                                 made_1 = value
                             }
                             if made_1 == (2 as Swift.UInt8) {
-                                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("resize maker")), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (167 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("resize maker")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (167 as Swift.UInt32), column: (13 as Swift.UInt32)))
                             }
                             return crate.closure_panic_drops.Noisy((105 as Swift.UInt8))
                         }
@@ -1007,10 +1007,10 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (180 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (180 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
-                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (182 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
+                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(noisy._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (182 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
                         }
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_capture_1) {
@@ -1111,10 +1111,10 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (193 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (193 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
-                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(key_1, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (195 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
+                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(key_1, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (195 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
                         }
                         let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_capture_1) {
@@ -1207,7 +1207,7 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (205 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (205 as Swift.UInt32), column: (34 as Swift.UInt32)))
                                 }
                             }
                             return decided
@@ -1320,10 +1320,10 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (216 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (216 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
-                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(tagged._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (218 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
+                            return (try RydshiftMirror.Integer<Swift.UInt8>.rem(tagged._0, (2 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (218 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (0 as Swift.UInt8)
                         }
                         let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_capture_1) {
@@ -1419,7 +1419,7 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (231 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (231 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
                             return true
@@ -1528,7 +1528,7 @@ extension crate {
                                     }
                                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("retained "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (244 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (244 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             }
                             return true
@@ -1616,7 +1616,7 @@ extension crate {
                     var owned_capture_1: Swift.Bool = true
                     let value = { () throws(RydshiftMirror.Panic) -> crate.closure_panic_drops.Noisy in
                         _ = capture_1
-                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("hash entry maker")), at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (256 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("hash entry maker")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (256 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(owned_capture_1) {
@@ -1714,7 +1714,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("tree entry maker "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (266 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (266 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -1797,7 +1797,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
                             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("compared "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (274 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (274 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                     return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(left._0, right._0)
@@ -1859,7 +1859,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                             value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("keyed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "fixtures/src/closure_panic_drops.rs", line: (284 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_panic_drops.rs", line: (284 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                     return crate.closure_panic_drops.Key(noisy._0)

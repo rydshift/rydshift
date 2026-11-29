@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/map_owned_views.rs", 30, 11);
-const panicSite1 = Location.at("fixtures/src/map_owned_views.rs", 65, 53);
-const panicSite2 = Location.at("fixtures/src/map_owned_views.rs", 85, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/map_owned_views.rs", 30, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/map_owned_views.rs", 65, 53);
+const panicSite2 = Location.at("tooling/fixtures/src/map_owned_views.rs", 85, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }

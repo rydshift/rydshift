@@ -4,19 +4,19 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, U32, U64, Bool, RustString, Fmt, Closure, print, Cmp, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref, Ordering, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, OrderingType, TypeLambda, Applied, FmtError, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_standard_bounds.rs", 38, 10);
-const panicSite1 = Location.at("fixtures/src/associated_standard_bounds.rs", 38, 25);
-const panicSite2 = Location.at("fixtures/src/associated_standard_bounds.rs", 38, 64);
-const panicSite3 = Location.at("fixtures/src/associated_standard_bounds.rs", 103, 24);
-const panicSite4 = Location.at("fixtures/src/associated_standard_bounds.rs", 110, 9);
-const panicSite5 = Location.at("fixtures/src/associated_standard_bounds.rs", 111, 18);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 38, 10);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 38, 25);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 38, 64);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 103, 24);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 110, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 111, 18);
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite6 = Location.at("fixtures/src/associated_standard_bounds.rs", 126, 21);
-const panicSite7 = Location.at("fixtures/src/associated_standard_bounds.rs", 126, 37);
-const panicSite8 = Location.at("fixtures/src/associated_standard_bounds.rs", 126, 15);
-const panicSite9 = Location.at("fixtures/src/associated_standard_bounds.rs", 132, 15);
-const panicSite10 = Location.at("fixtures/src/associated_standard_bounds.rs", 138, 9);
-const panicSite11 = Location.at("fixtures/src/associated_standard_bounds.rs", 139, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 126, 21);
+const panicSite7 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 126, 37);
+const panicSite8 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 126, 15);
+const panicSite9 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 132, 15);
+const panicSite10 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 138, 9);
+const panicSite11 = Location.at("tooling/fixtures/src/associated_standard_bounds.rs", 139, 9);
 function dropGlue0<V>(value: Pair<V>, drop0?: (value: V) => void): void {
 	{
 		const dropped = value[0];

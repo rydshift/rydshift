@@ -42,7 +42,7 @@ public enum crate {
                     }
                     let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                     value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("bomb "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
-                    try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/bin/binary_cleanup_abort.rs", line: (10 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bin/binary_cleanup_abort.rs", line: (10 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
             } else {
                 return
@@ -57,7 +57,7 @@ public enum crate {
             do throws(RydshiftMirror.Panic) {
                 let _third: crate.Bomb = crate.Bomb((3 as Swift.UInt32))
                 do throws(RydshiftMirror.Panic) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("first panic")), at: RydshiftMirror.Location(file: "fixtures/src/bin/binary_cleanup_abort.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("first panic")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/bin/binary_cleanup_abort.rs", line: (19 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try crate.Bomb._drop(_third)

@@ -6,32 +6,32 @@ import { U32, U64, Bool, Fmt, print, Island, Vec } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
 export function lockedTotal(threads: number, rounds: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:100", Island.u32.lower(threads), Island.u32.lower(rounds)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:109", Island.u32.lower(threads), Island.u32.lower(rounds)));
 }
 export function atomicTotal(threads: number, rounds: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:101", Island.u32.lower(threads), Island.u32.lower(rounds)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:110", Island.u32.lower(threads), Island.u32.lower(rounds)));
 }
 export function channelValues(count: number): number[] {
 	const call = Island.begin();
 	Island.u32.encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:102", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:111", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function pingPong(rounds: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:103", Island.u32.lower(rounds)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:112", Island.u32.lower(rounds)));
 }
 export function barrierWaits(threads: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:104", Island.u32.lower(threads)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:113", Island.u32.lower(threads)));
 }
 export function condition(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:105", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_threads:island:114", Island.u32.lower(value)));
 }
 export function readAfterWrite(value: number): number[] {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:106", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:115", call);
 	const value2 = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value2;

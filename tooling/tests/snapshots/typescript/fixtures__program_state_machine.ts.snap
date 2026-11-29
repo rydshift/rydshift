@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_state_machine.rs", 27, 9);
-const panicSite1 = Location.at("fixtures/src/program_state_machine.rs", 95, 22);
-const panicSite2 = Location.at("fixtures/src/program_state_machine.rs", 160, 42);
-const panicSite3 = Location.at("fixtures/src/program_state_machine.rs", 172, 33);
-const panicSite4 = Location.at("fixtures/src/program_state_machine.rs", 197, 22);
-const panicSite5 = Location.at("fixtures/src/program_state_machine.rs", 257, 44);
-const panicSite6 = Location.at("fixtures/src/program_state_machine.rs", 258, 30);
+const panicSite0 = Location.at("tooling/fixtures/src/program_state_machine.rs", 27, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/program_state_machine.rs", 95, 22);
+const panicSite2 = Location.at("tooling/fixtures/src/program_state_machine.rs", 160, 42);
+const panicSite3 = Location.at("tooling/fixtures/src/program_state_machine.rs", 172, 33);
+const panicSite4 = Location.at("tooling/fixtures/src/program_state_machine.rs", 197, 22);
+const panicSite5 = Location.at("tooling/fixtures/src/program_state_machine.rs", 257, 44);
+const panicSite6 = Location.at("tooling/fixtures/src/program_state_machine.rs", 258, 30);
 function dropGlue1(value: Dyn<{
 	"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 } & {

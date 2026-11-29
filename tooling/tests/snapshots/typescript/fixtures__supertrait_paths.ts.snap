@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Bool, RustString, Fmt, print, Cmp, unwinding, Tuple, Location } from "@rydshift/mirror";
 import type { DynBound, Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/supertrait_paths.rs", 56, 9);
-const panicSite1 = Location.at("fixtures/src/supertrait_paths.rs", 75, 11);
-const panicSite2 = Location.at("fixtures/src/supertrait_paths.rs", 99, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/supertrait_paths.rs", 56, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/supertrait_paths.rs", 75, 11);
+const panicSite2 = Location.at("tooling/fixtures/src/supertrait_paths.rs", 99, 5);
 export function tag<Self>(self: Self, dictionary1: DynBound<Self, {
 	"name"(arg0: Self): RustString;
 }, {

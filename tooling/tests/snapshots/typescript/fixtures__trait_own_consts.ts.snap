@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, IntegerCrossing, Fmt, Closure, print, Island, Vec, Result, Tuple, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/trait_own_consts.rs", 9, 9);
-const panicSite1 = Location.at("fixtures/src/trait_own_consts.rs", 26, 9);
-const panicSite2 = Location.at("fixtures/src/trait_own_consts.rs", 53, 9);
-const panicSite3 = Location.at("fixtures/src/trait_own_consts.rs", 57, 37);
-const panicSite4 = Location.at("fixtures/src/trait_own_consts.rs", 78, 24);
-const panicSite5 = Location.at("fixtures/src/trait_own_consts.rs", 78, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 9, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 26, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 53, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 57, 37);
+const panicSite4 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 78, 24);
+const panicSite5 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 78, 9);
 export function scaled<Self>(self: Self, N: number, dictionary1: DynBound<Self, {
 	"value"(arg0: Self): number;
 	"scaled"(arg0: Self, N: number): number;

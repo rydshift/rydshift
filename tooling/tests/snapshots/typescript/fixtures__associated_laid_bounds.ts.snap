@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Char, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Tuple, TypeId, Discriminant, Layouts, Location } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, TypeLambda, Applied, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_laid_bounds.rs", 27, 29);
-const panicSite1 = Location.at("fixtures/src/associated_laid_bounds.rs", 80, 22);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_laid_bounds.rs", 27, 29);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_laid_bounds.rs", 80, 22);
 const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
-const panicSite2 = Location.at("fixtures/src/associated_laid_bounds.rs", 113, 34);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_laid_bounds.rs", 113, 34);
 function dropGlue0<V>(value: V[], drop0?: (value: V) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

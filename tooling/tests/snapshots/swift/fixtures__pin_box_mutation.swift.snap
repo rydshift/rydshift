@@ -22,7 +22,7 @@ extension crate {
                     borrowed = written_1
                 }
                 let value = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value
-                value.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/pin_box_mutation.rs", line: (7 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                value.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pin_box_mutation.rs", line: (7 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_1: RydshiftMirror.Arguments

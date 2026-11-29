@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures_translation.std-locations.ts";
 import { I16, U8, U32, Fmt, print, Vec, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/translation/src/by_item.rs", 22, 13);
+const panicSite0 = Location.at("tooling/fixtures/translation/src/by_item.rs", 22, 13);
 export function power(base: number, exponent: number): number {
 	return U32.pow(base, exponent);
 }

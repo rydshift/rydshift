@@ -11,7 +11,7 @@ extension crate {
 
         nonisolated(unsafe) public static var SQUARE: Swift.Int32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Int32 in
             let side: Swift.Int32 = (7 as Swift.Int32)
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(side, side, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(side, side, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
         })
 
         nonisolated(unsafe) public static var NAMES: Swift.Array<RydshiftMirror.Str> = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.Array<RydshiftMirror.Str> in
@@ -120,7 +120,7 @@ extension crate {
             let rows: Swift.Array<RydshiftMirror.Vec<Swift.Int32>> = try ((0 as Swift.Int) ..< (2 as Swift.Int)).map(called_closure_5)
             do {
                 let value_10 = rows
-                let value_11 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_10.count, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_11 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_10.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (37 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 try value_10[value_11].push((5 as Swift.Int32))
             }
             do {
@@ -135,7 +135,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_12)
             }
             var moved: crate.constants.Point = try crate.constants.ORIGIN()
-            moved.x = try RydshiftMirror.Integer<Swift.Int32>.add(moved.x, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (41 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            moved.x = try RydshiftMirror.Integer<Swift.Int32>.add(moved.x, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (41 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_14: RydshiftMirror.Arguments
                 let args_8: (crate.constants.Point, crate.constants.Point, Swift.Int32) = (moved, try crate.constants.ORIGIN(), moved.y)
@@ -162,7 +162,7 @@ extension crate {
                 let value_23: RydshiftMirror.Str = crate.constants.GREETING
                 let value_24: Swift.Array<Swift.UInt8> = crate.constants.TABLE
                 let value_21 = crate.constants.TABLE
-                let value_22 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), value_21.count, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (44 as Swift.UInt32), column: (45 as Swift.UInt32)))
+                let value_22 = try RydshiftMirror.Bounds.checked((3 as Swift.UInt), value_21.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (44 as Swift.UInt32), column: (45 as Swift.UInt32)))
                 let args_10: (RydshiftMirror.Str, Swift.Array<Swift.UInt8>, Swift.UInt8) = (value_23, value_24, value_21[value_22])
                 let value_25: RydshiftMirror.Str = args_10.0
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -186,14 +186,14 @@ extension crate {
             let value_31: Swift.Array<Swift.UInt8> = Swift.Array<Swift.UInt8>(repeating: value_30, count: (3 as Swift.Int))
             var grid: Swift.Array<Swift.Array<Swift.UInt8>> = Swift.Array<Swift.Array<Swift.UInt8>>(repeating: value_31, count: (2 as Swift.Int))
             do {
-                let value_32 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), grid.count, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (47 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                let value_33 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), grid[value_32].count, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (47 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_32 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), grid.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (47 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_33 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), grid[value_32].count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (47 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 grid[value_32][value_33] = (9 as Swift.UInt8)
             }
             do {
-                let value_34 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid.count, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                let value_35 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid[value_34].count, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                grid[value_34][value_35] = try RydshiftMirror.Integer<Swift.UInt8>.add(grid[value_34][value_35], (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_34 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_35 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), grid[value_34].count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                grid[value_34][value_35] = try RydshiftMirror.Integer<Swift.UInt8>.add(grid[value_34][value_35], (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_36: RydshiftMirror.Arguments
@@ -211,7 +211,7 @@ extension crate {
 
         public static func write_at(_ values: inout Swift.Array<Swift.Int32>, _ position: Swift.UInt) throws(RydshiftMirror.Panic) -> () {
             do {
-                let value = try RydshiftMirror.Bounds.checked(position, values.count, at: RydshiftMirror.Location(file: "fixtures/src/constants.rs", line: (53 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value = try RydshiftMirror.Bounds.checked(position, values.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/constants.rs", line: (53 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 values[value] = (0 as Swift.Int32)
             }
             return

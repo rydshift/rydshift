@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Str, RustString, Fmt, print, ok, err, panicLiteral, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/constructor_fix_test.rs", 23, 9);
-const panicSite1 = Location.at("fixtures/src/constructor_fix_test.rs", 29, 9);
-const panicSite2 = Location.at("fixtures/src/constructor_fix_test.rs", 45, 16);
+const panicSite0 = Location.at("tooling/fixtures/src/constructor_fix_test.rs", 23, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/constructor_fix_test.rs", 29, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/constructor_fix_test.rs", 45, 16);
 export type TestClass = {
 	value: number;
 	name: RustString;

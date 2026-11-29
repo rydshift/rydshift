@@ -54,7 +54,7 @@ extension crate {
 
         public static func boom() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom\n")))
-            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "fixtures/src/drop_operand_panics.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("boom")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_operand_panics.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func chosen(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool {

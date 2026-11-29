@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Isize, U8, IntegerCrossing, Fmt, Closure, print, Island, Vec, some, unwrapSome, unwinding, Option, Tuple, ref, RangeFull, Discriminant, LinkedList, BinaryHeap, Reverse, Iter, Layouts, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/object_placed_wrappers.rs", 84, 38);
-const panicSite1 = Location.at("fixtures/src/object_placed_wrappers.rs", 105, 30);
+const panicSite0 = Location.at("tooling/fixtures/src/object_placed_wrappers.rs", 84, 38);
+const panicSite1 = Location.at("tooling/fixtures/src/object_placed_wrappers.rs", 105, 30);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite2 = Location.at("fixtures/src/object_placed_wrappers.rs", 105, 15);
-const panicSite3 = Location.at("fixtures/src/object_placed_wrappers.rs", 123, 45);
-const panicSite4 = Location.at("fixtures/src/object_placed_wrappers.rs", 138, 45);
+const panicSite2 = Location.at("tooling/fixtures/src/object_placed_wrappers.rs", 105, 15);
+const panicSite3 = Location.at("tooling/fixtures/src/object_placed_wrappers.rs", 123, 45);
+const panicSite4 = Location.at("tooling/fixtures/src/object_placed_wrappers.rs", 138, 45);
 function dropGlue0<F>(value: Ranked<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = value.run;

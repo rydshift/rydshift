@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, unwrapSome, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, TypeLambda, Applied, ArrayIter, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_held_projections.rs", 33, 48);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_held_projections.rs", 33, 48);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite1 = Location.at("fixtures/src/associated_held_projections.rs", 38, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_held_projections.rs", 38, 13);
 function dropGlue0<F>(value: Option<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{

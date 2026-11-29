@@ -685,7 +685,7 @@ extension crate {
             public typealias Bound2 = crate.supertrait_paths.impl8
 
             public static func volume(_ this: crate.supertrait_paths.Cube) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, this._0, at: RydshiftMirror.Location(file: "fixtures/src/supertrait_paths.rs", line: (56 as Swift.UInt32), column: (9 as Swift.UInt32))), this._0, at: RydshiftMirror.Location(file: "fixtures/src/supertrait_paths.rs", line: (56 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.Int32>.mul(try RydshiftMirror.Integer<Swift.Int32>.mul(this._0, this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/supertrait_paths.rs", line: (56 as Swift.UInt32), column: (9 as Swift.UInt32))), this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/supertrait_paths.rs", line: (56 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
         }
 
@@ -719,7 +719,7 @@ extension crate {
         }
 
         public static func duplicate<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/supertrait_paths.rs", line: (75 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/supertrait_paths.rs", line: (75 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func copied_through<T, Witness1: crate.supertrait_paths.Shape>(_ shape: T, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T {
@@ -791,7 +791,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.Bool = try Witness1._Associated8990_PartBound0.Comparing.lt(left, right, at: RydshiftMirror.Location(file: "fixtures/src/supertrait_paths.rs", line: (99 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: Swift.Bool = try Witness1._Associated8990_PartBound0.Comparing.lt(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/supertrait_paths.rs", line: (99 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try Witness1._drop_Associated8990_Part(right)

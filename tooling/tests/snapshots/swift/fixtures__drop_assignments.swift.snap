@@ -205,7 +205,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("fragile "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" dropped")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (73 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (73 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return
@@ -327,7 +327,7 @@ extension crate {
                     }
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("refused "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
-                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (96 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (96 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
             }
             return crate.drop_assignments.Noisy(value)
@@ -417,7 +417,7 @@ extension crate {
                     let value_1: crate.drop_assignments.Noisy = value
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let value_2 = try RydshiftMirror.Bounds.checked(index, values.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        let value_2 = try RydshiftMirror.Bounds.checked(index, values.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         held = false
                         do throws(RydshiftMirror.Panic) {
                             try crate.drop_assignments.Noisy._drop(values[value_2])
@@ -460,7 +460,7 @@ extension crate {
                     let value: crate.drop_assignments.Noisy = crate.drop_assignments.Noisy((9 as Swift.UInt8))
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), noisy_1.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), noisy_1.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         held = false
                         do throws(RydshiftMirror.Panic) {
                             try crate.drop_assignments.Noisy._drop(noisy_1[value_1])
@@ -481,12 +481,12 @@ extension crate {
                 }
                 let operand: Swift.Optional<Swift.Array<crate.drop_assignments.Noisy>> = .`some`(noisy_1)
                 let value_2 = operand!
-                let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 let value_6: Swift.UInt8 = value_2[value_3]._0
                 let operand_1: Swift.Optional<Swift.Array<crate.drop_assignments.Noisy>> = .`some`(noisy_1)
                 let value_4 = operand_1!
-                let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_4.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (120 as Swift.UInt32), column: (18 as Swift.UInt32)))
-                let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(value_6, value_4[value_5]._0, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_5 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_4.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (120 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                let result: Swift.UInt8 = try RydshiftMirror.Integer<Swift.UInt8>.add(value_6, value_4[value_5]._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_noisy_1) {
                     live_noisy_1 = false
                     let called_closure_1: (crate.drop_assignments.Noisy) throws(RydshiftMirror.Panic) -> () = { (element: crate.drop_assignments.Noisy) throws(RydshiftMirror.Panic) -> () in
@@ -535,7 +535,7 @@ extension crate {
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let value_4 = values
-                        let value_5 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((1 as Swift.UInt)), value_4.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (129 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                        let value_5 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((1 as Swift.UInt)), value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (129 as Swift.UInt32), column: (11 as Swift.UInt32)))
                         let called_closure_1: () -> crate.drop_assignments.Noisy = { () -> crate.drop_assignments.Noisy in
                             return value_4.elements[value_5]
                         }
@@ -564,13 +564,13 @@ extension crate {
                 do {
                     var value_7: RydshiftMirror.Arguments
                     let value_8 = values
-                    let value_9 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_8.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (130 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                    let value_9 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_8.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (130 as Swift.UInt32), column: (36 as Swift.UInt32)))
                     let value_12: Swift.UInt8 = value_8.elements[value_9]._0
                     let value_10 = values
-                    let value_11 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_10.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (130 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                    let value_11 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_10.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (130 as Swift.UInt32), column: (49 as Swift.UInt32)))
                     let value_15: Swift.UInt8 = value_10.elements[value_11]._0
                     let value_13 = values
-                    let value_14 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_13.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (130 as Swift.UInt32), column: (62 as Swift.UInt32)))
+                    let value_14 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_13.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (130 as Swift.UInt32), column: (62 as Swift.UInt32)))
                     let args_2: (Swift.UInt8, Swift.UInt8, Swift.UInt8) = (value_12, value_15, value_13.elements[value_14]._0)
                     let value_16: Swift.UInt8 = args_2.0
                     let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -592,13 +592,13 @@ extension crate {
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("slice\n")))
                 do {
-                    var `inout` = try RydshiftMirror.MutSlice(vector: values).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (133 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                    var `inout` = try RydshiftMirror.MutSlice(vector: values).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (133 as Swift.UInt32), column: (31 as Swift.UInt32)))
                     try crate.drop_assignments.store_in_slice(&`inout`, (1 as Swift.UInt), try crate.drop_assignments.make((32 as Swift.UInt8)))
                 }
                 do {
                     var value_21: RydshiftMirror.Arguments
                     let value_22 = values
-                    let value_23 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_22.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (134 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                    let value_23 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_22.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (134 as Swift.UInt32), column: (32 as Swift.UInt32)))
                     let args_4: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_22.elements[value_23]._0)
                     let value_24: Swift.UInt8 = args_4._0
                     let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -629,9 +629,9 @@ extension crate {
                         var held_1: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             let value_29 = grid
-                            let value_30 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), value_29.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (139 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            let value_30 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), value_29.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (139 as Swift.UInt32), column: (9 as Swift.UInt32)))
                             let value_31 = value_29.elements[value_30]
-                            let value_32 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((1 as Swift.UInt)), value_31.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (139 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                            let value_32 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((1 as Swift.UInt)), value_31.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (139 as Swift.UInt32), column: (16 as Swift.UInt32)))
                             let called_closure_9: () -> crate.drop_assignments.Noisy = { () -> crate.drop_assignments.Noisy in
                                 return value_31.elements[value_32]
                             }
@@ -660,9 +660,9 @@ extension crate {
                     do {
                         var value_34: RydshiftMirror.Arguments
                         let value_35 = grid
-                        let value_36 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_35.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (140 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                        let value_36 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_35.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (140 as Swift.UInt32), column: (29 as Swift.UInt32)))
                         let value_37 = value_35.elements[value_36]
-                        let value_38 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_37.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (140 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                        let value_38 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_37.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (140 as Swift.UInt32), column: (32 as Swift.UInt32)))
                         let args_6: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_37.elements[value_38]._0)
                         let value_39: Swift.UInt8 = args_6._0
                         let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -699,7 +699,7 @@ extension crate {
                                 let called_closure_15: (crate.drop_assignments.Shelf) -> () = { (written_2: crate.drop_assignments.Shelf) -> () in
                                     shelf = written_2
                                 }
-                                let value_43 = try crate.drop_assignments.impl2.indexMut(RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15), try crate.drop_assignments.at((1 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (147 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                                let value_43 = try crate.drop_assignments.impl2.indexMut(RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15), try crate.drop_assignments.at((1 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (147 as Swift.UInt32), column: (10 as Swift.UInt32)))
                                 held_2 = false
                                 do throws(RydshiftMirror.Panic) {
                                     try crate.drop_assignments.Noisy._drop(value_43.value)
@@ -720,7 +720,7 @@ extension crate {
                         }
                         do {
                             var value_44: RydshiftMirror.Arguments
-                            let args_8: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try crate.drop_assignments.impl1.index(shelf, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (148 as Swift.UInt32), column: (31 as Swift.UInt32))))._0)
+                            let args_8: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try crate.drop_assignments.impl1.index(shelf, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (148 as Swift.UInt32), column: (31 as Swift.UInt32))))._0)
                             let value_45: Swift.UInt8 = args_8._0
                             let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_45, formatter_6)
@@ -743,7 +743,7 @@ extension crate {
                                 let value_47: crate.drop_assignments.Noisy = try crate.drop_assignments.make((90 as Swift.UInt8))
                                 var held_3: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
-                                    let value_48 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), holders.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (153 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                                    let value_48 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), holders.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (153 as Swift.UInt32), column: (5 as Swift.UInt32)))
                                     held_3 = false
                                     do throws(RydshiftMirror.Panic) {
                                         try crate.drop_assignments.Noisy._drop(holders[value_48].inner)
@@ -766,11 +766,11 @@ extension crate {
                                 var value_49: RydshiftMirror.Arguments
                                 let operand_24: Swift.Optional<Swift.Array<crate.drop_assignments.Holder>> = .`some`(holders)
                                 let value_50 = operand_24!
-                                let value_51 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_50.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (154 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                                let value_51 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_50.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (154 as Swift.UInt32), column: (31 as Swift.UInt32)))
                                 let value_54: Swift.UInt8 = value_50[value_51].inner._0
                                 let operand_25: Swift.Optional<Swift.Array<crate.drop_assignments.Holder>> = .`some`(holders)
                                 let value_52 = operand_25!
-                                let value_53 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_52.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (154 as Swift.UInt32), column: (51 as Swift.UInt32)))
+                                let value_53 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_52.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (154 as Swift.UInt32), column: (51 as Swift.UInt32)))
                                 let args_10: (Swift.UInt8, Swift.UInt8) = (value_54, value_52[value_53].inner._0)
                                 let value_55: Swift.UInt8 = args_10.0
                                 let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -938,7 +938,7 @@ extension crate {
                                                     let value_75: crate.drop_assignments.Noisy = try crate.drop_assignments.make((141 as Swift.UInt8))
                                                     var held_4: Swift.Bool = true
                                                     do throws(RydshiftMirror.Panic) {
-                                                        temporary = .`some`(try cell.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (185 as Swift.UInt32), column: (11 as Swift.UInt32))))
+                                                        temporary = .`some`(try cell.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (185 as Swift.UInt32), column: (11 as Swift.UInt32))))
                                                         let called_closure_29: () -> RydshiftMirror.RefMut<crate.drop_assignments.Noisy> = { () -> RydshiftMirror.RefMut<crate.drop_assignments.Noisy> in
                                                             return temporary!
                                                         }
@@ -982,7 +982,7 @@ extension crate {
                                                 var temporary_1: Swift.Optional<RydshiftMirror.Ref<crate.drop_assignments.Noisy>> = nil
                                                 do throws(RydshiftMirror.Panic) {
                                                     var value_77: RydshiftMirror.Arguments
-                                                    temporary_1 = .`some`(try cell.borrow(at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (186 as Swift.UInt32), column: (30 as Swift.UInt32))))
+                                                    temporary_1 = .`some`(try cell.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (186 as Swift.UInt32), column: (30 as Swift.UInt32))))
                                                     let args_18: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(temporary_1!.value._0)
                                                     let value_78: Swift.UInt8 = args_18._0
                                                     let called_closure_33: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1021,7 +1021,7 @@ extension crate {
                                                     let value_81: crate.drop_assignments.Noisy = try crate.drop_assignments.make((152 as Swift.UInt8))
                                                     var held_5: Swift.Bool = true
                                                     do throws(RydshiftMirror.Panic) {
-                                                        let value_82 = try RydshiftMirror.MutSlice(vector: values_1).getMut(try crate.drop_assignments.at((1 as Swift.UInt))).unwrap(at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (191 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                                                        let value_82 = try RydshiftMirror.MutSlice(vector: values_1).getMut(try crate.drop_assignments.at((1 as Swift.UInt))).unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (191 as Swift.UInt32), column: (28 as Swift.UInt32)))
                                                         held_5 = false
                                                         do throws(RydshiftMirror.Panic) {
                                                             try crate.drop_assignments.Noisy._drop(value_82.value)
@@ -1064,10 +1064,10 @@ extension crate {
                                                 do {
                                                     var value_86: RydshiftMirror.Arguments
                                                     let value_87 = values_1
-                                                    let value_88 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_87.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (195 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                                                    let value_88 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_87.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (195 as Swift.UInt32), column: (36 as Swift.UInt32)))
                                                     let value_91: Swift.UInt8 = value_87.elements[value_88]._0
                                                     let value_89 = values_1
-                                                    let value_90 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_89.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (195 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                                                    let value_90 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_89.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (195 as Swift.UInt32), column: (49 as Swift.UInt32)))
                                                     let args_20: (Swift.UInt8, Swift.UInt8) = (value_91, value_89.elements[value_90]._0)
                                                     let value_92: Swift.UInt8 = args_20.0
                                                     let called_closure_36: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1105,7 +1105,7 @@ extension crate {
                                                         let value_96: crate.drop_assignments.Noisy = try crate.drop_assignments.make((161 as Swift.UInt8))
                                                         var held_6: Swift.Bool = true
                                                         do throws(RydshiftMirror.Panic) {
-                                                            let value_97 = try (try map.getMutBorrowed((1 as Swift.Int32), RydshiftMirror.Itself<Swift.Int32>.self, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self)).unwrap(at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (198 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                                                            let value_97 = try (try map.getMutBorrowed((1 as Swift.Int32), RydshiftMirror.Itself<Swift.Int32>.self, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self)).unwrap(at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (198 as Swift.UInt32), column: (22 as Swift.UInt32)))
                                                             held_6 = false
                                                             do throws(RydshiftMirror.Panic) {
                                                                 try crate.drop_assignments.Noisy._drop(value_97.value)
@@ -1126,7 +1126,7 @@ extension crate {
                                                     }
                                                     do {
                                                         var value_98: RydshiftMirror.Arguments
-                                                        let args_22: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try map.index((1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (199 as Swift.UInt32), column: (27 as Swift.UInt32))))._0)
+                                                        let args_22: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try map.index((1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (199 as Swift.UInt32), column: (27 as Swift.UInt32))))._0)
                                                         let value_99: Swift.UInt8 = args_22._0
                                                         let called_closure_42: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                                             return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_99, formatter_15)
@@ -1693,7 +1693,7 @@ extension crate {
                     let value: crate.drop_assignments.Noisy = try crate.drop_assignments.make((3 as Swift.UInt8))
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let value_1 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((5 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (250 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        let value_1 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((5 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (250 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         held = false
                         do throws(RydshiftMirror.Panic) {
                             try crate.drop_assignments.Noisy._drop(values[value_1])
@@ -1716,7 +1716,7 @@ extension crate {
                     var value_2: RydshiftMirror.Arguments
                     let operand_2: Swift.Optional<Swift.Array<crate.drop_assignments.Noisy>> = .`some`(values)
                     let value_3 = operand_2!
-                    let value_4 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_3.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (251 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                    let value_4 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_3.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (251 as Swift.UInt32), column: (32 as Swift.UInt32)))
                     let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_3[value_4]._0)
                     let value_5: Swift.UInt8 = args._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1757,7 +1757,7 @@ extension crate {
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let value_1 = values
-                        let value_2 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((1 as Swift.UInt)), value_1.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (256 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                        let value_2 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((1 as Swift.UInt)), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (256 as Swift.UInt32), column: (11 as Swift.UInt32)))
                         let called_closure_0: () -> crate.drop_assignments.Noisy = { () -> crate.drop_assignments.Noisy in
                             return value_1.elements[value_2]
                         }
@@ -1786,7 +1786,7 @@ extension crate {
                 do {
                     var value_4: RydshiftMirror.Arguments
                     let value_5 = values
-                    let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (257 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                    let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (257 as Swift.UInt32), column: (38 as Swift.UInt32)))
                     let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_5.elements[value_6]._0)
                     let value_7: Swift.UInt8 = args._0
                     let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1827,7 +1827,7 @@ extension crate {
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let value_1 = holders
-                        let value_2 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((3 as Swift.UInt)), value_1.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (262 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                        let value_2 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((3 as Swift.UInt)), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (262 as Swift.UInt32), column: (12 as Swift.UInt32)))
                         let called_closure_0: () -> crate.drop_assignments.Holder = { () -> crate.drop_assignments.Holder in
                             return value_1.elements[value_2]
                         }
@@ -1856,7 +1856,7 @@ extension crate {
                 do {
                     var value_4: RydshiftMirror.Arguments
                     let value_5 = holders
-                    let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (263 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                    let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (263 as Swift.UInt32), column: (39 as Swift.UInt32)))
                     let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_5.elements[value_6].inner._0)
                     let value_7: Swift.UInt8 = args._0
                     let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1897,7 +1897,7 @@ extension crate {
                     let value: crate.drop_assignments.Noisy = try crate.drop_assignments.refused((201 as Swift.UInt8))
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let value_1 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (268 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        let value_1 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), values.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (268 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         held = false
                         do throws(RydshiftMirror.Panic) {
                             try crate.drop_assignments.Noisy._drop(values[value_1])
@@ -1920,7 +1920,7 @@ extension crate {
                     var value_2: RydshiftMirror.Arguments
                     let operand_2: Swift.Optional<Swift.Array<crate.drop_assignments.Noisy>> = .`some`(values)
                     let value_3 = operand_2!
-                    let value_4 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_3.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (269 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                    let value_4 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_3.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (269 as Swift.UInt32), column: (32 as Swift.UInt32)))
                     let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_3[value_4]._0)
                     let value_5: Swift.UInt8 = args._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -2014,7 +2014,7 @@ extension crate {
                     var held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let value_1 = values
-                        let value_2 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), value_1.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (281 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                        let value_2 = try RydshiftMirror.Bounds.checked(try crate.drop_assignments.at((0 as Swift.UInt)), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (281 as Swift.UInt32), column: (11 as Swift.UInt32)))
                         let called_closure_0: () -> crate.drop_assignments.Fragile = { () -> crate.drop_assignments.Fragile in
                             return value_1.elements[value_2]
                         }
@@ -2043,7 +2043,7 @@ extension crate {
                 do {
                     var value_4: RydshiftMirror.Arguments
                     let value_5 = values
-                    let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/drop_assignments.rs", line: (282 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                    let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_assignments.rs", line: (282 as Swift.UInt32), column: (38 as Swift.UInt32)))
                     let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_5.elements[value_6]._0)
                     let value_7: Swift.UInt8 = args._0
                     let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

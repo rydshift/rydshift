@@ -178,7 +178,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.Bound<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(start, copy, at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (65 as Swift.UInt32), column: (23 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Bound<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(start, RydshiftMirror.Bound<Swift.UInt8>.Included((2 as Swift.UInt8)), at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (65 as Swift.UInt32), column: (38 as Swift.UInt32))))
+                let args_2: (Swift.Bool, Swift.Bool) = (try RydshiftMirror.EqPartialEq<RydshiftMirror.Bound<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(start, copy, at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (65 as Swift.UInt32), column: (23 as Swift.UInt32))), try RydshiftMirror.EqPartialEq<RydshiftMirror.Bound<Swift.UInt8>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.eq(start, RydshiftMirror.Bound<Swift.UInt8>.Included((2 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (65 as Swift.UInt32), column: (38 as Swift.UInt32))))
                 let value_7: Swift.Bool = args_2.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_7, formatter_3)
@@ -195,7 +195,7 @@ extension crate {
             do {
                 var value_10: RydshiftMirror.Arguments
                 let called_closure_5: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (value_11: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                    return try RydshiftMirror.Integer<Swift.UInt8>.mul(value_11, (10 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (68 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt8>.mul(value_11, (10 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (68 as Swift.UInt32), column: (27 as Swift.UInt32)))
                 }
                 let args_4: (RydshiftMirror.Bound<Swift.UInt8>, RydshiftMirror.Bound<Swift.UInt8>) = (try start.map(called_closure_5), try start.cloned(RydshiftMirror.Integer<Swift.UInt8>.Clone.self))
                 let value_12: RydshiftMirror.Bound<Swift.UInt8> = args_4.0
@@ -301,7 +301,7 @@ extension crate {
             do {
                 var value_37: RydshiftMirror.Arguments
                 let temporary_4: RydshiftMirror.Vec<Swift.UInt8> = try crate.range_bounds.values()
-                let args_16: RydshiftMirror.Tuple1<Swift.ArraySlice<Swift.UInt8>> = RydshiftMirror.Tuple1(try RydshiftMirror.Slices<Swift.UInt8>.bounded(temporary_4.elements[...], .Excluded((0 as Swift.UInt)), .Included((2 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (85 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                let args_16: RydshiftMirror.Tuple1<Swift.ArraySlice<Swift.UInt8>> = RydshiftMirror.Tuple1(try RydshiftMirror.Slices<Swift.UInt8>.bounded(temporary_4.elements[...], .Excluded((0 as Swift.UInt)), .Included((2 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (85 as Swift.UInt32), column: (31 as Swift.UInt32))))
                 let value_38: Swift.ArraySlice<Swift.UInt8> = args_16._0
                 let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Slices<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_38, formatter_17)
@@ -406,10 +406,10 @@ extension crate {
                 try RydshiftMirror.Io.print(value_55)
             }
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("h\u{e9}llo"))
-            let taken: RydshiftMirror.RustString = try (try text.drain(RydshiftMirror.RangeView<Swift.UInt>((RydshiftMirror.Bound<Swift.UInt>.Excluded((2 as Swift.UInt)), RydshiftMirror.Bound<Swift.UInt>.Unbounded), RydshiftMirror.PairRangeBounds<Swift.UInt>.self), at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (113 as Swift.UInt32), column: (30 as Swift.UInt32)))).collectString()
+            let taken: RydshiftMirror.RustString = try (try text.drain(RydshiftMirror.RangeView<Swift.UInt>((RydshiftMirror.Bound<Swift.UInt>.Excluded((2 as Swift.UInt)), RydshiftMirror.Bound<Swift.UInt>.Unbounded), RydshiftMirror.PairRangeBounds<Swift.UInt>.self), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (113 as Swift.UInt32), column: (30 as Swift.UInt32)))).collectString()
             do {
                 var value_59: RydshiftMirror.Arguments
-                let args_30: (RydshiftMirror.Str, RydshiftMirror.RustString, RydshiftMirror.RustString) = (try RydshiftMirror.Str("h\u{e9}llo").bounded(.Included((1 as Swift.UInt)), .Excluded((3 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (116 as Swift.UInt32), column: (17 as Swift.UInt32))), taken, text)
+                let args_30: (RydshiftMirror.Str, RydshiftMirror.RustString, RydshiftMirror.RustString) = (try RydshiftMirror.Str("h\u{e9}llo").bounded(.Included((1 as Swift.UInt)), .Excluded((3 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (116 as Swift.UInt32), column: (17 as Swift.UInt32))), taken, text)
                 let value_60: RydshiftMirror.RustString = args_30.1
                 let called_closure_29: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_27: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Debug.fmt(value_60, formatter_27)
@@ -517,13 +517,13 @@ extension crate {
 
         public static func panic_case_pair_end_past_length() throws(RydshiftMirror.Panic) -> () {
             let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.range_bounds.values()
-            _ = try RydshiftMirror.Slices<Swift.UInt8>.bounded(temporary.elements[...], .Excluded((1 as Swift.UInt)), .Excluded((9 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (154 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.bounded(temporary.elements[...], .Excluded((1 as Swift.UInt)), .Excluded((9 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (154 as Swift.UInt32), column: (22 as Swift.UInt32)))
             return
         }
 
         public static func panic_case_pair_start_past_end() throws(RydshiftMirror.Panic) -> () {
             let temporary: RydshiftMirror.Vec<Swift.UInt8> = try crate.range_bounds.values()
-            _ = try RydshiftMirror.Slices<Swift.UInt8>.bounded(temporary.elements[...], .Excluded((3 as Swift.UInt)), .Excluded((3 as Swift.UInt)), at: RydshiftMirror.Location(file: "fixtures/src/range_bounds.rs", line: (158 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            _ = try RydshiftMirror.Slices<Swift.UInt8>.bounded(temporary.elements[...], .Excluded((3 as Swift.UInt)), .Excluded((3 as Swift.UInt)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/range_bounds.rs", line: (158 as Swift.UInt32), column: (22 as Swift.UInt32)))
             return
         }
 

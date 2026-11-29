@@ -150,7 +150,7 @@ extension crate {
                             break block_1
                         }
                         let __self_0: RydshiftMirror.RustString = value._Text_0
-                        return crate.program_patterns.Payload.Text(try RydshiftMirror.RustString.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_patterns.Payload.Text(try RydshiftMirror.RustString.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
@@ -158,7 +158,7 @@ extension crate {
                         }
                         let __self_0_1: Swift.Int32 = value._Point_x
                         let __self_1: Swift.Int32 = value._Point_y
-                        return crate.program_patterns.Payload.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_patterns.Payload.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (1 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -214,7 +214,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.program_patterns.Envelope) throws(RydshiftMirror.Panic) -> crate.program_patterns.Envelope {
-                return crate.program_patterns.Envelope(id: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.id, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (8 as Swift.UInt32), column: (17 as Swift.UInt32))), payload: try RydshiftMirror.Option<RydshiftMirror.RustResult<crate.program_patterns.Payload, RydshiftMirror.RustString>>.Clone<RydshiftMirror.RustResult<crate.program_patterns.Payload, RydshiftMirror.RustString>.Clone<crate.program_patterns.impl1, RydshiftMirror.RustString.Clone>>.clone(this.payload, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (8 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.program_patterns.Envelope(id: try RydshiftMirror.Integer<Swift.UInt32>.Clone.clone(this.id, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (8 as Swift.UInt32), column: (17 as Swift.UInt32))), payload: try RydshiftMirror.Option<RydshiftMirror.RustResult<crate.program_patterns.Payload, RydshiftMirror.RustString>>.Clone<RydshiftMirror.RustResult<crate.program_patterns.Payload, RydshiftMirror.RustString>.Clone<crate.program_patterns.impl1, RydshiftMirror.RustString.Clone>>.clone(this.payload, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (8 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -255,7 +255,7 @@ extension crate {
                     let id_1: Swift.UInt32 = value.id
                     let x_1: Swift.Int32 = value.payload!.okValue._Point_x
                     let y_1: Swift.Int32 = value.payload!.okValue._Point_y
-                    if !((try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.abs(x_1), try RydshiftMirror.Integer<Swift.Int32>.abs(y_1), at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (23 as Swift.UInt32), column: (14 as Swift.UInt32)))) > (10 as Swift.Int32)) {
+                    if !((try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.abs(x_1), try RydshiftMirror.Integer<Swift.Int32>.abs(y_1), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (23 as Swift.UInt32), column: (14 as Swift.UInt32)))) > (10 as Swift.Int32)) {
                         break block_2
                     }
                     var value_6: RydshiftMirror.RustString
@@ -736,7 +736,7 @@ extension crate {
                             break block_1
                         }
                         let __self_0: Swift.Int32 = value._Number_0
-                        return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(__self_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
@@ -744,7 +744,7 @@ extension crate {
                         }
                         let __self_0_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value._Add_0
                         let __self_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value._Add_1
-                        return crate.program_patterns.Expr.Add(try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_patterns.Expr.Add(try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_3: do {
                         if !(value._variant == (2 as Swift.Int)) {
@@ -752,14 +752,14 @@ extension crate {
                         }
                         let __self_0_2: RydshiftMirror.Box<crate.program_patterns.Expr> = value._Mul_0
                         let __self_1_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value._Mul_1
-                        return crate.program_patterns.Expr.Mul(try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_1_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_patterns.Expr.Mul(try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))), try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     block_4: do {
                         if !(value._variant == (3 as Swift.Int)) {
                             break block_4
                         }
                         let __self_0_3: RydshiftMirror.Box<crate.program_patterns.Expr> = value._Neg_0
-                        return crate.program_patterns.Expr.Neg(try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_0_3, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                        return crate.program_patterns.Expr.Neg(try RydshiftMirror.Box<crate.program_patterns.Expr>.Clone<crate.program_patterns.impl5>.clone(__self_0_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     }
                     RydshiftMirror.Panics.unmatched()
                 }
@@ -798,9 +798,9 @@ extension crate {
                             let __self_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.0._Add_1
                             let __arg1_0_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.1._Add_0
                             let __arg1_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.1._Add_1
-                            var decided: Swift.Bool = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            var decided: Swift.Bool = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_0_1, __arg1_0_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             if decided {
-                                decided = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                decided = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_1, __arg1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             }
                             value = decided
                             break block
@@ -813,9 +813,9 @@ extension crate {
                             let __self_1_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.0._Mul_1
                             let __arg1_0_2: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.1._Mul_0
                             let __arg1_1_1: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.1._Mul_1
-                            var decided_1: Swift.Bool = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_0_2, __arg1_0_2, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            var decided_1: Swift.Bool = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_0_2, __arg1_0_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             if decided_1 {
-                                decided_1 = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_1_1, __arg1_1_1, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                                decided_1 = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_1_1, __arg1_1_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             }
                             value = decided_1
                             break block
@@ -826,7 +826,7 @@ extension crate {
                             }
                             let __self_0_3: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.0._Neg_0
                             let __arg1_0_3: RydshiftMirror.Box<crate.program_patterns.Expr> = value_1.1._Neg_0
-                            value = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_0_3, __arg1_0_3, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                            value = try RydshiftMirror.Referred<RydshiftMirror.Box<crate.program_patterns.Expr>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.Box<crate.program_patterns.Expr>.PartialEq<crate.program_patterns.impl7>>.eq(__self_0_3, __arg1_0_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32)))
                             break block
                         }
                         block_5: do {
@@ -870,7 +870,7 @@ extension crate {
                             }
                             let left_2: Swift.Int32 = value_1.0._Number_0
                             let right_2: Swift.Int32 = value_1.1._Number_0
-                            return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.add(left_2, right_2, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (93 as Swift.UInt32), column: (75 as Swift.UInt32))))
+                            return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.add(left_2, right_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (93 as Swift.UInt32), column: (75 as Swift.UInt32))))
                         }
                         block_5: do {
                             let left_3: crate.program_patterns.Expr = value_1.0
@@ -914,7 +914,7 @@ extension crate {
                             }
                             let left_6: Swift.Int32 = value_2.0._Number_0
                             let right_6: Swift.Int32 = value_2.1._Number_0
-                            return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.mul(left_6, right_6, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (103 as Swift.UInt32), column: (75 as Swift.UInt32))))
+                            return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.mul(left_6, right_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (103 as Swift.UInt32), column: (75 as Swift.UInt32))))
                         }
                         block_11: do {
                             let left_7: crate.program_patterns.Expr = value_2.0
@@ -935,7 +935,7 @@ extension crate {
                                 break block_14
                             }
                             let value_4: Swift.Int32 = value_3._Number_0
-                            return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.neg(value_4, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (108 as Swift.UInt32), column: (49 as Swift.UInt32))))
+                            return crate.program_patterns.Expr.Number(try RydshiftMirror.Integer<Swift.Int32>.neg(value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (108 as Swift.UInt32), column: (49 as Swift.UInt32))))
                         }
                         block_15: do {
                             if !(value_3._variant == (3 as Swift.Int)) {
@@ -972,7 +972,7 @@ extension crate {
                                 break block_3
                             }
                             let number: Swift.Int32 = value_2._Number_0
-                            return try RydshiftMirror.Integer<Swift.Int32>.neg(number, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (119 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                            return try RydshiftMirror.Integer<Swift.Int32>.neg(number, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (119 as Swift.UInt32), column: (37 as Swift.UInt32)))
                         }
                         block_4: do {
                             return (0 as Swift.Int32)
@@ -1155,7 +1155,7 @@ extension crate {
                         let value_33: Swift.Int32 = value_32!
                         do {
                             let value_34 = value_33
-                            sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_34, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (193 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            sum = try RydshiftMirror.Integer<Swift.Int32>.add(sum, value_34, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (193 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                         break block_8
                     }
@@ -1190,7 +1190,7 @@ extension crate {
                                 break block_12
                             }
                             let value_42: Swift.Int32 = value_41!.okValue
-                            if !((try RydshiftMirror.Integer<Swift.Int32>.rem(value_42, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (201 as Swift.UInt32), column: (52 as Swift.UInt32)))) == (0 as Swift.Int32)) {
+                            if !((try RydshiftMirror.Integer<Swift.Int32>.rem(value_42, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (201 as Swift.UInt32), column: (52 as Swift.UInt32)))) == (0 as Swift.Int32)) {
                                 break block_12
                             }
                             value_40 = true
@@ -1291,7 +1291,7 @@ extension crate {
             do {
                 var value_53: RydshiftMirror.Arguments
                 let value_54: crate.program_patterns.Expr = expression
-                let temporary_5: crate.program_patterns.Expr = try crate.program_patterns.simplify(try crate.program_patterns.impl5.clone(expression, at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (224 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                let temporary_5: crate.program_patterns.Expr = try crate.program_patterns.simplify(try crate.program_patterns.impl5.clone(expression, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (224 as Swift.UInt32), column: (29 as Swift.UInt32))))
                 let args_24: (crate.program_patterns.Expr, crate.program_patterns.Expr) = (value_54, temporary_5)
                 let value_55: crate.program_patterns.Expr = args_24.0
                 let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1312,7 +1312,7 @@ extension crate {
         public static func panic_case_let_else() throws(RydshiftMirror.Panic) -> () {
             let value: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString> = try crate.program_patterns.first_positive([(-3 as Swift.Int32), (0 as Swift.Int32)][...])
             if !value.isOk {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("positive value required")), at: RydshiftMirror.Location(file: "fixtures/src/program_patterns.rs", line: (230 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("positive value required")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_patterns.rs", line: (230 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
             let value_1: Swift.Int32 = value.okValue
             do {

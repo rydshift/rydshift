@@ -35,9 +35,9 @@ extension crate {
 
         public static func advance(_ input: inout Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             let value = input
-            let first: Swift.UInt8 = try RydshiftMirror.Slices<Swift.UInt8>.element(value, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/reference_rebinding.rs", line: (14 as Swift.UInt32), column: (17 as Swift.UInt32)))
+            let first: Swift.UInt8 = try RydshiftMirror.Slices<Swift.UInt8>.element(value, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/reference_rebinding.rs", line: (14 as Swift.UInt32), column: (17 as Swift.UInt32)))
             do {
-                let value_1: Swift.ArraySlice<Swift.UInt8> = try RydshiftMirror.Slices<Swift.UInt8>.from(input, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/reference_rebinding.rs", line: (15 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let value_1: Swift.ArraySlice<Swift.UInt8> = try RydshiftMirror.Slices<Swift.UInt8>.from(input, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/reference_rebinding.rs", line: (15 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 input = value_1
             }
             return first
@@ -47,11 +47,11 @@ extension crate {
             let taken: RydshiftMirror.MutSlice<Swift.UInt8> = try RydshiftMirror.Memory.take(&output, RydshiftMirror.MutSlice<Swift.UInt8>.Default.self)
             do {
                 let value = taken
-                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "fixtures/src/reference_rebinding.rs", line: (21 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/reference_rebinding.rs", line: (21 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 value[value_1] = (9 as Swift.UInt8)
             }
             do {
-                let value_2: RydshiftMirror.MutSlice<Swift.UInt8> = try taken.from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/reference_rebinding.rs", line: (22 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                let value_2: RydshiftMirror.MutSlice<Swift.UInt8> = try taken.from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/reference_rebinding.rs", line: (22 as Swift.UInt32), column: (25 as Swift.UInt32)))
                 output = value_2
             }
             return
@@ -99,11 +99,11 @@ extension crate {
             }
             let arrays: Swift.Array<Swift.Array<Swift.UInt8>> = [[(1 as Swift.UInt8), (2 as Swift.UInt8)], [(3 as Swift.UInt8), (4 as Swift.UInt8)]]
             let value_9 = arrays
-            let value_10 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_9.count, at: RydshiftMirror.Location(file: "fixtures/src/reference_rebinding.rs", line: (32 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            let value_10 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_9.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/reference_rebinding.rs", line: (32 as Swift.UInt32), column: (33 as Swift.UInt32)))
             var chosen: Swift.Array<Swift.UInt8> = value_9[value_10]
             do {
                 let value_11 = arrays
-                let value_12 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_11.count, at: RydshiftMirror.Location(file: "fixtures/src/reference_rebinding.rs", line: (34 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                let value_12 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_11.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/reference_rebinding.rs", line: (34 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 let value_13: Swift.Array<Swift.UInt8> = value_11[value_12]
                 chosen = value_13
             }

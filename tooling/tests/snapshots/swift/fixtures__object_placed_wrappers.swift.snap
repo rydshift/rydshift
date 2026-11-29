@@ -306,7 +306,7 @@ extension crate {
                             }
                             try RydshiftMirror.Panics.dropAll(dropped.elements, called_closure_0)
                         }
-                        try (try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>, RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>.toMutObject(first, RydshiftMirror.OwnedSlice<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Witness2, Layout0>.self, called_closure_0)).push(try Witness2.clone(function, at: RydshiftMirror.Location(file: "fixtures/src/object_placed_wrappers.rs", line: (84 as Swift.UInt32), column: (38 as Swift.UInt32))))
+                        try (try RydshiftMirror.Cow<Swift.ArraySlice<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>, RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>.toMutObject(first, RydshiftMirror.OwnedSlice<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Witness2, Layout0>.self, called_closure_0)).push(try Witness2.clone(function, at: RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (84 as Swift.UInt32), column: (38 as Swift.UInt32))))
                         break block
                     }
                 }
@@ -399,7 +399,7 @@ extension crate {
                     let operand_2: Swift.Optional<T2> = .`some`(functions)
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (function_1: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         let operand_3: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function_1)
-                        return try operand_3!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        return try operand_3!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                     let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Swift.UInt8>) -> (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted: RydshiftMirror.Owning<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Swift.UInt8>) -> (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
@@ -407,7 +407,7 @@ extension crate {
                             return try adapted.call(argument)
                         }
                     }
-                    provided = try Witness3.map(operand_2!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.Location(file: "fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                    provided = try Witness3.map(operand_2!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 } else {
                     live_functions = false
                     let operand: Swift.Optional<T2> = .`some`(functions)
@@ -416,7 +416,7 @@ extension crate {
                     }
                     let called_closure_3: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                        return try operand_1!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        return try operand_1!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     provided = RydshiftMirror.SteppedOwning<Witness3>(operand!, called_closure_2).map(called_closure_3)
                 }
@@ -975,7 +975,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6114815430580117822, high: 11097775081529462207)
+                return RydshiftMirror.TypeId(low: 5501970059769913640, high: 18213156778035284919)
             }
         }
 

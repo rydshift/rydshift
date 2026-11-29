@@ -359,7 +359,7 @@ extension crate {
                 let _held: crate.async_steps.Noisy = crate.async_steps.Noisy(RydshiftMirror.Str("add"))
                 var live__held: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(left_2, right_2, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(left_2, right_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (43 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live__held) {
                         live__held = false
                         try crate.async_steps.Noisy._drop(_held)
@@ -545,7 +545,7 @@ extension crate {
             }
 
             private func after_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.UInt32> {
-                self.index = try RydshiftMirror.Integer<Swift.UInt32>.add(self.index!, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (55 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                self.index = try RydshiftMirror.Integer<Swift.UInt32>.add(self.index!, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (55 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return RydshiftMirror.StepEnd<Swift.UInt32>.again
             }
 
@@ -572,7 +572,7 @@ extension crate {
             private func iteration_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.UInt32> {
                 do {
                     var value_1: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_1 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (54 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                    value_1 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (54 as Swift.UInt32), column: (35 as Swift.UInt32)))
                     let value_2: RydshiftMirror.Poll<Swift.UInt32> = value_1!
                     block_2: do {
                         block_3: do {
@@ -817,7 +817,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<RydshiftMirror.Str> {
                 do {
                     var value_1: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_1 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (63 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                    value_1 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (63 as Swift.UInt32), column: (19 as Swift.UInt32)))
                     let value_2: RydshiftMirror.Poll<Swift.UInt32> = value_1!
                     block_1: do {
                         block_2: do {
@@ -1012,7 +1012,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.UInt32> {
                 do {
                     var value_4: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_4 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (74 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                    value_4 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (74 as Swift.UInt32), column: (39 as Swift.UInt32)))
                     let value_5: RydshiftMirror.Poll<Swift.UInt32> = value_4!
                     block_3: do {
                         block_4: do {
@@ -1540,7 +1540,7 @@ extension crate {
             private func iteration_7() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_2: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_2 = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (80 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                    value_2 = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (80 as Swift.UInt32), column: (34 as Swift.UInt32)))
                     let value_3: RydshiftMirror.Poll<Swift.UInt32> = value_2!
                     block_1: do {
                         block_2: do {
@@ -1667,7 +1667,7 @@ extension crate {
             private func iteration_4() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_21: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_21 = try self.__awaitee_3!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (82 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                    value_21 = try self.__awaitee_3!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (82 as Swift.UInt32), column: (48 as Swift.UInt32)))
                     let value_22: RydshiftMirror.Poll<Swift.UInt32> = value_21!
                     block_13: do {
                         block_14: do {
@@ -1736,7 +1736,7 @@ extension crate {
             private func iteration_6() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_8: Swift.Optional<RydshiftMirror.Poll<RydshiftMirror.Str>> = nil
-                    value_8 = try self.__awaitee_1!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (81 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                    value_8 = try self.__awaitee_1!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (81 as Swift.UInt32), column: (36 as Swift.UInt32)))
                     let value_9: RydshiftMirror.Poll<RydshiftMirror.Str> = value_8!
                     block_5: do {
                         block_6: do {
@@ -1825,7 +1825,7 @@ extension crate {
                 var live_future: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)
-                    let polled_7: RydshiftMirror.Poll<Swift.UInt32> = try future.value.poll(context, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (89 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                    let polled_7: RydshiftMirror.Poll<Swift.UInt32> = try future.value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (89 as Swift.UInt32), column: (34 as Swift.UInt32)))
                     do {
                         var value_48: Swift.Optional<RydshiftMirror.Arguments> = nil
                         let args_10: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(polled_7.isPending)
@@ -1919,7 +1919,7 @@ extension crate {
             private func iteration_3() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_25: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_25 = try self.__awaitee_4!.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (82 as Swift.UInt32), column: (69 as Swift.UInt32)))
+                    value_25 = try self.__awaitee_4!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (82 as Swift.UInt32), column: (69 as Swift.UInt32)))
                     let value_26: RydshiftMirror.Poll<Swift.UInt32> = value_25!
                     block_17: do {
                         block_18: do {
@@ -1970,7 +1970,7 @@ extension crate {
             private func iteration_5() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_12: Swift.Optional<RydshiftMirror.Poll<RydshiftMirror.Str>> = nil
-                    value_12 = try self.__awaitee_2!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (81 as Swift.UInt32), column: (57 as Swift.UInt32)))
+                    value_12 = try self.__awaitee_2!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (81 as Swift.UInt32), column: (57 as Swift.UInt32)))
                     let value_13: RydshiftMirror.Poll<RydshiftMirror.Str> = value_12!
                     block_9: do {
                         block_10: do {
@@ -2100,7 +2100,7 @@ extension crate {
             private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_44: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_44 = try self.__awaitee_6!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (86 as Swift.UInt32), column: (51 as Swift.UInt32)))
+                    value_44 = try self.__awaitee_6!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (86 as Swift.UInt32), column: (51 as Swift.UInt32)))
                     let value_45: RydshiftMirror.Poll<Swift.UInt32> = value_44!
                     block_26: do {
                         block_27: do {
@@ -2179,7 +2179,7 @@ extension crate {
             private func iteration_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_36: Swift.Optional<RydshiftMirror.Poll<Swift.UInt32>> = nil
-                    value_36 = try self.__awaitee_5!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/src/async_steps.rs", line: (84 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                    value_36 = try self.__awaitee_5!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_steps.rs", line: (84 as Swift.UInt32), column: (50 as Swift.UInt32)))
                     let value_37: RydshiftMirror.Poll<Swift.UInt32> = value_36!
                     block_22: do {
                         block_23: do {

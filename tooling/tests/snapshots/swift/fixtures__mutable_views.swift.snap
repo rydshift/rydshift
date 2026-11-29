@@ -107,7 +107,7 @@ extension crate {
                         value_1 = written
                     }
                     let value_2 = try Witness1.asMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
-                    let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "fixtures/src/mutable_views.rs", line: (21 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_views.rs", line: (21 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     value_2[value_3] = (9 as Swift.Int32)
                 }
                 do {
@@ -155,7 +155,7 @@ extension crate {
                         value_1 = written
                     }
                     let value_2 = try Witness1.borrowMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
-                    let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "fixtures/src/mutable_views.rs", line: (26 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_views.rs", line: (26 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     value_2[value_3] = (7 as Swift.Int32)
                 }
                 do {
@@ -413,7 +413,7 @@ extension crate {
             try crate.mutable_views.viewed(RydshiftMirror.MutSlice(vector: list), RydshiftMirror.MutSlice<Swift.Int32>.Shared.self, RydshiftMirror.NoGlue<RydshiftMirror.MutSlice<Swift.Int32>>.self)
             try crate.mutable_views.borrowed(RydshiftMirror.MutSlice(vector: list), RydshiftMirror.MutSlice<Swift.Int32>.Shared.self, RydshiftMirror.NoGlue<RydshiftMirror.MutSlice<Swift.Int32>>.self)
             try crate.mutable_views.mutated(RydshiftMirror.MutSlice(vector: list), RydshiftMirror.MutSlice<Swift.Int32>.Lent.self, RydshiftMirror.NoGlue<RydshiftMirror.MutSlice<Swift.Int32>>.self)
-            try crate.mutable_views.borrowed_mut(try RydshiftMirror.MutSlice(vector: list).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/mutable_views.rs", line: (69 as Swift.UInt32), column: (27 as Swift.UInt32))), RydshiftMirror.MutSlice<Swift.Int32>.Lent.self, RydshiftMirror.MutSlice<Swift.Int32>.Shared.self, RydshiftMirror.NoGlue<RydshiftMirror.MutSlice<Swift.Int32>>.self)
+            try crate.mutable_views.borrowed_mut(try RydshiftMirror.MutSlice(vector: list).from((1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/mutable_views.rs", line: (69 as Swift.UInt32), column: (27 as Swift.UInt32))), RydshiftMirror.MutSlice<Swift.Int32>.Lent.self, RydshiftMirror.MutSlice<Swift.Int32>.Shared.self, RydshiftMirror.NoGlue<RydshiftMirror.MutSlice<Swift.Int32>>.self)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(list)

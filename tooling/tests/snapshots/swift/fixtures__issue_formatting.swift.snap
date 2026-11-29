@@ -238,7 +238,7 @@ extension crate {
                                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_2, formatter_1)
                                 }
-                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("custom equality message: 17"))), at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("custom equality message: 17"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             }
                         }
                         break block
@@ -267,7 +267,7 @@ extension crate {
                                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_2, formatter_1)
                                 }
-                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("custom inequality message: same"))), at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (53 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_0), RydshiftMirror.Argument(called_closure_1), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("custom inequality message: same"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (53 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             }
                         }
                         break block
@@ -579,7 +579,7 @@ extension crate {
                 let called_closure_24: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_24: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_62, formatter_24)
                 }
-                let args_47: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_24), try RydshiftMirror.Argument(count: args_46.1, at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (103 as Swift.UInt32), column: (39 as Swift.UInt32)))]
+                let args_47: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_24), try RydshiftMirror.Argument(count: args_46.1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (103 as Swift.UInt32), column: (39 as Swift.UInt32)))]
                 value_61 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: .right, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: .argument((1 as Swift.Int)), precision: nil))], args_47)
                 value_60 = try RydshiftMirror.RustString.format(value_61)
                 let temporary_8: RydshiftMirror.RustString = value_60
@@ -601,7 +601,7 @@ extension crate {
                 let called_closure_26: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_26: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_67, formatter_26)
                 }
-                let args_51: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_26), try RydshiftMirror.Argument(count: args_50.0, at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (104 as Swift.UInt32), column: (43 as Swift.UInt32)))]
+                let args_51: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_26), try RydshiftMirror.Argument(count: args_50.0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (104 as Swift.UInt32), column: (43 as Swift.UInt32)))]
                 value_66 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: .argument((1 as Swift.Int))))], args_51)
                 value_65 = try RydshiftMirror.RustString.format(value_66)
                 let temporary_9: RydshiftMirror.RustString = value_65
@@ -680,7 +680,7 @@ extension crate {
                     block_6: do {
                         let left_val: RydshiftMirror.Vec<Swift.Int32> = value_80.0
                         let right_val: RydshiftMirror.Vec<Swift.Int32> = value_80.1
-                        if !(try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(left_val, right_val, at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))) {
+                        if !(try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(left_val, right_val, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))) {
                             let kind: Swift.StaticString = ("==" as Swift.StaticString)
                             do {
                                 let value_81: RydshiftMirror.Vec<Swift.Int32> = left_val
@@ -691,7 +691,7 @@ extension crate {
                                 let called_closure_34: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_34: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Vec<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_82, formatter_34)
                                 }
-                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_33), RydshiftMirror.Argument(called_closure_34), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("successful custom equality"))), at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.assertFailed(kind, RydshiftMirror.Argument(called_closure_33), RydshiftMirror.Argument(called_closure_34), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("successful custom equality"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             }
                         }
                         break block_5
@@ -707,7 +707,7 @@ extension crate {
                     block_8: do {
                         let left_val_1: RydshiftMirror.Vec<Swift.Int32> = value_84.0
                         let right_val_1: RydshiftMirror.Vec<Swift.Int32> = value_84.1
-                        if try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(left_val_1, right_val_1, at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))) {
+                        if try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(left_val_1, right_val_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))) {
                             let kind_1: Swift.StaticString = ("!=" as Swift.StaticString)
                             do {
                                 let value_85: RydshiftMirror.Vec<Swift.Int32> = left_val_1
@@ -718,7 +718,7 @@ extension crate {
                                 let called_closure_36: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_36: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Vec<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_86, formatter_36)
                                 }
-                                try RydshiftMirror.Panics.assertFailed(kind_1, RydshiftMirror.Argument(called_closure_35), RydshiftMirror.Argument(called_closure_36), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("successful custom inequality"))), at: RydshiftMirror.Location(file: "fixtures/src/issue_formatting.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                                try RydshiftMirror.Panics.assertFailed(kind_1, RydshiftMirror.Argument(called_closure_35), RydshiftMirror.Argument(called_closure_36), Swift.Optional<RydshiftMirror.Arguments>.`some`(RydshiftMirror.Arguments(text: RydshiftMirror.Str("successful custom inequality"))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_formatting.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             }
                         }
                         break block_7

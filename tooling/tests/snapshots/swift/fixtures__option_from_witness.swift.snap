@@ -9,7 +9,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let result: Target = try Witness2.from(value, at: RydshiftMirror.Location(file: "fixtures/src/option_from_witness.rs", line: (4 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: Target = try Witness2.from(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/option_from_witness.rs", line: (4 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     try DropSource.drop(value)

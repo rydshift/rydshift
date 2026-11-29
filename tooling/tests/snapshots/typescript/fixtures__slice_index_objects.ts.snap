@@ -4,11 +4,11 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, some, unwinding, Tuple, RangeInclusive, Range, RangeFrom, ref, deref, asRef, RangeFull, Discriminant, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { Option, Arguments, Argument, Ref, SliceMut, Bound, SliceIndexRecord, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/slice_index_objects.rs", 58, 40);
-const panicSite1 = Location.at("fixtures/src/slice_index_objects.rs", 58, 52);
-const panicSite2 = Location.at("fixtures/src/slice_index_objects.rs", 60, 18);
-const panicSite3 = Location.at("fixtures/src/slice_index_objects.rs", 60, 34);
-const panicSite4 = Location.at("fixtures/src/slice_index_objects.rs", 72, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/slice_index_objects.rs", 58, 40);
+const panicSite1 = Location.at("tooling/fixtures/src/slice_index_objects.rs", 58, 52);
+const panicSite2 = Location.at("tooling/fixtures/src/slice_index_objects.rs", 60, 18);
+const panicSite3 = Location.at("tooling/fixtures/src/slice_index_objects.rs", 60, 34);
+const panicSite4 = Location.at("tooling/fixtures/src/slice_index_objects.rs", 72, 5);
 function dropGlue0(value: Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;

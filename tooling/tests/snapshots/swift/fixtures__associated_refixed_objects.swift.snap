@@ -62,10 +62,10 @@ extension crate {
             }
 
             public static func clone(_ this: crate.associated_refixed_objects.Wrapped<P>) throws(RydshiftMirror.Panic) -> crate.associated_refixed_objects.Wrapped<P> {
-                var operand: Swift.Optional<P> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (10 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                var operand: Swift.Optional<P> = .`some`(try Witness1.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (10 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 var value: Swift.UInt8
                 do throws(RydshiftMirror.Panic) {
-                    value = try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (10 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                    value = try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(this._1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (10 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -92,7 +92,7 @@ extension crate {
             public static func eq(_ this: crate.associated_refixed_objects.Wrapped<P>, _ other: crate.associated_refixed_objects.Wrapped<P>) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 var decided: Swift.Bool = this._1 == other._1
                 if decided {
-                    decided = try Witness1.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (10 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                    decided = try Witness1.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (10 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 }
                 return decided
             }
@@ -240,10 +240,10 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("doubled "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                var operand: Swift.Optional<RydshiftMirror.Vec<V>> = .`some`(try Witness2.clone(this, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (31 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                var operand: Swift.Optional<RydshiftMirror.Vec<V>> = .`some`(try Witness2.clone(this, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (31 as Swift.UInt32), column: (15 as Swift.UInt32))))
                 var value_2: RydshiftMirror.Vec<V>
                 do throws(RydshiftMirror.Panic) {
-                    value_2 = try Witness2.clone(this, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (31 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                    value_2 = try Witness2.clone(this, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (31 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand {
@@ -406,12 +406,12 @@ extension crate {
             public static func wrapped<Witness1: RydshiftMirror.CloneWitness, Witness2: RydshiftMirror.DebugWitness, Witness3: RydshiftMirror.PartialEqWitness>(_ this: crate.associated_refixed_objects.Plain, _ part: crate.associated_refixed_objects.Wrapped<P>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == crate.associated_refixed_objects.Wrapped<P>, Witness2.Value == crate.associated_refixed_objects.Wrapped<P>, Witness3.Value == crate.associated_refixed_objects.Wrapped<P>, Witness3.Other == crate.associated_refixed_objects.Wrapped<P> {
                 var live_part: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let copy: crate.associated_refixed_objects.Wrapped<P> = try Witness1.clone(part, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (52 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    let copy: crate.associated_refixed_objects.Wrapped<P> = try Witness1.clone(part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (52 as Swift.UInt32), column: (25 as Swift.UInt32)))
                     var live_copy: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         var value: RydshiftMirror.RustString
                         var value_1: RydshiftMirror.Arguments
-                        let args: (Swift.Bool, crate.associated_refixed_objects.Wrapped<P>) = (try Witness3.eq(copy, part, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (53 as Swift.UInt32), column: (38 as Swift.UInt32))), copy)
+                        let args: (Swift.Bool, crate.associated_refixed_objects.Wrapped<P>) = (try Witness3.eq(copy, part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (53 as Swift.UInt32), column: (38 as Swift.UInt32))), copy)
                         let value_2: crate.associated_refixed_objects.Wrapped<P> = args.1
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try Witness2.fmt(value_2, formatter)
@@ -930,7 +930,7 @@ extension crate {
             public typealias Bound1 = crate.associated_refixed_objects.impl6<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_refixed_objects.Holder<V>) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_refixed_objects.rs", line: (90 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_refixed_objects.rs", line: (90 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 return (operand!, this._1)
             }
 
@@ -1337,7 +1337,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5418330924210627890, high: 7799094784825107565)
+                return RydshiftMirror.TypeId(low: 11681213743946737632, high: 14706608125351752333)
             }
         }
 

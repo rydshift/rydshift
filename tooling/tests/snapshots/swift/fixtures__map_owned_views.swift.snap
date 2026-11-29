@@ -40,7 +40,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.map_owned_views.Noisy, _ other: crate.map_owned_views.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (7 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/map_owned_views.rs", line: (7 as Swift.UInt32), column: (17 as Swift.UInt32)))
             }
         }
 
@@ -161,7 +161,7 @@ extension crate {
                 }
                 let value = RydshiftMirror.SteppedOwning<Witness1>(items, called_closure_0).dropping(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
-                    return try value.count(at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (30 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    return try value.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/map_owned_views.rs", line: (30 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 }
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value.drop()
@@ -843,8 +843,8 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, RydshiftMirror.Str("explodes"), at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (84 as Swift.UInt32), column: (12 as Swift.UInt32))) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a value's drop panicked")), at: RydshiftMirror.Location(file: "fixtures/src/map_owned_views.rs", line: (85 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, RydshiftMirror.Str("explodes"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/map_owned_views.rs", line: (84 as Swift.UInt32), column: (12 as Swift.UInt32))) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("a value's drop panicked")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/map_owned_views.rs", line: (85 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 } else {
                     return
                 }

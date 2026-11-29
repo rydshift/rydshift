@@ -16,7 +16,7 @@ public enum crate {
         let first: RydshiftMirror.ExitCode = try crate.status(false, (0 as Swift.UInt8))
         do {
             var value: RydshiftMirror.Arguments
-            let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(first, RydshiftMirror.ExitCode.SUCCESS, at: RydshiftMirror.Location(file: "fixtures/src/bin/binary_exit_code.rs", line: (15 as Swift.UInt32), column: (38 as Swift.UInt32))))
+            let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(first, RydshiftMirror.ExitCode.SUCCESS, at: RydshiftMirror.Location(file: "tooling/fixtures/src/bin/binary_exit_code.rs", line: (15 as Swift.UInt32), column: (38 as Swift.UInt32))))
             let value_1: Swift.Bool = args._0
             let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Boolean.Display.fmt(value_1, formatter)
@@ -27,7 +27,7 @@ public enum crate {
         }
         do {
             var value_2: RydshiftMirror.Arguments
-            let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(RydshiftMirror.ExitCode.FAILURE, RydshiftMirror.ExitCode.from((1 as Swift.UInt8)), at: RydshiftMirror.Location(file: "fixtures/src/bin/binary_exit_code.rs", line: (18 as Swift.UInt32), column: (9 as Swift.UInt32))))
+            let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(RydshiftMirror.ExitCode.FAILURE, RydshiftMirror.ExitCode.from((1 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/bin/binary_exit_code.rs", line: (18 as Swift.UInt32), column: (9 as Swift.UInt32))))
             let value_3: Swift.Bool = args_2._0
             let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Boolean.Display.fmt(value_3, formatter_1)

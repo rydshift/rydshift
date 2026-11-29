@@ -69,7 +69,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (37 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (37 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 } else {
                     return
@@ -142,7 +142,7 @@ extension crate {
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument(called_closure_3)]
                         value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("comparing "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_3)
-                        try RydshiftMirror.Panics.raise(value_4, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (60 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (60 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                 }
                 return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(this.rank, other.rank)
@@ -567,7 +567,7 @@ extension crate {
                                         RydshiftMirror.Panics.unwinding(panic_13, called_closure_19)
                                         throw panic_13
                                     }
-                                    let kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand_12!, operand_13!, value_31, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (88 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                                    let kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand_12!, operand_13!, value_31, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (88 as Swift.UInt32), column: (48 as Swift.UInt32)))
                                     var live_kept: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
                                         do {
@@ -624,7 +624,7 @@ extension crate {
                                             RydshiftMirror.Panics.unwinding(panic_15, called_closure_22)
                                             throw panic_15
                                         }
-                                        let raised: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand_15!, operand_16!, value_35, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (93 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                                        let raised: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand_15!, operand_16!, value_35, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (93 as Swift.UInt32), column: (49 as Swift.UInt32)))
                                         var live_raised: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
                                             do {
@@ -681,7 +681,7 @@ extension crate {
                                                 RydshiftMirror.Panics.unwinding(panic_17, called_closure_25)
                                                 throw panic_17
                                             }
-                                            let lowered: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand_18!, operand_19!, value_39, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (98 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                                            let lowered: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand_18!, operand_19!, value_39, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (98 as Swift.UInt32), column: (49 as Swift.UInt32)))
                                             var live_lowered: Swift.Bool = true
                                             do throws(RydshiftMirror.Panic) {
                                                 do {
@@ -1510,7 +1510,7 @@ extension crate {
                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                 throw panic_1
             }
-            let _kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand!, operand_1!, value_1, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (191 as Swift.UInt32), column: (48 as Swift.UInt32)))
+            let _kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand!, operand_1!, value_1, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (191 as Swift.UInt32), column: (48 as Swift.UInt32)))
             var live__kept: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 if RydshiftMirror.Live.holds(live__kept) {
@@ -1573,7 +1573,7 @@ extension crate {
                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                 throw panic_1
             }
-            let _kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand!, operand_1!, value_1, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (198 as Swift.UInt32), column: (53 as Swift.UInt32)))
+            let _kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand!, operand_1!, value_1, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (198 as Swift.UInt32), column: (53 as Swift.UInt32)))
             var live__kept: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 if RydshiftMirror.Live.holds(live__kept) {
@@ -1636,7 +1636,7 @@ extension crate {
                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                 throw panic_1
             }
-            let _kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand!, operand_1!, value_1, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (205 as Swift.UInt32), column: (52 as Swift.UInt32)))
+            let _kept: crate.std_drop_choices.Noisy = try crate.std_drop_choices.impl6.clampDropping(operand!, operand_1!, value_1, crate.std_drop_choices.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (205 as Swift.UInt32), column: (52 as Swift.UInt32)))
             var live__kept: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 if RydshiftMirror.Live.holds(live__kept) {
@@ -1679,7 +1679,7 @@ extension crate {
                 var owned_held_1: Swift.Bool = true
                 let value_1 = { (ignored: crate.std_drop_choices.Noisy, ignored_1: crate.std_drop_choices.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                     _ = held_1
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max_by compare panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (218 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max_by compare panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (218 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 let value_2 = operand!
                 let value_3 = operand_1!
@@ -1756,7 +1756,7 @@ extension crate {
                 let value_2 = { (value_1: crate.std_drop_choices.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     _ = held_1
                     if value_1.rank == (2 as Swift.UInt8) {
-                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("min_by_key key panics")), at: RydshiftMirror.Location(file: "fixtures/src/std_drop_choices.rs", line: (231 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("min_by_key key panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (231 as Swift.UInt32), column: (17 as Swift.UInt32)))
                     }
                     return value_1.rank
                 }

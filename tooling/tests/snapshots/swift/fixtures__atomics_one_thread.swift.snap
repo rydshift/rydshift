@@ -171,7 +171,7 @@ extension crate {
             do {
                 var value_42: RydshiftMirror.Arguments
                 let called_closure_21: (Swift.Int16) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int16> = { (value_43: Swift.Int16) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int16> in
-                    return Swift.Optional<Swift.Int16>.`some`(try RydshiftMirror.Integer<Swift.Int16>.add(value_43, (2 as Swift.Int16), at: RydshiftMirror.Location(file: "fixtures/src/atomics_one_thread.rs", line: (63 as Swift.UInt32), column: (80 as Swift.UInt32))))
+                    return Swift.Optional<Swift.Int16>.`some`(try RydshiftMirror.Integer<Swift.Int16>.add(value_43, (2 as Swift.Int16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/atomics_one_thread.rs", line: (63 as Swift.UInt32), column: (80 as Swift.UInt32))))
                 }
                 let args_16: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<Swift.Int16, Swift.Int16>> = RydshiftMirror.Tuple1(try updated.fetchUpdate(RydshiftMirror.AtomicOrdering.SeqCst, RydshiftMirror.AtomicOrdering.Acquire, called_closure_21))
                 let value_44: RydshiftMirror.RustResult<Swift.Int16, Swift.Int16> = args_16._0
@@ -185,7 +185,7 @@ extension crate {
             do {
                 var value_45: RydshiftMirror.Arguments
                 let called_closure_23: (Swift.Int16) throws(RydshiftMirror.Panic) -> Swift.Int16 = { (value_46: Swift.Int16) throws(RydshiftMirror.Panic) -> Swift.Int16 in
-                    return try RydshiftMirror.Integer<Swift.Int16>.mul(value_46, (2 as Swift.Int16), at: RydshiftMirror.Location(file: "fixtures/src/atomics_one_thread.rs", line: (67 as Swift.UInt32), column: (70 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int16>.mul(value_46, (2 as Swift.Int16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/atomics_one_thread.rs", line: (67 as Swift.UInt32), column: (70 as Swift.UInt32)))
                 }
                 let args_18: RydshiftMirror.Tuple1<Swift.Int16> = RydshiftMirror.Tuple1(try updated.update(RydshiftMirror.AtomicOrdering.Relaxed, RydshiftMirror.AtomicOrdering.Relaxed, called_closure_23))
                 let value_47: Swift.Int16 = args_18._0

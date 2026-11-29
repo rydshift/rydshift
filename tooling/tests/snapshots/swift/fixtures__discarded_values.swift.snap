@@ -71,7 +71,7 @@ extension crate {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
-                    let discarded: crate.discarded_values.Noisy = try items.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (23 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    let discarded: crate.discarded_values.Noisy = try items.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (23 as Swift.UInt32), column: (11 as Swift.UInt32)))
                     try crate.discarded_values.Noisy._drop(discarded)
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("after remove\n")))
@@ -127,7 +127,7 @@ extension crate {
                                         let value_3: RydshiftMirror.Weak<crate.discarded_values.Node> = RydshiftMirror.Rc<crate.discarded_values.Node>.downgrade(root)
                                         var held: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
-                                            temporary = .`some`(try child.value.parent.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (48 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                                            temporary = .`some`(try child.value.parent.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (48 as Swift.UInt32), column: (19 as Swift.UInt32))))
                                             let called_closure_1: () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>> in
                                                 return temporary!
                                             }
@@ -168,7 +168,7 @@ extension crate {
                                         let value_5: RydshiftMirror.Weak<crate.discarded_values.Node> = RydshiftMirror.Rc<crate.discarded_values.Node>.downgrade(child)
                                         var held_1: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
-                                            temporary_1 = .`some`(try leaf.value.parent.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (49 as Swift.UInt32), column: (18 as Swift.UInt32))))
+                                            temporary_1 = .`some`(try leaf.value.parent.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (49 as Swift.UInt32), column: (18 as Swift.UInt32))))
                                             let called_closure_5: () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Weak<crate.discarded_values.Node>> in
                                                 return temporary_1!
                                             }
@@ -206,14 +206,14 @@ extension crate {
                                 do {
                                     var temporary_2: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>> = nil
                                     do throws(RydshiftMirror.Panic) {
-                                        temporary_2 = .`some`(try root.value.children.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (50 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                                        temporary_2 = .`some`(try root.value.children.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (50 as Swift.UInt32), column: (19 as Swift.UInt32))))
                                         let called_closure_9: () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> in
                                             return temporary_2!
                                         }
                                         let called_closure_10: (RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () = { (written_2: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () in
                                             temporary_2! = written_2
                                         }
-                                        try RydshiftMirror.MutRef(get: called_closure_9, set: called_closure_10).value.value.push(try RydshiftMirror.Rc<crate.discarded_values.Node>.Clone.clone(child, at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (50 as Swift.UInt32), column: (37 as Swift.UInt32))))
+                                        try RydshiftMirror.MutRef(get: called_closure_9, set: called_closure_10).value.value.push(try RydshiftMirror.Rc<crate.discarded_values.Node>.Clone.clone(child, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (50 as Swift.UInt32), column: (37 as Swift.UInt32))))
                                     } catch let panic_4 {
                                         let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                             if case .`some`(let dropped_2) = temporary_2 {
@@ -232,14 +232,14 @@ extension crate {
                                 do {
                                     var temporary_3: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>> = nil
                                     do throws(RydshiftMirror.Panic) {
-                                        temporary_3 = .`some`(try child.value.children.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (51 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                                        temporary_3 = .`some`(try child.value.children.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (51 as Swift.UInt32), column: (20 as Swift.UInt32))))
                                         let called_closure_12: () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> in
                                             return temporary_3!
                                         }
                                         let called_closure_13: (RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () = { (written_3: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () in
                                             temporary_3! = written_3
                                         }
-                                        try RydshiftMirror.MutRef(get: called_closure_12, set: called_closure_13).value.value.push(try RydshiftMirror.Rc<crate.discarded_values.Node>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (51 as Swift.UInt32), column: (38 as Swift.UInt32))))
+                                        try RydshiftMirror.MutRef(get: called_closure_12, set: called_closure_13).value.value.push(try RydshiftMirror.Rc<crate.discarded_values.Node>.Clone.clone(leaf, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (51 as Swift.UInt32), column: (38 as Swift.UInt32))))
                                     } catch let panic_5 {
                                         let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                             if case .`some`(let dropped_3) = temporary_3 {
@@ -274,14 +274,14 @@ extension crate {
                                 do {
                                     var temporary_4: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>> = nil
                                     do throws(RydshiftMirror.Panic) {
-                                        temporary_4 = .`some`(try root.value.children.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (57 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                                        temporary_4 = .`some`(try root.value.children.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (57 as Swift.UInt32), column: (19 as Swift.UInt32))))
                                         let called_closure_17: () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> = { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>> in
                                             return temporary_4!
                                         }
                                         let called_closure_18: (RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () = { (written_4: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.Rc<crate.discarded_values.Node>>>) -> () in
                                             temporary_4! = written_4
                                         }
-                                        let discarded_5: RydshiftMirror.Rc<crate.discarded_values.Node> = try RydshiftMirror.MutRef(get: called_closure_17, set: called_closure_18).value.value.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (57 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                                        let discarded_5: RydshiftMirror.Rc<crate.discarded_values.Node> = try RydshiftMirror.MutRef(get: called_closure_17, set: called_closure_18).value.value.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (57 as Swift.UInt32), column: (32 as Swift.UInt32)))
                                         let called_closure_19: (crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.discarded_values.Node) throws(RydshiftMirror.Panic) -> () in
                                             try crate.discarded_values.Node._drop(dropped)
                                         }
@@ -330,7 +330,7 @@ extension crate {
                                     var temporary_6: Swift.Optional<Swift.Optional<RydshiftMirror.Rc<crate.discarded_values.Node>>> = nil
                                     do throws(RydshiftMirror.Panic) {
                                         var value_16: RydshiftMirror.Arguments
-                                        temporary_5 = .`some`(try leaf.value.parent.borrow(at: RydshiftMirror.Location(file: "fixtures/src/discarded_values.rs", line: (64 as Swift.UInt32), column: (45 as Swift.UInt32))))
+                                        temporary_5 = .`some`(try leaf.value.parent.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_values.rs", line: (64 as Swift.UInt32), column: (45 as Swift.UInt32))))
                                         temporary_6 = .`some`(RydshiftMirror.Weak<crate.discarded_values.Node>.upgrade(temporary_5!.value))
                                         let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_6!.isSome)
                                         let value_17: Swift.Bool = args_6._0

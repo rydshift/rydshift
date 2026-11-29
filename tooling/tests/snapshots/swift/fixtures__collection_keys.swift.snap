@@ -187,7 +187,7 @@ extension crate {
             }
 
             public static func clone(_ this: crate.collection_keys.Card) throws(RydshiftMirror.Panic) -> crate.collection_keys.Card {
-                return crate.collection_keys.Card(suit: try crate.collection_keys.impl2.clone(this.suit, at: RydshiftMirror.Location(file: "fixtures/src/collection_keys.rs", line: (12 as Swift.UInt32), column: (17 as Swift.UInt32))), rank: try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(this.rank, at: RydshiftMirror.Location(file: "fixtures/src/collection_keys.rs", line: (12 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.collection_keys.Card(suit: try crate.collection_keys.impl2.clone(this.suit, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collection_keys.rs", line: (12 as Swift.UInt32), column: (17 as Swift.UInt32))), rank: try RydshiftMirror.Integer<Swift.UInt8>.Clone.clone(this.rank, at: RydshiftMirror.Location(file: "tooling/fixtures/src/collection_keys.rs", line: (12 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
@@ -370,7 +370,7 @@ extension crate {
                 block_1: while let word: RydshiftMirror.Str = try value_19.next() {
                     do {
                         let value_20 = try (try words.entry(RydshiftMirror.RustString(word))).orInsert((0 as Swift.UInt))
-                        value_20.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_20.value, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/collection_keys.rs", line: (72 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        value_20.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_20.value, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/collection_keys.rs", line: (72 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
                 }
             }

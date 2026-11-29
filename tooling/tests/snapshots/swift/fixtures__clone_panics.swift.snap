@@ -153,7 +153,7 @@ extension crate {
                             }
                             let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                             value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" panics")], args_1)
-                            try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (32 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(value_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (32 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                     }
                 }
@@ -229,12 +229,12 @@ extension crate {
             }
 
             public static func clone(_ this: crate.clone_panics.Point) throws(RydshiftMirror.Panic) -> crate.clone_panics.Point {
-                return crate.clone_panics.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.x, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (47 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                return crate.clone_panics.Point(x: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.x, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (47 as Swift.UInt32), column: (17 as Swift.UInt32))))
             }
         }
 
         public static func duplicate<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (54 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (54 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -242,7 +242,7 @@ extension crate {
             let copied: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>> = try RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.Int32>>.cloned(original.elements[...], RydshiftMirror.Vec<Swift.Int32>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone>.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 let value = copied
-                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (60 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (60 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 try value.elements[value_1].push((9 as Swift.Int32))
             }
             do {
@@ -265,7 +265,7 @@ extension crate {
             let moved: RydshiftMirror.Vec<crate.clone_panics.Point> = try RydshiftMirror.Vec<crate.clone_panics.Point>.cloned(points[...], crate.clone_panics.impl10.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 let value_6 = moved
-                let value_7 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_6.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (64 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                let value_7 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_6.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (64 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 let called_closure_2: () -> crate.clone_panics.Point = { () -> crate.clone_panics.Point in
                     return value_6.elements[value_7]
                 }
@@ -821,7 +821,7 @@ extension crate {
         }
 
         public static func cloned<Value_0, Witness1: RydshiftMirror.CloneWitness, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Value_0 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (99 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (99 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func panic_case_tuple_clone() throws(RydshiftMirror.Panic) -> () {
@@ -1150,7 +1150,7 @@ extension crate {
                     }
                 }
                 try crate.clone_panics.panic_on((10 as Swift.UInt32))
-                let _copy: RydshiftMirror.HashMap<Swift.Int32, crate.clone_panics.Fragile, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.Int32, crate.clone_panics.Fragile, RydshiftMirror.RandomState>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, crate.clone_panics.impl7, RydshiftMirror.RandomState.Clone>.clone(map, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (118 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                let _copy: RydshiftMirror.HashMap<Swift.Int32, crate.clone_panics.Fragile, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.Int32, crate.clone_panics.Fragile, RydshiftMirror.RandomState>.Clone<RydshiftMirror.Integer<Swift.Int32>.Clone, crate.clone_panics.impl7, RydshiftMirror.RandomState.Clone>.clone(map, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (118 as Swift.UInt32), column: (21 as Swift.UInt32)))
                 var live__copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     if RydshiftMirror.Live.holds(live__copy) {
@@ -1212,7 +1212,7 @@ extension crate {
 
         public static func panic_case_btree_map_clone() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, crate.clone_panics.Fragile) = { (id: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, crate.clone_panics.Fragile) in
-                return (id, try crate.clone_panics.fragile(try RydshiftMirror.Integer<Swift.UInt32>.add(id, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (122 as Swift.UInt32), column: (69 as Swift.UInt32)))))
+                return (id, try crate.clone_panics.fragile(try RydshiftMirror.Integer<Swift.UInt32>.add(id, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (122 as Swift.UInt32), column: (69 as Swift.UInt32)))))
             }
             let called_closure_1: (crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_panics.Fragile) throws(RydshiftMirror.Panic) -> () in
                 try crate.clone_panics.Fragile._drop(dropped)
@@ -1223,7 +1223,7 @@ extension crate {
             var live_map: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.clone_panics.panic_on((120 as Swift.UInt32))
-                let _copy: RydshiftMirror.BTreeMap<Swift.UInt32, crate.clone_panics.Fragile> = try RydshiftMirror.BTreeMap<Swift.UInt32, crate.clone_panics.Fragile>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone, crate.clone_panics.impl7>.clone(map, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (124 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                let _copy: RydshiftMirror.BTreeMap<Swift.UInt32, crate.clone_panics.Fragile> = try RydshiftMirror.BTreeMap<Swift.UInt32, crate.clone_panics.Fragile>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone, crate.clone_panics.impl7>.clone(map, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (124 as Swift.UInt32), column: (21 as Swift.UInt32)))
                 var live__copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     if RydshiftMirror.Live.holds(live__copy) {
@@ -1309,7 +1309,7 @@ extension crate {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.clone_panics.panic_on((2 as Swift.UInt32))
-                let _copy: RydshiftMirror.BinaryHeap<crate.clone_panics.Fragile> = try RydshiftMirror.BinaryHeap<crate.clone_panics.Fragile>.Clone<crate.clone_panics.impl7, crate.clone_panics.drop_glue_1>.clone(values, at: RydshiftMirror.Location(file: "fixtures/src/clone_panics.rs", line: (130 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                let _copy: RydshiftMirror.BinaryHeap<crate.clone_panics.Fragile> = try RydshiftMirror.BinaryHeap<crate.clone_panics.Fragile>.Clone<crate.clone_panics.impl7, crate.clone_panics.drop_glue_1>.clone(values, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_panics.rs", line: (130 as Swift.UInt32), column: (24 as Swift.UInt32)))
                 var live__copy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     if RydshiftMirror.Live.holds(live__copy) {

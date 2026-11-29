@@ -7,9 +7,9 @@ extension crate {
     public enum integer_boundaries {
         public static func edges<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ values: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T, Witness2.Value == T {
             let value = values
-            let value_2: T = Witness1.copy(try RydshiftMirror.Slices<T>.element(value, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (7 as Swift.UInt32), column: (6 as Swift.UInt32))))
+            let value_2: T = Witness1.copy(try RydshiftMirror.Slices<T>.element(value, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (7 as Swift.UInt32), column: (6 as Swift.UInt32))))
             let value_1 = values
-            return (value_2, Witness1.copy(try RydshiftMirror.Slices<T>.element(value_1, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (7 as Swift.UInt32), column: (17 as Swift.UInt32)))))
+            return (value_2, Witness1.copy(try RydshiftMirror.Slices<T>.element(value_1, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (7 as Swift.UInt32), column: (17 as Swift.UInt32)))))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -203,7 +203,7 @@ extension crate {
                 }
                 do {
                     var value_55: RydshiftMirror.Arguments
-                    let args_16: (Swift.Int8, Swift.Int8, Swift.Optional<Swift.Int8>, Swift.Optional<Swift.Int8>) = (try RydshiftMirror.Integer<Swift.Int8>.remEuclid(high, (7 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int8>.divEuclid(low, (3 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int8>.checkedRemEuclid(low, (0 as Swift.Int8)), RydshiftMirror.Integer<Swift.Int8>.checkedDivEuclid(high, one))
+                    let args_16: (Swift.Int8, Swift.Int8, Swift.Optional<Swift.Int8>, Swift.Optional<Swift.Int8>) = (try RydshiftMirror.Integer<Swift.Int8>.remEuclid(high, (7 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int8>.divEuclid(low, (3 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int8>.checkedRemEuclid(low, (0 as Swift.Int8)), RydshiftMirror.Integer<Swift.Int8>.checkedDivEuclid(high, one))
                     let value_56: Swift.Int8 = args_16.0
                     let called_closure_27: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_27: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int8>.Display.fmt(value_56, formatter_27)
@@ -229,7 +229,7 @@ extension crate {
                 }
                 do {
                     var value_63: RydshiftMirror.Arguments
-                    let args_18: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int8>.ilog2(high, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int8>.ilog10(high, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int8>.checkedIlog2(low))
+                    let args_18: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int8>.ilog2(high, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int8>.ilog10(high, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int8>.checkedIlog2(low))
                     let value_64: Swift.UInt32 = args_18.0
                     let called_closure_31: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_31: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_64, formatter_31)
@@ -250,7 +250,7 @@ extension crate {
                 }
                 do {
                     var value_69: RydshiftMirror.Arguments
-                    let args_20: (Swift.Optional<Swift.Int8>, Swift.Int8, (Swift.Int8, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int8>.checkedPow((2 as Swift.Int8), try RydshiftMirror.Integer<Swift.UInt32>.sub((8 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int8>.wrappingPow((2 as Swift.Int8), (8 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int8>.overflowingPow((3 as Swift.Int8), (8 as Swift.UInt32)))
+                    let args_20: (Swift.Optional<Swift.Int8>, Swift.Int8, (Swift.Int8, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int8>.checkedPow((2 as Swift.Int8), try RydshiftMirror.Integer<Swift.UInt32>.sub((8 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int8>.wrappingPow((2 as Swift.Int8), (8 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int8>.overflowingPow((3 as Swift.Int8), (8 as Swift.UInt32)))
                     let value_70: Swift.Optional<Swift.Int8> = args_20.0
                     let called_closure_34: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_34: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int8>.Debug<RydshiftMirror.Integer<Swift.Int8>.Debug>.fmt(value_70, formatter_34)
@@ -420,7 +420,7 @@ extension crate {
                 }
                 do {
                     var value_121: RydshiftMirror.Arguments
-                    let args_36: ((Swift.Int8, Swift.Bool), (Swift.Int8, Swift.Bool), (Swift.Int8, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int8>.overflowingNeg(low_1), RydshiftMirror.Integer<Swift.Int8>.overflowingAbs(low_1), try RydshiftMirror.Integer<Swift.Int8>.overflowingDiv(low_1, (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_36: ((Swift.Int8, Swift.Bool), (Swift.Int8, Swift.Bool), (Swift.Int8, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int8>.overflowingNeg(low_1), RydshiftMirror.Integer<Swift.Int8>.overflowingAbs(low_1), try RydshiftMirror.Integer<Swift.Int8>.overflowingDiv(low_1, (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_122: (Swift.Int8, Swift.Bool) = args_36.0
                     let called_closure_57: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_57: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int8>.Debug, RydshiftMirror.Boolean.Debug>.fmt(value_122, formatter_57)
@@ -441,7 +441,7 @@ extension crate {
                 }
                 do {
                     var value_127: RydshiftMirror.Arguments
-                    let args_38: (Swift.Optional<Swift.Int8>, Swift.Optional<Swift.Int8>, Swift.Int8) = (RydshiftMirror.Integer<Swift.Int8>.checkedDiv(low_1, (-1 as Swift.Int8)), RydshiftMirror.Integer<Swift.Int8>.checkedRem(low_1, (-1 as Swift.Int8)), try RydshiftMirror.Integer<Swift.Int8>.wrappingRem(low_1, (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_38: (Swift.Optional<Swift.Int8>, Swift.Optional<Swift.Int8>, Swift.Int8) = (RydshiftMirror.Integer<Swift.Int8>.checkedDiv(low_1, (-1 as Swift.Int8)), RydshiftMirror.Integer<Swift.Int8>.checkedRem(low_1, (-1 as Swift.Int8)), try RydshiftMirror.Integer<Swift.Int8>.wrappingRem(low_1, (-1 as Swift.Int8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_128: Swift.Optional<Swift.Int8> = args_38.0
                     let called_closure_60: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_60: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int8>.Debug<RydshiftMirror.Integer<Swift.Int8>.Debug>.fmt(value_128, formatter_60)
@@ -651,7 +651,7 @@ extension crate {
                 }
                 do {
                     var value_188: RydshiftMirror.Arguments
-                    let args_56: (Swift.UInt8, Swift.UInt8, Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>) = (try RydshiftMirror.Integer<Swift.UInt8>.remEuclid(high_2, (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.divEuclid(low_2, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt8>.checkedRemEuclid(low_2, (0 as Swift.UInt8)), RydshiftMirror.Integer<Swift.UInt8>.checkedDivEuclid(high_2, one_1))
+                    let args_56: (Swift.UInt8, Swift.UInt8, Swift.Optional<Swift.UInt8>, Swift.Optional<Swift.UInt8>) = (try RydshiftMirror.Integer<Swift.UInt8>.remEuclid(high_2, (7 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.divEuclid(low_2, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt8>.checkedRemEuclid(low_2, (0 as Swift.UInt8)), RydshiftMirror.Integer<Swift.UInt8>.checkedDivEuclid(high_2, one_1))
                     let value_189: Swift.UInt8 = args_56.0
                     let called_closure_90: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_90: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_189, formatter_90)
@@ -677,7 +677,7 @@ extension crate {
                 }
                 do {
                     var value_196: RydshiftMirror.Arguments
-                    let args_58: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt8>.ilog2(high_2, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.ilog10(high_2, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt8>.checkedIlog2(low_2))
+                    let args_58: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt8>.ilog2(high_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt8>.ilog10(high_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt8>.checkedIlog2(low_2))
                     let value_197: Swift.UInt32 = args_58.0
                     let called_closure_94: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_94: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_197, formatter_94)
@@ -698,7 +698,7 @@ extension crate {
                 }
                 do {
                     var value_202: RydshiftMirror.Arguments
-                    let args_60: (Swift.Optional<Swift.UInt8>, Swift.UInt8, (Swift.UInt8, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt8>.checkedPow((2 as Swift.UInt8), try RydshiftMirror.Integer<Swift.UInt32>.sub((8 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt8>.wrappingPow((2 as Swift.UInt8), (8 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt8>.overflowingPow((3 as Swift.UInt8), (8 as Swift.UInt32)))
+                    let args_60: (Swift.Optional<Swift.UInt8>, Swift.UInt8, (Swift.UInt8, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt8>.checkedPow((2 as Swift.UInt8), try RydshiftMirror.Integer<Swift.UInt32>.sub((8 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (118 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt8>.wrappingPow((2 as Swift.UInt8), (8 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt8>.overflowingPow((3 as Swift.UInt8), (8 as Swift.UInt32)))
                     let value_203: Swift.Optional<Swift.UInt8> = args_60.0
                     let called_closure_97: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_97: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_203, formatter_97)
@@ -1016,7 +1016,7 @@ extension crate {
                 }
                 do {
                     var value_296: RydshiftMirror.Arguments
-                    let args_90: (Swift.Int16, Swift.Int16, Swift.Optional<Swift.Int16>, Swift.Optional<Swift.Int16>) = (try RydshiftMirror.Integer<Swift.Int16>.remEuclid(high_3, (7 as Swift.Int16), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int16>.divEuclid(low_3, (3 as Swift.Int16), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int16>.checkedRemEuclid(low_3, (0 as Swift.Int16)), RydshiftMirror.Integer<Swift.Int16>.checkedDivEuclid(high_3, one_2))
+                    let args_90: (Swift.Int16, Swift.Int16, Swift.Optional<Swift.Int16>, Swift.Optional<Swift.Int16>) = (try RydshiftMirror.Integer<Swift.Int16>.remEuclid(high_3, (7 as Swift.Int16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int16>.divEuclid(low_3, (3 as Swift.Int16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int16>.checkedRemEuclid(low_3, (0 as Swift.Int16)), RydshiftMirror.Integer<Swift.Int16>.checkedDivEuclid(high_3, one_2))
                     let value_297: Swift.Int16 = args_90.0
                     let called_closure_141: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_141: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int16>.Display.fmt(value_297, formatter_141)
@@ -1042,7 +1042,7 @@ extension crate {
                 }
                 do {
                     var value_304: RydshiftMirror.Arguments
-                    let args_92: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int16>.ilog2(high_3, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int16>.ilog10(high_3, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int16>.checkedIlog2(low_3))
+                    let args_92: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int16>.ilog2(high_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int16>.ilog10(high_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int16>.checkedIlog2(low_3))
                     let value_305: Swift.UInt32 = args_92.0
                     let called_closure_145: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_145: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_305, formatter_145)
@@ -1063,7 +1063,7 @@ extension crate {
                 }
                 do {
                     var value_310: RydshiftMirror.Arguments
-                    let args_94: (Swift.Optional<Swift.Int16>, Swift.Int16, (Swift.Int16, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int16>.checkedPow((2 as Swift.Int16), try RydshiftMirror.Integer<Swift.UInt32>.sub((16 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int16>.wrappingPow((2 as Swift.Int16), (16 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int16>.overflowingPow((3 as Swift.Int16), (16 as Swift.UInt32)))
+                    let args_94: (Swift.Optional<Swift.Int16>, Swift.Int16, (Swift.Int16, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int16>.checkedPow((2 as Swift.Int16), try RydshiftMirror.Integer<Swift.UInt32>.sub((16 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int16>.wrappingPow((2 as Swift.Int16), (16 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int16>.overflowingPow((3 as Swift.Int16), (16 as Swift.UInt32)))
                     let value_311: Swift.Optional<Swift.Int16> = args_94.0
                     let called_closure_148: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_148: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int16>.Debug<RydshiftMirror.Integer<Swift.Int16>.Debug>.fmt(value_311, formatter_148)
@@ -1233,7 +1233,7 @@ extension crate {
                 }
                 do {
                     var value_362: RydshiftMirror.Arguments
-                    let args_110: ((Swift.Int16, Swift.Bool), (Swift.Int16, Swift.Bool), (Swift.Int16, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int16>.overflowingNeg(low_4), RydshiftMirror.Integer<Swift.Int16>.overflowingAbs(low_4), try RydshiftMirror.Integer<Swift.Int16>.overflowingDiv(low_4, (-1 as Swift.Int16), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_110: ((Swift.Int16, Swift.Bool), (Swift.Int16, Swift.Bool), (Swift.Int16, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int16>.overflowingNeg(low_4), RydshiftMirror.Integer<Swift.Int16>.overflowingAbs(low_4), try RydshiftMirror.Integer<Swift.Int16>.overflowingDiv(low_4, (-1 as Swift.Int16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_363: (Swift.Int16, Swift.Bool) = args_110.0
                     let called_closure_171: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_171: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int16>.Debug, RydshiftMirror.Boolean.Debug>.fmt(value_363, formatter_171)
@@ -1254,7 +1254,7 @@ extension crate {
                 }
                 do {
                     var value_368: RydshiftMirror.Arguments
-                    let args_112: (Swift.Optional<Swift.Int16>, Swift.Optional<Swift.Int16>, Swift.Int16) = (RydshiftMirror.Integer<Swift.Int16>.checkedDiv(low_4, (-1 as Swift.Int16)), RydshiftMirror.Integer<Swift.Int16>.checkedRem(low_4, (-1 as Swift.Int16)), try RydshiftMirror.Integer<Swift.Int16>.wrappingRem(low_4, (-1 as Swift.Int16), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_112: (Swift.Optional<Swift.Int16>, Swift.Optional<Swift.Int16>, Swift.Int16) = (RydshiftMirror.Integer<Swift.Int16>.checkedDiv(low_4, (-1 as Swift.Int16)), RydshiftMirror.Integer<Swift.Int16>.checkedRem(low_4, (-1 as Swift.Int16)), try RydshiftMirror.Integer<Swift.Int16>.wrappingRem(low_4, (-1 as Swift.Int16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_369: Swift.Optional<Swift.Int16> = args_112.0
                     let called_closure_174: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_174: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int16>.Debug<RydshiftMirror.Integer<Swift.Int16>.Debug>.fmt(value_369, formatter_174)
@@ -1464,7 +1464,7 @@ extension crate {
                 }
                 do {
                     var value_429: RydshiftMirror.Arguments
-                    let args_130: (Swift.UInt16, Swift.UInt16, Swift.Optional<Swift.UInt16>, Swift.Optional<Swift.UInt16>) = (try RydshiftMirror.Integer<Swift.UInt16>.remEuclid(high_5, (7 as Swift.UInt16), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt16>.divEuclid(low_5, (3 as Swift.UInt16), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt16>.checkedRemEuclid(low_5, (0 as Swift.UInt16)), RydshiftMirror.Integer<Swift.UInt16>.checkedDivEuclid(high_5, one_3))
+                    let args_130: (Swift.UInt16, Swift.UInt16, Swift.Optional<Swift.UInt16>, Swift.Optional<Swift.UInt16>) = (try RydshiftMirror.Integer<Swift.UInt16>.remEuclid(high_5, (7 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt16>.divEuclid(low_5, (3 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt16>.checkedRemEuclid(low_5, (0 as Swift.UInt16)), RydshiftMirror.Integer<Swift.UInt16>.checkedDivEuclid(high_5, one_3))
                     let value_430: Swift.UInt16 = args_130.0
                     let called_closure_204: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_204: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt16>.Display.fmt(value_430, formatter_204)
@@ -1490,7 +1490,7 @@ extension crate {
                 }
                 do {
                     var value_437: RydshiftMirror.Arguments
-                    let args_132: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt16>.ilog2(high_5, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt16>.ilog10(high_5, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt16>.checkedIlog2(low_5))
+                    let args_132: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt16>.ilog2(high_5, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt16>.ilog10(high_5, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt16>.checkedIlog2(low_5))
                     let value_438: Swift.UInt32 = args_132.0
                     let called_closure_208: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_208: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_438, formatter_208)
@@ -1511,7 +1511,7 @@ extension crate {
                 }
                 do {
                     var value_443: RydshiftMirror.Arguments
-                    let args_134: (Swift.Optional<Swift.UInt16>, Swift.UInt16, (Swift.UInt16, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt16>.checkedPow((2 as Swift.UInt16), try RydshiftMirror.Integer<Swift.UInt32>.sub((16 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt16>.wrappingPow((2 as Swift.UInt16), (16 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt16>.overflowingPow((3 as Swift.UInt16), (16 as Swift.UInt32)))
+                    let args_134: (Swift.Optional<Swift.UInt16>, Swift.UInt16, (Swift.UInt16, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt16>.checkedPow((2 as Swift.UInt16), try RydshiftMirror.Integer<Swift.UInt32>.sub((16 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt16>.wrappingPow((2 as Swift.UInt16), (16 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt16>.overflowingPow((3 as Swift.UInt16), (16 as Swift.UInt32)))
                     let value_444: Swift.Optional<Swift.UInt16> = args_134.0
                     let called_closure_211: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_211: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.UInt16>.Debug<RydshiftMirror.Integer<Swift.UInt16>.Debug>.fmt(value_444, formatter_211)
@@ -1829,7 +1829,7 @@ extension crate {
                 }
                 do {
                     var value_537: RydshiftMirror.Arguments
-                    let args_164: (Swift.Int32, Swift.Int32, Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>) = (try RydshiftMirror.Integer<Swift.Int32>.remEuclid(high_6, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.divEuclid(low_6, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.checkedRemEuclid(low_6, (0 as Swift.Int32)), RydshiftMirror.Integer<Swift.Int32>.checkedDivEuclid(high_6, one_4))
+                    let args_164: (Swift.Int32, Swift.Int32, Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>) = (try RydshiftMirror.Integer<Swift.Int32>.remEuclid(high_6, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.divEuclid(low_6, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.checkedRemEuclid(low_6, (0 as Swift.Int32)), RydshiftMirror.Integer<Swift.Int32>.checkedDivEuclid(high_6, one_4))
                     let value_538: Swift.Int32 = args_164.0
                     let called_closure_255: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_255: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_538, formatter_255)
@@ -1855,7 +1855,7 @@ extension crate {
                 }
                 do {
                     var value_545: RydshiftMirror.Arguments
-                    let args_166: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int32>.ilog2(high_6, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.ilog10(high_6, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.checkedIlog2(low_6))
+                    let args_166: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int32>.ilog2(high_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.ilog10(high_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int32>.checkedIlog2(low_6))
                     let value_546: Swift.UInt32 = args_166.0
                     let called_closure_259: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_259: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_546, formatter_259)
@@ -1876,7 +1876,7 @@ extension crate {
                 }
                 do {
                     var value_551: RydshiftMirror.Arguments
-                    let args_168: (Swift.Optional<Swift.Int32>, Swift.Int32, (Swift.Int32, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int32>.checkedPow((2 as Swift.Int32), try RydshiftMirror.Integer<Swift.UInt32>.sub((32 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int32>.wrappingPow((2 as Swift.Int32), (32 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int32>.overflowingPow((3 as Swift.Int32), (32 as Swift.UInt32)))
+                    let args_168: (Swift.Optional<Swift.Int32>, Swift.Int32, (Swift.Int32, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int32>.checkedPow((2 as Swift.Int32), try RydshiftMirror.Integer<Swift.UInt32>.sub((32 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (122 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int32>.wrappingPow((2 as Swift.Int32), (32 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int32>.overflowingPow((3 as Swift.Int32), (32 as Swift.UInt32)))
                     let value_552: Swift.Optional<Swift.Int32> = args_168.0
                     let called_closure_262: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_262: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_552, formatter_262)
@@ -2046,7 +2046,7 @@ extension crate {
                 }
                 do {
                     var value_603: RydshiftMirror.Arguments
-                    let args_184: ((Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int32>.overflowingNeg(low_7), RydshiftMirror.Integer<Swift.Int32>.overflowingAbs(low_7), try RydshiftMirror.Integer<Swift.Int32>.overflowingDiv(low_7, (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (123 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_184: ((Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool), (Swift.Int32, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int32>.overflowingNeg(low_7), RydshiftMirror.Integer<Swift.Int32>.overflowingAbs(low_7), try RydshiftMirror.Integer<Swift.Int32>.overflowingDiv(low_7, (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (123 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_604: (Swift.Int32, Swift.Bool) = args_184.0
                     let called_closure_285: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_285: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.Boolean.Debug>.fmt(value_604, formatter_285)
@@ -2067,7 +2067,7 @@ extension crate {
                 }
                 do {
                     var value_609: RydshiftMirror.Arguments
-                    let args_186: (Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>, Swift.Int32) = (RydshiftMirror.Integer<Swift.Int32>.checkedDiv(low_7, (-1 as Swift.Int32)), RydshiftMirror.Integer<Swift.Int32>.checkedRem(low_7, (-1 as Swift.Int32)), try RydshiftMirror.Integer<Swift.Int32>.wrappingRem(low_7, (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (123 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_186: (Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>, Swift.Int32) = (RydshiftMirror.Integer<Swift.Int32>.checkedDiv(low_7, (-1 as Swift.Int32)), RydshiftMirror.Integer<Swift.Int32>.checkedRem(low_7, (-1 as Swift.Int32)), try RydshiftMirror.Integer<Swift.Int32>.wrappingRem(low_7, (-1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (123 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_610: Swift.Optional<Swift.Int32> = args_186.0
                     let called_closure_288: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_288: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_610, formatter_288)
@@ -2277,7 +2277,7 @@ extension crate {
                 }
                 do {
                     var value_670: RydshiftMirror.Arguments
-                    let args_204: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt32>.remEuclid(high_8, (7 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.divEuclid(low_8, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt32>.checkedRemEuclid(low_8, (0 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt32>.checkedDivEuclid(high_8, one_5))
+                    let args_204: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt32>.remEuclid(high_8, (7 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.divEuclid(low_8, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt32>.checkedRemEuclid(low_8, (0 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt32>.checkedDivEuclid(high_8, one_5))
                     let value_671: Swift.UInt32 = args_204.0
                     let called_closure_318: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_318: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_671, formatter_318)
@@ -2303,7 +2303,7 @@ extension crate {
                 }
                 do {
                     var value_678: RydshiftMirror.Arguments
-                    let args_206: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt32>.ilog2(high_8, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.ilog10(high_8, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt32>.checkedIlog2(low_8))
+                    let args_206: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt32>.ilog2(high_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt32>.ilog10(high_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt32>.checkedIlog2(low_8))
                     let value_679: Swift.UInt32 = args_206.0
                     let called_closure_322: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_322: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_679, formatter_322)
@@ -2324,7 +2324,7 @@ extension crate {
                 }
                 do {
                     var value_684: RydshiftMirror.Arguments
-                    let args_208: (Swift.Optional<Swift.UInt32>, Swift.UInt32, (Swift.UInt32, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt32>.checkedPow((2 as Swift.UInt32), try RydshiftMirror.Integer<Swift.UInt32>.sub((32 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt32>.wrappingPow((2 as Swift.UInt32), (32 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt32>.overflowingPow((3 as Swift.UInt32), (32 as Swift.UInt32)))
+                    let args_208: (Swift.Optional<Swift.UInt32>, Swift.UInt32, (Swift.UInt32, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt32>.checkedPow((2 as Swift.UInt32), try RydshiftMirror.Integer<Swift.UInt32>.sub((32 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (124 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt32>.wrappingPow((2 as Swift.UInt32), (32 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt32>.overflowingPow((3 as Swift.UInt32), (32 as Swift.UInt32)))
                     let value_685: Swift.Optional<Swift.UInt32> = args_208.0
                     let called_closure_325: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_325: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_685, formatter_325)
@@ -2642,7 +2642,7 @@ extension crate {
                 }
                 do {
                     var value_778: RydshiftMirror.Arguments
-                    let args_238: (Swift.Int64, Swift.Int64, Swift.Optional<Swift.Int64>, Swift.Optional<Swift.Int64>) = (try RydshiftMirror.Integer<Swift.Int64>.remEuclid(high_9, (7 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int64>.divEuclid(low_9, (3 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int64>.checkedRemEuclid(low_9, (0 as Swift.Int64)), RydshiftMirror.Integer<Swift.Int64>.checkedDivEuclid(high_9, one_6))
+                    let args_238: (Swift.Int64, Swift.Int64, Swift.Optional<Swift.Int64>, Swift.Optional<Swift.Int64>) = (try RydshiftMirror.Integer<Swift.Int64>.remEuclid(high_9, (7 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int64>.divEuclid(low_9, (3 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int64>.checkedRemEuclid(low_9, (0 as Swift.Int64)), RydshiftMirror.Integer<Swift.Int64>.checkedDivEuclid(high_9, one_6))
                     let value_779: Swift.Int64 = args_238.0
                     let called_closure_369: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_369: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_779, formatter_369)
@@ -2668,7 +2668,7 @@ extension crate {
                 }
                 do {
                     var value_786: RydshiftMirror.Arguments
-                    let args_240: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int64>.ilog2(high_9, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int64>.ilog10(high_9, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int64>.checkedIlog2(low_9))
+                    let args_240: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int64>.ilog2(high_9, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int64>.ilog10(high_9, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int64>.checkedIlog2(low_9))
                     let value_787: Swift.UInt32 = args_240.0
                     let called_closure_373: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_373: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_787, formatter_373)
@@ -2689,7 +2689,7 @@ extension crate {
                 }
                 do {
                     var value_792: RydshiftMirror.Arguments
-                    let args_242: (Swift.Optional<Swift.Int64>, Swift.Int64, (Swift.Int64, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int64>.checkedPow((2 as Swift.Int64), try RydshiftMirror.Integer<Swift.UInt32>.sub((64 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int64>.wrappingPow((2 as Swift.Int64), (64 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int64>.overflowingPow((3 as Swift.Int64), (64 as Swift.UInt32)))
+                    let args_242: (Swift.Optional<Swift.Int64>, Swift.Int64, (Swift.Int64, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int64>.checkedPow((2 as Swift.Int64), try RydshiftMirror.Integer<Swift.UInt32>.sub((64 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int64>.wrappingPow((2 as Swift.Int64), (64 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int64>.overflowingPow((3 as Swift.Int64), (64 as Swift.UInt32)))
                     let value_793: Swift.Optional<Swift.Int64> = args_242.0
                     let called_closure_376: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_376: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int64>.Debug<RydshiftMirror.Integer<Swift.Int64>.Debug>.fmt(value_793, formatter_376)
@@ -2859,7 +2859,7 @@ extension crate {
                 }
                 do {
                     var value_844: RydshiftMirror.Arguments
-                    let args_258: ((Swift.Int64, Swift.Bool), (Swift.Int64, Swift.Bool), (Swift.Int64, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int64>.overflowingNeg(low_10), RydshiftMirror.Integer<Swift.Int64>.overflowingAbs(low_10), try RydshiftMirror.Integer<Swift.Int64>.overflowingDiv(low_10, (-1 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_258: ((Swift.Int64, Swift.Bool), (Swift.Int64, Swift.Bool), (Swift.Int64, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int64>.overflowingNeg(low_10), RydshiftMirror.Integer<Swift.Int64>.overflowingAbs(low_10), try RydshiftMirror.Integer<Swift.Int64>.overflowingDiv(low_10, (-1 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_845: (Swift.Int64, Swift.Bool) = args_258.0
                     let called_closure_399: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_399: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int64>.Debug, RydshiftMirror.Boolean.Debug>.fmt(value_845, formatter_399)
@@ -2880,7 +2880,7 @@ extension crate {
                 }
                 do {
                     var value_850: RydshiftMirror.Arguments
-                    let args_260: (Swift.Optional<Swift.Int64>, Swift.Optional<Swift.Int64>, Swift.Int64) = (RydshiftMirror.Integer<Swift.Int64>.checkedDiv(low_10, (-1 as Swift.Int64)), RydshiftMirror.Integer<Swift.Int64>.checkedRem(low_10, (-1 as Swift.Int64)), try RydshiftMirror.Integer<Swift.Int64>.wrappingRem(low_10, (-1 as Swift.Int64), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_260: (Swift.Optional<Swift.Int64>, Swift.Optional<Swift.Int64>, Swift.Int64) = (RydshiftMirror.Integer<Swift.Int64>.checkedDiv(low_10, (-1 as Swift.Int64)), RydshiftMirror.Integer<Swift.Int64>.checkedRem(low_10, (-1 as Swift.Int64)), try RydshiftMirror.Integer<Swift.Int64>.wrappingRem(low_10, (-1 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_851: Swift.Optional<Swift.Int64> = args_260.0
                     let called_closure_402: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_402: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int64>.Debug<RydshiftMirror.Integer<Swift.Int64>.Debug>.fmt(value_851, formatter_402)
@@ -3090,7 +3090,7 @@ extension crate {
                 }
                 do {
                     var value_911: RydshiftMirror.Arguments
-                    let args_278: (Swift.UInt64, Swift.UInt64, Swift.Optional<Swift.UInt64>, Swift.Optional<Swift.UInt64>) = (try RydshiftMirror.Integer<Swift.UInt64>.remEuclid(high_11, (7 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.divEuclid(low_11, (3 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt64>.checkedRemEuclid(low_11, (0 as Swift.UInt64)), RydshiftMirror.Integer<Swift.UInt64>.checkedDivEuclid(high_11, one_7))
+                    let args_278: (Swift.UInt64, Swift.UInt64, Swift.Optional<Swift.UInt64>, Swift.Optional<Swift.UInt64>) = (try RydshiftMirror.Integer<Swift.UInt64>.remEuclid(high_11, (7 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.divEuclid(low_11, (3 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt64>.checkedRemEuclid(low_11, (0 as Swift.UInt64)), RydshiftMirror.Integer<Swift.UInt64>.checkedDivEuclid(high_11, one_7))
                     let value_912: Swift.UInt64 = args_278.0
                     let called_closure_432: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_432: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_912, formatter_432)
@@ -3116,7 +3116,7 @@ extension crate {
                 }
                 do {
                     var value_919: RydshiftMirror.Arguments
-                    let args_280: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt64>.ilog2(high_11, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.ilog10(high_11, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt64>.checkedIlog2(low_11))
+                    let args_280: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt64>.ilog2(high_11, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt64>.ilog10(high_11, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt64>.checkedIlog2(low_11))
                     let value_920: Swift.UInt32 = args_280.0
                     let called_closure_436: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_436: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_920, formatter_436)
@@ -3137,7 +3137,7 @@ extension crate {
                 }
                 do {
                     var value_925: RydshiftMirror.Arguments
-                    let args_282: (Swift.Optional<Swift.UInt64>, Swift.UInt64, (Swift.UInt64, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt64>.checkedPow((2 as Swift.UInt64), try RydshiftMirror.Integer<Swift.UInt32>.sub((64 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt64>.wrappingPow((2 as Swift.UInt64), (64 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt64>.overflowingPow((3 as Swift.UInt64), (64 as Swift.UInt32)))
+                    let args_282: (Swift.Optional<Swift.UInt64>, Swift.UInt64, (Swift.UInt64, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt64>.checkedPow((2 as Swift.UInt64), try RydshiftMirror.Integer<Swift.UInt32>.sub((64 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt64>.wrappingPow((2 as Swift.UInt64), (64 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt64>.overflowingPow((3 as Swift.UInt64), (64 as Swift.UInt32)))
                     let value_926: Swift.Optional<Swift.UInt64> = args_282.0
                     let called_closure_439: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_439: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.UInt64>.Debug<RydshiftMirror.Integer<Swift.UInt64>.Debug>.fmt(value_926, formatter_439)
@@ -3455,7 +3455,7 @@ extension crate {
                 }
                 do {
                     var value_1019: RydshiftMirror.Arguments
-                    let args_312: (Swift.Int128, Swift.Int128, Swift.Optional<Swift.Int128>, Swift.Optional<Swift.Int128>) = (try RydshiftMirror.Integer<Swift.Int128>.remEuclid(high_12, (7 as Swift.Int128), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int128>.divEuclid(low_12, (3 as Swift.Int128), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int128>.checkedRemEuclid(low_12, (0 as Swift.Int128)), RydshiftMirror.Integer<Swift.Int128>.checkedDivEuclid(high_12, one_8))
+                    let args_312: (Swift.Int128, Swift.Int128, Swift.Optional<Swift.Int128>, Swift.Optional<Swift.Int128>) = (try RydshiftMirror.Integer<Swift.Int128>.remEuclid(high_12, (7 as Swift.Int128), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int128>.divEuclid(low_12, (3 as Swift.Int128), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int128>.checkedRemEuclid(low_12, (0 as Swift.Int128)), RydshiftMirror.Integer<Swift.Int128>.checkedDivEuclid(high_12, one_8))
                     let value_1020: Swift.Int128 = args_312.0
                     let called_closure_483: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_483: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.Int128>.Display.fmt(value_1020, formatter_483)
@@ -3481,7 +3481,7 @@ extension crate {
                 }
                 do {
                     var value_1027: RydshiftMirror.Arguments
-                    let args_314: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int128>.ilog2(high_12, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int128>.ilog10(high_12, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int128>.checkedIlog2(low_12))
+                    let args_314: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.Int128>.ilog2(high_12, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int128>.ilog10(high_12, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.Int128>.checkedIlog2(low_12))
                     let value_1028: Swift.UInt32 = args_314.0
                     let called_closure_487: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_487: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1028, formatter_487)
@@ -3502,7 +3502,7 @@ extension crate {
                 }
                 do {
                     var value_1033: RydshiftMirror.Arguments
-                    let args_316: (Swift.Optional<Swift.Int128>, Swift.Int128, (Swift.Int128, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int128>.checkedPow((2 as Swift.Int128), try RydshiftMirror.Integer<Swift.UInt32>.sub((128 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int128>.wrappingPow((2 as Swift.Int128), (128 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int128>.overflowingPow((3 as Swift.Int128), (128 as Swift.UInt32)))
+                    let args_316: (Swift.Optional<Swift.Int128>, Swift.Int128, (Swift.Int128, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int128>.checkedPow((2 as Swift.Int128), try RydshiftMirror.Integer<Swift.UInt32>.sub((128 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (128 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.Int128>.wrappingPow((2 as Swift.Int128), (128 as Swift.UInt32)), RydshiftMirror.Integer<Swift.Int128>.overflowingPow((3 as Swift.Int128), (128 as Swift.UInt32)))
                     let value_1034: Swift.Optional<Swift.Int128> = args_316.0
                     let called_closure_490: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_490: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int128>.Debug<RydshiftMirror.Integer<Swift.Int128>.Debug>.fmt(value_1034, formatter_490)
@@ -3672,7 +3672,7 @@ extension crate {
                 }
                 do {
                     var value_1085: RydshiftMirror.Arguments
-                    let args_332: ((Swift.Int128, Swift.Bool), (Swift.Int128, Swift.Bool), (Swift.Int128, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int128>.overflowingNeg(low_13), RydshiftMirror.Integer<Swift.Int128>.overflowingAbs(low_13), try RydshiftMirror.Integer<Swift.Int128>.overflowingDiv(low_13, (-1 as Swift.Int128), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (129 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_332: ((Swift.Int128, Swift.Bool), (Swift.Int128, Swift.Bool), (Swift.Int128, Swift.Bool)) = (RydshiftMirror.Integer<Swift.Int128>.overflowingNeg(low_13), RydshiftMirror.Integer<Swift.Int128>.overflowingAbs(low_13), try RydshiftMirror.Integer<Swift.Int128>.overflowingDiv(low_13, (-1 as Swift.Int128), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (129 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_1086: (Swift.Int128, Swift.Bool) = args_332.0
                     let called_closure_513: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_513: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int128>.Debug, RydshiftMirror.Boolean.Debug>.fmt(value_1086, formatter_513)
@@ -3693,7 +3693,7 @@ extension crate {
                 }
                 do {
                     var value_1091: RydshiftMirror.Arguments
-                    let args_334: (Swift.Optional<Swift.Int128>, Swift.Optional<Swift.Int128>, Swift.Int128) = (RydshiftMirror.Integer<Swift.Int128>.checkedDiv(low_13, (-1 as Swift.Int128)), RydshiftMirror.Integer<Swift.Int128>.checkedRem(low_13, (-1 as Swift.Int128)), try RydshiftMirror.Integer<Swift.Int128>.wrappingRem(low_13, (-1 as Swift.Int128), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (129 as Swift.UInt32), column: (5 as Swift.UInt32))))
+                    let args_334: (Swift.Optional<Swift.Int128>, Swift.Optional<Swift.Int128>, Swift.Int128) = (RydshiftMirror.Integer<Swift.Int128>.checkedDiv(low_13, (-1 as Swift.Int128)), RydshiftMirror.Integer<Swift.Int128>.checkedRem(low_13, (-1 as Swift.Int128)), try RydshiftMirror.Integer<Swift.Int128>.wrappingRem(low_13, (-1 as Swift.Int128), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (129 as Swift.UInt32), column: (5 as Swift.UInt32))))
                     let value_1092: Swift.Optional<Swift.Int128> = args_334.0
                     let called_closure_516: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_516: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int128>.Debug<RydshiftMirror.Integer<Swift.Int128>.Debug>.fmt(value_1092, formatter_516)
@@ -3903,7 +3903,7 @@ extension crate {
                 }
                 do {
                     var value_1152: RydshiftMirror.Arguments
-                    let args_352: (Swift.UInt128, Swift.UInt128, Swift.Optional<Swift.UInt128>, Swift.Optional<Swift.UInt128>) = (try RydshiftMirror.Integer<Swift.UInt128>.remEuclid(high_14, (7 as Swift.UInt128), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt128>.divEuclid(low_14, (3 as Swift.UInt128), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt128>.checkedRemEuclid(low_14, (0 as Swift.UInt128)), RydshiftMirror.Integer<Swift.UInt128>.checkedDivEuclid(high_14, one_9))
+                    let args_352: (Swift.UInt128, Swift.UInt128, Swift.Optional<Swift.UInt128>, Swift.Optional<Swift.UInt128>) = (try RydshiftMirror.Integer<Swift.UInt128>.remEuclid(high_14, (7 as Swift.UInt128), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt128>.divEuclid(low_14, (3 as Swift.UInt128), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt128>.checkedRemEuclid(low_14, (0 as Swift.UInt128)), RydshiftMirror.Integer<Swift.UInt128>.checkedDivEuclid(high_14, one_9))
                     let value_1153: Swift.UInt128 = args_352.0
                     let called_closure_546: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_546: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt128>.Display.fmt(value_1153, formatter_546)
@@ -3929,7 +3929,7 @@ extension crate {
                 }
                 do {
                     var value_1160: RydshiftMirror.Arguments
-                    let args_354: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt128>.ilog2(high_14, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt128>.ilog10(high_14, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt128>.checkedIlog2(low_14))
+                    let args_354: (Swift.UInt32, Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try RydshiftMirror.Integer<Swift.UInt128>.ilog2(high_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.UInt128>.ilog10(high_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32))), RydshiftMirror.Integer<Swift.UInt128>.checkedIlog2(low_14))
                     let value_1161: Swift.UInt32 = args_354.0
                     let called_closure_550: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_550: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1161, formatter_550)
@@ -3950,7 +3950,7 @@ extension crate {
                 }
                 do {
                     var value_1166: RydshiftMirror.Arguments
-                    let args_356: (Swift.Optional<Swift.UInt128>, Swift.UInt128, (Swift.UInt128, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt128>.checkedPow((2 as Swift.UInt128), try RydshiftMirror.Integer<Swift.UInt32>.sub((128 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt128>.wrappingPow((2 as Swift.UInt128), (128 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt128>.overflowingPow((3 as Swift.UInt128), (128 as Swift.UInt32)))
+                    let args_356: (Swift.Optional<Swift.UInt128>, Swift.UInt128, (Swift.UInt128, Swift.Bool)) = (RydshiftMirror.Integer<Swift.UInt128>.checkedPow((2 as Swift.UInt128), try RydshiftMirror.Integer<Swift.UInt32>.sub((128 as Swift.UInt32), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32)))), RydshiftMirror.Integer<Swift.UInt128>.wrappingPow((2 as Swift.UInt128), (128 as Swift.UInt32)), RydshiftMirror.Integer<Swift.UInt128>.overflowingPow((3 as Swift.UInt128), (128 as Swift.UInt32)))
                     let value_1167: Swift.Optional<Swift.UInt128> = args_356.0
                     let called_closure_553: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_553: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.UInt128>.Debug<RydshiftMirror.Integer<Swift.UInt128>.Debug>.fmt(value_1167, formatter_553)
@@ -4087,7 +4087,7 @@ extension crate {
             let minus_one: Swift.Int8 = (try crate.integer_boundaries.edges([(-1 as Swift.Int8), (0 as Swift.Int8)][...], RydshiftMirror.Integer<Swift.Int8>.Copy.self, RydshiftMirror.Integer<Swift.Int8>.Clone.self)).0
             do {
                 var value_1: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int8>.div(low, minus_one, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (136 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int8>.div(low, minus_one, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (136 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_2: Swift.Int8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int8>.Display.fmt(value_2, formatter)
@@ -4105,7 +4105,7 @@ extension crate {
             let minus_one: Swift.Int32 = (try crate.integer_boundaries.edges([(-1 as Swift.Int32), (0 as Swift.Int32)][...], RydshiftMirror.Integer<Swift.Int32>.Copy.self, RydshiftMirror.Integer<Swift.Int32>.Clone.self)).0
             do {
                 var value_1: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int32>.rem(low, minus_one, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (142 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.Int32>.rem(low, minus_one, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (142 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_2: Swift.Int32 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_2, formatter)
@@ -4122,7 +4122,7 @@ extension crate {
             let zero: Swift.UInt64 = value.0
             do {
                 var value_1: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt64>.ilog2(zero, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (147 as Swift.UInt32), column: (25 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt64>.ilog2(zero, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (147 as Swift.UInt32), column: (25 as Swift.UInt32))))
                 let value_2: Swift.UInt32 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
@@ -4140,7 +4140,7 @@ extension crate {
             let zero: Swift.UInt128 = value.1
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt128> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt128>.remEuclid(value_1, zero, at: RydshiftMirror.Location(file: "fixtures/src/integer_boundaries.rs", line: (152 as Swift.UInt32), column: (26 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt128> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt128>.remEuclid(value_1, zero, at: RydshiftMirror.Location(file: "tooling/fixtures/src/integer_boundaries.rs", line: (152 as Swift.UInt32), column: (26 as Swift.UInt32))))
                 let value_3: Swift.UInt128 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt128>.Display.fmt(value_3, formatter)

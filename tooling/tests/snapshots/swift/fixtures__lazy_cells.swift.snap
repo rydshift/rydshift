@@ -10,7 +10,7 @@ extension crate {
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the static\n")))
                 return RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             }
-            return RydshiftMirror.LazyCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(14629720482148429004), index: 185809 }", []), closure).function), kind: .lock)
+            return RydshiftMirror.LazyCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(10590504734859861292), index: 185809 }", []), closure).function), kind: .lock)
         })
 
         nonisolated(unsafe) public static var SET_ONCE: RydshiftMirror.OnceCell<RydshiftMirror.RustString> = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.OnceCell<RydshiftMirror.RustString> in
@@ -74,7 +74,7 @@ extension crate {
                 value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_8)
             }
-            let owned: RydshiftMirror.OnceCell<Swift.UInt32> = try RydshiftMirror.OnceCell<Swift.UInt32>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone>.clone(cell, at: RydshiftMirror.Location(file: "fixtures/src/lazy_cells.rs", line: (25 as Swift.UInt32), column: (26 as Swift.UInt32)))
+            let owned: RydshiftMirror.OnceCell<Swift.UInt32> = try RydshiftMirror.OnceCell<Swift.UInt32>.Clone<RydshiftMirror.Integer<Swift.UInt32>.Clone>.clone(cell, at: RydshiftMirror.Location(file: "tooling/fixtures/src/lazy_cells.rs", line: (25 as Swift.UInt32), column: (26 as Swift.UInt32)))
             do {
                 var value_12: RydshiftMirror.Arguments
                 let args_6: (Swift.Optional<Swift.UInt32>, RydshiftMirror.OnceCell<Swift.UInt32>) = (owned.take(), owned)
@@ -104,7 +104,7 @@ extension crate {
             }
             do {
                 var value_18: RydshiftMirror.Arguments
-                let args_10: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.OnceCell<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(try RydshiftMirror.OnceCellFromValue<Swift.Int32>.from((3 as Swift.Int32)), try RydshiftMirror.OnceCellFromValue<Swift.Int32>.from((3 as Swift.Int32)), at: RydshiftMirror.Location(file: "fixtures/src/lazy_cells.rs", line: (28 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                let args_10: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.OnceCell<Swift.Int32>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>>>.eq(try RydshiftMirror.OnceCellFromValue<Swift.Int32>.from((3 as Swift.Int32)), try RydshiftMirror.OnceCellFromValue<Swift.Int32>.from((3 as Swift.Int32)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/lazy_cells.rs", line: (28 as Swift.UInt32), column: (20 as Swift.UInt32))))
                 let value_19: Swift.Bool = args_10._0
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_19, formatter_9)
@@ -308,9 +308,9 @@ extension crate {
 
         public static func panic_case_lazy_cell_poisoned() throws(RydshiftMirror.Panic) -> () {
             let closure: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no value")), at: RydshiftMirror.Location(file: "fixtures/src/lazy_cells.rs", line: (67 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no value")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/lazy_cells.rs", line: (67 as Swift.UInt32), column: (48 as Swift.UInt32)))
             }
-            let lazy: RydshiftMirror.LazyCell<Swift.UInt32> = RydshiftMirror.LazyCell<Swift.UInt32>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(14629720482148429004), index: 186436 }", []), closure).function), kind: .cell)
+            let lazy: RydshiftMirror.LazyCell<Swift.UInt32> = RydshiftMirror.LazyCell<Swift.UInt32>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(10590504734859861292), index: 186436 }", []), closure).function), kind: .cell)
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return try lazy.force()
             }

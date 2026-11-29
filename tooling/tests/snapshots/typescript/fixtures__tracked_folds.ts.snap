@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, ref, deref, Never, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, ControlFlow, Ref, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/tracked_folds.rs", 66, 11);
-const panicSite1 = Location.at("fixtures/src/tracked_folds.rs", 70, 11);
-const panicSite2 = Location.at("fixtures/src/tracked_folds.rs", 78, 11);
-const panicSite3 = Location.at("fixtures/src/tracked_folds.rs", 26, 5);
-const panicSite4 = Location.at("fixtures/src/tracked_folds.rs", 35, 5);
-const panicSite5 = Location.at("fixtures/src/tracked_folds.rs", 54, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/tracked_folds.rs", 66, 11);
+const panicSite1 = Location.at("tooling/fixtures/src/tracked_folds.rs", 70, 11);
+const panicSite2 = Location.at("tooling/fixtures/src/tracked_folds.rs", 78, 11);
+const panicSite3 = Location.at("tooling/fixtures/src/tracked_folds.rs", 26, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/tracked_folds.rs", 35, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/tracked_folds.rs", 54, 5);
 export type Folds = {
 	0: Option<number>;
 };

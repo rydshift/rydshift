@@ -4,8 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures_browser.std-locations.ts";
 import { F64, Str, Fmt, Closure, format as mirrorFormat, Vec, unwinding, Option, Tuple, ref, Rc, RefCell, BorrowRefMut, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, Host, HostFunction, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/browser/src/callback_dictionaries.rs", 49, 14);
-const panicSite1 = Location.at("fixtures/browser/src/callback_dictionaries.rs", 57, 18);
+const panicSite0 = Location.at("tooling/fixtures/browser/src/callback_dictionaries.rs", 49, 14);
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite1 = Location.at("tooling/fixtures/browser/src/callback_dictionaries.rs", 57, 18);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 function dropGlue0(value: Rc<RefCell<string[]>>): void {
 	Rc.drop(value);
 }
@@ -188,7 +190,7 @@ export function observe(target: Host.EventTarget, seen: Rc<RefCell<string[]>>): 
 				}), (): Remade<{
 					"call"(arg0: Point, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([seen2]);
+					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue0], Location.stdAt(stdSite0)).clone([seen2]);
 					return make(made[0]);
 				});
 			};
@@ -260,7 +262,7 @@ export function format(target: Host.EventTarget, seen: Rc<RefCell<string[]>>): H
 													"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 												}["call"]) => {
 													format2 = value;
-												}).v("value", Location.std().library.fnMutCallMut, Location.std().library.fnMutCallMut));
+												}).v("value", Location.stdAt(stdSite1), Location.stdAt(stdSite1)));
 											} catch (thrown) {
 												unwound = true;
 												unwinding(thrown, () => {
@@ -322,7 +324,7 @@ export function format(target: Host.EventTarget, seen: Rc<RefCell<string[]>>): H
 				}), (): Remade<{
 					"call"(arg0: Handlers, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue3], Location.std().library.closureCloneCapture).clone([seen2]);
+					const made: [Rc<RefCell<string[]>>] = Tuple.Clone<[Rc<RefCell<string[]>>]>([Rc.Clone<RefCell<string[]>>()], [dropGlue3], Location.stdAt(stdSite0)).clone([seen2]);
 					return make(made[0]);
 				});
 			};

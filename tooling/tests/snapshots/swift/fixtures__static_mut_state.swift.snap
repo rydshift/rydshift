@@ -19,7 +19,7 @@ extension crate {
         })
 
         public static func count() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            crate.static_mut_state.COUNTER = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.static_mut_state.COUNTER, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/static_mut_state.rs", line: (21 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            crate.static_mut_state.COUNTER = try RydshiftMirror.Integer<Swift.UInt32>.add(crate.static_mut_state.COUNTER, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/static_mut_state.rs", line: (21 as Swift.UInt32), column: (9 as Swift.UInt32)))
             return crate.static_mut_state.COUNTER
         }
 
@@ -64,12 +64,12 @@ extension crate {
                 try RydshiftMirror.Io.print(value_8)
             }
             do {
-                let value_10 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), crate.static_mut_state.TOTALS.count, at: RydshiftMirror.Location(file: "fixtures/src/static_mut_state.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_10 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), crate.static_mut_state.TOTALS.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/static_mut_state.rs", line: (34 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 crate.static_mut_state.TOTALS[value_10] = (7 as Swift.UInt64)
             }
             do {
-                let value_11 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), crate.static_mut_state.TOTALS.count, at: RydshiftMirror.Location(file: "fixtures/src/static_mut_state.rs", line: (35 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                crate.static_mut_state.TOTALS[value_11] = try RydshiftMirror.Integer<Swift.UInt64>.add(crate.static_mut_state.TOTALS[value_11], (5 as Swift.UInt64), at: RydshiftMirror.Location(file: "fixtures/src/static_mut_state.rs", line: (35 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_11 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), crate.static_mut_state.TOTALS.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/static_mut_state.rs", line: (35 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                crate.static_mut_state.TOTALS[value_11] = try RydshiftMirror.Integer<Swift.UInt64>.add(crate.static_mut_state.TOTALS[value_11], (5 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/fixtures/src/static_mut_state.rs", line: (35 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
             var value_12: Swift.Array<Swift.UInt64>
             value_12 = crate.static_mut_state.TOTALS

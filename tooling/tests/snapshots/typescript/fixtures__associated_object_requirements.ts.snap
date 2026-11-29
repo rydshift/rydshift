@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, Str, RustString, Fmt, Dyn, print, Vec, some, unwinding, Option, Tuple, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/associated_object_requirements.rs", 78, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_object_requirements.rs", 78, 17);
 function dropGlue0<V>(value: [V, number], drop0?: (value: V) => void): void {
 	{
 		const dropped = value[0];

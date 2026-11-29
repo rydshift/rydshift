@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Never, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/test_macros.rs", 2, 5);
-const panicSite1 = Location.at("fixtures/src/test_macros.rs", 6, 5);
-const panicSite2 = Location.at("fixtures/src/test_macros.rs", 7, 5);
-const panicSite3 = Location.at("fixtures/src/test_macros.rs", 11, 23);
-const panicSite4 = Location.at("fixtures/src/test_macros.rs", 18, 9);
-const panicSite5 = Location.at("fixtures/src/test_macros.rs", 23, 5);
-const panicSite6 = Location.at("fixtures/src/test_macros.rs", 31, 5);
-const panicSite7 = Location.at("fixtures/src/test_macros.rs", 39, 5);
-const panicSite8 = Location.at("fixtures/src/test_macros.rs", 43, 24);
+const panicSite0 = Location.at("tooling/fixtures/src/test_macros.rs", 2, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/test_macros.rs", 6, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/test_macros.rs", 7, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/test_macros.rs", 11, 23);
+const panicSite4 = Location.at("tooling/fixtures/src/test_macros.rs", 18, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/test_macros.rs", 23, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/test_macros.rs", 31, 5);
+const panicSite7 = Location.at("tooling/fixtures/src/test_macros.rs", 39, 5);
+const panicSite8 = Location.at("tooling/fixtures/src/test_macros.rs", 43, 24);
 export function panicCasePanicMacro(): undefined {
 	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
 	return Never.unreachable();
@@ -36,7 +36,7 @@ export function testDbgMacros(value: number): number {
 		let v2!: Arguments;
 		const args: [number] = [tmp] satisfies [unknown];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
-		v2 = Fmt.compose(["[fixtures/src/test_macros.rs:11:18] value * 2 = ", "\n"], args2, [{
+		v2 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:11:18] value * 2 = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -62,7 +62,7 @@ export function testDbgMacros(value: number): number {
 		let v4!: Arguments;
 		const args3: [number] = [tmp2] satisfies [unknown];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
-		v4 = Fmt.compose(["[fixtures/src/test_macros.rs:12:5] result = ", "\n"], args4, [{
+		v4 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:12:5] result = ", "\n"], args4, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -88,7 +88,7 @@ export function testDbgMacros(value: number): number {
 		let v6!: Arguments;
 		const args5: [number] = [tmp3] satisfies [unknown];
 		const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
-		v6 = Fmt.compose(["[fixtures/src/test_macros.rs:12:5] value = ", "\n"], args6, [{
+		v6 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:12:5] value = ", "\n"], args6, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -142,7 +142,7 @@ export function main(): undefined {
 		let v2!: Arguments;
 		const args: [number] = [tmp] satisfies [unknown];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
-		v2 = Fmt.compose(["[fixtures/src/test_macros.rs:43:19] x * 2 = ", "\n"], args2, [{
+		v2 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:43:19] x * 2 = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
 			align: null,

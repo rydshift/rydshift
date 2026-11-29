@@ -4,9 +4,9 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Closure, print, panicArguments, unwinding, continued, continueUnwinding, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Remade } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/closure_tuple_clones.rs", 11, 13);
-const panicSite1 = Location.at("fixtures/src/closure_tuple_clones.rs", 14, 14);
-const panicSite2 = Location.at("fixtures/src/closure_tuple_clones.rs", 25, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/closure_tuple_clones.rs", 11, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/closure_tuple_clones.rs", 14, 14);
+const panicSite2 = Location.at("tooling/fixtures/src/closure_tuple_clones.rs", 25, 5);
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function dropGlue0(value: Loud): void {
 	drop(value);

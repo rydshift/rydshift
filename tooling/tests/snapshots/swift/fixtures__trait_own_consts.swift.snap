@@ -178,7 +178,7 @@ extension crate {
             }
 
             public static func value(_ this: crate.trait_own_consts.Increased) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                return try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, ConstBY.value().amount, at: RydshiftMirror.Location(file: "fixtures/src/trait_own_consts.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, ConstBY.value().amount, at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (26 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func padded<ConstN: RydshiftMirror.ConstValue>(_ this: crate.trait_own_consts.Increased, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> where ConstN.Value == Swift.UInt {
@@ -222,13 +222,13 @@ extension crate {
             }
 
             public static func scaled<ConstN: RydshiftMirror.ConstValue>(_ this: crate.trait_own_consts.Offset, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where ConstN.Value == Swift.UInt32 {
-                return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, ConstN.value(), at: RydshiftMirror.Location(file: "fixtures/src/trait_own_consts.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32))), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/trait_own_consts.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, ConstN.value(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32))), (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func padded<ConstN: RydshiftMirror.ConstValue>(_ this: crate.trait_own_consts.Offset, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> where ConstN.Value == Swift.UInt {
                 let `self`: crate.trait_own_consts.Offset = this
                 let value = { (index: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(`self`._0, RydshiftMirror.Integer<Swift.UInt32>.tryFrom(index).unwrapOr((4294967295 as Swift.UInt32)), at: RydshiftMirror.Location(file: "fixtures/src/trait_own_consts.rs", line: (57 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt32>.add(`self`._0, RydshiftMirror.Integer<Swift.UInt32>.tryFrom(index).unwrapOr((4294967295 as Swift.UInt32)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (57 as Swift.UInt32), column: (37 as Swift.UInt32)))
                 }
                 return try RydshiftMirror.Arrays<Swift.UInt32>.fromFn(ConstN.value(), value)
             }
@@ -552,12 +552,12 @@ extension crate {
 
 extension crate.trait_own_consts.Scaled {
     public static func scaled<ConstN: RydshiftMirror.ConstValue>(_ this: Value, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where ConstN.Value == Swift.UInt32 {
-        return try RydshiftMirror.Integer<Swift.UInt32>.mul(try Self.value(this), ConstN.value(), at: RydshiftMirror.Location(file: "fixtures/src/trait_own_consts.rs", line: (9 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        return try RydshiftMirror.Integer<Swift.UInt32>.mul(try Self.value(this), ConstN.value(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (9 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 }
 
 extension crate.trait_own_consts.Stepped {
     public static func _laid_stepped<ConstSTEP: RydshiftMirror.ConstValue, ConstTIMES: RydshiftMirror.ConstValue>(_ this: Value, _ STEP: ConstSTEP.Type, _ TIMES: ConstTIMES.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where ConstSTEP.Value == Swift.UInt32, ConstTIMES.Value == Swift.UInt32 {
-        return try RydshiftMirror.Integer<Swift.UInt32>.add(try Self.start(this), try RydshiftMirror.Integer<Swift.UInt32>.mul(ConstSTEP.value(), ConstTIMES.value(), at: RydshiftMirror.Location(file: "fixtures/src/trait_own_consts.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/trait_own_consts.rs", line: (78 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        return try RydshiftMirror.Integer<Swift.UInt32>.add(try Self.start(this), try RydshiftMirror.Integer<Swift.UInt32>.mul(ConstSTEP.value(), ConstTIMES.value(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (78 as Swift.UInt32), column: (24 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (78 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 }

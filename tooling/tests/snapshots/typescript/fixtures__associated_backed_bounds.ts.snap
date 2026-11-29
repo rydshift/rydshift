@@ -5,11 +5,11 @@ import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, RevIter } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite0 = Location.at("fixtures/src/associated_backed_bounds.rs", 22, 25);
-const panicSite1 = Location.at("fixtures/src/associated_backed_bounds.rs", 72, 33);
-const panicSite2 = Location.at("fixtures/src/associated_backed_bounds.rs", 75, 37);
-const panicSite3 = Location.at("fixtures/src/associated_backed_bounds.rs", 87, 33);
-const panicSite4 = Location.at("fixtures/src/associated_backed_bounds.rs", 122, 17);
+const panicSite0 = Location.at("tooling/fixtures/src/associated_backed_bounds.rs", 22, 25);
+const panicSite1 = Location.at("tooling/fixtures/src/associated_backed_bounds.rs", 72, 33);
+const panicSite2 = Location.at("tooling/fixtures/src/associated_backed_bounds.rs", 75, 37);
+const panicSite3 = Location.at("tooling/fixtures/src/associated_backed_bounds.rs", 87, 33);
+const panicSite4 = Location.at("tooling/fixtures/src/associated_backed_bounds.rs", 122, 17);
 function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		{

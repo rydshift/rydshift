@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Cmp, some, panicArguments, unwinding, Option, RefRecord, deref, Cell, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, OrderingType, SliceMut, ArrayIter, MapIter, ScanIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/cleanup_temporaries.rs", 160, 13);
-const panicSite1 = Location.at("fixtures/src/cleanup_temporaries.rs", 171, 13);
-const panicSite2 = Location.at("fixtures/src/cleanup_temporaries.rs", 178, 66);
-const panicSite3 = Location.at("fixtures/src/cleanup_temporaries.rs", 182, 66);
-const panicSite4 = Location.at("fixtures/src/cleanup_temporaries.rs", 188, 13);
-const panicSite5 = Location.at("fixtures/src/cleanup_temporaries.rs", 199, 13);
+const panicSite0 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 160, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 171, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 178, 66);
+const panicSite3 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 182, 66);
+const panicSite4 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 188, 13);
+const panicSite5 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 199, 13);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }

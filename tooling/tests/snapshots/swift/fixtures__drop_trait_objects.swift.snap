@@ -155,7 +155,7 @@ extension crate {
             public typealias Value = crate.drop_trait_objects.Square
 
             public static func area(_ this: crate.drop_trait_objects.Square) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, this._0, at: RydshiftMirror.Location(file: "fixtures/src/drop_trait_objects.rs", line: (14 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_trait_objects.rs", line: (14 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func name(_ this: crate.drop_trait_objects.Square) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
@@ -275,7 +275,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value: RydshiftMirror.Arguments
-                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt32>.add(try crate.drop_trait_objects.describe(try RydshiftMirror.Box<any crate.drop_trait_objects.Object_Shape>.Contents.asRef(first)), try crate.drop_trait_objects.describe(try RydshiftMirror.Box<any crate.drop_trait_objects.Object_Shape>.Contents.asRef(second)), at: RydshiftMirror.Location(file: "fixtures/src/drop_trait_objects.rs", line: (57 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try RydshiftMirror.Integer<Swift.UInt32>.add(try crate.drop_trait_objects.describe(try RydshiftMirror.Box<any crate.drop_trait_objects.Object_Shape>.Contents.asRef(first)), try crate.drop_trait_objects.describe(try RydshiftMirror.Box<any crate.drop_trait_objects.Object_Shape>.Contents.asRef(second)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_trait_objects.rs", line: (57 as Swift.UInt32), column: (20 as Swift.UInt32))))
                         let value_1: Swift.UInt32 = args._0
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
@@ -468,7 +468,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1308837551196376716, high: 4603709854295506364)
+                return RydshiftMirror.TypeId(low: 7646632285678054223, high: 18379474144088163872)
             }
         }
 
@@ -490,7 +490,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11919496547021939320, high: 5549231786879430603)
+                return RydshiftMirror.TypeId(low: 16588555729562402370, high: 7398704007061969071)
             }
         }
     }

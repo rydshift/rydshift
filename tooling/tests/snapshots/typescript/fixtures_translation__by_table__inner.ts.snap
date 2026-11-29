@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "../fixtures_translation.std-locations.ts";
 import { I32, Location } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/translation/src/by_table.rs", 11, 9);
+const panicSite0 = Location.at("tooling/fixtures/translation/src/by_table.rs", 11, 9);
 export function multiply(left: number, right: number): number {
-	return I32.Mul.mul(left, right, panicSite0);
+	return I32.mul(left, right, panicSite0);
 }

@@ -1,0 +1,79 @@
+---
+source: tooling/tests/generated.rs
+---
+import "@rydshift/mirror/held";
+import "./fixtures_browser.std-locations.ts";
+import { Str, Island, HashMap, RandomState, Browser } from "@rydshift/mirror";
+import type { WorkerScope, Location } from "@rydshift/mirror";
+import type { Job as Job2, Answer as Answer2 } from "./workers.ts";
+import "./fixtures_browser.registrations.ts";
+Browser.serveWorker((argument0_: WorkerScope<Job2, Answer2>): undefined => {
+	return;
+}, Island.of<Job2>({
+	encode: (writer, value) => {
+		if (value.tag === "Sum") {
+			Island.writeVariant(writer, 0);
+			Island.ownedVec(Island.u32).encode(writer, value[0]);
+		} else if (value.tag === "SumMap") {
+			Island.writeVariant(writer, 1);
+			Island.copiedHashMap(Island.string, Island.u8, Island.randomState, Str.Hash, {
+				...Str.PartialEq,
+				isEq: true
+			}, RandomState.BuildHasher, HashMap.WIDE).encode(writer, value[0]);
+		} else if (value.tag === "Echo") {
+			Island.writeVariant(writer, 2);
+			Island.string.encode(writer, value[0]);
+		} else {
+			Island.writeVariant(writer, 3);
+			Island.functionValue<{
+				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			}["call"]>().encode(writer, value[0]);
+			Island.u32.encode(writer, value[1]);
+		}
+	},
+	decode: (reader) => {
+		return Island.variant<Job2>(reader, [
+			(reader2) => {
+				return {
+					tag: "Sum",
+					0: Island.ownedVec(Island.u32).decode(reader2)
+				};
+			},
+			(reader3) => {
+				return {
+					tag: "SumMap",
+					0: Island.copiedHashMap(Island.string, Island.u8, Island.randomState, Str.Hash, {
+						...Str.PartialEq,
+						isEq: true
+					}, RandomState.BuildHasher, HashMap.WIDE).decode(reader3)
+				};
+			},
+			(reader4) => {
+				return {
+					tag: "Echo",
+					0: Island.string.decode(reader4)
+				};
+			},
+			(reader5) => {
+				return {
+					tag: "Apply",
+					0: Island.functionValue<{
+						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					}["call"]>().decode(reader5),
+					1: Island.u32.decode(reader5)
+				};
+			}
+		]);
+	}
+}), Island.of<Answer2>({
+	encode: (writer2, value2) => {
+		Island.u32.encode(writer2, value2.asked);
+		Island.string.encode(writer2, value2.text);
+	},
+	decode: (reader6) => {
+		return {
+			asked: Island.u32.decode(reader6),
+			text: Island.string.decode(reader6)
+		};
+	}
+}));

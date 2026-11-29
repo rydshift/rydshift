@@ -87,7 +87,7 @@ extension crate {
                                 return try adapted.call(argument)
                             }
                         }
-                        provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "fixtures/src/sum_wrapped.rs", line: (23 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                        provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/sum_wrapped.rs", line: (23 as Swift.UInt32), column: (20 as Swift.UInt32)))
                     } else {
                         live_iter = false
                         let operand: Swift.Optional<I> = .`some`(iter)
@@ -165,7 +165,7 @@ extension crate {
                                 return try adapted.call(argument)
                             }
                         }
-                        provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "fixtures/src/sum_wrapped.rs", line: (30 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                        provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/sum_wrapped.rs", line: (30 as Swift.UInt32), column: (20 as Swift.UInt32)))
                     } else {
                         live_iter = false
                         let operand: Swift.Optional<I> = .`some`(iter)
@@ -240,7 +240,7 @@ extension crate {
                                 return try adapted.call(argument)
                             }
                         }
-                        provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "fixtures/src/sum_wrapped.rs", line: (37 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                        provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/sum_wrapped.rs", line: (37 as Swift.UInt32), column: (20 as Swift.UInt32)))
                     } else {
                         live_iter = false
                         let operand: Swift.Optional<I> = .`some`(iter)
@@ -963,7 +963,7 @@ extension crate {
                 var live_name: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     var value: Swift.UInt8
-                    if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(name._0, RydshiftMirror.Str("y"), at: RydshiftMirror.Location(file: "fixtures/src/sum_wrapped.rs", line: (114 as Swift.UInt32), column: (29 as Swift.UInt32))) {
+                    if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(name._0, RydshiftMirror.Str("y"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/sum_wrapped.rs", line: (114 as Swift.UInt32), column: (29 as Swift.UInt32))) {
                         value = (250 as Swift.UInt8)
                     } else {
                         value = (10 as Swift.UInt8)

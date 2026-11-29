@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I32, I64, Isize, U8, U16, U64, Usize, IntegerCrossing, F64, Bool, Fmt, Formatter, print, Island, Vec, Cmp, some, err, panicLiteral, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Option, Result, Arguments, Argument, OrderingType, FmtError, DiscriminantObject, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/enum_discriminants.rs", 124, 28);
-const panicSite1 = Location.at("fixtures/src/enum_discriminants.rs", 124, 61);
+const panicSite0 = Location.at("tooling/fixtures/src/enum_discriminants.rs", 124, 28);
+const panicSite1 = Location.at("tooling/fixtures/src/enum_discriminants.rs", 124, 61);
 function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
 	return Discriminant.fromLayout(layout0, value);
 }

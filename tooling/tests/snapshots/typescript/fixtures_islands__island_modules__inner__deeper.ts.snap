@@ -3,7 +3,7 @@ source: tooling/tests/generated.rs
 ---
 import "../../fixtures_islands.std-locations.ts";
 import { U8, U32, Discriminant, Location } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/islands/src/island_modules.rs", 20, 13);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 20, 13);
 export function width(): number {
 	return U32.cast({
 		size: 2,
@@ -27,5 +27,5 @@ function hidden(): number {
 	}.align, "usize");
 }
 export function shown(): number {
-	return U32.Mul.mul(hidden(), 10, panicSite0);
+	return U32.mul(hidden(), 10, panicSite0);
 }

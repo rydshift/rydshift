@@ -196,13 +196,13 @@ extension crate {
                         this_1 = written
                     }
                     let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
-                    value.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/pinned_object_receivers.rs", line: (23 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    value.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pinned_object_receivers.rs", line: (23 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 return this_1.value._0
             }
 
             public static func peek(_ this: crate.pinned_object_receivers.Counter) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/pinned_object_receivers.rs", line: (28 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pinned_object_receivers.rs", line: (28 as Swift.UInt32), column: (9 as Swift.UInt32)))
             }
 
             public static func finish(_ this: RydshiftMirror.Box<crate.pinned_object_receivers.Counter>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
@@ -219,7 +219,7 @@ extension crate {
                         value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("finishing at "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                         try RydshiftMirror.Io.print(value)
                     }
-                    let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(this.value._0, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/pinned_object_receivers.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(this.value._0, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/pinned_object_receivers.rs", line: (33 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_this) {
                         live_this = false
                         try crate.pinned_object_receivers.Counter._drop(this.value)
@@ -364,7 +364,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1859773046779609644, high: 2241455867586627667)
+                return RydshiftMirror.TypeId(low: 3897884007289105720, high: 6590787745695365549)
             }
         }
     }

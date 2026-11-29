@@ -38,7 +38,7 @@ extension crate {
             }
 
             public static func eq(_ this: crate.cleanup_temporaries.Loud, _ other: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (7 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this._0, other._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (7 as Swift.UInt32), column: (19 as Swift.UInt32)))
             }
         }
 
@@ -1063,8 +1063,8 @@ extension crate {
             let called_closure_0: (crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> crate.cleanup_temporaries.Loud = { (value: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> crate.cleanup_temporaries.Loud in
                 var live_value: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(value._0, RydshiftMirror.Str("panic input"), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (159 as Swift.UInt32), column: (12 as Swift.UInt32))) {
-                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("array map")), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (160 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(value._0, RydshiftMirror.Str("panic input"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (159 as Swift.UInt32), column: (12 as Swift.UInt32))) {
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("array map")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (160 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     let result: crate.cleanup_temporaries.Loud = crate.cleanup_temporaries.Loud(RydshiftMirror.Str("mapped"))
                     if RydshiftMirror.Live.holds(live_value) {
@@ -1107,8 +1107,8 @@ extension crate {
                 var owned_capture_1: Swift.Bool = true
                 let value_1 = { (value: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> crate.cleanup_temporaries.Loud in
                     _ = capture_1
-                    if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(value._0, RydshiftMirror.Str("left"), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (170 as Swift.UInt32), column: (12 as Swift.UInt32))) {
-                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("choice key")), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (171 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(value._0, RydshiftMirror.Str("left"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (170 as Swift.UInt32), column: (12 as Swift.UInt32))) {
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("choice key")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (171 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     return crate.cleanup_temporaries.Loud(RydshiftMirror.Str("key"))
                 }
@@ -1155,7 +1155,7 @@ extension crate {
             let operand: Swift.Optional<crate.cleanup_temporaries.Loud> = .`some`(crate.cleanup_temporaries.Loud(RydshiftMirror.Str("left")))
             let operand_1: Swift.Optional<crate.cleanup_temporaries.Loud> = .`some`(crate.cleanup_temporaries.Loud(RydshiftMirror.Str("right")))
             let called_closure_0: (crate.cleanup_temporaries.Loud, crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (ignored: crate.cleanup_temporaries.Loud, ignored_1: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max comparison")), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (178 as Swift.UInt32), column: (66 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max comparison")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (178 as Swift.UInt32), column: (66 as Swift.UInt32)))
             }
             let called_closure_1: (crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> () in
                 try crate.cleanup_temporaries.Loud._drop(dropped)
@@ -1169,7 +1169,7 @@ extension crate {
             let operand: Swift.Optional<crate.cleanup_temporaries.Loud> = .`some`(crate.cleanup_temporaries.Loud(RydshiftMirror.Str("left")))
             let operand_1: Swift.Optional<crate.cleanup_temporaries.Loud> = .`some`(crate.cleanup_temporaries.Loud(RydshiftMirror.Str("right")))
             let called_closure_0: (crate.cleanup_temporaries.Loud, crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (ignored: crate.cleanup_temporaries.Loud, ignored_1: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("min comparison")), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (182 as Swift.UInt32), column: (66 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("min comparison")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (182 as Swift.UInt32), column: (66 as Swift.UInt32)))
             }
             let called_closure_1: (crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> () in
                 try crate.cleanup_temporaries.Loud._drop(dropped)
@@ -1183,8 +1183,8 @@ extension crate {
             let operand: Swift.Optional<crate.cleanup_temporaries.Loud> = .`some`(crate.cleanup_temporaries.Loud(RydshiftMirror.Str("left")))
             let operand_1: Swift.Optional<crate.cleanup_temporaries.Loud> = .`some`(crate.cleanup_temporaries.Loud(RydshiftMirror.Str("right")))
             let called_closure_0: (crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> crate.cleanup_temporaries.Loud = { (value: crate.cleanup_temporaries.Loud) throws(RydshiftMirror.Panic) -> crate.cleanup_temporaries.Loud in
-                if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(value._0, RydshiftMirror.Str("left"), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (187 as Swift.UInt32), column: (12 as Swift.UInt32))) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max key")), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (188 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                if try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(value._0, RydshiftMirror.Str("left"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (187 as Swift.UInt32), column: (12 as Swift.UInt32))) {
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max key")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (188 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return crate.cleanup_temporaries.Loud(RydshiftMirror.Str("key"))
             }
@@ -1222,7 +1222,7 @@ extension crate {
                     let value_1 = { (value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         _ = capture_1
                         if value == (1 as Swift.UInt8) {
-                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("iterator closure")), at: RydshiftMirror.Location(file: "fixtures/src/cleanup_temporaries.rs", line: (199 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("iterator closure")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/cleanup_temporaries.rs", line: (199 as Swift.UInt32), column: (13 as Swift.UInt32)))
                         }
                         return false
                     }

@@ -4,16 +4,16 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Usize, IntegerCrossing, RustString, Fmt, print, unwinding, ref, deref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/callable_bound_steps.rs", 8, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 8, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite1 = Location.at("fixtures/src/callable_bound_steps.rs", 8, 18);
-const panicSite2 = Location.at("fixtures/src/callable_bound_steps.rs", 12, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 8, 18);
+const panicSite2 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 12, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite3 = Location.at("fixtures/src/callable_bound_steps.rs", 18, 5);
-const panicSite4 = Location.at("fixtures/src/callable_bound_steps.rs", 26, 5);
-const panicSite5 = Location.at("fixtures/src/callable_bound_steps.rs", 31, 30);
-const panicSite6 = Location.at("fixtures/src/callable_bound_steps.rs", 32, 35);
-const panicSite7 = Location.at("fixtures/src/callable_bound_steps.rs", 37, 13);
+const panicSite3 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 18, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 26, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 31, 30);
+const panicSite6 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 32, 35);
+const panicSite7 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 37, 13);
 function callMut<G extends {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]>(function_: G, drop0?: (value: G) => void): number {

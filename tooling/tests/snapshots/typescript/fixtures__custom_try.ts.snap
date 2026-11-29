@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Fmt, print, ok, err, Tries, panicLiteral, unwinding, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, TryRecord, FromResidualRecord, ResidualRecord } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/custom_try.rs", 34, 26);
-const panicSite1 = Location.at("fixtures/src/custom_try.rs", 46, 27);
+const panicSite0 = Location.at("tooling/fixtures/src/custom_try.rs", 34, 26);
+const panicSite1 = Location.at("tooling/fixtures/src/custom_try.rs", 46, 27);
 function dropGlue1<T>(value: Result<T, number>, drop0?: (value: T) => void): void {
 	if (value.ok) {
 		{

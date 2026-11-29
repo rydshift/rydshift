@@ -6,7 +6,7 @@ import RydshiftMirror
 extension crate {
     public enum assignment_order {
         public static func step(_ log: RydshiftMirror.Cell<Swift.UInt32>, _ name: RydshiftMirror.Str, _ value: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
-            log.set(try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(log.get(), (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/assignment_order.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32))), Swift.UInt32(truncatingIfNeeded: value), at: RydshiftMirror.Location(file: "fixtures/src/assignment_order.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32))))
+            log.set(try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(log.get(), (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_order.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32))), Swift.UInt32(truncatingIfNeeded: value), at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_order.rs", line: (7 as Swift.UInt32), column: (13 as Swift.UInt32))))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(name)
@@ -27,7 +27,7 @@ extension crate {
             var cells: Swift.Array<Swift.UInt> = Swift.Array<Swift.UInt>(repeating: value, count: (4 as Swift.Int))
             do {
                 let value_1: Swift.UInt = try crate.assignment_order.step(log, RydshiftMirror.Str("value"), (2 as Swift.UInt))
-                let value_2 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("place"), (1 as Swift.UInt)), cells.count, at: RydshiftMirror.Location(file: "fixtures/src/assignment_order.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_2 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("place"), (1 as Swift.UInt)), cells.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_order.rs", line: (15 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 cells[value_2] = value_1
             }
             do {
@@ -48,8 +48,8 @@ extension crate {
             }
             do {
                 let value_7 = try crate.assignment_order.step(log, RydshiftMirror.Str("compound value"), (4 as Swift.UInt))
-                let value_8 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("compound place"), (3 as Swift.UInt)), cells.count, at: RydshiftMirror.Location(file: "fixtures/src/assignment_order.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
-                cells[value_8] = try RydshiftMirror.Integer<Swift.UInt>.add(cells[value_8], value_7, at: RydshiftMirror.Location(file: "fixtures/src/assignment_order.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let value_8 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("compound place"), (3 as Swift.UInt)), cells.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_order.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                cells[value_8] = try RydshiftMirror.Integer<Swift.UInt>.add(cells[value_8], value_7, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_order.rs", line: (17 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
                 var value_9: RydshiftMirror.Arguments
@@ -71,9 +71,9 @@ extension crate {
             do {
                 let value_13: Swift.UInt = try crate.assignment_order.step(log, RydshiftMirror.Str("cell"), (9 as Swift.UInt))
                 let value_14 = grid
-                let value_15 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("row"), (1 as Swift.UInt)), value_14.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/assignment_order.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_15 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("row"), (1 as Swift.UInt)), value_14.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_order.rs", line: (20 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 let value_16 = value_14.elements[value_15]
-                let value_17 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("column"), (0 as Swift.UInt)), value_16.elements.count, at: RydshiftMirror.Location(file: "fixtures/src/assignment_order.rs", line: (20 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                let value_17 = try RydshiftMirror.Bounds.checked(try crate.assignment_order.step(log, RydshiftMirror.Str("column"), (0 as Swift.UInt)), value_16.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/assignment_order.rs", line: (20 as Swift.UInt32), column: (31 as Swift.UInt32)))
                 let called_closure_4: () -> Swift.UInt = { () -> Swift.UInt in
                     return value_16.elements[value_17]
                 }

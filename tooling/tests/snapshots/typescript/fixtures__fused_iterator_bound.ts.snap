@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, IntegerCrossing, Fmt, print, Island, Vec, unwinding, Option, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/fused_iterator_bound.rs", 9, 14);
+const panicSite0 = Location.at("tooling/fixtures/src/fused_iterator_bound.rs", 9, 14);
 function total<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
@@ -256,11 +256,11 @@ export function main(): undefined {
 		});
 	}
 }, {
-	size: 24,
+	size: 16,
 	align: 8,
 	copy: false,
 	freeze: true,
-	name: "core::array::iter::IntoIter<u8, 3>",
+	name: "core::array::iter::IntoIter<u8, 0>",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
@@ -307,11 +307,11 @@ export function main(): undefined {
 		});
 	}
 }, {
-	size: 16,
+	size: 24,
 	align: 8,
 	copy: false,
 	freeze: true,
-	name: "core::array::iter::IntoIter<u8, 0>",
+	name: "core::array::iter::IntoIter<u8, 3>",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });

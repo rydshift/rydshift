@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, FmtError, SortLayout, ArrayIter, TextIter, FuseIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/projected_fields.rs", 23, 32);
-const panicSite1 = Location.at("fixtures/src/projected_fields.rs", 24, 34);
-const panicSite2 = Location.at("fixtures/src/projected_fields.rs", 81, 31);
-const panicSite3 = Location.at("fixtures/src/projected_fields.rs", 82, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/projected_fields.rs", 23, 32);
+const panicSite1 = Location.at("tooling/fixtures/src/projected_fields.rs", 24, 34);
+const panicSite2 = Location.at("tooling/fixtures/src/projected_fields.rs", 81, 31);
+const panicSite3 = Location.at("tooling/fixtures/src/projected_fields.rs", 82, 9);
 function dropGlue0<
 	I,
 	Associated0

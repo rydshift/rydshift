@@ -46,7 +46,7 @@ extension crate {
             var operand_1: Swift.Optional<Swift.Optional<crate.drop_temporary_parts.Noisy>> = .`some`(Swift.Optional<crate.drop_temporary_parts.Noisy>.`some`(crate.drop_temporary_parts.Noisy(value)))
             var value_1: crate.drop_temporary_parts.Noisy
             do throws(RydshiftMirror.Panic) {
-                value_1 = crate.drop_temporary_parts.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/drop_temporary_parts.rs", line: (19 as Swift.UInt32), column: (32 as Swift.UInt32))))
+                value_1 = crate.drop_temporary_parts.Noisy(try RydshiftMirror.Integer<Swift.UInt8>.add(value, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_temporary_parts.rs", line: (19 as Swift.UInt32), column: (32 as Swift.UInt32))))
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped) = operand_1 {
@@ -520,7 +520,7 @@ extension crate {
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("panicking with "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value_1)
                 }
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic after temporary pattern")), at: RydshiftMirror.Location(file: "fixtures/src/drop_temporary_parts.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("panic after temporary pattern")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_temporary_parts.rs", line: (44 as Swift.UInt32), column: (5 as Swift.UInt32)))
             } catch let panic_1 {
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try crate.drop_temporary_parts.Noisy._drop(left)

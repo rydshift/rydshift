@@ -4,19 +4,19 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Char, Fmt, print, Island, Vec, Mem, unwinding, Option, Result, Tuple, ParseIntError, ParseFloatError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/numerics.rs", 2, 6);
-const panicSite1 = Location.at("fixtures/src/numerics.rs", 2, 20);
-const panicSite2 = Location.at("fixtures/src/numerics.rs", 2, 39);
-const panicSite3 = Location.at("fixtures/src/numerics.rs", 11, 20);
-const panicSite4 = Location.at("fixtures/src/numerics.rs", 15, 20);
-const panicSite5 = Location.at("fixtures/src/numerics.rs", 65, 30);
-const panicSite6 = Location.at("fixtures/src/numerics.rs", 66, 31);
-const panicSite7 = Location.at("fixtures/src/numerics.rs", 67, 31);
-const panicSite8 = Location.at("fixtures/src/numerics.rs", 68, 48);
-const panicSite9 = Location.at("fixtures/src/numerics.rs", 69, 48);
-const panicSite10 = Location.at("fixtures/src/numerics.rs", 173, 37);
-const panicSite11 = Location.at("fixtures/src/numerics.rs", 174, 35);
-const panicSite12 = Location.at("fixtures/src/numerics.rs", 175, 35);
+const panicSite0 = Location.at("tooling/fixtures/src/numerics.rs", 2, 6);
+const panicSite1 = Location.at("tooling/fixtures/src/numerics.rs", 2, 20);
+const panicSite2 = Location.at("tooling/fixtures/src/numerics.rs", 2, 39);
+const panicSite3 = Location.at("tooling/fixtures/src/numerics.rs", 11, 20);
+const panicSite4 = Location.at("tooling/fixtures/src/numerics.rs", 15, 20);
+const panicSite5 = Location.at("tooling/fixtures/src/numerics.rs", 65, 30);
+const panicSite6 = Location.at("tooling/fixtures/src/numerics.rs", 66, 31);
+const panicSite7 = Location.at("tooling/fixtures/src/numerics.rs", 67, 31);
+const panicSite8 = Location.at("tooling/fixtures/src/numerics.rs", 68, 48);
+const panicSite9 = Location.at("tooling/fixtures/src/numerics.rs", 69, 48);
+const panicSite10 = Location.at("tooling/fixtures/src/numerics.rs", 173, 37);
+const panicSite11 = Location.at("tooling/fixtures/src/numerics.rs", 174, 35);
+const panicSite12 = Location.at("tooling/fixtures/src/numerics.rs", 175, 35);
 export function arithmetic(left: number, right: number): [number, number, number] {
 	return [
 		I32.div(left, right, panicSite0),

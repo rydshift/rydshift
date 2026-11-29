@@ -244,8 +244,8 @@ extension crate {
             }
             let owned: RydshiftMirror.RustString = try RydshiftMirror.RustString.withCapacity((1 as Swift.UInt))
             try owned.push(crab)
-            try owned.insert((0 as Swift.UInt), ("\u{e9}" as Swift.Unicode.Scalar), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (54 as Swift.UInt32), column: (11 as Swift.UInt32)))
-            try owned.insertStr((2 as Swift.UInt), RydshiftMirror.Str("-+"), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (55 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            try owned.insert((0 as Swift.UInt), ("\u{e9}" as Swift.Unicode.Scalar), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_boundaries.rs", line: (54 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            try owned.insertStr((2 as Swift.UInt), RydshiftMirror.Str("-+"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_boundaries.rs", line: (55 as Swift.UInt32), column: (11 as Swift.UInt32)))
             do {
                 var value_58: RydshiftMirror.Arguments
                 let args_28: (Swift.UInt, Swift.Optional<Swift.Unicode.Scalar>, RydshiftMirror.RustString) = (owned.len, owned.pop(), owned)
@@ -267,10 +267,10 @@ extension crate {
                 value_58 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
                 try RydshiftMirror.Io.print(value_58)
             }
-            try owned.truncate((2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (57 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            try owned.truncate((2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_boundaries.rs", line: (57 as Swift.UInt32), column: (11 as Swift.UInt32)))
             do {
                 var value_64: RydshiftMirror.Arguments
-                let args_30: (Swift.Unicode.Scalar, RydshiftMirror.RustString) = (try owned.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (58 as Swift.UInt32), column: (38 as Swift.UInt32))), owned)
+                let args_30: (Swift.Unicode.Scalar, RydshiftMirror.RustString) = (try owned.remove((0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_boundaries.rs", line: (58 as Swift.UInt32), column: (38 as Swift.UInt32))), owned)
                 let value_65: RydshiftMirror.RustString = args_30.1
                 let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_30: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Debug.fmt(value_65, formatter_30)
@@ -370,7 +370,7 @@ extension crate {
             }
             do {
                 var value_85: RydshiftMirror.Arguments
-                let args_44: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(RydshiftMirror.Str("e\u{301}"), RydshiftMirror.Str("\u{e9}"), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (82 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                let args_44: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(RydshiftMirror.Str("e\u{301}"), RydshiftMirror.Str("\u{e9}"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_boundaries.rs", line: (82 as Swift.UInt32), column: (22 as Swift.UInt32))))
                 let value_86: Swift.Bool = args_44._0
                 let called_closure_40: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_40: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Debug.fmt(value_86, formatter_40)
@@ -408,10 +408,10 @@ extension crate {
 
         public static func panic_case_slice_inside_a_wide_character() throws(RydshiftMirror.Panic) -> () {
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("a\u{1f980}"))
-            let end: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.sub(text.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (91 as Swift.UInt32), column: (15 as Swift.UInt32)))
+            let end: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.sub(text.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_boundaries.rs", line: (91 as Swift.UInt32), column: (15 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.str.range((1 as Swift.UInt), end, at: RydshiftMirror.Location(file: "fixtures/src/text_boundaries.rs", line: (92 as Swift.UInt32), column: (25 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.str.range((1 as Swift.UInt), end, at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_boundaries.rs", line: (92 as Swift.UInt32), column: (25 as Swift.UInt32))))
                 let value_1: RydshiftMirror.Str = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_1, formatter)

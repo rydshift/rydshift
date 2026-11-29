@@ -4,23 +4,23 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Poll, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_async.rs", 30, 13);
-const panicSite1 = Location.at("fixtures/src/program_async.rs", 61, 17);
-const panicSite2 = Location.at("fixtures/src/program_async.rs", 62, 5);
-const panicSite3 = Location.at("fixtures/src/program_async.rs", 66, 32);
-const panicSite4 = Location.at("fixtures/src/program_async.rs", 67, 17);
-const panicSite5 = Location.at("fixtures/src/program_async.rs", 68, 26);
-const panicSite6 = Location.at("fixtures/src/program_async.rs", 68, 37);
-const panicSite7 = Location.at("fixtures/src/program_async.rs", 77, 21);
-const panicSite8 = Location.at("fixtures/src/program_async.rs", 78, 23);
-const panicSite9 = Location.at("fixtures/src/program_async.rs", 90, 26);
-const panicSite10 = Location.at("fixtures/src/program_async.rs", 92, 44);
-const panicSite11 = Location.at("fixtures/src/program_async.rs", 97, 34);
-const panicSite12 = Location.at("fixtures/src/program_async.rs", 100, 9);
-const panicSite13 = Location.at("fixtures/src/program_async.rs", 116, 25);
-const panicSite14 = Location.at("fixtures/src/program_async.rs", 121, 25);
+const panicSite0 = Location.at("tooling/fixtures/src/program_async.rs", 30, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/program_async.rs", 61, 17);
+const panicSite2 = Location.at("tooling/fixtures/src/program_async.rs", 62, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/program_async.rs", 66, 32);
+const panicSite4 = Location.at("tooling/fixtures/src/program_async.rs", 67, 17);
+const panicSite5 = Location.at("tooling/fixtures/src/program_async.rs", 68, 26);
+const panicSite6 = Location.at("tooling/fixtures/src/program_async.rs", 68, 37);
+const panicSite7 = Location.at("tooling/fixtures/src/program_async.rs", 77, 21);
+const panicSite8 = Location.at("tooling/fixtures/src/program_async.rs", 78, 23);
+const panicSite9 = Location.at("tooling/fixtures/src/program_async.rs", 90, 26);
+const panicSite10 = Location.at("tooling/fixtures/src/program_async.rs", 92, 44);
+const panicSite11 = Location.at("tooling/fixtures/src/program_async.rs", 97, 34);
+const panicSite12 = Location.at("tooling/fixtures/src/program_async.rs", 100, 9);
+const panicSite13 = Location.at("tooling/fixtures/src/program_async.rs", 116, 25);
+const panicSite14 = Location.at("tooling/fixtures/src/program_async.rs", 121, 25);
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
-const panicSite15 = Location.at("fixtures/src/program_async.rs", 136, 5);
+const panicSite15 = Location.at("tooling/fixtures/src/program_async.rs", 136, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {

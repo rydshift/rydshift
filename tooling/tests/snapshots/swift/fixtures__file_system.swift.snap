@@ -22,15 +22,15 @@ extension crate {
             let called_closure_1: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.createDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (14 as Swift.UInt32), column: (31 as Swift.UInt32)))
+            try RydshiftMirror.Fs.createDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (14 as Swift.UInt32), column: (31 as Swift.UInt32)))
             let called_closure_2: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            return try RydshiftMirror.Fs.canonicalize(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (15 as Swift.UInt32), column: (29 as Swift.UInt32)))
+            return try RydshiftMirror.Fs.canonicalize(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (15 as Swift.UInt32), column: (29 as Swift.UInt32)))
         }
 
         public static func shown(_ base: RydshiftMirror.Vec<Swift.UInt8>, _ path: RydshiftMirror.Vec<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-            return try RydshiftMirror.RustString.displayed(try RydshiftMirror.Paths.stripPrefix(path, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.StripPrefixError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (20 as Swift.UInt32), column: (29 as Swift.UInt32))), RydshiftMirror.OsStrs.Display.self)
+            return try RydshiftMirror.RustString.displayed(try RydshiftMirror.Paths.stripPrefix(path, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.StripPrefixError.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (20 as Swift.UInt32), column: (29 as Swift.UInt32))), RydshiftMirror.OsStrs.Display.self)
         }
 
         public static func files(_ base: RydshiftMirror.Vec<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
@@ -38,13 +38,13 @@ extension crate {
             let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try (try RydshiftMirror.Fs.write(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), try RydshiftMirror.Str.AsBytes.asRef(RydshiftMirror.Str("hello\nworld\n")))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (25 as Swift.UInt32), column: (40 as Swift.UInt32)))
+            try (try RydshiftMirror.Fs.write(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), try RydshiftMirror.Str.AsBytes.asRef(RydshiftMirror.Str("hello\nworld\n")))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (25 as Swift.UInt32), column: (40 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let called_closure_1: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let temporary: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (26 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                let temporary: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (26 as Swift.UInt32), column: (48 as Swift.UInt32)))
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                 let value_1: RydshiftMirror.RustString = args._0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -57,7 +57,7 @@ extension crate {
             let called_closure_3: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            let bytes: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.Fs.read(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_3, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (27 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            let bytes: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.Fs.read(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (27 as Swift.UInt32), column: (33 as Swift.UInt32)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args_2: (Swift.UInt, Swift.UInt) = (bytes.len, bytes.capacity)
@@ -81,7 +81,7 @@ extension crate {
                     let called_closure_6: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary_1 = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_6, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (30 as Swift.UInt32), column: (23 as Swift.UInt32))))
+                    temporary_1 = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (30 as Swift.UInt32), column: (23 as Swift.UInt32))))
                     let called_closure_7: () -> RydshiftMirror.FsFile = { () -> RydshiftMirror.FsFile in
                         return temporary_1!
                     }
@@ -91,7 +91,7 @@ extension crate {
                     let called_closure_9: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    _ = try (try RydshiftMirror.FsFile.IoRead.readToEnd(RydshiftMirror.MutRef(get: called_closure_7, set: called_closure_8), read)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_9, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (30 as Swift.UInt32), column: (55 as Swift.UInt32)))
+                    _ = try (try RydshiftMirror.FsFile.IoRead.readToEnd(RydshiftMirror.MutRef(get: called_closure_7, set: called_closure_8), read)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_9, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (30 as Swift.UInt32), column: (55 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = temporary_1 {
@@ -133,7 +133,7 @@ extension crate {
             let called_closure_15: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            var appended: RydshiftMirror.FsFile = try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsAppend(RydshiftMirror.MutRef(get: called_closure_13, set: called_closure_14), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_15, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (33 as Swift.UInt32), column: (68 as Swift.UInt32)))
+            var appended: RydshiftMirror.FsFile = try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsAppend(RydshiftMirror.MutRef(get: called_closure_13, set: called_closure_14), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_15, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (33 as Swift.UInt32), column: (68 as Swift.UInt32)))
             var live_appended: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_16: () -> RydshiftMirror.FsFile = { () -> RydshiftMirror.FsFile in
@@ -145,7 +145,7 @@ extension crate {
                 let called_closure_18: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                try (try RydshiftMirror.FsFile.IoWrite.writeFmt(RydshiftMirror.MutRef(get: called_closure_16, set: called_closure_17), RydshiftMirror.Arguments(text: RydshiftMirror.Str("more 3\n")))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_18, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (34 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                try (try RydshiftMirror.FsFile.IoWrite.writeFmt(RydshiftMirror.MutRef(get: called_closure_16, set: called_closure_17), RydshiftMirror.Arguments(text: RydshiftMirror.Str("more 3\n")))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_18, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (34 as Swift.UInt32), column: (38 as Swift.UInt32)))
                 do {
                     live_appended = false
                     let value_10: RydshiftMirror.FsFile = appended
@@ -156,7 +156,7 @@ extension crate {
                     let called_closure_19: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    let temporary_2: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_19, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (36 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                    let temporary_2: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_19, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (36 as Swift.UInt32), column: (48 as Swift.UInt32)))
                     let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
                     let value_12: RydshiftMirror.RustString = args_6._0
                     let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -169,7 +169,7 @@ extension crate {
                 let called_closure_21: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                var file: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_21, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (38 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                var file: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_21, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (38 as Swift.UInt32), column: (38 as Swift.UInt32)))
                 var live_file: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -220,7 +220,7 @@ extension crate {
                     let called_closure_28: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    _ = try (try RydshiftMirror.FsFile.IoRead.readToString(RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27), rest)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_28, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (41 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                    _ = try (try RydshiftMirror.FsFile.IoRead.readToString(RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27), rest)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_28, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (41 as Swift.UInt32), column: (36 as Swift.UInt32)))
                     do {
                         var temporary_4: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt64, RydshiftMirror.IoError>> = nil
                         do throws(RydshiftMirror.Panic) {
@@ -396,7 +396,7 @@ extension crate {
                     let called_closure_50: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    try (try RydshiftMirror.FsFile.IoRead.readExact(RydshiftMirror.MutRef(get: called_closure_46, set: called_closure_47), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_48, set: called_closure_49)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_50, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (50 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                    try (try RydshiftMirror.FsFile.IoRead.readExact(RydshiftMirror.MutRef(get: called_closure_46, set: called_closure_47), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_48, set: called_closure_49)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_50, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (50 as Swift.UInt32), column: (31 as Swift.UInt32)))
                     do {
                         var value_27: RydshiftMirror.Arguments
                         let called_closure_51: () -> RydshiftMirror.FsFile = { () -> RydshiftMirror.FsFile in
@@ -458,19 +458,19 @@ extension crate {
                     let called_closure_60: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    let file_1: RydshiftMirror.FsFile = try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsWrite(RydshiftMirror.Fs.openOptionsRead(RydshiftMirror.MutRef(get: called_closure_58, set: called_closure_59), true), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_60, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (60 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    let file_1: RydshiftMirror.FsFile = try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsWrite(RydshiftMirror.Fs.openOptionsRead(RydshiftMirror.MutRef(get: called_closure_58, set: called_closure_59), true), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_60, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (60 as Swift.UInt32), column: (10 as Swift.UInt32)))
                     var live_file_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let called_closure_61: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
                         }
-                        try RydshiftMirror.Fs.fileSetLen(file_1, (5 as Swift.UInt64)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_61, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (61 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                        try RydshiftMirror.Fs.fileSetLen(file_1, (5 as Swift.UInt64)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_61, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (61 as Swift.UInt32), column: (21 as Swift.UInt32)))
                         do {
                             var value_33: RydshiftMirror.Arguments
                             let called_closure_62: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                 try dropped.drop()
                             }
-                            let temporary_8: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_62, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (62 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                            let temporary_8: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_62, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (62 as Swift.UInt32), column: (48 as Swift.UInt32)))
                             let args_18: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_8)
                             let value_34: RydshiftMirror.RustString = args_18._0
                             let called_closure_63: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -483,13 +483,13 @@ extension crate {
                         let called_closure_64: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
                         }
-                        try RydshiftMirror.Fs.fileSetLen(file_1, (7 as Swift.UInt64)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_64, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (63 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                        try RydshiftMirror.Fs.fileSetLen(file_1, (7 as Swift.UInt64)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_64, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (63 as Swift.UInt32), column: (21 as Swift.UInt32)))
                         do {
                             var value_35: RydshiftMirror.Arguments
                             let called_closure_65: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                 try dropped.drop()
                             }
-                            let temporary_9: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.Fs.read(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_65, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (64 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                            let temporary_9: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.Fs.read(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_65, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (64 as Swift.UInt32), column: (38 as Swift.UInt32)))
                             let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary_9)
                             let value_36: RydshiftMirror.Vec<Swift.UInt8> = args_20._0
                             let called_closure_66: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -502,21 +502,21 @@ extension crate {
                         let called_closure_67: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
                         }
-                        try RydshiftMirror.Fs.fileSyncAll(file_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_67, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (65 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                        try RydshiftMirror.Fs.fileSyncAll(file_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_67, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (65 as Swift.UInt32), column: (21 as Swift.UInt32)))
                         let called_closure_68: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
                         }
-                        try RydshiftMirror.Fs.fileSyncData(file_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_68, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (66 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                        try RydshiftMirror.Fs.fileSyncData(file_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_68, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (66 as Swift.UInt32), column: (22 as Swift.UInt32)))
                         let called_closure_69: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
                         }
-                        var first: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_69, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (67 as Swift.UInt32), column: (39 as Swift.UInt32)))
+                        var first: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_69, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (67 as Swift.UInt32), column: (39 as Swift.UInt32)))
                         var live_first: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             let called_closure_70: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                 try dropped.drop()
                             }
-                            var second: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileTryClone(first).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_70, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (68 as Swift.UInt32), column: (40 as Swift.UInt32)))
+                            var second: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileTryClone(first).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_70, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (68 as Swift.UInt32), column: (40 as Swift.UInt32)))
                             var live_second: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let called_closure_71: () -> RydshiftMirror.FsFile = { () -> RydshiftMirror.FsFile in
@@ -534,7 +534,7 @@ extension crate {
                                 let called_closure_75: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try (try RydshiftMirror.FsFile.IoRead.readExact(RydshiftMirror.MutRef(get: called_closure_71, set: called_closure_72), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_73, set: called_closure_74)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_75, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (69 as Swift.UInt32), column: (32 as Swift.UInt32)))
+                                try (try RydshiftMirror.FsFile.IoRead.readExact(RydshiftMirror.MutRef(get: called_closure_71, set: called_closure_72), RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: called_closure_73, set: called_closure_74)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_75, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (69 as Swift.UInt32), column: (32 as Swift.UInt32)))
                                 do {
                                     var temporary_10: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt64, RydshiftMirror.IoError>> = nil
                                     do throws(RydshiftMirror.Panic) {
@@ -587,7 +587,7 @@ extension crate {
                                 let called_closure_83: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                _ = try (try RydshiftMirror.FsFile.Seek.seek(RydshiftMirror.MutRef(get: called_closure_81, set: called_closure_82), RydshiftMirror.SeekFrom.Start((1 as Swift.UInt64)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_83, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (71 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                                _ = try (try RydshiftMirror.FsFile.Seek.seek(RydshiftMirror.MutRef(get: called_closure_81, set: called_closure_82), RydshiftMirror.SeekFrom.Start((1 as Swift.UInt64)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_83, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (71 as Swift.UInt32), column: (37 as Swift.UInt32)))
                                 do {
                                     var temporary_11: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt64, RydshiftMirror.IoError>> = nil
                                     do throws(RydshiftMirror.Panic) {
@@ -703,7 +703,7 @@ extension crate {
                     let called_closure_0: (RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (82 as Swift.UInt32), column: (43 as Swift.UInt32))))
+                    temporary = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (82 as Swift.UInt32), column: (43 as Swift.UInt32))))
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.IoError> = RydshiftMirror.Tuple1(temporary!)
                     let value_1: RydshiftMirror.IoError = args._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -734,7 +734,7 @@ extension crate {
                     let called_closure_3: (RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary_1 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsNew(), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_3, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (83 as Swift.UInt32), column: (56 as Swift.UInt32))))
+                    temporary_1 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsNew(), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (83 as Swift.UInt32), column: (56 as Swift.UInt32))))
                     let args_2: RydshiftMirror.Tuple1<RydshiftMirror.IoError> = RydshiftMirror.Tuple1(temporary_1!)
                     let value_3: RydshiftMirror.IoError = args_2._0
                     let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -772,7 +772,7 @@ extension crate {
                     let called_closure_8: (RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary_2 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsCreate(RydshiftMirror.MutRef(get: called_closure_6, set: called_closure_7), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_8, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (86 as Swift.UInt32), column: (56 as Swift.UInt32))))
+                    temporary_2 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsCreate(RydshiftMirror.MutRef(get: called_closure_6, set: called_closure_7), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (86 as Swift.UInt32), column: (56 as Swift.UInt32))))
                     let args_4: RydshiftMirror.Tuple1<RydshiftMirror.IoError> = RydshiftMirror.Tuple1(temporary_2!)
                     let value_5: RydshiftMirror.IoError = args_4._0
                     let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -810,7 +810,7 @@ extension crate {
                     let called_closure_13: (RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary_3 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsTruncate(RydshiftMirror.Fs.openOptionsAppend(RydshiftMirror.MutRef(get: called_closure_11, set: called_closure_12), true), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_13, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (94 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                    temporary_3 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsTruncate(RydshiftMirror.Fs.openOptionsAppend(RydshiftMirror.MutRef(get: called_closure_11, set: called_closure_12), true), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(missing)).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_13, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (94 as Swift.UInt32), column: (14 as Swift.UInt32))))
                     let args_6: RydshiftMirror.Tuple1<RydshiftMirror.IoError> = RydshiftMirror.Tuple1(temporary_3!)
                     let value_7: RydshiftMirror.IoError = args_6._0
                     let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -839,7 +839,7 @@ extension crate {
                 let called_closure_16: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let discarded: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileCreateNew(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_16, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (97 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                let discarded: RydshiftMirror.FsFile = try RydshiftMirror.Fs.fileCreateNew(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_16, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (97 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 try discarded.drop()
             }
             do {
@@ -901,7 +901,7 @@ extension crate {
                     let called_closure_20: (RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.FsFile) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary_5 = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("nul\u{0}inside"))).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_20, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (102 as Swift.UInt32), column: (48 as Swift.UInt32))))
+                    temporary_5 = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("nul\u{0}inside"))).unwrapErr(RydshiftMirror.FsFile.Debug.self, called_closure_20, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (102 as Swift.UInt32), column: (48 as Swift.UInt32))))
                     let args_10: RydshiftMirror.Tuple1<RydshiftMirror.IoError> = RydshiftMirror.Tuple1(temporary_5!)
                     let value_11: RydshiftMirror.IoError = args_10._0
                     let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1048,11 +1048,11 @@ extension crate {
             let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try (try RydshiftMirror.Fs.write(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), try RydshiftMirror.Arrays<Swift.UInt8>.AsSlice.asRef([(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8), (4 as Swift.UInt8)]))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (113 as Swift.UInt32), column: (38 as Swift.UInt32)))
+            try (try RydshiftMirror.Fs.write(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), try RydshiftMirror.Arrays<Swift.UInt8>.AsSlice.asRef([(1 as Swift.UInt8), (2 as Swift.UInt8), (3 as Swift.UInt8), (4 as Swift.UInt8)]))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (113 as Swift.UInt32), column: (38 as Swift.UInt32)))
             let called_closure_1: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            let found: RydshiftMirror.FsMetadata = try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (114 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            let found: RydshiftMirror.FsMetadata = try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (114 as Swift.UInt32), column: (37 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (Swift.UInt64, Swift.Bool, Swift.Bool, Swift.Bool) = (RydshiftMirror.Fs.metadataLen(found), RydshiftMirror.Fs.metadataIsFile(found), RydshiftMirror.Fs.metadataIsDir(found), RydshiftMirror.Fs.metadataIsSymlink(found))
@@ -1084,7 +1084,7 @@ extension crate {
                 let called_closure_6: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let args_2: (RydshiftMirror.FsFileType, Swift.Bool) = (RydshiftMirror.Fs.metadataFileType(found), RydshiftMirror.Fs.fileTypeIsDir(RydshiftMirror.Fs.metadataFileType(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_6, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (125 as Swift.UInt32), column: (28 as Swift.UInt32))))))
+                let args_2: (RydshiftMirror.FsFileType, Swift.Bool) = (RydshiftMirror.Fs.metadataFileType(found), RydshiftMirror.Fs.fileTypeIsDir(RydshiftMirror.Fs.metadataFileType(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (125 as Swift.UInt32), column: (28 as Swift.UInt32))))))
                 let value_9: RydshiftMirror.FsFileType = args_2.0
                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.FsFileType.Debug.fmt(value_9, formatter_4)
@@ -1101,11 +1101,11 @@ extension crate {
             let called_closure_9: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.setPermissions(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), RydshiftMirror.Fs.permissionsFromMode((416 as Swift.UInt32))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_9, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (127 as Swift.UInt32), column: (63 as Swift.UInt32)))
+            try RydshiftMirror.Fs.setPermissions(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), RydshiftMirror.Fs.permissionsFromMode((416 as Swift.UInt32))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_9, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (127 as Swift.UInt32), column: (63 as Swift.UInt32)))
             let called_closure_10: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            let permissions: RydshiftMirror.FsPermissions = RydshiftMirror.Fs.metadataPermissions(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (128 as Swift.UInt32), column: (43 as Swift.UInt32))))
+            let permissions: RydshiftMirror.FsPermissions = RydshiftMirror.Fs.metadataPermissions(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (128 as Swift.UInt32), column: (43 as Swift.UInt32))))
             do {
                 var value_12: RydshiftMirror.Arguments
                 let args_4: (RydshiftMirror.FsPermissions, Swift.UInt32, Swift.Bool) = (permissions, RydshiftMirror.Fs.permissionsMode(permissions) & (511 as Swift.UInt32), RydshiftMirror.Fs.permissionsReadonly(permissions))
@@ -1127,7 +1127,7 @@ extension crate {
                 value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_12)
             }
-            var changed: RydshiftMirror.FsPermissions = try RydshiftMirror.FsPermissions.Clone.clone(permissions, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (135 as Swift.UInt32), column: (35 as Swift.UInt32)))
+            var changed: RydshiftMirror.FsPermissions = try RydshiftMirror.FsPermissions.Clone.clone(permissions, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (135 as Swift.UInt32), column: (35 as Swift.UInt32)))
             let called_closure_14: () -> RydshiftMirror.FsPermissions = { () -> RydshiftMirror.FsPermissions in
                 return changed
             }
@@ -1137,7 +1137,7 @@ extension crate {
             RydshiftMirror.Fs.permissionsSetReadonly(RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15), true)
             do {
                 var value_18: RydshiftMirror.Arguments
-                let args_6: (RydshiftMirror.FsPermissions, Swift.Bool) = (changed, try RydshiftMirror.EqPartialEq<RydshiftMirror.FsPermissions.PartialEq>.eq(changed, permissions, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (137 as Swift.UInt32), column: (34 as Swift.UInt32))))
+                let args_6: (RydshiftMirror.FsPermissions, Swift.Bool) = (changed, try RydshiftMirror.EqPartialEq<RydshiftMirror.FsPermissions.PartialEq>.eq(changed, permissions, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (137 as Swift.UInt32), column: (34 as Swift.UInt32))))
                 let value_19: RydshiftMirror.FsPermissions = args_6.0
                 let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.FsPermissions.Debug.fmt(value_19, formatter_9)
@@ -1157,11 +1157,11 @@ extension crate {
                     let called_closure_18: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_18, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (138 as Swift.UInt32), column: (23 as Swift.UInt32))))
+                    temporary = .`some`(try RydshiftMirror.Fs.fileOpen(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_18, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (138 as Swift.UInt32), column: (23 as Swift.UInt32))))
                     let called_closure_19: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    try RydshiftMirror.Fs.fileSetPermissions(temporary!, changed).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_19, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (138 as Swift.UInt32), column: (57 as Swift.UInt32)))
+                    try RydshiftMirror.Fs.fileSetPermissions(temporary!, changed).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_19, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (138 as Swift.UInt32), column: (57 as Swift.UInt32)))
                 } catch let panic {
                     let called_closure_20: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = temporary {
@@ -1185,7 +1185,7 @@ extension crate {
                 let called_closure_22: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let args_8: (Swift.UInt32, Swift.Bool) = (RydshiftMirror.Fs.metadataMode(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_21, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (141 as Swift.UInt32), column: (29 as Swift.UInt32)))) & (511 as Swift.UInt32), RydshiftMirror.Fs.permissionsReadonly(RydshiftMirror.Fs.metadataPermissions(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_22, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (142 as Swift.UInt32), column: (29 as Swift.UInt32))))))
+                let args_8: (Swift.UInt32, Swift.Bool) = (RydshiftMirror.Fs.metadataMode(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_21, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (141 as Swift.UInt32), column: (29 as Swift.UInt32)))) & (511 as Swift.UInt32), RydshiftMirror.Fs.permissionsReadonly(RydshiftMirror.Fs.metadataPermissions(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_22, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (142 as Swift.UInt32), column: (29 as Swift.UInt32))))))
                 let value_23: Swift.UInt32 = args_8.0
                 let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Octal.fmt(value_23, formatter_11)
@@ -1221,9 +1221,9 @@ extension crate {
             let called_closure_28: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.setPermissions(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), RydshiftMirror.Fs.permissionsFromMode((384 as Swift.UInt32))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_28, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (147 as Swift.UInt32), column: (63 as Swift.UInt32)))
-            let at: RydshiftMirror.SystemTime = try RydshiftMirror.SystemTime.Add.add(RydshiftMirror.SystemTime.UNIX_EPOCH, RydshiftMirror.RustDuration.fromSecs((1000 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (149 as Swift.UInt32), column: (14 as Swift.UInt32)))
-            let times: RydshiftMirror.FsFileTimes = RydshiftMirror.Fs.fileTimesSetAccessed(RydshiftMirror.Fs.fileTimesSetModified(RydshiftMirror.Fs.fileTimesNew(), at), try RydshiftMirror.SystemTime.Add.add(at, RydshiftMirror.RustDuration.fromSecs((5 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (152 as Swift.UInt32), column: (23 as Swift.UInt32))))
+            try RydshiftMirror.Fs.setPermissions(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path), RydshiftMirror.Fs.permissionsFromMode((384 as Swift.UInt32))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_28, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (147 as Swift.UInt32), column: (63 as Swift.UInt32)))
+            let at: RydshiftMirror.SystemTime = try RydshiftMirror.SystemTime.Add.add(RydshiftMirror.SystemTime.UNIX_EPOCH, RydshiftMirror.RustDuration.fromSecs((1000 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (149 as Swift.UInt32), column: (14 as Swift.UInt32)))
+            let times: RydshiftMirror.FsFileTimes = RydshiftMirror.Fs.fileTimesSetAccessed(RydshiftMirror.Fs.fileTimesSetModified(RydshiftMirror.Fs.fileTimesNew(), at), try RydshiftMirror.SystemTime.Add.add(at, RydshiftMirror.RustDuration.fromSecs((5 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (152 as Swift.UInt32), column: (23 as Swift.UInt32))))
             do {
                 var value_28: RydshiftMirror.Arguments
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.FsFileTimes> = RydshiftMirror.Tuple1(RydshiftMirror.Fs.fileTimesSetModified(RydshiftMirror.Fs.fileTimesNew(), at))
@@ -1248,11 +1248,11 @@ extension crate {
                     let called_closure_32: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary_1 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsWrite(RydshiftMirror.MutRef(get: called_closure_30, set: called_closure_31), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_32, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (157 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                    temporary_1 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsWrite(RydshiftMirror.MutRef(get: called_closure_30, set: called_closure_31), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_32, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (157 as Swift.UInt32), column: (10 as Swift.UInt32))))
                     let called_closure_33: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    try RydshiftMirror.Fs.fileSetTimes(temporary_1!, times).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_33, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (159 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    try RydshiftMirror.Fs.fileSetTimes(temporary_1!, times).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_33, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (159 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } catch let panic_1 {
                     let called_closure_34: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped_1) = temporary_1 {
@@ -1271,7 +1271,7 @@ extension crate {
             let called_closure_35: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            let found_1: RydshiftMirror.FsMetadata = try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_35, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (160 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            let found_1: RydshiftMirror.FsMetadata = try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_35, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (160 as Swift.UInt32), column: (37 as Swift.UInt32)))
             do {
                 var value_30: RydshiftMirror.Arguments
                 let called_closure_36: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
@@ -1280,7 +1280,7 @@ extension crate {
                 let called_closure_37: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let args_14: (RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.SystemTimeError>, Swift.Bool) = ((try RydshiftMirror.Fs.metadataModified(found_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_36, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (165 as Swift.UInt32), column: (14 as Swift.UInt32)))).durationSince(RydshiftMirror.SystemTime.UNIX_EPOCH), try RydshiftMirror.EqPartialEq<RydshiftMirror.SystemTime.PartialEq>.eq(try RydshiftMirror.Fs.metadataAccessed(found_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_37, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (167 as Swift.UInt32), column: (26 as Swift.UInt32))), try RydshiftMirror.SystemTime.Add.add(at, RydshiftMirror.RustDuration.fromSecs((5 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (167 as Swift.UInt32), column: (38 as Swift.UInt32))), at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (167 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let args_14: (RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.SystemTimeError>, Swift.Bool) = ((try RydshiftMirror.Fs.metadataModified(found_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_36, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (165 as Swift.UInt32), column: (14 as Swift.UInt32)))).durationSince(RydshiftMirror.SystemTime.UNIX_EPOCH), try RydshiftMirror.EqPartialEq<RydshiftMirror.SystemTime.PartialEq>.eq(try RydshiftMirror.Fs.metadataAccessed(found_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_37, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (167 as Swift.UInt32), column: (26 as Swift.UInt32))), try RydshiftMirror.SystemTime.Add.add(at, RydshiftMirror.RustDuration.fromSecs((5 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (167 as Swift.UInt32), column: (38 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (167 as Swift.UInt32), column: (9 as Swift.UInt32))))
                 let value_31: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.SystemTimeError> = args_14.0
                 let called_closure_38: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.SystemTimeError>.Debug<RydshiftMirror.RustDuration.Debug, RydshiftMirror.SystemTimeError.Debug>.fmt(value_31, formatter_15)
@@ -1333,11 +1333,11 @@ extension crate {
                     let called_closure_46: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary_2 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsWrite(RydshiftMirror.MutRef(get: called_closure_44, set: called_closure_45), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_46, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (179 as Swift.UInt32), column: (10 as Swift.UInt32))))
+                    temporary_2 = .`some`(try RydshiftMirror.Fs.openOptionsOpen(RydshiftMirror.Fs.openOptionsWrite(RydshiftMirror.MutRef(get: called_closure_44, set: called_closure_45), true).value, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_46, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (179 as Swift.UInt32), column: (10 as Swift.UInt32))))
                     let called_closure_47: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    try RydshiftMirror.Fs.fileSetModified(temporary_2!, try RydshiftMirror.SystemTime.Add.add(at, RydshiftMirror.RustDuration.fromMillis((1500 as Swift.UInt64)), at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (180 as Swift.UInt32), column: (23 as Swift.UInt32)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_47, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (181 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    try RydshiftMirror.Fs.fileSetModified(temporary_2!, try RydshiftMirror.SystemTime.Add.add(at, RydshiftMirror.RustDuration.fromMillis((1500 as Swift.UInt64)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (180 as Swift.UInt32), column: (23 as Swift.UInt32)))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_47, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (181 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } catch let panic_2 {
                     let called_closure_48: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped_2) = temporary_2 {
@@ -1361,7 +1361,7 @@ extension crate {
                 let called_closure_50: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let args_18: (Swift.Int64, Swift.Int64) = (RydshiftMirror.Fs.metadataMtime(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_49, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (184 as Swift.UInt32), column: (29 as Swift.UInt32)))), RydshiftMirror.Fs.metadataMtimeNsec(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_50, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (185 as Swift.UInt32), column: (29 as Swift.UInt32)))))
+                let args_18: (Swift.Int64, Swift.Int64) = (RydshiftMirror.Fs.metadataMtime(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_49, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (184 as Swift.UInt32), column: (29 as Swift.UInt32)))), RydshiftMirror.Fs.metadataMtimeNsec(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_50, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (185 as Swift.UInt32), column: (29 as Swift.UInt32)))))
                 let value_43: Swift.Int64 = args_18.0
                 let called_closure_51: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_43, formatter_21)
@@ -1383,11 +1383,11 @@ extension crate {
             let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.createDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(nested)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (191 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            try RydshiftMirror.Fs.createDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(nested)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (191 as Swift.UInt32), column: (33 as Swift.UInt32)))
             let called_closure_1: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.createDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(nested)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (192 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            try RydshiftMirror.Fs.createDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(nested)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (192 as Swift.UInt32), column: (33 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let operand_2: Swift.Optional<RydshiftMirror.RustResult<(), RydshiftMirror.IoError>> = .`some`(RydshiftMirror.Fs.createDir(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(nested)))
@@ -1441,13 +1441,13 @@ extension crate {
             let called_closure_7: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.dirBuilderCreate(builder, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/d/e"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_7, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (200 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            try RydshiftMirror.Fs.dirBuilderCreate(builder, try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/d/e"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_7, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (200 as Swift.UInt32), column: (43 as Swift.UInt32)))
             do {
                 var value_4: RydshiftMirror.Arguments
                 let called_closure_8: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(RydshiftMirror.Fs.permissionsMode(RydshiftMirror.Fs.metadataPermissions(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/d/e"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_8, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (204 as Swift.UInt32), column: (14 as Swift.UInt32))))) & (511 as Swift.UInt32))
+                let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(RydshiftMirror.Fs.permissionsMode(RydshiftMirror.Fs.metadataPermissions(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/d/e"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_8, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (204 as Swift.UInt32), column: (14 as Swift.UInt32))))) & (511 as Swift.UInt32))
                 let value_5: Swift.UInt32 = args_4._0
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Octal.fmt(value_5, formatter_2)
@@ -1462,7 +1462,7 @@ extension crate {
                     let called_closure_10: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    try (try RydshiftMirror.Fs.write(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(temporary, try RydshiftMirror.OsStrs.OfStr.asRef(name))), try RydshiftMirror.Str.AsBytes.asRef(name))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (210 as Swift.UInt32), column: (55 as Swift.UInt32)))
+                    try (try RydshiftMirror.Fs.write(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(temporary, try RydshiftMirror.OsStrs.OfStr.asRef(name))), try RydshiftMirror.Str.AsBytes.asRef(name))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (210 as Swift.UInt32), column: (55 as Swift.UInt32)))
                 }
             }
             let names: RydshiftMirror.Vec<RydshiftMirror.RustString> = RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
@@ -1470,7 +1470,7 @@ extension crate {
                 let called_closure_11: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let value_6 = try RydshiftMirror.Fs.readDir(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_11, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (213 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                let value_6 = try RydshiftMirror.Fs.readDir(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_11, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (213 as Swift.UInt32), column: (50 as Swift.UInt32)))
                 do throws(RydshiftMirror.Panic) {
                     block_1: while let entry: RydshiftMirror.RustResult<RydshiftMirror.FsDirEntry, RydshiftMirror.IoError> = try value_6.next() {
                         var live_entry: Swift.Bool = true
@@ -1479,12 +1479,12 @@ extension crate {
                             let called_closure_12: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                 try dropped.drop()
                             }
-                            let entry_1: RydshiftMirror.FsDirEntry = try entry.unwrap(RydshiftMirror.IoError.Debug.self, called_closure_12, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (214 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                            let entry_1: RydshiftMirror.FsDirEntry = try entry.unwrap(RydshiftMirror.IoError.Debug.self, called_closure_12, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (214 as Swift.UInt32), column: (27 as Swift.UInt32)))
                             do throws(RydshiftMirror.Panic) {
                                 let called_closure_13: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                let kind: RydshiftMirror.FsFileType = try RydshiftMirror.Fs.dirEntryFileType(entry_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_13, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (215 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                                let kind: RydshiftMirror.FsFileType = try RydshiftMirror.Fs.dirEntryFileType(entry_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_13, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (215 as Swift.UInt32), column: (38 as Swift.UInt32)))
                                 do {
                                     let value_20: RydshiftMirror.Vec<RydshiftMirror.RustString> = names
                                     var value_7: RydshiftMirror.RustString
@@ -1496,7 +1496,7 @@ extension crate {
                                     let called_closure_14: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                                         try dropped.drop()
                                     }
-                                    let value_12: Swift.Bool = (RydshiftMirror.Fs.metadataLen(try RydshiftMirror.Fs.dirEntryMetadata(entry_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_14, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (220 as Swift.UInt32), column: (30 as Swift.UInt32)))) > (0 as Swift.UInt64)) || RydshiftMirror.Fs.fileTypeIsDir(kind)
+                                    let value_12: Swift.Bool = (RydshiftMirror.Fs.metadataLen(try RydshiftMirror.Fs.dirEntryMetadata(entry_1).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (220 as Swift.UInt32), column: (30 as Swift.UInt32)))) > (0 as Swift.UInt64)) || RydshiftMirror.Fs.fileTypeIsDir(kind)
                                     let value_9: RydshiftMirror.Vec<Swift.UInt8> = base
                                     let temporary_3: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Fs.dirEntryPath(entry_1)
                                     let temporary_4: RydshiftMirror.RustString = try crate.file_system.shown(value_9, temporary_3)
@@ -1676,7 +1676,7 @@ extension crate {
             let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.hardLink(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(original), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(hard)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (249 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            try RydshiftMirror.Fs.hardLink(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(original), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(hard)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (249 as Swift.UInt32), column: (37 as Swift.UInt32)))
             do {
                 var temporary: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.IoError>> = nil
                 do throws(RydshiftMirror.Panic) {
@@ -1684,7 +1684,7 @@ extension crate {
                     let called_closure_1: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    let value_1: Swift.UInt64 = RydshiftMirror.Fs.metadataNlink(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(original)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (252 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                    let value_1: Swift.UInt64 = RydshiftMirror.Fs.metadataNlink(try RydshiftMirror.Fs.metadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(original)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (252 as Swift.UInt32), column: (33 as Swift.UInt32))))
                     temporary = .`some`(try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(hard)))
                     let args: (Swift.UInt64, RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.IoError>) = (value_1, temporary!)
                     let value_2: Swift.UInt64 = args.0
@@ -1722,7 +1722,7 @@ extension crate {
             let called_closure_5: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.symlink(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/y")), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_5, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (256 as Swift.UInt32), column: (49 as Swift.UInt32)))
+            try RydshiftMirror.Fs.symlink(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/y")), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_5, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (256 as Swift.UInt32), column: (49 as Swift.UInt32)))
             do {
                 var temporary_2: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.IoError>> = nil
                 do throws(RydshiftMirror.Panic) {
@@ -1730,7 +1730,7 @@ extension crate {
                     let called_closure_6: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    let temporary_1: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Fs.readLink(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_6, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (259 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                    let temporary_1: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Fs.readLink(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_6, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (259 as Swift.UInt32), column: (30 as Swift.UInt32)))
                     let value_6: RydshiftMirror.Vec<Swift.UInt8> = temporary_1
                     temporary_2 = .`some`(try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)))
                     let args_2: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.IoError>) = (value_6, temporary_2!)
@@ -1770,7 +1770,7 @@ extension crate {
                 let called_closure_10: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let args_4: (Swift.Bool, Swift.Bool) = (RydshiftMirror.Fs.metadataIsSymlink(try RydshiftMirror.Fs.symlinkMetadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (264 as Swift.UInt32), column: (37 as Swift.UInt32)))), RydshiftMirror.Fs.pathIsSymlink(soft))
+                let args_4: (Swift.Bool, Swift.Bool) = (RydshiftMirror.Fs.metadataIsSymlink(try RydshiftMirror.Fs.symlinkMetadata(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (264 as Swift.UInt32), column: (37 as Swift.UInt32)))), RydshiftMirror.Fs.pathIsSymlink(soft))
                 let value_11: Swift.Bool = args_4.0
                 let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_11, formatter_4)
@@ -1790,7 +1790,7 @@ extension crate {
                 let called_closure_13: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let temporary_3: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Fs.canonicalize(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_13, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (267 as Swift.UInt32), column: (57 as Swift.UInt32)))
+                let temporary_3: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.Fs.canonicalize(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(soft)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_13, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (267 as Swift.UInt32), column: (57 as Swift.UInt32)))
                 let temporary_4: RydshiftMirror.RustString = try crate.file_system.shown(value_15, temporary_3)
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_4)
                 let value_16: RydshiftMirror.RustString = args_6._0
@@ -1805,11 +1805,11 @@ extension crate {
             let called_closure_15: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.softLink(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/a")), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(directory_link)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_15, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (269 as Swift.UInt32), column: (46 as Swift.UInt32)))
+            try RydshiftMirror.Fs.softLink(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree/a")), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(directory_link)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_15, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (269 as Swift.UInt32), column: (46 as Swift.UInt32)))
             let called_closure_16: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.removeDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(directory_link)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_16, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (270 as Swift.UInt32), column: (41 as Swift.UInt32)))
+            try RydshiftMirror.Fs.removeDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(directory_link)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_16, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (270 as Swift.UInt32), column: (41 as Swift.UInt32)))
             do {
                 var value_17: RydshiftMirror.Arguments
                 let value_18: Swift.Bool = RydshiftMirror.Fs.pathExists(directory_link)
@@ -1865,7 +1865,7 @@ extension crate {
                 var temporary_7: Swift.Optional<RydshiftMirror.IoError> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_24: RydshiftMirror.Arguments
-                    temporary_7 = .`some`(try (try RydshiftMirror.Fs.copy(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree")))), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(copied))).unwrapErr(RydshiftMirror.Integer<Swift.UInt64>.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (279 as Swift.UInt32), column: (59 as Swift.UInt32))))
+                    temporary_7 = .`some`(try (try RydshiftMirror.Fs.copy(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("tree")))), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(copied))).unwrapErr(RydshiftMirror.Integer<Swift.UInt64>.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (279 as Swift.UInt32), column: (59 as Swift.UInt32))))
                     let args_12: RydshiftMirror.Tuple1<RydshiftMirror.IoError> = RydshiftMirror.Tuple1(temporary_7!)
                     let value_25: RydshiftMirror.IoError = args_12._0
                     let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1892,14 +1892,14 @@ extension crate {
             let called_closure_23: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.rename(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(copied), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("renamed"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_23, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (280 as Swift.UInt32), column: (47 as Swift.UInt32)))
+            try RydshiftMirror.Fs.rename(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(copied), try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("renamed"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_23, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (280 as Swift.UInt32), column: (47 as Swift.UInt32)))
             do {
                 var value_26: RydshiftMirror.Arguments
                 let value_27: Swift.Bool = RydshiftMirror.Fs.pathExists(copied)
                 let called_closure_24: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let temporary_8: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("renamed")))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_24, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (284 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                let temporary_8: RydshiftMirror.RustString = try (try RydshiftMirror.Fs.readToString(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("renamed")))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_24, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (284 as Swift.UInt32), column: (50 as Swift.UInt32)))
                 let args_14: (Swift.Bool, RydshiftMirror.RustString) = (value_27, temporary_8)
                 let value_28: Swift.Bool = args_14.0
                 let called_closure_25: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1917,7 +1917,7 @@ extension crate {
             let called_closure_27: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.removeFile(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("renamed"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_27, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (286 as Swift.UInt32), column: (43 as Swift.UInt32)))
+            try RydshiftMirror.Fs.removeFile(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("renamed"))))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_27, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (286 as Swift.UInt32), column: (43 as Swift.UInt32)))
             do {
                 var value_31: RydshiftMirror.Arguments
                 let operand_12: Swift.Optional<RydshiftMirror.RustResult<(), RydshiftMirror.IoError>> = .`some`(RydshiftMirror.Fs.removeFile(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(try RydshiftMirror.Paths.join(base, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("renamed"))))))
@@ -1989,7 +1989,7 @@ extension crate {
             let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            let writer: RydshiftMirror.BufWriter<RydshiftMirror.FsFile> = try (try RydshiftMirror.Fs.fileCreateBuffered(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (296 as Swift.UInt32), column: (51 as Swift.UInt32)))
+            let writer: RydshiftMirror.BufWriter<RydshiftMirror.FsFile> = try (try RydshiftMirror.Fs.fileCreateBuffered(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (296 as Swift.UInt32), column: (51 as Swift.UInt32)))
             var live_writer: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 block: for line: RydshiftMirror.Str in [RydshiftMirror.Str("one"), RydshiftMirror.Str("two"), RydshiftMirror.Str("three")] {
@@ -2006,7 +2006,7 @@ extension crate {
                         let called_closure_2: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
                         }
-                        try (try RydshiftMirror.BufWriterWrite<RydshiftMirror.FsFile>.writeFmt(RydshiftMirror.MutRef.of(value_2), value)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (298 as Swift.UInt32), column: (36 as Swift.UInt32)))
+                        try (try RydshiftMirror.BufWriterWrite<RydshiftMirror.FsFile>.writeFmt(RydshiftMirror.MutRef.of(value_2), value)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_2, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (298 as Swift.UInt32), column: (36 as Swift.UInt32)))
                     }
                 }
                 do {
@@ -2021,7 +2021,7 @@ extension crate {
                 let called_closure_4: (RydshiftMirror.BufReader<RydshiftMirror.FsFile>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.BufReader<RydshiftMirror.FsFile>) throws(RydshiftMirror.Panic) -> () in
                     try dropped.inner.drop()
                 }
-                let operand_4: Swift.Optional<RydshiftMirror.IoLines<RydshiftMirror.BufReader<RydshiftMirror.FsFile>>> = .`some`(RydshiftMirror.IoLines(try RydshiftMirror.Fs.fileOpenBuffered(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_3, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (302 as Swift.UInt32), column: (10 as Swift.UInt32))), RydshiftMirror.BufReaderBufRead<RydshiftMirror.FsFile.IoRead>.self).droppingReader(called_closure_4))
+                let operand_4: Swift.Optional<RydshiftMirror.IoLines<RydshiftMirror.BufReader<RydshiftMirror.FsFile>>> = .`some`(RydshiftMirror.IoLines(try RydshiftMirror.Fs.fileOpenBuffered(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(path)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_3, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (302 as Swift.UInt32), column: (10 as Swift.UInt32))), RydshiftMirror.BufReaderBufRead<RydshiftMirror.FsFile.IoRead>.self).droppingReader(called_closure_4))
                 let value_4 = operand_4!
                 let value_5 = { (argument0: RydshiftMirror.RustResult<RydshiftMirror.RustString, RydshiftMirror.IoError>, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                     var live_argument0: Swift.Bool = true
@@ -2087,7 +2087,7 @@ extension crate {
                 let called_closure_10: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                     try dropped.drop()
                 }
-                let relative: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.Fs.absolute(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("a/./b/")))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (311 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                let relative: RydshiftMirror.Vec<Swift.UInt8> = try (try RydshiftMirror.Fs.absolute(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("a/./b/")))).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_10, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (311 as Swift.UInt32), column: (50 as Swift.UInt32)))
                 do {
                     var value_10: RydshiftMirror.Arguments
                     let value_11: Swift.Bool = RydshiftMirror.Paths.endsWith(relative, try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("a/b")))
@@ -2199,7 +2199,7 @@ extension crate {
             let called_closure_0: (RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            try RydshiftMirror.Fs.removeDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/file_system.rs", line: (332 as Swift.UInt32), column: (31 as Swift.UInt32)))
+            try RydshiftMirror.Fs.removeDirAll(try RydshiftMirror.Itself<RydshiftMirror.Vec<Swift.UInt8>>.asRef(base)).unwrap(RydshiftMirror.IoError.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/file_system.rs", line: (332 as Swift.UInt32), column: (31 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(RydshiftMirror.Fs.pathExists(base))

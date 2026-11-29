@@ -39,7 +39,7 @@ extension crate {
                 let second: RydshiftMirror.Rc<RydshiftMirror.RustString> = RydshiftMirror.Rc<RydshiftMirror.RustString>(RydshiftMirror.RustString(RydshiftMirror.Str("second")))
                 var live_second: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let kept: RydshiftMirror.Rc<RydshiftMirror.RustString> = try RydshiftMirror.Rc<RydshiftMirror.RustString>.Clone.clone(first, at: RydshiftMirror.Location(file: "fixtures/src/mem_objects.rs", line: (20 as Swift.UInt32), column: (16 as Swift.UInt32)))
+                    let kept: RydshiftMirror.Rc<RydshiftMirror.RustString> = try RydshiftMirror.Rc<RydshiftMirror.RustString>.Clone.clone(first, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_objects.rs", line: (20 as Swift.UInt32), column: (16 as Swift.UInt32)))
                     var live_kept: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         first.swap(with: second)
@@ -212,9 +212,9 @@ extension crate {
                                 var temporary_1: Swift.Optional<RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>> = nil
                                 do throws(RydshiftMirror.Panic) {
                                     var value_33: RydshiftMirror.Arguments
-                                    temporary = .`some`(try taken.borrow(at: RydshiftMirror.Location(file: "fixtures/src/mem_objects.rs", line: (42 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                                    temporary = .`some`(try taken.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_objects.rs", line: (42 as Swift.UInt32), column: (33 as Swift.UInt32))))
                                     let value_34: RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>> = temporary!
-                                    temporary_1 = .`some`(try shared.borrow(at: RydshiftMirror.Location(file: "fixtures/src/mem_objects.rs", line: (42 as Swift.UInt32), column: (50 as Swift.UInt32))))
+                                    temporary_1 = .`some`(try shared.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_objects.rs", line: (42 as Swift.UInt32), column: (50 as Swift.UInt32))))
                                     let args_14: (RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>, RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>) = (value_34, temporary_1!)
                                     let value_35: RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>> = args_14.0
                                     let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -359,7 +359,7 @@ extension crate {
                                     let called_closure_37: (RydshiftMirror.RwLockReadGuard<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (guard_2: RydshiftMirror.RwLockReadGuard<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                                         var live_guard_2: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
-                                            let result_2: RydshiftMirror.RustString = try RydshiftMirror.RustString.Clone.clone(guard_2.value, at: RydshiftMirror.Location(file: "fixtures/src/mem_objects.rs", line: (55 as Swift.UInt32), column: (45 as Swift.UInt32)))
+                                            let result_2: RydshiftMirror.RustString = try RydshiftMirror.RustString.Clone.clone(guard_2.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_objects.rs", line: (55 as Swift.UInt32), column: (45 as Swift.UInt32)))
                                             if RydshiftMirror.Live.holds(live_guard_2) {
                                                 live_guard_2 = false
                                                 guard_2.drop()
@@ -381,7 +381,7 @@ extension crate {
                                     let called_closure_38: (RydshiftMirror.RwLockReadGuard<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (guard_3: RydshiftMirror.RwLockReadGuard<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                                         var live_guard_3: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
-                                            let result_3: RydshiftMirror.RustString = try RydshiftMirror.RustString.Clone.clone(guard_3.value, at: RydshiftMirror.Location(file: "fixtures/src/mem_objects.rs", line: (56 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                                            let result_3: RydshiftMirror.RustString = try RydshiftMirror.RustString.Clone.clone(guard_3.value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/mem_objects.rs", line: (56 as Swift.UInt32), column: (42 as Swift.UInt32)))
                                             if RydshiftMirror.Live.holds(live_guard_3) {
                                                 live_guard_3 = false
                                                 guard_3.drop()

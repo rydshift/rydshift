@@ -4,10 +4,10 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/iterator_debug.rs", 42, 51);
-const panicSite1 = Location.at("fixtures/src/iterator_debug.rs", 55, 30);
-const panicSite2 = Location.at("fixtures/src/iterator_debug.rs", 81, 36);
-const panicSite3 = Location.at("fixtures/src/iterator_debug.rs", 139, 36);
+const panicSite0 = Location.at("tooling/fixtures/src/iterator_debug.rs", 42, 51);
+const panicSite1 = Location.at("tooling/fixtures/src/iterator_debug.rs", 55, 30);
+const panicSite2 = Location.at("tooling/fixtures/src/iterator_debug.rs", 81, 36);
+const panicSite3 = Location.at("tooling/fixtures/src/iterator_debug.rs", 139, 36);
 export type Holder<I> = {
 	items: I;
 };

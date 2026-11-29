@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Bool, Str, Fmt, print, some, ok, err, panicArguments, unwinding, Option, Result, ref, Never, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Formatter, FmtError, ArrayIter } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_drop_options.rs", 24, 13);
-const panicSite1 = Location.at("fixtures/src/std_drop_options.rs", 40, 9);
-const panicSite2 = Location.at("fixtures/src/std_drop_options.rs", 114, 20);
-const panicSite3 = Location.at("fixtures/src/std_drop_options.rs", 119, 20);
-const panicSite4 = Location.at("fixtures/src/std_drop_options.rs", 124, 23);
-const panicSite5 = Location.at("fixtures/src/std_drop_options.rs", 129, 23);
+const panicSite0 = Location.at("tooling/fixtures/src/std_drop_options.rs", 24, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/std_drop_options.rs", 40, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/std_drop_options.rs", 114, 20);
+const panicSite3 = Location.at("tooling/fixtures/src/std_drop_options.rs", 119, 20);
+const panicSite4 = Location.at("tooling/fixtures/src/std_drop_options.rs", 124, 23);
+const panicSite5 = Location.at("tooling/fixtures/src/std_drop_options.rs", 129, 23);
 function dropGlue0<
 	Value,
 	Parameter1

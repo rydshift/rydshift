@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/issue_formatting.rs", 48, 5);
-const panicSite1 = Location.at("fixtures/src/issue_formatting.rs", 53, 5);
-const panicSite2 = Location.at("fixtures/src/issue_formatting.rs", 103, 39);
-const panicSite3 = Location.at("fixtures/src/issue_formatting.rs", 104, 43);
+const panicSite0 = Location.at("tooling/fixtures/src/issue_formatting.rs", 48, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/issue_formatting.rs", 53, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/issue_formatting.rs", 103, 39);
+const panicSite3 = Location.at("tooling/fixtures/src/issue_formatting.rs", 104, 43);
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
-const panicSite4 = Location.at("fixtures/src/issue_formatting.rs", 115, 5);
-const panicSite5 = Location.at("fixtures/src/issue_formatting.rs", 116, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/issue_formatting.rs", 115, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/issue_formatting.rs", 116, 5);
 type Child = {
 	name: RustString;
 	values: number[];

@@ -64,7 +64,7 @@ extension crate {
 
             public static func clone(_ this: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> crate.clone_drops.Noisy {
                 if this._0 == (0 as Swift.UInt32) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no clone of 0")), at: RydshiftMirror.Location(file: "fixtures/src/clone_drops.rs", line: (15 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no clone of 0")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_drops.rs", line: (15 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 do {
                     var value: RydshiftMirror.Arguments
@@ -77,12 +77,12 @@ extension crate {
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("clone "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
-                return crate.clone_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/clone_drops.rs", line: (18 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                return crate.clone_drops.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add(this._0, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_drops.rs", line: (18 as Swift.UInt32), column: (15 as Swift.UInt32))))
             }
         }
 
         public static func duplicate<Value_0, Witness1: RydshiftMirror.CloneWitness, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Value_0 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
-            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "fixtures/src/clone_drops.rs", line: (23 as Swift.UInt32), column: (11 as Swift.UInt32)))
+            return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/clone_drops.rs", line: (23 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

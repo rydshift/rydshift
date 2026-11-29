@@ -30,7 +30,7 @@ extension crate {
             do {
                 var value: RydshiftMirror.Arguments
                 let called_closure_0: (Swift.Int32, Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (sum: Swift.Int32, value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(sum, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (17 as Swift.UInt32), column: (44 as Swift.UInt32))), value_1, at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (17 as Swift.UInt32), column: (44 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(sum, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (17 as Swift.UInt32), column: (44 as Swift.UInt32))), value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (17 as Swift.UInt32), column: (44 as Swift.UInt32)))
                 }
                 let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try RydshiftMirror.Elements(values[...], .coercible).fold((0 as Swift.Int32), called_closure_0))
                 let value_2: Swift.Int32 = args._0
@@ -42,7 +42,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             let called_closure_2: (Swift.UInt8, Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> = { (sum_1: Swift.UInt8, value_3: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
-                return RydshiftMirror.Integer<Swift.UInt8>.checkedAdd(sum_1, try RydshiftMirror.Integer<Swift.UInt8>.mul(Swift.UInt8(truncatingIfNeeded: value_3), (20 as Swift.UInt8), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (21 as Swift.UInt32), column: (53 as Swift.UInt32))))
+                return RydshiftMirror.Integer<Swift.UInt8>.checkedAdd(sum_1, try RydshiftMirror.Integer<Swift.UInt8>.mul(Swift.UInt8(truncatingIfNeeded: value_3), (20 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (21 as Swift.UInt32), column: (53 as Swift.UInt32))))
             }
             let checked: Swift.Optional<Swift.UInt8> = try RydshiftMirror.Elements(values[...], .coercible).tryFoldOption((0 as Swift.UInt8), called_closure_2)
             do {
@@ -104,7 +104,7 @@ extension crate {
                 var value_15: RydshiftMirror.Arguments
                 let called_closure_11: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> = { (value_16: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> in
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = { () throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return try RydshiftMirror.Integer<Swift.Int32>.mul(value_16, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (36 as Swift.UInt32), column: (52 as Swift.UInt32)))
+                        return try RydshiftMirror.Integer<Swift.Int32>.mul(value_16, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (36 as Swift.UInt32), column: (52 as Swift.UInt32)))
                     }
                     return try (value_16 > (4 as Swift.Int32)).then(called_closure_0)
                 }
@@ -120,10 +120,10 @@ extension crate {
             do {
                 var value_18: RydshiftMirror.Arguments
                 let called_closure_13: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_19: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.rem(value_19, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (40 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.rem(value_19, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (40 as Swift.UInt32), column: (42 as Swift.UInt32)))
                 }
                 let called_closure_14: (Swift.Int32, Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left_1: Swift.Int32, right_1: Swift.Int32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
-                    return try RydshiftMirror.Integer<Swift.Int32>.Ord.cmp(try RydshiftMirror.Integer<Swift.Int32>.rem(left_1, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (43 as Swift.UInt32), column: (35 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.rem(right_1, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (43 as Swift.UInt32), column: (52 as Swift.UInt32))))
+                    return try RydshiftMirror.Integer<Swift.Int32>.Ord.cmp(try RydshiftMirror.Integer<Swift.Int32>.rem(left_1, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (43 as Swift.UInt32), column: (35 as Swift.UInt32))), try RydshiftMirror.Integer<Swift.Int32>.rem(right_1, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (43 as Swift.UInt32), column: (52 as Swift.UInt32))))
                 }
                 let args_10: (Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>) = (try RydshiftMirror.Elements(values[...], .coercible).maxByKey(called_closure_13, RydshiftMirror.Integer<Swift.Int32>.Ord.self), try RydshiftMirror.Elements(values[...], .coercible).minBy(called_closure_14))
                 let value_20: Swift.Optional<Swift.Int32> = args_10.0
@@ -216,7 +216,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_38)
             }
             let called_closure_30: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_42: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                return (try RydshiftMirror.Integer<Swift.Int32>.rem(value_42, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (58 as Swift.UInt32), column: (77 as Swift.UInt32)))) == (0 as Swift.Int32)
+                return (try RydshiftMirror.Integer<Swift.Int32>.rem(value_42, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (58 as Swift.UInt32), column: (77 as Swift.UInt32)))) == (0 as Swift.Int32)
             }
             let value_43: (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = try RydshiftMirror.Elements(values[...], .coercible).partition(called_closure_30, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             let even: RydshiftMirror.Vec<Swift.Int32> = value_43.0
@@ -239,7 +239,7 @@ extension crate {
             }
             let operand_3: Swift.Optional<RydshiftMirror.TakeIter<Swift.Int32>> = .`some`(RydshiftMirror.Elements(values[...], .coercible).take((3 as Swift.UInt)))
             let called_closure_33: (Swift.Int32) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.Unicode.Scalar) = { (value_48: Swift.Int32) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.Unicode.Scalar) in
-                return (value_48, Swift.Unicode.Scalar(try RydshiftMirror.Integer<Swift.UInt8>.add((97 as Swift.UInt8), Swift.UInt8(truncatingIfNeeded: value_48), at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (63 as Swift.UInt32), column: (31 as Swift.UInt32)))))
+                return (value_48, Swift.Unicode.Scalar(try RydshiftMirror.Integer<Swift.UInt8>.add((97 as Swift.UInt8), Swift.UInt8(truncatingIfNeeded: value_48), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (63 as Swift.UInt32), column: (31 as Swift.UInt32)))))
             }
             let value_49 = operand_3!.map(called_closure_33)
             let called_closure_34: () throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Unicode.Scalar>) = { () throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Unicode.Scalar>) in
@@ -271,7 +271,7 @@ extension crate {
                 do {
                     let value_56 = value_55
                     let value_57 = total
-                    value_57.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_57.value, value_56, at: RydshiftMirror.Location(file: "fixtures/src/iterator_consumers_rest.rs", line: (69 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    value_57.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_57.value, value_56, at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_consumers_rest.rs", line: (69 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 return (total.value < (20 as Swift.Int32)).thenSome(total.value)
             }

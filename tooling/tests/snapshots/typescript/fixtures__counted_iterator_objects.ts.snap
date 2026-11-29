@@ -4,15 +4,15 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, Dyn, print, unwinding, Option, Tuple, Range, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, ErasedIteratorRecord, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/counted_iterator_objects.rs", 13, 13);
-const panicSite1 = Location.at("fixtures/src/counted_iterator_objects.rs", 14, 13);
-const panicSite2 = Location.at("fixtures/src/counted_iterator_objects.rs", 32, 37);
-const panicSite3 = Location.at("fixtures/src/counted_iterator_objects.rs", 33, 45);
-const panicSite4 = Location.at("fixtures/src/counted_iterator_objects.rs", 37, 39);
-const panicSite5 = Location.at("fixtures/src/counted_iterator_objects.rs", 38, 39);
-const panicSite6 = Location.at("fixtures/src/counted_iterator_objects.rs", 41, 39);
-const panicSite7 = Location.at("fixtures/src/counted_iterator_objects.rs", 42, 40);
-const panicSite8 = Location.at("fixtures/src/counted_iterator_objects.rs", 45, 36);
+const panicSite0 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 13, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 14, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 32, 37);
+const panicSite3 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 33, 45);
+const panicSite4 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 37, 39);
+const panicSite5 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 38, 39);
+const panicSite6 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 41, 39);
+const panicSite7 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 42, 40);
+const panicSite8 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 45, 36);
 function dropGlue0(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {

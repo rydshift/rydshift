@@ -9,6 +9,7 @@ import { impl1109, from90 } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
 import { Timeout, drop, Interval, drop_2 } from "./deps/rydshift-0.1.0-[crate]/web/timers.ts";
 import type { Error_ } from "./deps/rydshift-0.1.0-[crate]/web.ts";
 import type { ScrollIntoViewOptions, ScrollBehavior } from "./deps/rydshift-0.1.0-[crate]/web/sys.ts";
+const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function dropGlue0(value: Rc<Cell<number>>): void {
 	Rc.drop(value);
 }
@@ -43,7 +44,7 @@ export function tick(window: Host.Window, milliseconds: number, ticks: Rc<Cell<n
 				}), (): Remade<{
 					"call"(caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0], Location.std().library.closureCloneCapture).clone([ticks2]);
+					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0], Location.stdAt(stdSite0)).clone([ticks2]);
 					return make(made[0]);
 				});
 			};
@@ -170,7 +171,7 @@ export function frame(window: Host.Window, drawn: Rc<Cell<number>>): Result<Anim
 				}), (): Remade<{
 					"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 				}["call"]> => {
-					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue3], Location.std().library.closureCloneCapture).clone([drawn2]);
+					const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue3], Location.stdAt(stdSite0)).clone([drawn2]);
 					return make(made[0]);
 				});
 			};

@@ -2,7 +2,7 @@
 source: tooling/tests/generated.rs
 ---
 import "./abort_resume_unwind.std-locations.ts";
-import { U8, Fmt, Dyn, print, Process, Island, unwinding, abortOnPanic, Discriminant, Unwind } from "@rydshift/mirror";
+import { U8, Fmt, Dyn, print, Process, Island, unwinding, abortOnPanic, Never, Discriminant, Unwind } from "@rydshift/mirror";
 abortOnPanic();
 function dropGlue0(value: Guard): void {
 	drop(value);
@@ -33,11 +33,42 @@ function main(): undefined {
 				vtable: {
 					...vt2,
 					Any: vt2,
-					[Dyn.COPY_KEY]: "[crate]:19"
+					[Dyn.COPY_KEY]: "[crate]:19",
+					[Dyn.PLACED]: true
 				}
 			}, {
 				literal: "[identity]",
-				formatted: "[identity]"
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -51,13 +82,15 @@ function main(): undefined {
 			}
 		}
 	}
+	return Never.unreachable();
 }
 Island.registerObject("[crate]:19", Island.u8, () => {
 	const vt = { typeId: "[identity]" };
 	return {
 		...vt,
 		Any: vt,
-		[Dyn.COPY_KEY]: "[crate]:19"
+		[Dyn.COPY_KEY]: "[crate]:19",
+		[Dyn.PLACED]: true
 	};
 }, {
 	size: 1,

@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Str, RustString, Fmt, print, panicArguments, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/to_owned_associated_bound.rs", 13, 13);
-const panicSite1 = Location.at("fixtures/src/to_owned_associated_bound.rs", 23, 24);
+const panicSite0 = Location.at("tooling/fixtures/src/to_owned_associated_bound.rs", 13, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/to_owned_associated_bound.rs", 23, 24);
 type Borrowed = {
 	0: number;
 };

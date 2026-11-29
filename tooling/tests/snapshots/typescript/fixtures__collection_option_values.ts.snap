@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, RefRecord, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/collection_option_values.rs", 28, 65);
-const panicSite1 = Location.at("fixtures/src/collection_option_values.rs", 32, 52);
+const panicSite0 = Location.at("tooling/fixtures/src/collection_option_values.rs", 28, 65);
+const panicSite1 = Location.at("tooling/fixtures/src/collection_option_values.rs", 32, 52);
 export function main(): undefined {
 	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({

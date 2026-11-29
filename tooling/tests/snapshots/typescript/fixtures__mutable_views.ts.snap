@@ -4,13 +4,13 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Mem, unwinding, RangeFrom, ref, RefRecord, deref, RangeFull, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, Formatter, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/mutable_views.rs", 21, 5);
-const panicSite1 = Location.at("fixtures/src/mutable_views.rs", 26, 5);
-const panicSite2 = Location.at("fixtures/src/mutable_views.rs", 65, 43);
-const panicSite3 = Location.at("fixtures/src/mutable_views.rs", 66, 21);
-const panicSite4 = Location.at("fixtures/src/mutable_views.rs", 67, 23);
-const panicSite5 = Location.at("fixtures/src/mutable_views.rs", 68, 22);
-const panicSite6 = Location.at("fixtures/src/mutable_views.rs", 69, 27);
+const panicSite0 = Location.at("tooling/fixtures/src/mutable_views.rs", 21, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/mutable_views.rs", 26, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/mutable_views.rs", 65, 43);
+const panicSite3 = Location.at("tooling/fixtures/src/mutable_views.rs", 66, 21);
+const panicSite4 = Location.at("tooling/fixtures/src/mutable_views.rs", 67, 23);
+const panicSite5 = Location.at("tooling/fixtures/src/mutable_views.rs", 68, 22);
+const panicSite6 = Location.at("tooling/fixtures/src/mutable_views.rs", 69, 27);
 function derefed<
 	T,
 	U

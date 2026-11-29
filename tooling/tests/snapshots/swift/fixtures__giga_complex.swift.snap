@@ -83,7 +83,7 @@ extension crate {
             }
 
             public static func add(_ this: crate.giga_complex.Vector2, _ other: crate.giga_complex.Vector2) throws(RydshiftMirror.Panic) -> crate.giga_complex.Vector2 {
-                return crate.giga_complex.Vector2(x: try RydshiftMirror.Integer<Swift.Int32>.add(this.x, other.x, at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (26 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.add(this.y, other.y, at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (27 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                return crate.giga_complex.Vector2(x: try RydshiftMirror.Integer<Swift.Int32>.add(this.x, other.x, at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (26 as Swift.UInt32), column: (16 as Swift.UInt32))), y: try RydshiftMirror.Integer<Swift.Int32>.add(this.y, other.y, at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (27 as Swift.UInt32), column: (16 as Swift.UInt32))))
             }
         }
 
@@ -143,10 +143,10 @@ extension crate {
 
         public static func panic_case_refcell_double_borrow() throws(RydshiftMirror.Panic) -> () {
             let data: RydshiftMirror.RefCell<Swift.Int32> = RydshiftMirror.RefCell<Swift.Int32>((5 as Swift.Int32))
-            var mut_ref_1: RydshiftMirror.RefMut<Swift.Int32> = try data.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (109 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            var mut_ref_1: RydshiftMirror.RefMut<Swift.Int32> = try data.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (109 as Swift.UInt32), column: (30 as Swift.UInt32)))
             var live_mut_ref_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                var mut_ref_2: RydshiftMirror.RefMut<Swift.Int32> = try data.borrowMut(at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (114 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                var mut_ref_2: RydshiftMirror.RefMut<Swift.Int32> = try data.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (114 as Swift.UInt32), column: (30 as Swift.UInt32)))
                 var live_mut_ref_2: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -157,7 +157,7 @@ extension crate {
                             mut_ref_1 = written
                         }
                         let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value.place
-                        value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     }
                     do {
                         let called_closure_2: () -> RydshiftMirror.RefMut<Swift.Int32> = { () -> RydshiftMirror.RefMut<Swift.Int32> in
@@ -167,7 +167,7 @@ extension crate {
                             mut_ref_2 = written_1
                         }
                         let value_1 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.place
-                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                        value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     }
                     if RydshiftMirror.Live.holds(live_mut_ref_2) {
                         live_mut_ref_2 = false
@@ -206,7 +206,7 @@ extension crate {
             let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                 dropped.intoInner().drop()
             }
-            let _guard: RydshiftMirror.MutexGuard<Swift.Int32> = try (try crate.giga_complex.GLOBAL_LOCK.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (137 as Swift.UInt32), column: (37 as Swift.UInt32)))
+            let _guard: RydshiftMirror.MutexGuard<Swift.Int32> = try (try crate.giga_complex.GLOBAL_LOCK.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (137 as Swift.UInt32), column: (37 as Swift.UInt32)))
             var live__guard: Swift.Bool = true
             if RydshiftMirror.Live.holds(live__guard) {
                 live__guard = false
@@ -220,7 +220,7 @@ extension crate {
             let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                 dropped.intoInner().drop()
             }
-            let _guard2: RydshiftMirror.MutexGuard<Swift.Int32> = try (try crate.giga_complex.GLOBAL_LOCK.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (149 as Swift.UInt32), column: (38 as Swift.UInt32)))
+            let _guard2: RydshiftMirror.MutexGuard<Swift.Int32> = try (try crate.giga_complex.GLOBAL_LOCK.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (149 as Swift.UInt32), column: (38 as Swift.UInt32)))
             var live__guard2: Swift.Bool = true
             if RydshiftMirror.Live.holds(live__guard2) {
                 live__guard2 = false
@@ -231,8 +231,8 @@ extension crate {
 
         public static func level_5() throws(RydshiftMirror.Panic) -> () {
             let x: RydshiftMirror.Str = RydshiftMirror.Str("5")
-            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.fromStr(x).unwrap(RydshiftMirror.ParseIntError.Debug.self, at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (166 as Swift.UInt32), column: (30 as Swift.UInt32)))
-            let x_2: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (167 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            let x_1: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.fromStr(x).unwrap(RydshiftMirror.ParseIntError.Debug.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (166 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            let x_2: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.add(x_1, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (167 as Swift.UInt32), column: (13 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(x_2)
@@ -259,7 +259,7 @@ extension crate {
                     let called_closure_0: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
                         dropped.intoInner().drop()
                     }
-                    temporary = .`some`(try (try crate.giga_complex.GLOBAL_LOCK.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "fixtures/src/giga_complex.rs", line: (177 as Swift.UInt32), column: (62 as Swift.UInt32))))
+                    temporary = .`some`(try (try crate.giga_complex.GLOBAL_LOCK.lock()).unwrap(RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, called_closure_0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (177 as Swift.UInt32), column: (62 as Swift.UInt32))))
                     let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(temporary!.value)
                     let value_1: Swift.Int32 = args._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

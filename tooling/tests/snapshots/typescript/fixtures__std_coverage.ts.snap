@@ -4,7 +4,7 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Isize, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, Discriminant, VecDeque, ExitCode, Iter, Location, Cow } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/std_coverage.rs", 51, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/std_coverage.rs", 51, 5);
 function bytes(cow: Cow<number[] | SliceMut<number>, number[]>): [number | bigint, number[]] {
 	return [IntegerCrossing.wideHybrid(Vec.len(Cow.deref(cow, {
 		toOwned: (value: number[] | SliceMut<number>) => {

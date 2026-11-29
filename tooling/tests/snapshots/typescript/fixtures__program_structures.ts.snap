@@ -4,22 +4,22 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/program_structures.rs", 22, 9);
-const panicSite1 = Location.at("fixtures/src/program_structures.rs", 28, 13);
-const panicSite2 = Location.at("fixtures/src/program_structures.rs", 180, 17);
-const panicSite3 = Location.at("fixtures/src/program_structures.rs", 205, 44);
-const panicSite4 = Location.at("fixtures/src/program_structures.rs", 209, 45);
-const panicSite5 = Location.at("fixtures/src/program_structures.rs", 221, 43);
-const panicSite6 = Location.at("fixtures/src/program_structures.rs", 254, 11);
-const panicSite7 = Location.at("fixtures/src/program_structures.rs", 255, 12);
-const panicSite8 = Location.at("fixtures/src/program_structures.rs", 262, 24);
-const panicSite9 = Location.at("fixtures/src/program_structures.rs", 263, 24);
-const panicSite10 = Location.at("fixtures/src/program_structures.rs", 269, 10);
-const panicSite11 = Location.at("fixtures/src/program_structures.rs", 272, 36);
-const panicSite12 = Location.at("fixtures/src/program_structures.rs", 286, 9);
-const panicSite13 = Location.at("fixtures/src/program_structures.rs", 335, 10);
-const panicSite14 = Location.at("fixtures/src/program_structures.rs", 335, 32);
-const panicSite15 = Location.at("fixtures/src/program_structures.rs", 339, 14);
+const panicSite0 = Location.at("tooling/fixtures/src/program_structures.rs", 22, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/program_structures.rs", 28, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/program_structures.rs", 180, 17);
+const panicSite3 = Location.at("tooling/fixtures/src/program_structures.rs", 205, 44);
+const panicSite4 = Location.at("tooling/fixtures/src/program_structures.rs", 209, 45);
+const panicSite5 = Location.at("tooling/fixtures/src/program_structures.rs", 221, 43);
+const panicSite6 = Location.at("tooling/fixtures/src/program_structures.rs", 254, 11);
+const panicSite7 = Location.at("tooling/fixtures/src/program_structures.rs", 255, 12);
+const panicSite8 = Location.at("tooling/fixtures/src/program_structures.rs", 262, 24);
+const panicSite9 = Location.at("tooling/fixtures/src/program_structures.rs", 263, 24);
+const panicSite10 = Location.at("tooling/fixtures/src/program_structures.rs", 269, 10);
+const panicSite11 = Location.at("tooling/fixtures/src/program_structures.rs", 272, 36);
+const panicSite12 = Location.at("tooling/fixtures/src/program_structures.rs", 286, 9);
+const panicSite13 = Location.at("tooling/fixtures/src/program_structures.rs", 335, 10);
+const panicSite14 = Location.at("tooling/fixtures/src/program_structures.rs", 335, 32);
+const panicSite15 = Location.at("tooling/fixtures/src/program_structures.rs", 339, 14);
 function dropGlue1<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {

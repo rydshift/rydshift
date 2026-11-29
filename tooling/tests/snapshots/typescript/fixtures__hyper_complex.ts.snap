@@ -4,30 +4,30 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, I64, I128, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, eprint, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, Never, Discriminant, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { DynBound, Arguments, Argument, Ref, ParseIntError, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/hyper_complex.rs", 33, 15);
-const panicSite1 = Location.at("fixtures/src/hyper_complex.rs", 37, 10);
-const panicSite2 = Location.at("fixtures/src/hyper_complex.rs", 37, 24);
-const panicSite3 = Location.at("fixtures/src/hyper_complex.rs", 59, 14);
+const panicSite0 = Location.at("tooling/fixtures/src/hyper_complex.rs", 33, 15);
+const panicSite1 = Location.at("tooling/fixtures/src/hyper_complex.rs", 37, 10);
+const panicSite2 = Location.at("tooling/fixtures/src/hyper_complex.rs", 37, 24);
+const panicSite3 = Location.at("tooling/fixtures/src/hyper_complex.rs", 59, 14);
 const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const stdSite2 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite4 = Location.at("fixtures/src/hyper_complex.rs", 188, 10);
-const panicSite5 = Location.at("fixtures/src/hyper_complex.rs", 196, 9);
-const panicSite6 = Location.at("fixtures/src/hyper_complex.rs", 204, 26);
-const panicSite7 = Location.at("fixtures/src/hyper_complex.rs", 205, 23);
+const panicSite4 = Location.at("tooling/fixtures/src/hyper_complex.rs", 188, 10);
+const panicSite5 = Location.at("tooling/fixtures/src/hyper_complex.rs", 196, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/hyper_complex.rs", 204, 26);
+const panicSite7 = Location.at("tooling/fixtures/src/hyper_complex.rs", 205, 23);
 const stdSite3 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
-const panicSite8 = Location.at("fixtures/src/hyper_complex.rs", 250, 35);
-const panicSite9 = Location.at("fixtures/src/hyper_complex.rs", 256, 9);
-const panicSite10 = Location.at("fixtures/src/hyper_complex.rs", 256, 5);
-const panicSite11 = Location.at("fixtures/src/hyper_complex.rs", 302, 6);
-const panicSite12 = Location.at("fixtures/src/hyper_complex.rs", 302, 5);
-const panicSite13 = Location.at("fixtures/src/hyper_complex.rs", 336, 5);
-const panicSite14 = Location.at("fixtures/src/hyper_complex.rs", 431, 29);
-const panicSite15 = Location.at("fixtures/src/hyper_complex.rs", 431, 42);
-const panicSite16 = Location.at("fixtures/src/hyper_complex.rs", 418, 11);
-const panicSite17 = Location.at("fixtures/src/hyper_complex.rs", 448, 5);
-const panicSite18 = Location.at("fixtures/src/hyper_complex.rs", 79, 5);
-const panicSite19 = Location.at("fixtures/src/hyper_complex.rs", 85, 5);
+const panicSite8 = Location.at("tooling/fixtures/src/hyper_complex.rs", 250, 35);
+const panicSite9 = Location.at("tooling/fixtures/src/hyper_complex.rs", 256, 9);
+const panicSite10 = Location.at("tooling/fixtures/src/hyper_complex.rs", 256, 5);
+const panicSite11 = Location.at("tooling/fixtures/src/hyper_complex.rs", 302, 6);
+const panicSite12 = Location.at("tooling/fixtures/src/hyper_complex.rs", 302, 5);
+const panicSite13 = Location.at("tooling/fixtures/src/hyper_complex.rs", 336, 5);
+const panicSite14 = Location.at("tooling/fixtures/src/hyper_complex.rs", 431, 29);
+const panicSite15 = Location.at("tooling/fixtures/src/hyper_complex.rs", 431, 42);
+const panicSite16 = Location.at("tooling/fixtures/src/hyper_complex.rs", 418, 11);
+const panicSite17 = Location.at("tooling/fixtures/src/hyper_complex.rs", 448, 5);
+const panicSite18 = Location.at("tooling/fixtures/src/hyper_complex.rs", 79, 5);
+const panicSite19 = Location.at("tooling/fixtures/src/hyper_complex.rs", 85, 5);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -214,7 +214,7 @@ export function addThree<
 		let v!: Arguments;
 		const args: [T] = [tmp] satisfies [unknown];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary5.fmt)] satisfies Argument[];
-		v = Fmt.compose(["[fixtures/src/hyper_complex.rs:59:9] a + b + c = ", "\n"], args2, [{
+		v = Fmt.compose(["[tooling/fixtures/src/hyper_complex.rs:59:9] a + b + c = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -1007,7 +1007,7 @@ export function addGeneric<T>(a: T, b: T, dictionary1: {
 		let v!: Arguments;
 		const args: [T] = [tmp] satisfies [unknown];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary4.fmt)] satisfies Argument[];
-		v = Fmt.compose(["[fixtures/src/hyper_complex.rs:188:5] a + b = ", "\n"], args2, [{
+		v = Fmt.compose(["[tooling/fixtures/src/hyper_complex.rs:188:5] a + b = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -1698,7 +1698,7 @@ export function main(): undefined {
 		let v8!: Arguments;
 		const args15: [RefHolder] = [tmp] satisfies [unknown];
 		const args16: Argument[] = [Fmt.arg(args15[0], impl57.fmt)] satisfies Argument[];
-		v8 = Fmt.compose(["[fixtures/src/hyper_complex.rs:356:5] &holder = ", "\n"], args16, [{
+		v8 = Fmt.compose(["[tooling/fixtures/src/hyper_complex.rs:356:5] &holder = ", "\n"], args16, [{
 			arg: 0,
 			fill: " ",
 			align: null,

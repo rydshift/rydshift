@@ -1,0 +1,9 @@
+---
+source: tooling/tests/generated.rs
+---
+import "./fixtures_threads.std-locations.ts";
+import { Island } from "@rydshift/mirror";
+import { island } from "./fixtures_threads.island.ts";
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_threads:island:41");
+}

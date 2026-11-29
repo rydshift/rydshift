@@ -4,12 +4,12 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/wrapping_saturating.rs", 18, 5);
-const panicSite1 = Location.at("fixtures/src/wrapping_saturating.rs", 22, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 18, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 22, 5);
 const stdSite0 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
 const stdSite1 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
-const panicSite2 = Location.at("fixtures/src/wrapping_saturating.rs", 77, 5);
-const panicSite3 = Location.at("fixtures/src/wrapping_saturating.rs", 79, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 77, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 79, 5);
 const stdSite2 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
 const stdSite3 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
 type Counters = {

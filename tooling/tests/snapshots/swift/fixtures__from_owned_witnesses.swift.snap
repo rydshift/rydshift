@@ -9,7 +9,7 @@ extension crate {
             var live_source: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_source = false
-                let result: T = try Witness2.from(source, at: RydshiftMirror.Location(file: "fixtures/src/from_owned_witnesses.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                let result: T = try Witness2.from(source, at: RydshiftMirror.Location(file: "tooling/fixtures/src/from_owned_witnesses.rs", line: (9 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_source) {
                     live_source = false
                     try DropS.drop(source)
@@ -97,7 +97,7 @@ extension crate {
                 let code: RydshiftMirror.ExitCode = try crate.from_owned_witnesses.convert((0 as Swift.UInt8), RydshiftMirror.ExitCodeFromByte.self, RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.NoGlue<RydshiftMirror.ExitCode>.self)
                 do {
                     var value_12: RydshiftMirror.Arguments
-                    let args_8: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(code, RydshiftMirror.ExitCode.SUCCESS, at: RydshiftMirror.Location(file: "fixtures/src/from_owned_witnesses.rs", line: (29 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                    let args_8: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.ExitCode.PartialEq.eq(code, RydshiftMirror.ExitCode.SUCCESS, at: RydshiftMirror.Location(file: "tooling/fixtures/src/from_owned_witnesses.rs", line: (29 as Swift.UInt32), column: (20 as Swift.UInt32))))
                     let value_13: Swift.Bool = args_8._0
                     let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Boolean.Display.fmt(value_13, formatter_6)

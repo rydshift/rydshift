@@ -4,8 +4,8 @@ source: tooling/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, Fmt, print, unwinding, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-const panicSite0 = Location.at("fixtures/src/box_as_mut.rs", 4, 5);
-const panicSite1 = Location.at("fixtures/src/box_as_mut.rs", 10, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/box_as_mut.rs", 4, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/box_as_mut.rs", 10, 5);
 function increment<T>(value: T, dictionary1: {
 	"asMut"(value: T | Ref<T>): Ref<number>;
 }, drop0?: (value: T) => void): T {

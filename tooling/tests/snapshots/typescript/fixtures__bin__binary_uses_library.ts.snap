@@ -6,11 +6,11 @@ import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt
 import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
 import { LIMIT, GREETINGS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl6, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, VISITS, visit, produceAll, applyTwice, next } from "../library_api.ts";
 import type { Shape, Logger, Countdown } from "../library_api.ts";
-const panicSite0 = Location.at("fixtures/src/bin/binary_uses_library.rs", 17, 9);
-const panicSite1 = Location.at("fixtures/src/bin/binary_uses_library.rs", 45, 49);
-const panicSite2 = Location.at("fixtures/src/bin/binary_uses_library.rs", 49, 9);
-const panicSite3 = Location.at("fixtures/src/bin/binary_uses_library.rs", 53, 48);
-const panicSite4 = Location.at("fixtures/src/bin/binary_uses_library.rs", 59, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/bin/binary_uses_library.rs", 17, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/bin/binary_uses_library.rs", 45, 49);
+const panicSite2 = Location.at("tooling/fixtures/src/bin/binary_uses_library.rs", 49, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/bin/binary_uses_library.rs", 53, 48);
+const panicSite4 = Location.at("tooling/fixtures/src/bin/binary_uses_library.rs", 59, 9);
 function dropGlue0(value: Logger): void {
 	drop(value);
 }

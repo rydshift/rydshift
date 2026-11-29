@@ -22,11 +22,11 @@ extension crate {
             }
 
             public static func next(_ this: inout crate.peekable_peek_mut.Tracked) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
-                return try Self.next(&this, at: RydshiftMirror.Location(file: "fixtures/src/peekable_peek_mut.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.next(&this, at: RydshiftMirror.Location(file: "tooling/fixtures/src/peekable_peek_mut.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func next(_ this: RydshiftMirror.MutRef<crate.peekable_peek_mut.Tracked>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
-                return try Self.next(this, at: RydshiftMirror.Location(file: "fixtures/src/peekable_peek_mut.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                return try Self.next(this, at: RydshiftMirror.Location(file: "tooling/fixtures/src/peekable_peek_mut.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
 
             public static func next(_ this: RydshiftMirror.MutRef<crate.peekable_peek_mut.Tracked>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
@@ -61,7 +61,7 @@ extension crate {
                         let first: RydshiftMirror.MutRef<Swift.UInt32> = value!
                         do {
                             let value_1 = first
-                            value_1.value = try RydshiftMirror.Integer<Swift.UInt32>.mul(value_1.value, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "fixtures/src/peekable_peek_mut.rs", line: (24 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            value_1.value = try RydshiftMirror.Integer<Swift.UInt32>.mul(value_1.value, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/peekable_peek_mut.rs", line: (24 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         }
                         break block
                     }

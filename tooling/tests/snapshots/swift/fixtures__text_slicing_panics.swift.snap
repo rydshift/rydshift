@@ -9,7 +9,7 @@ extension crate {
             let text: RydshiftMirror.Str = RydshiftMirror.Str("h\u{e9}llo")
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str) = (try text.range((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (5 as Swift.UInt32), column: (31 as Swift.UInt32))), try text.range((1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (5 as Swift.UInt32), column: (44 as Swift.UInt32))), try text.from((3 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (5 as Swift.UInt32), column: (57 as Swift.UInt32))))
+                let args: (RydshiftMirror.Str, RydshiftMirror.Str, RydshiftMirror.Str) = (try text.range((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (5 as Swift.UInt32), column: (31 as Swift.UInt32))), try text.range((1 as Swift.UInt), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (5 as Swift.UInt32), column: (44 as Swift.UInt32))), try text.from((3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (5 as Swift.UInt32), column: (57 as Swift.UInt32))))
                 let value_1: RydshiftMirror.Str = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
@@ -66,12 +66,12 @@ extension crate {
         public static func panic_case_inside_a_character() throws(RydshiftMirror.Panic) -> () {
             let text: RydshiftMirror.Str = RydshiftMirror.Str("h\u{e9}llo")
             let called_closure_0: (Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt = { (index: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt in
-                return try RydshiftMirror.Integer<Swift.UInt>.sub(index, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (12 as Swift.UInt32), column: (48 as Swift.UInt32)))
+                return try RydshiftMirror.Integer<Swift.UInt>.sub(index, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (12 as Swift.UInt32), column: (48 as Swift.UInt32)))
             }
             let end: Swift.UInt = try text.find(("l" as Swift.Unicode.Scalar)).mapOr((0 as Swift.UInt), called_closure_0)
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.range((0 as Swift.UInt), end, at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (13 as Swift.UInt32), column: (25 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.range((0 as Swift.UInt), end, at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (13 as Swift.UInt32), column: (25 as Swift.UInt32))))
                 let value_1: RydshiftMirror.Str = args._0
                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
@@ -85,10 +85,10 @@ extension crate {
 
         public static func panic_case_past_the_end() throws(RydshiftMirror.Panic) -> () {
             let text: RydshiftMirror.Str = RydshiftMirror.Str("abc")
-            let end: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(text.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (18 as Swift.UInt32), column: (15 as Swift.UInt32)))
+            let end: Swift.UInt = try RydshiftMirror.Integer<Swift.UInt>.add(text.len, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (18 as Swift.UInt32), column: (15 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.to(end, at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (19 as Swift.UInt32), column: (25 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.to(end, at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (19 as Swift.UInt32), column: (25 as Swift.UInt32))))
                 let value_1: RydshiftMirror.Str = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
@@ -102,12 +102,12 @@ extension crate {
 
         public static func panic_case_start_after_end() throws(RydshiftMirror.Panic) -> () {
             let text: RydshiftMirror.Str = RydshiftMirror.Str("abcdef")
-            let value: (Swift.UInt, Swift.UInt) = (try RydshiftMirror.Integer<Swift.UInt>.sub(text.len, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (24 as Swift.UInt32), column: (25 as Swift.UInt32))), (2 as Swift.UInt))
+            let value: (Swift.UInt, Swift.UInt) = (try RydshiftMirror.Integer<Swift.UInt>.sub(text.len, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (24 as Swift.UInt32), column: (25 as Swift.UInt32))), (2 as Swift.UInt))
             let start: Swift.UInt = value.0
             let end: Swift.UInt = value.1
             do {
                 var value_1: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.range(start, end, at: RydshiftMirror.Location(file: "fixtures/src/text_slicing_panics.rs", line: (25 as Swift.UInt32), column: (25 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try text.range(start, end, at: RydshiftMirror.Location(file: "tooling/fixtures/src/text_slicing_panics.rs", line: (25 as Swift.UInt32), column: (25 as Swift.UInt32))))
                 let value_2: RydshiftMirror.Str = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_2, formatter)

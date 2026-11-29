@@ -948,7 +948,7 @@ extension crate {
             public typealias Bound1 = crate.associated_crate_bounds.impl4<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_crate_bounds.Tile<V>) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_crate_bounds.rs", line: (79 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_crate_bounds.rs", line: (79 as Swift.UInt32), column: (17 as Swift.UInt32))))
                 return (operand!, this._1)
             }
 
@@ -959,7 +959,7 @@ extension crate {
                     do throws(RydshiftMirror.Panic) {
                         let value: U = other
                         temporary = .`some`(try crate.associated_crate_bounds.impl5<V, Witness1, Witness2, Witness3, DropV>.part(this))
-                        let result: Swift.Bool = try Witness5.eq(value, temporary!, at: RydshiftMirror.Location(file: "fixtures/src/associated_crate_bounds.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        let result: Swift.Bool = try Witness5.eq(value, temporary!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_crate_bounds.rs", line: (83 as Swift.UInt32), column: (9 as Swift.UInt32)))
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
                             try DropV.drop(dropped.0)
@@ -994,7 +994,7 @@ extension crate {
                 let part: (V, Swift.UInt8) = try crate.associated_crate_bounds.impl5<V, Witness1, Witness2, Witness3, DropV>.part(this)
                 var live_part: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let operand: Swift.Optional<V> = .`some`(try Witness2.clone(part.0, at: RydshiftMirror.Location(file: "fixtures/src/associated_crate_bounds.rs", line: (91 as Swift.UInt32), column: (17 as Swift.UInt32))))
+                    let operand: Swift.Optional<V> = .`some`(try Witness2.clone(part.0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_crate_bounds.rs", line: (91 as Swift.UInt32), column: (17 as Swift.UInt32))))
                     let result: (V, Swift.UInt8) = (operand!, RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd(part.1, (10 as Swift.UInt8)))
                     if RydshiftMirror.Live.holds(live_part) {
                         live_part = false
@@ -1158,7 +1158,7 @@ extension crate {
                 let value_1 = { (chain: crate.associated_crate_bounds.Chain<(V, Swift.UInt8)>, link: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_crate_bounds.Chain<(V, Swift.UInt8)> in
                     var live_chain: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let operand_1: Swift.Optional<V> = .`some`(try Witness2.clone(`self`._0, at: RydshiftMirror.Location(file: "fixtures/src/associated_crate_bounds.rs", line: (115 as Swift.UInt32), column: (33 as Swift.UInt32))))
+                        let operand_1: Swift.Optional<V> = .`some`(try Witness2.clone(`self`._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_crate_bounds.rs", line: (115 as Swift.UInt32), column: (33 as Swift.UInt32))))
                         let operand_2: Swift.Optional<(V, Swift.UInt8)> = .`some`((operand_1!, link))
                         live_chain = false
                         let result: crate.associated_crate_bounds.Chain<(V, Swift.UInt8)> = crate.associated_crate_bounds.Chain<(V, Swift.UInt8)>.Link(operand_2!, RydshiftMirror.Box<crate.associated_crate_bounds.Chain<(V, Swift.UInt8)>>(chain))
@@ -1358,7 +1358,7 @@ extension crate {
                     do throws(RydshiftMirror.Panic) {
                         value_3 = part
                         temporary = .`some`(try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.copied(piece, crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated347_PartBound2.self))
-                        equal = try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated347_PartBound1.eq(value_3, temporary!, at: RydshiftMirror.Location(file: "fixtures/src/associated_crate_bounds.rs", line: (145 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                        equal = try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated347_PartBound1.eq(value_3, temporary!, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_crate_bounds.rs", line: (145 as Swift.UInt32), column: (17 as Swift.UInt32)))
                     } catch let panic {
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if case .`some`(let dropped) = temporary {
@@ -1380,7 +1380,7 @@ extension crate {
                         let wrapped: crate.associated_crate_bounds.Wrapped<Any> = try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.wrapped(piece, (3 as Swift.UInt8))
                         var live_wrapped: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let unwrapped: (Swift.Bool, Swift.UInt8) = (try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated347_PartBound1.eq(wrapped.part, part, at: RydshiftMirror.Location(file: "fixtures/src/associated_crate_bounds.rs", line: (149 as Swift.UInt32), column: (22 as Swift.UInt32))), wrapped.count)
+                            let unwrapped: (Swift.Bool, Swift.UInt8) = (try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>._Associated347_PartBound1.eq(wrapped.part, part, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_crate_bounds.rs", line: (149 as Swift.UInt32), column: (22 as Swift.UInt32))), wrapped.count)
                             let chosen: Swift.Array<RydshiftMirror.RustString> = [try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chosen(piece, crate.associated_crate_bounds.Either<Any>.Left(try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.part(piece))), try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chosen(piece, crate.associated_crate_bounds.Either<Any>.Right((4 as Swift.UInt8))), try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chosen(piece, crate.associated_crate_bounds.Either<Any>.Neither)]
                             let chain: crate.associated_crate_bounds.Chain<Any> = try crate.associated_crate_bounds.Maker__Associated357_Made_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>>.chained(piece, (3 as Swift.UInt8))
                             var live_chain: Swift.Bool = true
