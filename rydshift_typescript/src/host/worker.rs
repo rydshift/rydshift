@@ -411,6 +411,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.program.imports,
             ))
         }));
+        statements.extend(self.gathered_declarations());
         statements.extend(made);
         statements.push(js.expr_stmt(serve));
         Some((

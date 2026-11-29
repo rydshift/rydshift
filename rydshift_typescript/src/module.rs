@@ -15,9 +15,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if let CrateKind::Binary { entry: Some(entry) } = &self.krate.kind {
             body.extend(self.entry_statement(entry));
         }
-        let mut glue = self.recursive_statements.take();
-        glue.append(&mut self.locations.take().statements);
-        glue.append(&mut self.drop_glue_statements.take());
+        let mut glue = self.gathered_declarations();
         glue.append(&mut body);
         body = glue;
         let prologue = self.prologue();
@@ -35,5 +33,15 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.vec(statements),
             &self.js,
         )
+    }
+
+    /// What the code written so far declares ahead of itself: recursive glue, the panic sites and
+    /// the standard library's it names, and drop glue. Every program the codegen writes holds
+    /// them, or a name its code uses is declared nowhere.
+    pub(crate) fn gathered_declarations(&self) -> Vec<Statement<'a>> {
+        let mut glue = self.recursive_statements.take();
+        glue.append(&mut self.locations.take().statements);
+        glue.append(&mut self.drop_glue_statements.take());
+        glue
     }
 }

@@ -42,6 +42,7 @@ pub(super) fn tabled_layouts_module(context: &CrateContext<'_>) -> Option<Output
     let codecs = codegen.set_tabled_codecs(&krate.composed_identities, span);
     let js = &codegen.js;
     let mut statements = codegen.import_statements();
+    statements.extend(codegen.gathered_declarations());
     statements.push(js.expr_stmt(set));
     statements.push(js.expr_stmt(codecs));
     let program = Program::new(
