@@ -5,7 +5,7 @@ import { instantiate, Island } from "../src/island/island.ts";
 
 /** A crate with islands written by hand, built for the island target by `build:island-probe`. */
 export const PROBE: URL = process.env.RYDSHIFT_ISLAND_PROBE === undefined
-	? new URL("../../../target/wasm64-wasip1/debug/mirror_island_probe.wasm", import.meta.url)
+	? new URL("../../../target/wasm64-wasip1/debug/island_probe.wasm", import.meta.url)
 	: pathToFileURL(process.env.RYDSHIFT_ISLAND_PROBE);
 
 /** The key the probe's crate exports its support under. */

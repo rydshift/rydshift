@@ -1,6 +1,6 @@
 // What the replays of the native oracles share: the comparisons every element of a case answers
-// with, as `mirror/kernel`'s `src/oracle/comparisons.rs` makes them, what the case saw of them,
-// and the tally of results that agree with Rust's.
+// with, as `tooling/oracles/std_oracle`'s `src/oracle/comparisons.rs` makes them, what the case saw
+// of them, and the tally of results that agree with Rust's.
 
 #if canImport(Glibc)
     import Glibc

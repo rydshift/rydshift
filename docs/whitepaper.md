@@ -220,9 +220,9 @@ one that keeps exact parity.
   Rust takes them from the C library where the platform has one, whose last digit
   varies by platform and by processor, so the reference is the deterministic one:
   the math Rust brings where it brings its own, the pinned toolchain's `libm`
-  (`mirror/libm`, copied by `pixi run generate:libm` and held to the toolchain's by
+  (`tooling/oracles/libm`, copied by `pixi run generate:libm` and held to the toolchain's by
   a gate). Each port matches it bit for bit, and parity's native run computes with it
-  too (`mirror/reference_math`, which the fixture probe links in place of the C
+  too (`tooling/oracles/reference_math`, which the fixture probe links in place of the C
   library's). JavaScript's built-in `Math` functions and the platform's are not used:
   they differ from Rust's in the last digit on some inputs.
 

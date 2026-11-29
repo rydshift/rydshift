@@ -1,6 +1,6 @@
 // The runtime's sorts, selection and binary heap against Rust's own: every case the native oracle
-// (`mirror/kernel`'s `sort_oracle`, on standard input) ran is run again here, and each must
-// compare the same elements in the same order, end the same way, and leave every element where
+// (`tooling/oracles/std_oracle`'s `sort_oracle`, on standard input) ran is run again here, and each
+// must compare the same elements in the same order, end the same way, and leave every element where
 // Rust left it.
 
 #if canImport(Glibc)

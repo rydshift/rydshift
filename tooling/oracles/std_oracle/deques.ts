@@ -3,23 +3,23 @@
 // case's elements, and after each step it must have Rust's capacity and wrap where Rust's ring
 // does: its two slices as long as Rust's.
 // The standard library's panic locations are set, as a program's root module sets them.
-import "../typescript/test/setup.ts";
-import { filter } from "../typescript/src/iter/adapters.ts";
-import { ArrayIter } from "../typescript/src/iter/iter.ts";
-import { numericRange } from "../typescript/src/ops/range.ts";
-import type { SortLayout } from "../typescript/src/slice/sort/layout.ts";
-import { exactCount, made } from "../typescript/src/vec/capacity.ts";
-import { length } from "../typescript/src/vec/indexing.ts";
-import { drain } from "../typescript/src/collections/vec-deque/drain.ts";
+import "../../../mirror/typescript/test/setup.ts";
+import { filter } from "../../../mirror/typescript/src/iter/adapters.ts";
+import { ArrayIter } from "../../../mirror/typescript/src/iter/iter.ts";
+import { numericRange } from "../../../mirror/typescript/src/ops/range.ts";
+import type { SortLayout } from "../../../mirror/typescript/src/slice/sort/layout.ts";
+import { exactCount, made } from "../../../mirror/typescript/src/vec/capacity.ts";
+import { length } from "../../../mirror/typescript/src/vec/indexing.ts";
+import { drain } from "../../../mirror/typescript/src/collections/vec-deque/drain.ts";
 import {
 	append, clear, extend, insert, makeContiguous, remove, resize, retain, rotateLeft, rotateRight, splitOff,
 	swapRemoveBack, swapRemoveFront, truncate,
-} from "../typescript/src/collections/vec-deque/moves.ts";
-import { CloneVecDeque } from "../typescript/src/collections/vec-deque/records.ts";
+} from "../../../mirror/typescript/src/collections/vec-deque/moves.ts";
+import { CloneVecDeque } from "../../../mirror/typescript/src/collections/vec-deque/records.ts";
 import {
 	asSlices, capacityVecDeque, from, intoIter, newVecDeque, popBack, popFront, pushBack, pushFront, reserve, reserveExact,
 	shrinkTo, shrinkToFit, type VecDeque, withCapacity,
-} from "../typescript/src/collections/vec-deque/vec-deque.ts";
+} from "../../../mirror/typescript/src/collections/vec-deque/vec-deque.ts";
 import { compare, finish } from "./compare.ts";
 
 const COPIED = { clone: (value: number) => value };
@@ -104,7 +104,7 @@ function replayed(steps: string[], layout: SortLayout): string {
 	return shapes.join(" ");
 }
 
-const oracle = new URL("../../target/release/deque_oracle", import.meta.url);
+const oracle = new URL("../../../target/release/deque_oracle", import.meta.url);
 const output = await new Deno.Command(oracle, { stdout: "piped", stderr: "inherit" }).output();
 if (!output.success) throw new Error("the deque oracle failed");
 for (const line of new TextDecoder().decode(output.stdout).split("\n")) {

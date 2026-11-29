@@ -1,10 +1,10 @@
 // The runtime's integers against Rust's own: every width's arithmetic, bit operations, casts,
 // formatting and parsing, on operands biased to the edges of each width, compared by the text
 // Rust's `Debug` writes of each result. A panic on one side must be a panic on the other.
-import { F32, F64, I128, I16, I32, I64, I8, U128, U16, U32, U64, U8 } from "../typescript/src/index.ts";
-import { DebugParseIntError, ParseIntError } from "../typescript/src/num/integer/errors.ts";
-import { Formatter } from "../typescript/src/fmt/fmt.ts";
-import { RustPanic } from "../typescript/src/lang/panic.ts";
+import { F32, F64, I128, I16, I32, I64, I8, U128, U16, U32, U64, U8 } from "../../../mirror/typescript/src/index.ts";
+import { DebugParseIntError, ParseIntError } from "../../../mirror/typescript/src/num/integer/errors.ts";
+import { Formatter } from "../../../mirror/typescript/src/fmt/fmt.ts";
+import { RustPanic } from "../../../mirror/typescript/src/lang/panic.ts";
 import { kernel, rendered } from "./kernel.ts";
 import { compare, finish } from "./compare.ts";
 

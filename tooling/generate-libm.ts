@@ -1,7 +1,7 @@
-// Copies the pinned toolchain's own `libm` into `mirror/libm`: the math Rust computes where it
-// brings its own, which the runtimes port and the native reference of parity computes with.
-// `tooling/tests/libm.rs` holds the copy to the toolchain's.
-// usage: deno run -A tooling/generate-libm.ts
+// Copies the pinned toolchain's own `libm` into `tooling/oracles/libm`: the math Rust computes
+// where it brings its own, which the runtimes port and the native reference of parity computes
+// with. `tooling/tests/libm.rs` holds the copy to the toolchain's. usage: deno run -A
+// tooling/generate-libm.ts
 /** What builds the crate: its manifest, its build script and its source. */
 const COPIED = ["Cargo.toml", "build.rs", "configure.rs", "LICENSE.txt", "src"];
 
@@ -24,7 +24,7 @@ if (!printed.success) {
 }
 const sysroot = new TextDecoder().decode(printed.stdout).trim();
 const source = `${sysroot}/lib/rustlib/src/rust/library/compiler-builtins/libm`;
-const target = `${root}mirror/libm`;
+const target = `${root}tooling/oracles/libm`;
 
 await Deno.remove(target, { recursive: true }).catch((error) => {
   if (!(error instanceof Deno.errors.NotFound)) throw error;
@@ -36,4 +36,4 @@ await Deno.writeTextFile(
   `${target}/rustfmt.toml`,
   "# The toolchain's own libm, kept as it wrote it: `tooling/generate-libm.ts` copies it.\ndisable_all_formatting = true\n",
 );
-console.log(`copied the libm of ${sysroot} into mirror/libm`);
+console.log(`copied the libm of ${sysroot} into tooling/oracles/libm`);

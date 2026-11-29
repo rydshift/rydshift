@@ -1,8 +1,8 @@
 // The runtime's `BTreeMap` and `BTreeSet` against Rust's own: every case the native oracle
-// (`mirror/kernel`'s `btree_oracle`, on standard input) ran is run again here, and each must give
-// the same results, compare the same keys in the same order, drop the same values in the same
-// order, end the same way and hold the same keys. Which keys a search compares follows the shape
-// of the tree, so a tree that compares as Rust's does has Rust's shape.
+// (`tooling/oracles/std_oracle`'s `btree_oracle`, on standard input) ran is run again here, and
+// each must give the same results, compare the same keys in the same order, drop the same values in
+// the same order, end the same way and hold the same keys. Which keys a search compares follows the
+// shape of the tree, so a tree that compares as Rust's does has Rust's shape.
 
 #if canImport(Glibc)
     import Glibc

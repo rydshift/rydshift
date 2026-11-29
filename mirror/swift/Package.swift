@@ -30,13 +30,16 @@ let package = Package(
         // What Linux's C library declares only for GNU's extensions, which the mirror calls there.
         .target(name: "RydshiftSystem", path: "Sources/RydshiftSystem"),
         .target(name: "RydshiftMirror", dependencies: ["RydshiftSystem"], path: "Sources/RydshiftMirror"),
-        // Replays Rust's text of floats, which `mirror/kernel`'s `float_text_oracle` writes.
+        // Replays Rust's text of floats, which `tooling/oracles/std_oracle`'s
+        // `float_text_oracle` writes.
         .executableTarget(
             name: "FloatText", dependencies: ["RydshiftMirror"], path: "Oracles/FloatText"),
-        // Replays Rust's own libm, which `mirror/kernel`'s `float_math_oracle` computes with.
+        // Replays Rust's own libm, which `tooling/oracles/std_oracle`'s `float_math_oracle`
+        // computes with.
         .executableTarget(
             name: "FloatMath", dependencies: ["RydshiftMirror"], path: "Oracles/FloatMath"),
-        // What the replays of `mirror/kernel`'s oracles share: the comparisons and the tally.
+        // What the replays of `tooling/oracles/std_oracle`'s oracles share: the comparisons and
+        // the tally.
         .target(name: "OracleSupport", dependencies: ["RydshiftMirror"], path: "Oracles/Support"),
         // Replays Rust's sorts, selection and binary heap, which `sort_oracle` writes.
         .executableTarget(

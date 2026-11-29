@@ -1,8 +1,9 @@
-//! Rust's `VecDeque` layouts, run natively on cases the runtimes replay (`mirror/kernel/deques.ts`,
-//! `mirror/swift/Oracles/Deques`). Each line is a case: the size and alignment of its elements,
-//! the operations it ran, and after each the deque's capacity and the lengths of the two slices
-//! `as_slices` gives. Where the ring wraps follows from the operations alone, by `VecDeque`'s
-//! own moves and `RawVec`'s growth, which reads the elements' layout.
+//! Rust's `VecDeque` layouts, run natively on cases the runtimes replay
+//! (`tooling/oracles/std_oracle/deques.ts`, `mirror/swift/Oracles/Deques`). Each line is a case:
+//! the size and alignment of its elements, the operations it ran, and after each the deque's
+//! capacity and the lengths of the two slices `as_slices` gives. Where the ring wraps follows from
+//! the operations alone, by `VecDeque`'s own moves and `RawVec`'s growth, which reads the elements'
+//! layout.
 
 use std::collections::VecDeque;
 use std::io::{self, BufWriter, Write};

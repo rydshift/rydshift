@@ -2,7 +2,7 @@
 // runtime (`slice/sort/rust-layout.ts` and what composes it) must give rustc's size and
 // alignment, and the sizes of an option and of an option of an option of the type, which follow
 // from its niche.
-import { enumeration } from "../typescript/src/slice/sort/enumeration.ts";
+import { enumeration } from "../../../mirror/typescript/src/slice/sort/enumeration.ts";
 import {
 	arrayLayout,
 	type LayoutInteger,
@@ -10,8 +10,8 @@ import {
 	nicheMax,
 	REPR_RUST,
 	type RustLayout,
-} from "../typescript/src/slice/sort/rust-layout.ts";
-import { univariant } from "../typescript/src/slice/sort/univariant.ts";
+} from "../../../mirror/typescript/src/slice/sort/rust-layout.ts";
+import { univariant } from "../../../mirror/typescript/src/slice/sort/univariant.ts";
 
 const WORD_MAX = (1n << 64n) - 1n;
 
@@ -154,7 +154,7 @@ function option(layout: RustLayout): RustLayout {
 	return enumeration([[], [layout]], [0n, 1n], REPR_RUST);
 }
 
-const oracle = new URL("../../target/release/layout_oracle", import.meta.url);
+const oracle = new URL("../../../target/release/layout_oracle", import.meta.url);
 const output = await new Deno.Command(oracle, { stdout: "piped", stderr: "inherit" }).output();
 if (!output.success) throw new Error(`the layout oracle failed with ${output.code}`);
 let cases = 0;

@@ -1,8 +1,8 @@
 //! Rust's `BTreeMap` and `BTreeSet`, run natively on cases the runtime's port replays
-//! (`mirror/kernel/btrees.ts`). Each line is a case: the operations it ran and what each gave,
-//! which keys its comparisons compared, in order, with the ids of what its drops dropped, how it
-//! ended and what the collection held. Which keys a search compares follows the shape of the
-//! tree, so a replay that compares the same keys holds a tree of the same shape.
+//! (`tooling/oracles/std_oracle/btrees.ts`). Each line is a case: the operations it ran and what
+//! each gave, which keys its comparisons compared, in order, with the ids of what its drops
+//! dropped, how it ended and what the collection held. Which keys a search compares follows the
+//! shape of the tree, so a replay that compares the same keys holds a tree of the same shape.
 
 #[path = "../../oracle/comparisons.rs"]
 mod comparisons;

@@ -299,7 +299,7 @@ XCUITests. The runner runs each as `project/apple/<destination>` on macOS, and e
 too (`pixi run apple:test:macos`, `apple:test:ios`, `apple:test:catalyst`, and
 `apple:test:swiftui:<macos | ios | catalyst>`).
 
-## `mirror/kernel/`
+## `tooling/oracles/std_oracle/`
 
 Rust's own standard library exported for `wasm32`, with the scripts that
 compare the runtime against it: its float math (`oracle.ts`), its integers' arithmetic, bit
@@ -314,10 +314,10 @@ ended and where it left them; `sorts.ts` replays every case through the runtime.
 `float_text_oracle` writes what each placeholder `text.ts` checks writes of the same floats
 (`src/oracle/float_text.rs`, which the kernel's export shares), for the Swift runtime's
 `FloatText` (`mirror/swift/Oracles/`) to replay, and `float_math_oracle` what Rust's own libm
-(`mirror/libm`) gives of each float function over the inputs `oracle.ts` reads, for `FloatMath`
-(`pixi run test:float-swift`). Parity's native run takes the C library's float functions from
-`mirror/reference_math` (the fixture probe links it), so what a module prints of them is Rust's
-own libm on every host. Its binary `location_oracle` makes each panic
+(`tooling/oracles/libm`) gives of each float function over the inputs `oracle.ts` reads, for
+`FloatMath` (`pixi run test:float-swift`). Parity's native run takes the C library's float
+functions from `tooling/oracles/reference_math` (the fixture probe links it), so what a module
+prints of them is Rust's own libm on every host. Its binary `location_oracle` makes each panic
 of the standard library's that is not `#[track_caller]` (overflow in `Sum` and `pow`, capacity
 overflow, a sort's order violation, a panic in cleanup, a failed spawn) and writes where Rust
 reports it, which depends on the machine that builds (`rust-src` installed or not). Native,

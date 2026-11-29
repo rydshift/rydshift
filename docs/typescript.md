@@ -123,8 +123,8 @@ and a context its `Debug`.
 
 `@rydshift/mirror`, the runtime the generated code
 imports. Published on npm; `pixi run build:mirror` builds its `dist/`. Its float
-functions (`src/num/libm/`) are a port of Rust's `libm`, the toolchain's own (`mirror/libm`),
-which `pixi run test:float` holds it to; nothing in it is itself WebAssembly. Its sources are one directory per family, named for the family's path in
+functions (`src/num/libm/`) are a port of Rust's `libm`, the toolchain's own
+(`tooling/oracles/libm`), which `pixi run test:float` holds it to; nothing in it is itself WebAssembly. Its sources are one directory per family, named for the family's path in
 `std` (`option/`, `cmp/`, `fmt/`, `cell/`, `sync/`, `collections/hash-map/`,
 `num/integer/`); `lang/` holds what the language itself needs and no library module does
 (references, trait objects, tuples, closures, the trait record types, panics). A family's
@@ -618,4 +618,5 @@ one without is told which it calls. Nothing else imports the entry.
 What the kernels are compiled from, and `embed.ts`, which writes
 them into the runtime: `pixi run build:kernels`, which `build:mirror`, `test` and `test:mirror`
 run first. One export for each kernel, Rust's own function. A function joins it where the port is much slower than it in
-`mirror/kernel/benchmark.ts`, and where a faster port can be written exactly, that comes first.
+`tooling/oracles/std_oracle/benchmark.ts`, and where a faster port can be written exactly,
+that comes first.

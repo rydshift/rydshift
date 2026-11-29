@@ -1,5 +1,5 @@
-// Replays Rust's own libm (`mirror/kernel`'s `float_math_oracle`, on standard input) through the
-// runtime's port: every case of every float function, against the bits Rust's gave.
+// Replays Rust's own libm (`tooling/oracles/std_oracle`'s `float_math_oracle`, on standard input)
+// through the runtime's port: every case of every float function, against the bits Rust's gave.
 
 #if canImport(Glibc)
     import Glibc

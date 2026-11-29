@@ -106,8 +106,8 @@ Each crate's root module declares `crate._stdLocations`, a `StdLocations` of its
 (`collections`, `slices`, `iterators`, `text`, `library`), each a struct of one `Location` per
 site (`mirror/swift/Sources/RydshiftMirror/lang/std-locations/`), in the order the IR's
 `sites!` declares them. `pixi run generate:locations` writes those structs from the IR's sites
-(`mirror/kernel/swift-locations.ts`), with the runtime tests' table, and fails where the oracle
-located other sites than the IR declares. The Swift back end places each site from the IR's table
+(`tooling/oracles/std_oracle/swift-locations.ts`), with the runtime tests' table, and fails
+where the oracle located other sites than the IR declares. The Swift back end places each site from the IR's table
 and the crate's `std_source`. The runtime reads a site as
 `StdLocations.current.<family>.<site>`, and reading it before the table is set is a fatal error.
 
@@ -126,8 +126,8 @@ last, and so do the methods of the runtime's records of the tracked traits; a ca
 location to is handed it last where its family did not hand it (`expressions/calls.rs`), and a
 call whose lowering is no runtime call is an error at its span. `pixi run generate:locations`
 writes the runtime's table as one constant per site, a `StdSite` of its file, line and column
-(`mirror/typescript/src/lang/std-locations.ts`, from `mirror/kernel/typescript-locations.ts`),
-which the runtime code that reports the site imports, so that a bundle keeps only the sites the
+(`mirror/typescript/src/lang/std-locations.ts`, from
+`tooling/oracles/std_oracle/typescript-locations.ts`), which the runtime code that reports the site imports, so that a bundle keeps only the sites the
 program reaches. The program places them: its crate writes a module of its own,
 `<crate>.std-locations.ts` beside its island's loader, which every module of the crate imports
 first, as any of them may be the first one loaded (`rydshift_typescript/src/std_locations.rs`),
@@ -146,12 +146,12 @@ variant field selected by `Result`.
 
 ## Holding the table to Rust's
 
-`mirror/kernel`'s binary `location_oracle` raises each standard-library site natively and writes
-where Rust reported it. It is built with the `oracle` profile: optimized, with overflow checks. A
+`tooling/oracles/std_oracle`'s binary `location_oracle` raises each standard-library site
+natively and writes where Rust reported it. It is built with the `oracle` profile: optimized, with overflow checks. A
 probe whose tracked method a std function calls panics in a `#[track_caller]` helper, as a closure
 between would report its own location. `pixi run generate:locations`
-(`mirror/kernel/generate-locations.ts`) writes the table from it, and `pixi run test:locations`
-(`check-locations.ts`) compiles an empty binary with the driver and requires every site of the
+(`tooling/oracles/std_oracle/generate-locations.ts`) writes the table from it, and
+`pixi run test:locations` (`check-locations.ts`) compiles an empty binary with the driver and requires every site of the
 generated table to be either:
 
 - located by the oracle at the same file, line and column; or

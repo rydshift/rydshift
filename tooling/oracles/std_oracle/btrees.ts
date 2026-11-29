@@ -4,15 +4,15 @@
 // hold the same keys. Which keys a search compares follows the shape of the tree, so a tree that
 // compares as Rust's does has Rust's shape.
 // The standard library's panic locations are set, as a program's root module sets them.
-import "../typescript/test/setup.ts";
-import { BTreeMap, BTreeSet } from "../typescript/src/index.ts";
-import type { BTreeMap as Map } from "../typescript/src/collections/btree-map/btree-map.ts";
-import type { BTreeSet as Set } from "../typescript/src/collections/btree-set/btree-set.ts";
-import type { Ord, PartialEq, PartialOrd } from "../typescript/src/lang/traits.ts";
-import type { RangeBounds } from "../typescript/src/ops/range.ts";
-import type { EntryDrops } from "../typescript/src/collections/entry-drops.ts";
-import { RustPanic, unwinding, withCleanup } from "../typescript/src/lang/panic.ts";
-import { dropEach } from "../typescript/src/vec/element.ts";
+import "../../../mirror/typescript/test/setup.ts";
+import { BTreeMap, BTreeSet } from "../../../mirror/typescript/src/index.ts";
+import type { BTreeMap as Map } from "../../../mirror/typescript/src/collections/btree-map/btree-map.ts";
+import type { BTreeSet as Set } from "../../../mirror/typescript/src/collections/btree-set/btree-set.ts";
+import type { Ord, PartialEq, PartialOrd } from "../../../mirror/typescript/src/lang/traits.ts";
+import type { RangeBounds } from "../../../mirror/typescript/src/ops/range.ts";
+import type { EntryDrops } from "../../../mirror/typescript/src/collections/entry-drops.ts";
+import { RustPanic, unwinding, withCleanup } from "../../../mirror/typescript/src/lang/panic.ts";
+import { dropEach } from "../../../mirror/typescript/src/vec/element.ts";
 import { compare, finish } from "./compare.ts";
 import { Comparisons, FNV_OFFSET, FNV_PRIME, KEY_CALL, KEY_DROP, type Element } from "./comparisons.ts";
 
@@ -316,7 +316,7 @@ function runCase(kind: string, mode: string, labels: readonly string[]): string 
   return `${given.join(",")}|${comparisons.calls}|${comparisons.hash}|${held.join(",")}|${outcome}`;
 }
 
-const oracle = new URL("../../target/release/btree_oracle", import.meta.url);
+const oracle = new URL("../../../target/release/btree_oracle", import.meta.url);
 const output = await new Deno.Command(oracle, { stdout: "piped", stderr: "inherit" }).output();
 if (!output.success) throw new Error(`the B-tree oracle failed with ${output.code}`);
 let cases = 0;

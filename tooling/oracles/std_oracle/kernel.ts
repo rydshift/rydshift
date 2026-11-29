@@ -1,8 +1,8 @@
 // Calls into Rust's own standard library, exported for `wasm32` by the kernel, for the oracles
 // that compare the runtime against it.
-import { type FormatSpec, Formatter, toString as toStringFormatter } from "../typescript/src/fmt/fmt.ts";
+import { type FormatSpec, Formatter, toString as toStringFormatter } from "../../../mirror/typescript/src/fmt/fmt.ts";
 
-const wasmUrl = new URL("../../target/wasm32-unknown-unknown/release/mirror_kernel.wasm", import.meta.url);
+const wasmUrl = new URL("../../../target/wasm32-unknown-unknown/release/std_oracle.wasm", import.meta.url);
 const compiled = await WebAssembly.compile(await Deno.readFile(wasmUrl));
 
 /** A trap leaves the instance's stack where it stopped, so the next call gets a fresh one. */

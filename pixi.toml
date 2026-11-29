@@ -51,49 +51,49 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 # Rust's own float functions the runtime's port is slowest at, compiled to WebAssembly and written
 # into the runtime, which a program built with WebAssembly calls in place of the port.
 "build:kernels" = "cargo build -p runtime_kernels --lib --release --target wasm32-unknown-unknown && deno run --allow-read --allow-write mirror/runtime_kernels/embed.ts target/wasm32-unknown-unknown/release/runtime_kernels.wasm mirror/typescript/src/kernels/bytes.ts"
-"build:kernel" = "cargo build -p mirror_kernel --lib --release --target wasm32-unknown-unknown"
+"build:std-oracle" = "cargo build -p std_oracle --lib --release --target wasm32-unknown-unknown"
 # Rust's sorts and binary heap, run natively: what a sort does depends on the host's layout,
 # and a panic in one must unwind to show where it leaves the elements.
-"build:sort-oracle" = "cargo build -p mirror_kernel --release --bin sort_oracle"
-"build:layout-oracle" = "cargo build -p mirror_kernel --release --bin layout_oracle"
-"generate:layout-cases" = "deno run -A mirror/kernel/generate-layout-cases.ts"
+"build:sort-oracle" = "cargo build -p std_oracle --release --bin sort_oracle"
+"build:layout-oracle" = "cargo build -p std_oracle --release --bin layout_oracle"
+"generate:layout-cases" = "deno run -A tooling/oracles/std_oracle/generate-layout-cases.ts"
 # Rust's B-tree, run natively: which keys a search compares follows the shape of the tree.
-"build:btree-oracle" = "cargo build -p mirror_kernel --release --bin btree_oracle"
+"build:btree-oracle" = "cargo build -p std_oracle --release --bin btree_oracle"
 # A hand-written crate with islands, built the way an island is: for the island target, with a
 # standard library compiled to unwind. The unwinding has to be asked of the compiler itself;
 # a profile cannot ask for it on a target whose default is to abort.
 "build:island-probe" = { cmd = "deno run -A tooling/island-probe.ts", depends-on = ["build:compiler"] }
-"test:float" = { cmd = "deno run -A mirror/kernel/oracle.ts", depends-on = ["build:kernel"] }
-"test:integers" = { cmd = "deno run -A mirror/kernel/integers.ts", depends-on = ["build:kernel"] }
-"test:text" = { cmd = "deno run -A mirror/kernel/text.ts", depends-on = ["build:kernel"] }
-"build:float-text-oracle" = "cargo build -p mirror_kernel --release --bin float_text_oracle"
-"build:float-math-oracle" = "cargo build -p mirror_kernel --release --bin float_math_oracle"
-"build:location-oracle" = "cargo build -p mirror_kernel --profile oracle --bin location_oracle"
+"test:float" = { cmd = "deno run -A tooling/oracles/std_oracle/oracle.ts", depends-on = ["build:std-oracle"] }
+"test:integers" = { cmd = "deno run -A tooling/oracles/std_oracle/integers.ts", depends-on = ["build:std-oracle"] }
+"test:text" = { cmd = "deno run -A tooling/oracles/std_oracle/text.ts", depends-on = ["build:std-oracle"] }
+"build:float-text-oracle" = "cargo build -p std_oracle --release --bin float_text_oracle"
+"build:float-math-oracle" = "cargo build -p std_oracle --release --bin float_math_oracle"
+"build:location-oracle" = "cargo build -p std_oracle --profile oracle --bin location_oracle"
 # The Swift runtime's floats as text, against Rust's, over the bit patterns `test:text` checks.
 "test:float-swift" = { cmd = "target/release/float_math_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release FloatMath", depends-on = ["build:float-math-oracle"] }
 "test:text-swift" = { cmd = "target/release/float_text_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release FloatText", depends-on = ["build:float-text-oracle"] }
-"test:sorts" = { cmd = "deno run -A mirror/kernel/sorts.ts", depends-on = ["build:sort-oracle"] }
+"test:sorts" = { cmd = "deno run -A tooling/oracles/std_oracle/sorts.ts", depends-on = ["build:sort-oracle"] }
 "test:sorts-swift" = { cmd = "target/release/sort_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Sorts", depends-on = ["build:sort-oracle"] }
 "test:btrees-swift" = { cmd = "target/release/btree_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release BTrees", depends-on = ["build:btree-oracle"] }
 # rustc's layouts of generated types, against the TypeScript runtime's composed ones.
-"test:layouts" = { cmd = "deno run -A mirror/kernel/layouts.ts", depends-on = ["build:layout-oracle"] }
+"test:layouts" = { cmd = "deno run -A tooling/oracles/std_oracle/layouts.ts", depends-on = ["build:layout-oracle"] }
 "test:layouts-swift" = { cmd = "target/release/layout_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Layouts", depends-on = ["build:layout-oracle"] }
 # Rust's vector capacities, run natively, against the Swift runtime's, operation by operation.
-"build:vec-oracle" = "cargo build -p mirror_kernel --release --bin vec_oracle"
-"build:deque-oracle" = "cargo build -p mirror_kernel --release --bin deque_oracle"
+"build:vec-oracle" = "cargo build -p std_oracle --release --bin vec_oracle"
+"build:deque-oracle" = "cargo build -p std_oracle --release --bin deque_oracle"
 "test:vectors-swift" = { cmd = "target/release/vec_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Vectors", depends-on = ["build:vec-oracle"] }
-"test:btrees" = { cmd = "deno run -A mirror/kernel/btrees.ts", depends-on = ["build:btree-oracle"] }
-"test:deques" = { cmd = "deno run -A mirror/kernel/deques.ts", depends-on = ["build:deque-oracle"] }
+"test:btrees" = { cmd = "deno run -A tooling/oracles/std_oracle/btrees.ts", depends-on = ["build:btree-oracle"] }
+"test:deques" = { cmd = "deno run -A tooling/oracles/std_oracle/deques.ts", depends-on = ["build:deque-oracle"] }
 "test:deques-swift" = { cmd = "target/release/deque_oracle | swift run --package-path mirror/swift --scratch-path target/swift/mirror -c release Deques", depends-on = ["build:deque-oracle"] }
-"generate:unicode" = { cmd = "deno run -A mirror/kernel/generate-unicode.ts", depends-on = ["build:kernel"] }
-"generate:locations" = { cmd = "deno run -A mirror/kernel/generate-locations.ts", depends-on = ["build:location-oracle"] }
-"build:errno-oracle" = "cargo build -p mirror_kernel --release --bin errno_oracle"
+"generate:unicode" = { cmd = "deno run -A tooling/oracles/std_oracle/generate-unicode.ts", depends-on = ["build:std-oracle"] }
+"generate:locations" = { cmd = "deno run -A tooling/oracles/std_oracle/generate-locations.ts", depends-on = ["build:location-oracle"] }
+"build:errno-oracle" = "cargo build -p std_oracle --release --bin errno_oracle"
 # The operating system's error codes as Rust reads them, for the TypeScript runtime, on this platform.
-"generate:errors" = { cmd = "deno run -A mirror/kernel/generate-errors.ts", depends-on = ["build:errno-oracle"] }
+"generate:errors" = { cmd = "deno run -A tooling/oracles/std_oracle/generate-errors.ts", depends-on = ["build:errno-oracle"] }
 # The same on Linux, as Rust's glibc target reads them: the oracle built with the pinned nightly
 # and run in a Debian container, its rows written into the table as Linux's.
-"generate:errors-linux" = { cmd = "docker run --rm -v \"$PWD/mirror/kernel/src/bin:/oracle:ro\" -w /tmp rust:1-slim-bookworm sh -c 'rustup toolchain install nightly-2026-10-23 --profile minimal >&2 && rustc +nightly-2026-10-23 --edition 2024 -O /oracle/errno_oracle.rs -o /tmp/errno_oracle && /tmp/errno_oracle' > target/errno-linux.tsv && ERRNO_ORACLE_ROWS=target/errno-linux.tsv ERRNO_PLATFORM=linux deno run -A mirror/kernel/generate-errors.ts" }
-"test:locations" = { cmd = "deno run -A mirror/kernel/check-locations.ts", depends-on = ["build:compiler", "build:location-oracle"] }
+"generate:errors-linux" = { cmd = "docker run --rm -v \"$PWD/tooling/oracles/std_oracle/src/bin:/oracle:ro\" -w /tmp rust:1-slim-bookworm sh -c 'rustup toolchain install nightly-2026-10-23 --profile minimal >&2 && rustc +nightly-2026-10-23 --edition 2024 -O /oracle/errno_oracle.rs -o /tmp/errno_oracle && /tmp/errno_oracle' > target/errno-linux.tsv && ERRNO_ORACLE_ROWS=target/errno-linux.tsv ERRNO_PLATFORM=linux deno run -A tooling/oracles/std_oracle/generate-errors.ts" }
+"test:locations" = { cmd = "deno run -A tooling/oracles/std_oracle/check-locations.ts", depends-on = ["build:compiler", "build:location-oracle"] }
 "test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }
 # The generated code of each fixture module the last run passed, against its insta snapshot.
 "test:snapshots" = "cargo test -p tooling --test generated"

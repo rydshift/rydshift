@@ -47,7 +47,7 @@ ran(`${debug}/cargo-rydshift`, ["island-toolchain", "--backend", "typescript", "
 	RYDSHIFT_PLUGIN_DIR: debug,
 });
 const target = provided(JSON.parse(Deno.readTextFileSync(listing)), TRIPLE);
-ran("cargo", ["build", "-p", "mirror_island_probe", "-Zjson-target-spec", "--target", target.specification], {
+ran("cargo", ["build", "-p", "island_probe", "-Zjson-target-spec", "--target", target.specification], {
 	CARGO_ENCODED_RUSTFLAGS: ["--sysroot", target.sysroot, "-Cpanic=unwind", `-Lnative=${target.native}`].join("\u001f"),
 	CARGO_PROFILE_DEV_CODEGEN_BACKEND: "llvm",
 });

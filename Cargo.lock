@@ -429,6 +429,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "island_probe"
+version = "0.0.0"
+
+[[package]]
 name = "itertools"
 version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -461,6 +465,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 [[package]]
 name = "libm"
 version = "0.2.16"
+dependencies = [
+ "no-panic",
+]
 
 [[package]]
 name = "linux-raw-sys"
@@ -481,14 +488,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
-name = "mirror_island_probe"
-version = "0.0.0"
-
-[[package]]
-name = "mirror_kernel"
-version = "0.0.0"
+name = "no-panic"
+version = "0.1.37"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc80370b4544f28ffa317e3c3474ee3ecbfe269196c01ae657d9f837a7d944a1"
 dependencies = [
- "libm",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
 ]
 
 [[package]]
@@ -1080,6 +1087,13 @@ name = "static_assertions"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
+
+[[package]]
+name = "std_oracle"
+version = "0.0.0"
+dependencies = [
+ "libm",
+]
 
 [[package]]
 name = "strip-ansi-escapes"

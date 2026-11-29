@@ -1,8 +1,8 @@
 // What the replays of the native oracles share: the comparisons every element of a case answers
 // with, as `src/oracle/comparisons.rs` makes them, and what the case saw of them.
-import type { Ordering } from "../typescript/src/cmp/index.ts";
-import type { PartialOrd } from "../typescript/src/lang/traits.ts";
-import { panic } from "../typescript/src/lang/panic.ts";
+import type { Ordering } from "../../../mirror/typescript/src/cmp/index.ts";
+import type { PartialOrd } from "../../../mirror/typescript/src/lang/traits.ts";
+import { panic } from "../../../mirror/typescript/src/lang/panic.ts";
 
 export const FNV_OFFSET = 0x811c9dc5;
 export const FNV_PRIME = 0x01000193;

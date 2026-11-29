@@ -1,5 +1,5 @@
-// Replays Rust's text of floats (`mirror/kernel`'s `float_text_oracle`, on standard input)
-// through the runtime: every float with every placeholder, against what Rust wrote of it.
+// Replays Rust's text of floats (`tooling/oracles/std_oracle`'s `float_text_oracle`, on standard
+// input) through the runtime: every float with every placeholder, against what Rust wrote of it.
 
 #if canImport(Glibc)
     import Glibc

@@ -2,10 +2,10 @@
 // oracle (`src/bin/sort_oracle/`) ran is run again here, and each must compare the same elements
 // in the same order, end the same way, and leave every element where Rust left it.
 // The standard library's panic locations are set, as a program's root module sets them.
-import "../typescript/test/setup.ts";
-import { BinaryHeap, Vec } from "../typescript/src/index.ts";
-import { RustPanic } from "../typescript/src/lang/panic.ts";
-import type { BinaryHeap as Heap } from "../typescript/src/collections/binary-heap/binary-heap.ts";
+import "../../../mirror/typescript/test/setup.ts";
+import { BinaryHeap, Vec } from "../../../mirror/typescript/src/index.ts";
+import { RustPanic } from "../../../mirror/typescript/src/lang/panic.ts";
+import type { BinaryHeap as Heap } from "../../../mirror/typescript/src/collections/binary-heap/binary-heap.ts";
 import { compare, finish } from "./compare.ts";
 import { Comparisons, FNV_OFFSET, FNV_PRIME, KEY_CALL, KEY_DROP, type Element } from "./comparisons.ts";
 
@@ -116,7 +116,7 @@ function heapCase(fields: readonly string[]): string {
   return `${outcome}\t${comparisons.calls}\t${comparisons.hash}\t${trace.join(";")}`;
 }
 
-const oracle = new URL("../../target/release/sort_oracle", import.meta.url);
+const oracle = new URL("../../../target/release/sort_oracle", import.meta.url);
 const output = await new Deno.Command(oracle, { stdout: "piped", stderr: "inherit" }).output();
 if (!output.success) throw new Error(`the sort oracle failed with ${output.code}`);
 const sets: number[][] = [];

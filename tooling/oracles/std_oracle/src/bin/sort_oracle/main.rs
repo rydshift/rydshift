@@ -1,8 +1,8 @@
-//! Rust's own sorts, selection and binary heap, run natively on cases the runtime's ports
-//! replay (`mirror/kernel/sorts.ts`). Each line is a case and what Rust did: which elements it
-//! compared, in order, how the case ended, and where it left every element. A native program,
-//! since the layout of the program the runtime stands in for is the host's, and a panic must
-//! unwind to show what it leaves behind.
+//! Rust's own sorts, selection and binary heap, run natively on cases the runtime's ports replay
+//! (`tooling/oracles/std_oracle/sorts.ts`). Each line is a case and what Rust did: which elements
+//! it compared, in order, how the case ended, and where it left every element. A native program,
+//! since the layout of the program the runtime stands in for is the host's, and a panic must unwind
+//! to show what it leaves behind.
 
 #[path = "../../oracle/comparisons.rs"]
 mod comparisons;

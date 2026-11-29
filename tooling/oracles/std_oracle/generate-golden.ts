@@ -1,5 +1,5 @@
 const wasmUrl = new URL(
-  "../../target/wasm32-unknown-unknown/release/mirror_kernel.wasm",
+  "../../../target/wasm32-unknown-unknown/release/std_oracle.wasm",
   import.meta.url,
 );
 const module = await WebAssembly.instantiate(await Deno.readFile(wasmUrl));
@@ -104,7 +104,7 @@ function quote(values: readonly string[]): string {
 }
 
 const lines = [
-  "// Generated from the wasm32 Rust oracle by mirror/kernel/generate-golden.ts.",
+  "// Generated from the wasm32 Rust oracle by tooling/oracles/std_oracle/generate-golden.ts.",
   `export const F64_INPUT_WORDS = [${Array.from(f64Words).join(",")}];`,
   `export const F32_INPUT_WORDS = [${Array.from(f32Words).join(",")}];`,
   "export const F64_GOLDEN: Record<string, readonly string[]> = {",
@@ -121,6 +121,6 @@ for (const name of names) {
 }
 lines.push("};", "");
 await Deno.writeTextFile(
-  new URL("../typescript/test/float-golden.ts", import.meta.url),
+  new URL("../../../mirror/typescript/test/float-golden.ts", import.meta.url),
   lines.join("\n"),
 );

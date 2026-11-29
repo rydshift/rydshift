@@ -24,7 +24,7 @@ way the support does. `corpus.txt` is values and the bytes they cross as in each
 host to island and then island to host:
 the tests of both halves of the codec read it, so a change to the bytes is a change to it.
 
-## `mirror/island_probe/`
+## `tooling/island_probe/`
 
 A crate with islands written by hand, the support source included
 as a module of it the way an injected crate has it. `pixi run build:island-probe` builds

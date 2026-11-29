@@ -26,9 +26,9 @@ members = [
 	"tooling/fixtures/translation",
 	"tooling/fixtures/wide_atomics",
 	"tooling/fixtures/wrapping",
-	"mirror/island_probe",
-	"mirror/kernel",
-	"mirror/reference_math",
+	"tooling/island_probe",
+	"tooling/oracles/std_oracle",
+	"tooling/oracles/reference_math",
 	"mirror/runtime_kernels",
 	"rydshift",
 	"rydshift_csharp",
@@ -56,7 +56,7 @@ exclude = [
 	"tooling/fixtures/dependency_same_version",
 	"tooling/fixtures/dependency_same_version/local",
 	# The toolchain's own libm, copied as it is: its manifest and lints are its own.
-	"mirror/libm",
+	"tooling/oracles/libm",
 ]
 
 # What the compiler, its tooling and the platforms crate are held to. A fixture is a

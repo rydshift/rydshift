@@ -1,6 +1,6 @@
 // What the location scripts share: the oracle's output, read, and where the toolchain keeps the
 // standard library's source.
-export const ROOT = new URL("../../", import.meta.url);
+export const ROOT = new URL("../../../", import.meta.url);
 const ORACLE = new URL("target/oracle/location_oracle", ROOT);
 
 export type Location = { file: string; line: number; column: number };

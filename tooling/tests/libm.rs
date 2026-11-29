@@ -1,6 +1,6 @@
-//! `mirror/libm` is the pinned toolchain's own libm as it is: what the runtimes port and the native
-//! reference of parity computes with. A toolchain bump copies it again with
-//! `pixi run generate:libm`.
+//! `tooling/oracles/libm` is the pinned toolchain's own libm as it is: what the runtimes port and
+//! the native reference of parity computes with. A toolchain bump copies it again with `pixi run
+//! generate:libm`.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -56,7 +56,7 @@ fn the_vendored_libm_is_the_toolchains() -> Result<(), String> {
         !toolchains.is_empty(),
         "the toolchain has no libm source: install `rust-src`"
     );
-    let vendored = files_of(&root.join("mirror/libm"))?;
+    let vendored = files_of(&root.join("tooling/oracles/libm"))?;
     let differing: BTreeSet<String> = toolchains
         .keys()
         .chain(vendored.keys())
@@ -65,7 +65,7 @@ fn the_vendored_libm_is_the_toolchains() -> Result<(), String> {
         .collect();
     assert!(
         differing.is_empty(),
-        "mirror/libm is not the toolchain's libm, run `pixi run generate:libm`: {}",
+        "tooling/oracles/libm is not the toolchain's libm, run `pixi run generate:libm`: {}",
         differing.into_iter().collect::<Vec<_>>().join(", ")
     );
     Ok(())

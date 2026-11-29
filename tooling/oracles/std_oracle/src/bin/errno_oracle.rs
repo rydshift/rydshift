@@ -1,6 +1,6 @@
-//! The operating system's error codes as Rust reads them on the machine it runs on: for each
-//! code, the `ErrorKind` `decode_error_kind` gives it and the text `strerror_r` gives it, which
-//! the TypeScript runtime cannot ask the system for (`mirror/kernel/generate-errors.ts`).
+//! The operating system's error codes as Rust reads them on the machine it runs on: for each code,
+//! the `ErrorKind` `decode_error_kind` gives it and the text `strerror_r` gives it, which the
+//! TypeScript runtime cannot ask the system for (`tooling/oracles/std_oracle/generate-errors.ts`).
 
 use std::io::{self, BufWriter, Write};
 

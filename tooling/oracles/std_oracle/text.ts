@@ -2,9 +2,9 @@
 // own: every placeholder the oracle checks over float bit patterns biased to the edges of each
 // width, parsing over the text Rust writes and text crafted to be hard, and case mapping over
 // every code point.
-import { Char, F32, F64, Str, ToLowercase, ToUppercase } from "../typescript/src/index.ts";
-import { DebugParseFloatError, ParseFloatError } from "../typescript/src/num/float/parse.ts";
-import { type FormatSpec } from "../typescript/src/fmt/fmt.ts";
+import { Char, F32, F64, Str, ToLowercase, ToUppercase } from "../../../mirror/typescript/src/index.ts";
+import { DebugParseFloatError, ParseFloatError } from "../../../mirror/typescript/src/num/float/parse.ts";
+import { type FormatSpec } from "../../../mirror/typescript/src/fmt/fmt.ts";
 import { kernel, rendered } from "./kernel.ts";
 import { compare, finish } from "./compare.ts";
 

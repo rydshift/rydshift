@@ -1,7 +1,7 @@
-import { libmF32, libmF64 } from "../typescript/src/num/libm/index.ts";
+import { libmF32, libmF64 } from "../../../mirror/typescript/src/num/libm/index.ts";
 
 const wasmUrl = new URL(
-  "../../target/wasm32-unknown-unknown/release/mirror_kernel.wasm",
+  "../../../target/wasm32-unknown-unknown/release/std_oracle.wasm",
   import.meta.url,
 );
 const module = await WebAssembly.instantiate(await Deno.readFile(wasmUrl));

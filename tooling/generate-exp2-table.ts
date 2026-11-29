@@ -1,7 +1,7 @@
-// Writes libm's table of `exp2` (`mirror/libm`'s `exp2.rs`, the toolchain's own) for each
+// Writes libm's table of `exp2` (`tooling/oracles/libm`'s `exp2.rs`, the toolchain's own) for each
 // runtime: the TypeScript runtime's as 32-bit words, the Swift runtime's as the 64-bit patterns.
 // usage: deno run -A tooling/generate-exp2-table.ts
-const source = await Deno.readTextFile(new URL("../mirror/libm/src/math/exp2.rs", import.meta.url));
+const source = await Deno.readTextFile(new URL("./oracles/libm/src/math/exp2.rs", import.meta.url));
 const table = source.match(/static TBL:[\s\S]*?= \[([\s\S]*?)\];/)?.[1];
 if (table === undefined) throw new Error("exp2 table not found");
 const patterns: bigint[] = [];

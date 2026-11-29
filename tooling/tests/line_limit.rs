@@ -11,7 +11,7 @@ const FIXTURES: &str = "tooling/fixtures/";
 /// A class is not split: the iterator and the adapters that extend it.
 const ITERATOR: &str = "mirror/typescript/src/iter/iter.ts";
 /// The toolchain's own libm, copied as it is (`pixi run generate:libm`).
-const LIBM: &str = "mirror/libm/";
+const LIBM: &str = "tooling/oracles/libm/";
 
 #[test]
 fn no_source_file_exceeds_the_line_limit() {
