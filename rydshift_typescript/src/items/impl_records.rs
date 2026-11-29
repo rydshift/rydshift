@@ -175,6 +175,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
             );
         }
+        // The codecs its methods need of what the impl's type parameters build, bound before its
+        // value is written, which looks up what a proof of its associated types' bounds hands.
+        let codec_params = self.bind_codecs(implementation.symbol);
         let value = self.impl_record_value(
             implementation,
             trait_item,
@@ -232,8 +235,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect();
         params.extend(supertrait_params?);
         params.extend(self.bind_layouts(implementation.symbol));
-        // The codecs its methods need of what the impl's type parameters build.
-        params.extend(self.bind_codecs(implementation.symbol));
+        params.extend(codec_params);
         params.extend(glue_params);
         let body = vec![
             self.js.let_decl(&record_name, None, Some(value), true),
