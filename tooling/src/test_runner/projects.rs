@@ -11,40 +11,16 @@ use std::time::Duration;
 use rydshift_ir::host::HostPlatform;
 
 use super::arguments::{Config, RunnerError};
+use super::host;
 use super::process::{BackEnd, process_failure, run_command};
 use super::selection::Checks;
 
 /// How long a step of a project may take: a translation, or every spec in three engines.
 const PROJECT_TIMEOUT: Duration = Duration::from_secs(1800);
 
-/// What a project runs on.
-#[derive(Clone, Copy)]
-enum Host {
-    Any,
-    MacOs,
-}
-
-impl Host {
-    /// Whether this host is one the project runs on.
-    const fn here(self) -> bool {
-        match self {
-            Host::Any => true,
-            Host::MacOs => cfg!(target_os = "macos"),
-        }
-    }
-
-    const fn name(self) -> &'static str {
-        match self {
-            Host::Any => "any host",
-            Host::MacOs => "macOS",
-        }
-    }
-}
-
 pub(super) struct Project {
     pub(super) name: &'static str,
     platform: HostPlatform,
-    host: Host,
     /// The variable the project reads the port it serves on from, which the run gives a free one.
     port: Option<&'static str>,
     /// Each command, run from the workspace root, in order.
@@ -59,7 +35,6 @@ const fn apple(name: &'static str, steps: &'static [&'static [&'static str]]) ->
     Project {
         name,
         platform: HostPlatform::Apple,
-        host: Host::MacOs,
         port: None,
         steps,
     }
@@ -70,7 +45,6 @@ pub(super) const PROJECTS: &[Project] = &[
     Project {
         name: "web",
         platform: HostPlatform::Web,
-        host: Host::Any,
         port: Some("TESTGROUND_WEB_PORT"),
         steps: &[
             &[
@@ -165,11 +139,11 @@ pub(super) fn run_projects(
         .iter()
         .filter(|project| reaches(back_end, project) && checks.covers(project.name))
     {
-        if !project.host.here() {
+        if !host::runs(project.platform) {
             println!(
                 "project/{}: not run, as it runs on {}",
                 project.name,
-                project.host.name()
+                host::needed(project.platform)
             );
             continue;
         }

@@ -9,6 +9,7 @@ mod expected;
 mod fixture_modules;
 mod fixtures;
 mod generated;
+mod host;
 mod identity;
 mod landed;
 mod layouts;
@@ -181,6 +182,14 @@ fn run_back_end(
             }
         }
         if !built {
+            continue;
+        }
+        if let Some(platform) = suite.platform.filter(|platform| !host::runs(*platform)) {
+            println!(
+                "{}: not run, as it runs on {}",
+                suite.package,
+                host::needed(platform)
+            );
             continue;
         }
         let Some(suite_entries) = entries.get(suite.package) else {

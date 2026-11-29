@@ -115,7 +115,8 @@ exit status; for a program that panics it compares the panic message in place of
 With no modules named, it also runs the testground's projects, or those named
 `project/<name>` (`test_runner/projects.rs`): programs built as a user's would be and driven
 through what a user drives. A project runs for a back end that reaches its platform, on a host
-that has what it runs on, and the record keeps each that failed. The parity suite runs under
+that has what it runs on (`test_runner/host.rs`: Apple's platform is a Mac's alone), and the
+record keeps each that failed. The parity suite runs under
 Deno only; `project/web` (TypeScript) is the end-to-end check. Its crate,
 `tooling/testground/web/`, wires a page through `rydshift::web`: listeners, timers, `fetch`,
 storage across a reload, platform exceptions, features only some engines ship, workers and the
@@ -206,6 +207,8 @@ its `counts` module binds a count as a `usize` by hand, which the generator neve
 SwiftUI's views and an app over `rydshift::apple::swiftui`, type-checked by Swift.
 Natively no binding runs, so each entry of either runs through the back end alone and is held
 to what its `expected/` says the Rust does (`<module>.<entry>.txt`, and `.panic` for a panic).
+They run on a Mac alone, as only Apple's platforms build `RydshiftApple`; elsewhere the run says
+each is not run.
 `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts
 in to islands: its modules have functions set aside for an island. `wrapping/` is one
 (`fixtures_wrapping`) compiled without overflow checks, as a release build is, which the
