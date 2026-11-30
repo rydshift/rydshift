@@ -123,6 +123,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The locals with glue a `super let` declared, each with the depth of the block it is in:
     /// the block around that one owns it from the statement it is declared in on.
     extended: Vec<(usize, (LocalId, String))>,
+    /// The locals nothing names that hold a value of the platform's, which their scope keeps until
+    /// it ends.
+    released: BTreeSet<LocalId>,
     /// How many blocks lowering is inside.
     depth: usize,
     /// The flag of each part of a local that moves out on its own and has glue, which says the
@@ -170,6 +173,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             drops: Vec::new(),
             captured: BTreeMap::new(),
             suspending: false,
+            released: BTreeSet::new(),
             extended: Vec::new(),
             depth: 0,
             part_flags: BTreeMap::new(),

@@ -6,6 +6,7 @@
 mod called;
 mod copies;
 mod functions;
+mod opaque;
 mod remade;
 
 use rydshift_ir::expression::{Capture, Expression};

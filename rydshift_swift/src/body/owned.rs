@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::Lowering;
 use crate::drops::drop_each;
+use crate::drops::released::kept_until_here;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panic_type;
 use crate::swift::throws::may_throw;
@@ -120,6 +121,19 @@ impl<'ir> Lowering<'ir, '_> {
             };
             let (ty, declared_span) = (declared.ty.clone(), declared.span);
             if !self.module.has_glue(&ty, declared_span)? {
+                if self.released.contains(&local) {
+                    owned.push(Owned {
+                        flag: self.fresh(&format!("live_{name}")),
+                        holding: Holding::Value {
+                            declared: Vec::new(),
+                            dropped: vec![kept_until_here(&name)],
+                        },
+                        name,
+                        span: declared_span,
+                        flagged: false,
+                        initially: Initially::Holding,
+                    });
+                }
                 continue;
             }
             // A part that moves out on its own is held while its flag says so.

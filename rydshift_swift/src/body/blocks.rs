@@ -348,8 +348,17 @@ impl<'ir> Lowering<'ir, '_> {
             });
             return Some(vec![(local, name)]);
         }
+        if !owns
+            && self.mentioned(local)
+            && let Some(value) = &value
+            && let Some(function) = self.opaque_function(local, value, span)
+        {
+            out.push(function);
+            return Some(Vec::new());
+        }
         // Swift infers an opaque type from the value that gives it, but a value declared before
-        // it is made, or a closure whose parameter is of one, gives Swift nothing to infer.
+        // it is made, or a closure made elsewhere whose parameter is of one, gives Swift nothing
+        // to infer.
         let swift_type = if value.is_none() || matches!(ty, Type::Function { .. }) {
             self.named_ty(ty, span)?
         } else {
@@ -358,12 +367,24 @@ impl<'ir> Lowering<'ir, '_> {
         // A local nothing names and nothing drops is its value evaluated, which Swift binds to
         // no name.
         if !owns && !self.mentioned(local) {
-            if let Some(value) = value {
-                out.push(Statement::Assign {
-                    target: SwiftExpression::name("_"),
-                    value,
+            let Some(value) = value else {
+                return Some(Vec::new());
+            };
+            // A value of the platform's is released where Rust drops the local.
+            if self.module.releases(ty) {
+                let name = self.declare(local, span);
+                self.released.insert(local);
+                out.push(Statement::Let {
+                    name: name.clone(),
+                    ty: Some(swift_type),
+                    value: Some(value),
                 });
+                return Some(vec![(local, name)]);
             }
+            out.push(Statement::Assign {
+                target: SwiftExpression::name("_"),
+                value,
+            });
             return Some(Vec::new());
         }
         let name = self.declare(local, span);

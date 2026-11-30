@@ -1,6 +1,6 @@
 //@ backend: swift
-// A value of an opaque type of Swift's where Swift must be told its type: a closure's parameter
-// and a value declared before it is made. Only the declaration that gives an opaque type can
+// A value of an opaque type of Swift's where Swift must be told its type: one declared before it
+// is made. Only the declaration that gives an opaque type can
 // spell it, and `some View` names no type of a parameter or a variable without its value.
 
 use ui::{MainThread, Text, padded};
@@ -66,14 +66,6 @@ pub mod ui {
         let _ = (view, length);
         unmade::<SomeView>(&main.absent)
     }
-}
-
-pub fn shown(main: MainThread, other: MainThread) {
-    let show = |view| {
-    //~^ ERROR rydshift: Swift cannot name the opaque type a value here is of, which only the declaration that gives it names: bind the value where it is made
-        let _ = view;
-    };
-    show(padded(Text::verbatim(main, "a"), other, 1.0));
 }
 
 pub fn chosen(main: MainThread, other: MainThread, wide: bool) {

@@ -261,8 +261,8 @@ What a binding gives as `impl View` is a type only SwiftUI knows: a struct with 
 "SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the
 platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`
 and a local bound to one is inferred. Only the declaration that gives an opaque type can spell
-it, so a value of one where Swift must be told its type, a closure's parameter or a value
-declared before it is made, is an error at the binding (`tooling/fixtures/fail/swiftui_opaque_types.rs`). Rust-only bounds beside its Swift protocols
+it, so a closure bound by a `let` that takes or gives one is a local function of Swift's, generic
+over each it takes, and a value of one declared before it is made is an error at the binding (`tooling/fixtures/fail/swiftui_opaque_types.rs`). Rust-only bounds beside its Swift protocols
 are proved by Rust and do not appear in Swift.
 
 ### Actions, timers and notifications
@@ -403,7 +403,8 @@ translates the app's crate, generates its project and runs its UI tests. Each ap
 of its own: Xcode resolves one graph of packages for a project, and the two translations are
 packages of the same modules. The UIKit app is translated for iOS and for Catalyst, the SwiftUI
 app for the Mac too, and one package serves them only where the translations are the same. Xcode builds it with the toolchain `.swift-version` pins (`-toolchain`),
-which swiftly installs where Xcode finds toolchains, and resolves its packages with the package
+which swiftly installs where Xcode finds toolchains, in the session's environment without pixi's,
+whose compiler variables Xcode would read as build settings, and resolves its packages with the package
 manager of its own Swift, so the runtime's manifest is of a version that one reads.
 
 - **macOS**: `-destination 'platform=macOS'`. A UI test drives the Mac only in Automation Mode,
