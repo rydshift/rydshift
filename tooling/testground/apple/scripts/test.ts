@@ -54,5 +54,13 @@ const args = [
 	"-derivedDataPath",
 	join(ROOT_DIR, "target/apple-testground", app, "derived"),
 ];
-const { code } = await new Deno.Command("xcodebuild", { args, cwd: ROOT_DIR }).spawn().status;
+// Xcode reads its environment as build settings, and pixi's names a compiler of its own (`CC`, `SDKROOT`,
+// `MACOSX_DEPLOYMENT_TARGET`), so it is given only the session's.
+const session = ["HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "DEVELOPER_DIR"];
+const env: Record<string, string> = { PATH: "/usr/bin:/bin:/usr/sbin:/sbin" };
+for (const name of session) {
+	const value = Deno.env.get(name);
+	if (value !== undefined) env[name] = value;
+}
+const { code } = await new Deno.Command("xcodebuild", { args, cwd: ROOT_DIR, clearEnv: true, env }).spawn().status;
 Deno.exit(code);
